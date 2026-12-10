@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-10",
+  "stage_order": [
+    "locator_pending",
+    "locator_recorded",
+    "text_archived",
+    "structure_parsed",
+    "norms_formalized",
+    "proofs_checked"
+  ],
+  "acts": [
+    {"act_id": "fz-67-2002", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
+    {"act_id": "fz-19-2003", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
+    {"act_id": "fz-20-2014-gd", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
+    {"act_id": "fkz-5-2004-referendum", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
+    {"act_id": "fz-20-2003-gas-vybory", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
+    {"act_id": "fz-414-2021", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
+    {"act_id": "fz-33-2025", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
+    {"act_id": "tver-code-20-zo-2003", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
+    {"act_id": "tver-referendum-law-26-zo-2007", "stage": "locator_pending", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
+    {"act_id": "tver-local-referendum-law-70-zo-2018", "stage": "locator_pending", "official_text_artifact": null, "structure_artifact": null, "lean_module": null}
+  ]
+}

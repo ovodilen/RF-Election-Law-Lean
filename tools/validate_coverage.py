@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Validate that legal-text coverage claims have matching verifiable artifacts."""
+
+import hashlib
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+INVENTORY_PATH = ROOT / "data" / "inventory.json"
+COVERAGE_PATH = ROOT / "data" / "coverage.json"
+ALLOWED_HOSTS = {"pravo.gov.ru", "publication.pravo.gov.ru"}
+STAGES = (
+    "locator_pending",
+    "locator_recorded",
+    "text_archived",
+    "structure_parsed",
+    "norms_formalized",
+    "proofs_checked",
+)
+
+
+def is_official_portal_url(value: str) -> bool:
+    if not isinstance(value, str):
+        return False
+    parsed = urlparse(value)
+    return (
+        parsed.scheme == "https"
+        and parsed.hostname in ALLOWED_HOSTS
+        and parsed.username is None
+        and parsed.password is None
+    )
+
+
+def is_iso_date(value: str) -> bool:
+    try:
+        date.fromisoformat(value)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def artifact_errors(artifact: dict, prefix: str, root: Path) -> list[str]:
+    errors: list[str] = []
+    for field in ("path", "sha256"):
+        if not artifact.get(field):
+            errors.append(f"{prefix} missing {field}")
+
+    path_value = artifact.get("path")
+    if isinstance(path_value, str) and path_value:
+        relative = Path(path_value)
+        if relative.is_absolute() or ".." in relative.parts:
+            errors.append(f"{prefix}.path must stay inside the repository")
+        else:
+            resolved = (root / relative).resolve()
+            try:
+                resolved.relative_to(root.resolve())
+            except ValueError:
+                errors.append(f"{prefix}.path escapes the repository")
+            else:
+                if not resolved.is_file():
+                    errors.append(f"{prefix}.path does not exist: {path_value}")
+                else:
+                    expected = artifact.get("sha256", "")
+                    if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+                        errors.append(f"{prefix}.sha256 must be 64 lowercase hexadecimal characters")
+                    else:
+                        actual = hashlib.sha256(resolved.read_bytes()).hexdigest()
+                        if actual != expected:
+                            errors.append(f"{prefix}.sha256 does not match the archived file")
+    return errors
+
+
+def validate(inventory: dict, coverage: dict, root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    if coverage.get("schema_version") != 1:
+        errors.append("coverage schema_version must be 1")
+    if coverage.get("stage_order") != list(STAGES):
+        errors.append("coverage stage_order does not match the supported stage sequence")
+    if not is_iso_date(coverage.get("as_of")):
+        errors.append("coverage as_of must be an ISO date")
+
+    inventory_acts = inventory.get("acts", [])
+    inventory_by_id = {act.get("id"): act for act in inventory_acts}
+    records = coverage.get("acts", [])
+    record_ids = [record.get("act_id") for record in records]
+    if len(record_ids) != len(set(record_ids)):
+        errors.append("coverage act_id values must be unique")
+    if set(record_ids) != set(inventory_by_id):
+        errors.append("coverage records must match the current-law inventory exactly")
+
+    for index, record in enumerate(records):
+        prefix = f"coverage.acts[{index}]"
+        act_id = record.get("act_id")
+        act = inventory_by_id.get(act_id)
+        stage = record.get("stage")
+        if act is None:
+            errors.append(f"{prefix} references an unknown current act: {act_id}")
+            continue
+        if stage not in STAGES:
+            errors.append(f"{prefix}.stage is invalid")
+            continue
+
+        locator_status = act.get("official_portal_locator", {}).get("status")
+        if stage == "locator_pending":
+            if locator_status != "exact_document_locator_pending":
+                errors.append(f"{prefix} is pending but the inventory has a recorded locator")
+        elif locator_status not in {"direct_locator", "latest_amendment_locator"}:
+            errors.append(f"{prefix} claims progress without an exact official locator")
+
+        stage_index = STAGES.index(stage)
+        official_text = record.get("official_text_artifact")
+        structure = record.get("structure_artifact")
+        lean_module = record.get("lean_module")
+
+        if stage_index >= STAGES.index("text_archived"):
+            if not isinstance(official_text, dict):
+                errors.append(f"{prefix} must provide official_text_artifact at stage {stage}")
+            else:
+                errors.extend(artifact_errors(official_text, f"{prefix}.official_text_artifact", root))
+                for field in ("source_url", "captured_on", "edition_as_of"):
+                    if not official_text.get(field):
+                        errors.append(f"{prefix}.official_text_artifact missing {field}")
+                if not is_official_portal_url(official_text.get("source_url", "")):
+                    errors.append(f"{prefix}.official_text_artifact source_url must use an official portal")
+                if not is_iso_date(official_text.get("captured_on")):
+                    errors.append(f"{prefix}.official_text_artifact captured_on must be an ISO date")
+                if not is_iso_date(official_text.get("edition_as_of")):
+                    errors.append(f"{prefix}.official_text_artifact edition_as_of must be an ISO date")
+        elif official_text is not None:
+            errors.append(f"{prefix} cannot attach an official text before text_archived")
+
+        if stage_index >= STAGES.index("structure_parsed"):
+            if not isinstance(structure, dict):
+                errors.append(f"{prefix} must provide structure_artifact at stage {stage}")
+            else:
+                errors.extend(artifact_errors(structure, f"{prefix}.structure_artifact", root))
+        elif structure is not None:
+            errors.append(f"{prefix} cannot attach structure_artifact before structure_parsed")
+
+        if stage_index >= STAGES.index("norms_formalized"):
+            if not isinstance(lean_module, str) or not lean_module:
+                errors.append(f"{prefix} must provide lean_module at stage {stage}")
+            else:
+                module_path = Path(lean_module)
+                if module_path.is_absolute() or ".." in module_path.parts:
+                    errors.append(f"{prefix}.lean_module must stay inside the repository")
+                elif not (root / module_path).is_file():
+                    errors.append(f"{prefix}.lean_module does not exist: {lean_module}")
+                elif module_path.suffix != ".lean":
+                    errors.append(f"{prefix}.lean_module must refer to a .lean file")
+        elif lean_module is not None:
+            errors.append(f"{prefix} cannot attach lean_module before norms_formalized")
+
+    return errors
+
+
+def main() -> int:
+    try:
+        inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
+        coverage = json.loads(COVERAGE_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"coverage load failed: {error}", file=sys.stderr)
+        return 2
+
+    errors = validate(inventory, coverage)
+    if errors:
+        print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
+        return 1
+
+    counts = {stage: 0 for stage in STAGES}
+    for record in coverage["acts"]:
+        counts[record["stage"]] += 1
+    print(f"OK: {len(coverage['acts'])} coverage records match the current-law inventory")
+    print(f"OK: {counts['locator_recorded']} official locators recorded; {counts['locator_pending']} pending")
+    print(f"STATUS: {counts['text_archived']} texts archived; {counts['structure_parsed']} parsed; "
+          f"{counts['norms_formalized']} formalized; {counts['proofs_checked']} proofs checked")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

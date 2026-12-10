@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-10T19:30:00+00:00",
+  "result_type": "structural_inventory_only",
+  "source_provenance": "user_supplied_http_export_unverified_by_tls",
+  "repository_archive_status": "not_yet_imported",
+  "purpose": "Parser-produced structural counts for two user-provided exports. These are not legal fault counts and do not establish legal correctness or authenticate official source origin.",
+  "acts": [
+    {
+      "act_id": "fz-67-2002",
+      "source_filename": "ФЗ-67-ФЗ-12_06_2002.rtf",
+      "source_byte_length": 1147641,
+      "source_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+      "reported_download_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all",
+      "latest_amendment_listed_in_export": "Федеральный закон от 26.07.2026 № 261-ФЗ",
+      "article_heading_occurrences": 92,
+      "section_headings": 11,
+      "article_dispositions": {
+        "active_or_unspecified": 89,
+        "repealed": 3,
+        "excluded": 0
+      }
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "source_filename": "З-20-ЗО-07_04_2003.rtf",
+      "source_byte_length": 1316092,
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+      "reported_download_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=117032849&page=all",
+      "latest_amendment_listed_in_export": "Закон Тверской области от 09.11.2026 № 58-ЗО",
+      "article_heading_occurrences": 117,
+      "section_headings": 14,
+      "article_dispositions": {
+        "active_or_unspecified": 103,
+        "repealed": 11,
+        "excluded": 3
+      }
+    }
+  ]
+}

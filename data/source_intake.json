@@ -26,20 +26,9 @@
       "repository_status": "not_committed_to_repository",
       "structure_preview": {
         "path": "data/structure-preview/fz-67-2002.json",
-        "sha256": "fd6f5d80a2fc2680773b138a8a3c55440b7603d4b01d18c4c0498a959ba37b42",
-        "size_bytes": 23125,
-        "counts": {
-          "html_blocks": 2148,
-          "section_headings": 11,
-          "article_heading_occurrences": 92,
-          "article_dispositions": {
-            "active_or_unspecified": 89,
-            "repealed": 3,
-            "excluded": 0
-          }
-        },
+        "git_blob_sha": "f691b9ed56c4dc4f599ad20c78821184d30cdebd",
         "status": "derived_preview_only_not_coverage_artifact",
-        "note": "Generated from the user-provided export. The source bytes are not archived in the repository; this preview does not advance coverage."
+        "note": "Generated from the user-provided export. Source bytes are not archived in the repository; this preview does not advance coverage."
       }
     },
     {
@@ -64,20 +53,9 @@
       "repository_status": "not_committed_to_repository",
       "structure_preview": {
         "path": "data/structure-preview/tver-code-20-zo-2003.json",
-        "sha256": "b2ce8343451bb28f0071cc8b0b2eb89820f1d44402fe2db0986fe3416e80c434",
-        "size_bytes": 27645,
-        "counts": {
-          "html_blocks": 2209,
-          "section_headings": 14,
-          "article_heading_occurrences": 117,
-          "article_dispositions": {
-            "active_or_unspecified": 103,
-            "repealed": 11,
-            "excluded": 3
-          }
-        },
+        "git_blob_sha": "1442ea4c8f92cdf537dfa94cdccd082a5b62e910",
         "status": "derived_preview_only_not_coverage_artifact",
-        "note": "Generated from the user-provided export. The source bytes are not archived in the repository; this preview does not advance coverage."
+        "note": "Generated from the user-provided export. Source bytes are not archived in the repository; this preview does not advance coverage."
       }
     }
   ]

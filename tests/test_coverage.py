@@ -36,14 +36,11 @@ class CoverageTests(unittest.TestCase):
             },
         )
 
-    def test_only_the_two_archived_acts_advance_to_structure_parsed(self):
-        stages = {record["act_id"]: record["stage"] for record in self.coverage["acts"]}
-        self.assertEqual(stages["fz-67-2002"], "structure_parsed")
-        self.assertEqual(stages["tver-code-20-zo-2003"], "structure_parsed")
-        for act_id, stage in stages.items():
-            if act_id not in {"fz-67-2002", "tver-code-20-zo-2003"}:
-                self.assertIn(stage, {"locator_pending", "locator_recorded"})
-            self.assertNotIn(stage, {"norms_formalized", "proofs_checked"})
+    def test_no_law_is_claimed_as_archived_or_formalized(self):
+        self.assertTrue(
+            all(record["stage"] in {"locator_pending", "locator_recorded"}
+                for record in self.coverage["acts"])
+        )
         self.assertEqual(validate(self.inventory, self.coverage), [])
 
     def test_official_source_urls_reject_nonstandard_and_malformed_ports(self):
@@ -55,8 +52,6 @@ class CoverageTests(unittest.TestCase):
     def test_archived_text_requires_a_real_hash_and_official_source(self):
         record = self.coverage["acts"][0]
         record["stage"] = "text_archived"
-        record["structure_artifact"] = None
-        record["lean_module"] = None
         record["official_text_artifact"] = {
             "path": "missing.txt",
             "sha256": "0" * 64,
@@ -73,8 +68,6 @@ class CoverageTests(unittest.TestCase):
         preview_bytes = (ROOT / preview_path).read_bytes()
         record = self.coverage["acts"][0]
         record["stage"] = "text_archived"
-        record["structure_artifact"] = None
-        record["lean_module"] = None
         record["official_text_artifact"] = {
             "path": preview_path,
             "sha256": hashlib.sha256(preview_bytes).hexdigest(),

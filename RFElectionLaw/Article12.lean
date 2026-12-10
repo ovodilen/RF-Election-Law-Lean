@@ -118,6 +118,18 @@ theorem article12Paragraph2_rejects_local_or_unlisted_competence
   simp [article12Paragraph2Assessment, hLevel,
     hCompetence.1, hCompetence.2]
 
+theorem article12Paragraph2_accepts_subject_or_joint_competence_when_unregulated
+    (question : Article12QuestionFacts)
+    (hLevel : question.level = .subject)
+    (hCompetence :
+      question.competence = .subjectExclusive ∨
+        question.competence = .jointFederationAndSubjects)
+    (hRegulated : question.regulatedByConstitutionOrFederalLaw = false) :
+    article12Paragraph2Assessment question = some true := by
+  rcases hCompetence with hSubject | hJoint
+  · simp [article12Paragraph2Assessment, hLevel, hSubject, hRegulated]
+  · simp [article12Paragraph2Assessment, hLevel, hJoint, hRegulated]
+
 theorem article12Paragraph2_rejects_already_regulated_question
     (question : Article12QuestionFacts)
     (hLevel : question.level = .subject)
@@ -133,6 +145,13 @@ def article12Paragraph3Assessment
     some (question.competence == .localSignificance)
   else
     none
+
+theorem article12Paragraph3_accepts_local_significance
+    (question : Article12QuestionFacts)
+    (hLevel : question.level = .local)
+    (hCompetence : question.competence = .localSignificance) :
+    article12Paragraph3Assessment question = some true := by
+  simp [article12Paragraph3Assessment, hLevel, hCompetence]
 
 theorem article12Paragraph3_rejects_nonlocal_question
     (question : Article12QuestionFacts)
@@ -170,6 +189,12 @@ def article12Paragraph5Allows
     (question : Article12QuestionFacts) : Bool :=
   !question.impairsRecognizedRightsOrConstitutionalGuarantees
 
+theorem article12Paragraph5_accepts_question_without_rights_impairment
+    (question : Article12QuestionFacts)
+    (h : question.impairsRecognizedRightsOrConstitutionalGuarantees = false) :
+    article12Paragraph5Allows question = true := by
+  simp [article12Paragraph5Allows, h]
+
 theorem article12Paragraph5_rejects_rights_impairment
     (question : Article12QuestionFacts)
     (h : question.impairsRecognizedRightsOrConstitutionalGuarantees = true) :
@@ -189,6 +214,14 @@ def article12Paragraph6Assessment
         !question.contradictsRussianLegislation &&
         !question.contradictsSubjectLegislation
       )
+
+theorem article12Paragraph6_accepts_local_question_without_conflicts
+    (question : Article12QuestionFacts)
+    (hLevel : question.level = .local)
+    (hRussian : question.contradictsRussianLegislation = false)
+    (hSubject : question.contradictsSubjectLegislation = false) :
+    article12Paragraph6Assessment question = some true := by
+  simp [article12Paragraph6Assessment, hLevel, hRussian, hSubject]
 
 theorem article12Paragraph6_rejects_subject_question_conflicting_with_russian_legislation
     (question : Article12QuestionFacts)
@@ -210,6 +243,13 @@ def article12Paragraph7Allows
     (question : Article12QuestionFacts) : Bool :=
   !question.admitsMultipleInterpretations &&
     !question.legalConsequencesUncertain
+
+theorem article12Paragraph7_accepts_unambiguous_question_with_certain_consequences
+    (question : Article12QuestionFacts)
+    (hAmbiguous : question.admitsMultipleInterpretations = false)
+    (hUncertain : question.legalConsequencesUncertain = false) :
+    article12Paragraph7Allows question = true := by
+  simp [article12Paragraph7Allows, hAmbiguous, hUncertain]
 
 theorem article12Paragraph7_rejects_multiple_interpretations
     (question : Article12QuestionFacts)
@@ -241,6 +281,14 @@ theorem article12Paragraph8_rejects_prohibited_subject_question
     article12Paragraph8Assessment question = some false := by
   simp [article12Paragraph8Assessment, hLevel, hTopic]
 
+theorem article12Paragraph8_rejects_prohibited_local_question
+    (question : Article12QuestionFacts)
+    (hLevel : question.level = .local)
+    (topic : ProhibitedQuestionTopic)
+    (hTopic : question.prohibitedTopics = [topic]) :
+    article12Paragraph8Assessment question = some false := by
+  simp [article12Paragraph8Assessment, hLevel, hTopic]
+
 theorem article12Paragraph8_does_not_extend_its_list_to_federal_referendum
     (question : Article12QuestionFacts)
     (hLevel : question.level = .federal) :
@@ -261,11 +309,11 @@ inductive Article12RestrictionGround where
 
 theorem article12Paragraph9_restriction_grounds_are_exhaustively_enumerated
     (ground : Article12RestrictionGround) :
-    ground = .subjectCompetence ||
-      ground = .localQuestionSignificance ||
-      ground = .rightsAndConstitutionalGuarantees ||
-      ground = .consistencyWithApplicableLegislation ||
-      ground = .unambiguousQuestionAndCertainConsequences ||
+    ground = .subjectCompetence ∨
+      ground = .localQuestionSignificance ∨
+      ground = .rightsAndConstitutionalGuarantees ∨
+      ground = .consistencyWithApplicableLegislation ∨
+      ground = .unambiguousQuestionAndCertainConsequences ∨
       ground = .enumeratedProhibitedQuestionTopic := by
   cases ground <;> simp
 

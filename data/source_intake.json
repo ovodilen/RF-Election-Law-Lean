@@ -23,7 +23,13 @@
       "original_file_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
       "decoded_html_payload_size_bytes": 1136953,
       "decoded_html_payload_sha256": "eef2c087b38d34a2c924053ebb91f17d010d88a24145c5881cd1a8376b5197f6",
-      "repository_status": "not_committed_to_repository"
+      "repository_status": "not_committed_to_repository",
+      "structure_preview": {
+        "path": "data/structure-preview/fz-67-2002.json",
+        "git_blob_sha": "f691b9ed56c4dc4f599ad20c78821184d30cdebd",
+        "status": "derived_preview_only_not_coverage_artifact",
+        "note": "Generated from the user-provided export. Source bytes are not archived in the repository; this preview does not advance coverage."
+      }
     },
     {
       "act_id": "tver-code-20-zo-2003",
@@ -44,7 +50,13 @@
       "original_file_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
       "decoded_html_payload_size_bytes": 1303598,
       "decoded_html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
-      "repository_status": "not_committed_to_repository"
+      "repository_status": "not_committed_to_repository",
+      "structure_preview": {
+        "path": "data/structure-preview/tver-code-20-zo-2003.json",
+        "git_blob_sha": "1442ea4c8f92cdf537dfa94cdccd082a5b62e910",
+        "status": "derived_preview_only_not_coverage_artifact",
+        "note": "Generated from the user-provided export. Source bytes are not archived in the repository; this preview does not advance coverage."
+      }
     }
   ]
 }

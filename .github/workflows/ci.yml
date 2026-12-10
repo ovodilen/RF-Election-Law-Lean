@@ -33,11 +33,18 @@ jobs:
     name: Official 67-FZ source capture (HTTPS)
     if: github.ref == 'refs/heads/codex/github-actions-source-capture-2026-12-10' || github.head_ref == 'codex/github-actions-source-capture-2026-12-10'
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Probe official HTTPS endpoint
+        run: >-
+          curl --fail --location --silent --show-error
+          --connect-timeout 8 --max-time 15
+          --output /dev/null --write-out 'HTTP %{http_code}\\n'
+          "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279"
       - name: Capture from the official legal portal over HTTPS
         run: >-
           python tools/capture_official_text.py

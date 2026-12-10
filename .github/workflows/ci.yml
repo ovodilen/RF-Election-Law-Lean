@@ -28,3 +28,27 @@ jobs:
       - run: python -m unittest discover -s tests -p "test_*.py" -v
       - run: python tools/validate_inventory.py
       - run: python tools/validate_coverage.py
+
+  official_source_capture:
+    name: Official 67-FZ source capture (HTTPS)
+    if: github.ref == 'refs/heads/codex/github-actions-source-capture-2026-12-10'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Capture from the official legal portal over HTTPS
+        run: >-
+          python tools/capture_official_text.py
+          "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279"
+          --output sources/federal/fz-67-2002.source
+      - name: Upload source and manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-source-fz-67-2002
+          path: |
+            sources/federal/fz-67-2002.source
+            sources/federal/fz-67-2002.source.manifest.json
+          if-no-files-found: error
+          retention-days: 14

@@ -54,9 +54,15 @@ class CurrentLawInventoryTests(unittest.TestCase):
         for doc in self.data["revision_publications"]:
             self.assertIn(doc["parent_act_id"], ids)
 
-    def test_67fz_and_gas_law_use_official_legal_text_database(self):
-        self.assertEqual(self.acts["fz-67-2002"]["official_portal_locator"]["status"], "direct_locator")
-        self.assertEqual(self.acts["fz-20-2003-gas-vybory"]["official_portal_locator"]["status"], "direct_locator")
+    def test_67fz_candidate_locator_stays_pending_until_identity_is_verified(self):
+        locator = self.acts["fz-67-2002"]["official_portal_locator"]
+        self.assertEqual(locator["url"], "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507")
+        self.assertEqual(locator["status"], "exact_document_locator_pending")
+        self.assertIn("Трудовой кодекс Российской Федерации", locator["note"])
+        self.assertEqual(
+            self.acts["fz-20-2003-gas-vybory"]["official_portal_locator"]["status"],
+            "direct_locator",
+        )
 
     def test_67fz_latest_known_amendment_has_exact_portal_record(self):
         act = self.acts["fz-67-2002"]
@@ -87,14 +93,18 @@ class CurrentLawInventoryTests(unittest.TestCase):
                 "direct_locator",
             )
 
-    def test_only_two_current_laws_still_need_exact_locator(self):
+    def test_three_current_laws_still_need_exact_locator_confirmation(self):
         pending = [
             act["id"] for act in self.data["acts"]
             if act["official_portal_locator"]["status"] == "exact_document_locator_pending"
         ]
         self.assertEqual(
             set(pending),
-            {"tver-referendum-law-26-zo-2007", "tver-local-referendum-law-70-zo-2018"},
+            {
+                "fz-67-2002",
+                "tver-referendum-law-26-zo-2007",
+                "tver-local-referendum-law-70-zo-2018",
+            },
         )
 
     def test_inventory_validator_passes(self):

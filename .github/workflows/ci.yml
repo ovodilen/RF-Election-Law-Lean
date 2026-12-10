@@ -31,7 +31,7 @@ jobs:
 
   official_source_capture:
     name: Official 67-FZ source capture (HTTPS)
-    if: github.ref == 'refs/heads/codex/github-actions-source-capture-2026-12-10'
+    if: github.ref == 'refs/heads/codex/github-actions-source-capture-2026-12-10' || github.head_ref == 'codex/github-actions-source-capture-2026-12-10'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

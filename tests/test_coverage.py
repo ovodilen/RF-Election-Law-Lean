@@ -36,11 +36,14 @@ class CoverageTests(unittest.TestCase):
             },
         )
 
-    def test_no_law_is_claimed_as_archived_or_formalized(self):
-        self.assertTrue(
-            all(record["stage"] in {"locator_pending", "locator_recorded"}
-                for record in self.coverage["acts"])
-        )
+    def test_only_the_two_archived_acts_advance_to_structure_parsed(self):
+        stages = {record["act_id"]: record["stage"] for record in self.coverage["acts"]}
+        self.assertEqual(stages["fz-67-2002"], "structure_parsed")
+        self.assertEqual(stages["tver-code-20-zo-2003"], "structure_parsed")
+        for act_id, stage in stages.items():
+            if act_id not in {"fz-67-2002", "tver-code-20-zo-2003"}:
+                self.assertIn(stage, {"locator_pending", "locator_recorded"})
+            self.assertNotIn(stage, {"norms_formalized", "proofs_checked"})
         self.assertEqual(validate(self.inventory, self.coverage), [])
 
     def test_official_source_urls_reject_nonstandard_and_malformed_ports(self):

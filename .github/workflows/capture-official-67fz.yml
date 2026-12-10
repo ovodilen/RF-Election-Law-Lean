@@ -35,7 +35,7 @@ jobs:
         id: http_capture
         if: steps.https_capture.outcome == 'failure'
         run: >-
-          python tools/capture_official_text.py
+          timeout 15s python tools/capture_official_text.py
           "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279"
           --allow-insecure-http
           --output sources/federal/fz-67-2002.source

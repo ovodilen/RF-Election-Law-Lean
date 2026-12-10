@@ -64,19 +64,36 @@ class UserSourceImportTests(unittest.TestCase):
             "embedded_document": {"last_amendment_listed_in_text": "unused"},
         }
         with self.assertRaisesRegex(ValueError, "size does not match"):
-            validate_user_export(b"not the recorded source", record, {"act_id": "fz-67-2002"})
+            validate_user_export(
+                b"not the recorded source",
+                record,
+                {"act_id": "fz-67-2002"},
+            )
 
-    def test_rejects_payload_that_does_not_match_intake_fingerprint(self):
-        raw = self.make_export("<html><p>not matching</p></html>")
+    def test_rejects_html_payload_that_does_not_match_intake_fingerprint(self):
+        html = (
+            "<html><h3>Тестовый закон</h3>"
+            "<p>Федеральный закон от 12.06.2002 № 67-ФЗ</p>"
+            "<p>Редакция: 26.07.2026 № 261-ФЗ</p>"
+            "<p>Статья 1. Общие положения</p></html>"
+        )
+        raw = self.make_export(html)
         record = {
             "original_file_size_bytes": len(raw),
             "original_file_sha256": hashlib.sha256(raw).hexdigest(),
-            "decoded_html_payload_size_bytes": 5,
+            "decoded_html_payload_size_bytes": 999,
             "decoded_html_payload_sha256": "0" * 64,
-            "embedded_document": {"last_amendment_listed_in_text": "unused"},
+            "embedded_document": {
+                "last_amendment_listed_in_text": "Редакция: 26.07.2026 № 261-ФЗ"
+            },
         }
-        with self.assertRaisesRegex(ValueError, "expected source marker"):
-            validate_user_export(raw, record, {"act_id": "fz-67-2002"})
+        act = {
+            "act_id": "fz-67-2002",
+            "expected_title": "Тестовый закон",
+            "expected_requisites": "Федеральный закон от 12.06.2002 № 67-ФЗ",
+        }
+        with self.assertRaisesRegex(ValueError, "HTML payload size"):
+            validate_user_export(raw, record, act)
 
 
 if __name__ == "__main__":

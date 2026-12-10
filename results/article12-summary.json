@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 12, paragraphs 1-9",
+  "rule_count": 9,
+  "rule_family_counts": {
+    "referendum_question": 9
+  },
+  "rule_kind_counts": {
+    "federal_referendum_question_source": 1,
+    "subject_referendum_competence": 1,
+    "local_referendum_local_significance": 1,
+    "mandatory_referendum_questions": 1,
+    "rights_and_constitutional_guarantees": 1,
+    "legislation_consistency": 1,
+    "question_clarity_and_legal_consequences": 1,
+    "enumerated_prohibited_question_topics": 1,
+    "no_other_question_restrictions": 1
+  },
+  "status_counts": {
+    "provisional_formalization": 9
+  },
+  "lean_declaration_references": 28,
+  "source_document_count": 1,
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "archived_source_file_count": 0,
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "limitations": [
+    "Rules are provisional formalizations, not a legal opinion.",
+    "The supplied source was received over unencrypted HTTP and is not TLS-authenticated.",
+    "The source bytes have not yet been committed to the repository.",
+    "Competence, rights impairment, conflicts, ambiguity, legal consequences and prohibited-topic classification are explicit inputs requiring legal review.",
+    "No rule is inferred for federal referendum content beyond paragraph 1's delegation to a federal constitutional law."
+  ]
+}

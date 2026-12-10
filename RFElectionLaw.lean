@@ -3,3 +3,4 @@ import RFElectionLaw.Scope
 import RFElectionLaw.Coverage
 import RFElectionLaw.RevisionHistory
 import RFElectionLaw.Article11
+import RFElectionLaw.Article11Fallback

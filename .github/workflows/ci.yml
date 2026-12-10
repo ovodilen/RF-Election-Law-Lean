@@ -43,7 +43,7 @@ jobs:
         id: https_capture
         continue-on-error: true
         run: >-
-          python tools/capture_official_text.py
+          timeout 12s python tools/capture_official_text.py
           "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279"
           --output sources/federal/fz-67-2002.source
       - name: Use explicitly unencrypted HTTP fallback

@@ -26,6 +26,18 @@
         "kind": "official_legal_text_database",
         "status": "direct_locator",
         "note": "Ссылка на текст закона в государственном банке правовой информации. В рамках проекта используется только официальный домен pravo.gov.ru."
+      },
+      "latest_known_official_amendment": {
+        "citation": "Федеральный закон от 26.07.2026 № 261-ФЗ",
+        "title": "О внесении изменений в статьи 35 и 38 Федерального закона «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»",
+        "publication_number": "0001202607260020",
+        "publication_date": "2026-07-26",
+        "url": "https://publication.pravo.gov.ru/document/0001202607260020",
+        "changed_provisions": [
+          "статья 35",
+          "статья 38"
+        ],
+        "text_status": "not_archived"
       }
     },
     {
@@ -256,6 +268,16 @@
       "publication_date": "2026-04-09",
       "url": "https://publication.pravo.gov.ru/document/0001202604090023",
       "role": "transition_provision_amendment"
+    },
+    {
+      "id": "federal-67fz-amendment-261fz-2026",
+      "parent_act_id": "fz-67-2002",
+      "citation": "Федеральный закон от 26.07.2026 № 261-ФЗ",
+      "publication_number": "0001202607260020",
+      "publication_date": "2026-07-26",
+      "url": "https://publication.pravo.gov.ru/document/0001202607260020",
+      "role": "latest_known_amendment",
+      "text_status": "not_archived"
     }
   ]
 }

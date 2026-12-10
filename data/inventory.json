@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "inventory_as_of": "2026-12-10",
   "inventory_is_complete": false,
   "completeness_note": "Предварительный перечень. Каталоги ЦИК России и Избирательной комиссии Тверской области должны быть полностью выгружены и сверены; недоступность страницы для автоматического просмотра не трактуется как отсутствие актов.",
@@ -21,6 +21,33 @@
       "checked_on": "2026-12-10",
       "status": "needs_full_harvest",
       "note": "Страница каталога указана пользователем. Автоматический просмотр страницы в ходе начальной инвентаризации завершился ошибкой доступа; список актов не считается выгруженным."
+    },
+    {
+      "id": "tverlib-historical-election-law-index",
+      "jurisdiction": "tver",
+      "url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/index.html",
+      "role": "historical_secondary_index",
+      "checked_on": "2026-12-10",
+      "status": "retrieved_historical_snapshot",
+      "note": "Исторический указатель Тверской областной библиотеки; отображает старые редакции (например, Кодекс по состоянию на 2017 год). Используется только для обнаружения региональных актов, не для подтверждения текущего статуса или полноты."
+    },
+    {
+      "id": "tver-zsto-legislative-initiatives",
+      "jurisdiction": "tver",
+      "url": "https://www.zsto.ru/activity/legislation/legislation-iniciativy/",
+      "role": "official_legislative_bill_register",
+      "checked_on": "2026-12-10",
+      "status": "retrieved",
+      "note": "Официальный реестр проектов законов и решений Законодательного Собрания Тверской области. Проекты не смешиваются с принятыми законами."
+    },
+    {
+      "id": "official-publication-portal",
+      "jurisdiction": "federal",
+      "url": "https://publication.pravo.gov.ru/",
+      "role": "official_publication_search",
+      "checked_on": "2026-12-10",
+      "status": "available_as_publication_source",
+      "note": "Официальное опубликование; точные идентификаторы документов приводятся в записях актов, когда подтверждены."
     }
   ],
   "acts": [
@@ -71,6 +98,38 @@
           "url": "https://prg.kz/document/?doc_id=30429522",
           "authority": "secondary_reference",
           "note": "Используется только для поиска реквизитов и контрольной даты редакции."
+        }
+      ],
+      "revision_events": [
+        {
+          "citation": "Федеральный закон от 15.05.2024 № 99-ФЗ",
+          "adopted_on": "2024-05-15",
+          "metadata_status": "cited_by_official_regional_legislature",
+          "source_url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/"
+        },
+        {
+          "citation": "Федеральный закон от 08.08.2024 № 232-ФЗ",
+          "adopted_on": "2024-08-08",
+          "metadata_status": "cited_by_official_regional_legislature",
+          "source_url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/"
+        },
+        {
+          "citation": "Федеральный закон от 23.05.2025 № 115-ФЗ",
+          "adopted_on": "2025-05-23",
+          "metadata_status": "cited_by_official_regional_legislature",
+          "source_url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/"
+        },
+        {
+          "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
+          "adopted_on": "2026-05-02",
+          "metadata_status": "cited_by_official_regional_legislature",
+          "source_url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/"
+        },
+        {
+          "citation": "Федеральный закон от 26.07.2026 № 261-ФЗ",
+          "adopted_on": "2026-07-26",
+          "metadata_status": "cited_by_official_regional_legislature",
+          "source_url": "https://www.zsto.ru/press-center/news/komitety/26-10-2026-sostoyalos-vtoroe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu/"
         }
       ]
     },
@@ -285,6 +344,274 @@
           "authority": "regional_election_commission_catalog",
           "note": "Подлежит полной выгрузке и сверке."
         }
+      ],
+      "revision_events": [
+        {
+          "citation": "Закон Тверской области от 03.09.2003 № 64-ЗО",
+          "adopted_on": "2003-09-03",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 12.04.2004 № 17-ЗО",
+          "adopted_on": "2004-04-12",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 21.06.2005 № 91-ЗО",
+          "adopted_on": "2005-06-21",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 10.10.2006 № 99-ЗО",
+          "adopted_on": "2006-10-10",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 28.04.2007 № 42-ЗО",
+          "adopted_on": "2007-04-28",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 27.09.2007 № 102-ЗО",
+          "adopted_on": "2007-09-27",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 01.07.2008 № 73-ЗО",
+          "adopted_on": "2008-07-01",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 28.05.2009 № 38-ЗО",
+          "adopted_on": "2009-05-28",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 06.07.2010 № 53-ЗО",
+          "adopted_on": "2010-07-06",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 18.11.2010 № 99-ЗО",
+          "adopted_on": "2010-11-18",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 06.10.2011 № 58-ЗО",
+          "adopted_on": "2011-10-06",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 05.07.2012 № 51-ЗО",
+          "adopted_on": "2012-07-05",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 27.12.2012 № 133-ЗО",
+          "adopted_on": "2012-12-27",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 30.05.2013 № 32-ЗО",
+          "adopted_on": "2013-05-30",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 29.05.2014 № 31-ЗО",
+          "adopted_on": "2014-05-29",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 24.12.2014 № 107-ЗО",
+          "adopted_on": "2014-12-24",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 28.05.2015 № 39-ЗО",
+          "adopted_on": "2015-05-28",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 29.04.2016 № 26-ЗО",
+          "adopted_on": "2016-04-29",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 16.06.2016 № 38-ЗО",
+          "adopted_on": "2016-06-16",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 17.04.2017 № 21-ЗО",
+          "adopted_on": "2017-04-17",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 26.05.2017 № 34-ЗО",
+          "adopted_on": "2017-05-26",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 11.05.2018 № 19-ЗО",
+          "adopted_on": "2018-05-11",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 09.11.2018 № 48-ЗО",
+          "adopted_on": "2018-11-09",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 05.06.2019 № 28-ЗО",
+          "adopted_on": "2019-06-05",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 02.06.2020 № 36-ЗО",
+          "adopted_on": "2020-06-02",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 05.04.2021 № 15-ЗО",
+          "adopted_on": "2021-04-05",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 28.05.2021 № 35-ЗО",
+          "adopted_on": "2021-05-28",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 12.05.2022 № 20-ЗО",
+          "adopted_on": "2022-05-12",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 12.04.2023 № 11-ЗО",
+          "adopted_on": "2023-04-12",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 11.07.2023 № 31-ЗО",
+          "adopted_on": "2023-07-11",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 27.05.2024 № 11-ЗО",
+          "adopted_on": "2024-05-27",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 21.12.2024 № 54-ЗО",
+          "adopted_on": "2024-12-21",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 01.07.2025 № 39-ЗО",
+          "adopted_on": "2025-07-01",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 29.05.2026 № 30-ЗО",
+          "adopted_on": "2026-05-29",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
+          "adopted_on": "2026-06-16",
+          "metadata_status": "cited_in_later_consolidating_amendment",
+          "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+          "note": "Реквизиты приведены в перечне законов, изменявших Кодекс, в тексте Закона № 58-ЗО; точное наименование, публикационный номер и дату вступления в силу следует отдельно подтвердить."
+        },
+        {
+          "citation": "Закон Тверской области от 20.02.2026 № 1-ЗО",
+          "adopted_on": "2026-02-20",
+          "metadata_status": "official_regional_legislature_copy",
+          "source_url": "https://www.zsto.ru/upload/iblock/212/y9wbpcpp59kvc37vj6onlimb414kv60u.pdf",
+          "note": "Удалил отдельное положение статьи 22 Кодекса; уже представлен самостоятельной записью акта."
+        },
+        {
+          "citation": "Закон Тверской области от 23.12.2022 № 91-ЗО",
+          "adopted_on": "2022-12-23",
+          "metadata_status": "regional_parliamentary_report",
+          "source_url": "https://www.zsto.ru/upload/iblock/671/h5chud38ladjt4ooep0x142u5v8n3zqv.pdf",
+          "note": "Упоминается в парламентском обзоре изменений Кодекса за 2022 год; включён для сверки с полным текстом."
+        },
+        {
+          "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО",
+          "adopted_on": "2026-11-09",
+          "metadata_status": "official_publication_reference",
+          "source_url": "https://publication.pravo.gov.ru/document/6900202611100014",
+          "note": "Последняя установленная поправка на дату среза; вступление в силу 10.11.2026."
+        }
       ]
     },
     {
@@ -397,6 +724,461 @@
           "note": "Архивная копия; необходимо установить действующий статус и соотношение с Избирательным кодексом Тверской области."
         }
       ]
+    },
+    {
+      "id": "fz-414-2021",
+      "jurisdiction": "federal",
+      "instrument_type": "federal_law",
+      "citation": "Федеральный закон от 21.12.2021 № 414-ФЗ",
+      "title": "Об общих принципах организации публичной власти в субъектах Российской Федерации",
+      "adopted_on": "2021-12-21",
+      "scope": "core",
+      "coverage_stage": "metadata_checked",
+      "legal_status": "in_force",
+      "current_consolidated_text_verified": false,
+      "relevance": "Статья 22 регулирует избрание высшего должностного лица субъекта РФ гражданами; статья 23 предусматривает вариант избрания законодательным органом субъекта.",
+      "revision_evidence": {
+        "date": "2026-06-26",
+        "source_url": "https://www.consultant.ru/document/cons_doc_LAW_404070/91cb251d38439da27906cda5fbaf33672e81e31e/",
+        "authority": "secondary_reference",
+        "note": "Источник показывает редакцию от 26.06.2026 и предупреждает о подготовленной редакции с изменениями, не вступившими в силу; для контрольного среза требуется разложить каждую поправку по дате действия."
+      },
+      "sources": [
+        {
+          "kind": "official_government_copy",
+          "url": "https://mintrud.gov.ru/docs/2498",
+          "authority": "federal_executive_authority",
+          "note": "Официальная копия закона на сайте федерального органа; используется как текстовый источник."
+        },
+        {
+          "kind": "secondary_reference",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_404070/",
+          "authority": "secondary_reference",
+          "note": "Структура закона и история редакций; статья 22 содержит правила избрания высшего должностного лица субъекта."
+        }
+      ]
+    },
+    {
+      "id": "fz-33-2025",
+      "jurisdiction": "federal",
+      "instrument_type": "federal_law",
+      "citation": "Федеральный закон от 20.03.2025 № 33-ФЗ",
+      "title": "Об общих принципах организации местного самоуправления в единой системе публичной власти",
+      "adopted_on": "2025-03-20",
+      "scope": "core",
+      "coverage_stage": "official_text_located",
+      "legal_status": "in_force_with_delayed_provisions",
+      "effective_from": "2025-06-19",
+      "current_consolidated_text_verified": false,
+      "relevance": "Статья 44 прямо регулирует муниципальные выборы, их назначение и основы избирательных систем.",
+      "revision_evidence": {
+        "date": "2026-04-09",
+        "source_url": "https://www.consultant.ru/document/cons_doc_LAW_501319/",
+        "authority": "secondary_reference",
+        "note": "Редакция учитывает Федеральный закон № 85-ФЗ от 09.04.2026; отдельные положения 33-ФЗ имеют отложенный срок вступления в силу."
+      },
+      "sources": [
+        {
+          "kind": "official_publication_portal",
+          "url": "https://publication.pravo.gov.ru/document/0001202503200023",
+          "authority": "official_publication_portal",
+          "note": "Официальное опубликование от 20.03.2025, номер 0001202503200023."
+        },
+        {
+          "kind": "secondary_reference",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_501319/",
+          "authority": "secondary_reference",
+          "note": "Статья 44 — муниципальные выборы; статьи 91 и 94 — переходные положения и вступление в силу."
+        }
+      ]
+    },
+    {
+      "id": "fz-85-2026",
+      "jurisdiction": "federal",
+      "instrument_type": "federal_amendment_law",
+      "citation": "Федеральный закон от 09.04.2026 № 85-ФЗ",
+      "title": "Об организации контрольно-надзорной деятельности в отношении органов местного самоуправления и должностных лиц местного самоуправления и о внесении изменений в Федеральный закон «Об общих принципах организации местного самоуправления в единой системе публичной власти»",
+      "adopted_on": "2026-04-09",
+      "scope": "amendment",
+      "coverage_stage": "official_text_located",
+      "legal_status": "enacted_with_delayed_effect",
+      "effective_from": "2026-04-09",
+      "amends": [
+        "fz-33-2025",
+        "fz-131-2003"
+      ],
+      "current_consolidated_text_verified": false,
+      "relevance": "Продлил до 01.01.2028 переходный период применения ряда положений 131-ФЗ и отложенное вступление отдельных положений 33-ФЗ.",
+      "sources": [
+        {
+          "kind": "official_publication_portal",
+          "url": "https://publication.pravo.gov.ru/document/0001202604090023",
+          "authority": "official_publication_portal",
+          "note": "Официальное опубликование от 09.04.2026, номер 0001202604090023."
+        },
+        {
+          "kind": "secondary_reference",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_531294/",
+          "authority": "secondary_reference",
+          "note": "Текст и переходные положения закона."
+        }
+      ]
+    },
+    {
+      "id": "fz-131-2003",
+      "jurisdiction": "federal",
+      "instrument_type": "federal_law",
+      "citation": "Федеральный закон от 06.10.2003 № 131-ФЗ",
+      "title": "Об общих принципах организации местного самоуправления в Российской Федерации",
+      "adopted_on": "2003-10-06",
+      "scope": "supporting",
+      "coverage_stage": "metadata_checked",
+      "legal_status": "transitional_application",
+      "current_consolidated_text_verified": false,
+      "relevance": "Включён не как безусловно действующий целиком закон: статья 91 Федерального закона № 33-ФЗ (с учётом № 85-ФЗ) сохраняет применение статей 14–18 131-ФЗ до 01.01.2028. Применимость иных положений должна проверяться отдельно.",
+      "revision_evidence": {
+        "date": "2026-04-09",
+        "source_url": "https://www.consultant.ru/document/cons_doc_LAW_501319/b8394f4cd60580ecc9e5ad6e55f730c65215b313/",
+        "authority": "secondary_reference",
+        "note": "Статья 91 закона № 33-ФЗ в редакции закона № 85-ФЗ прямо указывает переходное применение статей 14–18 131-ФЗ до 01.01.2028."
+      },
+      "sources": [
+        {
+          "kind": "secondary_reference",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_501319/b8394f4cd60580ecc9e5ad6e55f730c65215b313/",
+          "authority": "secondary_reference",
+          "note": "Статья 91 закона № 33-ФЗ подтверждает ограниченное переходное применение статей 14–18 131-ФЗ."
+        }
+      ]
+    },
+    {
+      "id": "law-2124-1-1991",
+      "jurisdiction": "federal",
+      "instrument_type": "federal_law",
+      "citation": "Закон Российской Федерации от 27.12.1991 № 2124-1",
+      "title": "О средствах массовой информации",
+      "adopted_on": "1991-12-27",
+      "scope": "supporting",
+      "coverage_stage": "metadata_checked",
+      "legal_status": "in_force",
+      "current_consolidated_text_verified": false,
+      "relevance": "Смежный акт для правил информирования и агитации в СМИ; конкретные положения отбираются по нормативным ссылкам из избирательных актов.",
+      "revision_evidence": {
+        "date": "2026-06-26",
+        "source_url": "https://www.consultant.ru/document/cons_doc_LAW_1511/",
+        "authority": "secondary_reference",
+        "note": "Справочная система показывает редакцию от 26.06.2026."
+      },
+      "sources": [
+        {
+          "kind": "secondary_reference",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_1511/",
+          "authority": "secondary_reference",
+          "note": "Текст и история редакций закона о СМИ."
+        }
+      ]
+    },
+    {
+      "id": "fz-149-2006",
+      "jurisdiction": "federal",
+      "instrument_type": "federal_law",
+      "citation": "Федеральный закон от 27.07.2006 № 149-ФЗ",
+      "title": "Об информации, информационных технологиях и о защите информации",
+      "adopted_on": "2006-07-27",
+      "scope": "supporting",
+      "coverage_stage": "metadata_checked",
+      "legal_status": "in_force",
+      "current_consolidated_text_verified": false,
+      "relevance": "Смежный акт для информационных систем, электронного размещения и обработки информации. Включение не означает автоматическую формализацию всего закона.",
+      "revision_evidence": {
+        "date": "2026-06-26",
+        "source_url": "https://www.consultant.ru/document/cons_doc_LAW_61798/",
+        "authority": "secondary_reference",
+        "note": "Источник показывает редакцию от 26.06.2026 с изменениями, вступающими в силу 01.09.2026."
+      },
+      "sources": [
+        {
+          "kind": "official_government_copy",
+          "url": "https://rosstat.gov.ru/storage/mediabank/%D0%A4%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%20%D0%BE%D1%82%2027.07.2006%20%E2%84%96149-%D0%A4%D0%97.html",
+          "authority": "federal_government_site",
+          "note": "Официальная копия текста на сайте Росстата; редакция требует проверки по официальным поправкам."
+        },
+        {
+          "kind": "secondary_reference",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_61798/",
+          "authority": "secondary_reference",
+          "note": "История редакций и структура закона."
+        }
+      ]
+    },
+    {
+      "id": "fz-138-1996",
+      "jurisdiction": "federal",
+      "instrument_type": "federal_law",
+      "citation": "Федеральный закон от 26.11.1996 № 138-ФЗ",
+      "title": "Об обеспечении конституционных прав граждан Российской Федерации избирать и быть избранными в органы местного самоуправления",
+      "adopted_on": "1996-11-26",
+      "scope": "review_required",
+      "coverage_stage": "discovered",
+      "legal_status": "status_requires_review",
+      "current_consolidated_text_verified": false,
+      "relevance": "Обнаружен в историческом указателе избирательного законодательства. Его современная применимость и соотношение с 67-ФЗ и последующим регулированием муниципальных выборов требуют отдельного юридического анализа.",
+      "sources": [
+        {
+          "kind": "historical_secondary_index",
+          "url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/index.html",
+          "authority": "regional_library_historical_index",
+          "note": "Содержится в историческом федеральном перечне на странице библиотеки; этот источник не подтверждает действие закона в 2026 году."
+        }
+      ]
+    },
+    {
+      "id": "tver-charter-1996",
+      "jurisdiction": "tver",
+      "instrument_type": "regional_charter",
+      "citation": "Устав Тверской области (принят 05.11.1996)",
+      "title": "Устав Тверской области",
+      "adopted_on": "1996-11-05",
+      "scope": "core",
+      "coverage_stage": "metadata_checked",
+      "legal_status": "in_force",
+      "current_consolidated_text_verified": false,
+      "relevance": "Основной региональный учредительный акт; содержит нормы о губернаторе, Законодательном Собрании и региональном публичном устройстве, значимые для выборов.",
+      "revision_evidence": {
+        "date": "2026-03-03",
+        "source_url": "https://base.garant.ru/16301000/",
+        "authority": "secondary_reference",
+        "note": "Справочник указывает изменение Устава Законом Тверской области от 03.03.2026 № 2-ЗО, вступившее в силу 04.03.2026."
+      },
+      "sources": [
+        {
+          "kind": "secondary_reference",
+          "url": "https://base.garant.ru/16301000/",
+          "authority": "secondary_reference",
+          "note": "Текст Устава и история изменений."
+        },
+        {
+          "kind": "regional_government_copy",
+          "url": "https://www.tver-gov.ru/doc/77345",
+          "authority": "regional_government_reference",
+          "note": "Региональная копия с положениями об избрании Губернатора; требуется сверка с официальной редакцией."
+        }
+      ]
+    },
+    {
+      "id": "tver-referendum-law-26-zo-2007",
+      "jurisdiction": "tver",
+      "instrument_type": "regional_law",
+      "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО",
+      "title": "О референдуме Тверской области",
+      "adopted_on": "2007-04-12",
+      "scope": "core",
+      "coverage_stage": "metadata_checked",
+      "legal_status": "in_force_revision_pending",
+      "current_consolidated_text_verified": false,
+      "relevance": "Самостоятельный закон о референдуме субъекта РФ. Не смешивать с Законом Тверской области № 2 от 22.09.1994 о местных референдумах и с одноимённым номером закона № 26-ЗО от 13.07.2022, который является поправкой к настоящему акту.",
+      "revision_events": [
+        {
+          "citation": "Закон Тверской области от 07.11.2014 № 77-ЗО",
+          "adopted_on": "2014-11-07",
+          "metadata_status": "secondary_source_history",
+          "source_url": "https://www.zsto.ru/upload/iblock/367/2f430q7cmhxx9e2072vsb4jjpwvp0b1u.pdf"
+        },
+        {
+          "citation": "Закон Тверской области от 02.06.2015 № 40-ЗО",
+          "adopted_on": "2015-06-02",
+          "metadata_status": "secondary_reference",
+          "source_url": "https://base.garant.ru/16394612/"
+        },
+        {
+          "citation": "Закон Тверской области от 18.07.2017 № 43-ЗО",
+          "adopted_on": "2017-07-18",
+          "metadata_status": "secondary_reference",
+          "source_url": "https://base.garant.ru/16394612/"
+        },
+        {
+          "citation": "Закон Тверской области от 06.11.2019 № 65-ЗО",
+          "adopted_on": "2019-11-06",
+          "metadata_status": "secondary_reference",
+          "source_url": "https://base.garant.ru/16394612/"
+        },
+        {
+          "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
+          "adopted_on": "2021-06-25",
+          "metadata_status": "secondary_reference",
+          "source_url": "https://base.garant.ru/16394612/"
+        },
+        {
+          "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+          "adopted_on": "2022-07-13",
+          "metadata_status": "official_publication_reference",
+          "source_url": "https://base.garant.ru/404989323/"
+        },
+        {
+          "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+          "adopted_on": "2023-12-25",
+          "metadata_status": "official_publication_reference",
+          "source_url": "https://base.garant.ru/408284405/"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "secondary_reference",
+          "url": "https://base.garant.ru/16394612/",
+          "authority": "secondary_reference",
+          "note": "Базовый текст закона и история изменений; требует сверки с официальными публикациями."
+        },
+        {
+          "kind": "historical_secondary_index",
+          "url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/index.html",
+          "authority": "regional_library_historical_index",
+          "note": "В историческом перечне указан отдельной строкой как закон о референдуме Тверской области."
+        }
+      ]
+    },
+    {
+      "id": "tver-83-zo-2023",
+      "jurisdiction": "tver",
+      "instrument_type": "regional_amendment_law",
+      "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+      "title": "О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+      "adopted_on": "2023-12-25",
+      "effective_from": "2023-12-26",
+      "scope": "amendment",
+      "coverage_stage": "official_text_located",
+      "legal_status": "enacted",
+      "amends": [
+        "tver-referendum-law-26-zo-2007"
+      ],
+      "current_consolidated_text_verified": false,
+      "sources": [
+        {
+          "kind": "official_publication_reference",
+          "url": "https://publication.pravo.gov.ru/document/6900202312260001",
+          "authority": "official_publication_portal",
+          "note": "Номер официального опубликования 6900202312260001 от 26.12.2023."
+        },
+        {
+          "kind": "secondary_reference",
+          "url": "https://base.garant.ru/408284405/",
+          "authority": "secondary_reference",
+          "note": "Реквизиты, дата вступления в силу и связь с базовым законом."
+        }
+      ]
+    },
+    {
+      "id": "tver-26-zo-2022-referendum-amendment",
+      "jurisdiction": "tver",
+      "instrument_type": "regional_amendment_law",
+      "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+      "title": "О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+      "adopted_on": "2022-07-13",
+      "effective_from": "2022-07-13",
+      "scope": "amendment",
+      "coverage_stage": "metadata_checked",
+      "legal_status": "enacted",
+      "amends": [
+        "tver-referendum-law-26-zo-2007"
+      ],
+      "current_consolidated_text_verified": false,
+      "sources": [
+        {
+          "kind": "official_publication_reference",
+          "url": "https://publication.pravo.gov.ru/document/6900202207130015",
+          "authority": "official_publication_portal",
+          "note": "Номер официального опубликования 6900202207130015 от 13.07.2022; ссылка требует проверки доступности самого документа."
+        },
+        {
+          "kind": "secondary_reference",
+          "url": "https://base.garant.ru/404989323/",
+          "authority": "secondary_reference",
+          "note": "Реквизиты закона и его предмет."
+        }
+      ]
+    },
+    {
+      "id": "tver-93-zo-2014-municipal-election",
+      "jurisdiction": "tver",
+      "instrument_type": "regional_law",
+      "citation": "Закон Тверской области от 27.11.2014 № 93-ЗО",
+      "title": "Об отдельных вопросах формирования представительных органов муниципальных районов Тверской области и избрания глав муниципальных образований Тверской области",
+      "adopted_on": "2014-11-27",
+      "scope": "review_required",
+      "coverage_stage": "metadata_checked",
+      "legal_status": "status_requires_review",
+      "current_consolidated_text_verified": false,
+      "relevance": "Регулировал отдельные модели формирования представительных органов и избрания глав муниципальных образований. После принятия 33-ФЗ требуется проверить остаточную применимость и региональные изменения.",
+      "sources": [
+        {
+          "kind": "secondary_reference",
+          "url": "https://base.garant.ru/16320793/",
+          "authority": "secondary_reference",
+          "note": "Текст, предмет регулирования и список изменений по состоянию на доступной странице."
+        },
+        {
+          "kind": "regional_government_reference",
+          "url": "https://tver-gov.ru/doc/41950",
+          "authority": "regional_government_reference",
+          "note": "Региональная копия с положениями о муниципальных выборах и сроках полномочий."
+        }
+      ]
     }
-  ]
+  ],
+  "legal_scope_rules": [
+    {
+      "id": "fz-67-2002-art-11-elections",
+      "source_act_id": "fz-67-2002",
+      "provision": "статья 11, пункт 1",
+      "subject": "законодательство Российской Федерации о выборах",
+      "source_classes": [
+        "constitution",
+        "federal_law",
+        "regional_constitution_or_charter",
+        "regional_law",
+        "other_election_normative_act"
+      ],
+      "source_url": "https://www.consultant.ru/document/cons_doc_LAW_37119/ba215d41c41dbe61ad32c8b6ec395afea59b7bdf/",
+      "authority": "secondary_reference",
+      "note": "Статья 11 перечисляет Конституцию РФ, 67-ФЗ, иные федеральные законы, конституции/уставы и законы субъектов РФ и иные нормативные правовые акты о выборах. Это правовая отправная точка для расширения корпуса, но не закрытый список документов."
+    },
+    {
+      "id": "fz-67-2002-art-11-referenda",
+      "source_act_id": "fz-67-2002",
+      "provision": "статья 11, пункт 2",
+      "subject": "законодательство Российской Федерации о референдумах",
+      "source_classes": [
+        "constitution",
+        "federal_constitutional_law",
+        "federal_law",
+        "regional_constitution_or_charter",
+        "regional_law",
+        "other_referendum_normative_act"
+      ],
+      "source_url": "https://www.consultant.ru/document/cons_doc_LAW_37119/ba215d41c41dbe61ad32c8b6ec395afea59b7bdf/",
+      "authority": "secondary_reference",
+      "note": "Помимо федеральных законов и региональных актов пункт 2 отдельно включает ФКЗ «О референдуме Российской Федерации»."
+    }
+  ],
+  "temporal_rules": [
+    {
+      "id": "local-government-transition-33fz-131fz",
+      "source_act_ids": [
+        "fz-33-2025",
+        "fz-85-2026",
+        "fz-131-2003"
+      ],
+      "governing_provisions": [
+        "Федеральный закон № 33-ФЗ, статья 91",
+        "Федеральный закон № 33-ФЗ, статья 94",
+        "Федеральный закон № 85-ФЗ"
+      ],
+      "effective_from": "2025-06-19",
+      "transition_until": "2028-01-01",
+      "rule": "До 01.01.2028 органы местного самоуправления осуществляют полномочия в соответствии со статьями 14–18 Федерального закона № 131-ФЗ; статьи 32, 37, 39 и часть 23 статьи 89 Федерального закона № 33-ФЗ вступают в силу 01.01.2028.",
+      "verification_status": "secondary_reference_checked",
+      "source_url": "https://www.consultant.ru/document/cons_doc_LAW_501319/b8394f4cd60580ecc9e5ad6e55f730c65215b313/",
+      "note": "Нельзя моделировать 131-ФЗ как полностью прекративший действие с 19.06.2025 или 01.01.2027. Нужна поэлементная проверка положений и переходных норм."
+    }
+  ],
+  "inventory_note": "Инвентарь расширен через системное основание статьи 11 67-ФЗ, исторический указатель Тверской областной библиотеки, официальный реестр законопроектов Заксобрания Тверской области и доступные истории редакций. Каталоги ЦИК и Избирательной комиссии Тверской области по-прежнему не выгружены полностью; полнота не заявляется."
 }

@@ -1,0 +1,42 @@
+name: Capture official 67-FZ source
+
+on:
+  push:
+    branches:
+      - codex/github-actions-source-capture-2026-12-10
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Fetch 67-FZ from official portal
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Capture over HTTPS only
+        run: >-
+          python tools/capture_official_text.py
+          "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279"
+          --output sources/federal/fz-67-2002.source
+
+      - name: Show capture manifest
+        run: cat sources/federal/fz-67-2002.source.manifest.json
+
+      - name: Upload source as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-source-fz-67-2002
+          path: |
+            sources/federal/fz-67-2002.source
+            sources/federal/fz-67-2002.source.manifest.json
+          if-no-files-found: error
+          retention-days: 14

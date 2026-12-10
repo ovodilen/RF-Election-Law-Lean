@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "received_on": "2026-12-10",
+  "purpose": "Record user-provided exports and their byte-level fingerprints. These records are intake evidence, not repository text archives.",
+  "transport_policy": "Both reported download URLs use HTTP. The host is the official pravo.gov.ru domain, but the transfer was unencrypted and the server was not authenticated by TLS. SHA-256 values identify the supplied bytes only; they do not prove server origin.",
+  "records": [
+    {
+      "act_id": "fz-67-2002",
+      "provided_filename": "ФЗ-67-ФЗ-12_06_2002.rtf",
+      "reported_download_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all",
+      "retrieval_transport": "http",
+      "transport_security": "unencrypted_http",
+      "server_authentication": "not_authenticated_by_tls",
+      "outer_container": "MIME multipart/related (single-file web archive)",
+      "embedded_document": {
+        "content_type": "text/html",
+        "charset": "windows-1251",
+        "document_heading": "Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации",
+        "document_requisites": "Федеральный закон от 12.06.2002 № 67-ФЗ",
+        "last_amendment_listed_in_text": "Федеральный закон от 26.07.2026 № 261-ФЗ"
+      },
+      "original_file_size_bytes": 1147641,
+      "original_file_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+      "decoded_html_payload_size_bytes": 1136953,
+      "decoded_html_payload_sha256": "eef2c087b38d34a2c924053ebb91f17d010d88a24145c5881cd1a8376b5197f6",
+      "repository_status": "not_committed_to_repository"
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "provided_filename": "З-20-ЗО-07_04_2003.rtf",
+      "reported_download_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=117032849&page=all",
+      "retrieval_transport": "http",
+      "transport_security": "unencrypted_http",
+      "server_authentication": "not_authenticated_by_tls",
+      "outer_container": "MIME multipart/related (single-file web archive)",
+      "embedded_document": {
+        "content_type": "text/html",
+        "charset": "windows-1251",
+        "document_heading": "Избирательный кодекс Тверской области",
+        "document_requisites": "Закон Тверской области от 07.04.2003 № 20-ЗО",
+        "last_amendment_listed_in_text": "Закон Тверской области от 09.11.2026 № 58-ЗО"
+      },
+      "original_file_size_bytes": 1316092,
+      "original_file_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+      "decoded_html_payload_size_bytes": 1303598,
+      "decoded_html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
+      "repository_status": "not_committed_to_repository"
+    }
+  ]
+}

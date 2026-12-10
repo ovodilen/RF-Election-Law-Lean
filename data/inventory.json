@@ -1,48 +1,15 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "inventory_as_of": "2026-12-10",
+  "scope": "current_electoral_laws_only",
+  "source_policy": "Only official texts and publication records on pravo.gov.ru / publication.pravo.gov.ru are allowed. No secondary legal databases, library copies, CIK/region catalogs, or non-portal sources are stored as legal text sources.",
   "inventory_is_complete": false,
-  "completeness_note": "Предварительный перечень. Каталоги ЦИК России и Избирательной комиссии Тверской области должны быть полностью выгружены и сверены; недоступность страницы для автоматического просмотра не трактуется как отсутствие актов.",
-  "catalogs": [
-    {
-      "id": "cikrf-federal-law-catalog",
-      "jurisdiction": "federal",
-      "url": "https://cikrf.ru/law/",
-      "role": "discovery_catalog",
-      "checked_on": "2026-12-10",
-      "status": "needs_full_harvest",
-      "note": "Страница каталога указана пользователем. Автоматический просмотр страницы в ходе начальной инвентаризации завершился ошибкой доступа; список актов не считается выгруженным."
-    },
-    {
-      "id": "tver-ik-regional-law-catalog",
-      "jurisdiction": "tver",
-      "url": "https://tver.izbirkom.ru/zakonodatelstvo-o-vyborakh-i-referendumakh/regionalnoe-zakonodatelstvo-na-portale-pravo-gov-ru/",
-      "role": "discovery_catalog",
-      "checked_on": "2026-12-10",
-      "status": "needs_full_harvest",
-      "note": "Страница каталога указана пользователем. Автоматический просмотр страницы в ходе начальной инвентаризации завершился ошибкой доступа; список актов не считается выгруженным."
-    }
+  "completeness_note": "Реестр очищен от исторических, утративших силу, законопроектов и смежных актов общего характера. Точный портал-локатор и актуальный текст ещё не зафиксированы для части действующих законов; до этого такие записи отмечены exact_document_locator_pending. Полнота федерального и тверского корпусов не заявляется.",
+  "portal_hosts": [
+    "pravo.gov.ru",
+    "publication.pravo.gov.ru"
   ],
   "acts": [
-    {
-      "id": "constitution-rf",
-      "jurisdiction": "federal",
-      "instrument_type": "constitution",
-      "citation": "Конституция Российской Федерации",
-      "title": "Конституция Российской Федерации",
-      "adopted_on": "1993-12-12",
-      "scope": "core",
-      "coverage_stage": "metadata_checked",
-      "current_consolidated_text_verified": false,
-      "sources": [
-        {
-          "kind": "official_publisher_copy",
-          "url": "https://minjust.gov.ru/ru/documents/8011/",
-          "authority": "official_publisher",
-          "note": "Страница Минюста содержит текст Конституции; принятие 12.12.1993 и изменения, одобренные 01.07.2020, указаны на странице."
-        }
-      ]
-    },
     {
       "id": "fz-67-2002",
       "jurisdiction": "federal",
@@ -50,29 +17,16 @@
       "citation": "Федеральный закон от 12.06.2002 № 67-ФЗ",
       "title": "Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации",
       "adopted_on": "2002-06-12",
+      "current_status": "in_force",
       "scope": "core",
-      "coverage_stage": "discovered",
-      "current_consolidated_text_verified": false,
-      "revision_evidence": {
-        "date": "2026-07-26",
-        "source_url": "https://www.kontur-extern.ru/info/normativ/document/1/507356-federalnyy-zakon-ot-12-06-2002-n-67-fz?rangeId=6715671",
-        "authority": "secondary_reference",
-        "note": "Вторичный справочный источник показывает редакцию от 26.07.2026; официальная контрольная редакция ещё должна быть получена."
-      },
-      "sources": [
-        {
-          "kind": "discovery_catalog",
-          "url": "https://cikrf.ru/law/",
-          "authority": "official_election_commission_catalog",
-          "note": "Каталог для сверки включения акта."
-        },
-        {
-          "kind": "secondary_reference",
-          "url": "https://prg.kz/document/?doc_id=30429522",
-          "authority": "secondary_reference",
-          "note": "Используется только для поиска реквизитов и контрольной даты редакции."
-        }
-      ]
+      "relevant_scope": "Общие гарантии избирательных прав и права на участие в референдуме.",
+      "current_edition_as_of": "2026-07-26",
+      "official_portal_locator": {
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Ссылка на текст закона в государственном банке правовой информации. В рамках проекта используется только официальный домен pravo.gov.ru."
+      }
     },
     {
       "id": "fz-19-2003",
@@ -81,29 +35,15 @@
       "citation": "Федеральный закон от 10.01.2003 № 19-ФЗ",
       "title": "О выборах Президента Российской Федерации",
       "adopted_on": "2003-01-10",
+      "current_status": "in_force",
       "scope": "core",
-      "coverage_stage": "metadata_checked",
-      "current_consolidated_text_verified": false,
-      "revision_evidence": {
-        "date": "2024-08-08",
-        "source_url": "https://www.consultant.ru/document/cons_doc_LAW_40445/",
-        "authority": "secondary_reference",
-        "note": "Открытый справочный источник показывает редакцию от 08.08.2024; отсутствие более поздних изменений пока не подтверждено официальным источником."
-      },
-      "sources": [
-        {
-          "kind": "official_publisher_copy",
-          "url": "https://www.minjust.gov.ru/ru/documents/7631/",
-          "authority": "official_publisher",
-          "note": "Страница Минюста с текстовой версией закона; это не подтверждение самой последней консолидированной редакции."
-        },
-        {
-          "kind": "secondary_reference",
-          "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/",
-          "authority": "secondary_reference",
-          "note": "Структура и история редакций для сверки."
-        }
-      ]
+      "relevant_scope": "Федеральная процедура выборов Президента Российской Федерации.",
+      "official_portal_locator": {
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102079674",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст закона в государственном банке правовой информации."
+      }
     },
     {
       "id": "fz-20-2014-gd",
@@ -112,60 +52,16 @@
       "citation": "Федеральный закон от 22.02.2014 № 20-ФЗ",
       "title": "О выборах депутатов Государственной Думы Федерального Собрания Российской Федерации",
       "adopted_on": "2014-02-22",
+      "current_status": "in_force",
       "scope": "core",
-      "coverage_stage": "metadata_checked",
-      "current_consolidated_text_verified": false,
-      "revision_evidence": {
-        "date": "2026-05-02",
-        "source_url": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
-        "authority": "secondary_reference",
-        "note": "Справочный источник показывает редакцию от 02.05.2026; требуется контроль по официально опубликованным законам об изменениях."
-      },
-      "sources": [
-        {
-          "kind": "official_publisher_copy",
-          "url": "https://www.minjust.gov.ru/ru/documents/7625/",
-          "authority": "official_publisher",
-          "note": "Страница Минюста с текстовой версией исходного закона."
-        },
-        {
-          "kind": "secondary_reference",
-          "url": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
-          "authority": "secondary_reference",
-          "note": "Структура и контроль редакции."
-        }
-      ]
-    },
-    {
-      "id": "fz-20-2003-gas-vybory",
-      "jurisdiction": "federal",
-      "instrument_type": "federal_law",
-      "citation": "Федеральный закон от 10.01.2003 № 20-ФЗ",
-      "title": "О Государственной автоматизированной системе Российской Федерации «Выборы»",
-      "adopted_on": "2003-01-10",
-      "scope": "supporting",
-      "coverage_stage": "discovered",
-      "current_consolidated_text_verified": false,
-      "revision_evidence": {
-        "date": "2025-05-23",
-        "source_url": "https://base.garant.ru/185412/",
-        "authority": "secondary_reference",
-        "note": "Вторичный справочник перечисляет изменения, включая Федеральный закон от 23.05.2025 № 115-ФЗ."
-      },
-      "sources": [
-        {
-          "kind": "discovery_catalog",
-          "url": "https://cikrf.ru/law/",
-          "authority": "official_election_commission_catalog",
-          "note": "Подлежит сверке с полным каталогом ЦИК."
-        },
-        {
-          "kind": "secondary_reference",
-          "url": "https://base.garant.ru/185412/",
-          "authority": "secondary_reference",
-          "note": "Используется для идентификации закона и истории изменений."
-        }
-      ]
+      "relevant_scope": "Федеральная процедура выборов депутатов Государственной Думы.",
+      "current_edition_as_of": "2026-05-02",
+      "official_portal_locator": {
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102171479",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст закона в государственном банке правовой информации."
+      }
     },
     {
       "id": "fkz-5-2004-referendum",
@@ -174,86 +70,77 @@
       "citation": "Федеральный конституционный закон от 28.06.2004 № 5-ФКЗ",
       "title": "О референдуме Российской Федерации",
       "adopted_on": "2004-06-28",
+      "current_status": "in_force",
       "scope": "core",
-      "coverage_stage": "metadata_checked",
-      "current_consolidated_text_verified": false,
-      "revision_evidence": {
-        "date": "2021-12-30",
-        "source_url": "https://www.consultant.ru/document/cons_doc_LAW_48221/",
-        "authority": "secondary_reference",
-        "note": "Справочный источник показывает редакцию от 30.12.2021; актуальность на 10.12.2026 требует отдельной проверки."
-      },
-      "sources": [
-        {
-          "kind": "discovery_catalog",
-          "url": "https://cikrf.ru/law/",
-          "authority": "official_election_commission_catalog",
-          "note": "Подлежит сверке с полным каталогом ЦИК."
-        },
-        {
-          "kind": "secondary_reference",
-          "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/",
-          "authority": "secondary_reference",
-          "note": "Структура документа и история изменений."
-        }
-      ]
+      "relevant_scope": "Федеральная процедура проведения референдума Российской Федерации.",
+      "official_portal_locator": {
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст ФКЗ в государственном банке правовой информации."
+      }
     },
     {
-      "id": "fz-95-2001-political-parties",
+      "id": "fz-20-2003-gas-vybory",
       "jurisdiction": "federal",
       "instrument_type": "federal_law",
-      "citation": "Федеральный закон от 11.07.2001 № 95-ФЗ",
-      "title": "О политических партиях",
-      "adopted_on": "2001-07-11",
-      "scope": "supporting",
-      "coverage_stage": "discovered",
-      "current_consolidated_text_verified": false,
-      "sources": [
-        {
-          "kind": "discovery_catalog",
-          "url": "https://cikrf.ru/law/",
-          "authority": "official_election_commission_catalog",
-          "note": "Включён как смежный акт о правовом статусе политических партий; конкретные положения, влияющие на избирательные процедуры, предстоит выделить."
-        }
-      ]
+      "citation": "Федеральный закон от 10.01.2003 № 20-ФЗ",
+      "title": "О Государственной автоматизированной системе Российской Федерации «Выборы»",
+      "adopted_on": "2003-01-10",
+      "current_status": "in_force",
+      "scope": "core",
+      "relevant_scope": "Правовая основа использования, эксплуатации и развития ГАС «Выборы» при подготовке и проведении выборов и референдумов.",
+      "current_edition_as_of": "2025-05-23",
+      "official_portal_locator": {
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=9&nd=102079678&intelsearch=",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Ссылка на текст закона в государственном банке правовой информации."
+      }
     },
     {
-      "id": "koap-195-fz-2001",
+      "id": "fz-414-2021",
       "jurisdiction": "federal",
-      "instrument_type": "code",
-      "citation": "Кодекс Российской Федерации об административных правонарушениях от 30.12.2001 № 195-ФЗ",
-      "title": "Кодекс Российской Федерации об административных правонарушениях",
-      "adopted_on": "2001-12-30",
-      "scope": "supporting",
-      "coverage_stage": "discovered",
-      "current_consolidated_text_verified": false,
-      "sources": [
-        {
-          "kind": "discovery_catalog",
-          "url": "https://cikrf.ru/law/",
-          "authority": "official_election_commission_catalog",
-          "note": "Включён в предварительную смежную область для норм об административной ответственности за нарушения избирательных прав; точные статьи и применимость будут проверены."
-        }
-      ]
+      "instrument_type": "federal_law",
+      "citation": "Федеральный закон от 21.12.2021 № 414-ФЗ",
+      "title": "Об общих принципах организации публичной власти в субъектах Российской Федерации",
+      "adopted_on": "2021-12-21",
+      "current_status": "in_force",
+      "scope": "provisions_only",
+      "relevant_provisions": [
+        "статья 22",
+        "статья 23"
+      ],
+      "relevant_scope": "Включаются только нормы об избрании высшего должностного лица субъекта РФ и связанных с этим вариантах формирования органа публичной власти.",
+      "official_portal_locator": {
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=1&nd=602663034&intelsearch=",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст закона; в Lean формализуются только применимые к выборам статьи 22 и 23."
+      }
     },
     {
-      "id": "uk-63-fz-1996",
+      "id": "fz-33-2025",
       "jurisdiction": "federal",
-      "instrument_type": "code",
-      "citation": "Уголовный кодекс Российской Федерации от 13.06.1996 № 63-ФЗ",
-      "title": "Уголовный кодекс Российской Федерации",
-      "adopted_on": "1996-06-13",
-      "scope": "supporting",
-      "coverage_stage": "discovered",
-      "current_consolidated_text_verified": false,
-      "sources": [
-        {
-          "kind": "discovery_catalog",
-          "url": "https://cikrf.ru/law/",
-          "authority": "official_election_commission_catalog",
-          "note": "Включён в предварительную смежную область для преступлений против избирательных прав; точные статьи и применимость будут проверены."
-        }
-      ]
+      "instrument_type": "federal_law",
+      "citation": "Федеральный закон от 20.03.2025 № 33-ФЗ",
+      "title": "Об общих принципах организации местного самоуправления в единой системе публичной власти",
+      "adopted_on": "2025-03-20",
+      "current_status": "in_force_with_delayed_provisions",
+      "effective_from": "2025-06-19",
+      "scope": "provisions_only",
+      "relevant_provisions": [
+        "статья 44",
+        "статьи 91 и 94 в части переходного регулирования"
+      ],
+      "relevant_scope": "Включаются только положения о муниципальных выборах и непосредственно применимые переходные правила.",
+      "official_portal_locator": {
+        "url": "https://publication.pravo.gov.ru/document/0001202503200023",
+        "kind": "official_publication",
+        "publication_number": "0001202503200023",
+        "publication_date": "2025-03-20",
+        "status": "direct_locator"
+      }
     },
     {
       "id": "tver-code-20-zo-2003",
@@ -262,141 +149,113 @@
       "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО",
       "title": "Избирательный кодекс Тверской области",
       "adopted_on": "2003-04-07",
+      "current_status": "in_force",
       "scope": "core",
-      "coverage_stage": "metadata_checked",
-      "current_consolidated_text_verified": false,
-      "last_confirmed_amendment": {
+      "current_edition_as_of": "2026-11-10",
+      "latest_known_official_amendment": {
         "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО",
         "effective_from": "2026-11-10",
-        "official_publication_number": "6900202611100014",
-        "official_publication_url": "https://publication.pravo.gov.ru/document/6900202611100014",
-        "note": "Реквизиты и дата вступления в силу подтверждены справочным источником; официальный текст публикации должен быть сохранён и проверен."
+        "publication_number": "6900202611100014",
+        "url": "https://publication.pravo.gov.ru/document/6900202611100014"
       },
-      "sources": [
-        {
-          "kind": "regional_law_database",
-          "url": "https://base.garant.ru/16303420/",
-          "authority": "secondary_reference",
-          "note": "Для проверки структуры и перечня известных изменений; не заменяет официальные публикации."
-        },
-        {
-          "kind": "discovery_catalog",
-          "url": "https://tver.izbirkom.ru/zakonodatelstvo-o-vyborakh-i-referendumakh/regionalnoe-zakonodatelstvo-na-portale-pravo-gov-ru/",
-          "authority": "regional_election_commission_catalog",
-          "note": "Подлежит полной выгрузке и сверке."
-        }
-      ]
+      "official_portal_locator": {
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст Избирательного кодекса; изменения № 58-ЗО хранятся отдельно."
+      }
     },
     {
-      "id": "tver-1-zo-2026",
-      "jurisdiction": "tver",
-      "instrument_type": "regional_amendment_law",
-      "citation": "Закон Тверской области от 20.02.2026 № 1-ЗО",
-      "title": "О признании утратившим силу подпункта 36 абзаца второго пункта 1 статьи 22 Избирательного кодекса Тверской области",
-      "adopted_on": "2026-02-20",
-      "effective_from": "2026-02-20",
-      "scope": "amendment",
-      "coverage_stage": "official_text_located",
-      "current_consolidated_text_verified": false,
-      "sources": [
-        {
-          "kind": "regional_parliament_copy",
-          "url": "https://www.zsto.ru/upload/iblock/212/y9wbpcpp59kvc37vj6onlimb414kv60u.pdf",
-          "authority": "official_regional_legislature",
-          "note": "PDF-копия размещена на сайте Законодательного Собрания Тверской области."
-        }
-      ]
-    },
-    {
-      "id": "tver-30-zo-2026",
-      "jurisdiction": "tver",
-      "instrument_type": "regional_amendment_law",
-      "citation": "Закон Тверской области от 29.05.2026 № 30-ЗО",
-      "title": "О внесении изменений в Избирательный кодекс Тверской области",
-      "adopted_on": "2026-05-29",
-      "effective_from": "2026-06-01",
-      "scope": "amendment",
-      "coverage_stage": "discovered",
-      "current_consolidated_text_verified": false,
-      "sources": [
-        {
-          "kind": "secondary_reference",
-          "url": "https://base.garant.ru/16303420/",
-          "authority": "secondary_reference",
-          "note": "Изменение указано в истории редакций Избирательного кодекса; официальный документ предстоит получить."
-        }
-      ]
-    },
-    {
-      "id": "tver-34-zo-2026",
-      "jurisdiction": "tver",
-      "instrument_type": "regional_amendment_law",
-      "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
-      "title": "О внесении изменений в Избирательный кодекс Тверской области",
-      "adopted_on": "2026-06-16",
-      "effective_from": "2026-06-16",
-      "scope": "amendment",
-      "coverage_stage": "discovered",
-      "current_consolidated_text_verified": false,
-      "sources": [
-        {
-          "kind": "official_publication_reference",
-          "url": "https://publication.pravo.gov.ru/document/6900202606160002",
-          "authority": "official_publication_portal",
-          "note": "Официальный номер публикации 6900202606160002; текст ещё нужно сохранить в Sources."
-        },
-        {
-          "kind": "secondary_reference",
-          "url": "https://base.garant.ru/414391649/",
-          "authority": "secondary_reference",
-          "note": "Реквизиты, дата и вступление в силу сверены по справочному источнику."
-        }
-      ]
-    },
-    {
-      "id": "tver-58-zo-2026",
-      "jurisdiction": "tver",
-      "instrument_type": "regional_amendment_law",
-      "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО",
-      "title": "О внесении изменений в Избирательный кодекс Тверской области",
-      "adopted_on": "2026-11-09",
-      "effective_from": "2026-11-10",
-      "scope": "amendment",
-      "coverage_stage": "discovered",
-      "current_consolidated_text_verified": false,
-      "sources": [
-        {
-          "kind": "official_publication_reference",
-          "url": "https://publication.pravo.gov.ru/document/6900202611100014",
-          "authority": "official_publication_portal",
-          "note": "Официальный номер публикации 6900202611100014; требуется сохранить сам текст и включить изменения в контрольную редакцию Кодекса."
-        },
-        {
-          "kind": "secondary_reference",
-          "url": "https://base.garant.ru/415251283/",
-          "authority": "secondary_reference",
-          "note": "Подтверждает реквизиты закона, принятие 29.10.2026 и вступление в силу 10.11.2026."
-        }
-      ]
-    },
-    {
-      "id": "tver-local-referendum-law-1994",
+      "id": "tver-referendum-law-26-zo-2007",
       "jurisdiction": "tver",
       "instrument_type": "regional_law",
-      "citation": "Закон Тверской области от 22.09.1994 № 2",
-      "title": "О местных референдумах в Тверской области",
-      "adopted_on": "1994-09-22",
-      "scope": "review_required",
-      "coverage_stage": "discovered",
-      "current_consolidated_text_verified": false,
-      "sources": [
-        {
-          "kind": "archival_copy",
-          "url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/1/03_1.pdf",
-          "authority": "archival_copy",
-          "note": "Архивная копия; необходимо установить действующий статус и соотношение с Избирательным кодексом Тверской области."
-        }
-      ]
+      "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО",
+      "title": "О референдуме Тверской области",
+      "adopted_on": "2007-04-12",
+      "current_status": "in_force",
+      "scope": "core",
+      "relevant_scope": "Назначение и проведение референдума Тверской области.",
+      "official_portal_locator": {
+        "url": "https://publication.pravo.gov.ru/",
+        "kind": "official_publication_portal_search",
+        "status": "exact_document_locator_pending",
+        "search_title": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+        "note": "Не смешивать с Законом Тверской области от 13.07.2022 № 26-ЗО, который вносил изменения, и с законом о местном референдуме."
+      }
+    },
+    {
+      "id": "tver-local-referendum-law-70-zo-2018",
+      "jurisdiction": "tver",
+      "instrument_type": "regional_law",
+      "citation": "Закон Тверской области от 10.12.2018 № 70-ЗО",
+      "title": "О местном референдуме в Тверской области",
+      "adopted_on": "2018-12-10",
+      "current_status": "in_force",
+      "scope": "core",
+      "relevant_scope": "Назначение и проведение местных референдумов в Тверской области.",
+      "official_portal_locator": {
+        "url": "https://publication.pravo.gov.ru/",
+        "kind": "official_publication_portal_search",
+        "status": "exact_document_locator_pending",
+        "search_title": "Закон Тверской области от 10.12.2018 № 70-ЗО «О местном референдуме в Тверской области»",
+        "note": "Базовый закон заменил прежнее регулирование местных референдумов; действующий текст и все применимые изменения должны быть получены с официального портала."
+      }
+    }
+  ],
+  "revision_publications": [
+    {
+      "id": "tver-code-amendment-58-zo-2026",
+      "parent_act_id": "tver-code-20-zo-2003",
+      "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО",
+      "publication_number": "6900202611100014",
+      "publication_date": "2026-11-10",
+      "url": "https://publication.pravo.gov.ru/document/6900202611100014",
+      "role": "latest_known_amendment"
+    },
+    {
+      "id": "tver-code-amendment-34-zo-2026",
+      "parent_act_id": "tver-code-20-zo-2003",
+      "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
+      "publication_number": "6900202606160002",
+      "publication_date": "2026-06-16",
+      "url": "https://publication.pravo.gov.ru/document/6900202606160002",
+      "role": "amendment_source"
+    },
+    {
+      "id": "tver-code-amendment-54-zo-2024",
+      "parent_act_id": "tver-code-20-zo-2003",
+      "citation": "Закон Тверской области от 21.12.2024 № 54-ЗО",
+      "publication_number": "6900202412210005",
+      "publication_date": "2024-12-21",
+      "url": "https://publication.pravo.gov.ru/document/6900202412210005",
+      "role": "amendment_source"
+    },
+    {
+      "id": "tver-referendum-amendment-26-zo-2022",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+      "publication_number": "6900202207130015",
+      "publication_date": "2022-07-13",
+      "url": "https://publication.pravo.gov.ru/document/6900202207130015",
+      "role": "amendment_source"
+    },
+    {
+      "id": "tver-referendum-amendment-83-zo-2023",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+      "publication_number": "6900202312260001",
+      "publication_date": "2023-12-26",
+      "url": "https://publication.pravo.gov.ru/document/6900202312260001",
+      "role": "latest_known_amendment"
+    },
+    {
+      "id": "federal-33fz-amendment-85fz-2026",
+      "parent_act_id": "fz-33-2025",
+      "citation": "Федеральный закон от 09.04.2026 № 85-ФЗ",
+      "publication_number": "0001202604090023",
+      "publication_date": "2026-04-09",
+      "url": "https://publication.pravo.gov.ru/document/0001202604090023",
+      "role": "transition_provision_amendment"
     }
   ]
 }

@@ -19,7 +19,6 @@ jobs:
 
   inventory:
     name: Inventory validation
-    if: (github.event_name == 'push' && github.ref_name != 'codex/archive-official-sources-research-baseline-2026-12-10') || (github.event_name == 'pull_request' && github.head_ref != 'codex/archive-official-sources-research-baseline-2026-12-10')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,40 +28,3 @@ jobs:
       - run: python -m unittest discover -s tests -p "test_*.py" -v
       - run: python tools/validate_inventory.py
       - run: python tools/validate_coverage.py
-
-  archive-initial-sources:
-    name: Archive initial official sources
-    needs: lean
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/archive-official-sources-research-baseline-2026-12-10'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
-          persist-credentials: true
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Capture and archive HTTPS sources
-        run: python tools/archive_initial_sources.py
-      - name: Run tests against archived bytes
-        run: |
-          python -m unittest discover -s tests -p "test_*.py" -v
-          python tools/validate_inventory.py
-          python tools/validate_coverage.py
-          git diff --check
-      - name: Commit source archive and reproducible results
-        env:
-          BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sources data/coverage.json data/source_intake.json data/structure-preview results
-          if git diff --cached --quiet; then
-            echo "No source archive changes to commit."
-          else
-            git commit -m "Archive official HTTPS source texts and initial structure"
-            git push origin "HEAD:${BRANCH}"
-          fi

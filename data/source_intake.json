@@ -23,7 +23,24 @@
       "original_file_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
       "decoded_html_payload_size_bytes": 1136953,
       "decoded_html_payload_sha256": "eef2c087b38d34a2c924053ebb91f17d010d88a24145c5881cd1a8376b5197f6",
-      "repository_status": "not_committed_to_repository"
+      "repository_status": "not_committed_to_repository",
+      "structure_preview": {
+        "path": "data/structure-preview/fz-67-2002.json",
+        "sha256": "fd6f5d80a2fc2680773b138a8a3c55440b7603d4b01d18c4c0498a959ba37b42",
+        "size_bytes": 23125,
+        "counts": {
+          "html_blocks": 2148,
+          "section_headings": 11,
+          "article_heading_occurrences": 92,
+          "article_dispositions": {
+            "active_or_unspecified": 89,
+            "repealed": 3,
+            "excluded": 0
+          }
+        },
+        "status": "derived_preview_only_not_coverage_artifact",
+        "note": "Generated from the user-provided export. The source bytes are not archived in the repository; this preview does not advance coverage."
+      }
     },
     {
       "act_id": "tver-code-20-zo-2003",
@@ -44,7 +61,24 @@
       "original_file_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
       "decoded_html_payload_size_bytes": 1303598,
       "decoded_html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
-      "repository_status": "not_committed_to_repository"
+      "repository_status": "not_committed_to_repository",
+      "structure_preview": {
+        "path": "data/structure-preview/tver-code-20-zo-2003.json",
+        "sha256": "b2ce8343451bb28f0071cc8b0b2eb89820f1d44402fe2db0986fe3416e80c434",
+        "size_bytes": 27645,
+        "counts": {
+          "html_blocks": 2209,
+          "section_headings": 14,
+          "article_heading_occurrences": 117,
+          "article_dispositions": {
+            "active_or_unspecified": 103,
+            "repealed": 11,
+            "excluded": 3
+          }
+        },
+        "status": "derived_preview_only_not_coverage_artifact",
+        "note": "Generated from the user-provided export. The source bytes are not archived in the repository; this preview does not advance coverage."
+      }
     }
   ]
 }

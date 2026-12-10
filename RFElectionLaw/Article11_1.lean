@@ -24,8 +24,7 @@ structure ElectoralMoment where
   day : Nat
   minuteOfDay : Nat
   minuteOfDay_lt_1440 : minuteOfDay < 1440
-  deriving Repr
-
+  
 /-- Moment ordering: a later calendar day is later regardless of its time;
 on the same day, the minute-of-day is compared. -/
 def ElectoralMoment.notBefore (eventMoment actionMoment : ElectoralMoment) : Prop :=

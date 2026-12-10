@@ -44,7 +44,7 @@ class Article14RulesTests(unittest.TestCase):
             "regardless of its numerical composition",
             formal["governingUnit"],
         )
-        self.assertIn("Article 36(1)", rule["current_text_cross_check"]["article36_reference_url"])
+        self.assertIn("75f367ee7e19a9b282b6610b17d892f7f855650f", rule["current_text_cross_check"]["article36_reference_url"])
 
     def test_source_and_secondary_cross_check_are_not_misrepresented(self):
         for rule in load_rules():

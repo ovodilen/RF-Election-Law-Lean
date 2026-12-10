@@ -13,10 +13,7 @@ class SourceIntakeTests(unittest.TestCase):
 
     def test_intake_records_only_the_two_received_exports(self):
         records = {record["act_id"]: record for record in self.data["records"]}
-        self.assertEqual(
-            set(records),
-            {"fz-67-2002", "tver-code-20-zo-2003"},
-        )
+        self.assertEqual(set(records), {"fz-67-2002", "tver-code-20-zo-2003"})
 
     def test_each_export_url_is_exact_official_http_endpoint(self):
         records = {record["act_id"]: record for record in self.data["records"]}
@@ -42,12 +39,23 @@ class SourceIntakeTests(unittest.TestCase):
             self.assertRegex(record["decoded_html_payload_sha256"], r"^[0-9a-f]{64}$")
             self.assertGreater(record["original_file_size_bytes"], record["decoded_html_payload_size_bytes"])
 
-    def test_http_and_uncommitted_status_are_explicit(self):
+    def test_http_provenance_is_preserved_before_and_after_local_import(self):
         for record in self.data["records"]:
             self.assertEqual(record["transport_security"], "unencrypted_http")
             self.assertEqual(record["server_authentication"], "not_authenticated_by_tls")
-            self.assertEqual(record["repository_status"], "not_committed_to_repository")
+            self.assertIn(
+                record["repository_status"],
+                {"not_committed_to_repository", "user_supplied_http_copy_archived"},
+            )
             self.assertEqual(record["outer_container"], "MIME multipart/related (single-file web archive)")
+            if record["repository_status"] == "user_supplied_http_copy_archived":
+                artifact = record["repository_artifact"]
+                self.assertEqual(artifact["transport_security"], "unencrypted_http")
+                self.assertEqual(artifact["server_authentication"], "not_authenticated_by_tls")
+                self.assertEqual(artifact["sha256"], record["original_file_sha256"])
+                self.assertEqual(artifact["byte_length"], record["original_file_size_bytes"])
+                self.assertTrue((ROOT / artifact["path"]).is_file())
+                self.assertTrue((ROOT / artifact["manifest_path"]).is_file())
 
 
 if __name__ == "__main__":

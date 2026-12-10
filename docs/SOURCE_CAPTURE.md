@@ -15,21 +15,19 @@
 
 Файлы фактически являются MIME multipart/related web-архивами с HTML в Windows-1251. Они были получены пользователем по HTTP с pravo.gov.ru. Исходные байты и хэши сохранены в data/source_intake.json. HTTP не аутентифицирует сервер по TLS. Хэш доказывает тождество байтов, но не происхождение от официального сервера.
 
-Обе исходные копии собраны в отдельный ZIP для локального импорта. В репозитории в sources/user-provided/ они появятся после выполнения команды импорта и commit/push пользователем или доверенным runner.
+Обе исходные копии собраны в отдельный ZIP для локального импорта; сами загруженные файлы сверены с intake: размеры и SHA-256 совпадают с зарегистрированными значениями. Workflow `.github/workflows/archive-user-sources.yml` после принятия PR автоматически повторяет получение обоих файлов по точным HTTP-локаторам. Он сохраняет входы и HTTP-манифесты как artifact, а в Git коммитит их только если `tools/import_user_sources.py` подтвердит исходный SHA-256, размер, MIME multipart/related, единственный HTML payload, заголовок, реквизиты и SHA-256 HTML. При любой ошибке или несовпадении commit не выполняется. Успешный запуск создаёт `sources/user-provided/*.mht`, манифесты, пересобирает preview и обновляет `results/initial-structure.json`.
 
 ## Воспроизводимый импорт
 
-Из корня репозитория после извлечения ZIP:
+Автоматический путь — принять PR с workflow выше. После merge в `main` он запускается по событию `push`; при необходимости его можно повторно запустить вручную через Actions → Archive hash-verified user source copies → Run workflow.
+
+Локальный резервный путь из корня репозитория после извлечения ZIP:
 
     python tools/import_user_sources.py --fz67 ".\\source-inbox\\ФЗ-67-ФЗ-12_06_2002.rtf" --tver-code ".\\source-inbox\\З-20-ЗО-07_04_2003.rtf"
 
 Скрипт сверяет исходный размер и SHA-256 с data/source_intake.json, формат MIME multipart/related, наличие одного HTML payload, кодировку, заголовок, реквизиты, последнее указанное изменение, размер и SHA-256 декодированного HTML. Затем он сохраняет исходные байты без преобразования, формирует манифесты с явным unencrypted_http, перестраивает preview из тех же байтов и генерирует results/initial-structure.json.
 
-Это архивация точной пользовательской копии в Git, а не подтверждение аутентичности официального сервера. После успешной команды:
-
-    git add sources data/source_intake.json data/structure-preview results
-    git commit -m "Archive user-provided election-law source exports"
-    git push
+Обе процедуры архивируют точные пользовательские HTTP-копии, а не подтверждают аутентичность официального сервера. Coverage не повышается: `data/coverage.json` остаётся на `locator_recorded`.
 
 ## Отдельная HTTPS-проверка
 

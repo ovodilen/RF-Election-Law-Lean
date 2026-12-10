@@ -1,0 +1,92 @@
+name: Archive hash-verified user source copies
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/archive-user-sources.yml
+      - tools/capture_official_text.py
+      - tools/import_user_sources.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-user-sources
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    name: Import exact HTTP source copies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Capture both registered portal exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          inbox="${RUNNER_TEMP}/source-inbox"
+          mkdir -p "$inbox"
+          failed=0
+
+          python tools/capture_official_text.py \
+            "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all" \
+            --allow-insecure-http \
+            --output "$inbox/fz-67-2002.mht" || failed=1
+
+          python tools/capture_official_text.py \
+            "http://pravo.gov.ru/proxy/ips/?savertf=&nd=117032849&page=all" \
+            --allow-insecure-http \
+            --output "$inbox/tver-code-20-zo-2003.mht" || failed=1
+
+          if [ "$failed" -ne 0 ]; then
+            echo "At least one portal capture failed; no repository files will be committed."
+            exit 1
+          fi
+
+      - name: Verify fingerprints and import exact bytes
+        run: |
+          python tools/import_user_sources.py \
+            --fz67 "${RUNNER_TEMP}/source-inbox/fz-67-2002.mht" \
+            --tver-code "${RUNNER_TEMP}/source-inbox/tver-code-20-zo-2003.mht"
+
+      - name: Commit only after both source fingerprints match
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain --untracked-files=all)" ]; then
+            echo "The exact verified source copies are already archived."
+            exit 0
+          fi
+
+          git add \
+            sources/user-provided \
+            data/source_intake.json \
+            data/structure-preview \
+            results/initial-structure.json
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Archive hash-verified user-provided election-law sources"
+          git push origin HEAD:main
+
+      - name: Preserve capture inputs and HTTP manifests as a workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: user-source-capture-${{ github.run_id }}
+          path: ${{ runner.temp }}/source-inbox/
+          if-no-files-found: warn
+          retention-days: 30

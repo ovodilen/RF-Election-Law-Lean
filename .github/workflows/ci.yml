@@ -28,3 +28,5 @@ jobs:
       - run: python -m unittest discover -s tests -p "test_*.py" -v
       - run: python tools/validate_inventory.py
       - run: python tools/validate_coverage.py
+      - run: python tools/export_rules.py
+      - run: git diff --exit-code -- results/rules.csv results/summary.json

@@ -46,3 +46,14 @@ python tools/capture_official_text.py "https://publication.pravo.gov.ru/document
 - Если официальный портал возвращает страницу ошибки или пустой ответ, такой ответ нельзя объявить текстом закона.
 - Перед повышением покрытия необходимо проверить заголовок, реквизиты, редакцию и соответствие актуальным поправкам. Затем внести путь, SHA-256, source URL, captured_on и edition_as_of в `data/coverage.json`.
 - Тексты, извлечённые из сторонних справочных систем, не используются для заполнения корпуса.
+
+
+## Структурный preview
+
+Для предварительного разбора пользовательского экспорта:
+
+```sh
+python tools/parse_official_export.py EXPORT.mht --act-id ACT_ID --reported-url OFFICIAL_EXPORT_URL --expected-title "DOCUMENT TITLE" --expected-requisites "ACT REQUISITES" --edition-note "EDITION NOTE" --summary --output data/structure-preview/ACT_ID.json
+```
+
+Команда сохраняет компактный список заголовков статей/разделов и явные пометки об утрате силы/исключении. Это производный preview, не исходный текст и не стадия `structure_parsed`.

@@ -132,6 +132,9 @@ def validate(inventory: dict, coverage: dict, root: Path = ROOT) -> list[str]:
                         errors.append(f"{prefix}.official_text_artifact missing {field}")
                 if not is_official_portal_url(official_text.get("source_url", "")):
                     errors.append(f"{prefix}.official_text_artifact source_url must use an official portal")
+                path_value = official_text.get("path", "")
+                if isinstance(path_value, str) and "structure-preview" in path_value.replace("\\", "/").split("/"):
+                    errors.append(f"{prefix}.official_text_artifact cannot use a structure preview as official text")
                 if not is_iso_date(official_text.get("captured_on")):
                     errors.append(f"{prefix}.official_text_artifact captured_on must be an ISO date")
                 if not is_iso_date(official_text.get("edition_as_of")):
@@ -144,6 +147,16 @@ def validate(inventory: dict, coverage: dict, root: Path = ROOT) -> list[str]:
                 errors.append(f"{prefix} must provide structure_artifact at stage {stage}")
             else:
                 errors.extend(artifact_errors(structure, f"{prefix}.structure_artifact", root))
+                source_sha = structure.get("source_sha256")
+                if not isinstance(source_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", source_sha):
+                    errors.append(
+                        f"{prefix}.structure_artifact.source_sha256 must be 64 lowercase hexadecimal characters"
+                    )
+                elif isinstance(official_text, dict) and source_sha != official_text.get("sha256"):
+                    errors.append(
+                        f"{prefix}.structure_artifact.source_sha256 does not match "
+                        "official_text_artifact.sha256"
+                    )
         elif structure is not None:
             errors.append(f"{prefix} cannot attach structure_artifact before structure_parsed")
 

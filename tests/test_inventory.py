@@ -45,6 +45,15 @@ class InventoryTests(unittest.TestCase):
         )
         self.assertEqual(rule["transition_until"], "2028-01-01")
         self.assertIn("14–18", rule["rule"])
+        f85 = self.acts["fz-85-2026"]
+        self.assertNotIn("effective_from", f85)
+        self.assertEqual(f85["effective_provisions"][0]["effective_from"], "2026-04-09")
+        self.assertEqual(f85["effective_provisions"][1]["effective_from"], "2028-01-01")
+
+    def test_charter_adoption_and_effective_dates_are_distinct(self):
+        charter = self.acts["tver-charter-1996"]
+        self.assertEqual(charter["adopted_on"], "1996-11-05")
+        self.assertEqual(charter["effective_from"], "1998-12-04")
 
     def test_unenacted_bill_is_not_in_act_inventory(self):
         bill = self.watchlist["bills"][0]

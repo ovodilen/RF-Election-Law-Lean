@@ -131,7 +131,7 @@ def main() -> int:
 
     errors = validate(document, watchlist)
     if errors:
-        print("\\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
+        print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
         return 1
 
     print(f"OK: {len(document['acts'])} acts; {len(document['catalogs'])} catalogs")

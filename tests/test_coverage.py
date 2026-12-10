@@ -29,7 +29,6 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(
             pending,
             {
-                "fz-67-2002",
                 "tver-referendum-law-26-zo-2007",
                 "tver-local-referendum-law-70-zo-2018",
             },

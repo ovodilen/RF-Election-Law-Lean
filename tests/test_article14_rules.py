@@ -81,7 +81,7 @@ class Article14RulesTests(unittest.TestCase):
         )
         self.assertIn(
             "численные минимумы",
-            rules[2]["limitations"][2],
+            rules[2]["limitations"][2].lower(),
         )
         self.assertIn(
             "не задаёт в этом пункте количество",

@@ -55,6 +55,8 @@ class CoverageTests(unittest.TestCase):
     def test_archived_text_requires_a_real_hash_and_official_source(self):
         record = self.coverage["acts"][0]
         record["stage"] = "text_archived"
+        record["structure_artifact"] = None
+        record["lean_module"] = None
         record["official_text_artifact"] = {
             "path": "missing.txt",
             "sha256": "0" * 64,
@@ -71,6 +73,8 @@ class CoverageTests(unittest.TestCase):
         preview_bytes = (ROOT / preview_path).read_bytes()
         record = self.coverage["acts"][0]
         record["stage"] = "text_archived"
+        record["structure_artifact"] = None
+        record["lean_module"] = None
         record["official_text_artifact"] = {
             "path": preview_path,
             "sha256": hashlib.sha256(preview_bytes).hexdigest(),

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 13, paragraphs 1-4",
+  "rule_count": 4,
+  "rule_family_counts": {
+    "referendum_restrictions": 4
+  },
+  "rule_kind_counts": {
+    "emergency_or_post_emergency_bar": 1,
+    "limited_refusal_ground": 1,
+    "repeat_question_standstill": 1,
+    "closed_list_of_exclusion_grounds": 1
+  },
+  "status_counts": {
+    "provisional_formalization": 4
+  },
+  "lean_declaration_references": 22,
+  "source_document_count": 1,
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-10",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "archived_source_file_count": 0,
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "limitations": [
+    "Rules are provisional formalizations, not a legal opinion.",
+    "The supplied source was received over unencrypted HTTP and is not TLS-authenticated.",
+    "The original source bytes have not yet been committed to the repository.",
+    "The current-text comparison uses a secondary legal reference and does not replace official publication capture.",
+    "Territorial scope, emergency regime, legal authority, initiative violations, question equivalence, publication and calendar-date calculations are explicit inputs requiring legal review.",
+    "The Article 10.1(8) and (11) exceptions are represented as input facts; their substantive conditions are not modeled here."
+  ]
+}

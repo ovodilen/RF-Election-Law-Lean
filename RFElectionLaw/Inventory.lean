@@ -44,8 +44,8 @@ def presidentialElections19 : ActRecord :=
     citation := "Федеральный закон от 10.01.2003 № 19-ФЗ"
     title := "О выборах Президента Российской Федерации"
     adoptedOn := "2003-01-10"
-    officialPortalUrl := "https://publication.pravo.gov.ru/"
-    locatorStatus := .exactDocumentLocatorPending }
+    officialPortalUrl := "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102079674"
+    locatorStatus := .directLocator }
 
 def dumaElections20 : ActRecord :=
   { id := "fz-20-2014-gd"
@@ -53,8 +53,8 @@ def dumaElections20 : ActRecord :=
     citation := "Федеральный закон от 22.02.2014 № 20-ФЗ"
     title := "О выборах депутатов Государственной Думы Федерального Собрания Российской Федерации"
     adoptedOn := "2014-02-22"
-    officialPortalUrl := "https://publication.pravo.gov.ru/"
-    locatorStatus := .exactDocumentLocatorPending }
+    officialPortalUrl := "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102171479"
+    locatorStatus := .directLocator }
 
 def referendum5 : ActRecord :=
   { id := "fkz-5-2004-referendum"
@@ -62,8 +62,8 @@ def referendum5 : ActRecord :=
     citation := "Федеральный конституционный закон от 28.06.2004 № 5-ФКЗ"
     title := "О референдуме Российской Федерации"
     adoptedOn := "2004-06-28"
-    officialPortalUrl := "https://publication.pravo.gov.ru/"
-    locatorStatus := .exactDocumentLocatorPending }
+    officialPortalUrl := "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594"
+    locatorStatus := .directLocator }
 
 def gasElections20 : ActRecord :=
   { id := "fz-20-2003-gas-vybory"
@@ -80,8 +80,8 @@ def publicPower414 : ActRecord :=
     citation := "Федеральный закон от 21.12.2021 № 414-ФЗ"
     title := "Об общих принципах организации публичной власти в субъектах Российской Федерации"
     adoptedOn := "2021-12-21"
-    officialPortalUrl := "https://publication.pravo.gov.ru/"
-    locatorStatus := .exactDocumentLocatorPending }
+    officialPortalUrl := "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=1&nd=602663034&intelsearch="
+    locatorStatus := .directLocator }
 
 def localGovernment33 : ActRecord :=
   { id := "fz-33-2025"
@@ -98,8 +98,8 @@ def tverElectoralCode : ActRecord :=
     citation := "Закон Тверской области от 07.04.2003 № 20-ЗО"
     title := "Избирательный кодекс Тверской области"
     adoptedOn := "2003-04-07"
-    officialPortalUrl := "https://publication.pravo.gov.ru/document/6900202611100014"
-    locatorStatus := .latestAmendmentLocator }
+    officialPortalUrl := "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849"
+    locatorStatus := .directLocator }
 
 def tverRegionalReferendum : ActRecord :=
   { id := "tver-referendum-law-26-zo-2007"

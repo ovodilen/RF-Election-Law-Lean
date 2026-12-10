@@ -39,11 +39,10 @@
       "scope": "core",
       "relevant_scope": "Федеральная процедура выборов Президента Российской Федерации.",
       "official_portal_locator": {
-        "url": "https://publication.pravo.gov.ru/",
-        "kind": "official_publication_portal_search",
-        "status": "exact_document_locator_pending",
-        "search_title": "Федеральный закон от 10.01.2003 № 19-ФЗ «О выборах Президента Российской Федерации»",
-        "note": "Сохранить только после нахождения карточки акта/действующей редакции на официальном портале."
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102079674",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст закона в государственном банке правовой информации."
       }
     },
     {
@@ -58,11 +57,10 @@
       "relevant_scope": "Федеральная процедура выборов депутатов Государственной Думы.",
       "current_edition_as_of": "2026-05-02",
       "official_portal_locator": {
-        "url": "https://publication.pravo.gov.ru/",
-        "kind": "official_publication_portal_search",
-        "status": "exact_document_locator_pending",
-        "search_title": "Федеральный закон от 22.02.2014 № 20-ФЗ «О выборах депутатов Государственной Думы Федерального Собрания Российской Федерации»",
-        "note": "Оригинал опубликован 24.02.2014; требуется сохранить точную карточку официальной публикации и актуальный текст."
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102171479",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст закона в государственном банке правовой информации."
       }
     },
     {
@@ -76,11 +74,10 @@
       "scope": "core",
       "relevant_scope": "Федеральная процедура проведения референдума Российской Федерации.",
       "official_portal_locator": {
-        "url": "https://publication.pravo.gov.ru/",
-        "kind": "official_publication_portal_search",
-        "status": "exact_document_locator_pending",
-        "search_title": "Федеральный конституционный закон от 28.06.2004 № 5-ФКЗ «О референдуме Российской Федерации»",
-        "note": "Точная карточка официальной публикации и актуальный текст должны быть зафиксированы с официального портала."
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст ФКЗ в государственном банке правовой информации."
       }
     },
     {
@@ -116,11 +113,10 @@
       ],
       "relevant_scope": "Включаются только нормы об избрании высшего должностного лица субъекта РФ и связанных с этим вариантах формирования органа публичной власти.",
       "official_portal_locator": {
-        "url": "https://publication.pravo.gov.ru/",
-        "kind": "official_publication_portal_search",
-        "status": "exact_document_locator_pending",
-        "search_title": "Федеральный закон от 21.12.2021 № 414-ФЗ «Об общих принципах организации публичной власти в субъектах Российской Федерации»",
-        "note": "В формальную модель поступают только положения, непосредственно регулирующие выборы; общие нормы закона не импортируются."
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=1&nd=602663034&intelsearch=",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст закона; в Lean формализуются только применимые к выборам статьи 22 и 23."
       }
     },
     {
@@ -163,12 +159,10 @@
         "url": "https://publication.pravo.gov.ru/document/6900202611100014"
       },
       "official_portal_locator": {
-        "url": "https://publication.pravo.gov.ru/document/6900202611100014",
-        "kind": "official_publication_amendment",
-        "publication_number": "6900202611100014",
-        "publication_date": "2026-11-10",
-        "status": "latest_amendment_locator",
-        "note": "Это публикация последнего известного изменяющего закона, а не консолидированный текст Кодекса. Карточку самого Кодекса в официальном банке необходимо зафиксировать отдельно."
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
+        "kind": "official_legal_text_database",
+        "status": "direct_locator",
+        "note": "Прямая ссылка на текст Избирательного кодекса; изменения № 58-ЗО хранятся отдельно."
       }
     },
     {

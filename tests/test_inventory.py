@@ -58,6 +58,29 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(self.acts["fz-67-2002"]["official_portal_locator"]["status"], "direct_locator")
         self.assertEqual(self.acts["fz-20-2003-gas-vybory"]["official_portal_locator"]["status"], "direct_locator")
 
+    def test_exact_official_locators_are_recorded(self):
+        for act_id in (
+            "fz-19-2003",
+            "fz-20-2014-gd",
+            "fkz-5-2004-referendum",
+            "fz-414-2021",
+            "tver-code-20-zo-2003",
+        ):
+            self.assertEqual(
+                self.acts[act_id]["official_portal_locator"]["status"],
+                "direct_locator",
+            )
+
+    def test_only_two_current_laws_still_need_exact_locator(self):
+        pending = [
+            act["id"] for act in self.data["acts"]
+            if act["official_portal_locator"]["status"] == "exact_document_locator_pending"
+        ]
+        self.assertEqual(
+            set(pending),
+            {"tver-referendum-law-26-zo-2007", "tver-local-referendum-law-70-zo-2018"},
+        )
+
     def test_inventory_validator_passes(self):
         result = subprocess.run(
             [sys.executable, str(ROOT / "tools" / "validate_inventory.py")],

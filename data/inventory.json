@@ -22,10 +22,10 @@
       "relevant_scope": "Общие гарантии избирательных прав и права на участие в референдуме.",
       "current_edition_as_of": "2026-07-26",
       "official_portal_locator": {
-        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279",
+        "url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
         "kind": "official_legal_text_database",
-        "status": "direct_locator",
-        "note": "Ссылка на текст закона в государственном банке правовой информации. В рамках проекта используется только официальный домен pravo.gov.ru."
+        "status": "exact_document_locator_pending",
+        "note": "Кандидатный локатор сообщён пользователем. Точное соответствие документа 67-ФЗ ещё не подтверждено по заголовку и телу ответа. Прежний nd=102074279 исключён: полученный по нему HTML имеет заголовок «Трудовой кодекс Российской Федерации»."
       },
       "latest_known_official_amendment": {
         "citation": "Федеральный закон от 26.07.2026 № 261-ФЗ",

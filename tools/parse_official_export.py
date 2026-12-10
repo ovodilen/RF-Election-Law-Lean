@@ -192,8 +192,46 @@ def parse_export(
     }
 
 
+def summarize_preview(data: dict) -> dict:
+    """Return the compact, reviewable outline committed under data/structure-preview/."""
+    return {
+        "schema_version": data["schema_version"],
+        "act_id": data["act_id"],
+        "source_status": data["source_status"],
+        "source_file": data["source_file"],
+        "reported_download_url": data["reported_download_url"],
+        "transport_security": data["transport_security"],
+        "server_authentication": data["server_authentication"],
+        "source_sha256": data["source_sha256"],
+        "document_title": data["document_title"],
+        "document_requisites": data["document_requisites"],
+        "edition_note": data["edition_note"],
+        "parser": data["parser"],
+        "parser_semantics": data["parser_semantics"],
+        "counts": data["counts"],
+        "sections": data["sections"],
+        "articles": [
+            {
+                "number": article["number"],
+                "title": article["title"],
+                "disposition": article["disposition"],
+            }
+            for article in data["articles"]
+        ],
+        "latest_amendment_mention_count": len(data["latest_amendment_mentions"]),
+        "latest_amendment_mentions": [
+            mention[-240:] for mention in data["latest_amendment_mentions"]
+        ],
+    }
+
+
 def main() -> int:
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--summary",
+        action="store_true",
+        help="write the compact preview format used under data/structure-preview/",
+    )
     cli.add_argument("source", type=Path)
     cli.add_argument("--act-id", required=True)
     cli.add_argument("--reported-url", required=True)

@@ -1,4 +1,5 @@
 import hashlib
+import io
 import sys
 import unittest
 from email.message import Message
@@ -96,7 +97,7 @@ class OfficialSourceCaptureTests(unittest.TestCase):
         with self.assertRaises(HTTPError):
             handler.redirect_request(
                 request,
-                object(),
+                io.BytesIO(b""),
                 302,
                 "Found",
                 {},

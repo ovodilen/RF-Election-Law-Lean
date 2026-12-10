@@ -26,10 +26,16 @@ STAGES = (
 def is_official_portal_url(value: str) -> bool:
     if not isinstance(value, str):
         return False
-    parsed = urlparse(value)
+    try:
+        parsed = urlparse(value)
+        port = parsed.port
+    except ValueError:
+        return False
+
     return (
         parsed.scheme == "https"
         and parsed.hostname in ALLOWED_HOSTS
+        and port in (None, 443)
         and parsed.username is None
         and parsed.password is None
     )

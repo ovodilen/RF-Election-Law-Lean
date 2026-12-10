@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from validate_coverage import validate
+from validate_coverage import is_official_portal_url, validate
 
 
 class CoverageTests(unittest.TestCase):
@@ -41,6 +41,12 @@ class CoverageTests(unittest.TestCase):
                 for record in self.coverage["acts"])
         )
         self.assertEqual(validate(self.inventory, self.coverage), [])
+
+    def test_official_source_urls_reject_nonstandard_and_malformed_ports(self):
+        self.assertTrue(is_official_portal_url("https://publication.pravo.gov.ru:443/document/0001202607260020"))
+        self.assertFalse(is_official_portal_url("https://publication.pravo.gov.ru:9443/document/0001202607260020"))
+        self.assertFalse(is_official_portal_url("https://publication.pravo.gov.ru:bad/document/0001202607260020"))
+        self.assertFalse(is_official_portal_url("http://publication.pravo.gov.ru/document/0001202607260020"))
 
     def test_archived_text_requires_a_real_hash_and_official_source(self):
         record = self.coverage["acts"][0]

@@ -6,6 +6,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from validate_inventory import valid_portal_url
 INVENTORY = ROOT / "data" / "inventory.json"
 VALIDATOR = ROOT / "tools" / "validate_inventory.py"
 
@@ -40,6 +43,12 @@ class CurrentLawInventoryTests(unittest.TestCase):
         ids = set(self.acts)
         self.assertNotIn("tver-58-zo-2026", ids)
         self.assertNotIn("tver-local-referendum-law-1994", ids)
+
+    def test_official_portal_urls_reject_nonstandard_and_malformed_ports(self):
+        self.assertTrue(valid_portal_url("https://pravo.gov.ru:443/proxy/ips/?nd=117032849"))
+        self.assertFalse(valid_portal_url("https://pravo.gov.ru:8443/proxy/ips/?nd=117032849"))
+        self.assertFalse(valid_portal_url("https://pravo.gov.ru:not-a-port/proxy/ips/?nd=117032849"))
+        self.assertFalse(valid_portal_url("http://pravo.gov.ru/proxy/ips/?nd=117032849"))
 
     def test_all_sources_are_official_portal_urls(self):
         for act in self.data["acts"]:

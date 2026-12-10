@@ -67,7 +67,7 @@ structure Article12QuestionFacts where
   contradictsSubjectLegislation : Bool
   admitsMultipleInterpretations : Bool
   legalConsequencesUncertain : Bool
-  prohibitedTopic : Option ProhibitedQuestionTopic
+  prohibitedTopics : List ProhibitedQuestionTopic
   deriving Repr
 
 /-- Paragraph 1 delegates the determination of questions included in and
@@ -231,15 +231,13 @@ def article12Paragraph8Assessment
   match question.level with
   | .federal => none
   | .subject | .local =>
-      match question.prohibitedTopic with
-      | none => some true
-      | some _ => some false
+      if question.prohibitedTopics.isEmpty then some true else some false
 
 theorem article12Paragraph8_rejects_prohibited_subject_question
     (question : Article12QuestionFacts)
     (hLevel : question.level = .subject)
     (topic : ProhibitedQuestionTopic)
-    (hTopic : question.prohibitedTopic = some topic) :
+    (hTopic : question.prohibitedTopics = [topic]) :
     article12Paragraph8Assessment question = some false := by
   simp [article12Paragraph8Assessment, hLevel, hTopic]
 

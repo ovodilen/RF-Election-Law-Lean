@@ -58,6 +58,22 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(self.acts["fz-67-2002"]["official_portal_locator"]["status"], "direct_locator")
         self.assertEqual(self.acts["fz-20-2003-gas-vybory"]["official_portal_locator"]["status"], "direct_locator")
 
+    def test_67fz_latest_known_amendment_has_exact_portal_record(self):
+        act = self.acts["fz-67-2002"]
+        amendment = act["latest_known_official_amendment"]
+        self.assertEqual(amendment["citation"], "Федеральный закон от 26.07.2026 № 261-ФЗ")
+        self.assertEqual(amendment["publication_number"], "0001202607260020")
+        self.assertEqual(amendment["publication_date"], "2026-07-26")
+        self.assertEqual(amendment["changed_provisions"], ["статья 35", "статья 38"])
+        self.assertEqual(amendment["text_status"], "not_archived")
+
+        record = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "federal-67fz-amendment-261fz-2026"
+        )
+        self.assertEqual(record["parent_act_id"], "fz-67-2002")
+        self.assertEqual(record["url"], "https://publication.pravo.gov.ru/document/0001202607260020")
+
     def test_exact_official_locators_are_recorded(self):
         for act_id in (
             "fz-19-2003",
@@ -83,7 +99,7 @@ class CurrentLawInventoryTests(unittest.TestCase):
 
     def test_inventory_validator_passes(self):
         result = subprocess.run(
-            [sys.executable, str(ROOT / "tools" / "validate_inventory.py")],
+            [sys.executable, str(VALIDATOR)],
             cwd=ROOT, capture_output=True, text=True, check=False
         )
         self.assertEqual(result.returncode, 0, result.stderr)

@@ -35,7 +35,7 @@ def guarantees67 : ActRecord :=
     citation := "Федеральный закон от 12.06.2002 № 67-ФЗ"
     title := "Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации"
     adoptedOn := "2002-06-12"
-    officialPortalUrl := "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279"
+    officialPortalUrl := "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507"
     locatorStatus := .directLocator }
 
 def presidentialElections19 : ActRecord :=

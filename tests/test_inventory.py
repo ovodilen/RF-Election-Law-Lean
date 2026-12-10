@@ -103,6 +103,20 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(record["parent_act_id"], "fz-67-2002")
         self.assertEqual(record["url"], "https://publication.pravo.gov.ru/document/0001202607260020")
 
+    def test_lean_inventory_uses_the_confirmed_67fz_locator(self):
+        act = self.acts["fz-67-2002"]
+        lean_inventory = (ROOT / "RFElectionLaw" / "Inventory.lean").read_text(encoding="utf-8")
+
+        self.assertEqual(
+            act["official_portal_locator"]["url"],
+            "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
+        )
+        self.assertIn(
+            'officialPortalUrl := "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507"',
+            lean_inventory,
+        )
+        self.assertNotIn("nd=102074279", lean_inventory)
+
     def test_exact_official_locators_are_recorded(self):
         for act_id in (
             "fz-19-2003",

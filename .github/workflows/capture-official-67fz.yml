@@ -13,6 +13,7 @@ jobs:
   capture:
     name: Fetch 67-FZ from official portal
     runs-on: ubuntu-latest
+    timeout-minutes: 4
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -22,10 +23,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Capture over HTTPS only
+      - name: Try HTTPS capture
+        id: https_capture
+        continue-on-error: true
         run: >-
           python tools/capture_official_text.py
           "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279"
+          --output sources/federal/fz-67-2002.source
+
+      - name: Use explicitly unencrypted HTTP fallback
+        id: http_capture
+        if: steps.https_capture.outcome == 'failure'
+        run: >-
+          python tools/capture_official_text.py
+          "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279"
+          --allow-insecure-http
           --output sources/federal/fz-67-2002.source
 
       - name: Show capture manifest

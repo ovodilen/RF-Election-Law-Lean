@@ -1,33 +1,5 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-10",
-  "note": "Документы в этом файле не являются принятыми нормативными правовыми актами и не входят в массив inventory.acts до подтверждения принятия и официального опубликования.",
-  "bills": [
-    {
-      "id": "tver-bill-referendum-amendment-2026",
-      "jurisdiction": "tver",
-      "title": "Проект закона Тверской области «О внесении изменений в закон Тверской области „О референдуме Тверской области“»",
-      "proposer": "Избирательная комиссия Тверской области",
-      "first_seen": "2026-10-28",
-      "latest_committee_action": "2026-11-24",
-      "status": "committee_recommended_for_adoption_in_two_readings",
-      "target_act_id": "tver-referendum-law-26-zo-2007",
-      "subject_summary": "Актуализация регионального закона в связи с изменениями 67-ФЗ; сведения об участниках референдума, наблюдатели, финансирование, электронные протоколы и голосование.",
-      "sources": [
-        {
-          "kind": "official_legislative_bill_register",
-          "url": "https://www.zsto.ru/activity/legislation/legislation-iniciativy/",
-          "authority": "official_regional_legislature",
-          "note": "Проект размещён среди документов, рассмотренных Советом Законодательного Собрания 28.10.2026 и направленных в профильный комитет."
-        },
-        {
-          "kind": "official_committee_report",
-          "url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/",
-          "authority": "official_regional_legislature",
-          "note": "24.11.2026 комитет рекомендовал Законодательному Собранию принять проект в двух чтениях. Это не подтверждает его принятие и официальное опубликование."
-        }
-      ],
-      "next_check": "Проверить постановление пленарного заседания, окончательный текст закона, официальную публикацию и дату вступления в силу."
-    }
-  ]
+  "note": "Проекты законов не входят в основной корпус текущих законов. Здесь намеренно нет записей.",
+  "bills": []
 }

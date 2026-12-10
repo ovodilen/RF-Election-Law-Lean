@@ -24,8 +24,10 @@
       "official_portal_locator": {
         "url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
         "kind": "official_legal_text_database",
-        "status": "exact_document_locator_pending",
-        "note": "Кандидатный локатор сообщён пользователем. Точное соответствие документа 67-ФЗ ещё не подтверждено по заголовку и телу ответа. Прежний nd=102074279 исключён: полученный по нему HTML имеет заголовок «Трудовой кодекс Российской Федерации»."
+        "status": "direct_locator",
+        "note": "Точное соответствие nd=102076507 подтверждено по загруженному пользователем экспорту официального портала: заголовок и реквизиты 67-ФЗ совпадают; перечень редакций заканчивается Федеральным законом от 26.07.2026 № 261-ФЗ. Фактический URL экспорта и ограничения HTTP зафиксированы в data/source_intake.json. Прежний nd=102074279 исключён: полученный по нему HTML имеет заголовок «Трудовой кодекс Российской Федерации».",
+        "user_confirmed_export_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all",
+        "export_transport_security": "unencrypted_http"
       },
       "latest_known_official_amendment": {
         "citation": "Федеральный закон от 26.07.2026 № 261-ФЗ",
@@ -175,7 +177,9 @@
         "url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
         "kind": "official_legal_text_database",
         "status": "direct_locator",
-        "note": "Прямая ссылка на текст Избирательного кодекса; изменения № 58-ЗО хранятся отдельно."
+        "note": "Текст и реквизиты Избирательного кодекса подтверждены по загруженному пользователем экспорту официального портала; перечень редакций заканчивается Законом Тверской области от 09.11.2026 № 58-ЗО. Фактический URL экспорта и ограничения HTTP зафиксированы в data/source_intake.json. Сам исходный экспорт пока не включён в репозиторий.",
+        "user_confirmed_export_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=117032849&page=all",
+        "export_transport_security": "unencrypted_http"
       }
     },
     {

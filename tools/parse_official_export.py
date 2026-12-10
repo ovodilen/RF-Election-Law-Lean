@@ -249,8 +249,9 @@ def main() -> int:
         edition_note=args.edition_note,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    output_data = summarize_preview(data) if args.summary else data
     args.output.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(output_data, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
     print(json.dumps({

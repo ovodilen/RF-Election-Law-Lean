@@ -33,7 +33,7 @@ class CurrentLawInventoryTests(unittest.TestCase):
         regional = self.acts["tver-referendum-law-26-zo-2007"]
         local = self.acts["tver-local-referendum-law-70-zo-2018"]
         self.assertNotEqual(regional["id"], local["id"])
-        self.assertIn("Референдум Тверской области", regional["title"])
+        self.assertIn("референдуме Тверской области", regional["title"])
         self.assertIn("местном референдуме", local["title"])
 
     def test_no_drafts_or_repealed_acts_are_registered(self):

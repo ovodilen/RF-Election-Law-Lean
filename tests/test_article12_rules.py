@@ -66,7 +66,7 @@ class Article12RulesTests(unittest.TestCase):
             self.assertEqual(len(rows), 9)
             self.assertEqual(summary["rule_count"], 9)
             self.assertEqual(summary["status_counts"]["provisional_formalization"], 9)
-            self.assertEqual(summary["lean_declaration_references"], 28)
+            self.assertEqual(summary["lean_declaration_references"], 34)
             self.assertFalse(summary["source_authenticated_by_tls"])
             self.assertEqual(summary["coverage_effect"], "none; 67-FZ remains locator_recorded")
 

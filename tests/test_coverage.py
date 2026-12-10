@@ -1,5 +1,7 @@
+import hashlib
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -60,6 +62,91 @@ class CoverageTests(unittest.TestCase):
         errors = validate(self.inventory, self.coverage)
         self.assertTrue(any("source_url must use an official portal" in error for error in errors))
         self.assertTrue(any("path does not exist" in error for error in errors))
+
+    def test_structure_preview_cannot_be_claimed_as_archived_legal_text(self):
+        preview_path = "data/structure-preview/fz-67-2002.json"
+        preview_bytes = (ROOT / preview_path).read_bytes()
+        record = self.coverage["acts"][0]
+        record["stage"] = "text_archived"
+        record["official_text_artifact"] = {
+            "path": preview_path,
+            "sha256": hashlib.sha256(preview_bytes).hexdigest(),
+            "source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
+            "captured_on": "2026-12-10",
+            "edition_as_of": "2026-07-26",
+        }
+
+        errors = validate(self.inventory, self.coverage)
+        self.assertTrue(any(
+            "cannot use a structure preview as official text" in error
+            for error in errors
+        ))
+
+    def test_structure_artifact_must_reference_the_exact_archived_source_hash(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = b"raw official source response bytes"
+            structure = b'{"articles": []}\n'
+            (root / "sources").mkdir()
+            (root / "parsed").mkdir()
+            (root / "sources" / "law.mht").write_bytes(source)
+            (root / "parsed" / "law.json").write_bytes(structure)
+            source_sha = hashlib.sha256(source).hexdigest()
+
+            record = self.coverage["acts"][0]
+            record["stage"] = "structure_parsed"
+            record["official_text_artifact"] = {
+                "path": "sources/law.mht",
+                "sha256": source_sha,
+                "source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
+                "captured_on": "2026-12-10",
+                "edition_as_of": "2026-07-26",
+            }
+            record["structure_artifact"] = {
+                "path": "parsed/law.json",
+                "sha256": hashlib.sha256(structure).hexdigest(),
+                "source_sha256": source_sha,
+            }
+
+            self.assertEqual(validate(self.inventory, self.coverage, root=root), [])
+
+            record["structure_artifact"]["source_sha256"] = "0" * 64
+            errors = validate(self.inventory, self.coverage, root=root)
+            self.assertTrue(any(
+                "source_sha256 does not match official_text_artifact.sha256" in error
+                for error in errors
+            ))
+
+    def test_structure_artifact_requires_source_hash(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "sources").mkdir()
+            (root / "parsed").mkdir()
+            source = b"raw official source response bytes"
+            structure = b'{"articles": []}\n'
+            (root / "sources" / "law.mht").write_bytes(source)
+            (root / "parsed" / "law.json").write_bytes(structure)
+
+            record = self.coverage["acts"][0]
+            record["stage"] = "structure_parsed"
+            record["official_text_artifact"] = {
+                "path": "sources/law.mht",
+                "sha256": hashlib.sha256(source).hexdigest(),
+                "source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
+                "captured_on": "2026-12-10",
+                "edition_as_of": "2026-07-26",
+            }
+            record["structure_artifact"] = {
+                "path": "parsed/law.json",
+                "sha256": hashlib.sha256(structure).hexdigest(),
+            }
+
+            errors = validate(self.inventory, self.coverage, root=root)
+            self.assertTrue(any(
+                "structure_artifact.source_sha256 must be 64 lowercase hexadecimal characters"
+                in error
+                for error in errors
+            ))
 
     def test_coverage_rejects_missing_law_record(self):
         self.coverage["acts"].pop()

@@ -64,6 +64,17 @@ class Articles35To37RulesTests(unittest.TestCase):
         self.assertIn("article-37/paragraph-6", indexed)
         self.assertIn("23-P", indexed["article-37/paragraph-6"]["note"])
 
+    def test_article_35_14_2_1_transition_is_machine_readable(self):
+        data = load_metadata(ROOT)
+        notes = data["transitional_notes"]
+        self.assertEqual(len(notes), 1)
+        self.assertEqual(notes[0]["provision_id"], "article-35/paragraph-14.2-1")
+        self.assertIn("after 26 July 2026", notes[0]["note"])
+        rule = (ROOT / "results" / "article35-rules.jsonl").read_text(encoding="utf-8")
+        self.assertIn('"transitional_notes"', rule)
+        summary = (ROOT / "results" / "article35-summary.json").read_text(encoding="utf-8")
+        self.assertIn('"transitional_notes"', summary)
+
     def test_article_35_procedural_deadlines_are_preserved(self):
         lean = (ROOT / "RFElectionLaw" / "Article35.lean").read_text(encoding="utf-8")
         for declaration in (
@@ -166,6 +177,7 @@ class Articles35To37RulesTests(unittest.TestCase):
             self.assertEqual(first["provisional_rule_count"], 89)
             self.assertEqual(first["repealed_provision_count"], 10)
             self.assertEqual(first["interpretive_note_count"], 3)
+            self.assertEqual(first["transitional_note_count"], 1)
             self.assertEqual(first["coverage_effect"], "none; 67-FZ remains locator_recorded")
 
 

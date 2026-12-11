@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "act_id": "fz-67-2002",
+  "source": {
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "reported_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false,
+    "edition_date_reported": "2026-07-26",
+    "source_path": "sources/user-provided/2026-12-11/fz-67-2002.mht"
+  },
+  "current_text_cross_checks": {
+    "39": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/4a33530963c752e2a3610d31148ae5b53dc6140f/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "40": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/afb5baa7a0097b9bec028564c403b579d3ad5a77/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "41": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/da8d4b2e1ac2bbe39257d4a8eb17706b85e2b62f/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    }
+  },
+  "official_amendment_reference": {
+    "citation": "Федеральный закон от 15.05.2024 № 99-ФЗ",
+    "official_publication_url": "https://publication.pravo.gov.ru/document/0001202405150026",
+    "publication_number": "0001202405150026",
+    "published_on": "2024-05-15",
+    "entry_into_force": "2024-05-15",
+    "archive_status": "official_locator_recorded_text_not_archived",
+    "note": "Official publication locator verified through secondary legal publication metadata. Retrieval of the official binary publication from publication.pravo.gov.ru failed in this environment. The consolidated Article 41(4.1) text is present in the archived user MHTML, but that does not constitute an archived official copy of Federal Law No. 99-FZ."
+  },
+  "interpretive_notes": [
+    {
+      "provision_id": "article-39/paragraph-1",
+      "topic": "constitutional_interpretation",
+      "note": "Constitutional Court Judgment No. 6-P of 12 March 2021 reviewed the relationship between Article 38(1.1) and Article 39(1). The Court stated that Article 39(1) concretizes candidate equality and presupposes registration under the same conditions, but terminated proceedings insofar as the constitutionality of Article 39(1) itself was challenged. Do not treat this as invalidation or amendment of Article 39(1).",
+      "provider": "Constitutional Court of the Russian Federation",
+      "reference_url": "https://www.consultant.ru/document/cons_doc_LAW_379267/"
+    },
+    {
+      "provision_id": "article-39/paragraph-1",
+      "topic": "constitutional_interpretation",
+      "note": "Constitutional Court Judgment No. 57-P of 13 December 2024 addressed delayed submission of registration documents following judicial reversal of an initial refusal to certify candidate lists. It discussed Article 39(1) equality as not absolute in that remedial context. The decision's legal holding is not represented as a general exception to equal candidate treatment.",
+      "provider": "Constitutional Court of the Russian Federation",
+      "reference_url": "https://www.consultant.ru/document/cons_doc_LAW_493049/"
+    },
+    {
+      "provision_id": "article-40/paragraph-1",
+      "topic": "judicial_interpretation",
+      "note": "Supreme Court Plenum Resolution No. 24 of 27 June 2023, paragraph 118, gives an example of misuse of official position: appointing subordinate employees as candidate representatives to perform campaign activity during working time. This is a secondary interpretive reference; the model does not incorporate the full resolution.",
+      "provider": "Supreme Court of the Russian Federation",
+      "reference_url": "https://www.consultant.ru/document/cons_doc_LAW_451069/f58864bdf6ab367de6a76446f37ab026c87ad239/"
+    },
+    {
+      "provision_id": "article-40/paragraph-5",
+      "topic": "judicial_interpretation",
+      "note": "Supreme Court Plenum Resolution No. 24 of 27 June 2023, paragraph 118, illustrates the application of the statutory prohibition on using official-position advantages. The statutory list in Article 40(5)(a)-(з) remains modeled from the law text; examples in the Plenum resolution are not added as new statutory subparagraphs.",
+      "provider": "Supreme Court of the Russian Federation",
+      "reference_url": "https://www.consultant.ru/document/cons_doc_LAW_451069/f58864bdf6ab367de6a76446f37ab026c87ad239/"
+    }
+  ],
+  "transitional_notes": [
+    {
+      "provision_id": "article-41/paragraph-4.1",
+      "topic": "temporal_applicability",
+      "note": "Article 41(4.1) was introduced by Federal Law No. 99-FZ of 15 May 2024. The transitional rule applies it only to legal relationships connected with elections or referendums appointed after 15 May 2024. An appointment date equal to 15 May 2024 is not within the stated class; the appointment date is an external input.",
+      "official_reference_url": "https://publication.pravo.gov.ru/document/0001202405150026",
+      "secondary_reference_urls": [
+        "https://www.consultant.ru/document/cons_doc_LAW_37119/da8d4b2e1ac2bbe39257d4a8eb17706b85e2b62f/",
+        "https://www.kontur-extern.ru/info/normativ/document/1/507356-federalnyy-zakon-ot-12-06-2002-n-67-fz?rangeId=6715671"
+      ]
+    }
+  ],
+  "articles": {
+    "39": [
+      {
+        "provision_id": "article-39/paragraph-1",
+        "rule_kind": "other",
+        "status": "active",
+        "actor": "Все кандидаты и избирательные комиссии",
+        "what": "Закрепляет равенство прав и обязанностей всех кандидатов, кроме прямо установленных Федеральным законом исключений.",
+        "quote": "Все кандидаты обладают равными правами и несут равные обязанности"
+      },
+      {
+        "provision_id": "article-39/paragraph-2",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Кандидат и лица, уполномоченные представлять его",
+        "what": "От имени кандидата вправе выступать только уполномоченные представители по финансовым вопросам и доверенные лица; при выдвижении в составе списка — также уполномоченные представители и доверенные лица выдвинувшего список избирательного объединения.",
+        "quote": "От имени кандидатов вправе выступать исключительно их уполномоченные представители по финансовым вопросам"
+      }
+    ],
+    "40": [
+      {
+        "provision_id": "article-40/paragraph-1",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Кандидаты, замещающие публичные должности, служащие, члены органов управления организаций, должностные лица и работники СМИ",
+        "what": "Запрещает указанным категориям кандидатов использовать преимущества должностного или служебного положения при проведении избирательной кампании.",
+        "quote": "при проведении своей избирательной кампании не вправе использовать преимущества своего должностного или служебного положения"
+      },
+      {
+        "provision_id": "article-40/paragraph-2",
+        "rule_kind": "duty",
+        "status": "active",
+        "actor": "Зарегистрированный кандидат, находящийся на государственной или муниципальной службе либо работающий в организации, выпускающей СМИ",
+        "what": "Освобождается от исполнения служебных обязанностей на время участия в выборах и представляет комиссии заверенные копии приказов не позднее пяти дней со дня регистрации; закон субъекта может предусмотреть исключение для муниципальных выборов при численности избирателей не более пяти тысяч.",
+        "quote": "не позднее чем через пять дней со дня регистрации"
+      },
+      {
+        "provision_id": "article-40/paragraph-3",
+        "rule_kind": "repeal",
+        "status": "repealed",
+        "actor": "Историческая редакция Федерального закона № 67-ФЗ",
+        "what": "Пункт 3 статьи 40 утратил силу на основании Федерального закона от 21.07.2005 № 93-ФЗ; сохранён только для исторического покрытия.",
+        "quote": "Пункт утратил силу - Федеральный закон от 21.07.2005"
+      },
+      {
+        "provision_id": "article-40/paragraph-4",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Лица, замещающие публичные должности, государственные и муниципальные служащие и члены органов управления организаций, не являющиеся кандидатами",
+        "what": "Запрещает не являющимся кандидатами лицам использовать служебные преимущества в целях выдвижения или избрания кандидатов, поддержки референдумной инициативы либо получения определённого ответа на вопрос референдума.",
+        "quote": "не вправе использовать преимущества своего должностного или служебного положения в целях выдвижения кандидата"
+      },
+      {
+        "provision_id": "article-40/paragraph-5",
+        "rule_kind": "other",
+        "status": "active",
+        "actor": "Законодатель и правоприменитель",
+        "what": "Определяет использование преимуществ должностного или служебного положения через закрытый перечень способов, перечисленных в подпунктах «а»–«з».",
+        "quote": "Под использованием преимуществ должностного или служебного положения в настоящем Федеральном законе понимается"
+      },
+      {
+        "provision_id": "article-40/paragraph-5.a",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Лица и организации, перечисленные в пункте 5 статьи 40",
+        "what": "Привлечение подчинённых, служебно зависимых лиц, государственных и муниципальных служащих к деятельности в рабочее время, способствующей выдвижению или избранию кандидатов либо продвижению инициативы референдума.",
+        "quote": "привлечение лиц, находящихся в подчинении или в иной служебной зависимости"
+      },
+      {
+        "provision_id": "article-40/paragraph-5.b",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Лица и организации, перечисленные в пункте 5 статьи 40",
+        "what": "Использование помещений государственных органов, органов местного самоуправления и организаций (кроме помещений политических партий), если иным участникам не предоставлено такое же право на равных условиях.",
+        "quote": "использование помещений, занимаемых государственными органами или органами местного самоуправления"
+      },
+      {
+        "provision_id": "article-40/paragraph-5.v",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Лица и организации, перечисленные в пункте 5 статьи 40",
+        "what": "Использование государственной или организационной телефонной, факсимильной и иной связи, оргтехники и информационных услуг для агитации, если это не оплачено из соответствующего фонда.",
+        "quote": "использование телефонной, факсимильной и иных видов связи, оргтехники и информационных услуг"
+      },
+      {
+        "provision_id": "article-40/paragraph-5.g",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Лица и организации, перечисленные в пункте 5 статьи 40",
+        "what": "Безвозмездное или льготное использование транспорта государственной, муниципальной или организационной собственности для соответствующей кампании; предусмотрено исключение для лиц, пользующихся транспортом по законодательству о государственной охране.",
+        "quote": "использование на безвозмездной основе или на льготных условиях транспортных средств"
+      },
+      {
+        "provision_id": "article-40/paragraph-5.d",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Лица и организации, перечисленные в пункте 5 статьи 40",
+        "what": "Сбор подписей и агитация лицами, замещающими публичные должности, служащими, главами местных администраций или членами органов управления организаций в ходе оплачиваемых служебных командировок.",
+        "quote": "сбор подписей избирателей, участников референдума, ведение предвыборной агитации"
+      },
+      {
+        "provision_id": "article-40/paragraph-5.e",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Лица и организации, перечисленные в пункте 5 статьи 40",
+        "what": "Получение доступа к государственным и муниципальным СМИ для сбора подписей или агитации без гарантирования другим участникам равного доступа.",
+        "quote": "доступ (обеспечение доступа) к государственным и муниципальным средствам массовой информации"
+      },
+      {
+        "provision_id": "article-40/paragraph-5.zh",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Лица и организации, перечисленные в пункте 5 статьи 40",
+        "what": "Агитационное выступление на публичном мероприятии, организованном государственными или муниципальными органами либо организациями, кроме политических партий.",
+        "quote": "агитационное выступление в период избирательной кампании, кампании референдума при проведении публичного мероприятия"
+      },
+      {
+        "provision_id": "article-40/paragraph-5.z",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Лица и организации, перечисленные в пункте 5 статьи 40",
+        "what": "Публикация отчётов о проделанной работе и распространение поздравлений или иных материалов от имени кандидата, если они не оплачены из соответствующего избирательного фонда.",
+        "quote": "обнародование в период избирательной кампании, кампании референдума в средствах массовой информации"
+      },
+      {
+        "provision_id": "article-40/paragraph-6",
+        "rule_kind": "exception",
+        "status": "active",
+        "actor": "Депутаты и Президент Российской Федерации",
+        "what": "Соблюдение ограничений пункта 5 не должно препятствовать депутатам и Президенту осуществлять свои полномочия и обязанности перед избирателями.",
+        "quote": "не должно препятствовать осуществлению депутатами, Президентом Российской Федерации своих полномочий"
+      },
+      {
+        "provision_id": "article-40/paragraph-7",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Должностные лица, журналисты и иные творческие работники организаций СМИ, если они являются кандидатами, их доверенными лицами либо представителями избирательных объединений",
+        "what": "Запрещает перечисленным лицам участвовать в освещении избирательной кампании через средства массовой информации.",
+        "quote": "запрещается участвовать в освещении избирательной кампании через средства массовой информации"
+      }
+    ],
+    "41": [
+      {
+        "provision_id": "article-41/paragraph-1",
+        "rule_kind": "duty",
+        "status": "active",
+        "actor": "Работодатель, представитель нанимателя, командир воинской части и администрация образовательной организации",
+        "what": "По заявлению или рапорту обязаны освобождать зарегистрированного кандидата от работы, службы, военных сборов или занятий в любой день и на любое время с момента регистрации до официального опубликования результатов выборов.",
+        "quote": "обязаны по заявлению, рапорту зарегистрированного кандидата освободить его от работы"
+      },
+      {
+        "provision_id": "article-41/paragraph-2",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Работодатель, представитель нанимателя и администрация образовательной организации",
+        "what": "Во время выборов не вправе по своей инициативе увольнять или отчислять зарегистрированного кандидата, переводить его без согласия, направлять в командировку, призывать на военную службу или сборы либо направлять на альтернативную гражданскую службу.",
+        "quote": "зарегистрированный кандидат не может быть по инициативе работодателя"
+      },
+      {
+        "provision_id": "article-41/paragraph-3",
+        "rule_kind": "effect",
+        "status": "active",
+        "actor": "Работодатель и органы, учитывающие трудовой стаж зарегистрированного кандидата",
+        "what": "Время участия зарегистрированного кандидата в выборах засчитывается в общий трудовой стаж по специальности, по которой он работал до регистрации кандидатом.",
+        "quote": "засчитывается в общий трудовой стаж по той специальности"
+      },
+      {
+        "provision_id": "article-41/paragraph-4",
+        "rule_kind": "procedure",
+        "status": "active",
+        "actor": "Председатель Следственного комитета РФ, руководитель соответствующего следственного органа СК РФ, прокурор и зарегистрировавшая кандидата избирательная комиссия",
+        "what": "Устанавливает специальные согласования для возбуждения уголовного дела, привлечения зарегистрированного кандидата в качестве обвиняемого, ходатайства о заключении под стражу и назначения судебного административного наказания; о согласии уведомляется зарегистрировавшая кандидата комиссия.",
+        "quote": "могут быть приняты с согласия Председателя Следственного комитета Российской Федерации"
+      },
+      {
+        "provision_id": "article-41/paragraph-4.1",
+        "rule_kind": "prohibition",
+        "status": "active",
+        "actor": "Зарегистрированный кандидат и орган, ведущий реестр иностранных агентов",
+        "what": "Запрещает включать зарегистрированного кандидата в реестр иностранных агентов; применение ограничено переходным правилом для выборов и референдумов, назначенных после 15.05.2024.",
+        "quote": "Зарегистрированный кандидат не может быть включен в реестр иностранных агентов"
+      },
+      {
+        "provision_id": "article-41/paragraph-5",
+        "rule_kind": "effect",
+        "status": "active",
+        "actor": "Зарегистрированный кандидат и соответствующая избирательная комиссия",
+        "what": "Определяет прекращение прав и обязанностей статуса кандидата после официального опубликования результатов или досрочного выбытия, кроме сохраняющихся обязанностей по пункту 9 статьи 59; также устанавливает случаи признания кандидата либо кандидатов в списке утратившими статус и последствия назначения повторного голосования.",
+        "quote": "Кандидат утрачивает права и освобождается от обязанностей, которые связаны со статусом кандидата"
+      },
+      {
+        "provision_id": "article-41/paragraph-6",
+        "rule_kind": "effect",
+        "status": "active",
+        "actor": "Кандидат, занявший место выбывшего кандидата, и соответствующая избирательная комиссия",
+        "what": "В предусмотренном пунктом 3 статьи 71 случае кандидат, занявший место выбывшего кандидата, вновь приобретает связанные со статусом кандидата права и обязанности.",
+        "quote": "кандидат, занявший место выбывшего кандидата, вновь приобретает права и обязанности"
+      }
+    ]
+  }
+}

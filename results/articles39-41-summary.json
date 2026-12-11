@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Articles 39–41",
+  "rule_count": 24,
+  "provisional_rule_count": 23,
+  "repealed_provision_count": 1,
+  "article_summaries": {
+    "39": {
+      "rule_count": 2,
+      "provisional_rule_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "other": 1,
+        "prohibition": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/4a33530963c752e2a3610d31148ae5b53dc6140f/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    },
+    "40": {
+      "rule_count": 15,
+      "provisional_rule_count": 14,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "duty": 1,
+        "exception": 1,
+        "other": 1,
+        "prohibition": 11,
+        "repeal": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/afb5baa7a0097b9bec028564c403b579d3ad5a77/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    },
+    "41": {
+      "rule_count": 7,
+      "provisional_rule_count": 7,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 3,
+        "procedure": 1,
+        "prohibition": 2
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/da8d4b2e1ac2bbe39257d4a8eb17706b85e2b62f/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    }
+  },
+  "source_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "official_amendment_reference": {
+    "citation": "Федеральный закон от 15.05.2024 № 99-ФЗ",
+    "official_publication_url": "https://publication.pravo.gov.ru/document/0001202405150026",
+    "publication_number": "0001202405150026",
+    "published_on": "2024-05-15",
+    "entry_into_force": "2024-05-15",
+    "archive_status": "official_locator_recorded_text_not_archived",
+    "note": "Official publication locator verified through secondary legal publication metadata. Retrieval of the official binary publication from publication.pravo.gov.ru failed in this environment. The consolidated Article 41(4.1) text is present in the archived user MHTML, but that does not constitute an archived official copy of Federal Law No. 99-FZ."
+  },
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "interpretive_note_count": 4,
+  "transitional_note_count": 1
+}

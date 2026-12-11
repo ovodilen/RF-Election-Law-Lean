@@ -36,3 +36,6 @@ import RFElectionLaw.Article35_1
 import RFElectionLaw.Article36
 import RFElectionLaw.Article37
 import RFElectionLaw.Article38
+import RFElectionLaw.Article39
+import RFElectionLaw.Article40
+import RFElectionLaw.Article41

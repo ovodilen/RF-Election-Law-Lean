@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 58",
+  "article_title": "Порядок создания избирательных фондов и фондов референдума",
+  "structural_provision_count": 48,
+  "rule_count": 48,
+  "provisional_rule_count": 46,
+  "repealed_provision_count": 2,
+  "rule_kind_counts": {
+    "delegation": 3,
+    "duty": 11,
+    "other": 11,
+    "procedure": 3,
+    "prohibition": 18,
+    "repeal": 2
+  },
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/9a2ed64f6cfc4a560564cfc3863011661febacb9/",
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-11",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "archived_official_source_file_count": 0,
+  "repository_user_copy": {
+    "status": "user_supplied_http_copy_archived",
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "byte_length": 1147641,
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false
+  },
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "interpretive_notes": [
+    {
+      "provision_id": "article-58/paragraph-1",
+      "note": "Constitutional Court Judgment No. 10-P of 14 November 2005 considered the interrelated provisions of Article 58 and the former Article 48(5), holding unconstitutional the interpretation that would prohibit citizens from personally conducting campaigning against all candidates using their own funds where the ballot included a 'against all' option. This is a historical, context-specific constitutional interpretation, not a declaration that all of Article 58 is invalid.",
+      "url": "https://www.kontur-extern.ru/info/normativ/document/7/86583-postanovlenie-konstitutsionnogo-suda-rf-ot-14-11-2005-n-10-p"
+    }
+  ],
+  "transitional_notes": [
+    {
+      "provision_id": "article-58/paragraph-1",
+      "article": 58,
+      "amendment": "Federal Law No. 99-FZ of 15 May 2024",
+      "note": "ConsultantPlus states that Article 58 in the version amended by Federal Law No. 99-FZ applies to legal relations connected with elections and referenda appointed after 15 May 2024."
+    },
+    {
+      "provision_id": "article-58/paragraph-11",
+      "article": 58,
+      "amendment": "Federal Law No. 115-FZ of 23 May 2025",
+      "note": "Paragraphs 11 and 12 in the version amended by Federal Law No. 115-FZ apply to relations connected with elections/referenda appointed after 1 January 2026; insofar as special accounts are opened remotely, the transition applies only after 1 January 2028."
+    },
+    {
+      "provision_id": "article-58/paragraph-12",
+      "article": 58,
+      "amendment": "Federal Law No. 115-FZ of 23 May 2025",
+      "note": "Paragraphs 11 and 12 in the version amended by Federal Law No. 115-FZ apply to relations connected with elections/referenda appointed after 1 January 2026; insofar as special accounts are opened remotely, the transition applies only after 1 January 2028."
+    },
+    {
+      "provision_id": "article-58/paragraph-11",
+      "article": 58,
+      "amendment": "Federal Law No. 130-FZ of 2 May 2026",
+      "note": "ConsultantPlus states that Article 58 in the version amended by Federal Law No. 130-FZ applies to legal relations connected with elections and referenda appointed after 2 May 2026."
+    }
+  ],
+  "interpretive_note_count": 1,
+  "transitional_note_count": 4
+}

@@ -44,3 +44,6 @@ jobs:
 
       - run: python tools/export_articles17_19_rules.py
       - run: git diff --exit-code -- results/article17-rules.csv results/article18-rules.csv results/article19-rules.csv results/article17-summary.json results/article18-summary.json results/article19-summary.json results/articles17-19-summary.json
+
+      - run: python tools/export_articles20_24_rules.py
+      - run: git diff --exit-code -- results/article20-rules.jsonl results/article21-rules.jsonl results/article22-rules.jsonl results/article23-rules.jsonl results/article24-rules.jsonl results/article20-rules.csv results/article21-rules.csv results/article22-rules.csv results/article23-rules.csv results/article24-rules.csv results/article20-summary.json results/article21-summary.json results/article22-summary.json results/article23-summary.json results/article24-summary.json results/articles20-24-summary.json

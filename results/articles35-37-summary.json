@@ -7,85 +7,85 @@
   "repealed_provision_count": 10,
   "article_summaries": {
     "35": {
-      "rule_count": 42,
-      "provisional_rule_count": 33,
-      "repealed_provision_count": 9,
-      "rule_kind_counts": {
-        "delegation": 3,
-        "duty": 17,
-        "other": 1,
-        "permission": 5,
-        "procedure": 4,
-        "prohibition": 3,
-        "repeal": 9
-      },
-      "current_text_cross_check": {
-        "provider": "ConsultantPlus",
-        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/669e131275baa0c84e52ad39ae2a3cafc4be1548/",
-        "edition_date_reported": "2026-07-26",
-        "checked_on": "2026-12-11",
-        "status": "secondary_reference_cross_check_only"
-      }
+    "rule_count": 42,
+    "provisional_rule_count": 33,
+    "repealed_provision_count": 9,
+    "rule_kind_counts": {
+      "delegation": 3,
+      "duty": 17,
+      "other": 1,
+      "permission": 5,
+      "procedure": 4,
+      "prohibition": 3,
+      "repeal": 9
     },
-    "36": {
-      "rule_count": 13,
-      "provisional_rule_count": 13,
-      "repealed_provision_count": 0,
-      "rule_kind_counts": {
-        "duty": 7,
-        "effect": 1,
-        "permission": 1,
-        "procedure": 2,
-        "prohibition": 1,
-        "right": 1
-      },
-      "current_text_cross_check": {
-        "provider": "ConsultantPlus",
-        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/75f367ee7e19a9b282b6610b17d892f7f855650f/",
-        "edition_date_reported": "2026-07-26",
-        "checked_on": "2026-12-11",
-        "status": "secondary_reference_cross_check_only"
-      }
-    },
-    "37": {
-      "rule_count": 32,
-      "provisional_rule_count": 31,
-      "repealed_provision_count": 1,
-      "rule_kind_counts": {
-        "delegation": 2,
-        "duty": 18,
-        "effect": 1,
-        "permission": 3,
-        "procedure": 3,
-        "prohibition": 2,
-        "repeal": 1,
-        "right": 2
-      },
-      "current_text_cross_check": {
-        "provider": "ConsultantPlus",
-        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/434b59bc5f3bef0ae12f0ca5454a6623f83a14f1/",
-        "edition_date_reported": "2026-07-26",
-        "checked_on": "2026-12-11",
-        "status": "secondary_reference_cross_check_only"
-      }
-    },
-    "35.1": {
-      "rule_count": 12,
-      "provisional_rule_count": 12,
-      "repealed_provision_count": 0,
-      "rule_kind_counts": {
-        "delegation": 1,
-        "duty": 4,
-        "exception": 7
-      },
-      "current_text_cross_check": {
-        "provider": "ConsultantPlus",
-        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/f03a65df253eee2575073ee18dc6fa2d9c5c03b9/",
-        "edition_date_reported": "2026-07-26",
-        "checked_on": "2026-12-11",
-        "status": "secondary_reference_cross_check_only"
-      }
+    "current_text_cross_check": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/669e131275baa0c84e52ad39ae2a3cafc4be1548/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
     }
+  },
+    "35.1": {
+    "rule_count": 12,
+    "provisional_rule_count": 12,
+    "repealed_provision_count": 0,
+    "rule_kind_counts": {
+      "delegation": 1,
+      "duty": 4,
+      "exception": 7
+    },
+    "current_text_cross_check": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/f03a65df253eee2575073ee18dc6fa2d9c5c03b9/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    }
+  },
+    "36": {
+    "rule_count": 13,
+    "provisional_rule_count": 13,
+    "repealed_provision_count": 0,
+    "rule_kind_counts": {
+      "duty": 7,
+      "effect": 1,
+      "permission": 1,
+      "procedure": 2,
+      "prohibition": 1,
+      "right": 1
+    },
+    "current_text_cross_check": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/75f367ee7e19a9b282b6610b17d892f7f855650f/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    }
+  },
+    "37": {
+    "rule_count": 32,
+    "provisional_rule_count": 31,
+    "repealed_provision_count": 1,
+    "rule_kind_counts": {
+      "delegation": 2,
+      "duty": 18,
+      "effect": 1,
+      "permission": 3,
+      "procedure": 3,
+      "prohibition": 2,
+      "repeal": 1,
+      "right": 2
+    },
+    "current_text_cross_check": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/434b59bc5f3bef0ae12f0ca5454a6623f83a14f1/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    }
+  }
   },
   "source_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
   "source_transport": "unencrypted_http",

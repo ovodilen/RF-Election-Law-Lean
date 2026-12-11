@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   archive:
@@ -32,14 +31,26 @@ jobs:
         run: python tools/import_user_law_zip.py sources/incoming/2026-12-11/zakony.zip --root .
       - name: Archive Tver Law No. 75-ZO
         run: python tools/archive_tver_amendment_pdf.py sources/incoming/2026-12-11/75-zo.pdf --root .
-      - name: Validate imported sources and project data
+      - name: Validate Python, inventory, coverage and generated results
         run: |
           python -m unittest discover -s tests -p "test_*.py" -v
           python tools/validate_inventory.py
           python tools/validate_coverage.py
+          python tools/export_rules.py
+          git diff --exit-code -- results/rules.csv results/summary.json
+          python tools/export_article12_rules.py
+          git diff --exit-code -- results/article12-rules.csv results/article12-summary.json
+          python tools/export_article13_rules.py
+          git diff --exit-code -- results/article13-rules.csv results/article13-summary.json
+          python tools/export_article14_rules.py
+          git diff --exit-code -- results/article14-rules.csv results/article14-summary.json
+          python tools/export_article15_rules.py
+          git diff --exit-code -- results/article15-rules.csv results/article15-summary.json
+      - name: Lean build
+        uses: leanprover/lean-action@v1
+        with:
+          build: true
       - name: Commit archived sources to this PR branch
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,10 +58,10 @@ jobs:
           git add sources/tver/2026-75-ZO.pdf sources/tver/2026-75-ZO.manifest.json
           git add data/source_intake.json data/user-source-archive-manifest.json data/inventory.json
           git rm sources/incoming/2026-12-11/zakony.zip sources/incoming/2026-12-11/75-zo.pdf
+          git rm sources/incoming/2026-12-11/.gitkeep
           if git diff --cached --quiet; then
             echo "No source changes to commit."
           else
             git commit -m "Archive seven election laws and Tver amendment 75-ZO"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
-          gh workflow run ci.yml --ref "${GITHUB_REF_NAME}"

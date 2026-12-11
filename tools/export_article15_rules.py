@@ -117,7 +117,7 @@ def export_rules(root: Path = ROOT) -> dict:
     rules = load_rules(root / "results" / "article15-rules.jsonl")
     csv_path = root / "results" / "article15-rules.csv"
     with csv_path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\\r\\n")
+        writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\r\n")
         writer.writeheader()
         writer.writerows(flatten(rule) for rule in rules)
 
@@ -156,7 +156,7 @@ def export_rules(root: Path = ROOT) -> dict:
         ],
     }
     (root / "results" / "article15-summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     return summary

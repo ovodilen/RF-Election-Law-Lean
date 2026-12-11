@@ -36,20 +36,19 @@ jobs:
             cp sources/incoming/2026-12-11/75-zo.pdf "$RUNNER_TEMP/75-zo.pdf"
             python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root . --retrieval-transport user_supplied
           else
-            url="https://publication.pravo.gov.ru/File/GetFile/6900202612100005?type=pdf"
-            if curl --fail --location --retry 1 --connect-timeout 10 --max-time 45 \
-              --proto '=https' --proto-redir '=https' \
+            metadata_url="http://publication.pravo.gov.ru/api/Document?eoNumber=6900202612100005"
+            curl --fail --location --retry 1 --connect-timeout 10 --max-time 30 \
+              --proto '=http' --proto-redir '=http' \
               -H "User-Agent: RF-Election-Law-Lean-source-archive/1.0" \
-              "$url" -o "$RUNNER_TEMP/75-zo.pdf"; then
-              python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root . --retrieval-url "$url" --retrieval-transport https
-            else
-              url="http://publication.pravo.gov.ru/File/GetFile/6900202612100005?type=pdf"
-              curl --fail --location --retry 1 --connect-timeout 10 --max-time 45 \
-                --proto '=http' --proto-redir '=http' \
-                -H "User-Agent: RF-Election-Law-Lean-source-archive/1.0" \
-                "$url" -o "$RUNNER_TEMP/75-zo.pdf"
-              python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root . --retrieval-url "$url" --retrieval-transport http
-            fi
+              "$metadata_url" -o "$RUNNER_TEMP/75-zo-metadata.json"
+            METADATA_PATH="$RUNNER_TEMP/75-zo-metadata.json" python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path(os.environ["METADATA_PATH"]).read_text(encoding="utf-8"))
+          print(json.dumps(data, ensure_ascii=False, indent=2))
+          PY
+            echo "Metadata probe only; stop here until the actual file URL is resolved."
+            exit 1
           fi
       - name: Validate Python, inventory, coverage and generated results
         run: |

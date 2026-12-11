@@ -863,5 +863,14 @@
         "quote": "Списки политических партий, на которые распространяется действие пунктов 4 - 7 настоящей статьи, составляются избирательной комиссией соответствующего субъекта Российской Федерации"
       }
     ]
-  }
+  },
+  "transitional_notes": [
+    {
+      "provision_id": "article-35/paragraph-14.2-1",
+      "topic": "temporal_applicability",
+      "note": "Paragraph 14.2-1 of Article 35 applies to legal relations arising in connection with elections appointed after 26 July 2026. This transition rule is established by part 2 of Article 2 of Federal Law No. 261-FZ of 26 July 2026. It is not a blanket rule for elections appointed on or before that date.",
+      "provider": "ConsultantPlus",
+      "reference_url": "https://www.consultant.ru/document/cons_doc_LAW_37119/669e131275baa0c84e52ad39ae2a3cafc4be1548/"
+    }
+  ]
 }

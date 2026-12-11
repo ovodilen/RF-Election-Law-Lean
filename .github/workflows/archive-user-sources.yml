@@ -23,14 +23,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check both source uploads are present
-        run: |
-          test -f sources/incoming/2026-12-11/zakony.zip
-          test -f sources/incoming/2026-12-11/75-zo.pdf
+      - name: Validate source upload
+        run: test -f sources/incoming/2026-12-11/zakony.zip
       - name: Archive seven MHTML laws
         run: python tools/import_user_law_zip.py sources/incoming/2026-12-11/zakony.zip --root .
-      - name: Archive Tver Law No. 75-ZO
-        run: python tools/archive_tver_amendment_pdf.py sources/incoming/2026-12-11/75-zo.pdf --root .
+      - name: Obtain official PDF for Tver Law No. 75-ZO
+        run: |
+          if [ -f sources/incoming/2026-12-11/75-zo.pdf ]; then
+            cp sources/incoming/2026-12-11/75-zo.pdf "$RUNNER_TEMP/75-zo.pdf"
+          else
+            curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 120 \
+              --proto '=https' --proto-redir '=https' \
+              -H "User-Agent: RF-Election-Law-Lean-source-archive/1.0" \
+              "https://publication.pravo.gov.ru/document/6900202612100005" \
+              -o "$RUNNER_TEMP/75-zo.pdf"
+          fi
+          python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root .
       - name: Validate Python, inventory, coverage and generated results
         run: |
           python -m unittest discover -s tests -p "test_*.py" -v
@@ -57,8 +65,11 @@ jobs:
           git add sources/user-provided/2026-12-11
           git add sources/tver/2026-75-ZO.pdf sources/tver/2026-75-ZO.manifest.json
           git add data/source_intake.json data/user-source-archive-manifest.json data/inventory.json
-          git rm sources/incoming/2026-12-11/zakony.zip sources/incoming/2026-12-11/75-zo.pdf
+          git rm sources/incoming/2026-12-11/zakony.zip
           git rm sources/incoming/2026-12-11/.gitkeep
+          if [ -f sources/incoming/2026-12-11/75-zo.pdf ]; then
+            git rm sources/incoming/2026-12-11/75-zo.pdf
+          fi
           if git diff --cached --quiet; then
             echo "No source changes to commit."
           else

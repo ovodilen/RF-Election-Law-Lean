@@ -211,6 +211,12 @@ def build_rule(article: str, row: dict, data: dict) -> dict:
     ]
     if notes:
         rule["interpretive_notes"] = notes
+    transitional_notes = [
+        note for note in data.get("transitional_notes", [])
+        if note.get("provision_id") == row["provision_id"]
+    ]
+    if transitional_notes:
+        rule["transitional_notes"] = transitional_notes
     return rule
 
 
@@ -489,6 +495,12 @@ def export(root: Path) -> dict:
         ]
         if note_subset:
             summary["interpretive_notes"] = note_subset
+        transitional_note_subset = [
+            note for note in data.get("transitional_notes", [])
+            if note["provision_id"].startswith(f"article-{article}/")
+        ]
+        if transitional_note_subset:
+            summary["transitional_notes"] = transitional_note_subset
         (root / "results" / f"article{article.replace('.', '_')}-summary.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
@@ -517,6 +529,7 @@ def export(root: Path) -> dict:
         "source_authenticated_by_tls": False,
         "coverage_effect": "none; 67-FZ remains locator_recorded",
         "interpretive_note_count": len(data.get("interpretive_notes", [])),
+        "transitional_note_count": len(data.get("transitional_notes", [])),
     }
     (root / "results" / "articles35-37-summary.json").write_text(
         json.dumps(combined, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

@@ -1,4 +1,7 @@
 import csv, hashlib, json, sys, tempfile, unittest
+from email import policy
+from email.parser import BytesParser
+from html.parser import HTMLParser
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
@@ -23,10 +26,23 @@ class Articles17To19RulesTests(unittest.TestCase):
         source=ROOT/"sources"/"user-provided"/"2026-12-11"/"fz-67-2002.mht"
         self.assertTrue(source.is_file())
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),SOURCE_SHA256)
-    def test_quotes_rules_and_limitations_are_nonempty(self):
+    def test_quotes_are_exact_fragments_of_the_archived_user_source(self):
+        source=ROOT/"sources"/"user-provided"/"2026-12-11"/"fz-67-2002.mht"
+        message=BytesParser(policy=policy.default).parsebytes(source.read_bytes())
+        part=next(p for p in message.walk() if p.get_content_type()=="text/html")
+        html=part.get_payload(decode=True).decode(part.get_content_charset() or "windows-1251",errors="replace")
+        class TextOnly(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.parts=[]
+            def handle_data(self,data):
+                self.parts.append(data)
+        parser=TextOnly(); parser.feed(html)
+        normalize=lambda value:" ".join(value.replace("\\xa0"," ").split())
+        source_text=normalize(" ".join(parser.parts))
         for article in ARTICLES:
             for r in load_rules(ROOT,article):
                 self.assertTrue(r["quote"].strip(),r["rule_id"])
+                self.assertIn(normalize(r["quote"]),source_text,r["rule_id"])
                 self.assertGreaterEqual(len(r["formal_rule"]["rule"]),10)
                 self.assertTrue(r["limitations"])
     def test_repealed_provisions_are_historical_not_current_rules(self):

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "received_on": "2026-12-11",
-  "generated_at_utc": "2026-12-11T10:59:08+00:00",
+  "generated_at_utc": "2026-12-11T11:02:41+00:00",
   "original_upload_filename": "zakony.zip",
   "original_upload_byte_length": 749202,
   "original_upload_sha256": "9c33a2af35bdbef950b46d32b93b0849fdc72090984403a55f441cae057e81e1",
@@ -174,9 +174,9 @@
       "parent_act_id": "tver-referendum-law-26-zo-2007",
       "page_count": 14,
       "delayed_application": "По статье 2 части 2 положения статей 10 и 11 базового закона в части открытия специальных счетов фонда референдума без личного присутствия применяются к правоотношениям по референдумам, назначенным после 01.01.2028.",
-      "provenance_note": "The PDF bytes are pinned by size and SHA-256 to the exact copy provided for this project. The publication title, number and date were cross-checked against the official metadata API. The retrieval transport is recorded separately; a matching digest does not itself prove TLS origin.",
+      "provenance_note": "Downloaded from the official publication portal over HTTP; the PDF bytes match the copy supplied for this project and the metadata API record. HTTP transport does not authenticate the server by TLS.",
       "coverage_effect": "none; an amendment PDF does not constitute a consolidated base-act text",
-      "archived_at_utc": "2026-12-11T10:59:08+00:00"
+      "archived_at_utc": "2026-12-11T11:02:41+00:00"
     }
   ]
 }

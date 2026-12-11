@@ -359,7 +359,13 @@ def export(root: Path) -> dict:
         "article_count": len(ARTICLES), "structural_provision_count": len(all_rules), "rule_count": len(all_rules),
         "provisional_rule_count": sum(r["status"] == "provisional_formalization" for r in all_rules),
         "repealed_provision_count": sum(r["status"] == "repealed_provision_retained_for_history" for r in all_rules),
-        "article_summaries": summaries, "source_sha256": data["source"]["sha256"],
+        # JSON object keys that look like integers are serialized before decimal
+        # article labels; keep exporter output stable with JavaScript tooling.
+        "article_summaries": {
+            article: summaries[article]
+            for article in sorted(summaries, key=lambda value: (1, value) if "." in value else (0, int(value)))
+        },
+        "source_sha256": data["source"]["sha256"],
         "source_transport": "unencrypted_http", "source_authenticated_by_tls": False,
         "archived_official_source_file_count": 0, "official_amendment_references": data["official_amendment_references"],
         "transitional_note_count": len(data.get("transitional_notes", [])),

@@ -115,9 +115,9 @@ def archive_pdf(
         "page_count": 14,
         "delayed_application": PDF["delayed_application"],
         "provenance_note": (
-            "The PDF bytes are pinned to the exact user-provided copy by size and SHA-256. "
-            "The publication title, number and date were cross-checked against the publication record. "
-            "The retrieval transport is recorded separately and is not upgraded by the matching digest."
+            "The PDF bytes are pinned by size and SHA-256 to the exact copy provided for this project. "
+            "The publication title, number and date were cross-checked against the official metadata API. "
+            "The retrieval transport is recorded separately; a matching digest does not itself prove TLS origin."
         ),
         "coverage_effect": "none; an amendment PDF does not constitute a consolidated base-act text",
         "archived_at_utc": imported_at,
@@ -164,7 +164,7 @@ def archive_pdf(
         "citation": PDF["citation"],
         "publication_number": PDF["publication_number"],
         "publication_date": PDF["published_on"],
-        "url": PDF["url"],
+        "url": PDF["official_publication_url"],
         "effective_from": PDF["effective_from"],
         "text_status": "user_supplied_official_publication_pdf_archived",
     }

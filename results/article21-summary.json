@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 21",
+  "rule_count": 28,
+  "provisional_rule_count": 28,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "competence": 3,
+    "composition": 1,
+    "duty": 4,
+    "eligibility": 1,
+    "permission": 1,
+    "power": 13,
+    "procedure": 1,
+    "status": 3,
+    "term": 1
+  },
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/fd0df9a51ab9cef22e50ec0cb752aecec0ed6a05/",
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-11",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "archived_official_source_file_count": 0,
+  "repository_user_copy": {
+    "status": "user_supplied_http_copy_archived",
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "byte_length": 1147641,
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false
+  },
+  "coverage_effect": "none; 67-FZ remains locator_recorded"
+}

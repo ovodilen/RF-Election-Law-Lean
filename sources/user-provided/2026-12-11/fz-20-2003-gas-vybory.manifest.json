@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "act_id": "fz-20-2003-gas-vybory",
+  "citation": "Федеральный закон от 10.01.2003 № 20-ФЗ",
+  "source_kind": "user_supplied_mhtml_export",
+  "original_filename": "ФЗ-20-ФЗ-10_01_2003.rtf",
+  "archive_path": "sources/user-provided/2026-12-11/fz-20-2003-gas-vybory.mht",
+  "source_byte_length": 77640,
+  "source_sha256": "6d563687741e91c20e6939e61da8a48bcc4c619348eddc2d22f2c498bec17405",
+  "html_part_count": 1,
+  "html_charset": "windows-1251",
+  "html_payload_byte_length": 76632,
+  "html_payload_sha256": "ca49145d971409a1652e021b5cc318b785d7a09effe9f4a14838d927bf5cd813",
+  "reported_provenance": "origin_not_embedded_in_upload",
+  "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=9&nd=102079678&intelsearch=",
+  "coverage_effect": "none; user-supplied bytes are not an authenticated HTTPS capture"
+}

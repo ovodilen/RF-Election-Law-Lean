@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "act_id": "fkz-5-2004-referendum",
+  "citation": "Федеральный конституционный закон от 28.06.2004 № 5-ФКЗ",
+  "source_kind": "user_supplied_mhtml_export",
+  "original_filename": "ФКЗ-5-ФКЗ-28_06_2004.rtf",
+  "archive_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.mht",
+  "source_byte_length": 423034,
+  "source_sha256": "0b934387caf7fab0a8a77d43ed654340d76c3d09b0d7b8267ae685fb841eb87f",
+  "html_part_count": 1,
+  "html_charset": "windows-1251",
+  "html_payload_byte_length": 421974,
+  "html_payload_sha256": "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929802a9b24c71b59b",
+  "reported_provenance": "origin_not_embedded_in_upload",
+  "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594",
+  "coverage_effect": "none; user-supplied bytes are not an authenticated HTTPS capture"
+}

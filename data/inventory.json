@@ -198,6 +198,14 @@
         "status": "exact_document_locator_pending",
         "search_title": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
         "note": "Не смешивать с Законом Тверской области от 13.07.2022 № 26-ЗО, который вносил изменения, и с законом о местном референдуме."
+      },
+      "latest_known_official_amendment": {
+        "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+        "publication_number": "6900202612100005",
+        "publication_date": "2026-12-10",
+        "url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+        "effective_from": "2026-12-10",
+        "text_status": "official_portal_http_pdf_archived"
       }
     },
     {
@@ -294,6 +302,24 @@
       "url": "https://publication.pravo.gov.ru/Document/View/6900201805110003",
       "role": "amendment_source",
       "text_status": "metadata_only_in_lexifina_tver_catalogue"
+    },
+    {
+      "id": "tver-referendum-amendment-75-zo-2026",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+      "adopted_on": "2026-12-07",
+      "publication_number": "6900202612100005",
+      "publication_date": "2026-12-10",
+      "url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+      "role": "latest_known_amendment",
+      "effective_from": "2026-12-10",
+      "text_status": "official_portal_http_pdf_archived",
+      "source_artifact": {
+        "path": "sources/tver/2026-75-ZO.pdf",
+        "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+        "byte_length": 1893383
+      },
+      "delayed_application": "По статье 2 части 2 положения статей 10 и 11 базового закона в части открытия специальных счетов фонда референдума без личного присутствия применяются к правоотношениям по референдумам, назначенным после 01.01.2028."
     }
   ]
 }

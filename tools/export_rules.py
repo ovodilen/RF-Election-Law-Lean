@@ -122,11 +122,21 @@ def export_rules(root: Path = ROOT) -> dict:
         "source_transport": "unencrypted_http",
         "source_authenticated_by_tls": False,
         "archived_source_file_count": sum(rule["source"].get("source_path") is not None for rule in rules),
+        "repository_copy_file_count": 1,
+        "repository_copy": {
+            "status": "user_supplied_http_copy_archived",
+            "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+            "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+            "byte_length": 1147641,
+            "transport_security": "unencrypted_http",
+            "server_authenticated_by_tls": False,
+            "coverage_effect": "does_not_advance_official_text_coverage",
+        },
         "coverage_effect": "none; 67-FZ remains locator_recorded",
         "limitations": [
             "Rules are provisional formalizations, not a legal opinion.",
             "The supplied source was received over unencrypted HTTP and is not TLS-authenticated.",
-            "The source bytes have not yet been committed to the repository.",
+            "A byte-identical user-supplied MHTML copy is present in the repository; it was received over unencrypted HTTP and is not TLS-authenticated. It remains an intake copy, not a verified official-text artifact.",
             "Lean declarations model stated inputs and do not determine legal facts or resolve special statutory exceptions.",
         ],
     }

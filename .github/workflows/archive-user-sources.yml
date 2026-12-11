@@ -1,92 +1,111 @@
-name: Archive hash-verified user source copies
+name: Archive submitted election-law sources
 
 on:
   push:
     branches:
-      - main
+      - codex/archive-user-law-sources-2026-12-11
     paths:
+      - sources/incoming/2026-12-11/zakony.zip
+      - sources/incoming/2026-12-11/75-zo.pdf
+      - tools/archive_tver_amendment_pdf.py
+      - tools/import_user_law_zip.py
+      - tools/verify_archived_user_law_sources.py
+      - tests/test_archived_user_law_sources.py
       - .github/workflows/archive-user-sources.yml
-      - tools/capture_official_text.py
-      - tools/import_user_sources.py
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency:
-  group: archive-user-sources
-  cancel-in-progress: false
-
 jobs:
   archive:
-    name: Import exact HTTP source copies
+    if: github.ref_name == 'codex/archive-user-law-sources-2026-12-11'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Check out main
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: main
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Capture both registered portal exports
+      - name: Verify or import seven MHTML laws
         shell: bash
         run: |
-          set -euo pipefail
-          inbox="${RUNNER_TEMP}/source-inbox"
-          mkdir -p "$inbox"
-          failed=0
-
-          python tools/capture_official_text.py \
-            "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all" \
-            --allow-insecure-http \
-            --output "$inbox/fz-67-2002.mht" || failed=1
-
-          python tools/capture_official_text.py \
-            "http://pravo.gov.ru/proxy/ips/?savertf=&nd=117032849&page=all" \
-            --allow-insecure-http \
-            --output "$inbox/tver-code-20-zo-2003.mht" || failed=1
-
-          if [ "$failed" -ne 0 ]; then
-            echo "At least one portal capture failed; no repository files will be committed."
-            exit 1
+          if [ -f sources/incoming/2026-12-11/zakony.zip ]; then
+            python tools/import_user_law_zip.py sources/incoming/2026-12-11/zakony.zip --root .
+          else
+            python tools/verify_archived_user_law_sources.py --root .
           fi
-
-      - name: Verify fingerprints and import exact bytes
-        run: |
-          python tools/import_user_sources.py \
-            --fz67 "${RUNNER_TEMP}/source-inbox/fz-67-2002.mht" \
-            --tver-code "${RUNNER_TEMP}/source-inbox/tver-code-20-zo-2003.mht"
-
-      - name: Commit only after both source fingerprints match
+      - name: Obtain official PDF for Tver Law No. 75-ZO
         shell: bash
         run: |
-          set -euo pipefail
-          if [ -z "$(git status --porcelain --untracked-files=all)" ]; then
-            echo "The exact verified source copies are already archived."
-            exit 0
-          fi
+          if [ -f sources/incoming/2026-12-11/75-zo.pdf ]; then
+            cp sources/incoming/2026-12-11/75-zo.pdf "$RUNNER_TEMP/75-zo.pdf"
+            python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root . --retrieval-transport user_supplied
+          else
+            metadata_url="http://publication.pravo.gov.ru/api/Document?eoNumber=6900202612100005"
+            curl --fail --location --retry 1 --connect-timeout 10 --max-time 30 \
+              --proto '=http' --proto-redir '=http' \
+              -H "User-Agent: RF-Election-Law-Lean-source-archive/1.0" \
+              "$metadata_url" -o "$RUNNER_TEMP/75-zo-metadata.json"
+            METADATA_PATH="$RUNNER_TEMP/75-zo-metadata.json" python - <<'PY'
+          import json, os
+          from pathlib import Path
 
-          git add \
-            sources/user-provided \
-            data/source_intake.json \
-            data/structure-preview \
-            results/initial-structure.json
-          git diff --cached --check
+          data = json.loads(Path(os.environ["METADATA_PATH"]).read_text(encoding="utf-8"))
+          expected = {
+              "eoNumber": "6900202612100005",
+              "number": "75-ЗО",
+              "documentDate": "2026-12-07T00:00:00",
+              "publishDateShort": "2026-12-10T00:00:00",
+              "pdfFileLength": 1893383,
+              "pagesCount": 14,
+          }
+          for key, value in expected.items():
+              if data.get(key) != value:
+                  raise SystemExit(f"official metadata mismatch: {key}: {data.get(key)!r}")
+          print(f"OK: official metadata {data['eoNumber']} ({data['pdfFileLength']} bytes, {data['pagesCount']} pages)")
+          PY
+            download_url="http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202612100005"
+            curl --fail --location --retry 2 --retry-all-errors --connect-timeout 10 --max-time 90 \
+              --proto '=http' --proto-redir '=http' \
+              -H "User-Agent: RF-Election-Law-Lean-source-archive/1.0" \
+              "$download_url" -o "$RUNNER_TEMP/75-zo.pdf"
+            python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root . --retrieval-url "$download_url" --retrieval-transport http
+          fi
+      - name: Validate Python, inventory, coverage and generated results
+        run: |
+          python -m unittest discover -s tests -p "test_*.py" -v
+          python tools/validate_inventory.py
+          python tools/validate_coverage.py
+          python tools/export_rules.py
+          git diff --exit-code -- results/rules.csv results/summary.json
+          python tools/export_article12_rules.py
+          git diff --exit-code -- results/article12-rules.csv results/article12-summary.json
+          python tools/export_article13_rules.py
+          git diff --exit-code -- results/article13-rules.csv results/article13-summary.json
+          python tools/export_article14_rules.py
+          git diff --exit-code -- results/article14-rules.csv results/article14-summary.json
+          python tools/export_article15_rules.py
+          git diff --exit-code -- results/article15-rules.csv results/article15-summary.json
+      - name: Lean build
+        uses: leanprover/lean-action@v1
+        with:
+          build: true
+      - name: Commit archived sources to this PR branch
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Archive hash-verified user-provided election-law sources"
-          git push origin HEAD:main
-
-      - name: Preserve capture inputs and HTTP manifests as a workflow artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: user-source-capture-${{ github.run_id }}
-          path: ${{ runner.temp }}/source-inbox/
-          if-no-files-found: warn
-          retention-days: 30
+          git add sources/user-provided/2026-12-11
+          git add sources/tver/2026-75-ZO.pdf sources/tver/2026-75-ZO.manifest.json
+          git add data/source_intake.json data/user-source-archive-manifest.json data/inventory.json
+          git add data/structure-preview/fz-67-2002.json data/structure-preview/tver-code-20-zo-2003.json
+          git rm --ignore-unmatch sources/incoming/2026-12-11/zakony.zip
+          git rm --ignore-unmatch sources/incoming/2026-12-11/.gitkeep
+          git rm --ignore-unmatch sources/incoming/2026-12-11/75-zo.pdf
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "Archive seven election laws and Tver amendment 75-ZO"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

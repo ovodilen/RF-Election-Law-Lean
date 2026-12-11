@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-local-referendum-law-70-zo-2018",
+  "citation": "Закон Тверской области от 10.12.2018 № 70-ЗО",
+  "source_kind": "user_supplied_mhtml_export",
+  "original_filename": "З-70-ЗО-10_12_2018.rtf",
+  "archive_path": "sources/user-provided/2026-12-11/tver-local-referendum-law-70-zo-2018.mht",
+  "source_byte_length": 456740,
+  "source_sha256": "7146502fb7adf52e6e054607af5b3c4e814f6b512d03c3d4a1fc5d7a020cf9e7",
+  "html_part_count": 1,
+  "html_charset": "windows-1251",
+  "html_payload_byte_length": 449834,
+  "html_payload_sha256": "0ddfaf8e748689cfe0a2f5d9650d8b8c5dfd6cad29c0599e1dcd2c253c93b819",
+  "reported_provenance": "origin_not_embedded_in_upload",
+  "official_portal_locator": "https://publication.pravo.gov.ru/Document/View/6900201812110004",
+  "coverage_effect": "none; user-supplied bytes are not an authenticated HTTPS capture"
+}

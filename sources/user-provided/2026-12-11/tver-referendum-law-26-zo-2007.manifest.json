@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-referendum-law-26-zo-2007",
+  "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО",
+  "source_kind": "user_supplied_mhtml_export",
+  "original_filename": "З-26-ЗО-12_04_2007.rtf",
+  "archive_path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.mht",
+  "source_byte_length": 398264,
+  "source_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+  "html_part_count": 1,
+  "html_charset": "windows-1251",
+  "html_payload_byte_length": 393592,
+  "html_payload_sha256": "1844ee3b2b0b4ac1931c40effa98744f37de307970a3e75e3bcf57a4b90365fa",
+  "reported_provenance": "origin_not_embedded_in_upload",
+  "official_portal_locator": null,
+  "coverage_effect": "none; user-supplied bytes are not an authenticated HTTPS capture"
+}

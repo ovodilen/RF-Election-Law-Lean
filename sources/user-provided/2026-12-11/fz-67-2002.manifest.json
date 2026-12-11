@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "act_id": "fz-67-2002",
+  "citation": "Федеральный закон от 12.06.2002 № 67-ФЗ",
+  "source_kind": "user_supplied_mhtml_export",
+  "original_filename": "ФЗ-67-ФЗ-12_06_2002.rtf",
+  "archive_path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+  "source_byte_length": 1147641,
+  "source_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+  "html_part_count": 1,
+  "html_charset": "windows-1251",
+  "html_payload_byte_length": 1136953,
+  "html_payload_sha256": "eef2c087b38d34a2c924053ebb91f17d010d88a24145c5881cd1a8376b5197f6",
+  "reported_provenance": "reported_http_in_existing_source_intake",
+  "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
+  "coverage_effect": "none; user-supplied bytes are not an authenticated HTTPS capture"
+}

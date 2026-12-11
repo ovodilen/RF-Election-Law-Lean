@@ -11,3 +11,7 @@ import RFElectionLaw.Article13
 import RFElectionLaw.Article14
 import RFElectionLaw.Article15
 import RFElectionLaw.Article16
+import RFElectionLaw.LegalNorm
+import RFElectionLaw.Article17
+import RFElectionLaw.Article18
+import RFElectionLaw.Article19

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 35",
+  "rule_count": 42,
+  "provisional_rule_count": 33,
+  "repealed_provision_count": 9,
+  "rule_kind_counts": {
+    "delegation": 3,
+    "duty": 17,
+    "other": 1,
+    "permission": 5,
+    "procedure": 4,
+    "prohibition": 3,
+    "repeal": 9
+  },
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/669e131275baa0c84e52ad39ae2a3cafc4be1548/",
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-11",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "archived_official_source_file_count": 0,
+  "repository_user_copy": {
+    "status": "user_supplied_http_copy_archived",
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "byte_length": 1147641,
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false
+  },
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "interpretive_notes": [
+    {
+      "provision_id": "article-35/paragraph-14.1.a",
+      "topic": "constitutional_interpretation",
+      "note": "ConsultantPlus flags Constitutional Court Judgment No. 43-P of 23 October 2020 concerning the constitutional-legal meaning of subparagraph (a) of paragraph 14.1 of Article 35. The operative scope has not been independently analyzed here; this is a reference note, not a rule rewriting the provision.",
+      "provider": "ConsultantPlus",
+      "reference_url": "https://www.consultant.ru/document/cons_doc_LAW_37119/669e131275baa0c84e52ad39ae2a3cafc4be1548/"
+    },
+    {
+      "provision_id": "article-35/paragraph-14.1.e",
+      "topic": "constitutional_interpretation",
+      "note": "ConsultantPlus flags Constitutional Court Judgment No. 43-P of 23 October 2020 concerning the constitutional-legal meaning of subparagraph (e) of paragraph 14.1 of Article 35. The operative scope has not been independently analyzed here; this is a reference note, not a rule rewriting the provision.",
+      "provider": "ConsultantPlus",
+      "reference_url": "https://www.consultant.ru/document/cons_doc_LAW_37119/669e131275baa0c84e52ad39ae2a3cafc4be1548/"
+    }
+  ],
+  "transitional_notes": [
+    {
+      "provision_id": "article-35/paragraph-14.2-1",
+      "topic": "temporal_applicability",
+      "note": "Paragraph 14.2-1 of Article 35 applies to legal relations arising in connection with elections appointed after 26 July 2026. This transition rule is established by part 2 of Article 2 of Federal Law No. 261-FZ of 26 July 2026. It is not a blanket rule for elections appointed on or before that date.",
+      "provider": "ConsultantPlus",
+      "reference_url": "https://www.consultant.ru/document/cons_doc_LAW_37119/669e131275baa0c84e52ad39ae2a3cafc4be1548/"
+    }
+  ]
+}

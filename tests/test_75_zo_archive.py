@@ -16,7 +16,8 @@ class Tver75ZOArchiveMetadataTests(unittest.TestCase):
         self.assertEqual(PDF["sha256"], "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8")
 
     def test_retrieval_endpoints_are_explicit_and_transport_is_tracked(self):
-        self.assertEqual(PDF["file_url"], "http://publication.pravo.gov.ru/File/GetFile/6900202612100005?type=pdf")
+        self.assertEqual(PDF["file_url"], "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202612100005")
+        self.assertEqual(PDF["portal_document_id"], "c0572e4a-3159-492d-bf87-3c7c47b6f393")
         self.assertEqual(PDF["official_publication_url"], "https://publication.pravo.gov.ru/Document/View/6900202612100005")
 
     def test_official_publication_locator_and_temporal_status(self):

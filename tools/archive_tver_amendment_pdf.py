@@ -27,7 +27,8 @@ PDF = {
     "published_on": "2026-12-10",
     "publication_number": "6900202612100005",
     "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
-    "file_url": "http://publication.pravo.gov.ru/File/GetFile/6900202612100005?type=pdf",
+    "file_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202612100005",
+    "portal_document_id": "c0572e4a-3159-492d-bf87-3c7c47b6f393",
     "effective_from": "2026-12-10",
     "parent_act_id": "tver-referendum-law-26-zo-2007",
     "delayed_application": (

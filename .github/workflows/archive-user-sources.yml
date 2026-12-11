@@ -44,11 +44,27 @@ jobs:
             METADATA_PATH="$RUNNER_TEMP/75-zo-metadata.json" python - <<'PY'
           import json, os
           from pathlib import Path
+
           data = json.loads(Path(os.environ["METADATA_PATH"]).read_text(encoding="utf-8"))
-          print(json.dumps(data, ensure_ascii=False, indent=2))
+          expected = {
+              "eoNumber": "6900202612100005",
+              "number": "75-ЗО",
+              "documentDate": "2026-12-07T00:00:00",
+              "publishDateShort": "2026-12-10T00:00:00",
+              "pdfFileLength": 1893383,
+              "pagesCount": 14,
+          }
+          for key, value in expected.items():
+              if data.get(key) != value:
+                  raise SystemExit(f"official metadata mismatch: {key}: {data.get(key)!r}")
+          print(f"OK: official metadata {data['eoNumber']} ({data['pdfFileLength']} bytes, {data['pagesCount']} pages)")
           PY
-            echo "Metadata probe only; stop here until the actual file URL is resolved."
-            exit 1
+            download_url="http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202612100005"
+            curl --fail --location --retry 2 --retry-all-errors --connect-timeout 10 --max-time 90 \
+              --proto '=http' --proto-redir '=http' \
+              -H "User-Agent: RF-Election-Law-Lean-source-archive/1.0" \
+              "$download_url" -o "$RUNNER_TEMP/75-zo.pdf"
+            python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root . --retrieval-url "$download_url" --retrieval-transport http
           fi
       - name: Validate Python, inventory, coverage and generated results
         run: |

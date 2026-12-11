@@ -88,7 +88,7 @@ class Articles29To31RulesTests(unittest.TestCase):
         self.assertEqual(len(notes), 1)
         self.assertEqual(notes[0]["provision_id"], "article-29/paragraph-1.a")
         self.assertIn("14-П", notes[0]["note"])
-        self.assertIn("Конституционный Суд", notes[0]["note"])
+        self.assertIn("Constitutional Court", notes[0]["note"])
         rule = (ROOT / "results" / "article29-rules.jsonl").read_text(encoding="utf-8")
         self.assertIn("interpretive_notes", rule)
 

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Articles 20-24",
+  "rule_count": 104,
+  "provisional_rule_count": 100,
+  "repealed_provision_count": 4,
+  "article_summaries": {
+    "20": {
+      "rule_count": 27,
+      "provisional_rule_count": 26,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "competence": 2,
+        "duty": 14,
+        "effect": 2,
+        "funding": 1,
+        "guarantee": 1,
+        "permission": 1,
+        "power": 3,
+        "procedure": 1,
+        "repeal": 1,
+        "status": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/8f8aab26ecdfdb07161aebe2f7be6ec43962d8fc/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    },
+    "21": {
+      "rule_count": 28,
+      "provisional_rule_count": 28,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "competence": 3,
+        "composition": 1,
+        "duty": 4,
+        "eligibility": 1,
+        "permission": 1,
+        "power": 13,
+        "procedure": 1,
+        "status": 3,
+        "term": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/fd0df9a51ab9cef22e50ec0cb752aecec0ed6a05/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    },
+    "22": {
+      "rule_count": 14,
+      "provisional_rule_count": 13,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "deadline": 2,
+        "duty": 1,
+        "limitation": 2,
+        "power": 1,
+        "procedure": 5,
+        "repeal": 1,
+        "right": 2
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/fd24a4346505fe7fa24ff4805ca399354bafad89/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    },
+    "23": {
+      "rule_count": 34,
+      "provisional_rule_count": 33,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "competence": 2,
+        "composition": 2,
+        "delegation": 3,
+        "duty": 9,
+        "permission": 2,
+        "power": 10,
+        "procedure": 2,
+        "repeal": 1,
+        "status": 2,
+        "term": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/cf83a01318313ef3b5cd5dbd48b79003883918b5/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    },
+    "24": {
+      "rule_count": 1,
+      "provisional_rule_count": 0,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "repeal": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": null,
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "not_applicable_repealed_article"
+      }
+    }
+  },
+  "source_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "coverage_effect": "none; 67-FZ remains locator_recorded"
+}

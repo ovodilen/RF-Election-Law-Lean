@@ -37,7 +37,7 @@ class Articles17To19RulesTests(unittest.TestCase):
             def handle_data(self,data):
                 self.parts.append(data)
         parser=TextOnly(); parser.feed(html)
-        normalize=lambda value:" ".join(value.replace("\\xa0"," ").split())
+        normalize=lambda value:" ".join(value.replace(chr(160)," ").split())
         source_text=normalize(" ".join(parser.parts))
         for article in ARTICLES:
             for r in load_rules(ROOT,article):

@@ -104,9 +104,22 @@ class Articles25To27RulesTests(unittest.TestCase):
         archive = ROOT / "sources" / "user-provided" / "2026-12-11" / "fz-67-2002.mht"
         message = BytesParser(policy=policy.default).parsebytes(archive.read_bytes())
         part = next(p for p in message.walk() if p.get_content_type() == "text/html")
-        text = part.get_payload(decode=True).decode(
+        html = part.get_payload(decode=True).decode(
             part.get_content_charset() or "windows-1251", errors="replace"
         )
+
+        class VisibleText(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.parts = []
+
+            def handle_data(self, value):
+                if value.strip():
+                    self.parts.append(value)
+
+        visible = VisibleText()
+        visible.feed(html)
+        text = " ".join(" ".join(visible.parts).replace(chr(160), " ").split())
         self.assertIn("02.05.2026 № 130-ФЗ", text)
         self.assertIn("23.05.2025 № 115-ФЗ", text)
 

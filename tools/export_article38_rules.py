@@ -42,11 +42,6 @@ NESTED_IDS = {
            "zh", "z", "i", "k", "l", "m", "n"],
     "26": ["a", "b", "v", "v.1", "v.2", "g", "d", "e", "zh", "z", "i"],
 }
-EXPECTED_IDS = [
-    f"article-38/paragraph-{number}"
-    for number in MAIN_IDS
-    for _ in [0]
-]  # Expanded below to keep the statutory reading order explicit.
 EXPECTED_IDS = []
 for number in MAIN_IDS:
     EXPECTED_IDS.append(f"article-38/paragraph-{number}")

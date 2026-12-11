@@ -94,6 +94,10 @@ class Article13RulesTests(unittest.TestCase):
             )
             self.assertEqual(summary["lean_declaration_references"], 22)
             self.assertFalse(summary["source_authenticated_by_tls"])
+            self.assertEqual(summary["repository_copy_file_count"], 1)
+            self.assertEqual(summary["repository_copy"]["path"], "sources/user-provided/2026-12-11/fz-67-2002.mht")
+            self.assertEqual(summary["repository_copy"]["sha256"], "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba")
+            self.assertFalse(summary["repository_copy"]["server_authenticated_by_tls"])
             self.assertEqual(summary["archived_source_file_count"], 0)
             self.assertEqual(
                 summary["coverage_effect"], "none; 67-FZ remains locator_recorded"

@@ -65,3 +65,6 @@ jobs:
 
       - run: python tools/export_article38_rules.py
       - run: git diff --exit-code -- RFElectionLaw/Article38.lean results/article38-rules.jsonl results/article38-rules.csv results/article38-summary.json
+
+      - run: python tools/export_articles39_41_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Article39.lean RFElectionLaw/Article40.lean RFElectionLaw/Article41.lean results/article39-rules.jsonl results/article40-rules.jsonl results/article41-rules.jsonl results/article39-rules.csv results/article40-rules.csv results/article41-rules.csv results/article39-summary.json results/article40-summary.json results/article41-summary.json results/articles39-41-summary.json

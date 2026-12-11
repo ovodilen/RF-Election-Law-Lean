@@ -68,7 +68,7 @@ class UserLawZipImportTests(unittest.TestCase):
     def test_document_integrity_requires_matching_byte_hash(self):
         source = {
             "act_id": "fixture",
-            "source_byte_length": 1,
+            "source_byte_length": 2,
             "source_sha256": "0" * 64,
         }
         with self.assertRaisesRegex(ValueError, "byte length mismatch"):

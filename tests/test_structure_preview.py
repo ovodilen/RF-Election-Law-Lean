@@ -43,7 +43,10 @@ class StructurePreviewTests(unittest.TestCase):
             if intake_record["repository_status"] == "user_supplied_http_copy_archived":
                 artifact = intake_record["repository_artifact"]
                 self.assertEqual(preview["source_status"], "archived_user_supplied_http_copy")
-                self.assertEqual(preview["source_sha256"], artifact["sha256"])
+                self.assertEqual(preview["source_sha256"], intake_record["original_file_sha256"])
+                self.assertEqual(preview["source_archive_path"], artifact["path"])
+                self.assertEqual(preview["source_archive_sha256"], artifact["sha256"])
+                self.assertEqual(preview["source_archive_byte_length"], artifact["byte_length"])
                 self.assertEqual(
                     intake_record["structure_preview"]["structure_sha256"],
                     __import__("hashlib").sha256(

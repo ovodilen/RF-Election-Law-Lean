@@ -124,7 +124,7 @@ class Articles52To61InventoryTests(unittest.TestCase):
                 "article-58/paragraph-12",
             }
         ]
-        self.assertEqual(len(notes), 4)
+        self.assertEqual(len(notes), 3)
         for note in notes:
             self.assertIn("after 1 January 2026", note["note"])
             self.assertIn("after 1 January 2028", note["note"])

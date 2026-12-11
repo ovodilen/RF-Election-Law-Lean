@@ -7,6 +7,8 @@ on:
     paths:
       - sources/incoming/2026-12-11/zakony.zip
       - sources/incoming/2026-12-11/75-zo.pdf
+      - tools/archive_tver_amendment_pdf.py
+      - .github/workflows/archive-user-sources.yml
   workflow_dispatch:
 
 permissions:
@@ -28,17 +30,27 @@ jobs:
       - name: Archive seven MHTML laws
         run: python tools/import_user_law_zip.py sources/incoming/2026-12-11/zakony.zip --root .
       - name: Obtain official PDF for Tver Law No. 75-ZO
+        shell: bash
         run: |
           if [ -f sources/incoming/2026-12-11/75-zo.pdf ]; then
             cp sources/incoming/2026-12-11/75-zo.pdf "$RUNNER_TEMP/75-zo.pdf"
+            python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root . --retrieval-transport user_supplied
           else
-            curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 120 \
+            url="https://publication.pravo.gov.ru/File/GetFile/6900202612100005?type=pdf"
+            if curl --fail --location --retry 1 --connect-timeout 10 --max-time 45 \
               --proto '=https' --proto-redir '=https' \
               -H "User-Agent: RF-Election-Law-Lean-source-archive/1.0" \
-              "https://publication.pravo.gov.ru/document/6900202612100005" \
-              -o "$RUNNER_TEMP/75-zo.pdf"
+              "$url" -o "$RUNNER_TEMP/75-zo.pdf"; then
+              python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root . --retrieval-url "$url" --retrieval-transport https
+            else
+              url="http://publication.pravo.gov.ru/File/GetFile/6900202612100005?type=pdf"
+              curl --fail --location --retry 1 --connect-timeout 10 --max-time 45 \
+                --proto '=http' --proto-redir '=http' \
+                -H "User-Agent: RF-Election-Law-Lean-source-archive/1.0" \
+                "$url" -o "$RUNNER_TEMP/75-zo.pdf"
+              python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root . --retrieval-url "$url" --retrieval-transport http
+            fi
           fi
-          python tools/archive_tver_amendment_pdf.py "$RUNNER_TEMP/75-zo.pdf" --root .
       - name: Validate Python, inventory, coverage and generated results
         run: |
           python -m unittest discover -s tests -p "test_*.py" -v

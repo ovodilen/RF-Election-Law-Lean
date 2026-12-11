@@ -26,7 +26,8 @@ PDF = {
     "passed_by_legislative_assembly_on": "2026-11-27",
     "published_on": "2026-12-10",
     "publication_number": "6900202612100005",
-    "url": "https://publication.pravo.gov.ru/document/6900202612100005",
+    "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+    "file_url": "http://publication.pravo.gov.ru/File/GetFile/6900202612100005?type=pdf",
     "effective_from": "2026-12-10",
     "parent_act_id": "tver-referendum-law-26-zo-2007",
     "delayed_application": (
@@ -41,7 +42,12 @@ def write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def archive_pdf(source_path: Path, root: Path = ROOT) -> dict:
+def archive_pdf(
+    source_path: Path,
+    root: Path = ROOT,
+    retrieval_url: str | None = None,
+    retrieval_transport: str = "user_supplied",
+) -> dict:
     raw = source_path.read_bytes()
     if len(raw) != PDF["byte_length"]:
         raise ValueError("75-ZO PDF byte length does not match the supplied copy")
@@ -51,9 +57,17 @@ def archive_pdf(source_path: Path, root: Path = ROOT) -> dict:
     if not raw.startswith(b"%PDF-"):
         raise ValueError("75-ZO source is not a PDF")
 
-    parsed_url = urlparse(PDF["url"])
-    if parsed_url.scheme != "https" or parsed_url.hostname != "publication.pravo.gov.ru":
-        raise ValueError("official publication URL is outside the approved portal")
+    if retrieval_transport not in {"user_supplied", "https", "http"}:
+        raise ValueError("unsupported source retrieval transport")
+    if retrieval_transport == "user_supplied":
+        if retrieval_url is not None:
+            raise ValueError("user-supplied copies must not claim a retrieval URL")
+    else:
+        if not retrieval_url:
+            raise ValueError("portal retrieval requires the actual retrieval URL")
+        parsed_url = urlparse(retrieval_url)
+        if parsed_url.scheme != retrieval_transport or parsed_url.hostname != "publication.pravo.gov.ru":
+            raise ValueError("retrieval URL does not match the declared official-portal transport")
 
     target = root / PDF["archive_path"]
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -65,7 +79,27 @@ def archive_pdf(source_path: Path, root: Path = ROOT) -> dict:
         "act_id": PDF["act_id"],
         "citation": PDF["citation"],
         "title": PDF["title"],
-        "source_kind": "user_supplied_copy_of_official_publication",
+        "source_kind": (
+            "user_supplied_copy_of_official_publication"
+            if retrieval_transport == "user_supplied"
+            else "official_portal_pdf_download"
+        ),
+        "retrieval_transport": retrieval_transport,
+        "retrieval_url": retrieval_url,
+        "transport_security": (
+            "not_applicable_user_supplied"
+            if retrieval_transport == "user_supplied"
+            else "tls_authenticated"
+            if retrieval_transport == "https"
+            else "unencrypted_http"
+        ),
+        "server_authentication": (
+            "not_performed_user_supplied"
+            if retrieval_transport == "user_supplied"
+            else "authenticated_by_tls"
+            if retrieval_transport == "https"
+            else "not_authenticated_by_tls"
+        ),
         "original_filename": PDF["original_filename"],
         "archive_path": PDF["archive_path"],
         "byte_length": len(raw),
@@ -74,15 +108,15 @@ def archive_pdf(source_path: Path, root: Path = ROOT) -> dict:
         "passed_by_legislative_assembly_on": PDF["passed_by_legislative_assembly_on"],
         "published_on": PDF["published_on"],
         "official_publication_number": PDF["publication_number"],
-        "official_publication_url": PDF["url"],
+        "official_publication_url": PDF["official_publication_url"],
         "effective_from": PDF["effective_from"],
         "parent_act_id": PDF["parent_act_id"],
         "page_count": 14,
         "delayed_application": PDF["delayed_application"],
         "provenance_note": (
-            "PDF received from the user. Title, publication number and publication date were "
-            "cross-checked against the publication record. The digest identifies this supplied "
-            "copy; it is not a TLS receipt from the portal."
+            "The PDF bytes are pinned to the exact user-provided copy by size and SHA-256. "
+            "The publication title, number and date were cross-checked against the publication record. "
+            "The retrieval transport is recorded separately and is not upgraded by the matching digest."
         ),
         "coverage_effect": "none; an amendment PDF does not constitute a consolidated base-act text",
         "archived_at_utc": imported_at,
@@ -107,7 +141,7 @@ def archive_pdf(source_path: Path, root: Path = ROOT) -> dict:
         "adopted_on": PDF["adopted_on"],
         "publication_number": PDF["publication_number"],
         "publication_date": PDF["published_on"],
-        "url": PDF["url"],
+        "url": PDF["official_publication_url"],
         "role": "latest_known_amendment",
         "effective_from": PDF["effective_from"],
         "text_status": "user_supplied_official_publication_pdf_archived",
@@ -144,9 +178,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pdf", type=Path, help="path to the supplied 75-ZO PDF")
     parser.add_argument("--root", type=Path, default=ROOT, help="repository working tree")
+    parser.add_argument("--retrieval-url", help="exact URL used to obtain this PDF")
+    parser.add_argument(
+        "--retrieval-transport",
+        choices=("user_supplied", "https", "http"),
+        default="user_supplied",
+        help="how the PDF bytes entered the archive",
+    )
     args = parser.parse_args()
     try:
-        archive_pdf(args.pdf, args.root)
+        archive_pdf(args.pdf, args.root, args.retrieval_url, args.retrieval_transport)
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
         print(f"75-ZO PDF archive failed: {error}", file=sys.stderr)
         return 1

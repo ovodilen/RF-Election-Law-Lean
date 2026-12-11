@@ -43,6 +43,14 @@ def write_json(path: Path, value: dict) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def source_text_status(retrieval_transport: str) -> str:
+    return {
+        "user_supplied": "user_supplied_official_publication_pdf_archived",
+        "https": "official_portal_https_pdf_archived",
+        "http": "official_portal_http_pdf_archived",
+    }[retrieval_transport]
+
+
 def archive_pdf(
     source_path: Path,
     root: Path = ROOT,
@@ -115,9 +123,15 @@ def archive_pdf(
         "page_count": 14,
         "delayed_application": PDF["delayed_application"],
         "provenance_note": (
-            "The PDF bytes are pinned by size and SHA-256 to the exact copy provided for this project. "
-            "The publication title, number and date were cross-checked against the official metadata API. "
-            "The retrieval transport is recorded separately; a matching digest does not itself prove TLS origin."
+            "This user-supplied copy matches the pinned size and SHA-256."
+            if retrieval_transport == "user_supplied"
+            else (
+                f"Downloaded from the official publication portal over {retrieval_transport.upper()}; "
+                "the PDF bytes match the copy supplied for this project and the metadata API record. "
+                "HTTP transport does not authenticate the server by TLS."
+                if retrieval_transport == "http"
+                else "Downloaded from the official publication portal over TLS; the PDF bytes match the supplied copy and metadata API record."
+            )
         ),
         "coverage_effect": "none; an amendment PDF does not constitute a consolidated base-act text",
         "archived_at_utc": imported_at,
@@ -145,7 +159,7 @@ def archive_pdf(
         "url": PDF["official_publication_url"],
         "role": "latest_known_amendment",
         "effective_from": PDF["effective_from"],
-        "text_status": "user_supplied_official_publication_pdf_archived",
+        "text_status": source_text_status(retrieval_transport),
         "source_artifact": {
             "path": PDF["archive_path"],
             "sha256": digest,
@@ -166,7 +180,7 @@ def archive_pdf(
         "publication_date": PDF["published_on"],
         "url": PDF["official_publication_url"],
         "effective_from": PDF["effective_from"],
-        "text_status": "user_supplied_official_publication_pdf_archived",
+        "text_status": source_text_status(retrieval_transport),
     }
     write_json(inventory_path, inventory)
 

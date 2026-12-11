@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Articles 42–51",
+  "article_count": 10,
+  "structural_provision_count": 128,
+  "rule_count": 128,
+  "provisional_rule_count": 128,
+  "repealed_provision_count": 0,
+  "article_summaries": {
+    "42": {
+      "structural_provision_count": 2,
+      "rule_count": 2,
+      "provisional_rule_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "delegation": 1,
+        "prohibition": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/d80c797bffdb35d9d9a3d58e4b7c3c426d24c022/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 0,
+      "transitional_note_count": 0
+    },
+    "43": {
+      "structural_provision_count": 4,
+      "rule_count": 4,
+      "provisional_rule_count": 4,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 1,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/2166982e05a363b3f22d655effa2d62c2933deaa/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 0,
+      "transitional_note_count": 1
+    },
+    "44": {
+      "structural_provision_count": 1,
+      "rule_count": 1,
+      "provisional_rule_count": 1,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "other": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/21ca4ccc4946950661f9cbbf99e61a743c96f5a2/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 1,
+      "transitional_note_count": 0
+    },
+    "45": {
+      "structural_provision_count": 8,
+      "rule_count": 8,
+      "provisional_rule_count": 8,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "delegation": 1,
+        "duty": 4,
+        "prohibition": 2,
+        "right": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/9ba96b8e4a92f87d4450c661505e30bb7966a0bd/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 0,
+      "transitional_note_count": 0
+    },
+    "46": {
+      "structural_provision_count": 3,
+      "rule_count": 3,
+      "provisional_rule_count": 3,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "other": 1,
+        "prohibition": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/5855150a3243ff90107d515b418b19b7f1d166a0/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 0,
+      "transitional_note_count": 1
+    },
+    "47": {
+      "structural_provision_count": 23,
+      "rule_count": 23,
+      "provisional_rule_count": 23,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 13,
+        "other": 9,
+        "prohibition": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/91b9a666aef3be7afb60b24345825f0a2a0d9cf7/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 0,
+      "transitional_note_count": 0
+    },
+    "48": {
+      "structural_provision_count": 47,
+      "rule_count": 47,
+      "provisional_rule_count": 47,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 8,
+        "exception": 7,
+        "other": 8,
+        "permission": 5,
+        "power": 1,
+        "prohibition": 15,
+        "right": 3
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/cf920f375931b9b9ceccb8fa4c2a7947f2a3acac/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 2,
+      "transitional_note_count": 1
+    },
+    "49": {
+      "structural_provision_count": 5,
+      "rule_count": 5,
+      "provisional_rule_count": 5,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 1,
+        "exception": 1,
+        "procedure": 2,
+        "prohibition": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/112da81b2ccba2e87c94c619ae4b9b1a80453397/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 1,
+      "transitional_note_count": 0
+    },
+    "50": {
+      "structural_provision_count": 23,
+      "rule_count": 23,
+      "provisional_rule_count": 23,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "delegation": 1,
+        "duty": 6,
+        "effect": 2,
+        "other": 2,
+        "permission": 8,
+        "procedure": 1,
+        "prohibition": 2,
+        "right": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/394887cf5cb4bc32b5d0596193f8963511d29c22/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 0,
+      "transitional_note_count": 1
+    },
+    "51": {
+      "structural_provision_count": 12,
+      "rule_count": 12,
+      "provisional_rule_count": 12,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "delegation": 2,
+        "duty": 7,
+        "effect": 1,
+        "procedure": 1,
+        "prohibition": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/41b265c3c2f3f0c3478d9f5e798687c1eb81737c/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      },
+      "interpretive_note_count": 1,
+      "transitional_note_count": 1
+    }
+  },
+  "source_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "archived_official_source_file_count": 0,
+  "official_amendment_references": [
+    {
+      "citation": "Федеральный закон от 15.05.2024 № 99-ФЗ",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/0001202405150026",
+      "publication_number": "0001202405150026",
+      "published_on": "2024-05-15",
+      "entry_into_force": "2024-05-15",
+      "archive_status": "official_locator_recorded_text_not_archived",
+      "note": "Official publication locator is recorded; the official binary publication was not retrieved and is not archived in this repository. The consolidated MHTML is a user-provided copy and is not a substitute."
+    },
+    {
+      "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
+      "official_publication_url": null,
+      "publication_number": null,
+      "published_on": "2026-05-02",
+      "entry_into_force": "from official publication (date not independently verified here)",
+      "archive_status": "official_locator_not_verified_text_not_archived",
+      "note": "ConsultantPlus confirms the amendments to Articles 48 and 50 and their transitional scope; no verified official publication locator or official binary was obtained for this batch. Do not infer either from the secondary citation."
+    }
+  ],
+  "transitional_note_count": 5,
+  "interpretive_note_count": 5,
+  "coverage_effect": "none; 67-FZ remains locator_recorded"
+}

@@ -103,9 +103,11 @@ def load_metadata(root: Path) -> dict:
                 raise ValueError(f"{row['provision_id']}: expected {expected_status}, got {status}")
             if row["rule_kind"] not in {
                 "duty", "prohibition", "permission", "power", "right", "procedure",
-                "exception", "responsibility", "effect", "delegation", "other",
+                "exception", "responsibility", "effect", "delegation", "other", "repeal",
             }:
-                raise ValueError(f"{row['provision_id']}: unsupported Lean NormKind")
+                raise ValueError(f"{row['provision_id']}: unsupported rule kind")
+            if (status == "repealed") != (row["rule_kind"] == "repeal"):
+                raise ValueError(f"{row['provision_id']}: repeal status/kind mismatch")
             if not row.get("what", "").strip() or not row.get("quote", "").strip():
                 raise ValueError(f"{row['provision_id']}: quote and formal rule are required")
             if normalize(row["quote"]) not in corpus:

@@ -72,7 +72,7 @@ SOURCES = (
         "title": "О референдуме Российской Федерации",
         "source_sha256": "0b934387caf7fab0a8a77d43ed654340d76c3d09b0d7b8267ae685fb841eb87f",
         "source_byte_length": 423034,
-        "html_sha256": "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929a9b24c71b59b",
+        "html_sha256": "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929802a9b24c71b59b",
         "html_byte_length": 421974,
         "last_amendment_date": "30.12.2021",
         "last_amendment_number": "4-ФКЗ",
@@ -228,6 +228,11 @@ def validate_existing_intake(intake: dict, expected: tuple[dict, ...] = SOURCES)
             raise ValueError(f"{source['act_id']}: prior HTTP transport evidence does not match")
 
 
+def write_json(path: Path, value: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def import_archive(zip_path: Path, root: Path = ROOT) -> dict:
     intake_path = root / "data/source_intake.json"
     intake = json.loads(intake_path.read_text(encoding="utf-8"))
@@ -245,15 +250,53 @@ def import_archive(zip_path: Path, root: Path = ROOT) -> dict:
             records.append(inspect_document(raw, source))
             raw_by_id[source["act_id"]] = (source, raw)
 
+    imported_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    records_by_id = {item["act_id"]: item for item in records}
     for source, raw in raw_by_id.values():
-        target = root / OUTPUT_DIR / source["archive_name"]
+        record = records_by_id[source["act_id"]]
+        target = root / record["archive_path"]
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
+        record["manifest_path"] = (OUTPUT_DIR / f"{source['act_id']}.manifest.json").as_posix()
+        record["archived_at_utc"] = imported_at
+        write_json(root / record["manifest_path"], {
+            "schema_version": 1,
+            "act_id": source["act_id"],
+            "citation": source["citation"],
+            "source_kind": "user_supplied_mhtml_export",
+            "original_filename": source["original_filename"],
+            "archive_path": record["archive_path"],
+            "source_byte_length": record["source_byte_length"],
+            "source_sha256": record["source_sha256"],
+            "html_part_count": record["html_part_count"],
+            "html_charset": record["html_charset"],
+            "html_payload_byte_length": record["html_payload_byte_length"],
+            "html_payload_sha256": record["html_payload_sha256"],
+            "reported_provenance": source["provenance"],
+            "official_portal_locator": source["official_portal_locator"],
+            "coverage_effect": "none; user-supplied bytes are not an authenticated HTTPS capture",
+        })
+
+    for record in intake["records"]:
+        imported = records_by_id[record["act_id"]]
+        record["repository_status"] = "user_supplied_http_copy_archived"
+        record["repository_artifact"] = {
+            "status": "archived_user_supplied_http_copy",
+            "path": imported["archive_path"],
+            "manifest_path": imported["manifest_path"],
+            "sha256": imported["source_sha256"],
+            "byte_length": imported["source_byte_length"],
+            "retrieval_transport": "http",
+            "transport_security": "unencrypted_http",
+            "server_authentication": "not_authenticated_by_tls",
+            "imported_at_utc": imported_at,
+        }
+    write_json(intake_path, intake)
 
     manifest = {
         "schema_version": 1,
         "received_on": AS_OF,
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at_utc": imported_at,
         "original_upload_filename": zip_path.name,
         "original_upload_byte_length": len(zip_bytes),
         "original_upload_sha256": zip_sha256,
@@ -269,12 +312,7 @@ def import_archive(zip_path: Path, root: Path = ROOT) -> dict:
         ),
         "records": records,
     }
-    manifest_path = root / "data/user-source-archive-manifest.json"
-    manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    manifest_path.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    write_json(root / "data/user-source-archive-manifest.json", manifest)
     return manifest
 
 

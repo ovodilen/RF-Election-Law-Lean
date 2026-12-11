@@ -1,92 +1,56 @@
-name: Archive hash-verified user source copies
+name: Archive submitted election-law sources
 
 on:
   push:
     branches:
-      - main
+      - codex/archive-user-law-sources-2026-12-11
     paths:
-      - .github/workflows/archive-user-sources.yml
-      - tools/capture_official_text.py
-      - tools/import_user_sources.py
+      - sources/incoming/2026-12-11/zakony.zip
+      - sources/incoming/2026-12-11/75-zo.pdf
   workflow_dispatch:
 
 permissions:
   contents: write
-
-concurrency:
-  group: archive-user-sources
-  cancel-in-progress: false
+  actions: write
 
 jobs:
   archive:
-    name: Import exact HTTP source copies
+    if: github.ref_name == 'codex/archive-user-law-sources-2026-12-11'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Check out main
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: main
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Capture both registered portal exports
-        shell: bash
+      - name: Check both source uploads are present
         run: |
-          set -euo pipefail
-          inbox="${RUNNER_TEMP}/source-inbox"
-          mkdir -p "$inbox"
-          failed=0
-
-          python tools/capture_official_text.py \
-            "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all" \
-            --allow-insecure-http \
-            --output "$inbox/fz-67-2002.mht" || failed=1
-
-          python tools/capture_official_text.py \
-            "http://pravo.gov.ru/proxy/ips/?savertf=&nd=117032849&page=all" \
-            --allow-insecure-http \
-            --output "$inbox/tver-code-20-zo-2003.mht" || failed=1
-
-          if [ "$failed" -ne 0 ]; then
-            echo "At least one portal capture failed; no repository files will be committed."
-            exit 1
-          fi
-
-      - name: Verify fingerprints and import exact bytes
+          test -f sources/incoming/2026-12-11/zakony.zip
+          test -f sources/incoming/2026-12-11/75-zo.pdf
+      - name: Archive seven MHTML laws
+        run: python tools/import_user_law_zip.py sources/incoming/2026-12-11/zakony.zip --root .
+      - name: Archive Tver Law No. 75-ZO
+        run: python tools/archive_tver_amendment_pdf.py sources/incoming/2026-12-11/75-zo.pdf --root .
+      - name: Validate imported sources and project data
         run: |
-          python tools/import_user_sources.py \
-            --fz67 "${RUNNER_TEMP}/source-inbox/fz-67-2002.mht" \
-            --tver-code "${RUNNER_TEMP}/source-inbox/tver-code-20-zo-2003.mht"
-
-      - name: Commit only after both source fingerprints match
-        shell: bash
+          python -m unittest discover -s tests -p "test_*.py" -v
+          python tools/validate_inventory.py
+          python tools/validate_coverage.py
+      - name: Commit archived sources to this PR branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          if [ -z "$(git status --porcelain --untracked-files=all)" ]; then
-            echo "The exact verified source copies are already archived."
-            exit 0
-          fi
-
-          git add \
-            sources/user-provided \
-            data/source_intake.json \
-            data/structure-preview \
-            results/initial-structure.json
-          git diff --cached --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Archive hash-verified user-provided election-law sources"
-          git push origin HEAD:main
-
-      - name: Preserve capture inputs and HTTP manifests as a workflow artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: user-source-capture-${{ github.run_id }}
-          path: ${{ runner.temp }}/source-inbox/
-          if-no-files-found: warn
-          retention-days: 30
+          git add sources/user-provided/2026-12-11
+          git add sources/tver/2026-75-ZO.pdf sources/tver/2026-75-ZO.manifest.json
+          git add data/source_intake.json data/user-source-archive-manifest.json data/inventory.json
+          git rm sources/incoming/2026-12-11/zakony.zip sources/incoming/2026-12-11/75-zo.pdf
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "Archive seven election laws and Tver amendment 75-ZO"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+          gh workflow run ci.yml --ref "${GITHUB_REF_NAME}"

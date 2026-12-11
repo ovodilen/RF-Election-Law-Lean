@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Archive and register the supplied official-publication PDF for Tver Law No. 75-ZO."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+
+PDF = {
+    "act_id": "tver-referendum-amendment-75-zo-2026",
+    "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "title": "О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+    "original_filename": "Закон Тверской области от 07.12.2026 № 75-ЗО.pdf",
+    "archive_path": "sources/tver/2026-75-ZO.pdf",
+    "manifest_path": "sources/tver/2026-75-ZO.manifest.json",
+    "byte_length": 1893383,
+    "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+    "adopted_on": "2026-12-07",
+    "passed_by_legislative_assembly_on": "2026-11-27",
+    "published_on": "2026-12-10",
+    "publication_number": "6900202612100005",
+    "url": "https://publication.pravo.gov.ru/document/6900202612100005",
+    "effective_from": "2026-12-10",
+    "parent_act_id": "tver-referendum-law-26-zo-2007",
+    "delayed_application": (
+        "По статье 2 части 2 положения статей 10 и 11 базового закона в части "
+        "открытия специальных счетов фонда референдума без личного присутствия "
+        "применяются к правоотношениям по референдумам, назначенным после 01.01.2028."
+    ),
+}
+
+def write_json(path: Path, value: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def archive_pdf(source_path: Path, root: Path = ROOT) -> dict:
+    raw = source_path.read_bytes()
+    if len(raw) != PDF["byte_length"]:
+        raise ValueError("75-ZO PDF byte length does not match the supplied copy")
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != PDF["sha256"]:
+        raise ValueError("75-ZO PDF SHA-256 does not match the supplied copy")
+    if not raw.startswith(b"%PDF-"):
+        raise ValueError("75-ZO source is not a PDF")
+
+    parsed_url = urlparse(PDF["url"])
+    if parsed_url.scheme != "https" or parsed_url.hostname != "publication.pravo.gov.ru":
+        raise ValueError("official publication URL is outside the approved portal")
+
+    target = root / PDF["archive_path"]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(raw)
+
+    imported_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    record = {
+        "schema_version": 1,
+        "act_id": PDF["act_id"],
+        "citation": PDF["citation"],
+        "title": PDF["title"],
+        "source_kind": "user_supplied_copy_of_official_publication",
+        "original_filename": PDF["original_filename"],
+        "archive_path": PDF["archive_path"],
+        "byte_length": len(raw),
+        "sha256": digest,
+        "adopted_on": PDF["adopted_on"],
+        "passed_by_legislative_assembly_on": PDF["passed_by_legislative_assembly_on"],
+        "published_on": PDF["published_on"],
+        "official_publication_number": PDF["publication_number"],
+        "official_publication_url": PDF["url"],
+        "effective_from": PDF["effective_from"],
+        "parent_act_id": PDF["parent_act_id"],
+        "page_count": 14,
+        "delayed_application": PDF["delayed_application"],
+        "provenance_note": (
+            "PDF received from the user. Title, publication number and publication date were "
+            "cross-checked against the publication record. The digest identifies this supplied "
+            "copy; it is not a TLS receipt from the portal."
+        ),
+        "coverage_effect": "none; an amendment PDF does not constitute a consolidated base-act text",
+        "archived_at_utc": imported_at,
+    }
+    write_json(root / PDF["manifest_path"], record)
+
+    combined_path = root / "data/user-source-archive-manifest.json"
+    combined = json.loads(combined_path.read_text(encoding="utf-8"))
+    combined["schema_version"] = 2
+    amendments = combined.setdefault("amendments", [])
+    amendments[:] = [item for item in amendments if item.get("act_id") != PDF["act_id"]]
+    amendments.append(record)
+    combined["generated_at_utc"] = imported_at
+    write_json(combined_path, combined)
+
+    inventory_path = root / "data/inventory.json"
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    amendment = {
+        "id": PDF["act_id"],
+        "parent_act_id": PDF["parent_act_id"],
+        "citation": PDF["citation"],
+        "adopted_on": PDF["adopted_on"],
+        "publication_number": PDF["publication_number"],
+        "publication_date": PDF["published_on"],
+        "url": PDF["url"],
+        "role": "latest_known_amendment",
+        "effective_from": PDF["effective_from"],
+        "text_status": "user_supplied_official_publication_pdf_archived",
+        "source_artifact": {
+            "path": PDF["archive_path"],
+            "sha256": digest,
+            "byte_length": len(raw),
+        },
+        "delayed_application": PDF["delayed_application"],
+    }
+    revisions = inventory.setdefault("revision_publications", [])
+    revisions[:] = [item for item in revisions if item.get("id") != amendment["id"]]
+    revisions.append(amendment)
+
+    parent = next(
+        item for item in inventory["acts"] if item.get("id") == PDF["parent_act_id"]
+    )
+    parent["latest_known_official_amendment"] = {
+        "citation": PDF["citation"],
+        "publication_number": PDF["publication_number"],
+        "publication_date": PDF["published_on"],
+        "url": PDF["url"],
+        "effective_from": PDF["effective_from"],
+        "text_status": "user_supplied_official_publication_pdf_archived",
+    }
+    write_json(inventory_path, inventory)
+
+    print(f"OK: archived {PDF['citation']} ({len(raw)} bytes, SHA-256 {digest})")
+    print("NOTE: source copy is preserved; consolidated-text coverage remains unchanged.")
+    return record
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pdf", type=Path, help="path to the supplied 75-ZO PDF")
+    parser.add_argument("--root", type=Path, default=ROOT, help="repository working tree")
+    args = parser.parse_args()
+    try:
+        archive_pdf(args.pdf, args.root)
+    except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
+        print(f"75-ZO PDF archive failed: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

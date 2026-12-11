@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from import_user_law_zip import (
-    inspect_document, normalize_text, validate_existing_intake, validate_members, visible_text,
+    SOURCES, inspect_document, normalize_text, validate_existing_intake, validate_members, visible_text,
 )
 
 
@@ -64,6 +64,13 @@ class UserLawZipImportTests(unittest.TestCase):
         valid["records"][0]["retrieval_transport"] = "https"
         with self.assertRaisesRegex(ValueError, "transport evidence"):
             validate_existing_intake(valid)
+
+    def test_federal_referendum_law_html_fingerprint_matches_the_received_export(self):
+        source = next(item for item in SOURCES if item["act_id"] == "fkz-5-2004-referendum")
+        self.assertEqual(
+            source["html_sha256"],
+            "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929802a9b24c71b59b",
+        )
 
     def test_document_integrity_requires_matching_byte_hash(self):
         source = {

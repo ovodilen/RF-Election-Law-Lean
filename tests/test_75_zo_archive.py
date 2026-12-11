@@ -1,0 +1,27 @@
+import hashlib
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from archive_tver_amendment_pdf import PDF
+
+
+class Tver75ZOArchiveMetadataTests(unittest.TestCase):
+    def test_pdf_fingerprint_is_pinned(self):
+        self.assertEqual(PDF["byte_length"], 1893383)
+        self.assertEqual(PDF["sha256"], "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8")
+
+    def test_official_publication_locator_and_temporal_status(self):
+        self.assertEqual(PDF["publication_number"], "6900202612100005")
+        self.assertEqual(PDF["published_on"], "2026-12-10")
+        self.assertEqual(PDF["effective_from"], "2026-12-10")
+        self.assertEqual(PDF["parent_act_id"], "tver-referendum-law-26-zo-2007")
+        self.assertIn("после 01.01.2028", PDF["delayed_application"])
+
+
+if __name__ == "__main__":
+    unittest.main()

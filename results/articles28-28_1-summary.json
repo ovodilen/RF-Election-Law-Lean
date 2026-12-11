@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Articles 28 and 28.1",
+  "rule_count": 29,
+  "provisional_rule_count": 26,
+  "repealed_provision_count": 3,
+  "article_summaries": {
+    "28": {
+      "rule_count": 20,
+      "provisional_rule_count": 17,
+      "repealed_provision_count": 3,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 1,
+        "permission": 1,
+        "procedure": 11,
+        "repeal": 3,
+        "right": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/87b6284088c2159c0a4d8d71ee0432848e088780/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    },
+    "28.1": {
+      "rule_count": 9,
+      "provisional_rule_count": 9,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "exception": 2,
+        "procedure": 3,
+        "prohibition": 1
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/761609e395642ec20effff1a58d8af8988b3fe11/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    }
+  },
+  "source_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "coverage_effect": "none; 67-FZ remains locator_recorded"
+}

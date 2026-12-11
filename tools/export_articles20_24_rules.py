@@ -72,7 +72,7 @@ def load_metadata(root: Path) -> dict:
 
 def build_rule(article: int, row: dict, data: dict) -> dict:
     suffix = "repealed" if article == 24 else row["provision_id"].split("/paragraph-")[-1]
-    rule_id = f"fz-67-2002-art{article}-" + suffix.replace(".", "_")
+    rule_id = (f"fz-67-2002-art{article}-repealed" if article == 24 else f"fz-67-2002-art{article}-p" + suffix.replace(".", "_"))
     active = row.get("status", "active") == "active"
     declarations = [f"article{article}NormP{suffix.replace('.', '_')}"] if active else []
     declarations += [f"article{article}Coverage_complete", f"article{article}Coverage_valid"]

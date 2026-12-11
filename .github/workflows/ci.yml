@@ -34,3 +34,5 @@ jobs:
       - run: git diff --exit-code -- results/article12-rules.csv results/article12-summary.json
       - run: python tools/export_article13_rules.py
       - run: git diff --exit-code -- results/article13-rules.csv results/article13-summary.json
+      - run: python tools/export_article14_rules.py
+      - run: git diff --exit-code -- results/article14-rules.csv results/article14-summary.json

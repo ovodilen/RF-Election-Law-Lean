@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 50",
+  "article_title": "Общие условия проведения агитации в СМИ и сетевых изданиях",
+  "structural_provision_count": 23,
+  "rule_count": 23,
+  "provisional_rule_count": 23,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "delegation": 1,
+    "duty": 6,
+    "effect": 2,
+    "other": 2,
+    "permission": 8,
+    "procedure": 1,
+    "prohibition": 2,
+    "right": 1
+  },
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/394887cf5cb4bc32b5d0596193f8963511d29c22/",
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-11",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "archived_official_source_file_count": 0,
+  "repository_user_copy": {
+    "status": "user_supplied_http_copy_archived",
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "byte_length": 1147641,
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false
+  },
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "interpretive_notes": [],
+  "transitional_notes": [
+    {
+      "provision_id": "article-50/paragraph-11.1",
+      "article": 50,
+      "amendment": "Federal Law No. 130-FZ of 2 May 2026",
+      "note": "ConsultantPlus states that Article 50 as amended by Federal Law No. 130-FZ applies to legal relations connected with elections and referenda appointed after 2 May 2026; this note is secondary-source only."
+    }
+  ],
+  "interpretive_note_count": 0,
+  "transitional_note_count": 1
+}

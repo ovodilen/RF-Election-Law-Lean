@@ -39,3 +39,14 @@ import RFElectionLaw.Article38
 import RFElectionLaw.Article39
 import RFElectionLaw.Article40
 import RFElectionLaw.Article41
+
+import RFElectionLaw.Article42
+import RFElectionLaw.Article43
+import RFElectionLaw.Article44
+import RFElectionLaw.Article45
+import RFElectionLaw.Article46
+import RFElectionLaw.Article47
+import RFElectionLaw.Article48
+import RFElectionLaw.Article49
+import RFElectionLaw.Article50
+import RFElectionLaw.Article51

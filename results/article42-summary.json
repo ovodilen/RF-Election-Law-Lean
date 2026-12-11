@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 42",
+  "article_title": "Статус членов инициативной группы по проведению референдума и иных групп участников референдума",
+  "structural_provision_count": 2,
+  "rule_count": 2,
+  "provisional_rule_count": 2,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "delegation": 1,
+    "prohibition": 1
+  },
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/d80c797bffdb35d9d9a3d58e4b7c3c426d24c022/",
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-11",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "archived_official_source_file_count": 0,
+  "repository_user_copy": {
+    "status": "user_supplied_http_copy_archived",
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "byte_length": 1147641,
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false
+  },
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "interpretive_notes": [],
+  "transitional_notes": [],
+  "interpretive_note_count": 0,
+  "transitional_note_count": 0
+}

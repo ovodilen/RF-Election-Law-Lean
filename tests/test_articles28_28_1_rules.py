@@ -91,8 +91,8 @@ class Articles28And28_1RulesTests(unittest.TestCase):
             row["provision_id"].split("/paragraph-")[-1]: row
             for row in data["articles"]["28.1"]
         }
-        self.assertIn("пяти дней", rows["4"]["what"])
-        self.assertIn("семи дней", rows["4"]["what"])
+        self.assertIn("пятидневный срок", rows["4"]["what"])
+        self.assertIn("семидневный срок", rows["4"]["what"])
         self.assertIn("30 дней", rows["5"]["what"])
         self.assertIn("не более чем на 30 дней", rows["5"]["what"])
         lean = (ROOT / "RFElectionLaw" / "Article28_1.lean").read_text(encoding="utf-8")

@@ -1,0 +1,1548 @@
+{
+  "schema_version": 1,
+  "act_id": "fz-67-2002",
+  "batch": "articles-52-61",
+  "scope": "Federal Law No. 67-FZ, Articles 52–61",
+  "source": {
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "reported_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false,
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-11",
+    "source_path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "byte_length": 1147641,
+    "source_basis": "user_supplied_export"
+  },
+  "current_text_cross_checks": {
+    "52": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/98350fd66c4cbf9004bed8bb8e5a02926f98f246/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "53": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/e418058db8bd4e042dd56fb4564d52f37b6eeb1e/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "54": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/01f8dbc11660bb722dd51556fe593d5855bb69f3/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "55": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/a3a1642e203ca533012066d4819e0d7cac7b5ce3/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "56": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/fbf9c70f2c2a9ff63c33bad55406dddaddc80d9b/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "57": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/8eead6428d0d7cf470507cf6d65bf12485571645/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "58": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/9a2ed64f6cfc4a560564cfc3863011661febacb9/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "59": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/056b2cfa471f0b61d0a37265a46813c24ba4308c/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "60": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/ef6f820e0b4acd60193e1beddaff44c738fc0803/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "61": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/6f003f9ff8a1816de9d0fbc3ff263d7643e0b3ea/",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-11",
+      "status": "secondary_reference_cross_check_only"
+    }
+  },
+  "official_amendment_references": [
+    {
+      "citation": "Федеральный закон от 15.05.2024 № 99-ФЗ",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/0001202405150026",
+      "publication_number": "0001202405150026",
+      "published_on": "2024-05-15",
+      "entry_into_force": "2024-05-15",
+      "archive_status": "official_locator_recorded_text_not_archived",
+      "note": "Official locator is recorded; retrieval of the official binary publication was not completed for this batch."
+    },
+    {
+      "citation": "Федеральный закон от 23.05.2025 № 115-ФЗ",
+      "official_publication_url": null,
+      "publication_number": null,
+      "published_on": "2025-05-23",
+      "entry_into_force": "2025-05-23",
+      "archive_status": "official_locator_not_verified_text_not_archived",
+      "note": "The law and entry into force are confirmed by secondary legal publication metadata. No verified publication number or official binary file was obtained; no URL is guessed."
+    },
+    {
+      "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/0001202605020015",
+      "publication_number": "0001202605020015",
+      "published_on": "2026-05-02",
+      "entry_into_force": "2026-05-02",
+      "archive_status": "official_locator_recorded_text_not_archived",
+      "note": "Official publication locator 0001202605020015 is verified; the official binary file could not be retrieved and is not archived in this repository."
+    }
+  ],
+  "transitional_notes": [
+    {
+      "provision_id": "article-52/paragraph-1",
+      "article": 52,
+      "amendment": "Federal Law No. 99-FZ of 15 May 2024",
+      "note": "ConsultantPlus states that Article 52 in the version amended by Federal Law No. 99-FZ applies to legal relations connected with elections and referenda appointed after 15 May 2024; secondary-source transition note."
+    },
+    {
+      "provision_id": "article-54/paragraph-5",
+      "article": 54,
+      "amendment": "Federal Law No. 130-FZ of 2 May 2026",
+      "note": "ConsultantPlus states that Article 54 in the version amended by Federal Law No. 130-FZ applies to legal relations connected with elections and referenda appointed after 2 May 2026; secondary-source transition note."
+    },
+    {
+      "provision_id": "article-56/paragraph-1",
+      "article": 56,
+      "amendment": "Federal Law No. 184-FZ of 29 May 2023",
+      "note": "ConsultantPlus states that Article 56 in the version amended by Federal Law No. 184-FZ applies to legal relations connected with elections appointed after 29 May 2023."
+    },
+    {
+      "provision_id": "article-57/paragraph-1",
+      "article": 57,
+      "amendment": "Federal Law No. 115-FZ of 23 May 2025",
+      "note": "Paragraph 1 was amended by Federal Law No. 115-FZ, which entered into force on official publication on 23 May 2025. ConsultantPlus identifies the amendment; no separate appointment-date limitation for this provision was identified."
+    },
+    {
+      "provision_id": "article-58/paragraph-1",
+      "article": 58,
+      "amendment": "Federal Law No. 99-FZ of 15 May 2024",
+      "note": "ConsultantPlus states that Article 58 in the version amended by Federal Law No. 99-FZ applies to legal relations connected with elections and referenda appointed after 15 May 2024."
+    },
+    {
+      "provision_id": "article-58/paragraph-11",
+      "article": 58,
+      "amendment": "Federal Law No. 115-FZ of 23 May 2025",
+      "note": "Paragraphs 11 and 12 in the version amended by Federal Law No. 115-FZ apply to relations connected with elections/referenda appointed after 1 January 2026; insofar as special accounts are opened remotely, the transition applies only after 1 January 2028."
+    },
+    {
+      "provision_id": "article-58/paragraph-12",
+      "article": 58,
+      "amendment": "Federal Law No. 115-FZ of 23 May 2025",
+      "note": "Paragraphs 11 and 12 in the version amended by Federal Law No. 115-FZ apply to relations connected with elections/referenda appointed after 1 January 2026; insofar as special accounts are opened remotely, the transition applies only after 1 January 2028."
+    },
+    {
+      "provision_id": "article-58/paragraph-11",
+      "article": 58,
+      "amendment": "Federal Law No. 130-FZ of 2 May 2026",
+      "note": "ConsultantPlus states that Article 58 in the version amended by Federal Law No. 130-FZ applies to legal relations connected with elections and referenda appointed after 2 May 2026."
+    },
+    {
+      "provision_id": "article-59/paragraph-2",
+      "article": 59,
+      "amendment": "Federal Law No. 130-FZ of 2 May 2026",
+      "note": "ConsultantPlus states that Article 59 in the version amended by Federal Law No. 130-FZ applies to legal relations connected with elections and referenda appointed after 2 May 2026."
+    },
+    {
+      "provision_id": "article-60/paragraph-1",
+      "article": 60,
+      "amendment": "Federal Law No. 99-FZ of 15 May 2024",
+      "note": "ConsultantPlus states that Article 60 in the version amended by Federal Law No. 99-FZ applies to legal relations connected with elections and referenda appointed after 15 May 2024."
+    },
+    {
+      "provision_id": "article-61/paragraph-2",
+      "article": 61,
+      "amendment": "Federal Law No. 184-FZ of 29 May 2023",
+      "note": "ConsultantPlus states that Article 61 in the version amended by Federal Law No. 184-FZ applies to legal relations connected with elections appointed after 29 May 2023."
+    },
+    {
+      "provision_id": "article-61/paragraph-3",
+      "article": 61,
+      "amendment": "Federal Law No. 115-FZ of 23 May 2025",
+      "note": "Paragraph 3 was amended by Federal Law No. 115-FZ, effective from official publication on 23 May 2025; this note records the amendment and does not infer a separate appointment-date rule."
+    },
+    {
+      "provision_id": "article-61/paragraph-4",
+      "article": 61,
+      "amendment": "Federal Law No. 99-FZ of 15 May 2024",
+      "note": "ConsultantPlus states that Article 61 in the version amended by Federal Law No. 99-FZ applies to legal relations connected with elections and referenda appointed after 15 May 2024."
+    }
+  ],
+  "interpretive_notes": [
+    {
+      "provision_id": "article-58/paragraph-1",
+      "note": "Constitutional Court Judgment No. 10-P of 14 November 2005 considered the interrelated provisions of Article 58 and the former Article 48(5), holding unconstitutional the interpretation that would prohibit citizens from personally conducting campaigning against all candidates using their own funds where the ballot included a 'against all' option. This is a historical, context-specific constitutional interpretation, not a declaration that all of Article 58 is invalid.",
+      "url": "https://www.kontur-extern.ru/info/normativ/document/7/86583-postanovlenie-konstitutsionnogo-suda-rf-ot-14-11-2005-n-10-p"
+    },
+    {
+      "provision_id": "article-59/paragraph-9",
+      "note": "Supreme Court Plenum Resolution No. 24 of 27 June 2023, paragraph 96, notes that a regional law may require a first financial report to be submitted together with candidate registration documents or referendum signature sheets. This is interpretive guidance, not an additional statutory norm.",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_451069/"
+    }
+  ],
+  "article_titles": {
+    "52": "Условия проведения агитации в периодических печатных изданиях",
+    "53": "Условия проведения агитации посредством агитационных публичных мероприятий",
+    "54": "Условия изготовления и распространения печатных, аудиовизуальных и иных агитационных материалов",
+    "55": "Гарантии права участников референдума на своевременное ознакомление с проектом нормативного акта",
+    "56": "Ограничения при проведении предвыборной агитации и агитации по вопросам референдума",
+    "57": "Финансовое обеспечение подготовки и проведения выборов и референдума",
+    "58": "Порядок создания избирательных фондов и фондов референдума",
+    "59": "Порядок расходования средств избирательных фондов и фондов референдума",
+    "60": "Контрольно-ревизионные службы",
+    "61": "Помещение для голосования"
+  },
+  "articles": {
+    "52": [
+      {
+        "provision_id": "article-52/paragraph-1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Редакции периодических печатных изданий, кандидаты, избирательные объединения и группы участников референдума",
+        "what": "Редакции государственных и муниципальных периодических печатных изданий, распространяемых на территории соответствующей кампании и выходящих не реже раза в неделю, выделяют площади; закон устанавливает минимальный объём и условия предоставления бесплатно и за плату.",
+        "quote": "Редакции государственных и муниципальных периодических печатных изданий"
+      },
+      {
+        "provision_id": "article-52/paragraph-2",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Редакции периодических печатных изданий, кандидаты, избирательные объединения и группы участников референдума",
+        "what": "Редакции государственных и муниципальных периодических изданий, выходящих не реже раза в неделю, резервируют платную площадь на единых условиях; закон определяет общий резерв и долю, доступную каждому участнику.",
+        "quote": "обязаны резервировать печатную площадь"
+      },
+      {
+        "provision_id": "article-52/paragraph-3",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Редакции периодических печатных изданий, кандидаты, избирательные объединения и группы участников референдума",
+        "what": "Закон может предусмотреть бесплатное и платное предоставление печатной площади избирательным объединениям, выдвинувшим зарегистрированных кандидатов.",
+        "quote": "Законом может быть предусмотрено предоставление платной и бесплатной печатной площади"
+      },
+      {
+        "provision_id": "article-52/paragraph-4",
+        "status": "active",
+        "rule_kind": "permission",
+        "actor": "Редакции периодических печатных изданий, кандидаты, избирательные объединения и группы участников референдума",
+        "what": "Негосударственные редакции, выполнившие требования пункта 6 статьи 50, вправе отказаться от предоставления печатной площади в порядке, установленном законом.",
+        "quote": "Редакции негосударственных периодических печатных изданий"
+      },
+      {
+        "provision_id": "article-52/paragraph-5",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Редакции периодических печатных изданий, кандидаты, избирательные объединения и группы участников референдума",
+        "what": "Публикация агитационных материалов не должна сопровождаться редакционными комментариями, а также не согласованными с соответствующим участником заголовками или иллюстрациями.",
+        "quote": "Публикация агитационных материалов"
+      },
+      {
+        "provision_id": "article-52/paragraph-6",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Редакции периодических печатных изданий, кандидаты, избирательные объединения и группы участников референдума",
+        "what": "Каждый агитационный материал в периодическом издании должен содержать сведения о том, из средств какого избирательного фонда или фонда референдума оплачено его опубликование, и другие обязательные сведения, предусмотренные пунктом.",
+        "quote": "Во всех агитационных материалах, размещаемых в периодических печатных изданиях"
+      },
+      {
+        "provision_id": "article-52/paragraph-7",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Редакции периодических печатных изданий, кандидаты, избирательные объединения и группы участников референдума",
+        "what": "Редакции, публикующие агитационные материалы, не вправе отдавать предпочтение участнику кампании посредством изменения тиража или периодичности выхода издания, кроме прямо предусмотренного законом исключения для изданий, учреждённых участниками.",
+        "quote": "Редакции периодических печатных изданий, публикующих агитационные материалы"
+      },
+      {
+        "provision_id": "article-52/paragraph-8",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Редакции периодических печатных изданий, кандидаты, избирательные объединения и группы участников референдума",
+        "what": "Иные условия и порядок агитации в периодических печатных изданиях регулируются законом.",
+        "quote": "Иные условия и порядок проведения предвыборной агитации, агитации по вопросам референдума в периодических печатных изданиях"
+      }
+    ],
+    "53": [
+      {
+        "provision_id": "article-53/paragraph-1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Государственные органы, органы местного самоуправления, комиссии, собственники помещений и участники агитации",
+        "what": "Государственные органы и органы местного самоуправления обязаны содействовать зарегистрированным кандидатам, избирательным объединениям и группам референдума в организации и проведении публичных агитационных мероприятий.",
+        "quote": "Государственные органы, органы местного самоуправления обязаны оказывать содействие"
+      },
+      {
+        "provision_id": "article-53/paragraph-2",
+        "status": "active",
+        "rule_kind": "procedure",
+        "actor": "Государственные органы, органы местного самоуправления, комиссии, собственники помещений и участники агитации",
+        "what": "Уведомления организаторов митингов, демонстраций, шествий и пикетирований подаются и рассматриваются по общему законодательству Российской Федерации.",
+        "quote": "Уведомления организаторов митингов, демонстраций, шествий и пикетирований"
+      },
+      {
+        "provision_id": "article-53/paragraph-3",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Государственные органы, органы местного самоуправления, комиссии, собственники помещений и участники агитации",
+        "what": "По заявке участников соответствующей кампании государственные и муниципальные помещения, пригодные для собраний, безвозмездно предоставляются для встреч; комиссия обеспечивает равные условия.",
+        "quote": "По заявке зарегистрированного кандидата, избирательного объединения, зарегистрировавшего список кандидатов"
+      },
+      {
+        "provision_id": "article-53/paragraph-4",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Государственные органы, органы местного самоуправления, комиссии, собственники помещений и участники агитации",
+        "what": "Если помещение или помещение организации с публичным участием предоставлено одному участнику, собственник не вправе отказать другим участникам в предоставлении на тех же условиях в иное время; о предоставлении, условиях и доступных датах он письменно уведомляет комиссию не позднее следующего дня.",
+        "quote": "Если указанное в пункте 3 настоящей статьи помещение"
+      },
+      {
+        "provision_id": "article-53/paragraph-4.1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Государственные органы, органы местного самоуправления, комиссии, собственники помещений и участники агитации",
+        "what": "Комиссия, получившая уведомление о предоставлении помещения, размещает на своём официальном сайте информацию о факте, условиях и времени, когда помещение доступно другим участникам, в срок, установленный этим пунктом.",
+        "quote": "Комиссия, получившая уведомление о факте предоставления помещения"
+      },
+      {
+        "provision_id": "article-53/paragraph-5",
+        "status": "active",
+        "rule_kind": "procedure",
+        "actor": "Государственные органы, органы местного самоуправления, комиссии, собственники помещений и участники агитации",
+        "what": "Заявки на предоставление помещений для встреч рассматриваются собственниками или владельцами в течение трёх дней со дня подачи.",
+        "quote": "Заявки на выделение помещений, указанных в пунктах 3 и 4"
+      },
+      {
+        "provision_id": "article-53/paragraph-6",
+        "status": "active",
+        "rule_kind": "right",
+        "actor": "Государственные органы, органы местного самоуправления, комиссии, собственники помещений и участники агитации",
+        "what": "Кандидаты, объединения и группы участников референдума вправе арендовать принадлежащие гражданам и организациям здания и помещения для публичных агитационных мероприятий по договору.",
+        "quote": "Кандидаты, избирательные объединения, выдвинувшие списки кандидатов"
+      },
+      {
+        "provision_id": "article-53/paragraph-7",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Государственные органы, органы местного самоуправления, комиссии, собственники помещений и участники агитации",
+        "what": "Агитационные публичные мероприятия в расположении воинских частей и военных организаций запрещены, кроме случая отсутствия иного пригодного помещения; тогда встречи организует командир совместно с комиссией, обеспечивая оповещение участников не позднее чем за три дня.",
+        "quote": "Предвыборная агитация, агитация по вопросам референдума в расположении воинских частей"
+      },
+      {
+        "provision_id": "article-53/paragraph-8",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Государственные органы, органы местного самоуправления, комиссии, собственники помещений и участники агитации",
+        "what": "Безопасность при проведении агитационных публичных мероприятий обеспечивается в соответствии с законодательством Российской Федерации.",
+        "quote": "Обеспечение безопасности при проведении агитационных публичных мероприятий"
+      }
+    ],
+    "54": [
+      {
+        "provision_id": "article-54/paragraph-1",
+        "status": "active",
+        "rule_kind": "right",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Кандидаты, объединения и группы участников референдума вправе беспрепятственно распространять печатные, аудиовизуальные и иные агитационные материалы, включая распространение в Интернете; материалы изготавливаются на территории РФ.",
+        "quote": "Кандидаты, избирательные объединения, выдвинувшие списки кандидатов"
+      },
+      {
+        "provision_id": "article-54/paragraph-1.1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Изготовители печатных агитационных материалов обязаны обеспечить участникам равные условия оплаты; сведения о тарифах и условиях публикуются и направляются комиссии не позднее 30 дней от соответствующего юридического события.",
+        "quote": "Организации, индивидуальные предприниматели, выполняющие работы или оказывающие услуги"
+      },
+      {
+        "provision_id": "article-54/paragraph-2",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Печатные и аудиовизуальные материалы должны содержать обязательные сведения об изготовителе, заказчике, оплате и тираже в составе, определённом пунктом.",
+        "quote": "Все печатные и аудиовизуальные агитационные материалы должны содержать"
+      },
+      {
+        "provision_id": "article-54/paragraph-3",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Экземпляры или копии материалов, фотографии иных материалов и сведения об их изготовлении представляются в соответствующую комиссию до начала распространения в предусмотренных законом случаях и порядке.",
+        "quote": "Экземпляры печатных агитационных материалов или их копии"
+      },
+      {
+        "provision_id": "article-54/paragraph-4",
+        "status": "repealed",
+        "rule_kind": "repeal",
+        "actor": "Органы и участники, названные в прежней редакции статьи",
+        "what": "Пункт 4 статьи 54 утратил силу; он сохраняется только как историческая структурная единица.",
+        "quote": "Пункт утратил силу"
+      },
+      {
+        "provision_id": "article-54/paragraph-5",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Запрещено изготовление материалов у изготовителей, не соблюдающих требования пункта 1.1, по договорам с физическими лицами, не являющимися ИП, без предварительной оплаты из соответствующего фонда либо с нарушением перечисленных требований статей 48 и 54.",
+        "quote": "Запрещается изготовление печатных агитационных материалов"
+      },
+      {
+        "provision_id": "article-54/paragraph-6",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Запрещено распространять материалы, изготовленные с нарушением пункта 5 и/или требований к представлению экземпляров и копий по пункту 3, а также перечисленных требований статьи 48.",
+        "quote": "Запрещается распространение агитационных материалов"
+      },
+      {
+        "provision_id": "article-54/paragraph-7",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Органы местного самоуправления по предложению комиссии не позднее чем за 30 дней до голосования выделяют специальные места для размещения печатных агитационных материалов и обеспечивают равные условия.",
+        "quote": "Органы местного самоуправления по предложению соответствующей комиссии"
+      },
+      {
+        "provision_id": "article-54/paragraph-8",
+        "status": "active",
+        "rule_kind": "permission",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Печатные агитационные материалы могут размещаться в помещениях и на объектах с согласия собственника или владельца и при соблюдении установленных законом запретов и ограничений.",
+        "quote": "Печатные агитационные материалы могут размещаться"
+      },
+      {
+        "provision_id": "article-54/paragraph-9",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Организации и ИП, оказывающие услуги по подготовке и размещению агитационных материалов, обязаны обеспечить кандидатам и объединениям равные условия и условия оплаты.",
+        "quote": "Организации, индивидуальные предприниматели, выполняющие работы"
+      },
+      {
+        "provision_id": "article-54/paragraph-10",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Запрещено размещать агитационные материалы на памятниках, обелисках, объектах исторической, культурной или архитектурной ценности и иных перечисленных в пункте объектах.",
+        "quote": "Запрещается размещать агитационные материалы на памятниках"
+      },
+      {
+        "provision_id": "article-54/paragraph-11",
+        "status": "active",
+        "rule_kind": "effect",
+        "actor": "Кандидаты, избирательные объединения, группы участников референдума, изготовители и распространители агитационных материалов",
+        "what": "Правила статьи распространяются на изготовление и распространение печатных, аудиовизуальных и иных агитационных материалов, в том числе предназначенных для размещения в информационно-телекоммуникационных сетях.",
+        "quote": "Положения настоящей статьи применяются к изготовлению и распространению"
+      }
+    ],
+    "55": [
+      {
+        "provision_id": "article-55/paragraph-1",
+        "status": "active",
+        "rule_kind": "right",
+        "actor": "Участник референдума, территориальная комиссия и инициативная группа",
+        "what": "Если на референдум вынесен проект закона или иного нормативного акта, каждый участник референдума имеет право получить его текст в территориальной комиссии не позднее чем за 30 дней до голосования; изготовление и распространение обеспечивает инициативная группа за счёт фонда, если закон не устанавливает иное.",
+        "quote": "В случае вынесения на референдум проекта закона"
+      }
+    ],
+    "56": [
+      {
+        "provision_id": "article-56/paragraph-1",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Предвыборные программы, агитационные материалы и выступления не должны содержать признаки экстремизма, призывы к экстремистским деяниям или оправдание экстремизма; запрещены агитация, разжигающая рознь, унижающая достоинство либо пропагандирующая превосходство/неполноценность, и использование нацистской символики.",
+        "quote": "Предвыборные программы кандидатов, избирательных объединений"
+      },
+      {
+        "provision_id": "article-56/paragraph-1.1",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "При агитации запрещено злоупотребление свободой массовой информации в иных формах, а также агитация, нарушающая законодательство об интеллектуальной собственности.",
+        "quote": "При проведении предвыборной агитации, агитации по вопросам референдума также не допускается"
+      },
+      {
+        "provision_id": "article-56/paragraph-1.2",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Запрещено проводить агитацию с использованием информационных ресурсов, доступ к которым ограничен уполномоченным федеральным органом в соответствии с законодательством об информации.",
+        "quote": "Не допускается проведение кандидатами, избирательными объединениями"
+      },
+      {
+        "provision_id": "article-56/paragraph-2",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Участникам кампании и иным лицам запрещено подкупать избирателей и участников референдума: вручать деньги, подарки и ценности, проводить льготную распродажу, бесплатно распространять товары (кроме допустимых агитматериалов), предоставлять услуги на льготных условиях или обещать материальные выгоды; исключения предусмотрены для оплачиваемой организационной работы.",
+        "quote": "Кандидатам, избирательным объединениям, их доверенным лицам"
+      },
+      {
+        "provision_id": "article-56/paragraph-3",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "В период кампании запрещено проводить лотереи и иные рискованные игры, если выигрыш или участие в розыгрыше призов зависит от результатов голосования либо связано с кампанией.",
+        "quote": "В период избирательной кампании, кампании референдума не допускается проведение лотерей"
+      },
+      {
+        "provision_id": "article-56/paragraph-4",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Оплата рекламы коммерческой или иной не связанной с выборами деятельности с использованием имени или изображения кандидата либо иных указанных лиц запрещена в предусмотренных пунктом случаях.",
+        "quote": "Оплата рекламы коммерческой и иной не связанной с выборами"
+      },
+      {
+        "provision_id": "article-56/paragraph-5",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Кандидатам, объединениям, доверенным и уполномоченным лицам, членам инициативных и иных групп, а также связанным с ними организациям запрещено заниматься благотворительностью и просить других лиц о благотворительной деятельности в период кампании.",
+        "quote": "Кандидаты, избирательные объединения, выдвинувшие кандидатов"
+      },
+      {
+        "provision_id": "article-56/paragraph-5.1",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Агитационные материалы не могут содержать коммерческую рекламу.",
+        "quote": "Агитационные материалы не могут содержать коммерческую рекламу"
+      },
+      {
+        "provision_id": "article-56/paragraph-5.2",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Зарегистрированный кандидат и избирательное объединение не вправе использовать предоставленное им эфирное время для определённых видов негативной агитации, перечисленных в подпунктах пункта.",
+        "quote": "Зарегистрированный кандидат, избирательное объединение не вправе использовать эфирное время"
+      },
+      {
+        "provision_id": "article-56/paragraph-5.2.a",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Запрещено использовать указанное эфирное время для распространения призывов голосовать против кандидата, кандидатов или списка кандидатов.",
+        "quote": "распространения призывов голосовать против кандидата"
+      },
+      {
+        "provision_id": "article-56/paragraph-5.2.b",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Запрещено использовать указанное эфирное время для описания возможных негативных последствий избрания кандидата или допуска списка к распределению мандатов.",
+        "quote": "описания возможных негативных последствий"
+      },
+      {
+        "provision_id": "article-56/paragraph-5.2.v",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Запрещено использовать указанное эфирное время для преобладающего негативного освещения сведений о кандидате или избирательном объединении.",
+        "quote": "распространения информации, в которой явно преобладают сведения"
+      },
+      {
+        "provision_id": "article-56/paragraph-5.2.g",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Запрещено использовать указанное эфирное время для распространения информации, формирующей отрицательное отношение к кандидату или выдвинувшему его объединению.",
+        "quote": "распространения информации, способствующей созданию отрицательного отношения"
+      },
+      {
+        "provision_id": "article-56/paragraph-6",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Организации СМИ при публикации агитационных или информационных материалов обязаны обеспечивать равные условия, объективность и соблюдение требований к освещению кампании, установленных пунктом.",
+        "quote": "Организации, осуществляющие выпуск средств массовой информации"
+      },
+      {
+        "provision_id": "article-56/paragraph-7",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Комиссии контролируют соблюдение порядка агитации и принимают меры по устранению нарушений установленного порядка.",
+        "quote": "Комиссии контролируют соблюдение установленного порядка"
+      },
+      {
+        "provision_id": "article-56/paragraph-8",
+        "status": "active",
+        "rule_kind": "procedure",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "При распространении подложных или незаконных агитационных материалов комиссия принимает меры по пресечению распространения, информированию участников и обращению в компетентные органы в порядке пункта.",
+        "quote": "В случае распространения подложных печатных, аудиовизуальных"
+      },
+      {
+        "provision_id": "article-56/paragraph-9",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы, СМИ, комиссии и иные лица, прямо названные законом",
+        "what": "Правоохранительные и иные органы обязаны пресекать противоправную агитационную деятельность и предотвращать изготовление подложных и незаконных материалов.",
+        "quote": "Правоохранительные и иные органы обязаны принимать меры"
+      }
+    ],
+    "57": [
+      {
+        "provision_id": "article-57/paragraph-1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Расходы на подготовку и проведение выборов, автоматизацию, повышение правовой культуры и обучение участников процесса производятся комиссиями за счёт соответствующего бюджета; финансирование в соответствии с бюджетной росписью осуществляется не позднее десяти дней после опубликования решения о назначении выборов.",
+        "quote": "Расходы, связанные с подготовкой и проведением выборов соответствующего уровня"
+      },
+      {
+        "provision_id": "article-57/paragraph-1.1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Расходы на полномочия специальной территориальной комиссии по дистанционному электронному голосованию и специальных участковых комиссий финансируются ЦИК России за счёт федерального бюджета.",
+        "quote": "Расходы, связанные с обеспечением полномочий специальной территориальной комиссии"
+      },
+      {
+        "provision_id": "article-57/paragraph-2",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Расходы на референдум РФ финансируются из федерального бюджета по правилам ФКЗ о референдуме; расходы на иные референдумы — из бюджета соответствующего субъекта или муниципального образования.",
+        "quote": "Расходы, связанные с проведением референдума Российской Федерации"
+      },
+      {
+        "provision_id": "article-57/paragraph-3",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Определяет главных распорядителей бюджетных средств, предназначенных на подготовку и проведение выборов и референдумов соответствующего уровня.",
+        "quote": "Главными распорядителями средств, предусмотренных в соответствующих бюджетах"
+      },
+      {
+        "provision_id": "article-57/paragraph-3.1",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Федеральный закон может предусмотреть право региональных и муниципальных органов выделять средства на содействие подготовке федеральных выборов, включая информирование и дополнительную оплату труда комиссий.",
+        "quote": "Федеральным законом может быть предусмотрено, что при проведении выборов"
+      },
+      {
+        "provision_id": "article-57/paragraph-4",
+        "status": "repealed",
+        "rule_kind": "repeal",
+        "actor": "Органы, ранее выполнявшие финансовое обеспечение выборов",
+        "what": "Пункт 4 статьи 57 утратил силу; он сохранён только как историческая структурная единица.",
+        "quote": "Пункт утратил силу"
+      },
+      {
+        "provision_id": "article-57/paragraph-5",
+        "status": "repealed",
+        "rule_kind": "repeal",
+        "actor": "Органы, ранее выполнявшие финансовое обеспечение выборов",
+        "what": "Пункт 5 статьи 57 утратил силу; он сохранён только как историческая структурная единица.",
+        "quote": "Пункт утратил силу"
+      },
+      {
+        "provision_id": "article-57/paragraph-6",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "ЦИК России, комиссии субъектов РФ и нижестоящие комиссии представляют финансовые отчёты о расходовании выделенных бюджетных средств в соответствующие органы в срок и порядке, установленные пунктом.",
+        "quote": "Отчеты Центральной избирательной комиссии Российской Федерации"
+      },
+      {
+        "provision_id": "article-57/paragraph-7",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Порядок открытия и ведения счетов, учёта, отчётности и перечисления бюджетных средств, выделенных комиссиям, устанавливается уполномоченными органами и ЦИК в пределах разграничения полномочий.",
+        "quote": "Порядок открытия и ведения счетов, учета, отчетности"
+      },
+      {
+        "provision_id": "article-57/paragraph-7.1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Филиалы публичного акционерного общества «Сбербанк России» и в предусмотренных случаях иные кредитные организации выполняют установленные операции по перечислению и обслуживанию бюджетных средств комиссий.",
+        "quote": "Филиалы публичного акционерного общества"
+      },
+      {
+        "provision_id": "article-57/paragraph-8",
+        "status": "active",
+        "rule_kind": "effect",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Плата за услуги банков по открытию счетов комиссий и проведению операций по ним не взимается в случаях и порядке, предусмотренных пунктом.",
+        "quote": "Плата за услуги банка по открытию счетов"
+      },
+      {
+        "provision_id": "article-57/paragraph-9",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Комиссии, получающие средства из нескольких бюджетов, ведут раздельный бухгалтерский и кассовый учёт и составляют отдельную отчётность по каждому источнику.",
+        "quote": "Комиссии, получающие денежные средства из бюджетов различных уровней"
+      },
+      {
+        "provision_id": "article-57/paragraph-10",
+        "status": "active",
+        "rule_kind": "procedure",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Закупки товаров, работ и услуг, связанных с подготовкой и проведением выборов и референдумов, осуществляются по специальному порядку, установленному законодательством о контрактной системе и избирательным законодательством.",
+        "quote": "Закупки товаров, работ или услуг, связанных с подготовкой и проведением выборов"
+      },
+      {
+        "provision_id": "article-57/paragraph-11",
+        "status": "active",
+        "rule_kind": "procedure",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Устанавливает особенности закупки товаров, работ и услуг, связанных с избирательными кампаниями и референдумами, по перечню и правилам, предусмотренным пунктом.",
+        "quote": "Закупка товара, работы или услуги, связанных с подготовкой и проведением выборов"
+      },
+      {
+        "provision_id": "article-57/paragraph-12",
+        "status": "active",
+        "rule_kind": "effect",
+        "actor": "Избирательные комиссии, комиссии референдума, органы публичной власти и финансовые органы",
+        "what": "Бюджетные средства, выделенные комиссиям на кампанию и оставшиеся на счетах на конец финансового года, не перечисляются обратно на единый счёт бюджета и используются на те же цели до завершения кампании.",
+        "quote": "В период проведения избирательной кампании, кампании референдума средства федерального бюджета"
+      }
+    ],
+    "58": [
+      {
+        "provision_id": "article-58/paragraph-1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Кандидаты обязаны создавать собственные избирательные фонды после письменного уведомления комиссии о выдвижении и до представления документов для регистрации; закон допускает исключение для местных выборов при численности не более 5000 избирателей и отсутствии расходов кандидата; объединения со списками создают фонды, объединения с кандидатами только по одномандатным округам — нет.",
+        "quote": "Кандидаты обязаны создавать собственные избирательные фонды"
+      },
+      {
+        "provision_id": "article-58/paragraph-2",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Инициативная группа обязана создать фонд для выдвижения инициативы, сбора подписей и достижения определённого результата; закон субъекта может предусмотреть исключение для местного референдума при численности не более 5000 участников без финансирования; региональный закон должен предусмотреть фонды иных групп.",
+        "quote": "Инициативная группа по проведению референдума обязана создать собственный фонд"
+      },
+      {
+        "provision_id": "article-58/paragraph-3",
+        "status": "active",
+        "rule_kind": "procedure",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Кандидаты вправе, а в установленных законом случаях обязаны; избирательные объединения и инициативные группы обязаны назначать уполномоченных представителей по финансовым вопросам; их регистрация производится комиссией по закону.",
+        "quote": "Кандидаты вправе, а в случаях, установленных законом, обязаны"
+      },
+      {
+        "provision_id": "article-58/paragraph-4",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Кандидаты, баллотирующиеся только в составе списка, выдвинутого избирательным объединением, не вправе создавать собственные избирательные фонды.",
+        "quote": "Кандидаты, баллотирующиеся только в составе списка кандидатов"
+      },
+      {
+        "provision_id": "article-58/paragraph-5",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Определяет допустимые источники формирования избирательных фондов кандидатов и объединений.",
+        "quote": "Избирательные фонды кандидатов, избирательных объединений могут создаваться за счет"
+      },
+      {
+        "provision_id": "article-58/paragraph-5.a",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "К собственным средствам фонда относятся собственные средства кандидата или избирательного объединения.",
+        "quote": "собственных средств кандидата, избирательного объединения"
+      },
+      {
+        "provision_id": "article-58/paragraph-5.b",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Источником фонда могут быть средства, выделенные кандидату выдвинувшим его избирательным объединением.",
+        "quote": "средств, выделенных кандидату выдвинувшим его избирательным объединением"
+      },
+      {
+        "provision_id": "article-58/paragraph-5.v",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Источником фонда могут быть добровольные пожертвования граждан.",
+        "quote": "добровольных пожертвований граждан"
+      },
+      {
+        "provision_id": "article-58/paragraph-5.g",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Источником фонда могут быть добровольные пожертвования юридических лиц.",
+        "quote": "добровольных пожертвований юридических лиц"
+      },
+      {
+        "provision_id": "article-58/paragraph-5.d",
+        "status": "repealed",
+        "rule_kind": "repeal",
+        "actor": "Потенциальные доноры избирательных фондов",
+        "what": "Подпункт «д» пункта 5 статьи 58 утратил силу; он сохраняется только как историческая структурная единица.",
+        "quote": "Подпункт утратил силу"
+      },
+      {
+        "provision_id": "article-58/paragraph-6",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Запрещено вносить пожертвования в избирательные фонды кандидатов и объединений и фонды референдума категориям лиц и организаций, перечисленным в подпунктах «а»–«п».",
+        "quote": "Запрещается вносить пожертвования в избирательные фонды"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.a",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить иностранные государства и иностранные организации.",
+        "quote": "иностранным государствам и иностранным организациям"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.b",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить иностранные граждане, кроме предусмотренного законом случая.",
+        "quote": "иностранным гражданам, за исключением случая"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.v",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить лица без гражданства.",
+        "quote": "лицам без гражданства"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.g",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить граждане РФ, не достигшие 18 лет на день голосования, а для референдума — на день пожертвования.",
+        "quote": "гражданам Российской Федерации, не достигшим возраста 18 лет"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.d",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить российские юридические лица с иностранной долей участия свыше 30 процентов на контрольную дату, установленную пунктом.",
+        "quote": "российским юридическим лицам с иностранным участием"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.e",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить международные организации и международные общественные движения.",
+        "quote": "международным организациям и международным общественным движениям"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.zh",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить органы государственной власти, иные государственные органы и органы местного самоуправления.",
+        "quote": "органам государственной власти, иным государственным органам"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.z",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить государственные и муниципальные учреждения и унитарные предприятия.",
+        "quote": "государственным и муниципальным учреждениям"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.i",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить юридические лица с долей публичного участия свыше 30 процентов на контрольную дату.",
+        "quote": "юридическим лицам, в уставном (складочном) капитале которых доля"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.k",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить государственные и муниципальные учредительские организации и организации, контролируемые запрещёнными донорами в пределах критериев подпункта.",
+        "quote": "организациям, учрежденным государственными органами"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.l",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить воинские части, военные учреждения и организации, правоохранительные органы.",
+        "quote": "воинским частям, военным учреждениям и организациям"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.m",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить благотворительные и религиозные организации и учреждённые ими организации.",
+        "quote": "благотворительным и религиозным организациям"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.n",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить анонимные жертвователи; пункт определяет признаки анонимности для граждан и юридических лиц.",
+        "quote": "анонимным жертвователям"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.o",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить юридические лица, зарегистрированные менее чем за год до голосования, иностранные агенты, связанные с ними российские юридические лица и лица из специального реестра причастных к экстремистской или террористической деятельности.",
+        "quote": "юридическим лицам, зарегистрированным менее чем за один год"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.p",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Пожертвования не могут вносить некоммерческие организации, получавшие в течение предшествующего года деньги или иное имущество от запрещённых иностранных, публичных, корпоративных и иных доноров, перечисленных в последующих абзацах подпункта.",
+        "quote": "некоммерческим организациям, получавшим в течение года"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.p.1",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "К запрещённому источнику средств НКО относятся иностранные государства и перечисленные в подпунктах «а»–«г», «е»–«з», «л»–«о» органы, организации и физические лица.",
+        "quote": "иностранных государств, а также от указанных в подпунктах"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.p.2",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "К запрещённому источнику средств НКО относятся российские юридические лица с иностранным участием свыше 30 процентов на контрольную дату.",
+        "quote": "российских юридических лиц с иностранным участием"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.p.3",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "К запрещённому источнику средств НКО относятся юридические лица с публичной долей участия свыше 30 процентов на контрольную дату.",
+        "quote": "юридических лиц, в уставном (складочном) капитале которых доля"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.p.4",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "К запрещённому источнику средств НКО относятся организации, учреждённые государственными органами или органами местного самоуправления, кроме установленного законом исключения для приватизированных акционерных обществ.",
+        "quote": "организаций, учрежденных государственными органами"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.p.5",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "К запрещённому источнику средств НКО относятся организации, учреждённые юридическими лицами из абзацев третьего и четвёртого подпункта.",
+        "quote": "организаций, учрежденных юридическими лицами"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.p.6",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "К запрещённому источнику средств НКО относятся организации с долей в капитале, принадлежащей юридическим лицам, указанным в абзацах третьем и четвёртом подпункта, свыше 30 процентов.",
+        "quote": "организаций, в уставном (складочном) капитале которых доля"
+      },
+      {
+        "provision_id": "article-58/paragraph-6.1",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "НКО, подпадающие под подпункт «п», не вправе вносить пожертвования, если до дня пожертвования не вернули полученные от запрещённых источников средства/имущество либо при невозможности возврата не перечислили их в доход РФ.",
+        "quote": "Некоммерческие организации, указанные в подпункте \"п\""
+      },
+      {
+        "provision_id": "article-58/paragraph-7",
+        "status": "active",
+        "rule_kind": "procedure",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Гражданин РФ вносит добровольное пожертвование лично из собственных средств через отделение связи или кредитную организацию после предъявления паспорта и указывает предусмотренные пунктом персональные сведения.",
+        "quote": "Добровольное пожертвование гражданина Российской Федерации"
+      },
+      {
+        "provision_id": "article-58/paragraph-7.repealed",
+        "status": "repealed",
+        "rule_kind": "repeal",
+        "actor": "Гражданин, вносящий добровольное пожертвование",
+        "what": "Дополнительный абзац пункта 7, введённый Федеральным законом № 91-ФЗ, впоследствии утратил силу по Федеральному закону № 498-ФЗ; сохранён только в истории.",
+        "quote": "Абзац. (Дополнение абзацем - Федеральный закон от 20.04.2021"
+      },
+      {
+        "provision_id": "article-58/paragraph-8",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "При внесении пожертвования юридическим лицом в платёжном поручении указываются ИНН, наименование, дата регистрации, банковские реквизиты и подтверждение отсутствия запретов пункта 6.",
+        "quote": "При внесении пожертвования юридическим лицом"
+      },
+      {
+        "provision_id": "article-58/paragraph-9",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Неправомерные, оформленные с нарушением требований либо превышающие установленный предел пожертвования возвращаются жертвователю полностью или в части превышения; анонимные перечисляются в соответствующий бюджет; предусмотрены условия освобождения участников от ответственности за недостоверность данных, своевременно не выявленную.",
+        "quote": "Кандидат, избирательное объединение, инициативная группа по проведению референдума вправе возвратить"
+      },
+      {
+        "provision_id": "article-58/paragraph-10",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Закон устанавливает пределы собственных средств, перечислений, пожертвований и расходов фондов; регулирует долю расходов до регистрации, минимум добровольного пожертвования, увеличение пределов при повторном голосовании и совмещённых выборах.",
+        "quote": "Законом устанавливаются предельные размеры перечисляемых в избирательные фонды"
+      },
+      {
+        "provision_id": "article-58/paragraph-11",
+        "status": "active",
+        "rule_kind": "procedure",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Денежные средства фонда перечисляются на специальный счёт, открываемый с разрешения комиссии в Сбербанке либо при отсутствии его филиала в иной кредитной организации; возможны дистанционное открытие и специальное исключение для сельских поселений при расходах не более 15 000 рублей, когда фонд формируется только из собственных средств кандидата.",
+        "quote": "Все денежные средства, образующие избирательный фонд"
+      },
+      {
+        "provision_id": "article-58/paragraph-12",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Порядок открытия, ведения и закрытия специальных счетов устанавливают ЦИК и региональные комиссии по согласованию с Банком России; для дистанционного открытия порядок согласуется также с уполномоченным органом по ПОД/ФТ; формы учёта и отчётности устанавливает соответствующая комиссия.",
+        "quote": "При проведении выборов в федеральные органы государственной власти, референдума Российской Федерации"
+      },
+      {
+        "provision_id": "article-58/paragraph-13",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "ЦИК России и комиссии субъектов РФ размещают на официальных сайтах сведения о поступлении и расходовании средств фондов; для региональных и муниципальных выборов обязательны раскрытия по подпунктам а–д.",
+        "quote": "Сведения о поступлении средств на специальный избирательный счет"
+      },
+      {
+        "provision_id": "article-58/paragraph-13.a",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Публикуются сведения о расходной операции, если её сумма превышает 50 000 рублей.",
+        "quote": "о финансовой операции по расходованию средств"
+      },
+      {
+        "provision_id": "article-58/paragraph-13.b",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Публикуются сведения о юридических лицах, перечисливших пожертвования свыше 25 000 рублей.",
+        "quote": "о юридических лицах, перечисливших"
+      },
+      {
+        "provision_id": "article-58/paragraph-13.v",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Публикуются сведения о количестве граждан, внесших пожертвования свыше 20 000 рублей.",
+        "quote": "о количестве граждан, внесших"
+      },
+      {
+        "provision_id": "article-58/paragraph-13.g",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Публикуются сведения о средствах, возвращённых жертвователям, и основаниях возврата.",
+        "quote": "о средствах, возвращенных жертвователям"
+      },
+      {
+        "provision_id": "article-58/paragraph-13.d",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Публикуются общие суммы поступлений и расходов соответствующего фонда.",
+        "quote": "об общей сумме средств, поступивших"
+      },
+      {
+        "provision_id": "article-58/paragraph-14",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Объём раскрытия сведений при федеральных выборах определяет ЦИК России, а при региональных и муниципальных выборах и референдумах — избирательная комиссия субъекта РФ.",
+        "quote": "При проведении выборов в федеральные органы государственной власти размещение сведений"
+      },
+      {
+        "provision_id": "article-58/paragraph-15",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, жертвователи, кредитные организации и комиссии",
+        "what": "Банк обязан незамедлительно открыть специальный счёт после предъявления предусмотренных законом документов; плата за открытие и операции не взимается, проценты не начисляются, средства зачисляются в рублях.",
+        "quote": "По предъявлении документов, предусмотренных законом"
+      }
+    ],
+    "59": [
+      {
+        "provision_id": "article-59/paragraph-1",
+        "status": "active",
+        "rule_kind": "right",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Право распоряжаться средствами фондов принадлежит создавшим их кандидатам, избирательным объединениям, инициативным группам и иным группам участников референдума.",
+        "quote": "Право распоряжаться средствами избирательных фондов"
+      },
+      {
+        "provision_id": "article-59/paragraph-2",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Средства фондов имеют целевое назначение и расходуются только на соответствующие избирательную кампанию или деятельность по выдвижению инициативы, сбору подписей и достижению определённого результата референдума; запрещены несогласованные и не оплаченные фондом связанные с кампанией работы, товары и услуги, кроме добровольного личного труда граждан без третьих лиц.",
+        "quote": "Средства избирательных фондов, фондов референдума имеют целевое назначение"
+      },
+      {
+        "provision_id": "article-59/paragraph-3",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Устанавливает закрытый перечень допустимых направлений использования средств фондов.",
+        "quote": "Средства избирательных фондов, фондов референдума могут использоваться на"
+      },
+      {
+        "provision_id": "article-59/paragraph-3.a",
+        "status": "active",
+        "rule_kind": "permission",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Средства могут использоваться на организационно-технические меры по сбору подписей, включая оплату труда лиц, привлекаемых к сбору подписей.",
+        "quote": "финансовое обеспечение организационно-технических мер"
+      },
+      {
+        "provision_id": "article-59/paragraph-3.b",
+        "status": "active",
+        "rule_kind": "permission",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Средства могут использоваться на предвыборную агитацию, агитацию по вопросам референдума и оплату информационных и консультационных работ и услуг.",
+        "quote": "предвыборную агитацию, агитацию по вопросам референдума"
+      },
+      {
+        "provision_id": "article-59/paragraph-3.v",
+        "status": "active",
+        "rule_kind": "permission",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Средства могут использоваться на оплату иных работ и услуг граждан и юридических лиц и иных расходов, непосредственно связанных с кампанией и документально подтверждённых в установленном порядке.",
+        "quote": "оплату других работ (услуг), выполненных (оказанных) гражданами"
+      },
+      {
+        "provision_id": "article-59/paragraph-3.g",
+        "status": "repealed",
+        "rule_kind": "repeal",
+        "actor": "Получатели средств избирательных фондов",
+        "what": "Подпункт «г» пункта 3 статьи 59 утратил силу; он сохраняется только в историческом покрытии.",
+        "quote": "Подпункт утратил силу"
+      },
+      {
+        "provision_id": "article-59/paragraph-3.1",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Федеральным законом может предусматриваться создание избирательных фондов, средства которых используются только на покрытие определённого вида расходов, предусмотренных подпунктом «в» пункта 3.",
+        "quote": "Федеральным законом может быть предусмотрено создание избирательных фондов"
+      },
+      {
+        "provision_id": "article-59/paragraph-4",
+        "status": "active",
+        "rule_kind": "procedure",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Договоры о работах и услугах, связанных с кампанией, заключаются письменно и должны содержать установленные сведения об объёме, стоимости и условиях исполнения.",
+        "quote": "Договоры (соглашения) с гражданами и юридическими лицами"
+      },
+      {
+        "provision_id": "article-59/paragraph-5",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Финансовая поддержка участникам кампании допускается только путём безналичного перечисления на соответствующий специальный счёт; запрещены обходные формы финансирования, кроме прямо установленного законом добровольного личного безвозмездного труда граждан без привлечения третьих лиц.",
+        "quote": "Граждане и юридические лица вправе оказывать финансовую поддержку"
+      },
+      {
+        "provision_id": "article-59/paragraph-6",
+        "status": "active",
+        "rule_kind": "permission",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Кандидаты, объединения и инициативные группы вправе оплачивать организационно-технические мероприятия по сбору подписей до открытия специального фонда в пределах и порядке, установленном пунктом.",
+        "quote": "Кандидаты, избирательные объединения, инициативная группа по проведению референдума вправе использовать"
+      },
+      {
+        "provision_id": "article-59/paragraph-7",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Кредитная организация по требованию комиссии, кандидата или объединения предоставляет сведения об операциях по специальному счёту в сроки и объёме, предусмотренные законом.",
+        "quote": "Кредитная организация, в которой открыт специальный избирательный счет"
+      },
+      {
+        "provision_id": "article-59/paragraph-8",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Комиссия до дня голосования периодически публикует сведения о поступлении и расходовании средств фондов; к итоговому финансовому отчёту прилагаются первичные документы, а перечень этих документов определяет организующая комиссия.",
+        "quote": "Соответствующая комиссия до дня голосования на выборах"
+      },
+      {
+        "provision_id": "article-59/paragraph-9",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Кандидат и избирательное объединение не позднее 30 дней после официального опубликования результатов выборов представляют в комиссию итоговый финансовый отчёт и прилагаемые документы в установленном законом порядке.",
+        "quote": "Кандидат, избирательное объединение не позднее чем через 30 дней"
+      },
+      {
+        "provision_id": "article-59/paragraph-9.1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Комиссии размещают копии финансовых отчётов на официальных сайтах не позднее пяти дней со дня получения.",
+        "quote": "Копии финансовых отчетов, указанных в пункте 9"
+      },
+      {
+        "provision_id": "article-59/paragraph-10",
+        "status": "repealed",
+        "rule_kind": "repeal",
+        "actor": "Кандидаты и избирательные объединения",
+        "what": "Пункт 10 статьи 59 утратил силу; он сохраняется только как историческая структурная единица.",
+        "quote": "Пункт утратил силу"
+      },
+      {
+        "provision_id": "article-59/paragraph-11",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "После голосования участники перечисляют неизрасходованные деньги жертвователям пропорционально взносам; остаток, не возвращённый за 60 дней, кредитная организация перечисляет в соответствующий бюджет и закрывает счёт.",
+        "quote": "После дня голосования кандидаты, избирательные объединения"
+      },
+      {
+        "provision_id": "article-59/paragraph-12",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Налогообложение средств фондов, пожертвований и перечислений, а также расходование средств устанавливаются федеральными законами.",
+        "quote": "Порядок налогообложения средств избирательных фондов"
+      },
+      {
+        "provision_id": "article-59/paragraph-13",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Кандидаты, избирательные объединения, инициативные группы и иные группы участников референдума, кредитные организации и комиссии",
+        "what": "Комиссии контролируют формирование и расходование фондов; органы регистрационного учёта и органы регистрации юридических лиц/НКО по представлению комиссии обязаны бесплатно проверить сведения о жертвователях и сообщить результат в течение пяти дней.",
+        "quote": "Комиссии осуществляют контроль за порядком формирования средств"
+      }
+    ],
+    "60": [
+      {
+        "provision_id": "article-60/paragraph-1",
+        "status": "active",
+        "rule_kind": "other",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Контрольно-ревизионные службы создаются для контроля целевого расходования бюджетных средств, источников поступления и расходования фондов, проверки финансовых отчётов и достоверности имущественных сведений кандидатов.",
+        "quote": "Для осуществления контроля за целевым расходованием денежных средств"
+      },
+      {
+        "provision_id": "article-60/paragraph-2",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Контрольно-ревизионные службы создаются при ЦИК России, комиссиях субъектов РФ и в иных предусмотренных законом комиссиях; органы и учреждения по запросу комиссии направляют специалистов не позднее одного месяца после назначения кампании на срок не более шести месяцев.",
+        "quote": "Контрольно-ревизионные службы создаются при Центральной избирательной комиссии"
+      },
+      {
+        "provision_id": "article-60/paragraph-3",
+        "status": "active",
+        "rule_kind": "effect",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "На период работы в службе специалисты освобождаются от основной работы с сохранением должности и выплат; им может выплачиваться вознаграждение из средств кампании по правилам соответствующей комиссии.",
+        "quote": "На период работы в контрольно-ревизионных службах специалисты"
+      },
+      {
+        "provision_id": "article-60/paragraph-4",
+        "status": "active",
+        "rule_kind": "delegation",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Положение о контрольно-ревизионной службе утверждается соответствующей комиссией, которая обеспечивает её организационную, правовую и материально-техническую деятельность.",
+        "quote": "Положение о контрольно-ревизионной службе утверждается"
+      },
+      {
+        "provision_id": "article-60/paragraph-5",
+        "status": "active",
+        "rule_kind": "power",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Контрольно-ревизионная служба по поручению комиссии выполняет финансовые проверки и иные контрольные полномочия, перечисленные в подпунктах а–з.",
+        "quote": "контрольно-ревизионная служба по поручению"
+      },
+      {
+        "provision_id": "article-60/paragraph-5.a",
+        "status": "active",
+        "rule_kind": "power",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Проверяет финансовые отчёты избирательных объединений, кандидатов и нижестоящих комиссий.",
+        "quote": "проверяет финансовые отчеты"
+      },
+      {
+        "provision_id": "article-60/paragraph-5.b",
+        "status": "active",
+        "rule_kind": "power",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Организует проверку достоверности сведений о доходах и имуществе кандидатов, супругов и несовершеннолетних детей, источниках доходов и иных обязательных сведениях.",
+        "quote": "организует проверку достоверности сведений"
+      },
+      {
+        "provision_id": "article-60/paragraph-5.v",
+        "status": "active",
+        "rule_kind": "power",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Контролирует соблюдение порядка финансирования агитации и иных мероприятий, непосредственно связанных с выборами.",
+        "quote": "контролирует соблюдение установленного порядка финансирования"
+      },
+      {
+        "provision_id": "article-60/paragraph-5.g",
+        "status": "active",
+        "rule_kind": "power",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Запрашивает и получает у объединений, кандидатов и комиссий информацию по вопросам своей компетенции.",
+        "quote": "запрашивает и получает от избирательных объединений"
+      },
+      {
+        "provision_id": "article-60/paragraph-5.d",
+        "status": "active",
+        "rule_kind": "power",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Обращается в федеральные органы, иные государственные органы, организации и граждан за сведениями и содействием в пределах компетенции.",
+        "quote": "обращается в федеральные органы исполнительной власти"
+      },
+      {
+        "provision_id": "article-60/paragraph-5.e",
+        "status": "active",
+        "rule_kind": "power",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Составляет документы о нарушениях при финансировании и представляет комиссии предложения о передаче материалов в компетентные органы и привлечении виновных к ответственности.",
+        "quote": "составляет документы о нарушениях, допущенных при финансировании выборов"
+      },
+      {
+        "provision_id": "article-60/paragraph-5.zh",
+        "status": "active",
+        "rule_kind": "power",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Ставит перед комиссией вопросы о применении мер ответственности к объединениям, кандидатам, гражданам и юридическим лицам за финансовые нарушения.",
+        "quote": "ставит перед соответствующей избирательной комиссией вопросы"
+      },
+      {
+        "provision_id": "article-60/paragraph-5.z",
+        "status": "active",
+        "rule_kind": "power",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Привлекает экспертов к проверкам и подготовке заключений и экспертных оценок.",
+        "quote": "привлекает экспертов к проведению проверок"
+      },
+      {
+        "provision_id": "article-60/paragraph-6",
+        "status": "active",
+        "rule_kind": "permission",
+        "actor": "Контрольно-ревизионные службы, избирательные комиссии, привлекаемые специалисты и государственные органы",
+        "what": "Контрольно-ревизионная служба вправе использовать ГАС «Выборы» при осуществлении полномочий.",
+        "quote": "При осуществлении своих полномочий контрольно-ревизионная служба может использовать"
+      }
+    ],
+    "61": [
+      {
+        "provision_id": "article-61/paragraph-1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "Помещение для голосования безвозмездно предоставляется участковой комиссии главой местной администрации, а в предусмотренных законом случаях — командиром воинской части, капитаном судна, руководителем полярной станции или дипломатического учреждения.",
+        "quote": "Помещение для голосования безвозмездно предоставляется"
+      },
+      {
+        "provision_id": "article-61/paragraph-2",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "В помещении должен быть зал с кабинами или иными местами тайного голосования, освещением и письменными принадлежностями, а также предусмотренными законом местами для наблюдателей и представителей СМИ.",
+        "quote": "В помещении для голосования должен быть зал"
+      },
+      {
+        "provision_id": "article-61/paragraph-3",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "Участковая комиссия оборудует информационный стенд с установленными законом сведениями обо всех кандидатах, списках и объединениях, включённых в бюллетень.",
+        "quote": "В помещении для голосования либо непосредственно перед указанным помещением"
+      },
+      {
+        "provision_id": "article-61/paragraph-3.a",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "На стенде размещаются биографические данные кандидатов в объёме не меньшем, чем сведения о них в бюллетене.",
+        "quote": "биографические данные кандидатов"
+      },
+      {
+        "provision_id": "article-61/paragraph-3.b",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "Если кандидат или список выдвинуты объединением, размещается соответствующая отметка и наименование объединения.",
+        "quote": "если кандидат, список кандидатов выдвинуты избирательным объединением"
+      },
+      {
+        "provision_id": "article-61/paragraph-3.v",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "Для кандидата-самовыдвиженца размещается слово «самовыдвижение».",
+        "quote": "если кандидат сам выдвинул свою кандидатуру"
+      },
+      {
+        "provision_id": "article-61/paragraph-3.g",
+        "status": "repealed",
+        "rule_kind": "repeal",
+        "actor": "Участковая комиссия",
+        "what": "Подпункт «г» пункта 3 статьи 61 утратил силу; он сохраняется только как историческая структурная единица.",
+        "quote": "Подпункт утратил силу"
+      },
+      {
+        "provision_id": "article-61/paragraph-3.d",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "На стенде размещаются сведения о доходах и имуществе кандидатов в объёме, установленном организующей комиссией.",
+        "quote": "сведения о доходах и об имуществе кандидатов"
+      },
+      {
+        "provision_id": "article-61/paragraph-3.e",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "На стенде размещается информация о фактах представления кандидатами недостоверных сведений, предусмотренных статьёй 33, если такая информация имеется.",
+        "quote": "информацию о фактах представления кандидатами недостоверных сведений"
+      },
+      {
+        "provision_id": "article-61/paragraph-3.1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "При выборах высшего должностного лица субъекта РФ участковая комиссия дополнительно размещает на стенде сведения о кандидатурах для наделения полномочиями сенатора в порядке, установленном пунктом.",
+        "quote": "При проведении выборов высшего должностного лица субъекта Российской Федерации"
+      },
+      {
+        "provision_id": "article-61/paragraph-4",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "Если зарегистрированный кандидат имеет или имел судимость, на стенде размещаются сведения о судимости, а при её снятии или погашении — дата снятия или погашения; при электронном голосовании используются комплексы электронного голосования.",
+        "quote": "Если у зарегистрированного кандидата, в том числе из списка кандидатов"
+      },
+      {
+        "provision_id": "article-61/paragraph-5",
+        "status": "repealed",
+        "rule_kind": "repeal",
+        "actor": "Участковая комиссия",
+        "what": "Пункт 5 статьи 61 утратил силу; он сохраняется только как историческая структурная единица.",
+        "quote": "Пункт утратил силу"
+      },
+      {
+        "provision_id": "article-61/paragraph-6",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "При референдуме на информационном стенде размещаются материалы о вопросах референдума, включая текст нормативного акта, вынесенного на референдум.",
+        "quote": "При проведении референдума на информационном стенде размещаются"
+      },
+      {
+        "provision_id": "article-61/paragraph-7",
+        "status": "active",
+        "rule_kind": "prohibition",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "Материалы на информационном стенде не должны содержать признаки предвыборной агитации или агитации по вопросам референдума.",
+        "quote": "Размещаемые на информационном стенде материалы не должны содержать"
+      },
+      {
+        "provision_id": "article-61/paragraph-7.1",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "Для информирования избирателей и участников референдума с нарушениями зрения размещаются материалы в доступном для них формате и с использованием предусмотренных средств.",
+        "quote": "Для информирования избирателей, участников референдума, являющихся инвалидами по зрению"
+      },
+      {
+        "provision_id": "article-61/paragraph-8",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "На стенде размещаются образцы заполненных бюллетеней без фамилий зарегистрированных кандидатов и наименований объединений.",
+        "quote": "На информационном стенде размещаются образцы заполненных избирательных бюллетеней"
+      },
+      {
+        "provision_id": "article-61/paragraph-9",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "В помещении размещается увеличенная форма протокола об итогах голосования для внесения данных по мере подсчёта голосов.",
+        "quote": "В помещении для голосования должна находиться увеличенная форма протокола"
+      },
+      {
+        "provision_id": "article-61/paragraph-10",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "В помещении размещаются стационарные прозрачные или полупрозрачные ящики для голосования в соответствии с техническими нормативами ЦИК России.",
+        "quote": "В помещении для голосования размещаются стационарные ящики"
+      },
+      {
+        "provision_id": "article-61/paragraph-11",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "Помещение оборудуется так, чтобы места выдачи бюллетеней, тайного голосования, ящики и технические средства подсчёта одновременно находились в поле зрения членов комиссии и наблюдателей.",
+        "quote": "Помещение для голосования должно быть оборудовано таким образом"
+      },
+      {
+        "provision_id": "article-61/paragraph-12",
+        "status": "active",
+        "rule_kind": "duty",
+        "actor": "Глава местной администрации, участковая комиссия, командир воинской части, капитан судна и иные ответственные лица",
+        "what": "При оборудовании помещения обеспечивается беспрепятственный доступ избирателей и участников референдума с инвалидностью и возможность голосования с необходимой помощью.",
+        "quote": "При оборудовании помещения для голосования должны обеспечиваться"
+      }
+    ]
+  }
+}

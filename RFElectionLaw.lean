@@ -10,3 +10,4 @@ import RFElectionLaw.Article12
 import RFElectionLaw.Article13
 import RFElectionLaw.Article14
 import RFElectionLaw.Article15
+import RFElectionLaw.Article16

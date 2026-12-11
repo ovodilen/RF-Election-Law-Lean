@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Articles 25-27",
+  "rule_count": 95,
+  "provisional_rule_count": 91,
+  "repealed_provision_count": 4,
+  "article_summaries": {
+    "25": {
+      "rule_count": 25,
+      "provisional_rule_count": 23,
+      "repealed_provision_count": 2,
+      "rule_kind_counts": {
+        "delegation": 3,
+        "duty": 7,
+        "effect": 1,
+        "power": 4,
+        "procedure": 3,
+        "repeal": 2,
+        "right": 5
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/9b3b81d562f6cd76b125160b3c359804e81cabbb/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    },
+    "26": {
+      "rule_count": 36,
+      "provisional_rule_count": 36,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "delegation": 3,
+        "duty": 14,
+        "effect": 1,
+        "other": 1,
+        "permission": 3,
+        "power": 6,
+        "procedure": 5,
+        "right": 3
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/531adf2c7f0e99b59e0887d8a7a25496949656d/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    },
+    "27": {
+      "rule_count": 34,
+      "provisional_rule_count": 32,
+      "repealed_provision_count": 2,
+      "rule_kind_counts": {
+        "delegation": 3,
+        "duty": 12,
+        "effect": 1,
+        "exception": 1,
+        "other": 3,
+        "permission": 2,
+        "procedure": 7,
+        "repeal": 2,
+        "right": 3
+      },
+      "current_text_cross_check": {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/c3bc08fafa63fc5fa26145ab3f99cc32d1645846/",
+        "edition_date_reported": "2026-07-26",
+        "checked_on": "2026-12-11",
+        "status": "secondary_reference_cross_check_only"
+      }
+    }
+  },
+  "source_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "textual_note": "Article 27(3)(a)-(c) preserves the source's literal overlapping voter-count boundaries at 1001 and 2001; this package does not reinterpret or resolve them."
+}

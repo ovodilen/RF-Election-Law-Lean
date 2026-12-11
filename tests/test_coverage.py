@@ -28,19 +28,17 @@ class CoverageTests(unittest.TestCase):
             for record in self.coverage["acts"]
             if record["stage"] == "locator_pending"
         }
-        self.assertEqual(
-            pending,
-            {
-                "tver-referendum-law-26-zo-2007",
-                "tver-local-referendum-law-70-zo-2018",
-            },
-        )
+        self.assertEqual(pending, {"tver-referendum-law-26-zo-2007"})
 
-    def test_no_law_is_claimed_as_archived_or_formalized(self):
-        self.assertTrue(
-            all(record["stage"] in {"locator_pending", "locator_recorded"}
-                for record in self.coverage["acts"])
-        )
+    def test_only_texts_with_archived_artifacts_are_claimed_as_archived(self):
+        archived = {
+            record["act_id"]
+            for record in self.coverage["acts"]
+            if record["stage"] == "text_archived"
+        }
+        self.assertEqual(archived, {"fz-20-2014-gd", "fz-414-2021", "fz-33-2025"})
+        self.assertTrue(all(record["structure_artifact"] is None for record in self.coverage["acts"]))
+        self.assertTrue(all(record["lean_module"] is None for record in self.coverage["acts"]))
         self.assertEqual(validate(self.inventory, self.coverage), [])
 
     def test_official_source_urls_reject_nonstandard_and_malformed_ports(self):
@@ -85,6 +83,10 @@ class CoverageTests(unittest.TestCase):
     def test_structure_artifact_must_reference_the_exact_archived_source_hash(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
+            for other in self.coverage["acts"][1:]:
+                if other["stage"] == "text_archived":
+                    other["stage"] = "locator_recorded"
+                    other["official_text_artifact"] = None
             source = b"raw official source response bytes"
             structure = b'{"articles": []}\n'
             (root / "sources").mkdir()
@@ -120,6 +122,10 @@ class CoverageTests(unittest.TestCase):
     def test_structure_artifact_requires_source_hash(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
+            for other in self.coverage["acts"][1:]:
+                if other["stage"] == "text_archived":
+                    other["stage"] = "locator_recorded"
+                    other["official_text_artifact"] = None
             (root / "sources").mkdir()
             (root / "parsed").mkdir()
             source = b"raw official source response bytes"

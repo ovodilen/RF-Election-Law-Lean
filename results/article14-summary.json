@@ -29,11 +29,21 @@
     "status": "secondary_reference_cross_check_only"
   },
   "archived_source_file_count": 0,
+  "repository_copy_file_count": 1,
+  "repository_copy": {
+    "status": "user_supplied_http_copy_archived",
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "byte_length": 1147641,
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false,
+    "coverage_effect": "does_not_advance_official_text_coverage"
+  },
   "coverage_effect": "none; 67-FZ remains locator_recorded",
   "limitations": [
     "Rules are provisional formalizations, not a legal opinion.",
     "The supplied source was received over unencrypted HTTP and is not TLS-authenticated.",
-    "The original source bytes have not yet been committed to the repository.",
+    "A byte-identical user-supplied MHTML copy is present in the repository; it was received over unencrypted HTTP and is not TLS-authenticated. It remains an intake copy, not a verified official-text artifact.",
     "The current-text comparison uses a secondary legal reference and does not replace official publication capture.",
     "Citizenship, referendum eligibility, association classification, registration and its level, the one-year threshold, and the level correspondence of a governing unit are explicit legal facts requiring review.",
     "The numerical composition delegated to federal constitutional law or subject law under Article 36(1), and the detailed signature collection and validation rules of Articles 36-37, are not modeled here.",

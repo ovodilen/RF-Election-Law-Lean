@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 16, paragraphs 1-12 and 9.1",
+  "rule_count": 13,
+  "rule_family_counts": {
+    "civil_status_data": 1,
+    "delegated_procedure": 2,
+    "interagency_data_exchange": 2,
+    "judicial_status_information": 1,
+    "personal_data_right": 1,
+    "regional_voter_register": 1,
+    "registration_authority": 1,
+    "registration_scope": 1,
+    "semiannual_population_count": 1,
+    "special_territorial_registration": 2
+  },
+  "rule_kind_counts": {
+    "cec_transfer_procedure_with_interior_coordination": 1,
+    "court_capacity_decision_reporting": 1,
+    "death_record_information_from_unified_register": 1,
+    "foreign_residence_and_long_term_business_trip": 1,
+    "january_and_july_population_snapshots_using_gas_vybory": 1,
+    "military_unit_registration_authority_and_basis": 1,
+    "monthly_identity_and_residence_event_reporting": 1,
+    "monthly_transfer_to_subject_election_commission": 1,
+    "municipal_authority_and_residence_basis": 1,
+    "personal_data_access_correction_and_transparency_rights": 1,
+    "quarterly_military_and_penitentiary_reporting": 1,
+    "registration_and_register_follow_approved_regulation": 1,
+    "universal_registration_scope": 1
+  },
+  "status_counts": {
+    "provisional_formalization": 13
+  },
+  "lean_declaration_references": 64,
+  "source_document_count": 1,
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-11",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "archived_source_file_count": 0,
+  "repository_copy_file_count": 1,
+  "repository_copy": {
+    "status": "user_supplied_http_copy_archived",
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "byte_length": 1147641,
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false,
+    "coverage_effect": "does_not_advance_official_text_coverage"
+  },
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "limitations": [
+    "Rules are provisional formalizations, not a legal opinion.",
+    "The supplied source was received over unencrypted HTTP and is not TLS-authenticated.",
+    "A byte-identical user-supplied MHTML copy is present in the repository; it remains an intake copy, not a verified official-text artifact.",
+    "The current-text comparison uses a secondary legal reference and does not replace official publication capture.",
+    "Residence, eligibility, court decisions, military-unit location, reporting events, authority and completeness of submitted data are explicit legal or factual inputs.",
+    "Calendar intervals are represented as externally checked reporting-frequency facts; this module does not calculate calendar months.",
+    "The model does not implement Federal Law No. 143-FZ, the CEC regulation on the state registration system, or internal GAS Vybory procedures.",
+    "Personal-data fields are modelled only as completeness predicates; no personal data is stored in this rule dataset."
+  ]
+}

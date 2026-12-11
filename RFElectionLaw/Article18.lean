@@ -85,7 +85,7 @@ def article18NormP4_c : Norm := {
   conditions := ["district must form one contiguous territory"],
   exceptions := ["enclave territories are excepted"],
   deadline := "",
-  quote := "не допускается образование из территорий, не граничащих между собой"
+  quote := "не допускается образование избирательного округа из территорий, не граничащих между собой"
 }
 
 def article18NormP5 : Norm := {

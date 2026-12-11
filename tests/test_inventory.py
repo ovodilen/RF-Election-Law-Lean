@@ -131,18 +131,24 @@ class CurrentLawInventoryTests(unittest.TestCase):
                 "direct_locator",
             )
 
-    def test_two_current_laws_still_need_exact_locator_confirmation(self):
+    def test_only_2007_tver_referendum_still_needs_exact_locator(self):
         pending = [
             act["id"] for act in self.data["acts"]
             if act["official_portal_locator"]["status"] == "exact_document_locator_pending"
         ]
-        self.assertEqual(
-            set(pending),
-            {
-                "tver-referendum-law-26-zo-2007",
-                "tver-local-referendum-law-70-zo-2018",
-            },
-        )
+        self.assertEqual(set(pending), {"tver-referendum-law-26-zo-2007"})
+
+    def test_tver_2018_local_referendum_locator_comes_from_lexifina_metadata(self):
+        locator = self.acts["tver-local-referendum-law-70-zo-2018"]["official_portal_locator"]
+        self.assertEqual(locator["status"], "direct_locator")
+        self.assertEqual(locator["publication_number"], "6900201812110004")
+        self.assertEqual(locator["url"], "https://publication.pravo.gov.ru/Document/View/6900201812110004")
+
+    def test_tver_2018_electoral_code_amendment_metadata_is_linked(self):
+        record = next(item for item in self.data["revision_publications"] if item["id"] == "tver-code-amendment-19-zo-2018")
+        self.assertEqual(record["parent_act_id"], "tver-code-20-zo-2003")
+        self.assertEqual(record["publication_number"], "6900201805110003")
+        self.assertEqual(record["text_status"], "metadata_only_in_lexifina_tver_catalogue")
 
     def test_inventory_validator_passes(self):
         result = subprocess.run(

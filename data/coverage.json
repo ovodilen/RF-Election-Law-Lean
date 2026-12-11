@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "stage_order": [
     "locator_pending",
     "locator_recorded",
@@ -10,15 +10,120 @@
     "proofs_checked"
   ],
   "acts": [
-    {"act_id": "fz-67-2002", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
-    {"act_id": "fz-19-2003", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
-    {"act_id": "fz-20-2014-gd", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
-    {"act_id": "fkz-5-2004-referendum", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
-    {"act_id": "fz-20-2003-gas-vybory", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
-    {"act_id": "fz-414-2021", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
-    {"act_id": "fz-33-2025", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
-    {"act_id": "tver-code-20-zo-2003", "stage": "locator_recorded", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
-    {"act_id": "tver-referendum-law-26-zo-2007", "stage": "locator_pending", "official_text_artifact": null, "structure_artifact": null, "lean_module": null},
-    {"act_id": "tver-local-referendum-law-70-zo-2018", "stage": "locator_pending", "official_text_artifact": null, "structure_artifact": null, "lean_module": null}
+    {
+      "act_id": "fz-67-2002",
+      "stage": "locator_recorded",
+      "official_text_artifact": null,
+      "structure_artifact": null,
+      "lean_module": null
+    },
+    {
+      "act_id": "fz-19-2003",
+      "stage": "locator_recorded",
+      "official_text_artifact": null,
+      "structure_artifact": null,
+      "lean_module": null
+    },
+    {
+      "act_id": "fz-20-2014-gd",
+      "stage": "text_archived",
+      "official_text_artifact": {
+        "files": [
+          {
+            "path": "sources/federal/2014-20-FZ/text.md",
+            "git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494"
+          }
+        ],
+        "source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102171479",
+        "captured_on": "2026-12-11",
+        "edition_as_of": "2026-05-02",
+        "note": "Полный консолидированный текст из russia-law; upstream README указывает, что для актов до 2018 года хранится текущая редакция, не полная история редакций."
+      },
+      "structure_artifact": null,
+      "lean_module": null
+    },
+    {
+      "act_id": "fkz-5-2004-referendum",
+      "stage": "locator_recorded",
+      "official_text_artifact": null,
+      "structure_artifact": null,
+      "lean_module": null
+    },
+    {
+      "act_id": "fz-20-2003-gas-vybory",
+      "stage": "locator_recorded",
+      "official_text_artifact": null,
+      "structure_artifact": null,
+      "lean_module": null
+    },
+    {
+      "act_id": "fz-414-2021",
+      "stage": "text_archived",
+      "official_text_artifact": {
+        "files": [
+          {
+            "path": "sources/federal/2021-414-FZ/article-22.md",
+            "git_blob_sha1": "b7f8493ecf4bf0d328543caa6186f167471623e5"
+          },
+          {
+            "path": "sources/federal/2021-414-FZ/article-23.md",
+            "git_blob_sha1": "8b1e1f10ab1fb3b27357da79fa2dbc65964cd824"
+          }
+        ],
+        "source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=1&nd=602663034&intelsearch=",
+        "captured_on": "2026-12-11",
+        "edition_as_of": "2021-12-21",
+        "note": "Сохранены только выбранные статьи 22–23 (scope=provisions_only). В upstream Git history этих файлов найден только исходный commit; перед формализацией сверить с официальным порталом."
+      },
+      "structure_artifact": null,
+      "lean_module": null
+    },
+    {
+      "act_id": "fz-33-2025",
+      "stage": "text_archived",
+      "official_text_artifact": {
+        "files": [
+          {
+            "path": "sources/federal/2025-33-FZ/article-44.md",
+            "git_blob_sha1": "17a9d1475eea35d197233eb732f71bf7eb0f86cd"
+          },
+          {
+            "path": "sources/federal/2025-33-FZ/current-2026-12-11/article-91.md",
+            "git_blob_sha1": "c6e67db2361bc6dedce6f934d408e7880beccb5a"
+          },
+          {
+            "path": "sources/federal/2025-33-FZ/current-2026-12-11/article-94.md",
+            "git_blob_sha1": "fe1e4936170f05671c1f6bd5c40a2c27d0336db2"
+          }
+        ],
+        "source_url": "https://publication.pravo.gov.ru/document/0001202503200023",
+        "captured_on": "2026-12-11",
+        "edition_as_of": "2025-06-19",
+        "note": "Сохранены выбранные статьи 44, 91 и 94. Будущая редакция статей 91 и 94 с 01.01.2028 отделена от текста, действующего на дату снимка."
+      },
+      "structure_artifact": null,
+      "lean_module": null
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "stage": "locator_recorded",
+      "official_text_artifact": null,
+      "structure_artifact": null,
+      "lean_module": null
+    },
+    {
+      "act_id": "tver-referendum-law-26-zo-2007",
+      "stage": "locator_pending",
+      "official_text_artifact": null,
+      "structure_artifact": null,
+      "lean_module": null
+    },
+    {
+      "act_id": "tver-local-referendum-law-70-zo-2018",
+      "stage": "locator_recorded",
+      "official_text_artifact": null,
+      "structure_artifact": null,
+      "lean_module": null
+    }
   ]
 }

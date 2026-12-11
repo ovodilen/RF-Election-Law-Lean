@@ -1,10 +1,10 @@
 {
   "schema_version": 3,
-  "inventory_as_of": "2026-12-10",
+  "inventory_as_of": "2026-12-11",
   "scope": "current_electoral_laws_only",
-  "source_policy": "Only official texts and publication records on pravo.gov.ru / publication.pravo.gov.ru are allowed. No secondary legal databases, library copies, CIK/region catalogs, or non-portal sources are stored as legal text sources.",
+  "source_policy": "Primary legal sources remain the Official Internet Portal of Legal Information (pravo.gov.ru / publication.pravo.gov.ru). Verbatim copies from lexifina/russia-law are accepted only as reproducible mirrors of official portal texts: preserve the upstream Git commit and blob SHA-1 and retain the official portal locator. The lexifina/russia-tver-law catalogue is metadata only and must never be treated as a legal text. Git hashes establish byte identity, not legal authority or current legal effect.",
   "inventory_is_complete": false,
-  "completeness_note": "Реестр очищен от исторических, утративших силу, законопроектов и смежных актов общего характера. Точный портал-локатор и актуальный текст ещё не зафиксированы для части действующих законов; до этого такие записи отмечены exact_document_locator_pending. Полнота федерального и тверского корпусов не заявляется.",
+  "completeness_note": "Реестр намеренно не объявляется полным. Часть федеральных текстов и региональных актов найдена в Lexifina; при этом основной 67-ФЗ, закон о выборах Президента, ФКЗ о референдуме РФ, закон о ГАС «Выборы», Избирательный кодекс Тверской области 2003 года и закон о референдуме Тверской области 2007 года отсутствуют в проверенных репозиториях либо их текст там не хранится. Для тверских актов каталог Lexifina содержит только метаданные публикаций с 2014 года.",
   "portal_hosts": [
     "pravo.gov.ru",
     "publication.pravo.gov.ru"
@@ -211,11 +211,12 @@
       "scope": "core",
       "relevant_scope": "Назначение и проведение местных референдумов в Тверской области.",
       "official_portal_locator": {
-        "url": "https://publication.pravo.gov.ru/",
-        "kind": "official_publication_portal_search",
-        "status": "exact_document_locator_pending",
-        "search_title": "Закон Тверской области от 10.12.2018 № 70-ЗО «О местном референдуме в Тверской области»",
-        "note": "Базовый закон заменил прежнее регулирование местных референдумов; действующий текст и все применимые изменения должны быть получены с официального портала."
+        "url": "https://publication.pravo.gov.ru/Document/View/6900201812110004",
+        "kind": "official_publication",
+        "publication_number": "6900201812110004",
+        "publication_date": "2018-12-11",
+        "status": "direct_locator",
+        "note": "Точный номер официальной публикации и ссылка подтверждены каталоговой записью lexifina/russia-tver-law; репозиторий хранит только метаданные, не текст закона."
       }
     }
   ],
@@ -283,6 +284,16 @@
       "url": "https://publication.pravo.gov.ru/document/0001202607260020",
       "role": "latest_known_amendment",
       "text_status": "not_archived"
+    },
+    {
+      "id": "tver-code-amendment-19-zo-2018",
+      "parent_act_id": "tver-code-20-zo-2003",
+      "citation": "Закон Тверской области от 11.05.2018 № 19-ЗО",
+      "publication_number": "6900201805110003",
+      "publication_date": "2018-05-11",
+      "url": "https://publication.pravo.gov.ru/Document/View/6900201805110003",
+      "role": "amendment_source",
+      "text_status": "metadata_only_in_lexifina_tver_catalogue"
     }
   ]
 }

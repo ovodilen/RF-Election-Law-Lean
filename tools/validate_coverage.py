@@ -50,35 +50,52 @@ def is_iso_date(value: str) -> bool:
 
 
 def artifact_errors(artifact: dict, prefix: str, root: Path) -> list[str]:
+    """Validate SHA-256 files or exact upstream Git blobs."""
     errors: list[str] = []
-    for field in ("path", "sha256"):
-        if not artifact.get(field):
-            errors.append(f"{prefix} missing {field}")
+    entries = artifact.get("files")
+    if entries is None:
+        entries = [artifact]
+    elif not isinstance(entries, list) or not entries:
+        return [f"{prefix}.files must be a non-empty list"]
 
-    path_value = artifact.get("path")
-    if isinstance(path_value, str) and path_value:
+    for index, entry in enumerate(entries):
+        item_prefix = prefix if len(entries) == 1 and "files" not in artifact else f"{prefix}.files[{index}]"
+        path_value = entry.get("path")
+        if not isinstance(path_value, str) or not path_value:
+            errors.append(f"{item_prefix} missing path")
+            continue
         relative = Path(path_value)
         if relative.is_absolute() or ".." in relative.parts:
-            errors.append(f"{prefix}.path must stay inside the repository")
-        else:
-            resolved = (root / relative).resolve()
-            try:
-                resolved.relative_to(root.resolve())
-            except ValueError:
-                errors.append(f"{prefix}.path escapes the repository")
-            else:
-                if not resolved.is_file():
-                    errors.append(f"{prefix}.path does not exist: {path_value}")
-                else:
-                    expected = artifact.get("sha256", "")
-                    if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
-                        errors.append(f"{prefix}.sha256 must be 64 lowercase hexadecimal characters")
-                    else:
-                        actual = hashlib.sha256(resolved.read_bytes()).hexdigest()
-                        if actual != expected:
-                            errors.append(f"{prefix}.sha256 does not match the archived file")
-    return errors
+            errors.append(f"{item_prefix}.path must stay inside the repository")
+            continue
+        resolved = (root / relative).resolve()
+        try:
+            resolved.relative_to(root.resolve())
+        except ValueError:
+            errors.append(f"{item_prefix}.path escapes the repository")
+            continue
+        if not resolved.is_file():
+            errors.append(f"{item_prefix}.path does not exist: {path_value}")
+            continue
 
+        content = resolved.read_bytes()
+        expected_sha256 = entry.get("sha256")
+        expected_git_sha1 = entry.get("git_blob_sha1")
+        if expected_sha256:
+            if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
+                errors.append(f"{item_prefix}.sha256 must be 64 lowercase hexadecimal characters")
+            elif hashlib.sha256(content).hexdigest() != expected_sha256:
+                errors.append(f"{item_prefix}.sha256 does not match the archived file")
+        elif expected_git_sha1:
+            if not isinstance(expected_git_sha1, str) or not re.fullmatch(r"[0-9a-f]{40}", expected_git_sha1):
+                errors.append(f"{item_prefix}.git_blob_sha1 must be 40 lowercase hexadecimal characters")
+            else:
+                git_object = b"blob " + str(len(content)).encode("ascii") + b"\0" + content
+                if hashlib.sha1(git_object).hexdigest() != expected_git_sha1:
+                    errors.append(f"{item_prefix}.git_blob_sha1 does not match the archived Git blob")
+        else:
+            errors.append(f"{item_prefix} must provide sha256 or git_blob_sha1")
+    return errors
 
 def validate(inventory: dict, coverage: dict, root: Path = ROOT) -> list[str]:
     errors: list[str] = []
@@ -132,9 +149,12 @@ def validate(inventory: dict, coverage: dict, root: Path = ROOT) -> list[str]:
                         errors.append(f"{prefix}.official_text_artifact missing {field}")
                 if not is_official_portal_url(official_text.get("source_url", "")):
                     errors.append(f"{prefix}.official_text_artifact source_url must use an official portal")
-                path_value = official_text.get("path", "")
-                if isinstance(path_value, str) and "structure-preview" in path_value.replace("\\", "/").split("/"):
-                    errors.append(f"{prefix}.official_text_artifact cannot use a structure preview as official text")
+                paths = [entry.get("path", "") for entry in official_text.get("files", [])]
+                if not paths:
+                    paths = [official_text.get("path", "")]
+                for path_value in paths:
+                    if isinstance(path_value, str) and "structure-preview" in path_value.replace("\\", "/").split("/"):
+                        errors.append(f"{prefix}.official_text_artifact cannot use a structure preview as official text")
                 if not is_iso_date(official_text.get("captured_on")):
                     errors.append(f"{prefix}.official_text_artifact captured_on must be an ISO date")
                 if not is_iso_date(official_text.get("edition_as_of")):

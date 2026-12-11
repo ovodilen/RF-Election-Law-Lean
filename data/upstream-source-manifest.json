@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-11",
+  "purpose": "Verbatim archive of available election-law source materials from the two Lexifina Git repositories. Git blob SHA-1 establishes byte identity with the upstream object, not legal authority by itself.",
+  "source_repositories": [
+    {
+      "repository": "lexifina/russia-law",
+      "branch": "main",
+      "head_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "head_commit_date": "2026-12-10T16:46:27Z",
+      "url": "https://github.com/lexifina/russia-law",
+      "readme_url": "https://github.com/lexifina/russia-law/blob/main/README.md",
+      "scope_note": "For acts signed 1994–2017 the repository supplies the current consolidated text only; it does not preserve the full amendment-edition chain for those acts. Its README also documents exclusions and gaps."
+    },
+    {
+      "repository": "lexifina/russia-tver-law",
+      "branch": "main",
+      "head_commit": "7c816dd1dd84bc36c77756547fcf772cf28bbb06",
+      "head_commit_date": "2026-12-10T10:41:41Z",
+      "url": "https://github.com/lexifina/russia-tver-law",
+      "readme_url": "https://github.com/lexifina/russia-tver-law/blob/main/README.md",
+      "freshness_url": "https://github.com/lexifina/russia-tver-law/blob/main/FRESHNESS.md",
+      "scope_note": "Metadata catalogue only, no legal text. The 2026-12-10 freshness check reports 1,190 regional law-type records; that is catalogue freshness, not proof that all laws are in force or that their texts are archived."
+    }
+  ],
+  "files": [
+    {
+      "id": "federal-2014-20fz",
+      "kind": "legal_text",
+      "archive_path": "sources/federal/2014-20-FZ/text.md",
+      "upstream_repository": "lexifina/russia-law",
+      "upstream_ref": "main",
+      "upstream_head_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_source_commit_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_path": "федеральные-законы/2014/20-ФЗ/text.md",
+      "upstream_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+      "upstream_file_url": "https://github.com/lexifina/russia-law/blob/main/федеральные-законы/2014/20-ФЗ/text.md",
+      "official_source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102171479",
+      "edition_or_effective_date": "2026-05-02",
+      "temporal_status": "current_consolidated",
+      "note": "Полный консолидированный текст; для актов до 2018 года upstream сообщает, что хранится текущая редакция, а не полная история редакций."
+    },
+    {
+      "id": "federal-2001-95fz",
+      "kind": "supporting_legal_text",
+      "archive_path": "sources/federal/2001-95-FZ/text.md",
+      "upstream_repository": "lexifina/russia-law",
+      "upstream_ref": "main",
+      "upstream_head_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_source_commit_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_path": "федеральные-законы/2001/95-ФЗ/text.md",
+      "upstream_blob_sha1": "eb41ab68926042b0a63cfbc7c4ad53a2c873aa0d",
+      "upstream_file_url": "https://github.com/lexifina/russia-law/blob/main/федеральные-законы/2001/95-ФЗ/text.md",
+      "edition_or_effective_date": "2026-12-10",
+      "temporal_status": "current_consolidated_supporting",
+      "note": "Вспомогательный консолидированный закон о политических партиях; в основной inventory проекта не входит."
+    },
+    {
+      "id": "federal-2021-414fz-art22",
+      "kind": "legal_provision",
+      "archive_path": "sources/federal/2021-414-FZ/article-22.md",
+      "upstream_repository": "lexifina/russia-law",
+      "upstream_ref": "main",
+      "upstream_head_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_source_commit_sha": "95e9032611a3b41ed358dbda330ebc0fa783f1e4",
+      "upstream_path": "федеральные-законы/2021/414-ФЗ/статья-22.md",
+      "upstream_blob_sha1": "b7f8493ecf4bf0d328543caa6186f167471623e5",
+      "upstream_file_url": "https://github.com/lexifina/russia-law/blob/main/федеральные-законы/2021/414-ФЗ/статья-22.md",
+      "official_source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=1&nd=602663034&intelsearch=",
+      "edition_or_effective_date": "2021-12-21",
+      "temporal_status": "no_later_article_specific_commit_found",
+      "note": "В истории файла найден только исходный commit акта; перед формализацией сверить статью с официальным порталом."
+    },
+    {
+      "id": "federal-2021-414fz-art23",
+      "kind": "legal_provision",
+      "archive_path": "sources/federal/2021-414-FZ/article-23.md",
+      "upstream_repository": "lexifina/russia-law",
+      "upstream_ref": "main",
+      "upstream_head_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_source_commit_sha": "95e9032611a3b41ed358dbda330ebc0fa783f1e4",
+      "upstream_path": "федеральные-законы/2021/414-ФЗ/статья-23.md",
+      "upstream_blob_sha1": "8b1e1f10ab1fb3b27357da79fa2dbc65964cd824",
+      "upstream_file_url": "https://github.com/lexifina/russia-law/blob/main/федеральные-законы/2021/414-ФЗ/статья-23.md",
+      "official_source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=1&nd=602663034&intelsearch=",
+      "edition_or_effective_date": "2021-12-21",
+      "temporal_status": "no_later_article_specific_commit_found",
+      "note": "В истории файла найден только исходный commit акта; перед формализацией сверить статью с официальным порталом."
+    },
+    {
+      "id": "federal-2025-33fz-art44",
+      "kind": "legal_provision",
+      "archive_path": "sources/federal/2025-33-FZ/article-44.md",
+      "upstream_repository": "lexifina/russia-law",
+      "upstream_ref": "main",
+      "upstream_head_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_source_commit_sha": "0e5a440365b4d609500c645911409a8a2750671a",
+      "upstream_path": "федеральные-законы/2025/33-ФЗ/статья-44.md",
+      "upstream_blob_sha1": "17a9d1475eea35d197233eb732f71bf7eb0f86cd",
+      "upstream_file_url": "https://github.com/lexifina/russia-law/blob/main/федеральные-законы/2025/33-ФЗ/статья-44.md",
+      "official_source_url": "https://publication.pravo.gov.ru/document/0001202503200023",
+      "edition_or_effective_date": "2025-06-19",
+      "temporal_status": "no_later_article_specific_commit_found",
+      "note": "Статья 44 о муниципальных выборах; в upstream Git history найден commit при принятии акта, более поздних изменений этого файла не найдено."
+    },
+    {
+      "id": "federal-2025-33fz-art91-current",
+      "kind": "legal_provision",
+      "archive_path": "sources/federal/2025-33-FZ/current-2026-12-11/article-91.md",
+      "upstream_repository": "lexifina/russia-law",
+      "upstream_ref": "0e5a440365b4d609500c645911409a8a2750671a",
+      "upstream_head_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_source_commit_sha": "0e5a440365b4d609500c645911409a8a2750671a",
+      "upstream_path": "федеральные-законы/2025/33-ФЗ/статья-91.md",
+      "upstream_blob_sha1": "c6e67db2361bc6dedce6f934d408e7880beccb5a",
+      "upstream_file_url": "https://github.com/lexifina/russia-law/blob/0e5a440365b4d609500c645911409a8a2750671a/федеральные-законы/2025/33-ФЗ/статья-91.md",
+      "official_source_url": "https://publication.pravo.gov.ru/document/0001202503200023",
+      "edition_or_effective_date": "2025-06-19",
+      "temporal_status": "in_force_on_2026-12-11",
+      "note": "Часть 1 содержит срок до 01.01.2027; поправка, меняющая его на 01.01.2028, сохранена отдельно."
+    },
+    {
+      "id": "federal-2025-33fz-art94-current",
+      "kind": "legal_provision",
+      "archive_path": "sources/federal/2025-33-FZ/current-2026-12-11/article-94.md",
+      "upstream_repository": "lexifina/russia-law",
+      "upstream_ref": "0e5a440365b4d609500c645911409a8a2750671a",
+      "upstream_head_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_source_commit_sha": "0e5a440365b4d609500c645911409a8a2750671a",
+      "upstream_path": "федеральные-законы/2025/33-ФЗ/статья-94.md",
+      "upstream_blob_sha1": "fe1e4936170f05671c1f6bd5c40a2c27d0336db2",
+      "upstream_file_url": "https://github.com/lexifina/russia-law/blob/0e5a440365b4d609500c645911409a8a2750671a/федеральные-законы/2025/33-ФЗ/статья-94.md",
+      "official_source_url": "https://publication.pravo.gov.ru/document/0001202503200023",
+      "edition_or_effective_date": "2025-06-19",
+      "temporal_status": "in_force_on_2026-12-11",
+      "note": "Часть 2 содержит дату 01.01.2027; будущая редакция с 01.01.2028 сохранена отдельно."
+    },
+    {
+      "id": "federal-2025-33fz-art91-future",
+      "kind": "future_legal_provision",
+      "archive_path": "sources/federal/2025-33-FZ/future-2028-01-01/article-91.md",
+      "upstream_repository": "lexifina/russia-law",
+      "upstream_ref": "106c86c3c3d7b2641e902885269f7dc9ec7e97d7",
+      "upstream_head_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_source_commit_sha": "106c86c3c3d7b2641e902885269f7dc9ec7e97d7",
+      "upstream_path": "федеральные-законы/2025/33-ФЗ/статья-91.md",
+      "upstream_blob_sha1": "7d8635d62f17d75dae618a338455fa0c6fb41b2b",
+      "upstream_file_url": "https://github.com/lexifina/russia-law/blob/106c86c3c3d7b2641e902885269f7dc9ec7e97d7/федеральные-законы/2025/33-ФЗ/статья-91.md",
+      "official_source_url": "https://publication.pravo.gov.ru/document/0001202604090023",
+      "edition_or_effective_date": "2028-01-01",
+      "temporal_status": "effective_from_2028-01-01",
+      "note": "Будущая редакция по Федеральному закону от 09.04.2026 № 85-ФЗ; не применяется на дату 2026-12-11."
+    },
+    {
+      "id": "federal-2025-33fz-art94-future",
+      "kind": "future_legal_provision",
+      "archive_path": "sources/federal/2025-33-FZ/future-2028-01-01/article-94.md",
+      "upstream_repository": "lexifina/russia-law",
+      "upstream_ref": "106c86c3c3d7b2641e902885269f7dc9ec7e97d7",
+      "upstream_head_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+      "upstream_source_commit_sha": "106c86c3c3d7b2641e902885269f7dc9ec7e97d7",
+      "upstream_path": "федеральные-законы/2025/33-ФЗ/статья-94.md",
+      "upstream_blob_sha1": "9ee72838ddb821794f6c90920fd211c95b3a13d4",
+      "upstream_file_url": "https://github.com/lexifina/russia-law/blob/106c86c3c3d7b2641e902885269f7dc9ec7e97d7/федеральные-законы/2025/33-ФЗ/статья-94.md",
+      "official_source_url": "https://publication.pravo.gov.ru/document/0001202604090023",
+      "edition_or_effective_date": "2028-01-01",
+      "temporal_status": "effective_from_2028-01-01",
+      "note": "Будущая редакция по Федеральному закону от 09.04.2026 № 85-ФЗ; не применяется на дату 2026-12-11."
+    },
+    {
+      "id": "tver-2018-70zo-metadata",
+      "kind": "catalogue_metadata_not_legal_text",
+      "archive_path": "sources/tver-catalogue/2018-70-ZO.md",
+      "upstream_repository": "lexifina/russia-tver-law",
+      "upstream_ref": "main",
+      "upstream_head_sha": "7c816dd1dd84bc36c77756547fcf772cf28bbb06",
+      "upstream_source_commit_sha": "7c816dd1dd84bc36c77756547fcf772cf28bbb06",
+      "upstream_path": "zakony-2018/70-zo.md",
+      "upstream_blob_sha1": "067fd693fa247b337cafc7f025e658b640c73435",
+      "upstream_file_url": "https://github.com/lexifina/russia-tver-law/blob/main/zakony-2018/70-zo.md",
+      "official_source_url": "http://publication.pravo.gov.ru/Document/View/6900201812110004",
+      "temporal_status": "metadata_only_not_a_legal_text",
+      "note": "Каталоговая карточка закона № 70-ЗО; текст закона в репозитории отсутствует."
+    },
+    {
+      "id": "tver-2018-19zo-amendment-metadata",
+      "kind": "catalogue_metadata_not_legal_text",
+      "archive_path": "sources/tver-catalogue/2018-19-ZO-amendment.md",
+      "upstream_repository": "lexifina/russia-tver-law",
+      "upstream_ref": "main",
+      "upstream_head_sha": "7c816dd1dd84bc36c77756547fcf772cf28bbb06",
+      "upstream_source_commit_sha": "7c816dd1dd84bc36c77756547fcf772cf28bbb06",
+      "upstream_path": "zakony-2018/19-zo.md",
+      "upstream_blob_sha1": "ee0cbda76620d3452391a9baf7df7e71a29dba80",
+      "upstream_file_url": "https://github.com/lexifina/russia-tver-law/blob/main/zakony-2018/19-zo.md",
+      "official_source_url": "http://publication.pravo.gov.ru/Document/View/6900201805110003",
+      "temporal_status": "metadata_only_not_a_legal_text",
+      "note": "Каталоговая карточка закона о внесении поправок в Избирательный кодекс; текст поправки в репозитории отсутствует."
+    }
+  ],
+  "missing_primary_texts": [
+    {
+      "act_id": "fz-67-2002",
+      "reason": "No folder/text for Federal Law No. 67-FZ of 12.06.2002 in russia-law main; source separately."
+    },
+    {
+      "act_id": "fz-19-2003",
+      "reason": "No folder/text for the 2003 presidential-election law in the checked federal repository tree."
+    },
+    {
+      "act_id": "fkz-5-2004-referendum",
+      "reason": "No folder/text for Federal Constitutional Law No. 5-FKZ of 28.06.2004 in the checked federal repository tree."
+    },
+    {
+      "act_id": "fz-20-2003-gas-vybory",
+      "reason": "No folder/text for Federal Law No. 20-FZ of 10.01.2003 on GAS 'Vybory' in the checked federal repository tree."
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "reason": "Tver catalogue begins in 2014 and contains metadata only; the 2003 Electoral Code text is not present."
+    },
+    {
+      "act_id": "tver-referendum-law-26-zo-2007",
+      "reason": "Tver catalogue begins in 2014 and contains metadata only; the 2007 regional referendum law text is not present."
+    },
+    {
+      "act_id": "tver-local-referendum-law-70-zo-2018",
+      "reason": "Tver catalogue record and exact official-publication locator are present, but that repository does not include the legal text."
+    }
+  ],
+  "interpretation_notes": [
+    "Federal Law No. 20-FZ of 2014 and the supporting 2001 Political Parties Act are imported as consolidated texts; the federal repository README says its pre-2018 acts do not retain the full amendment-edition chain.",
+    "For Federal Law No. 414-FZ, the selected Article 22 and 23 files have only the enactment commit in the inspected upstream file history. This is a Git-history observation, not an independent legal conclusion.",
+    "For Federal Law No. 33-FZ, the text effective on 2026-12-11 for Articles 91 and 94 is separate from the future amendment by Federal Law No. 85-FZ effective 2028-01-01.",
+    "The Tver repository is used only for catalogue metadata, never as the legal text of a regional act."
+  ]
+}

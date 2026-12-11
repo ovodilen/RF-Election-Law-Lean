@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 24",
+  "rule_count": 1,
+  "provisional_rule_count": 0,
+  "repealed_provision_count": 1,
+  "rule_kind_counts": {
+    "repeal": 1
+  },
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": null,
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-11",
+    "status": "not_applicable_repealed_article"
+  },
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "archived_official_source_file_count": 0,
+  "repository_user_copy": {
+    "status": "user_supplied_http_copy_archived",
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "byte_length": 1147641,
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false
+  },
+  "coverage_effect": "none; 67-FZ remains locator_recorded"
+}

@@ -125,10 +125,17 @@ class Articles52To61InventoryTests(unittest.TestCase):
             }
         ]
         self.assertEqual(len(notes), 3)
-        for note in notes:
-            self.assertIn("after 1 January 2026", note["note"])
-            self.assertIn("after 1 January 2028", note["note"])
-        self.assertTrue(any("after 2 May 2026" in note["note"] for note in notes))
+        dual_transition_notes = [
+            note for note in notes
+            if "after 1 January 2026" in note["note"]
+            and "after 1 January 2028" in note["note"]
+        ]
+        self.assertEqual(len(dual_transition_notes), 2)
+        self.assertTrue(any(
+            note["provision_id"] == "article-58/paragraph-11"
+            and "after 2 May 2026" in note["note"]
+            for note in notes
+        ))
 
     def test_interpretive_notes_are_separate_from_statutory_rules(self):
         notes = self.data["interpretive_notes"]

@@ -6,9 +6,9 @@
   "provisional_rule_count": 14,
   "repealed_provision_count": 1,
   "rule_kind_counts": {
-    "definition": 1,
     "duty": 1,
     "exception": 1,
+    "other": 1,
     "prohibition": 11,
     "repeal": 1
   },

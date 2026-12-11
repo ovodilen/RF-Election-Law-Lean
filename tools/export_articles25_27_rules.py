@@ -36,7 +36,7 @@ FIELDS = [
     "rule_id", "act_id", "provision_id", "rule_family", "rule_kind", "status",
     "source_sha256", "source_transport_security", "source_server_authenticated_by_tls",
     "current_text_cross_check", "quote", "formal_rule", "lean_module", "lean_declarations",
-}
+]
 
 
 def normalize(value: str) -> str:

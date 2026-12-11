@@ -98,6 +98,7 @@ def load_metadata(root: Path) -> dict:
     parser.feed(html)
     corpus = normalize(" ".join(parser.parts))
 
+    quote_errors = []
     for article, numbers in ARTICLES.items():
         rows = data["articles"].get(article, [])
         expected = [f"article-{article}/paragraph-{number}" for number in numbers]
@@ -120,7 +121,10 @@ def load_metadata(root: Path) -> dict:
             if not row.get("what", "").strip() or not row.get("quote", "").strip():
                 raise ValueError(f"{row['provision_id']}: quote and formal rule are required")
             if normalize(row["quote"]) not in corpus:
-                raise ValueError(f"{row['provision_id']}: quote is not present in archived MHTML")
+                quote_errors.append(row["provision_id"])
+
+    if quote_errors:
+        raise ValueError("quotes are not present in archived MHTML: " + ", ".join(quote_errors))
 
     notes = data.get("interpretive_notes", [])
     if not any(note.get("provision_id") == "article-29/paragraph-1.a" for note in notes):

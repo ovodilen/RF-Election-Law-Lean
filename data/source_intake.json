@@ -23,12 +23,24 @@
       "original_file_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
       "decoded_html_payload_size_bytes": 1136953,
       "decoded_html_payload_sha256": "eef2c087b38d34a2c924053ebb91f17d010d88a24145c5881cd1a8376b5197f6",
-      "repository_status": "not_committed_to_repository",
+      "repository_status": "user_supplied_http_copy_archived",
       "structure_preview": {
         "path": "data/structure-preview/fz-67-2002.json",
-        "git_blob_sha": "f691b9ed56c4dc4f599ad20c78821184d30cdebd",
+        "git_blob_sha": "f16de195db85c184f983fad9b1efba7eabe0c8e8",
         "status": "derived_preview_only_not_coverage_artifact",
-        "note": "Generated from the user-provided export. Source bytes are not archived in the repository; this preview does not advance coverage."
+        "note": "The original MHTML is archived byte-for-byte; this structure preview remains derived data and does not advance official text coverage.",
+        "structure_sha256": "1f878cc511b177b8b6ceb26ed5f809cd4dd91e5ce4bb703490923fbfa4d9a017"
+      },
+      "repository_artifact": {
+        "status": "archived_user_supplied_http_copy",
+        "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+        "manifest_path": "sources/user-provided/2026-12-11/fz-67-2002.manifest.json",
+        "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+        "byte_length": 1147641,
+        "retrieval_transport": "http",
+        "transport_security": "unencrypted_http",
+        "server_authentication": "not_authenticated_by_tls",
+        "imported_at_utc": "2026-12-11T10:59:06+00:00"
       }
     },
     {
@@ -50,12 +62,24 @@
       "original_file_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
       "decoded_html_payload_size_bytes": 1303598,
       "decoded_html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
-      "repository_status": "not_committed_to_repository",
+      "repository_status": "user_supplied_http_copy_archived",
       "structure_preview": {
         "path": "data/structure-preview/tver-code-20-zo-2003.json",
-        "git_blob_sha": "1442ea4c8f92cdf537dfa94cdccd082a5b62e910",
+        "git_blob_sha": "8d7dd00e38f91ceb75c0754cec583be97e9b4cd4",
         "status": "derived_preview_only_not_coverage_artifact",
-        "note": "Generated from the user-provided export. Source bytes are not archived in the repository; this preview does not advance coverage."
+        "note": "The original MHTML is archived byte-for-byte; this structure preview remains derived data and does not advance official text coverage.",
+        "structure_sha256": "aaf5b863f9ff1755f7b86eabed02ee903a9e13392471f4aa79783bfebac694d8"
+      },
+      "repository_artifact": {
+        "status": "archived_user_supplied_http_copy",
+        "path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+        "manifest_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json",
+        "sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+        "byte_length": 1316092,
+        "retrieval_transport": "http",
+        "transport_security": "unencrypted_http",
+        "server_authentication": "not_authenticated_by_tls",
+        "imported_at_utc": "2026-12-11T10:59:06+00:00"
       }
     }
   ]

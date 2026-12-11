@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-code-20-zo-2003",
+  "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО",
+  "source_kind": "user_supplied_mhtml_export",
+  "original_filename": "З-20-ЗО-07_04_2003.rtf",
+  "archive_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+  "source_byte_length": 1316092,
+  "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+  "html_part_count": 1,
+  "html_charset": "windows-1251",
+  "html_payload_byte_length": 1303598,
+  "html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
+  "reported_provenance": "reported_http_in_existing_source_intake",
+  "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
+  "coverage_effect": "none; user-supplied bytes are not an authenticated HTTPS capture"
+}

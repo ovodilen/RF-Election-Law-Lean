@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "act_id": "fz-19-2003",
+  "citation": "Федеральный закон от 10.01.2003 № 19-ФЗ",
+  "source_kind": "user_supplied_mhtml_export",
+  "original_filename": "ФЗ-19-ФЗ-10_01_2003.rtf",
+  "archive_path": "sources/user-provided/2026-12-11/fz-19-2003.mht",
+  "source_byte_length": 684590,
+  "source_sha256": "5063ac7e95c625cd16d7427f863c3b690546e450c56bb2ca10cd4074e9282f4e",
+  "html_part_count": 1,
+  "html_charset": "windows-1251",
+  "html_payload_byte_length": 678682,
+  "html_payload_sha256": "d34307d6af1e909e9981f4b7d055f57e0d33369917bbf5743959a5696745128d",
+  "reported_provenance": "origin_not_embedded_in_upload",
+  "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102079674",
+  "coverage_effect": "none; user-supplied bytes are not an authenticated HTTPS capture"
+}

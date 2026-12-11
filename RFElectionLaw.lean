@@ -28,3 +28,6 @@ import RFElectionLaw.Article28_1
 import RFElectionLaw.Article29
 import RFElectionLaw.Article30
 import RFElectionLaw.Article31
+import RFElectionLaw.Article32
+import RFElectionLaw.Article33
+import RFElectionLaw.Article34

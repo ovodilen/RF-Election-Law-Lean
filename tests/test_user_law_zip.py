@@ -1,12 +1,14 @@
 import sys
 import unittest
-
 from pathlib import Path
+
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from import_user_law_zip import inspect_document, normalize_text, validate_members, visible_text
+from import_user_law_zip import (
+    inspect_document, normalize_text, validate_existing_intake, validate_members, visible_text,
+)
 
 
 class UserLawZipImportTests(unittest.TestCase):
@@ -42,6 +44,26 @@ class UserLawZipImportTests(unittest.TestCase):
         )
         self.assertIn("О местном референдуме в Тверской области", rendered)
         self.assertIn(normalize_text('Закон о системе «Выборы»'), rendered)
+
+    def test_preserves_existing_http_provenance_only_for_matching_bytes(self):
+        valid = {
+            "records": [
+                {
+                    "act_id": "fz-67-2002",
+                    "original_file_sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+                    "retrieval_transport": "http",
+                },
+                {
+                    "act_id": "tver-code-20-zo-2003",
+                    "original_file_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+                    "retrieval_transport": "http",
+                },
+            ]
+        }
+        validate_existing_intake(valid)
+        valid["records"][0]["retrieval_transport"] = "https"
+        with self.assertRaisesRegex(ValueError, "transport evidence"):
+            validate_existing_intake(valid)
 
     def test_document_integrity_requires_matching_byte_hash(self):
         source = {

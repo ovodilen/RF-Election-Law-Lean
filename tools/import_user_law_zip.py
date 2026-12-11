@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import sys
 import zipfile
 from html.parser import HTMLParser
@@ -215,7 +214,24 @@ def inspect_document(raw: bytes, source: dict) -> dict:
     }
 
 
+def validate_existing_intake(intake: dict, expected: tuple[dict, ...] = SOURCES) -> None:
+    records = {item["act_id"]: item for item in intake.get("records", [])}
+    for source in expected:
+        if source["provenance"] != "reported_http_in_existing_source_intake":
+            continue
+        record = records.get(source["act_id"])
+        if record is None:
+            raise ValueError(f"{source['act_id']}: expected prior source-intake record")
+        if record.get("original_file_sha256") != source["source_sha256"]:
+            raise ValueError(f"{source['act_id']}: source-intake SHA-256 does not match")
+        if record.get("retrieval_transport") != "http":
+            raise ValueError(f"{source['act_id']}: prior HTTP transport evidence does not match")
+
+
 def import_archive(zip_path: Path, root: Path = ROOT) -> dict:
+    intake_path = root / "data/source_intake.json"
+    intake = json.loads(intake_path.read_text(encoding="utf-8"))
+    validate_existing_intake(intake)
     zip_bytes = zip_path.read_bytes()
     zip_sha256 = hashlib.sha256(zip_bytes).hexdigest()
     with zipfile.ZipFile(zip_path) as archive:

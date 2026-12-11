@@ -291,6 +291,36 @@ def import_archive(zip_path: Path, root: Path = ROOT) -> dict:
             "server_authentication": "not_authenticated_by_tls",
             "imported_at_utc": imported_at,
         }
+    for act_id in ("fz-67-2002", "tver-code-20-zo-2003"):
+        intake_record = next(item for item in intake["records"] if item["act_id"] == act_id)
+        imported = records_by_id[act_id]
+        preview_info = intake_record.get("structure_preview")
+        if not preview_info:
+            continue
+
+        preview_path = root / preview_info["path"]
+        preview = json.loads(preview_path.read_text(encoding="utf-8"))
+        preview["source_status"] = "archived_user_supplied_http_copy"
+        preview["source_archive_path"] = imported["archive_path"]
+        preview["source_archive_sha256"] = imported["source_sha256"]
+        preview["source_archive_byte_length"] = imported["source_byte_length"]
+        preview["parser_semantics"]["coverage_effect"] = (
+            "none; raw MHTML is archived, but this derived structure preview is not an authenticated official text artifact"
+        )
+        preview_bytes = json.dumps(
+            preview, ensure_ascii=False, separators=(",", ":")
+        ).encode("utf-8")
+        preview_path.write_bytes(preview_bytes)
+
+        preview_info["status"] = "derived_preview_only_not_coverage_artifact"
+        preview_info["note"] = (
+            "The original MHTML is archived byte-for-byte; this structure preview remains derived "
+            "data and does not advance official text coverage."
+        )
+        preview_info["structure_sha256"] = hashlib.sha256(preview_bytes).hexdigest()
+        git_blob_header = f"blob {len(preview_bytes)}\0".encode("ascii")
+        preview_info["git_blob_sha"] = hashlib.sha1(git_blob_header + preview_bytes).hexdigest()
+
     write_json(intake_path, intake)
 
     manifest = {

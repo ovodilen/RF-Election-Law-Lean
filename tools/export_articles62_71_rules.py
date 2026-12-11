@@ -133,7 +133,10 @@ def load_metadata(root: Path) -> dict:
             if not row.get("actor", "").strip() or not row.get("what", "").strip():
                 raise ValueError(f"{provision_id}: actor and rule text are required")
             quote = normalize(row.get("quote", ""))
-            if not quote or quote not in corpus:
+            # Superscript article/paragraph numbers may be separate HTML spans.
+            # Ignore whitespace-only rendering differences, but preserve every
+            # non-whitespace character and the exact character order.
+            if not quote or "".join(quote.split()) not in "".join(corpus.split()):
                 raise ValueError(f"{provision_id}: quote absent from archived MHTML")
             if expected_status == "repealed":
                 repealed_seen.add(provision_id)

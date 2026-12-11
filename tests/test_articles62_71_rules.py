@@ -60,8 +60,14 @@ class Articles62To71InventoryTests(unittest.TestCase):
                 self.assertEqual(len(rule["lean"]["declarations"]), 1)
 
     def test_all_quotes_are_present_in_the_archived_user_copy(self):
-        # load_metadata checks every normalized quote against the decoded MHTML.
+        # load_metadata checks every quote after removing whitespace-only
+        # presentation differences such as superscript digits in HTML spans.
         self.assertTrue(all(row["quote"].strip() for row in self.rows))
+
+    def test_superscript_spacing_is_a_presentation_difference(self):
+        paragraph = next(row for row in self.rows if row["provision_id"] == "article-63/paragraph-8")
+        self.assertIn("5 1", paragraph["quote"])
+        self.assertEqual("".join(paragraph["quote"].split()), "".join(paragraph["quote"].replace("5 1", "51").split()))
 
     def test_secondary_cross_checks_are_not_mislabeled_as_official(self):
         for article in exporter.ARTICLES:

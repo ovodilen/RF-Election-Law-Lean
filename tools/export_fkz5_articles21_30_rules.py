@@ -53,7 +53,7 @@ def split_article_30_powers(units: list[dict], actor: str) -> list[dict]:
     """The source HTML stores Article 30's 20 numbered powers inline in one paragraph."""
     if len(units) != 1 or units[0]["node_type"] != "article_body":
         raise ValueError("Article 30 must begin as one unnumbered article body")
-    original = units[0]["what"]
+    original = " ".join(units[0]["what"].split())
     match = re.match(r"^(.*?):\s*1\)\s*(.*)$", original)
     if not match:
         raise ValueError("Article 30 list chapeau or first item not found")

@@ -17,7 +17,7 @@ class ArticleTests(unittest.TestCase):
  def test_history_rows_have_no_norm(self):
   for a,x in self.rows:
    y=rules.build_rule(a,x,self.data)
-   self.assertEqual(y["lean"]["declarations"],[] if x["status"]=="repealed" else [rules.declaration(a,x["provision_id"].split("/paragraph-",1)[1])])
+   self.assertEqual(y["lean"]["declarations"],[] if x["status"]=="repealed" else [rules.decl(a,x["provision_id"].split("/paragraph-",1)[1])])
  def test_inserted_and_unnumbered_ids(self):
   ids={x["provision_id"] for _,x in self.rows}
   self.assertTrue({"article-81.1/paragraph-1","article-82/paragraph-6.unmarked-paragraph-1","article-82/paragraph-6.unmarked-paragraph-2","article-83/paragraph-1"}.issubset(ids))

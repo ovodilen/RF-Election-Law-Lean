@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Articles 81–90",
+  "article_count": 10,
+  "structural_provision_count": 167,
+  "active_provision_count": 166,
+  "rule_count": 166,
+  "provisional_rule_count": 166,
+  "repealed_provision_count": 1,
+  "articles": {
+    "81": {
+      "structural_provision_count": 19,
+      "active_provision_count": 19,
+      "rule_count": 19,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 4,
+        "effect": 6,
+        "prohibition": 3,
+        "right": 6
+      }
+    },
+    "82": {
+      "structural_provision_count": 15,
+      "active_provision_count": 15,
+      "rule_count": 15,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 5,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 5
+      }
+    },
+    "83": {
+      "structural_provision_count": 19,
+      "active_provision_count": 19,
+      "rule_count": 19,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 4,
+        "procedure": 1,
+        "prohibition": 5,
+        "right": 6
+      }
+    },
+    "84": {
+      "structural_provision_count": 8,
+      "active_provision_count": 8,
+      "rule_count": 8,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 5,
+        "right": 1
+      }
+    },
+    "85": {
+      "structural_provision_count": 33,
+      "active_provision_count": 32,
+      "rule_count": 32,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "duty": 5,
+        "effect": 13,
+        "procedure": 2,
+        "prohibition": 5,
+        "right": 7
+      }
+    },
+    "86": {
+      "structural_provision_count": 20,
+      "active_provision_count": 20,
+      "rule_count": 20,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 4,
+        "effect": 9,
+        "procedure": 2,
+        "right": 5
+      }
+    },
+    "87": {
+      "structural_provision_count": 23,
+      "active_provision_count": 23,
+      "rule_count": 23,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 6,
+        "effect": 12,
+        "procedure": 1,
+        "right": 4
+      }
+    },
+    "88": {
+      "structural_provision_count": 18,
+      "active_provision_count": 18,
+      "rule_count": 18,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 10,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 3
+      }
+    },
+    "89": {
+      "structural_provision_count": 10,
+      "active_provision_count": 10,
+      "rule_count": 10,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 8,
+        "right": 1
+      }
+    },
+    "90": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "rule_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 1,
+        "procedure": 1
+      }
+    }
+  },
+  "source": {
+    "source_path": "sources/federal/2014-20-FZ/text.md",
+    "upstream_repository": "lexifina/russia-law",
+    "upstream_source_commit_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+    "upstream_path": "федеральные-законы/2014/20-ФЗ/text.md",
+    "upstream_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+    "upstream_file_url": "https://github.com/lexifina/russia-law/blob/9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194/федеральные-законы/2014/20-ФЗ/text.md",
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102171479",
+    "edition_as_of": "2026-05-02",
+    "checked_on": "2026-12-12",
+    "official_raw_response_archived": false
+  },
+  "current_text_cross_checks": {
+    "81": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Редакционная оговорка перечисляет федеральные законы № 154-ФЗ, № 184-ФЗ и № 99-ФЗ; даты действия каждой поправки не сводятся к одной дате редакции."
+    },
+    "82": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Редакционная оговорка перечисляет федеральные законы № 154-ФЗ, № 184-ФЗ и № 99-ФЗ. Сроки досрочного голосования зависят от категории участка и предусмотренных законом условий."
+    },
+    "83": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Редакционная оговорка перечисляет федеральные законы № 154-ФЗ, № 267-ФЗ, № 89-ФЗ, № 184-ФЗ и № 99-ФЗ; применимость отдельных изменений определяется соответствующими переходными положениями."
+    },
+    "84": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Редакционная оговорка указывает Федеральный закон № 130-ФЗ. Изменения, для которых его переходная норма устанавливает такое условие, применяются к выборам и референдумам, назначенным после 02.05.2026; требуется проверка конкретной переходной нормы."
+    },
+    "85": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Редакционная оговорка указывает федеральные законы № 184-ФЗ и № 99-ФЗ. Часть 7 помечена как утратившая силу и остаётся только историческим структурным узлом."
+    },
+    "86": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Редакционная оговорка указывает Федеральный закон № 130-ФЗ. Изменения, для которых его переходная норма устанавливает такое условие, применяются к выборам и референдумам, назначенным после 02.05.2026; требуется проверка конкретной переходной нормы."
+    },
+    "87": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Редакционная оговорка указывает Федеральный закон № 130-ФЗ. Изменения, для которых его переходная норма устанавливает такое условие, применяются к выборам и референдумам, назначенным после 02.05.2026; требуется проверка конкретной переходной нормы."
+    },
+    "88": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Редакционная оговорка указывает Федеральный закон № 130-ФЗ. Изменения, для которых его переходная норма устанавливает такое условие, применяются к выборам и референдумам, назначенным после 02.05.2026; требуется проверка конкретной переходной нормы."
+    },
+    "89": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; временная применимость всё равно проверяется по истории поправок."
+    },
+    "90": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; временная применимость всё равно проверяется по истории поправок."
+    }
+  },
+  "latest_consolidation_context": [
+    "Закреплённая upstream-копия указывает редакцию от 02.05.2026 и последний включённый закон об изменении — Федеральный закон от 02.05.2026 № 130-ФЗ.",
+    "Редакционные оговорки к статьям 84, 86, 87 и 88 указывают № 130-ФЗ. Его переходное положение применяется только к тем изменениям, для которых это прямо установлено, и привязывает их к выборам и референдумам, назначенным после 02.05.2026.",
+    "Дата редакции источника не заменяет проверку даты назначения конкретных выборов и соответствующего переходного положения.",
+    "Ссылка ConsultantPlus приведена как вторичный указатель; самостоятельная проверка каждого положения по официальному raw response в этом пакете не заявляется."
+  ],
+  "interpretive_notes": {
+    "81": [
+      "Числовые модели фиксируют только явные значения 8, 20, 10 и 5; специальные исключения остаются в полном тексте частей.",
+      "Право голоса, включение в список, документы и решения комиссии являются входными фактами."
+    ],
+    "82": [
+      "Сроки досрочного голосования различаются для труднодоступных/отдалённых местностей и участков за пределами Российской Федерации.",
+      "Разрешения комиссий и фактическое местонахождение избирателей остаются внешними условиями."
+    ],
+    "83": [
+      "Подача заявления, уважительность причины, время его поступления и фактическая невозможность прибыть на участок не вычисляются автоматически."
+    ],
+    "84": [
+      "Состав протокола, подписи, выдача копий и момент подписания сохранены внутри соответствующих частей."
+    ],
+    "85": [
+      "Часть 7 прямо утратила силу и сохранена без активной Norm; отмена не распространяется на соседние части."
+    ],
+    "86": [
+      "Итоги территориальной комиссии зависят от протоколов нижестоящих комиссий, времени поступления и решений о повторном подсчёте."
+    ],
+    "87": [
+      "Результаты по одномандатному округу и итоги голосования по федеральному округу остаются разными объектами учёта."
+    ],
+    "88": [
+      "Пороги 5 и 50 процентов и минимум два списка вынесены как буквальные константы; квалификация списков требует фактических результатов голосования."
+    ],
+    "89": [
+      "Знаменатель 225 фиксируется явно; алгоритм распределения, остатки, равенство дробных частей и очерёдность кандидатов не заменены упрощённой арифметикой."
+    ],
+    "90": [
+      "Двухнедельный срок зависит от дня голосования, наличия протоколов и решения ЦИК; эти факты не заданы автоматически."
+    ]
+  },
+  "limits": [
+    "Формализация предварительная и текстовая; она не является юридическим заключением и не устанавливает фактические обстоятельства.",
+    "Классификация rule_kind и actor — навигационные подсказки, а не доказанная юридическая квалификация.",
+    "Условия, исключения и сроки сохраняются в what и quote; автоматическая семантическая декомпозиция свободного текста не заявляется.",
+    "Теоремы ArticleCoverage проверяют структурную полноту и валидность хранения Norm, но не доказывают истинность правовой интерпретации.",
+    "Основной исходник — закреплённая upstream Git-копия. Raw response официального портала не архивирован; ConsultantPlus используется только как вторичный указатель."
+  ],
+  "official_raw_response_archived": false,
+  "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed"
+}

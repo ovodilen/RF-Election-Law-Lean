@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 30",
+  "article_title": "Полномочия территориальной избирательной комиссии",
+  "structural_provision_count": 2,
+  "active_provision_count": 2,
+  "rule_count": 2,
+  "provisional_rule_count": 2,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "effect": 1,
+    "power": 1
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_159349/bec32c29895274809b99e80eb6410b8776800fea/",
+    "edition_date_reported": "2026-05-02",
+    "checked_on": "2026-12-12",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "editorial_notes": [],
+  "article_revision_note": null,
+  "nested_repealed_items": [
+    {
+      "provision_id": "article-30/paragraph-1/item-8",
+      "parent_provision_id": "article-30/paragraph-1",
+      "status": "repealed_nested_item",
+      "text": "(Пункт утратил силу - Федеральный закон от 04.06.2018 № 150-ФЗ)",
+      "note": "Пункт 8 находится внутри части 1 статьи 30. Он сохранён в полном тексте части 1 и не считается самостоятельной частью статьи в этом пакете."
+    }
+  ]
+}

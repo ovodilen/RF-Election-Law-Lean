@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 21",
+  "article_title": "Порядок формирования окружной избирательной комиссии",
+  "structural_provision_count": 8,
+  "active_provision_count": 8,
+  "rule_count": 8,
+  "provisional_rule_count": 8,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "delegation": 1,
+    "duty": 2,
+    "effect": 1,
+    "power": 1,
+    "procedure": 3
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_159349/2561100059795414c69a1fcd9fa68bcec8565ec3/",
+    "edition_date_reported": "2026-05-02",
+    "checked_on": "2026-12-12",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "editorial_notes": [],
+  "article_revision_note": null,
+  "nested_repealed_items": []
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "act_id": "fkz-5-2004-referendum",
+  "batch": "articles-51-60",
+  "scope": "Federal Constitutional Law No. 5-FKZ of 28.06.2004, Articles 51–60",
+  "source": {
+    "source_basis": "user_supplied_mhtml_export",
+    "source_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.manifest.json",
+    "sha256": "0b934387caf7fab0a8a77d43ed654340d76c3d09b0d7b8267ae685fb841eb87f",
+    "byte_length": 423034,
+    "html_payload_sha256": "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929802a9b24c71b59b",
+    "html_payload_byte_length": 421974,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown",
+    "server_authenticated_by_tls": null,
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594",
+    "official_raw_response_archived": false,
+    "edition_date_reported": "2021-12-30",
+    "latest_amending_act_listed": "Federal Constitutional Law of 30.12.2021 No. 4-FKZ",
+    "checked_on": "2026-12-12"
+  },
+  "article_titles": {
+    "51": "Добровольные пожертвования в фонд референдума",
+    "52": "Отчетность по средствам фонда референдума",
+    "53": "Возврат средств инициативной группой по проведению референдума, инициативной агитационной группой",
+    "54": "Информационное обеспечение референдума",
+    "55": "Информирование участников референдума",
+    "56": "Опубликование (обнародование) результатов опросов общественного мнения",
+    "57": "Опубликование текста проекта новой Конституции Российской Федерации, проекта нормативного акта, вынесенных на референдум",
+    "58": "Участие комиссий референдума в информационном обеспечении референдума",
+    "59": "Организации телерадиовещания и периодические печатные издания, используемые для информационного обеспечения референдума",
+    "60": "Агитация по вопросам референдума"
+  },
+  "expected_article_counts": {
+    "51": 10,
+    "52": 20,
+    "53": 2,
+    "54": 1,
+    "55": 6,
+    "56": 3,
+    "57": 2,
+    "58": 3,
+    "59": 16,
+    "60": 23
+  },
+  "current_text_cross_checks": {
+    "51": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/774b194dcec15e0d134aba998fb2754d4ceb5c60/"
+    },
+    "52": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/b2b85d5b1eb60e6e54def3272a8db174bb1c7f22/"
+    },
+    "53": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/a0dad3081b1c1062b79407867939994a2f115013/"
+    },
+    "54": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/9a0165050d6b3a3c4eab9144666da0a3b7ccef91/"
+    },
+    "55": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/bac8730a4023b4596f015182b306f5d3e376ecfa/"
+    },
+    "56": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/d0f0c38321cd7516d82ab71d0b506e93040d8ee5/"
+    },
+    "57": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/97f9176bcb3f0d617e60537b5e2b9eb5292d6361/"
+    },
+    "58": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/e6e07f381112bb3f5480e1d70b3948f976083364/"
+    },
+    "59": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/54c5cbc22ace602ba3511e4b07732fbea1670021/"
+    },
+    "60": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/8496da090d4fea2793084a51c929eb759bda8597/"
+    }
+  },
+  "actors": {
+    "51": "Граждане и юридические лица — жертвователи; инициативная группа по проведению референдума; инициативные агитационные группы; уполномоченные представители по финансовым вопросам; кредитные организации и отделения связи",
+    "52": "Уполномоченные представители по финансовым вопросам; Центральная избирательная комиссия Российской Федерации; комиссии референдума; филиалы Сберегательного банка Российской Федерации; государственные периодические печатные издания",
+    "53": "Инициативная группа по проведению референдума; инициативные агитационные группы; филиалы Сберегательного банка Российской Федерации; Центральная избирательная комиссия Российской Федерации",
+    "54": "Участники референдума; комиссии референдума; инициативная группа по проведению референдума; инициативные агитационные группы",
+    "55": "Органы государственной власти; органы местного самоуправления; комиссии референдума; организации средств массовой информации; физические и юридические лица",
+    "56": "Средства массовой информации; граждане и организации, публикующие результаты опросов общественного мнения",
+    "57": "Центральная избирательная комиссия Российской Федерации",
+    "58": "Комиссии референдума; государственные организации телерадиовещания; редакции государственных периодических печатных изданий",
+    "59": "Государственные, муниципальные и негосударственные организации телерадиовещания; редакции периодических печатных изданий; комиссии референдума; инициативные группы",
+    "60": "Инициативная группа по проведению референдума; инициативные агитационные группы; политические партии; государственные органы и должностные лица; участники референдума"
+  },
+  "family": {
+    "51": "referendum_fund_donations",
+    "52": "referendum_fund_reporting",
+    "53": "return_of_unspent_referendum_funds",
+    "54": "referendum_information_support",
+    "55": "referendum_voter_information",
+    "56": "publication_of_public_opinion_polls",
+    "57": "publication_of_referendum_question_text",
+    "58": "commission_participation_in_information",
+    "59": "media_outlets_used_for_referendum_information",
+    "60": "referendum_campaign_agitation"
+  },
+  "structure_notes": [
+    "Articles 51, 53, and 55–58 retain their numbered paragraphs as independent provisions.",
+    "Article 52 retains the financial-report lists under paragraphs 2 (three items), 3 (two items), and 9 (five items).",
+    "Article 54 is represented as one unnumbered article-body provision; no synthetic paragraph 1 is introduced.",
+    "Article 59 retains the four media categories under paragraph 5 and the two reporting destinations under paragraph 10 as child items.",
+    "Article 60 retains four campaign methods under paragraph 1, seven prohibited actors under paragraph 5, and three consent exceptions under paragraph 9 as separate nested lists."
+  ],
+  "interpretive_limits": [
+    "NormKind and actor annotations are provisional navigation hints, not authoritative legal conclusions.",
+    "Lean proves structural inventory and validity of represented data, not legal correctness, applicability to a case, constitutionality, or interpretation.",
+    "The MHTML has no embedded source-origin proof. SHA-256 identifies the supplied bytes only; transport and TLS authentication are unknown.",
+    "The official portal raw response is not archived. The secondary-reference edition cross-check does not authenticate the supplied MHTML.",
+    "Numeric values remain source text; this batch does not calculate deadlines, dates, committee composition, or the real-world satisfaction of statutory conditions."
+  ]
+}

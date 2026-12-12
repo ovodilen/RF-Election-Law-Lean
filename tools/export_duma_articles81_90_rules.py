@@ -181,9 +181,9 @@ def export(root: Path) -> None:
             "rule_count":len(active),"repealed_provision_count":len(units)-len(active),
             "rule_kind_counts":dict(sorted(Counter(u["rule_kind"] for u in active).items()))}
     (root/"results/duma-articles81-90-rules.jsonl").write_text(
-        "".join(json.dumps(r,ensure_ascii=False,separators=(",",":"))+"\\n" for r in rules),encoding="utf-8")
+        "".join(json.dumps(r,ensure_ascii=False,separators=(",",":"))+"\n" for r in rules),encoding="utf-8")
     with (root/"results/duma-articles81-90-rules.csv").open("w",encoding="utf-8-sig",newline="") as stream:
-        writer=csv.DictWriter(stream,fieldnames=FIELDS,lineterminator="\\r\\n");writer.writeheader()
+        writer=csv.DictWriter(stream,fieldnames=FIELDS,lineterminator="\r\n");writer.writeheader()
         writer.writerows(flatten_rule(r) for r in rules)
     summary={"schema_version":1,"dataset":"rules","act_id":"fz-20-2014-gd",
         "scope":"Federal Law No. 20-FZ, Articles 81–90","article_count":len(ARTICLES),
@@ -194,7 +194,7 @@ def export(root: Path) -> None:
         "interpretive_notes":data["interpretive_notes"],"limits":data["limits"],
         "official_raw_response_archived":False,
         "coverage_effect":"none; act-level coverage remains text_archived until full-act structure and provenance are completed"}
-    (root/"results/duma-articles81-90-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (root/"results/duma-articles81-90-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 
 def main() -> None:

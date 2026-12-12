@@ -120,7 +120,7 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
             value = block["text"]
             if article == "93" and value == "Президент Российской Федерации":
                 break
-            if re.match(r"^Приложение\\s+\\d+\\b", value, re.I):
+            if re.match(r"^Приложение\s+\d+\b", value, re.I):
                 break
             if CHAPTER_RE.match(value):
                 continue

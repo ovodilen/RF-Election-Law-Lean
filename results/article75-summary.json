@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "scope": "Federal Law No. 67-FZ, Article 75",
+  "article_title": "Обжалование решений и действий (бездействия), нарушающих избирательные права и право на участие в референдуме граждан Российской Федерации",
+  "structural_provision_count": 17,
+  "rule_count": 17,
+  "provisional_rule_count": 17,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 3,
+    "effect": 1,
+    "permission": 1,
+    "power": 3,
+    "procedure": 9
+  },
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/60dc1c108c93c107e537f5500fdb79ce7bf0b752/",
+    "edition_date_reported": "2026-07-26",
+    "checked_on": "2026-12-12",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "source_sha256": [
+    "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
+  ],
+  "source_transport": "unencrypted_http",
+  "source_authenticated_by_tls": false,
+  "archived_official_source_file_count": 0,
+  "repository_user_copy": {
+    "status": "user_supplied_http_copy_archived",
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "byte_length": 1147641,
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false
+  },
+  "coverage_effect": "none; 67-FZ remains locator_recorded",
+  "interpretive_notes": [
+    {
+      "article": "75",
+      "provision_id": "article-75/paragraph-7.1",
+      "note": "The current secondary reference shows paragraph 7.1 as introduced by Federal Law No. 115-FZ of 30 April 2021 and amended by Federal Law No. 115-FZ of 23 May 2025. These amendment annotations are not additional statutory provisions."
+    }
+  ],
+  "transitional_notes": []
+}

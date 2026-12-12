@@ -58,7 +58,7 @@ def split_article_30_powers(units: list[dict], actor: str) -> list[dict]:
     if not match:
         raise ValueError("Article 30 list chapeau or first item not found")
     chapeau = match.group(1).rstrip() + ":"
-    pieces = re.split(r";\s*(?=(?:[2-9]|1[0-9]|20)\)\s)", match.group(2))
+    pieces = re.split(r";\s*(?=(?:\([^)]*\)\s*)*(?:[2-9]|1[0-9]|20)\)\s)", match.group(2))
     values = ["1) " + pieces[0], *[piece.strip() for piece in pieces[1:]]]
     expected_numbers = [str(n) for n in range(1, 21)]
     numbered = []

@@ -35,7 +35,7 @@ LIMITS = [
     "Kontur, Garant and ConsultantPlus are secondary cross-checks; they do not authenticate the supplied MHTML.",
     "NormKind and actor annotations are provisional navigation hints, not authoritative legal conclusions.",
     "Lean checks the provision inventory and represented data; it does not prove legal interpretation, practical applicability, facts, or compliance.",
-    "This batch covers Articles 21–25 only and does not change act-level coverage.",
+    "This batch covers Articles 21–25 only; act-level coverage remains locator_recorded until an authenticated official text capture is archived.",
 ]
 
 

@@ -97,3 +97,5 @@ import RFElectionLaw.PresidentialElection.Articles31_40
 import RFElectionLaw.PresidentialElection.Articles41_50
 
 import RFElectionLaw.PresidentialElection.Articles51_60
+
+import RFElectionLaw.PresidentialElection.Articles61_70

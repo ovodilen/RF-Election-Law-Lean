@@ -8,7 +8,7 @@ Provisional, source-anchored formalization of Articles 21–25 of Federal Law No
 The supplied MHTML is fingerprinted, but its origin and transport are unknown; no official raw HTTPS response is archived.
 The edition is cross-checked against secondary references as of 23 May 2025.
 Actor labels and NormKind classification are provisional. The model does not resolve facts, legal interpretation, or compliance.
-Article 21(2) and Article 23(3) list items retain their parent links; Article 25 paragraph 3.1 is preserved as an inserted paragraph.
+Article 25 paragraph 3.1 is retained as a distinct inserted paragraph; subordinate list items retain their parent links.
 -/
 
 def gasArticle21NormP1 : Norm := {

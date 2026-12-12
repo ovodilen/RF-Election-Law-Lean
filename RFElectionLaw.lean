@@ -73,3 +73,12 @@ import RFElectionLaw.Article68
 import RFElectionLaw.Article69
 import RFElectionLaw.Article70
 import RFElectionLaw.Article71
+import RFElectionLaw.Article72
+import RFElectionLaw.Article73
+import RFElectionLaw.Article74
+import RFElectionLaw.Article75
+import RFElectionLaw.Article76
+import RFElectionLaw.Article77
+import RFElectionLaw.Article78
+import RFElectionLaw.Article79
+import RFElectionLaw.Article80

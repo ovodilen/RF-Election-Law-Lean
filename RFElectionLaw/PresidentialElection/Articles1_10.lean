@@ -557,4 +557,5 @@ def article10Coverage : ArticleCoverage := {
 theorem article10Coverage_complete : article10Coverage.complete = true := by decide
 
 theorem article10Coverage_valid : article10Coverage.valid = true := by decide
+
 end RFElectionLaw.PresidentialElection

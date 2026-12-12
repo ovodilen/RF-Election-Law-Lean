@@ -110,3 +110,4 @@ import RFElectionLaw.FKZ5Referendum.Articles21_30
 import RFElectionLaw.FKZ5Referendum.Articles31_40
 import RFElectionLaw.FKZ5Referendum.Articles41_50
 import RFElectionLaw.FKZ5Referendum.Articles51_60
+import RFElectionLaw.FKZ5Referendum.Articles61_70

@@ -306,6 +306,7 @@ def load_metadata(root: Path) -> dict:
 
 def export(root: Path) -> None:
     data = load_metadata(root)
+    summaries = {}
     for article in ARTICLES:
         units = data["articles"][article]
         active = [unit for unit in units if unit["status"] == "active"]
@@ -335,11 +336,20 @@ def export(root: Path) -> None:
             "nested_repealed_items": data.get("nested_provision_notes", {}).get(article, []),
         }
         (root / "results" / f"{stem}-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        summaries[article] = {
+            "structural_provision_count": len(units),
+            "active_provision_count": len(active),
+            "rule_count": len(rules),
+            "repealed_provision_count": len(units) - len(active),
+            "rule_kind_counts": kinds,
+            "current_text_cross_check": data["current_text_cross_checks"][article]["status"],
+        }
     final = {
         "schema_version": 1, "dataset": "rules", "act_id": "fz-20-2014-gd",
         "scope": "Federal Law No. 20-FZ, Articles 21–30", "article_count": len(ARTICLES),
         "structural_provision_count": 83, "active_provision_count": 82,
         "rule_count": 82, "provisional_rule_count": 82, "repealed_provision_count": 1,
+        "article_summaries": summaries,
         "source_upstream_commit": data["source"]["upstream_source_commit_sha"],
         "source_git_blob_sha1": data["source"]["upstream_blob_sha1"], "edition_as_of": data["source"]["edition_as_of"],
         "official_raw_response_archived": False, "latest_consolidation_context": data["latest_consolidation_context"],

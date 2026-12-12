@@ -45,7 +45,7 @@ def article31NormP5 : Norm := {
 
 def article31Coverage : ArticleCoverage := {
   articleNumber := 31,
-  expectedProvisionIds := ["article-31/paragraph-1", "article-31/paragraph-2", "article-31/paragraph-3", "article-31/paragraph-4", "article-31/paragraph-5"] ,
+  expectedProvisionIds := ["article-31/paragraph-1", "article-31/paragraph-2", "article-31/paragraph-3", "article-31/paragraph-4", "article-31/paragraph-5"],
   provisions := [
     { id := "article-31/paragraph-1", status := .active, rules := [article31NormP1] },
     { id := "article-31/paragraph-2", status := .active, rules := [article31NormP2] },
@@ -117,7 +117,7 @@ def article32NormP8 : Norm := {
 
 def article32Coverage : ArticleCoverage := {
   articleNumber := 32,
-  expectedProvisionIds := ["article-32/paragraph-1", "article-32/paragraph-2", "article-32/paragraph-3", "article-32/paragraph-4", "article-32/paragraph-5", "article-32/paragraph-6", "article-32/paragraph-7", "article-32/paragraph-8"] ,
+  expectedProvisionIds := ["article-32/paragraph-1", "article-32/paragraph-2", "article-32/paragraph-3", "article-32/paragraph-4", "article-32/paragraph-5", "article-32/paragraph-6", "article-32/paragraph-7", "article-32/paragraph-8"],
   provisions := [
     { id := "article-32/paragraph-1", status := .active, rules := [article32NormP1] },
     { id := "article-32/paragraph-2", status := .active, rules := [article32NormP2] },
@@ -143,7 +143,7 @@ def article33NormBody : Norm := {
 
 def article33Coverage : ArticleCoverage := {
   articleNumber := 33,
-  expectedProvisionIds := ["article-33/body"] ,
+  expectedProvisionIds := ["article-33/body"],
   provisions := [
     { id := "article-33/body", status := .active, rules := [article33NormBody] }
   ]
@@ -380,7 +380,7 @@ theorem article34_self_nomination_group_thresholds_and_deadlines : (article34Sup
 
 def article34Coverage : ArticleCoverage := {
   articleNumber := 34,
-  expectedProvisionIds := ["article-34/paragraph-1", "article-34/paragraph-2", "article-34/paragraph-3", "article-34/paragraph-4", "article-34/paragraph-4/item-1", "article-34/paragraph-4/item-2", "article-34/paragraph-5", "article-34/paragraph-5/item-1", "article-34/paragraph-5/item-2", "article-34/paragraph-5/item-3", "article-34/paragraph-6", "article-34/paragraph-6/item-1", "article-34/paragraph-6/item-2", "article-34/paragraph-6/item-3", "article-34/paragraph-6/item-3¹", "article-34/paragraph-6/item-4", "article-34/paragraph-6/item-5", "article-34/paragraph-6¹", "article-34/paragraph-7", "article-34/paragraph-7¹", "article-34/paragraph-7¹/item-1", "article-34/paragraph-7¹/item-2", "article-34/paragraph-8", "article-34/paragraph-9", "article-34/paragraph-10", "article-34/paragraph-11", "article-34/paragraph-12", "article-34/paragraph-13", "article-34/paragraph-14", "article-34/paragraph-15", "article-34/paragraph-16", "article-34/paragraph-17", "article-34/paragraph-18"] ,
+  expectedProvisionIds := ["article-34/paragraph-1", "article-34/paragraph-2", "article-34/paragraph-3", "article-34/paragraph-4", "article-34/paragraph-4/item-1", "article-34/paragraph-4/item-2", "article-34/paragraph-5", "article-34/paragraph-5/item-1", "article-34/paragraph-5/item-2", "article-34/paragraph-5/item-3", "article-34/paragraph-6", "article-34/paragraph-6/item-1", "article-34/paragraph-6/item-2", "article-34/paragraph-6/item-3", "article-34/paragraph-6/item-3¹", "article-34/paragraph-6/item-4", "article-34/paragraph-6/item-5", "article-34/paragraph-6¹", "article-34/paragraph-7", "article-34/paragraph-7¹", "article-34/paragraph-7¹/item-1", "article-34/paragraph-7¹/item-2", "article-34/paragraph-8", "article-34/paragraph-9", "article-34/paragraph-10", "article-34/paragraph-11", "article-34/paragraph-12", "article-34/paragraph-13", "article-34/paragraph-14", "article-34/paragraph-15", "article-34/paragraph-16", "article-34/paragraph-17", "article-34/paragraph-18"],
   provisions := [
     { id := "article-34/paragraph-1", status := .active, rules := [article34NormP1] },
     { id := "article-34/paragraph-2", status := .active, rules := [article34NormP2] },
@@ -647,7 +647,7 @@ theorem article35_party_nomination_deadlines : (article35PartyNominationDecision
 
 def article35Coverage : ArticleCoverage := {
   articleNumber := 35,
-  expectedProvisionIds := ["article-35/paragraph-1", "article-35/paragraph-2", "article-35/paragraph-3", "article-35/paragraph-4", "article-35/paragraph-5", "article-35/paragraph-6", "article-35/paragraph-6/item-1", "article-35/paragraph-6/item-2", "article-35/paragraph-6/item-3", "article-35/paragraph-6/item-4", "article-35/paragraph-6/item-5", "article-35/paragraph-7", "article-35/paragraph-8", "article-35/paragraph-9", "article-35/paragraph-9/item-1", "article-35/paragraph-9/item-2", "article-35/paragraph-10", "article-35/paragraph-11", "article-35/paragraph-11/item-1", "article-35/paragraph-11/item-1¹", "article-35/paragraph-11/item-2", "article-35/paragraph-11/item-3", "article-35/paragraph-11/item-3¹", "article-35/paragraph-11/item-3²", "article-35/paragraph-11/item-4", "article-35/paragraph-11¹", "article-35/paragraph-12", "article-35/paragraph-13", "article-35/paragraph-14", "article-35/paragraph-15", "article-35/paragraph-16", "article-35/paragraph-17", "article-35/paragraph-18", "article-35/paragraph-19"] ,
+  expectedProvisionIds := ["article-35/paragraph-1", "article-35/paragraph-2", "article-35/paragraph-3", "article-35/paragraph-4", "article-35/paragraph-5", "article-35/paragraph-6", "article-35/paragraph-6/item-1", "article-35/paragraph-6/item-2", "article-35/paragraph-6/item-3", "article-35/paragraph-6/item-4", "article-35/paragraph-6/item-5", "article-35/paragraph-7", "article-35/paragraph-8", "article-35/paragraph-9", "article-35/paragraph-9/item-1", "article-35/paragraph-9/item-2", "article-35/paragraph-10", "article-35/paragraph-11", "article-35/paragraph-11/item-1", "article-35/paragraph-11/item-1¹", "article-35/paragraph-11/item-2", "article-35/paragraph-11/item-3", "article-35/paragraph-11/item-3¹", "article-35/paragraph-11/item-3²", "article-35/paragraph-11/item-4", "article-35/paragraph-11¹", "article-35/paragraph-12", "article-35/paragraph-13", "article-35/paragraph-14", "article-35/paragraph-15", "article-35/paragraph-16", "article-35/paragraph-17", "article-35/paragraph-18", "article-35/paragraph-19"],
   provisions := [
     { id := "article-35/paragraph-1", status := .active, rules := [article35NormP1] },
     { id := "article-35/paragraph-2", status := .active, rules := [article35NormP2] },
@@ -807,7 +807,7 @@ theorem article36_signature_support_thresholds : (article36SelfNominationMinimum
 
 def article36Coverage : ArticleCoverage := {
   articleNumber := 36,
-  expectedProvisionIds := ["article-36/paragraph-1", "article-36/paragraph-2", "article-36/paragraph-3", "article-36/paragraph-4", "article-36/paragraph-4¹", "article-36/paragraph-5", "article-36/paragraph-6", "article-36/paragraph-7", "article-36/paragraph-8", "article-36/paragraph-8¹", "article-36/paragraph-9", "article-36/paragraph-10", "article-36/paragraph-11", "article-36/paragraph-12", "article-36/paragraph-13", "article-36/paragraph-14"] ,
+  expectedProvisionIds := ["article-36/paragraph-1", "article-36/paragraph-2", "article-36/paragraph-3", "article-36/paragraph-4", "article-36/paragraph-4¹", "article-36/paragraph-5", "article-36/paragraph-6", "article-36/paragraph-7", "article-36/paragraph-8", "article-36/paragraph-8¹", "article-36/paragraph-9", "article-36/paragraph-10", "article-36/paragraph-11", "article-36/paragraph-12", "article-36/paragraph-13", "article-36/paragraph-14"],
   provisions := [
     { id := "article-36/paragraph-1", status := .active, rules := [article36NormP1] },
     { id := "article-36/paragraph-2", status := .active, rules := [article36NormP2] },
@@ -921,7 +921,7 @@ theorem article37_signature_submission_excess_limit : article37SignatureSubmissi
 
 def article37Coverage : ArticleCoverage := {
   articleNumber := 37,
-  expectedProvisionIds := ["article-37/paragraph-1", "article-37/paragraph-1/item-1", "article-37/paragraph-1/item-1¹", "article-37/paragraph-1/item-2", "article-37/paragraph-1/item-2¹", "article-37/paragraph-1/item-3", "article-37/paragraph-1/item-4", "article-37/paragraph-1/item-5", "article-37/paragraph-1¹", "article-37/paragraph-2", "article-37/paragraph-3", "article-37/paragraph-4"] ,
+  expectedProvisionIds := ["article-37/paragraph-1", "article-37/paragraph-1/item-1", "article-37/paragraph-1/item-1¹", "article-37/paragraph-1/item-2", "article-37/paragraph-1/item-2¹", "article-37/paragraph-1/item-3", "article-37/paragraph-1/item-4", "article-37/paragraph-1/item-5", "article-37/paragraph-1¹", "article-37/paragraph-2", "article-37/paragraph-3", "article-37/paragraph-4"],
   provisions := [
     { id := "article-37/paragraph-1", status := .active, rules := [article37NormP1] },
     { id := "article-37/paragraph-1/item-1", status := .active, rules := [article37NormP1Item1] },
@@ -1198,7 +1198,7 @@ theorem article38_signature_verification_and_document_deadlines : (article38Init
 
 def article38Coverage : ArticleCoverage := {
   articleNumber := 38,
-  expectedProvisionIds := ["article-38/paragraph-1", "article-38/paragraph-2", "article-38/paragraph-2¹", "article-38/paragraph-2²", "article-38/paragraph-3", "article-38/paragraph-3¹", "article-38/paragraph-4", "article-38/paragraph-5", "article-38/paragraph-6", "article-38/paragraph-7", "article-38/paragraph-8", "article-38/paragraph-9", "article-38/paragraph-10", "article-38/paragraph-11", "article-38/paragraph-11/item-1", "article-38/paragraph-11/item-2", "article-38/paragraph-11/item-3", "article-38/paragraph-11/item-4", "article-38/paragraph-11/item-5", "article-38/paragraph-11/item-6", "article-38/paragraph-11/item-7", "article-38/paragraph-11/item-8", "article-38/paragraph-11/item-9", "article-38/paragraph-11/item-10", "article-38/paragraph-11/item-11", "article-38/paragraph-11/item-12", "article-38/paragraph-11/item-13", "article-38/paragraph-11/item-14", "article-38/paragraph-12", "article-38/paragraph-13", "article-38/paragraph-14", "article-38/paragraph-15", "article-38/paragraph-16", "article-38/paragraph-17", "article-38/paragraph-18", "article-38/paragraph-19", "article-38/paragraph-20"] ,
+  expectedProvisionIds := ["article-38/paragraph-1", "article-38/paragraph-2", "article-38/paragraph-2¹", "article-38/paragraph-2²", "article-38/paragraph-3", "article-38/paragraph-3¹", "article-38/paragraph-4", "article-38/paragraph-5", "article-38/paragraph-6", "article-38/paragraph-7", "article-38/paragraph-8", "article-38/paragraph-9", "article-38/paragraph-10", "article-38/paragraph-11", "article-38/paragraph-11/item-1", "article-38/paragraph-11/item-2", "article-38/paragraph-11/item-3", "article-38/paragraph-11/item-4", "article-38/paragraph-11/item-5", "article-38/paragraph-11/item-6", "article-38/paragraph-11/item-7", "article-38/paragraph-11/item-8", "article-38/paragraph-11/item-9", "article-38/paragraph-11/item-10", "article-38/paragraph-11/item-11", "article-38/paragraph-11/item-12", "article-38/paragraph-11/item-13", "article-38/paragraph-11/item-14", "article-38/paragraph-12", "article-38/paragraph-13", "article-38/paragraph-14", "article-38/paragraph-15", "article-38/paragraph-16", "article-38/paragraph-17", "article-38/paragraph-18", "article-38/paragraph-19", "article-38/paragraph-20"],
   provisions := [
     { id := "article-38/paragraph-1", status := .active, rules := [article38NormP1] },
     { id := "article-38/paragraph-2", status := .active, rules := [article38NormP2] },
@@ -1411,7 +1411,7 @@ theorem article39_candidate_registration_deadlines_and_thresholds : (article39Re
 
 def article39Coverage : ArticleCoverage := {
   articleNumber := 39,
-  expectedProvisionIds := ["article-39/paragraph-1", "article-39/paragraph-2", "article-39/paragraph-2/item-1", "article-39/paragraph-2/item-1¹", "article-39/paragraph-2/item-2", "article-39/paragraph-2/item-2¹", "article-39/paragraph-2/item-2²", "article-39/paragraph-2/item-3", "article-39/paragraph-2/item-4", "article-39/paragraph-2/item-5", "article-39/paragraph-2/item-6", "article-39/paragraph-2/item-7", "article-39/paragraph-2/item-8", "article-39/paragraph-2/item-9", "article-39/paragraph-2/item-10", "article-39/paragraph-2/item-11", "article-39/paragraph-2/item-12", "article-39/paragraph-2/item-13", "article-39/paragraph-3", "article-39/paragraph-4", "article-39/paragraph-5", "article-39/paragraph-6", "article-39/paragraph-7"] ,
+  expectedProvisionIds := ["article-39/paragraph-1", "article-39/paragraph-2", "article-39/paragraph-2/item-1", "article-39/paragraph-2/item-1¹", "article-39/paragraph-2/item-2", "article-39/paragraph-2/item-2¹", "article-39/paragraph-2/item-2²", "article-39/paragraph-2/item-3", "article-39/paragraph-2/item-4", "article-39/paragraph-2/item-5", "article-39/paragraph-2/item-6", "article-39/paragraph-2/item-7", "article-39/paragraph-2/item-8", "article-39/paragraph-2/item-9", "article-39/paragraph-2/item-10", "article-39/paragraph-2/item-11", "article-39/paragraph-2/item-12", "article-39/paragraph-2/item-13", "article-39/paragraph-3", "article-39/paragraph-4", "article-39/paragraph-5", "article-39/paragraph-6", "article-39/paragraph-7"],
   provisions := [
     { id := "article-39/paragraph-1", status := .active, rules := [article39NormP1] },
     { id := "article-39/paragraph-2", status := .active, rules := [article39NormP2] },
@@ -1466,7 +1466,7 @@ def article40NormP3 : Norm := {
 
 def article40Coverage : ArticleCoverage := {
   articleNumber := 40,
-  expectedProvisionIds := ["article-40/paragraph-1", "article-40/paragraph-2", "article-40/paragraph-3"] ,
+  expectedProvisionIds := ["article-40/paragraph-1", "article-40/paragraph-2", "article-40/paragraph-3"],
   provisions := [
     { id := "article-40/paragraph-1", status := .active, rules := [article40NormP1] },
     { id := "article-40/paragraph-2", status := .active, rules := [article40NormP2] },

@@ -34,21 +34,6 @@ ACTORS = {
  "49":"Окружные избирательные комиссии; кандидаты; органы и организации, проверяющие сведения",
  "50":"Центральная избирательная комиссия Российской Федерации; окружные и территориальные избирательные комиссии; кандидаты",
 }
-LIMITS = [
- "Provisional text-based formalization; not a legal opinion.",
- "The archived text is a pinned upstream Git copy, not a byte-for-byte raw official portal response. Its Git blob hash proves identity with that upstream commit, not independent portal authenticity.",
- "The current edition is reported as 02.05.2026 and cross-checked against ConsultantPlus as a secondary source.",
- "Actor hints and classifications are provisional annotations; a rule record is not a finding of a legal violation.",
-]
-EXTRA_LIMITS = {
- "41":["Article 41 contains separate transition conditions for Federal Laws Nos. 130-FZ, 91-FZ and 90-FZ."],
- "42":["Inserted paragraphs 3.1 and 5.1 are represented separately; the transition under Federal Law No. 130-FZ is limited to elections and referenda appointed after 02.05.2026."],
- "43":["The repealed sub-item 1 within paragraph 1 remains inside the parent text and is not treated as a repealed top-level paragraph."],
- "44":["The repealed sub-item 3 within paragraph 2 remains inside the parent text and is not treated as a repealed top-level paragraph."],
- "45":["Article 45 paragraph 14 is repealed by Federal Law No. 154-FZ and is retained in structural coverage without an active Norm."],
- "48":["The numeric signature-verification thresholds are stored separately as checked constants; the full parent provisions remain the source text."],
- "49":["The numeric signature-verification thresholds are stored separately as checked constants; the full parent provisions remain the source text."],
-}
 PROOFS = {
  "41":[
   "def dumaArticle41NominationPeriodDays : Nat := 25",
@@ -223,7 +208,7 @@ def rule(article: str, unit: dict, data: dict) -> dict:
         "quote":unit["quote"],
         "formal_rule":{"actor":unit["actor"],"rule":unit["what"],"conditions":[],"exceptions":[],"deadline":""},
         "lean":{"module":f"RFElectionLaw.Duma.Article{article}","declarations":[name]},
-        "limitations":LIMITS+EXTRA_LIMITS.get(article,[]),
+        "limitations":data["limits"],
     }
 
 def flatten_rule(value: dict) -> dict:

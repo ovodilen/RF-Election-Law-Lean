@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-67-2002",
+  "scope": "Federal Law No. 67-FZ, Articles 1–10¹",
+  "article_count": 11,
+  "structural_provision_count": 137,
+  "active_provision_count": 133,
+  "repealed_provision_count": 4,
+  "rule_count": 133,
+  "provisional_rule_count": 133,
+  "articles": {
+    "1": {
+      "structural_provision_count": 6,
+      "active_provision_count": 6,
+      "repealed_provision_count": 0,
+      "rule_count": 6,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "other": 4
+      }
+    },
+    "2": {
+      "structural_provision_count": 70,
+      "active_provision_count": 66,
+      "repealed_provision_count": 4,
+      "rule_count": 66,
+      "rule_kind_counts": {
+        "effect": 1,
+        "other": 65
+      }
+    },
+    "3": {
+      "structural_provision_count": 7,
+      "active_provision_count": 7,
+      "repealed_provision_count": 0,
+      "rule_count": 7,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "other": 2,
+        "prohibition": 3
+      }
+    },
+    "4": {
+      "structural_provision_count": 19,
+      "active_provision_count": 19,
+      "repealed_provision_count": 0,
+      "rule_count": 19,
+      "rule_kind_counts": {
+        "effect": 2,
+        "other": 4,
+        "power": 2,
+        "procedure": 2,
+        "prohibition": 7,
+        "right": 2
+      }
+    },
+    "5": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "repealed_provision_count": 0,
+      "rule_count": 2,
+      "rule_kind_counts": {
+        "other": 2
+      }
+    },
+    "6": {
+      "structural_provision_count": 1,
+      "active_provision_count": 1,
+      "repealed_provision_count": 0,
+      "rule_count": 1,
+      "rule_kind_counts": {
+        "other": 1
+      }
+    },
+    "7": {
+      "structural_provision_count": 1,
+      "active_provision_count": 1,
+      "repealed_provision_count": 0,
+      "rule_count": 1,
+      "rule_kind_counts": {
+        "effect": 1
+      }
+    },
+    "8": {
+      "structural_provision_count": 3,
+      "active_provision_count": 3,
+      "repealed_provision_count": 0,
+      "rule_count": 3,
+      "rule_kind_counts": {
+        "procedure": 2,
+        "prohibition": 1
+      }
+    },
+    "9": {
+      "structural_provision_count": 1,
+      "active_provision_count": 1,
+      "repealed_provision_count": 0,
+      "rule_count": 1,
+      "rule_kind_counts": {
+        "procedure": 1
+      }
+    },
+    "10": {
+      "structural_provision_count": 10,
+      "active_provision_count": 10,
+      "repealed_provision_count": 0,
+      "rule_count": 10,
+      "rule_kind_counts": {
+        "duty": 3,
+        "other": 1,
+        "power": 2,
+        "procedure": 2,
+        "prohibition": 2
+      }
+    },
+    "10¹": {
+      "structural_provision_count": 17,
+      "active_provision_count": 17,
+      "repealed_provision_count": 0,
+      "rule_count": 17,
+      "rule_kind_counts": {
+        "duty": 1,
+        "other": 4,
+        "power": 6,
+        "procedure": 6
+      }
+    }
+  },
+  "source": {
+    "source_basis": "user_supplied_export",
+    "source_path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/fz-67-2002.manifest.json",
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "byte_length": 1147641,
+    "html_payload_sha256": "eef2c087b38d34a2c924053ebb91f17d010d88a24145c5881cd1a8376b5197f6",
+    "html_payload_byte_length": 1136953,
+    "reported_source_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all",
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false,
+    "repository_status": "user_supplied_http_copy_archived",
+    "edition_date_reported": "2026-07-26",
+    "latest_amendment_listed": "Федеральный закон от 26.07.2026 № 261-ФЗ",
+    "latest_amendment_publication_url": "https://publication.pravo.gov.ru/document/0001202607260020",
+    "checked_on": "2026-12-12",
+    "official_raw_response_archived": false
+  },
+  "current_text_cross_checks": {
+    "1": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "2": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "3": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "4": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "5": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "6": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "7": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "8": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "9": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "10": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    },
+    "10¹": {
+      "provider": "ConsultantPlus secondary reference",
+      "status": "secondary_edition_level_reference_only",
+      "edition_date_reported": "2026-07-26",
+      "checked_on": "2026-12-12",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_37119/",
+      "note": "Сопоставление на уровне сведений о редакции; постатейное сравнение с raw response официального портала не заявляется."
+    }
+  },
+  "latest_consolidation_context": [
+    "В пользовательском MHTML-экспорте указана редакция Федерального закона № 67-ФЗ от 26.07.2026 и поправка Федерального закона № 261-ФЗ к статьям 35 и 38.",
+    "Вторичные справочные страницы на 12.12.2026 показывают редакцию 26.07.2026; независимая постатейная проверка всего закона по официальному raw response не заявляется.",
+    "Федеральный закон № 261-ФЗ от 26.07.2026 изменяет статьи 35 и 38; статьи 1–10¹ в перечне изменяемых статей не названы."
+  ],
+  "interpretive_notes": {
+    "1": [
+      "Положения о предмете действия и иерархии гарантий не моделируют разрешение коллизий в конкретном деле; фактическое содержание и применимость актов остаются внешними входными данными."
+    ],
+    "2": [
+      "Определения являются словарными нормами; каждая терминологическая единица сохранена отдельно. Четыре определения прямо отменены."
+    ],
+    "3": [
+      "Принципы выборов и референдума, свободы волеизъявления, гласности и невмешательства не сведены к единому бинарному условию."
+    ],
+    "4": [
+      "Активное и пассивное избирательное право, ограничения, исключения и специальные условия для разных уровней выборов представлены в полном тексте частей; Lean не устанавливает судимость, гражданство, место жительства либо другие факты лица."
+    ],
+    "5": [
+      "Равенство избирательных прав сохранено отдельно от статьи 4 о всеобщем праве."
+    ],
+    "6": [
+      "Прямое голосование сохранено как одно ненумерованное положение."
+    ],
+    "7": [
+      "Тайное голосование и запрет контроля за волеизъявлением сохранены как одно ненумерованное положение."
+    ],
+    "8": [
+      "Сроки полномочий органов и депутатов не вычисляются без применимых конституционных и законодательных источников."
+    ],
+    "9": [
+      "Обязательность и периодичность выборов сохранены как отдельная ненумерованная норма."
+    ],
+    "10": [
+      "Сроки назначения выборов различаются по уровням выборов и основаниям; дни и месяцы не переводятся в единую шкалу и не используются для расчёта календарной даты без внешнего контекста."
+    ],
+    "10¹": [
+      "Полномочия по отложению, назначению, непроведению и возобновлению выборов при чрезвычайных обстоятельствах зависят от установленных территориальных и фактических условий; они не выводятся автоматически из текста."
+    ]
+  },
+  "limits": [
+    "Формализация предварительная, текстовая и не является юридическим заключением.",
+    "Источник — пользовательский MHTML-экспорт, предоставленный как выгрузка с pravo.gov.ru и полученный по HTTP без TLS-аутентификации. SHA-256 подтверждает идентичность байтов, но не происхождение от официального сервера.",
+    "Электронный и печатный тексты не сопоставлялись байт-в-байт с аутентифицированным HTTPS-ответом официального портала.",
+    "rule_kind и actor являются предварительными навигационными аннотациями, а не доказанной юридической квалификацией.",
+    "Теоремы ArticleCoverage доказывают структурную полноту и валидность хранения Norm, но не истинность правовой интерпретации.",
+    "Отменённые определения статьи 2 сохраняются в покрытии без активных Norm.",
+    "Календарные сроки, статусы граждан, судимости, режимы, территориальные обстоятельства и компетенция органов не вычисляются без внешних фактов и правовых источников."
+  ],
+  "official_raw_response_archived": false,
+  "coverage_effect": "none; data/coverage.json remains locator_recorded because supplied MHT was retrieved over HTTP without TLS server authentication"
+}

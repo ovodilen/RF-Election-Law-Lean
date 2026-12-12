@@ -40,7 +40,7 @@ class DumaArticles61To70Tests(unittest.TestCase):
         notes=self.data["article_structure_notes"]
         self.assertIn("вложенными",notes["61"])
         self.assertIn("вложенными",notes["64"])
-        self.assertIn("вложенные",notes["68"])
+        self.assertIn("вложенными",notes["68"])
         self.assertIn("вложенными",notes["69"])
 
     def test_source_is_pinned_and_official_response_is_not_claimed(self):

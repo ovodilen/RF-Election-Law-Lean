@@ -37,91 +37,91 @@ def gasArticle2NormP1 : Norm := {
   quote := "1. Для целей настоящего Федерального закона применяются следующие термины и понятия:"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item1 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "1) Государственная автоматизированная система Российской Федерации \"Выборы\" - автоматизированная информационная система, реализующая информационные процессы при подготовке и проведении выборов и референдума;",
   quote := "1) Государственная автоматизированная система Российской Федерации \"Выборы\" - автоматизированная информационная система, реал"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item2 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "2) база данных ГАС \"Выборы\" - объективная форма представления и организации совокупности данных, систематизированных таким образом, чтобы эти данные могли быть найдены и обработаны с использованием комплексов средств автоматизации ГАС \"Выборы\";",
   quote := "2) база данных ГАС \"Выборы\" - объективная форма представления и организации совокупности данных, систематизированных таким об"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item3 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "3) безопасность информации в ГАС \"Выборы\" - состояние защищенности информации в ГАС \"Выборы\" от несанкционированного доступа к данной информации, а также от нарушения функционирования программно-технических средств сбора, обработки, накопления, хранения, поиска и передачи информации в ГАС \"Выборы\" или от вывода указанных средств из строя, обеспеченное совокупностью мер и средств защиты информации;",
   quote := "3) безопасность информации в ГАС \"Выборы\" - состояние защищенности информации в ГАС \"Выборы\" от несанкционированного доступа "
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item4 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "4) информационные процессы в ГАС \"Выборы\" - процессы сбора, обработки, накопления, хранения, поиска и передачи информации с использованием комплексов средств автоматизации ГАС \"Выборы\";",
   quote := "4) информационные процессы в ГАС \"Выборы\" - процессы сбора, обработки, накопления, хранения, поиска и передачи информации с и"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item5 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "5) информационные ресурсы ГАС \"Выборы\" - отдельные документы, отдельные массивы документов, документы и массивы документов, формируемые, хранимые и используемые в ГАС \"Выборы\";",
   quote := "5) информационные ресурсы ГАС \"Выборы\" - отдельные документы, отдельные массивы документов, документы и массивы документов, ф"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item6 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "6) комплексы средств автоматизации ГАС \"Выборы\" (далее - комплексы средств автоматизации) - совокупность взаимосвязанных программно-технических средств, предназначенных для сбора, обработки, накопления, хранения, поиска и передачи информации;",
   quote := "6) комплексы средств автоматизации ГАС \"Выборы\" (далее - комплексы средств автоматизации) - совокупность взаимосвязанных прог"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item7 : Norm := {
   kind := .duty,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "7) персональные данные - сведения, которые содержатся в ГАС \"Выборы\", позволяют идентифицировать личность гражданина и перечень которых устанавливается федеральными законами;",
   quote := "7) персональные данные - сведения, которые содержатся в ГАС \"Выборы\", позволяют идентифицировать личность гражданина и перече"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item8 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "8) системный администратор - специалист, обеспечивающий эксплуатацию комплекса средств автоматизации в соответствующей избирательной комиссии, комиссии референдума;",
   quote := "8) системный администратор - специалист, обеспечивающий эксплуатацию комплекса средств автоматизации в соответствующей избира"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item9 : Norm := {
   kind := .permission,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "9) фрагмент ГАС \"Выборы\" - часть ГАС \"Выборы\", которая функционирует на территории субъекта Российской Федерации , в том числе на федеральной территории, и может быть использована отдельно при подготовке и проведении выборов и референдума соответствующего уровня, а также при решении задач, не связанных с выборами и референдумом; (В редакции Федерального закона от 14.03.2022 № 60-ФЗ)",
   quote := "9) фрагмент ГАС \"Выборы\" - часть ГАС \"Выборы\", которая функционирует на территории субъекта Российской Федерации , в том числ"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item10 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "10) использование ГАС \"Выборы\" - применение ГАС \"Выборы\" при подготовке и проведении выборов и референдума, при осуществлении иных полномочий избирательных комиссий, комиссий референдума по обеспечению избирательных прав и права на участие в референдуме граждан Российской Федерации, при осуществлении деятельности учреждений и организаций, созданных для обеспечения деятельности Центральной избирательной комиссии Российской Федерации, а также при решении задач, не связанных с выборами и референдумом; (В редакции Федерального закона от 23.05.2025 № 115-ФЗ)",
   quote := "10) использование ГАС \"Выборы\" - применение ГАС \"Выборы\" при подготовке и проведении выборов и референдума, при осуществлении"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item11 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "11) эксплуатация ГАС \"Выборы\" - обеспечение устойчивого функционирования ГАС \"Выборы\" при ее использовании;",
   quote := "11) эксплуатация ГАС \"Выборы\" - обеспечение устойчивого функционирования ГАС \"Выборы\" при ее использовании;"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item12 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "12) развитие ГАС \"Выборы\" - целенаправленное улучшение характеристик ГАС \"Выборы\" или расширение ее функций;",
   quote := "12) развитие ГАС \"Выборы\" - целенаправленное улучшение характеристик ГАС \"Выборы\" или расширение ее функций;"
 }
 
-def gasArticle2NormP1 : Norm := {
+def gasArticle2NormP1Item14 : Norm := {
   kind := .other,
   who := "Термины и понятия, применяемые для целей настоящего Федерального закона",
   what := "14) юридическая сила документа - свойство документа в ГАС \"Выборы\", в соответствии с федеральным законодательством позволяющее использовать документ отдельно или в сочетании с другими документами для совершения юридически значимых действий.",
@@ -140,20 +140,20 @@ def gasArticle2Coverage : ArticleCoverage := {
   expectedProvisionIds := ["article-2/paragraph-1", "article-2/paragraph-1/item-1", "article-2/paragraph-1/item-2", "article-2/paragraph-1/item-3", "article-2/paragraph-1/item-4", "article-2/paragraph-1/item-5", "article-2/paragraph-1/item-6", "article-2/paragraph-1/item-7", "article-2/paragraph-1/item-8", "article-2/paragraph-1/item-9", "article-2/paragraph-1/item-10", "article-2/paragraph-1/item-11", "article-2/paragraph-1/item-12", "article-2/paragraph-1/item-13", "article-2/paragraph-1/item-14", "article-2/paragraph-2"],
   provisions := [
     { id := "article-2/paragraph-1", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-1", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-2", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-3", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-4", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-5", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-6", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-7", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-8", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-9", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-10", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-11", status := .active, rules := [gasArticle2NormP1] },
-    { id := "article-2/paragraph-1/item-12", status := .active, rules := [gasArticle2NormP1] },
+    { id := "article-2/paragraph-1/item-1", status := .active, rules := [gasArticle2NormP1Item1] },
+    { id := "article-2/paragraph-1/item-2", status := .active, rules := [gasArticle2NormP1Item2] },
+    { id := "article-2/paragraph-1/item-3", status := .active, rules := [gasArticle2NormP1Item3] },
+    { id := "article-2/paragraph-1/item-4", status := .active, rules := [gasArticle2NormP1Item4] },
+    { id := "article-2/paragraph-1/item-5", status := .active, rules := [gasArticle2NormP1Item5] },
+    { id := "article-2/paragraph-1/item-6", status := .active, rules := [gasArticle2NormP1Item6] },
+    { id := "article-2/paragraph-1/item-7", status := .active, rules := [gasArticle2NormP1Item7] },
+    { id := "article-2/paragraph-1/item-8", status := .active, rules := [gasArticle2NormP1Item8] },
+    { id := "article-2/paragraph-1/item-9", status := .active, rules := [gasArticle2NormP1Item9] },
+    { id := "article-2/paragraph-1/item-10", status := .active, rules := [gasArticle2NormP1Item10] },
+    { id := "article-2/paragraph-1/item-11", status := .active, rules := [gasArticle2NormP1Item11] },
+    { id := "article-2/paragraph-1/item-12", status := .active, rules := [gasArticle2NormP1Item12] },
     { id := "article-2/paragraph-1/item-13", status := .repealed, rules := [] },
-    { id := "article-2/paragraph-1/item-14", status := .active, rules := [gasArticle2NormP1] },
+    { id := "article-2/paragraph-1/item-14", status := .active, rules := [gasArticle2NormP1Item14] },
     { id := "article-2/paragraph-2", status := .active, rules := [gasArticle2NormP2] }
   ]
 }
@@ -188,77 +188,77 @@ def gasArticle4NormBody : Norm := {
   quote := "Использование, эксплуатация и развитие ГАС \"Выборы\" осуществляются на основе следующих принципов:"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem1 : Norm := {
   kind := .other,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "1) соблюдение конституционных прав граждан при автоматизированной обработке информации о них;",
   quote := "1) соблюдение конституционных прав граждан при автоматизированной обработке информации о них;"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem2 : Norm := {
   kind := .other,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "2) обеспечение гласности деятельности избирательных комиссий, комиссий референдума при использовании ГАС \"Выборы\";",
   quote := "2) обеспечение гласности деятельности избирательных комиссий, комиссий референдума при использовании ГАС \"Выборы\";"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem3 : Norm := {
   kind := .other,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "3) оперативное информирование избирателей, участников референдума о ходе и результатах выборов и референдума;",
   quote := "3) оперативное информирование избирателей, участников референдума о ходе и результатах выборов и референдума;"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem4 : Norm := {
   kind := .prohibition,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "4) недопустимость вмешательства в информационные процессы в ГАС \"Выборы\" органов государственной власти, государственных органов, органов публичной власти федеральных территорий, органов местного самоуправления, их должностных лиц, других лиц и организаций, которые в соответствии с федеральными законами не могут вмешиваться в данные процессы; (В редакции Федерального закона от 10.07.2023 № 287-ФЗ)",
   quote := "4) недопустимость вмешательства в информационные процессы в ГАС \"Выборы\" органов государственной власти, государственных орга"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem5 : Norm := {
   kind := .other,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "5) сочетание централизации и децентрализации в управлении процессами использования и эксплуатации ГАС \"Выборы\";",
   quote := "5) сочетание централизации и децентрализации в управлении процессами использования и эксплуатации ГАС \"Выборы\";"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem6 : Norm := {
   kind := .prohibition,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "6) обязательное применение ГАС \"Выборы\" при подготовке и проведении выборов и референдума, недопустимость использования для этих целей вместо ГАС \"Выборы\" других автоматизированных систем и информационных технологий. Дополнительное использование иных государственных информационных систем при подготовке и проведении выборов, референдума, а также для осуществления иных полномочий комиссий по обеспечению избирательных прав и права на участие в референдуме граждан Российской Федерации допускается в случаях, предусмотренных Федеральным законом \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\" ; (В редакции Федерального закона от 14.03.2022 № 60-ФЗ)",
   quote := "6) обязательное применение ГАС \"Выборы\" при подготовке и проведении выборов и референдума, недопустимость использования для э"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem7 : Norm := {
   kind := .other,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "7) обеспечение безопасности информации в ГАС \"Выборы\" в сочетании с открытостью системы и доступностью информации, содержащейся в информационных ресурсах \"ГАС Выборы\", в соответствии с федеральными законами;",
   quote := "7) обеспечение безопасности информации в ГАС \"Выборы\" в сочетании с открытостью системы и доступностью информации, содержащей"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem8 : Norm := {
   kind := .other,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "8) обеспечение достоверности информации, получаемой с использованием ГАС \"Выборы\";",
   quote := "8) обеспечение достоверности информации, получаемой с использованием ГАС \"Выборы\";"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem9 : Norm := {
   kind := .other,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "9) применение лицензионных программных средств общего назначения, сертифицированных специализированных программно-технических средств и средств связи ГАС \"Выборы\";",
   quote := "9) применение лицензионных программных средств общего назначения, сертифицированных специализированных программно-технических"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem10 : Norm := {
   kind := .prohibition,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "10) недопустимость подключения ГАС \"Выборы\" к информационно-телекоммуникационной сети \"Интернет\"; (В редакции Федерального закона от 11.07.2011 № 200-ФЗ)",
   quote := "10) недопустимость подключения ГАС \"Выборы\" к информационно-телекоммуникационной сети \"Интернет\"; (В редакции Федерального за"
 }
 
-def gasArticle4NormBody : Norm := {
+def gasArticle4NormbodyItem11 : Norm := {
   kind := .prohibition,
   who := "Органы и организации, участвующие в использовании, эксплуатации и развитии ГАС «Выборы»",
   what := "11) недопустимость подключения ГАС \"Выборы\" при ее использовании при проведении выборов и референдума к иным информационным системам и сетям связи, не применяемым в ГАС \"Выборы\".",
@@ -270,17 +270,17 @@ def gasArticle4Coverage : ArticleCoverage := {
   expectedProvisionIds := ["article-4/body", "article-4/body/item-1", "article-4/body/item-2", "article-4/body/item-3", "article-4/body/item-4", "article-4/body/item-5", "article-4/body/item-6", "article-4/body/item-7", "article-4/body/item-8", "article-4/body/item-9", "article-4/body/item-10", "article-4/body/item-11"],
   provisions := [
     { id := "article-4/body", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-1", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-2", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-3", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-4", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-5", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-6", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-7", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-8", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-9", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-10", status := .active, rules := [gasArticle4NormBody] },
-    { id := "article-4/body/item-11", status := .active, rules := [gasArticle4NormBody] }
+    { id := "article-4/body/item-1", status := .active, rules := [gasArticle4NormbodyItem1] },
+    { id := "article-4/body/item-2", status := .active, rules := [gasArticle4NormbodyItem2] },
+    { id := "article-4/body/item-3", status := .active, rules := [gasArticle4NormbodyItem3] },
+    { id := "article-4/body/item-4", status := .active, rules := [gasArticle4NormbodyItem4] },
+    { id := "article-4/body/item-5", status := .active, rules := [gasArticle4NormbodyItem5] },
+    { id := "article-4/body/item-6", status := .active, rules := [gasArticle4NormbodyItem6] },
+    { id := "article-4/body/item-7", status := .active, rules := [gasArticle4NormbodyItem7] },
+    { id := "article-4/body/item-8", status := .active, rules := [gasArticle4NormbodyItem8] },
+    { id := "article-4/body/item-9", status := .active, rules := [gasArticle4NormbodyItem9] },
+    { id := "article-4/body/item-10", status := .active, rules := [gasArticle4NormbodyItem10] },
+    { id := "article-4/body/item-11", status := .active, rules := [gasArticle4NormbodyItem11] }
   ]
 }
 
@@ -329,70 +329,70 @@ def gasArticle6NormP2 : Norm := {
   quote := "2. Центральная избирательная комиссия Российской Федерации:"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item1 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "1) устанавливает порядок использования ГАС \"Выборы\" при подготовке и проведении выборов и референдума в части, не урегулированной федеральными законами;",
   quote := "1) устанавливает порядок использования ГАС \"Выборы\" при подготовке и проведении выборов и референдума в части, не урегулирова"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item2 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "2) принимает меры по организации единого порядка использования и эксплуатации ГАС \"Выборы\" избирательными комиссиями, комиссиями референдума, учреждениями и организациями, созданными для обеспечения деятельности Центральной избирательной комиссии Российской Федерации, утверждает регламент перевода ГАС \"Выборы\" в режим подготовки и проведения выборов и референдума; (В редакции Федерального закона от 23.05.2025 № 115-ФЗ)",
   quote := "2) принимает меры по организации единого порядка использования и эксплуатации ГАС \"Выборы\" избирательными комиссиями, комисси"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item3 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "3) устанавливает порядок использования ГАС \"Выборы\" для решения задач, не связанных с выборами и референдумом, в соответствии с федеральными законами;",
   quote := "3) устанавливает порядок использования ГАС \"Выборы\" для решения задач, не связанных с выборами и референдумом, в соответствии"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item4 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "4) устанавливает порядок обеспечения безопасности информации в ГАС \"Выборы\";",
   quote := "4) устанавливает порядок обеспечения безопасности информации в ГАС \"Выборы\";"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item5 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "5) организует и осуществляет контроль за соблюдением единого порядка использования и эксплуатации ГАС \"Выборы\", а также за соблюдением требований безопасности информации в ГАС \"Выборы\";",
   quote := "5) организует и осуществляет контроль за соблюдением единого порядка использования и эксплуатации ГАС \"Выборы\", а также за со"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item6 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "6) определяет основные направления развития ГАС \"Выборы\";",
   quote := "6) определяет основные направления развития ГАС \"Выборы\";"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item7 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "7) утверждает устав Федерального центра информатизации при Центральной избирательной комиссии Российской Федерации; (В редакции Федерального закона от 25.12.2008 № 292-ФЗ)",
   quote := "7) утверждает устав Федерального центра информатизации при Центральной избирательной комиссии Российской Федерации; (В редакц"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item8 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "8) осуществляет иные полномочия, предусмотренные настоящим Федеральным законом, иными федеральными законами; (В редакции Федерального закона от 25.12.2008 № 292-ФЗ)",
   quote := "8) осуществляет иные полномочия, предусмотренные настоящим Федеральным законом, иными федеральными законами; (В редакции Феде"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item9 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "9) осуществляет полномочия главного распорядителя средств федерального бюджета в отношении Федерального центра информатизации при Центральной избирательной комиссии Российской Федерации (далее также - Федеральный центр информатизации); (Дополнение подпунктом - Федеральный закон от 25.12.2008 № 292-ФЗ)",
   quote := "9) осуществляет полномочия главного распорядителя средств федерального бюджета в отношении Федерального центра информатизации"
 }
 
-def gasArticle6NormP2 : Norm := {
+def gasArticle6NormP2Item10 : Norm := {
   kind := .power,
   who := "Центральная избирательная комиссия Российской Федерации",
   what := "10) осуществляет закупки товаров, работ, услуг для обеспечения федеральных нужд в целях использования, эксплуатации и развития ГАС \"Выборы\". (Дополнение подпунктом - Федеральный закон от 29.05.2019 № 104-ФЗ)",
@@ -426,16 +426,16 @@ def gasArticle6Coverage : ArticleCoverage := {
   provisions := [
     { id := "article-6/paragraph-1", status := .active, rules := [gasArticle6NormP1] },
     { id := "article-6/paragraph-2", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-1", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-2", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-3", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-4", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-5", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-6", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-7", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-8", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-9", status := .active, rules := [gasArticle6NormP2] },
-    { id := "article-6/paragraph-2/item-10", status := .active, rules := [gasArticle6NormP2] },
+    { id := "article-6/paragraph-2/item-1", status := .active, rules := [gasArticle6NormP2Item1] },
+    { id := "article-6/paragraph-2/item-2", status := .active, rules := [gasArticle6NormP2Item2] },
+    { id := "article-6/paragraph-2/item-3", status := .active, rules := [gasArticle6NormP2Item3] },
+    { id := "article-6/paragraph-2/item-4", status := .active, rules := [gasArticle6NormP2Item4] },
+    { id := "article-6/paragraph-2/item-5", status := .active, rules := [gasArticle6NormP2Item5] },
+    { id := "article-6/paragraph-2/item-6", status := .active, rules := [gasArticle6NormP2Item6] },
+    { id := "article-6/paragraph-2/item-7", status := .active, rules := [gasArticle6NormP2Item7] },
+    { id := "article-6/paragraph-2/item-8", status := .active, rules := [gasArticle6NormP2Item8] },
+    { id := "article-6/paragraph-2/item-9", status := .active, rules := [gasArticle6NormP2Item9] },
+    { id := "article-6/paragraph-2/item-10", status := .active, rules := [gasArticle6NormP2Item10] },
     { id := "article-6/paragraph-2.1", status := .active, rules := [gasArticle6NormP2_1] },
     { id := "article-6/paragraph-3", status := .active, rules := [gasArticle6NormP3] },
     { id := "article-6/paragraph-4", status := .active, rules := [gasArticle6NormP4] }
@@ -453,35 +453,35 @@ def gasArticle7NormP1 : Norm := {
   quote := "1. Избирательная комиссия субъекта Российской Федерации:"
 }
 
-def gasArticle7NormP1 : Norm := {
+def gasArticle7NormP1Item1 : Norm := {
   kind := .power,
   who := "Избирательные комиссии субъектов РФ, окружные и территориальные избирательные комиссии, комиссии референдума",
   what := "1) обеспечивает использование и эксплуатацию ГАС \"Выборы\" на территории субъекта Российской Федерации, представление в Центральную избирательную комиссию Российской Федерации информации о ходе и результатах выборов и референдумов всех уровней с использованием ГАС \"Выборы\" в установленном порядке;",
   quote := "1) обеспечивает использование и эксплуатацию ГАС \"Выборы\" на территории субъекта Российской Федерации, представление в Центра"
 }
 
-def gasArticle7NormP1 : Norm := {
+def gasArticle7NormP1Item2 : Norm := {
   kind := .power,
   who := "Избирательные комиссии субъектов РФ, окружные и территориальные избирательные комиссии, комиссии референдума",
   what := "2) обеспечивает безопасность информации и осуществляет контроль за соблюдением требований безопасности информации в соответствующих фрагментах ГАС \"Выборы\";",
   quote := "2) обеспечивает безопасность информации и осуществляет контроль за соблюдением требований безопасности информации в соответст"
 }
 
-def gasArticle7NormP1 : Norm := {
+def gasArticle7NormP1Item3 : Norm := {
   kind := .other,
   who := "Избирательные комиссии субъектов РФ, окружные и территориальные избирательные комиссии, комиссии референдума",
   what := "3) содействует реализации программы развития ГАС \"Выборы\";",
   quote := "3) содействует реализации программы развития ГАС \"Выборы\";"
 }
 
-def gasArticle7NormP1 : Norm := {
+def gasArticle7NormP1Item4 : Norm := {
   kind := .power,
   who := "Избирательные комиссии субъектов РФ, окружные и территориальные избирательные комиссии, комиссии референдума",
   what := "4) утверждает положение об информационном центре избирательной комиссии субъекта Российской Федерации;",
   quote := "4) утверждает положение об информационном центре избирательной комиссии субъекта Российской Федерации;"
 }
 
-def gasArticle7NormP1 : Norm := {
+def gasArticle7NormP1Item5 : Norm := {
   kind := .other,
   who := "Избирательные комиссии субъектов РФ, окружные и территориальные избирательные комиссии, комиссии референдума",
   what := "5) в пределах своей компетенции издает соответствующие акты по вопросам использования и эксплуатации ГАС \"Выборы\".",
@@ -495,21 +495,21 @@ def gasArticle7NormP2 : Norm := {
   quote := "2. Окружные , территориальные избирательные комиссии, комиссии референдума: (В редакции Федерального закона от 14.03.2022 № 6"
 }
 
-def gasArticle7NormP2 : Norm := {
+def gasArticle7NormP2Item1 : Norm := {
   kind := .power,
   who := "Избирательные комиссии субъектов РФ, окружные и территориальные избирательные комиссии, комиссии референдума",
   what := "1) обеспечивают использование и эксплуатацию соответствующих комплексов средств автоматизации, предоставление в избирательную комиссию субъекта Российской Федерации, вышестоящую избирательную комиссию, комиссию референдума информации о ходе и результатах выборов и референдума, за исключением информации о ходе и об итогах голосования на выборах в органы публичной власти федеральной территории, референдуме федеральной территории, с использованием ГАС \"Выборы\" в установленном порядке. При проведении выборов в органы публичной власти федеральной территории, референдума федеральной территории территориальная избирательная комиссия федеральной территории обеспечивает предоставление информации о ходе и результатах указанных выборов, референдума в Центральную избирательную комиссию Российской Федерации с использованием ГАС \"Выборы\" в установленном порядке; (В редакции Федерального закона от 14.03.2022 № 60-ФЗ)",
   quote := "1) обеспечивают использование и эксплуатацию соответствующих комплексов средств автоматизации, предоставление в избирательную"
 }
 
-def gasArticle7NormP2 : Norm := {
+def gasArticle7NormP2Item2 : Norm := {
   kind := .other,
   who := "Избирательные комиссии субъектов РФ, окружные и территориальные избирательные комиссии, комиссии референдума",
   what := "2) обеспечивают безопасность информации в соответствующих комплексах средств автоматизации;",
   quote := "2) обеспечивают безопасность информации в соответствующих комплексах средств автоматизации;"
 }
 
-def gasArticle7NormP2 : Norm := {
+def gasArticle7NormP2Item3 : Norm := {
   kind := .other,
   who := "Избирательные комиссии субъектов РФ, окружные и территориальные избирательные комиссии, комиссии референдума",
   what := "3) в пределах своей компетенции издают соответствующие акты по вопросам использования ГАС \"Выборы\".",
@@ -521,15 +521,15 @@ def gasArticle7Coverage : ArticleCoverage := {
   expectedProvisionIds := ["article-7/paragraph-1", "article-7/paragraph-1/item-1", "article-7/paragraph-1/item-2", "article-7/paragraph-1/item-3", "article-7/paragraph-1/item-4", "article-7/paragraph-1/item-5", "article-7/paragraph-2", "article-7/paragraph-2/item-1", "article-7/paragraph-2/item-2", "article-7/paragraph-2/item-3"],
   provisions := [
     { id := "article-7/paragraph-1", status := .active, rules := [gasArticle7NormP1] },
-    { id := "article-7/paragraph-1/item-1", status := .active, rules := [gasArticle7NormP1] },
-    { id := "article-7/paragraph-1/item-2", status := .active, rules := [gasArticle7NormP1] },
-    { id := "article-7/paragraph-1/item-3", status := .active, rules := [gasArticle7NormP1] },
-    { id := "article-7/paragraph-1/item-4", status := .active, rules := [gasArticle7NormP1] },
-    { id := "article-7/paragraph-1/item-5", status := .active, rules := [gasArticle7NormP1] },
+    { id := "article-7/paragraph-1/item-1", status := .active, rules := [gasArticle7NormP1Item1] },
+    { id := "article-7/paragraph-1/item-2", status := .active, rules := [gasArticle7NormP1Item2] },
+    { id := "article-7/paragraph-1/item-3", status := .active, rules := [gasArticle7NormP1Item3] },
+    { id := "article-7/paragraph-1/item-4", status := .active, rules := [gasArticle7NormP1Item4] },
+    { id := "article-7/paragraph-1/item-5", status := .active, rules := [gasArticle7NormP1Item5] },
     { id := "article-7/paragraph-2", status := .active, rules := [gasArticle7NormP2] },
-    { id := "article-7/paragraph-2/item-1", status := .active, rules := [gasArticle7NormP2] },
-    { id := "article-7/paragraph-2/item-2", status := .active, rules := [gasArticle7NormP2] },
-    { id := "article-7/paragraph-2/item-3", status := .active, rules := [gasArticle7NormP2] }
+    { id := "article-7/paragraph-2/item-1", status := .active, rules := [gasArticle7NormP2Item1] },
+    { id := "article-7/paragraph-2/item-2", status := .active, rules := [gasArticle7NormP2Item2] },
+    { id := "article-7/paragraph-2/item-3", status := .active, rules := [gasArticle7NormP2Item3] }
   ]
 }
 
@@ -551,28 +551,28 @@ def gasArticle8NormP2 : Norm := {
   quote := "2. В состав ГАС \"Выборы\" входят:"
 }
 
-def gasArticle8NormP2 : Norm := {
+def gasArticle8NormP2Item1 : Norm := {
   kind := .other,
   who := "ГАС «Выборы» и входящие в её структуру комплексы средств автоматизации",
   what := "1) комплекс средств автоматизации Центральной избирательной комиссии Российской Федерации;",
   quote := "1) комплекс средств автоматизации Центральной избирательной комиссии Российской Федерации;"
 }
 
-def gasArticle8NormP2 : Norm := {
+def gasArticle8NormP2Item2 : Norm := {
   kind := .other,
   who := "ГАС «Выборы» и входящие в её структуру комплексы средств автоматизации",
   what := "2) комплексы средств автоматизации избирательных комиссий субъектов Российской Федерации;",
   quote := "2) комплексы средств автоматизации избирательных комиссий субъектов Российской Федерации;"
 }
 
-def gasArticle8NormP2 : Norm := {
+def gasArticle8NormP2Item2_1 : Norm := {
   kind := .other,
   who := "ГАС «Выборы» и входящие в её структуру комплексы средств автоматизации",
   what := "2 1 ) комплекс средств автоматизации территориальной избирательной комиссии федеральной территории; (Дополнение подпунктом - Федеральный закон от 14.03.2022 № 60-ФЗ)",
   quote := "2 1 ) комплекс средств автоматизации территориальной избирательной комиссии федеральной территории; (Дополнение подпунктом - "
 }
 
-def gasArticle8NormP2 : Norm := {
+def gasArticle8NormP2Item3 : Norm := {
   kind := .other,
   who := "ГАС «Выборы» и входящие в её структуру комплексы средств автоматизации",
   what := "3) комплексы средств автоматизации территориальных, окружных избирательных комиссий. (В редакции Федерального закона от 14.03.2022 № 60-ФЗ)",
@@ -592,10 +592,10 @@ def gasArticle8Coverage : ArticleCoverage := {
   provisions := [
     { id := "article-8/paragraph-1", status := .active, rules := [gasArticle8NormP1] },
     { id := "article-8/paragraph-2", status := .active, rules := [gasArticle8NormP2] },
-    { id := "article-8/paragraph-2/item-1", status := .active, rules := [gasArticle8NormP2] },
-    { id := "article-8/paragraph-2/item-2", status := .active, rules := [gasArticle8NormP2] },
-    { id := "article-8/paragraph-2/item-2.1", status := .active, rules := [gasArticle8NormP2] },
-    { id := "article-8/paragraph-2/item-3", status := .active, rules := [gasArticle8NormP2] },
+    { id := "article-8/paragraph-2/item-1", status := .active, rules := [gasArticle8NormP2Item1] },
+    { id := "article-8/paragraph-2/item-2", status := .active, rules := [gasArticle8NormP2Item2] },
+    { id := "article-8/paragraph-2/item-2.1", status := .active, rules := [gasArticle8NormP2Item2_1] },
+    { id := "article-8/paragraph-2/item-3", status := .active, rules := [gasArticle8NormP2Item3] },
     { id := "article-8/paragraph-3", status := .active, rules := [gasArticle8NormP3] }
   ]
 }
@@ -618,56 +618,56 @@ def gasArticle9NormP2 : Norm := {
   quote := "2. Федеральный центр информатизации:"
 }
 
-def gasArticle9NormP2 : Norm := {
+def gasArticle9NormP2Item1 : Norm := {
   kind := .power,
   who := "Федеральный центр информатизации при Центральной избирательной комиссии Российской Федерации",
   what := "1) осуществляет организационное, техническое, информационное, методическое и иное обеспечение ГАС \"Выборы\";",
   quote := "1) осуществляет организационное, техническое, информационное, методическое и иное обеспечение ГАС \"Выборы\";"
 }
 
-def gasArticle9NormP2 : Norm := {
+def gasArticle9NormP2Item2 : Norm := {
   kind := .power,
   who := "Федеральный центр информатизации при Центральной избирательной комиссии Российской Федерации",
   what := "2) осуществляет организационно-методическое руководство деятельностью информационных центров избирательных комиссий субъектов Российской Федерации и системных администраторов;",
   quote := "2) осуществляет организационно-методическое руководство деятельностью информационных центров избирательных комиссий субъектов"
 }
 
-def gasArticle9NormP2 : Norm := {
+def gasArticle9NormP2Item3 : Norm := {
   kind := .power,
   who := "Федеральный центр информатизации при Центральной избирательной комиссии Российской Федерации",
   what := "3) обеспечивает взаимодействие ГАС \"Выборы\" с информационными системами органов публичной власти , другими информационными системами; (В редакции Федерального закона от 14.03.2022 № 60-ФЗ)",
   quote := "3) обеспечивает взаимодействие ГАС \"Выборы\" с информационными системами органов публичной власти , другими информационными си"
 }
 
-def gasArticle9NormP2 : Norm := {
+def gasArticle9NormP2Item4 : Norm := {
   kind := .power,
   who := "Федеральный центр информатизации при Центральной избирательной комиссии Российской Федерации",
   what := "4) осуществляет функции владения, пользования и распоряжения имуществом, входящим в состав комплекса ГАС \"Выборы\", согласно целям своей деятельности и назначению имущества в соответствии с федеральным законодательством и уставом Федерального центра информатизации при Центральной избирательной комиссии Российской Федерации; (В редакции Федерального закона от 25.12.2008 № 292-ФЗ)",
   quote := "4) осуществляет функции владения, пользования и распоряжения имуществом, входящим в состав комплекса ГАС \"Выборы\", согласно ц"
 }
 
-def gasArticle9NormP2 : Norm := {
+def gasArticle9NormP2Item5 : Norm := {
   kind := .power,
   who := "Федеральный центр информатизации при Центральной избирательной комиссии Российской Федерации",
   what := "5) обеспечивает безопасность информации в ГАС \"Выборы\";",
   quote := "5) обеспечивает безопасность информации в ГАС \"Выборы\";"
 }
 
-def gasArticle9NormP2 : Norm := {
+def gasArticle9NormP2Item6 : Norm := {
   kind := .other,
   who := "Федеральный центр информатизации при Центральной избирательной комиссии Российской Федерации",
   what := "6) в пределах своей компетенции издает документы организационного, нормативно-технического и методического характера, заключает договоры и соглашения в установленном порядке;",
   quote := "6) в пределах своей компетенции издает документы организационного, нормативно-технического и методического характера, заключа"
 }
 
-def gasArticle9NormP2 : Norm := {
+def gasArticle9NormP2Item6_1 : Norm := {
   kind := .power,
   who := "Федеральный центр информатизации при Центральной избирательной комиссии Российской Федерации",
   what := "6 1 ) осуществляет закупки товаров, работ, услуг для обеспечения федеральных нужд в целях использования, эксплуатации и развития ГАС \"Выборы\"; (Дополнение подпунктом - Федеральный закон от 25.12.2008 № 292-ФЗ) (В редакции федерального закона от 28.12.2013 № 396-ФЗ)",
   quote := "6 1 ) осуществляет закупки товаров, работ, услуг для обеспечения федеральных нужд в целях использования, эксплуатации и разви"
 }
 
-def gasArticle9NormP2 : Norm := {
+def gasArticle9NormP2Item7 : Norm := {
   kind := .power,
   who := "Федеральный центр информатизации при Центральной избирательной комиссии Российской Федерации",
   what := "7) осуществляет иные полномочия в соответствии с уставом Федерального центра информатизации при Центральной избирательной комиссии Российской Федерации. (В редакции Федерального закона от 25.12.2008 № 292-ФЗ)",
@@ -687,14 +687,14 @@ def gasArticle9Coverage : ArticleCoverage := {
   provisions := [
     { id := "article-9/paragraph-1", status := .active, rules := [gasArticle9NormP1] },
     { id := "article-9/paragraph-2", status := .active, rules := [gasArticle9NormP2] },
-    { id := "article-9/paragraph-2/item-1", status := .active, rules := [gasArticle9NormP2] },
-    { id := "article-9/paragraph-2/item-2", status := .active, rules := [gasArticle9NormP2] },
-    { id := "article-9/paragraph-2/item-3", status := .active, rules := [gasArticle9NormP2] },
-    { id := "article-9/paragraph-2/item-4", status := .active, rules := [gasArticle9NormP2] },
-    { id := "article-9/paragraph-2/item-5", status := .active, rules := [gasArticle9NormP2] },
-    { id := "article-9/paragraph-2/item-6", status := .active, rules := [gasArticle9NormP2] },
-    { id := "article-9/paragraph-2/item-6.1", status := .active, rules := [gasArticle9NormP2] },
-    { id := "article-9/paragraph-2/item-7", status := .active, rules := [gasArticle9NormP2] },
+    { id := "article-9/paragraph-2/item-1", status := .active, rules := [gasArticle9NormP2Item1] },
+    { id := "article-9/paragraph-2/item-2", status := .active, rules := [gasArticle9NormP2Item2] },
+    { id := "article-9/paragraph-2/item-3", status := .active, rules := [gasArticle9NormP2Item3] },
+    { id := "article-9/paragraph-2/item-4", status := .active, rules := [gasArticle9NormP2Item4] },
+    { id := "article-9/paragraph-2/item-5", status := .active, rules := [gasArticle9NormP2Item5] },
+    { id := "article-9/paragraph-2/item-6", status := .active, rules := [gasArticle9NormP2Item6] },
+    { id := "article-9/paragraph-2/item-6.1", status := .active, rules := [gasArticle9NormP2Item6_1] },
+    { id := "article-9/paragraph-2/item-7", status := .active, rules := [gasArticle9NormP2Item7] },
     { id := "article-9/paragraph-3", status := .active, rules := [gasArticle9NormP3] }
   ]
 }
@@ -710,21 +710,21 @@ def gasArticle10NormP1 : Norm := {
   quote := "1. Информационный центр избирательной комиссии субъекта Российской Федерации является структурным подразделением аппарата это"
 }
 
-def gasArticle10NormP1 : Norm := {
+def gasArticle10NormP1Item1 : Norm := {
   kind := .other,
   who := "Информационный центр избирательной комиссии субъекта Российской Федерации",
   what := "1) технического и информационного обеспечения деятельности избирательных комиссий, комиссий референдума, действующих на территории субъекта Российской Федерации;",
   quote := "1) технического и информационного обеспечения деятельности избирательных комиссий, комиссий референдума, действующих на терри"
 }
 
-def gasArticle10NormP1 : Norm := {
+def gasArticle10NormP1Item2 : Norm := {
   kind := .other,
   who := "Информационный центр избирательной комиссии субъекта Российской Федерации",
   what := "2) автоматизации информационных процессов в ГАС \"Выборы\", реализуемых в ходе подготовки и проведения выборов и референдума на территории субъекта Российской Федерации;",
   quote := "2) автоматизации информационных процессов в ГАС \"Выборы\", реализуемых в ходе подготовки и проведения выборов и референдума на"
 }
 
-def gasArticle10NormP1 : Norm := {
+def gasArticle10NormP1Item3 : Norm := {
   kind := .other,
   who := "Информационный центр избирательной комиссии субъекта Российской Федерации",
   what := "3) решения задач, не связанных с выборами и референдумом, в установленном порядке.",
@@ -743,9 +743,9 @@ def gasArticle10Coverage : ArticleCoverage := {
   expectedProvisionIds := ["article-10/paragraph-1", "article-10/paragraph-1/item-1", "article-10/paragraph-1/item-2", "article-10/paragraph-1/item-3", "article-10/paragraph-2"],
   provisions := [
     { id := "article-10/paragraph-1", status := .active, rules := [gasArticle10NormP1] },
-    { id := "article-10/paragraph-1/item-1", status := .active, rules := [gasArticle10NormP1] },
-    { id := "article-10/paragraph-1/item-2", status := .active, rules := [gasArticle10NormP1] },
-    { id := "article-10/paragraph-1/item-3", status := .active, rules := [gasArticle10NormP1] },
+    { id := "article-10/paragraph-1/item-1", status := .active, rules := [gasArticle10NormP1Item1] },
+    { id := "article-10/paragraph-1/item-2", status := .active, rules := [gasArticle10NormP1Item2] },
+    { id := "article-10/paragraph-1/item-3", status := .active, rules := [gasArticle10NormP1Item3] },
     { id := "article-10/paragraph-2", status := .active, rules := [gasArticle10NormP2] }
   ]
 }

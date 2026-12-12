@@ -61,12 +61,12 @@ PROOFS = {
   "def dumaArticle56EmergencyWithdrawalLeadDays : Nat := 1",
   "def dumaArticle56CommissionRemovalPeriodDays : Nat := 3",
   "def dumaArticle56PostponementMaximumMonths : Nat := 3",
-  "def dumaArticle56ForcedFederalListWithdrawalPercent : Nat := 25",
-  "theorem duma_article56_withdrawal_thresholds : (dumaArticle56FederalListCandidateWithdrawalLeadDays, dumaArticle56DistrictCandidateWithdrawalLeadDays, dumaArticle56EmergencyWithdrawalLeadDays, dumaArticle56CommissionRemovalPeriodDays, dumaArticle56PostponementMaximumMonths, dumaArticle56ForcedFederalListWithdrawalPercent) = (15, 5, 1, 3, 3, 25) := by decide",
+  "def dumaArticle56ForcedFederalListWithdrawalThresholdPercent : Nat := 25",
+  "theorem duma_article56_withdrawal_thresholds : (dumaArticle56FederalListCandidateWithdrawalLeadDays, dumaArticle56DistrictCandidateWithdrawalLeadDays, dumaArticle56EmergencyWithdrawalLeadDays, dumaArticle56CommissionRemovalPeriodDays, dumaArticle56PostponementMaximumMonths, dumaArticle56ForcedFederalListWithdrawalThresholdPercent) = (15, 5, 1, 3, 3, 25) := by decide",
  ],
  "58":[
-  "def dumaArticle58MediaWorkerProtectionMonths : Nat := 12",
-  "theorem duma_article58_media_worker_protection : dumaArticle58MediaWorkerProtectionMonths = 12 := by decide",
+  "def dumaArticle58MediaWorkerProtectionYears : Nat := 1",
+  "theorem duma_article58_media_worker_protection : dumaArticle58MediaWorkerProtectionYears = 1 := by decide",
  ],
  "59":[
   "def dumaArticle59NationalBroadcasterFreeTimeMinutesWeekly : Nat := 15",

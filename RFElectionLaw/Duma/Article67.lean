@@ -77,9 +77,9 @@ def dumaArticle67NormP9 : Norm := {
   quote := "9. Обеспечение безопасности при проведении агитационных публичных мероприятий осуществляется в соответствии с законодательств"
 }
 
-def dumaArticle67PublicEventVenueOwnershipThresholdPercent : Nat := 30
+def dumaArticle67PublicAuthorityShareInVenueOwnerThresholdPercent : Nat := 30
 def dumaArticle67MilitaryUnitMeetingNoticeLeadDays : Nat := 3
-theorem duma_article67_public_event_thresholds : (dumaArticle67PublicEventVenueOwnershipThresholdPercent, dumaArticle67MilitaryUnitMeetingNoticeLeadDays) = (30, 3) := by decide
+theorem duma_article67_public_event_thresholds : (dumaArticle67PublicAuthorityShareInVenueOwnerThresholdPercent, dumaArticle67MilitaryUnitMeetingNoticeLeadDays) = (30, 3) := by decide
 
 def dumaArticle67Coverage : ArticleCoverage := {
   articleNumber := 67,

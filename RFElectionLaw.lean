@@ -90,3 +90,4 @@ import RFElectionLaw.Article83
 import RFElectionLaw.Article84
 import RFElectionLaw.Article85
 import RFElectionLaw.Duma
+import RFElectionLaw.PresidentialElection.Articles1_10

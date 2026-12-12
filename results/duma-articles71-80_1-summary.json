@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Articles 71–80.1",
+  "article_count": 11,
+  "structural_provision_count": 112,
+  "active_provision_count": 111,
+  "rule_count": 111,
+  "provisional_rule_count": 111,
+  "repealed_provision_count": 1,
+  "articles": {
+    "71": {
+      "structural_provision_count": 20,
+      "active_provision_count": 20,
+      "rule_count": 20,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 5,
+        "prohibition": 9,
+        "right": 5
+      }
+    },
+    "72": {
+      "structural_provision_count": 12,
+      "active_provision_count": 12,
+      "rule_count": 12,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 4,
+        "effect": 1,
+        "procedure": 3,
+        "right": 4
+      }
+    },
+    "73": {
+      "structural_provision_count": 8,
+      "active_provision_count": 8,
+      "rule_count": 8,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 1,
+        "prohibition": 1,
+        "right": 3
+      }
+    },
+    "74": {
+      "structural_provision_count": 12,
+      "active_provision_count": 12,
+      "rule_count": 12,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 8,
+        "effect": 3,
+        "procedure": 1
+      }
+    },
+    "75": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "rule_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "prohibition": 1
+      }
+    },
+    "76": {
+      "structural_provision_count": 9,
+      "active_provision_count": 9,
+      "rule_count": 9,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 4,
+        "procedure": 2
+      }
+    },
+    "77": {
+      "structural_provision_count": 1,
+      "active_provision_count": 1,
+      "rule_count": 1,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "procedure": 1
+      }
+    },
+    "78": {
+      "structural_provision_count": 17,
+      "active_provision_count": 17,
+      "rule_count": 17,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 8,
+        "effect": 9
+      }
+    },
+    "79": {
+      "structural_provision_count": 24,
+      "active_provision_count": 24,
+      "rule_count": 24,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 5,
+        "effect": 7,
+        "procedure": 5,
+        "prohibition": 1,
+        "right": 6
+      }
+    },
+    "80": {
+      "structural_provision_count": 1,
+      "active_provision_count": 0,
+      "rule_count": 0,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {}
+    },
+    "80.1": {
+      "structural_provision_count": 6,
+      "active_provision_count": 6,
+      "rule_count": 6,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 2,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 2
+      }
+    }
+  },
+  "source": {
+    "source_path": "sources/federal/2014-20-FZ/text.md",
+    "upstream_repository": "lexifina/russia-law",
+    "upstream_source_commit_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+    "upstream_path": "федеральные-законы/2014/20-ФЗ/text.md",
+    "upstream_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+    "upstream_file_url": "https://github.com/lexifina/russia-law/blob/9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194/федеральные-законы/2014/20-ФЗ/text.md",
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102171479",
+    "edition_as_of": "2026-05-02",
+    "checked_on": "2026-12-12",
+    "official_raw_response_archived": false
+  },
+  "current_text_cross_checks": {
+    "71": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/4407f733e5cc4f6fc4c1e560c794be201378e0d4/",
+      "transitional_applicability": "Особенность применения статьи связана с № 267-ФЗ. Фактическая допустимость конкретного пожертвования остаётся внешним фактом."
+    },
+    "72": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/ec9f4b5acf63db5bc1d60d32c6948e169a48dc30/",
+      "transitional_applicability": "Отмечены изменения № 267-ФЗ, № 115-ФЗ и № 130-ФЗ. Изменения № 130-ФЗ привязаны к выборам и референдумам, назначенным после 02.05.2026; отложенные положения о дистанционном открытии счёта требуют отдельной проверки."
+    },
+    "73": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/2a16f1779b1ca50c0fe76377126eb924f9e36eea/",
+      "transitional_applicability": "Правило № 91-ФЗ привязано к выборам, назначенным после 20.04.2021; срок перевода учитывает редакцию № 115-ФЗ."
+    },
+    "74": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/3480b95e0c83a79a1fd80fb429a1629e4bc562e2/",
+      "transitional_applicability": "Изменения № 130-ФЗ применяются к отношениям по выборам и референдумам, назначенным после 02.05.2026; даты официального опубликования остаются входными данными."
+    },
+    "75": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/be0be41cead39fa1f712b3d6ac1fca134de20f36/",
+      "transitional_applicability": "Шестидесятидневный срок части 2 отсчитывается от дня голосования; модель не определяет календарные исключения."
+    },
+    "76": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/8aedb65c8bd579903f3dd260a7de67f3788661f2/",
+      "transitional_applicability": "Вставные части 3.1 и 4.1 сохранены отдельно; сроки отчётности привязаны к разным событиям."
+    },
+    "77": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Ненумерованный текст представлен одним узлом article-77/body; полномочия контрольной службы отосланы к статье 60 67-ФЗ и здесь не дублируются."
+    },
+    "78": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/b4ff16d5154b374220d8d07f9fe78402d62d18f2/",
+      "transitional_applicability": "Переходное правило № 184-ФЗ учитывается отдельно. Вложенный пункт 3) части 3 утративший силу не отменяет всю часть 3."
+    },
+    "79": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/85e1121f1e87197143214c71914d6b8324a7614c/",
+      "transitional_applicability": "Переходные условия № 184-ФЗ, № 99-ФЗ и № 130-ФЗ не сводятся к единой дате редакции; этапы печати остаются вложенными в часть 11."
+    },
+    "80": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Статья утратила силу на основании Федерального закона от 04.06.2018 № 150-ФЗ; исторический узел не получает активной нормы."
+    },
+    "80.1": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/b17877327d3405b2c1f54316230612b1b8526615/",
+      "transitional_applicability": "Статья введена № 267-ФЗ; часть 4.1 добавлена № 60-ФЗ от 14.03.2022. Решение о многодневном голосовании и его применимость остаются входными фактами."
+    }
+  },
+  "latest_consolidation_context": [
+    "Закреплённая upstream-копия указывает редакцию от 02.05.2026 и последний включённый закон об изменении — Федеральный закон от 02.05.2026 № 130-ФЗ.",
+    "Переходное правило № 130-ФЗ привязывает применение перечисленных изменений к выборам и референдумам, назначенным после 02.05.2026; дата редакции источника не заменяет проверку даты назначения конкретных выборов.",
+    "Для статьи 72 отдельно учитываются переходные условия редакций № 115-ФЗ о дистанционном открытии, ведении и закрытии специальных избирательных счетов."
+  ],
+  "interpretive_notes": {
+    "71": [
+      "Размеры фондов, проценты и целевое назначение представлены как цитируемые ограничения; наличие конкретного источника средств и законность платежа — внешние факты."
+    ],
+    "72": [
+      "Статус представителя, заверение списка, открытие счёта и применимость дистанционной процедуры — входные юридические факты."
+    ],
+    "73": [
+      "Статус жертвователя, полнота данных, факт и дата поступления и возврат пожертвования — внешние факты."
+    ],
+    "74": [
+      "Дата опубликования результатов, наличие фонда и фактическое представление отчёта являются входными фактами."
+    ],
+    "75": [
+      "Наличие остатка, совершение возврата и календарная дата отсчёта — внешние факты."
+    ],
+    "76": [
+      "Факт выделения средств, вид комиссии, дата события-основания и фактическое расходование — входные факты."
+    ],
+    "77": [
+      "Статья отсылает к статье 60 67-ФЗ; эта формализация не дублирует и не расширяет её нормы."
+    ],
+    "78": [
+      "Фактическая доступность помещения, оборудование, содержание стендов и соблюдение требований требуют внешней проверки."
+    ],
+    "79": [
+      "Число избирателей, регистрация кандидатов, выбранная технология голосования и решения комиссий — входные факты."
+    ],
+    "80": [
+      "Историческое покрытие отменённой статьи; действующее правило отсутствует."
+    ],
+    "80.1": [
+      "Решение ЦИК, фактическое проведение многодневного голосования и переходная применимость — входные факты."
+    ]
+  },
+  "limits": [
+    "Формализация предварительная и текстовая; она не является юридическим заключением и не устанавливает фактические обстоятельства.",
+    "Классификация rule_kind и actor — навигационные подсказки, а не доказанная юридическая квалификация.",
+    "Условия, исключения и сроки сохраняются в what и quote; автоматическая семантическая декомпозиция свободного текста не заявляется.",
+    "Теоремы ArticleCoverage проверяют структурную полноту и валидность хранения Norm, но не доказывают истинность правовой интерпретации.",
+    "Основной исходник — закреплённая upstream Git-копия. Raw response официального портала не архивирован; ConsultantPlus — только вторичная сверка."
+  ],
+  "official_raw_response_archived": false,
+  "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed"
+}

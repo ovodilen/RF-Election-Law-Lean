@@ -48,7 +48,7 @@ class DumaArticles21To30Tests(unittest.TestCase):
 
     def test_editorial_and_source_notes_are_separate(self):
         self.assertIn("Особенности применения статьи 23", self.data["article_editorial_notes"]["23"])
-        self.assertIn("02.05.2026", self.data["latest_consolidation_context"]["federal_law_130_fz"]["published_on"])
+        self.assertEqual("2026-05-02", self.data["latest_consolidation_context"]["federal_law_130_fz"]["published_on"])
         self.assertFalse(self.data["latest_consolidation_context"]["federal_law_130_fz"]["affects_this_batch"])
         self.assertFalse(self.data["latest_consolidation_context"]["federal_law_546_fz_2025"]["affects_text_of_this_batch"])
 

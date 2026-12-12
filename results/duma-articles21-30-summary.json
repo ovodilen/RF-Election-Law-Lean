@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Articles 21–30",
+  "article_count": 10,
+  "structural_provision_count": 83,
+  "active_provision_count": 82,
+  "rule_count": 82,
+  "provisional_rule_count": 82,
+  "repealed_provision_count": 1,
+  "article_summaries": {
+    "21": {
+      "structural_provision_count": 8,
+      "active_provision_count": 8,
+      "rule_count": 8,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "delegation": 1,
+        "duty": 2,
+        "effect": 1,
+        "power": 1,
+        "procedure": 3
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "22": {
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "rule_count": 5,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 2,
+        "power": 2,
+        "procedure": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "23": {
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "rule_count": 5,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "permission": 1,
+        "procedure": 4
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "24": {
+      "structural_provision_count": 1,
+      "active_provision_count": 1,
+      "rule_count": 1,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "procedure": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "25": {
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "rule_count": 5,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "power": 1,
+        "procedure": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "26": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "rule_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 1,
+        "permission": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "27": {
+      "structural_provision_count": 32,
+      "active_provision_count": 31,
+      "rule_count": 31,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "power": 30,
+        "procedure": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "28": {
+      "structural_provision_count": 21,
+      "active_provision_count": 21,
+      "rule_count": 21,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "power": 20,
+        "procedure": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "29": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "rule_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 1,
+        "power": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "30": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "rule_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 1,
+        "power": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    }
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "latest_consolidation_context": {
+    "federal_law_130_fz": {
+      "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
+      "publication_number": "0001202605020015",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/0001202605020015",
+      "published_on": "2026-05-02",
+      "commencement": "2026-05-02",
+      "transitional_reference": "Article 6(2)",
+      "amended_20_fz_articles": [
+        "16",
+        "37",
+        "41",
+        "42",
+        "62",
+        "64",
+        "68",
+        "72",
+        "74",
+        "79",
+        "84",
+        "86",
+        "87",
+        "88"
+      ],
+      "affects_this_batch": false,
+      "affected_batch_articles": [],
+      "note": "Перечень статей 20-ФЗ, для которых закон № 130-ФЗ установил специальную применимость к выборам и референдумам, назначенным после 02.05.2026, не включает статьи 21–30."
+    },
+    "federal_law_546_fz_2025": {
+      "citation": "Федеральный закон от 29.12.2025 № 546-ФЗ",
+      "affected_act": "Федеральный закон от 12.06.2002 № 67-ФЗ",
+      "affected_provision": "подпункт 57 статьи 2 (определение «род занятий»)",
+      "official_reference": "https://www.consultant.ru/document/cons_doc_LAW_159349/6e24082b0e98e57a0d005f9c20016b1393e16380/",
+      "affects_text_of_this_batch": false,
+      "note": "Закон № 546-ФЗ изменяет статью 2 закона № 67-ФЗ, а не текст статей 21–30 закона № 20-ФЗ."
+    }
+  },
+  "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed"
+}

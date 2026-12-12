@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 27",
+  "article_title": "Полномочия Центральной избирательной комиссии Российской Федерации",
+  "structural_provision_count": 32,
+  "active_provision_count": 31,
+  "rule_count": 31,
+  "provisional_rule_count": 31,
+  "repealed_provision_count": 1,
+  "rule_kind_counts": {
+    "power": 30,
+    "procedure": 1
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_159349/14be04e86883dfc4b16d144fdd1f22e0e0d1edc8/",
+    "edition_date_reported": "2026-05-02",
+    "checked_on": "2026-12-12",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "editorial_notes": [],
+  "article_revision_note": null,
+  "nested_repealed_items": []
+}

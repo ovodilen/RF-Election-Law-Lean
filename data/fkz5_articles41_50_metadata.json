@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "act_id": "fkz-5-2004-referendum",
+  "batch": "articles-41-50",
+  "scope": "Federal Constitutional Law No. 5-FKZ of 28.06.2004, Articles 41–50",
+  "source": {
+    "source_basis": "user_supplied_mhtml_export",
+    "source_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.manifest.json",
+    "sha256": "0b934387caf7fab0a8a77d43ed654340d76c3d09b0d7b8267ae685fb841eb87f",
+    "byte_length": 423034,
+    "html_payload_sha256": "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929802a9b24c71b59b",
+    "html_payload_byte_length": 421974,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown",
+    "server_authenticated_by_tls": null,
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594",
+    "official_raw_response_archived": false,
+    "edition_date_reported": "2021-12-30",
+    "latest_amending_act_listed": "Federal Constitutional Law of 30.12.2021 No. 4-FKZ",
+    "checked_on": "2026-12-12"
+  },
+  "article_titles": {
+    "41": "Порядок доведения до участников референдума сведений об образовании участков референдума",
+    "42": "Порядок составления списков участников референдума",
+    "43": "Порядок включения в список участников референдума и исключения из списка участников референдума граждан Российской Федерации",
+    "44": "Ознакомление участников референдума со списками участников референдума",
+    "45": "Финансовое обеспечение подготовки и проведения референдума",
+    "46": "Финансовое обеспечение комиссий референдума",
+    "47": "Контрольно-ревизионные службы",
+    "48": "Фонды референдума",
+    "49": "Уполномоченные представители по финансовым вопросам",
+    "50": "Специальный счет фонда референдума"
+  },
+  "expected_article_counts": {
+    "41": 4,
+    "42": 17,
+    "43": 13,
+    "44": 5,
+    "45": 8,
+    "46": 14,
+    "47": 13,
+    "48": 42,
+    "49": 6,
+    "50": 8
+  },
+  "current_text_cross_checks": {
+    "41": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/1a47d733f600263c51ea0c1764f485cd65a90f08/"
+    },
+    "42": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/2bdd14802c248d3d4ad8aeb249639d01c4c981a3/"
+    },
+    "43": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/3c3494639292f91060dc9d7109a5a45be510dfa8/"
+    },
+    "44": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/1eb5ad2126407cd1f5648bd76b13e3244c01df5c/"
+    },
+    "45": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/c76609509f053e43a2d703b6a14f9ceeb338f647/"
+    },
+    "46": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/1a3202bd84c8dd06d4a9b4383d32dcb469439cdd/"
+    },
+    "47": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/adf4e4bcebc71c0fe8d7cd6a263bff15d43beb24/"
+    },
+    "48": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/33e298990510bc66039ad90561a06787a2cf0557/"
+    },
+    "49": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/d593b3cb4cafe96592cc0b2485c9e16eaa86eb00/"
+    },
+    "50": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/35729dc87a1ee1ef818834b9261538b3c3350330/"
+    }
+  },
+  "actors": {
+    "41": "Главы муниципальных образований; участковые комиссии референдума; избирательные комиссии субъектов Российской Федерации",
+    "42": "Территориальные и участковые комиссии референдума; Центральная избирательная комиссия Российской Федерации; органы и должностные лица, представляющие сведения об участниках референдума",
+    "43": "Граждане Российской Федерации; участковые и территориальные комиссии референдума; органы регистрационного учета",
+    "44": "Участники референдума; участковые комиссии референдума; вышестоящие комиссии референдума; суды",
+    "45": "Федеральный бюджет; Центральная избирательная комиссия Российской Федерации; комиссии референдума",
+    "46": "Комиссии референдума; Центральная избирательная комиссия Российской Федерации; члены комиссий референдума",
+    "47": "Контрольно-ревизионные службы; комиссии референдума; государственные органы и организации; инициативные группы",
+    "48": "Инициативная группа по проведению референдума; инициативные агитационные группы; политические партии; граждане и юридические лица; жертвователи",
+    "49": "Уполномоченные представители по финансовым вопросам; инициативная группа по проведению референдума; инициативные агитационные группы; Центральная избирательная комиссия Российской Федерации",
+    "50": "Инициативная группа по проведению референдума; инициативные агитационные группы; уполномоченные представители по финансовым вопросам; Центральная избирательная комиссия Российской Федерации; филиалы Сберегательного банка Российской Федерации"
+  },
+  "family": {
+    "41": "notice_of_referendum_precincts",
+    "42": "referendum_voter_list_compilation",
+    "43": "referendum_voter_list_inclusion_exclusion",
+    "44": "voter_list_access_and_correction",
+    "45": "referendum_campaign_public_funding",
+    "46": "referendum_commission_financing",
+    "47": "financial_audit_services",
+    "48": "referendum_funds",
+    "49": "authorized_financial_representatives",
+    "50": "referendum_fund_special_account"
+  },
+  "structure_notes": [
+    "Articles 41–45 and 49–50 retain their numbered paragraphs as separate provisions.",
+    "Article 46(2) retains seven eligible expense categories as child list items.",
+    "Article 47(5) retains seven audit-service powers as child list items.",
+    "Article 48 retains nested lists under paragraphs 2 (three items), 3 (two), 5 (three), and 9 (seventeen numeric items).",
+    "Article 48(9)(15¹) contains six Russian-lettered subitems а–е; they are represented as children of item 15¹, while item 16 remains a sibling under paragraph 9.",
+    "The inserted numbers 15¹ and 9¹ in Article 48 are preserved exactly as superscript statutory numbers."
+  ],
+  "interpretive_limits": [
+    "NormKind and actor annotations are provisional navigation hints, not authoritative legal conclusions.",
+    "Lean proves structural inventory and validity of represented data, not legal correctness, applicability to a case, constitutionality, or interpretation.",
+    "The MHTML has no embedded source-origin proof. SHA-256 identifies the supplied bytes only; transport and TLS authentication are unknown.",
+    "The official portal raw response is not archived. The secondary-reference edition cross-check does not authenticate the supplied MHTML.",
+    "Numeric values remain source text; this batch does not calculate deadlines, dates, committee composition, or the real-world satisfaction of statutory conditions."
+  ]
+}

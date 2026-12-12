@@ -36,6 +36,19 @@ class DumaArticles71To80Tests(unittest.TestCase):
             "article-78/paragraph-3.1","article-79/paragraph-7.1",
             "article-79/paragraph-9.1","article-80.1/paragraph-4.1"}
         self.assertTrue(required.issubset(ids))
+        inserted={
+            "article-71/paragraph-10.1":"10.1.",
+            "article-74/paragraph-10.1":"10.1.",
+            "article-76/paragraph-3.1":"3.1.",
+            "article-76/paragraph-4.1":"4.1.",
+            "article-78/paragraph-3.1":"3.1.",
+            "article-79/paragraph-7.1":"7.1.",
+            "article-79/paragraph-9.1":"9.1.",
+            "article-80.1/paragraph-4.1":"4.1.",
+        }
+        for provision_id,prefix in inserted.items():
+            unit=next(u for _,u in self.rows if u["provision_id"]==provision_id)
+            self.assertTrue(unit["what"].startswith(prefix),provision_id)
 
     def test_source_pinning_and_no_false_official_archive_claim(self):
         source=self.data["source"]

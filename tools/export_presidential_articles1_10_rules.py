@@ -20,10 +20,10 @@ FAMILY = {"1":"presidential_election_principles","2":"electoral_legislation_and_
 ACTORS = {"1":"Граждане Российской Федерации; избиратели; кандидаты; избирательные комиссии","2":"Законодатель Российской Федерации; органы государственной власти; избирательные комиссии","3":"Граждане Российской Федерации; кандидаты на должность Президента Российской Федерации; суды; Центральная избирательная комиссия Российской Федерации","4":"Избиратели Российской Федерации; избирательные комиссии","5":"Совет Федерации Федерального Собрания Российской Федерации; Центральная избирательная комиссия Российской Федерации; избиратели","6":"Политические партии; граждане Российской Федерации; кандидаты","7":"Избирательные комиссии; органы государственной власти; органы местного самоуправления; ГАС «Выборы»","8":"Граждане Российской Федерации; политические партии; иные общественные объединения; зарегистрированные кандидаты","9":"Федеральный бюджет; кандидаты; финансовые органы","10":"Органы государственной власти; органы местного самоуправления; Центральная избирательная комиссия Российской Федерации; избирательные комиссии; граждане"}
 PROOFS = {"3":["def article3GeneralVotingAgeYears : Nat := 18","def article3MinimumPresidentialCandidateAgeYears : Nat := 35","def article3MinimumResidenceYears : Nat := 25","def article3SeriousCrimeRestrictionAfterPardonYears : Nat := 10","def article3VerySeriousCrimeRestrictionAfterPardonYears : Nat := 15","def article3ExtremistCrimeRestrictionAfterPardonYears : Nat := 5","def article3CourtDecisionLookbackYears : Nat := 6","theorem article3_basic_eligibility_thresholds : (article3GeneralVotingAgeYears, article3MinimumPresidentialCandidateAgeYears, article3MinimumResidenceYears) = (18, 35, 25) := by decide","theorem article3_restriction_periods : (article3SeriousCrimeRestrictionAfterPardonYears, article3VerySeriousCrimeRestrictionAfterPardonYears, article3ExtremistCrimeRestrictionAfterPardonYears, article3CourtDecisionLookbackYears) = (10, 15, 5, 6) := by decide"],"5":["def article5OrdinaryAppointmentEarliestDaysBeforeVote : Nat := 100","def article5OrdinaryAppointmentLatestDaysBeforeVote : Nat := 90","def article5EarlyElectionAppointmentDeadlineDays : Nat := 14","def article5ShortenedPeriodNumerator : Nat := 3","def article5ShortenedPeriodDenominator : Nat := 4","theorem article5_ordinary_appointment_window : (article5OrdinaryAppointmentEarliestDaysBeforeVote, article5OrdinaryAppointmentLatestDaysBeforeVote) = (100, 90) := by decide","theorem article5_early_appointment_and_shortened_period : (article5EarlyElectionAppointmentDeadlineDays, article5ShortenedPeriodNumerator, article5ShortenedPeriodDenominator) = (14, 3, 4) := by decide"]}
 LIMITS = ["Формализация предварительная, текстовая и не является юридическим заключением.","Источник — пользовательский MHTML-архив из репозитория; встроенный файл не содержит подтверждения происхождения. Транспорт загрузки неизвестен, поэтому не утверждается ни HTTP, ни TLS-аутентификация.","SHA-256 подтверждает идентичность архивных байтов, но не юридическую аутентичность и не происхождение от официального сервера.","Справочная редакция 08.08.2024 подтверждена по вторичному источнику; официальный raw response и полный пакет официальных изменений в этом PR не архивируются.","actor и rule_kind являются предварительными навигационными аннотациями, а не доказанной юридической квалификацией.","Теоремы ArticleCoverage проверяют структуру и наличие Norm, но не истинность юридической интерпретации.","Факты о гражданстве, сроках проживания, судимости, административных наказаниях, участии в организациях, календаре выборов и иных условиях остаются внешними входными данными.","Вложенные подпункты статьи 3 в пункте 5² сохранены как отдельные дочерние структурные узлы; Lean Coverage хранит их плоский перечень ID, а связь с родителем сохранена в metadata/JSONL."]
-HEADER = re.compile(r"^Статья\\s+([0-9]+(?:[-.][0-9]+)*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?)(?:\\.\\s*|\\s+)(.*)$", re.I)
-PART = re.compile(r"^(\\d+(?:\\.\\d+)*[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:-[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)*)\\.\\s+")
-ITEM = re.compile(r"^(\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)\\)\\s+")
-EDITORIAL = re.compile(r"^\\((?:Дополнение|В редакции|Статья|Утратил|Утратила|Утратило|Пункт|Часть)", re.I)
+HEADER = re.compile(r"^Статья\s+([0-9]+(?:[-.][0-9]+)*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?)(?:\.\s*|\s+)(.*)$", re.I)
+PART = re.compile(r"^(\d+(?:\.\d+)*[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:-[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)*)\.\s+")
+ITEM = re.compile(r"^(\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)\)\s+")
+EDITORIAL = re.compile(r"^\((?:Дополнение|В редакции|Статья|Утратил|Утратила|Утратило|Пункт|Часть)", re.I)
 
 def classify(article, text):
     if re.search(r"(?:не имеет права|не вправе|не может быть выдвинут|не может быть зарегистрирован|не могут)", text, re.I):
@@ -108,7 +108,7 @@ def extract_articles(blocks):
                     units.append(current_unit)
                     continue
             if current_unit is not None:
-                current_unit["what"] += "\\n" + value
+                current_unit["what"] += "\n" + value
             else:
                 current_unit = {"provision_id": f"article-{article}/body", "parent_provision_id": None,
                     "part": None, "node_type": "article_body", "status": "active",
@@ -221,7 +221,7 @@ def render_lean(data):
             lines.append(f"    {{ id := {json.dumps(unit['provision_id'], ensure_ascii=False)}, status := .active, rules := [{declaration(article, unit)}] }}{comma}")
         lines += ["  ]", "}", "", f"theorem article{article}Coverage_complete : article{article}Coverage.complete = true := by decide", "",
             f"theorem article{article}Coverage_valid : article{article}Coverage.valid = true := by decide", ""]
-    return "\\n".join(lines + ["end RFElectionLaw.PresidentialElection", ""])
+    return "\n".join(lines + ["end RFElectionLaw.PresidentialElection", ""])
 
 def export(root):
     data = validate(root)
@@ -235,9 +235,9 @@ def export(root):
             "rule_count": len(units), "rule_kind_counts": dict(sorted(kinds.items()))}
     (root / "RFElectionLaw" / "PresidentialElection" / "Articles1_10.lean").write_text(render_lean(data), encoding="utf-8")
     (root / "results/presidential-articles1-10-rules.jsonl").write_text(
-        "".join(json.dumps(rule, ensure_ascii=False, separators=(",", ":")) + "\\n" for rule in rules), encoding="utf-8")
+        "".join(json.dumps(rule, ensure_ascii=False, separators=(",", ":")) + "\n" for rule in rules), encoding="utf-8")
     with (root / "results/presidential-articles1-10-rules.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\\r\\n")
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\r\n")
         writer.writeheader()
         writer.writerows(flatten(rule) for rule in rules)
     summary = {"schema_version": 1, "dataset": "rules", "act_id": "fz-19-2003",
@@ -248,7 +248,7 @@ def export(root):
         "latest_consolidation_context": data["latest_consolidation_context"],
         "limits": data["limits"], "official_raw_response_archived": False,
         "coverage_effect": "none; data/coverage.json remains locator_recorded because the archived MHTML has no embedded proof of source origin"}
-    (root / "results/presidential-articles1-10-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (root / "results/presidential-articles1-10-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return summary
 
 def main():

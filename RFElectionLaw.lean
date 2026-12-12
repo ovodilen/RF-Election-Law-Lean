@@ -61,3 +61,15 @@ import RFElectionLaw.Article58
 import RFElectionLaw.Article59
 import RFElectionLaw.Article60
 import RFElectionLaw.Article61
+import RFElectionLaw.Article62
+import RFElectionLaw.Article63
+import RFElectionLaw.Article63_1
+import RFElectionLaw.Article64
+import RFElectionLaw.Article64_1
+import RFElectionLaw.Article65
+import RFElectionLaw.Article66
+import RFElectionLaw.Article67
+import RFElectionLaw.Article68
+import RFElectionLaw.Article69
+import RFElectionLaw.Article70
+import RFElectionLaw.Article71

@@ -105,3 +105,4 @@ import RFElectionLaw.PresidentialElection.Articles71_80
 import RFElectionLaw.PresidentialElection.Articles81_88
 
 import RFElectionLaw.FKZ5Referendum.Articles1_10
+import RFElectionLaw.FKZ5Referendum.Articles11_20

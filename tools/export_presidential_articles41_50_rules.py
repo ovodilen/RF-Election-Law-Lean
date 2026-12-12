@@ -360,9 +360,9 @@ def export(root: Path = ROOT) -> dict:
         per_article[article]={"structural_provision_count":len(units),"active_provision_count":len(active),
           "repealed_provision_count":len(units)-len(active),"rule_count":len(active),"rule_kind_counts":dict(sorted(kinds.items()))}
     (root/"RFElectionLaw/PresidentialElection/Articles41_50.lean").write_text(render_lean(data),encoding="utf-8")
-    (root/"results/presidential-articles31-40-rules.jsonl").write_text(
+    (root/"results/presidential-articles41-50-rules.jsonl").write_text(
       "".join(json.dumps(r,ensure_ascii=False,separators=(",",":"))+"\n" for r in rules),encoding="utf-8")
-    with (root/"results/presidential-articles31-40-rules.csv").open("w",encoding="utf-8-sig",newline="") as stream:
+    with (root/"results/presidential-articles41-50-rules.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=FIELDS,lineterminator="\r\n")
         writer.writeheader();writer.writerows(flatten(r) for r in rules)
     summary={"schema_version":1,"dataset":"rules","act_id":"fz-19-2003","scope":data["scope"],
@@ -373,7 +373,7 @@ def export(root: Path = ROOT) -> dict:
       "interpretive_notes":data["interpretive_notes"],"numeric_models":data["numeric_models"],"limits":data["limits"],
       "official_raw_response_archived":False,
       "coverage_effect":"none; data/coverage.json remains locator_recorded because the archived MHTML has no embedded proof of source origin"}
-    (root/"results/presidential-articles31-40-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (root/"results/presidential-articles41-50-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return summary
 
 def main() -> int:

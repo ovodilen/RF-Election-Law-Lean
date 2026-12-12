@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 70",
+  "article_title": "Финансовое обеспечение подготовки и проведения выборов депутатов Государственной Думы",
+  "structural_provision_count": 10,
+  "active_provision_count": 10,
+  "rule_count": 10,
+  "provisional_rule_count": 10,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 3,
+    "effect": 1,
+    "procedure": 4,
+    "prohibition": 1,
+    "right": 1
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/487812e916904d065bd90bf8d25b3b1b5970bdff/",
+    "transitional_applicability": "Части 1.1 и 2.1, а также изменения части 1 статьи 70 внесены Федеральным законом от 23.05.2025 № 115-ФЗ, вступившим в силу 23.05.2025. Статья 70 не включена в перечень специальных отложенных положений статьи 6 этого закона; отдельная дата назначения выборов для её новой редакции не утверждается.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [],
+  "structure_notes": [
+    "Вставные части 1.1, 2.1 и 3.1 сохранены как самостоятельные верхнеуровневые положения. Часть 1.1 и часть 2.1 введены Федеральным законом от 23.05.2025 № 115-ФЗ; часть 3.1 введена Федеральным законом от 14.03.2022 № 60-ФЗ."
+  ],
+  "interpretive_notes": []
+}

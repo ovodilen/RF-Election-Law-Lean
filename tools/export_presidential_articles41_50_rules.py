@@ -184,7 +184,7 @@ EXPECTED_NUMERIC_MODELS = {
 }
 def validate(root: Path) -> dict:
     data = json.loads((root / META).read_text(encoding="utf-8"))
-    if (data.get("schema_version"),data.get("act_id"),data.get("batch")) != (1,"fz-19-2003","articles-31-40"):
+    if (data.get("schema_version"),data.get("act_id"),data.get("batch")) != (1,"fz-19-2003","articles-41-50"):
         raise ValueError("metadata version mismatch")
     manifest, blocks = read_source(root)
     source = data["source"]

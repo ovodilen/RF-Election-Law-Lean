@@ -288,5 +288,5 @@
     "Календарные сроки, статусы граждан, судимости, режимы, территориальные обстоятельства и компетенция органов не вычисляются без внешних фактов и правовых источников."
   ],
   "official_raw_response_archived": false,
-  "coverage_effect": "none; data/coverage.json remains locator_recorded because the supplied MHTML was received over HTTP without TLS server authentication"
+  "coverage_effect": "none; data/coverage.json remains locator_recorded because supplied MHT was retrieved over HTTP without TLS server authentication"
 }

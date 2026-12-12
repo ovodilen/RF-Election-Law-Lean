@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Articles 11–20",
+  "article_count": 10,
+  "structural_provision_count": 66,
+  "active_provision_count": 62,
+  "rule_count": 62,
+  "provisional_rule_count": 62,
+  "repealed_provision_count": 4,
+  "article_summaries": {
+    "11": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "rule_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "procedure": 1,
+        "prohibition": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": null
+    },
+    "12": {
+      "structural_provision_count": 12,
+      "active_provision_count": 11,
+      "rule_count": 11,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "duty": 2,
+        "permission": 1,
+        "procedure": 8
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": null
+    },
+    "13": {
+      "structural_provision_count": 1,
+      "active_provision_count": 1,
+      "rule_count": 1,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": null
+    },
+    "14": {
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "rule_count": 5,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "permission": 2,
+        "power": 1,
+        "procedure": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": null
+    },
+    "15": {
+      "structural_provision_count": 4,
+      "active_provision_count": 4,
+      "rule_count": 4,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "delegation": 1,
+        "duty": 2,
+        "procedure": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": null
+    },
+    "16": {
+      "structural_provision_count": 19,
+      "active_provision_count": 19,
+      "rule_count": 19,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 12,
+        "permission": 2,
+        "procedure": 4,
+        "responsibility": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": "Current wording of Article 16 applies to legal relations connected with elections/referenda appointed after 2026-05-02, under Article 6(2) of Federal Law No. 130-FZ."
+    },
+    "17": {
+      "structural_provision_count": 15,
+      "active_provision_count": 12,
+      "rule_count": 12,
+      "repealed_provision_count": 3,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "permission": 2,
+        "procedure": 6,
+        "prohibition": 1,
+        "right": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": null
+    },
+    "18": {
+      "structural_provision_count": 4,
+      "active_provision_count": 4,
+      "rule_count": 4,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "right": 3
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": null
+    },
+    "19": {
+      "structural_provision_count": 3,
+      "active_provision_count": 3,
+      "rule_count": 3,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "power": 1,
+        "procedure": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": null
+    },
+    "20": {
+      "structural_provision_count": 1,
+      "active_provision_count": 1,
+      "rule_count": 1,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "procedure": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only",
+      "temporal_applicability": null
+    }
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "latest_consolidation_context": {
+    "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
+    "publication_number": "0001202605020015",
+    "official_publication_url": "https://publication.pravo.gov.ru/document/0001202605020015",
+    "published_on": "2026-05-02",
+    "commencement": "2026-05-02",
+    "transitional_reference": "Article 6(2)",
+    "amended_20_fz_articles": [
+      "16",
+      "37",
+      "41",
+      "42",
+      "62",
+      "64",
+      "68",
+      "72",
+      "74",
+      "79",
+      "84",
+      "86",
+      "87",
+      "88"
+    ],
+    "affects_this_batch": true,
+    "affected_batch_articles": [
+      "16"
+    ],
+    "note": "Переходное правило применяется к правоотношениям по выборам и референдумам, назначенным после 02.05.2026. В статьях 11–20 настоящей партии оно затрагивает только статью 16."
+  },
+  "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed"
+}

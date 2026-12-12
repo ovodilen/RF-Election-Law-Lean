@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 65",
+  "article_title": "Условия проведения предвыборной агитации на телевидении и радио",
+  "structural_provision_count": 29,
+  "active_provision_count": 28,
+  "rule_count": 28,
+  "provisional_rule_count": 28,
+  "repealed_provision_count": 1,
+  "rule_kind_counts": {
+    "duty": 9,
+    "effect": 6,
+    "procedure": 2,
+    "prohibition": 5,
+    "right": 6
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/06a4ada94801fb0dfff90945a116e50f908b554d/",
+    "transitional_applicability": "Статья 65 в редакции Федерального закона № 99-ФЗ применяется к правоотношениям по выборам и референдумам, назначенным после 15.05.2024. В тексте отражены также изменения № 91-ФЗ и № 115-ФЗ; для этих изменений отдельная дата назначения выборов на сверенной странице статьи не указана. Федеральный закон № 115-ФЗ вступил в силу 23.05.2025.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 65 - федеральные законы от 20.04.2021 № 91-ФЗ, от 15.05.2024 № 99-ФЗ)"
+  ],
+  "structure_notes": [
+    "Часть 11, утратившая силу по Федеральному закону от 09.03.2016 № 65-ФЗ, сохранена в структурном покрытии с пустым списком Lean Norm. Остальные части 1–10 и 12–29 активны."
+  ],
+  "interpretive_notes": []
+}

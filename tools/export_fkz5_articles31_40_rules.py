@@ -145,7 +145,7 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
                     current["quote"] = current["what"][:160]
                     if REPEALED_RE.search(value):
                         current["status"] = "repealed"
-                if article not in data["article_titles"] or title != data["article_titles"][article]:
+        if article not in data["article_titles"] or title != data["article_titles"][article]:
             raise ValueError(f"Article {article}: heading title differs from metadata")
         found[article] = {"title": title, "units": units}
     if set(found) != set(ARTICLES):

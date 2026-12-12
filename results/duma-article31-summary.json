@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 31",
+  "article_title": "Полномочия участковой избирательной комиссии",
+  "structural_provision_count": 14,
+  "active_provision_count": 13,
+  "rule_count": 13,
+  "provisional_rule_count": 13,
+  "repealed_provision_count": 1,
+  "rule_kind_counts": {
+    "power": 13
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "checked_on": "2026-12-12"
+  },
+  "editorial_notes": [],
+  "structure_notes": [
+    "Ненумерованный вводный текст и непосредственно следующие пункты 1–13 представлены отдельно: это прямой список полномочий, а не вложенный список внутри нумерованной части."
+  ],
+  "interpretive_notes": []
+}

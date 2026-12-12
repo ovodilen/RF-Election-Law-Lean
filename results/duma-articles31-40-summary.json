@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Articles 31–40",
+  "article_count": 10,
+  "structural_provision_count": 86,
+  "active_provision_count": 85,
+  "rule_count": 85,
+  "provisional_rule_count": 85,
+  "repealed_provision_count": 1,
+  "article_summaries": {
+    "31": {
+      "structural_provision_count": 14,
+      "active_provision_count": 13,
+      "rule_count": 13,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "power": 13
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "32": {
+      "structural_provision_count": 12,
+      "active_provision_count": 12,
+      "rule_count": 12,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 2,
+        "procedure": 1,
+        "right": 6
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "33": {
+      "structural_provision_count": 8,
+      "active_provision_count": 8,
+      "rule_count": 8,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "prohibition": 3,
+        "right": 3
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "34": {
+      "structural_provision_count": 11,
+      "active_provision_count": 11,
+      "rule_count": 11,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 2,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 4
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "35": {
+      "structural_provision_count": 4,
+      "active_provision_count": 4,
+      "rule_count": 4,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "right": 2
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "36": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "rule_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "right": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "37": {
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "rule_count": 5,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "38": {
+      "structural_provision_count": 11,
+      "active_provision_count": 11,
+      "rule_count": 11,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "procedure": 4,
+        "prohibition": 1,
+        "right": 4
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "39": {
+      "structural_provision_count": 11,
+      "active_provision_count": 11,
+      "rule_count": 11,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 3,
+        "procedure": 2,
+        "prohibition": 1,
+        "right": 3
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "40": {
+      "structural_provision_count": 8,
+      "active_provision_count": 8,
+      "rule_count": 8,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 1,
+        "prohibition": 1,
+        "right": 3
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    }
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "latest_consolidation_context": {
+    "federal_law_130_fz": {
+      "date": "2026-05-02",
+      "number": "130-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "37"
+      ],
+      "transition": "Часть 2 статьи 6 ФЗ № 130-ФЗ предусматривает применение редакции статьи 37 к правоотношениям в связи с выборами и референдумами, назначенными после вступления закона в силу; закон вступил в силу 02.05.2026.",
+      "official_publication": "https://pravo.gov.ru/ (02.05.2026, № 0001202605020015)"
+    },
+    "federal_law_115_fz": {
+      "date": "2025-05-23",
+      "number": "115-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "32"
+      ],
+      "note": "В тексте статьи 32 сохранено дополнение частью 10 Федеральным законом от 23.05.2025 № 115-ФЗ; отдельное appointment-date transition для этой части в сверенной статье не отмечено."
+    },
+    "federal_law_184_fz": {
+      "date": "2023-05-29",
+      "number": "184-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "32",
+        "33"
+      ],
+      "transition": "Редакции статей 32 и 33, связанные с ФЗ № 184-ФЗ, применяются к правоотношениям по выборам, назначенным после 29.05.2023."
+    },
+    "federal_law_99_fz": {
+      "date": "2024-05-15",
+      "number": "99-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "33",
+        "35"
+      ],
+      "transition": "Редакции статей 33 и 35, связанные с ФЗ № 99-ФЗ, применяются к правоотношениям по выборам/референдумам, назначенным после 15.05.2024."
+    },
+    "federal_law_96_fz": {
+      "date": "2021-04-20",
+      "number": "96-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "39"
+      ],
+      "transition": "Статья 39 в редакции ФЗ № 96-ФЗ применяется к правоотношениям по выборам, назначенным после 20.04.2021."
+    }
+  },
+  "interpretive_notes": {
+    "40": [
+      {
+        "id": "article-40/paragraph-2",
+        "source": "Постановление Конституционного Суда Российской Федерации от 13.04.2017 № 11-П",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_215492/",
+        "official_url": "https://www.ksrf.ru/doc/KSRFDecision268572.pdf",
+        "note": "Постановление признало часть 2 статьи 40 неконституционной не вообще, а в той мере, в какой она позволяет ЦИК России отказать в заверении всего списка при наличии более одного кандидата в некоторых округах, если сведения по остальным округам позволяют достоверно определить поименный состав кандидатов и их распределение. Правовая позиция обязательна. Пакет сохраняет текст части 2 и не сводит постановление к отмене нормы; дальнейшая машинная формализация объёма позиции КС РФ не выполняется."
+      }
+    ]
+  },
+  "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed"
+}

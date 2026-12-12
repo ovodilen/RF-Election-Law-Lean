@@ -203,7 +203,7 @@ def validate(root: Path) -> dict:
         for supplied_unit, extracted in zip(supplied,actual["units"],strict=True):
             for field in ("provision_id","parent_provision_id","part","node_type","status","rule_kind","actor","what","quote","technical_id"):
                 if supplied_unit.get(field) != extracted[field]:
-                    raise ValueError(f"{supplied_unit.get('provision_id')}: {field} differs from source/parser; metadata={supplied_unit.get(field)!r}; parsed={extracted[field]!r}")
+                    raise ValueError(f"{supplied_unit.get('provision_id')}: {field} differs from source/parser")
             if supplied_unit["status"] not in ("active","repealed") or supplied_unit["rule_kind"] not in KINDS:
                 raise ValueError(f"{supplied_unit['provision_id']}: invalid status or NormKind")
             if supplied_unit["status"] == "active" and not supplied_unit.get("actor","").strip():

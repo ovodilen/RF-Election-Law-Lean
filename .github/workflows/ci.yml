@@ -133,3 +133,7 @@ jobs:
       - run: python -m unittest tests.test_duma_articles81_90_rules -v
       - run: git diff --exit-code -- RFElectionLaw/Duma/Article81.lean RFElectionLaw/Duma/Article82.lean RFElectionLaw/Duma/Article83.lean RFElectionLaw/Duma/Article84.lean RFElectionLaw/Duma/Article85.lean RFElectionLaw/Duma/Article86.lean RFElectionLaw/Duma/Article87.lean RFElectionLaw/Duma/Article88.lean RFElectionLaw/Duma/Article89.lean RFElectionLaw/Duma/Article90.lean results/duma-articles81-90-rules.jsonl results/duma-articles81-90-rules.csv results/duma-articles81-90-summary.json
       - run: git diff --exit-code -- RFElectionLaw/Duma/Article71.lean RFElectionLaw/Duma/Article72.lean RFElectionLaw/Duma/Article73.lean RFElectionLaw/Duma/Article74.lean RFElectionLaw/Duma/Article75.lean RFElectionLaw/Duma/Article76.lean RFElectionLaw/Duma/Article77.lean RFElectionLaw/Duma/Article78.lean RFElectionLaw/Duma/Article79.lean RFElectionLaw/Duma/Article80.lean RFElectionLaw/Duma/Article80_1.lean results/duma-articles71-80_1-rules.jsonl results/duma-articles71-80_1-rules.csv results/duma-articles71-80_1-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles1_10_rules -v
+      - run: python tools/export_fkz5_articles1_10_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/FKZ5Referendum/Articles1_10.lean results/fkz5-articles1-10-rules.jsonl results/fkz5-articles1-10-rules.csv results/fkz5-articles1-10-summary.json

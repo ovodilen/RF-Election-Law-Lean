@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "act_id": "fkz-5-2004-referendum",
+  "batch": "articles-61-70",
+  "scope": "Federal Constitutional Law No. 5-FKZ of 28.06.2004, Articles 61–70",
+  "source": {
+    "source_basis": "user_supplied_mhtml_export",
+    "source_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.manifest.json",
+    "sha256": "0b934387caf7fab0a8a77d43ed654340d76c3d09b0d7b8267ae685fb841eb87f",
+    "byte_length": 423034,
+    "html_payload_sha256": "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929802a9b24c71b59b",
+    "html_payload_byte_length": 421974,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown",
+    "server_authenticated_by_tls": null,
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594",
+    "official_raw_response_archived": false,
+    "edition_date_reported": "2021-12-30",
+    "latest_amending_act_listed": "Federal Constitutional Law of 30.12.2021 No. 4-FKZ",
+    "checked_on": "2026-12-12"
+  },
+  "article_titles": {
+    "61": "Порядок создания инициативной агитационной группы",
+    "62": "Агитационный период",
+    "63": "Условия проведения агитации по вопросам референдума посредством массовых мероприятий",
+    "64": "Условия выпуска и распространения печатных, аудиовизуальных и иных агитационных материалов",
+    "65": "Общие условия проведения агитации по вопросам референдума на каналах организаций телерадиовещания и в периодических печатных изданиях",
+    "66": "Условия проведения агитации по вопросам референдума на телевидении и радио",
+    "67": "Условия проведения агитации по вопросам референдума через периодические печатные издания",
+    "68": "Недопустимость злоупотребления правом на проведение агитации по вопросам референдума",
+    "69": "Помещение для голосования",
+    "70": "Бюллетень"
+  },
+  "expected_article_counts": {
+    "61": 18,
+    "62": 5,
+    "63": 7,
+    "64": 12,
+    "65": 12,
+    "66": 28,
+    "67": 12,
+    "68": 7,
+    "69": 9,
+    "70": 18
+  },
+  "current_text_cross_checks": {
+    "61": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/bbe33520eb9ccc4271e8281e2c73861b44c73768/"
+    },
+    "62": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/8c1f9e3873d00327e654e589db15053d4fb3e874/"
+    },
+    "63": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/455073b4f46154dde7a5d804a612fcc5590b3296/"
+    },
+    "64": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/166c2bd7304523a6850bacf39aa0f54c659ce280/"
+    },
+    "65": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/5816510f1536d353ee614468ce4850fa10992634/"
+    },
+    "66": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/e48d3c0f64e6edd45cf3ee847d6f77f163cdd4fd/"
+    },
+    "67": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/2bc1623c681e2e84e73c7cc9e7a966dba432e024/"
+    },
+    "68": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/a60d782acb5cbc5cf22216125fa440fe41fb7709/"
+    },
+    "69": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/c14615fe38099366cd9adfc1e031d5e0d097c05c/"
+    },
+    "70": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/4062394b705143f3e41f7d0d4c88e196adf94397/"
+    }
+  },
+  "actors": {
+    "61": "Инициативная группа по проведению референдума; инициативные агитационные группы; политические партии; участники референдума; Центральная избирательная комиссия Российской Федерации; уполномоченные представители групп",
+    "62": "Инициативная группа по проведению референдума; инициативные агитационные группы; организации телерадиовещания; редакции периодических печатных изданий; участники референдума",
+    "63": "Государственные органы; органы местного самоуправления; собственники и владельцы помещений; командиры воинских частей; комиссии референдума; инициативные группы",
+    "64": "Инициативная группа по проведению референдума; инициативные агитационные группы; изготовители и распространители агитационных материалов; собственники и владельцы объектов; комиссии референдума",
+    "65": "Инициативная группа по проведению референдума; инициативные агитационные группы; организации телерадиовещания; редакции периодических печатных изданий; комиссии референдума",
+    "66": "Инициативная группа по проведению референдума; инициативные агитационные группы; государственные и негосударственные организации телерадиовещания; комиссии референдума; филиалы Сберегательного банка Российской Федерации",
+    "67": "Инициативная группа по проведению референдума; инициативные агитационные группы; редакции периодических печатных изданий; комиссии референдума",
+    "68": "Инициативная группа по проведению референдума; инициативные агитационные группы; члены указанных групп; средства массовой информации; участники референдума",
+    "69": "Глава муниципального образования; участковая комиссия; командир воинской части; капитан судна; начальник полярной станции; руководитель дипломатического представительства или консульского учреждения; участники референдума; наблюдатели",
+    "70": "Центральная избирательная комиссия Российской Федерации; избирательные комиссии субъектов Российской Федерации; территориальные и участковые комиссии; полиграфические организации; члены комиссий; инициативная группа по проведению референдума"
+  },
+  "family": {
+    "61": "initiative_agitation_group_formation",
+    "62": "referendum_campaign_period",
+    "63": "mass_event_campaign_conditions",
+    "64": "campaign_materials_production_and_distribution",
+    "65": "shared_broadcast_and_print_campaign_rules",
+    "66": "television_and_radio_campaign_rules",
+    "67": "periodical_print_campaign_rules",
+    "68": "prohibited_campaign_abuse",
+    "69": "voting_premises_requirements",
+    "70": "referendum_ballot_production_and_handling"
+  },
+  "structure_notes": [
+    "Articles 61–70 retain all separately numbered source paragraphs; no synthetic provisions are inserted.",
+    "Article 61 preserves two document items under paragraph 7 and four document/list items under paragraph 9 as child provisions.",
+    "Article 65 preserves the two expressly numbered items under paragraph 7 as child provisions.",
+    "Article 70 preserves the two ballot-production stages under paragraph 6 as child provisions.",
+    "The Chapter 9 heading following Article 68 is a section heading, not a provision of Article 68."
+  ],
+  "interpretive_limits": [
+    "NormKind and actor annotations are provisional navigation hints, not authoritative legal conclusions.",
+    "Lean proves structural inventory and validity of represented data, not legal correctness, applicability to a case, constitutionality, or interpretation.",
+    "The MHTML has no embedded source-origin proof. SHA-256 identifies the supplied bytes only; transport and TLS authentication are unknown.",
+    "The official portal raw response is not archived. The secondary-reference edition cross-check does not authenticate the supplied MHTML.",
+    "Numeric values remain source text; this batch does not calculate deadlines, dates, committee composition, or the real-world satisfaction of statutory conditions."
+  ]
+}

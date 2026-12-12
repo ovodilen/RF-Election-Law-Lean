@@ -141,6 +141,8 @@ def extract_articles(text: str) -> dict:
                     "quote":strip_markup(value)[:125],
                     "technical_id":"." in number,
                 })
+        if article == "57" and len(units) == 1 and units[0]["part"] == "body":
+            units[0]["rule_kind"] = "effect"
         found[article] = {"title":match.group(3).strip(),"units":units,"editorial_note":editorial_note}
     if set(found) != set(ARTICLES):
         raise ValueError(f"Articles 51–60 not all found: {sorted(found)}")

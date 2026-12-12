@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "act_id": "fkz-5-2004-referendum",
+  "batch": "articles-31-40",
+  "scope": "Federal Constitutional Law No. 5-FKZ of 28.06.2004, Articles 31–40",
+  "source": {
+    "source_basis": "user_supplied_mhtml_export",
+    "source_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.manifest.json",
+    "sha256": "0b934387caf7fab0a8a77d43ed654340d76c3d09b0d7b8267ae685fb841eb87f",
+    "byte_length": 423034,
+    "html_payload_sha256": "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929802a9b24c71b59b",
+    "html_payload_byte_length": 421974,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown",
+    "server_authenticated_by_tls": null,
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594",
+    "official_raw_response_archived": false,
+    "edition_date_reported": "2021-12-30",
+    "latest_amending_act_listed": "Federal Constitutional Law of 30.12.2021 No. 4-FKZ",
+    "checked_on": "2026-12-12"
+  },
+  "article_titles": {
+    "31": "Полномочия избирательной комиссии субъекта Российской Федерации",
+    "32": "Полномочия территориальной и специальной территориальной комиссий референдума",
+    "33": "Полномочия участковой комиссии",
+    "34": "Гласность в деятельности комиссий референдума",
+    "35": "Содействие комиссиям референдума в реализации их полномочий",
+    "36": "Наблюдатели",
+    "37": "Иностранные (международные) наблюдатели",
+    "38": "Представители средств массовой информации",
+    "39": "Округ референдума",
+    "40": "Образование участков референдума"
+  },
+  "expected_article_counts": {
+    "31": 22,
+    "32": 18,
+    "33": 16,
+    "34": 5,
+    "35": 5,
+    "36": 26,
+    "37": 11,
+    "38": 7,
+    "39": 1,
+    "40": 7
+  },
+  "current_text_cross_checks": {
+    "31": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/50a692ed5952be268674f9b10e508d1a81d503e7/"
+    },
+    "32": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/e7fca61e1cacda11654be7d5b07d22e5b701995f/"
+    },
+    "33": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/01bfa74144ad6a7367897f18d9a305b58453702f/"
+    },
+    "34": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/9434a69b6a0c9327de17e936dcf8bc7c01873b6b/"
+    },
+    "35": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/56fe5695ce6d615bbb052cca7602364fd2e345ad/"
+    },
+    "36": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/ea44e4fd40a7bf167795b20f0e673d9ad7c9b809/"
+    },
+    "37": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/f0373bac0b179f3dac4d23cf53f0d3630b8d079b/"
+    },
+    "38": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/3f070333dcfa09bc6b98ec5590bf7e321d9fac06/"
+    },
+    "39": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/8e206464b55557a13b9ad54a62842ce74789c9e1/"
+    },
+    "40": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/ea5b66184f98078dd5f5bb4577aa7c08277a71e9/"
+    }
+  },
+  "actors": {
+    "31": "Избирательная комиссия субъекта Российской Федерации",
+    "32": "Территориальные и специальные территориальные комиссии референдума",
+    "33": "Участковая комиссия референдума",
+    "34": "Комиссии референдума; вышестоящие комиссии; инициативная группа; наблюдатели; представители средств массовой информации",
+    "35": "Государственные органы; органы местного самоуправления; организации; комиссии референдума; правоохранительные органы",
+    "36": "Наблюдатели; инициативная группа; инициативные агитационные группы; политические партии; общественные объединения; комиссии референдума",
+    "37": "Иностранные (международные) наблюдатели; Центральная избирательная комиссия Российской Федерации; органы государственной власти",
+    "38": "Представители средств массовой информации; комиссии референдума",
+    "39": "Участники референдума",
+    "40": "Главы муниципальных образований; командиры воинских частей; руководители дипломатических представительств и консульских учреждений; комиссии референдума"
+  },
+  "family": {
+    "31": "regional_election_commission_powers",
+    "32": "territorial_commission_powers",
+    "33": "precinct_commission_powers",
+    "34": "commission_transparency",
+    "35": "assistance_to_referendum_commissions",
+    "36": "domestic_observers",
+    "37": "foreign_international_observers",
+    "38": "mass_media_representatives",
+    "39": "referendum_district",
+    "40": "referendum_precinct_formation"
+  },
+  "structure_notes": [
+    "Article 31 has an unnumbered article-body chapeau; all 21 numbered regional election commission powers are child list items of that body.",
+    "Articles 32(1) and 33(1) retain their nested lists of 16 and 14 powers respectively; the separate second paragraphs remain independent provisions.",
+    "Article 36(6) retains 11 observer rights and Article 36(7) retains eight prohibitions as separate nested lists.",
+    "Article 38(1) retains five media-representative rights as child list items.",
+    "Articles 34, 35, 37, and 40 retain their numbered paragraphs; Article 39 remains an unnumbered article body without a fabricated part 1."
+  ],
+  "interpretive_limits": [
+    "NormKind and actor annotations are provisional navigation hints, not authoritative legal conclusions.",
+    "Lean proves structural inventory and validity of represented data, not legal correctness, applicability to a case, constitutionality, or interpretation.",
+    "The MHTML has no embedded source-origin proof. SHA-256 identifies the supplied bytes only; transport and TLS authentication are unknown.",
+    "The official portal raw response is not archived. The secondary-reference edition cross-check does not authenticate the supplied MHTML.",
+    "Numeric values remain source text; this batch does not calculate deadlines, dates, committee composition, or the real-world satisfaction of statutory conditions."
+  ]
+}

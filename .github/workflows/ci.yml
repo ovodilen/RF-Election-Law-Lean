@@ -18,6 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/export_fkz5_articles21_30_rules.py
+      - run: python tools/export_fkz5_articles31_40_rules.py
       - uses: leanprover/lean-action@v1
         with:
           build: true
@@ -163,3 +164,14 @@ jobs:
             results/fkz5-articles21-30-rules.jsonl
             results/fkz5-articles21-30-rules.csv
             results/fkz5-articles21-30-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles31_40_rules -v
+      - run: python tools/export_fkz5_articles31_40_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles31-40-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles31_40.lean
+            results/fkz5-articles31-40-rules.jsonl
+            results/fkz5-articles31-40-rules.csv
+            results/fkz5-articles31-40-summary.json

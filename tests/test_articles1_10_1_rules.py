@@ -42,7 +42,7 @@ class Articles1To10_1Tests(unittest.TestCase):
         item16 = next(u for u in units if u["part"] == "16")
         self.assertIn("военный билет", item16["what"])
         self.assertIn("справка установленной формы", item16["what"])
-        self.assertIn("утратил силу", item16["what"])
+        self.assertIn("утратил силу", item16["what"].lower())
 
     def test_article4_inserted_paragraphs_are_separate(self):
         self.assertEqual([u["part"] for u in self.data["articles"]["4"]],

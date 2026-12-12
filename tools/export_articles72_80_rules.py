@@ -72,7 +72,7 @@ def load_metadata(root: Path) -> dict:
             self.parts.append(value)
         def handle_endtag(self, tag: str) -> None:
             if tag.lower() in {"p", "div", "tr", "table", "li", "br", "td", "th"}:
-                self.parts.append("\\n")
+                self.parts.append("\n")
 
     parser = TextOnly()
     parser.feed(html)
@@ -276,7 +276,7 @@ def render_lean(article: str, rows: list[dict], data: dict) -> str:
         "", f"theorem {prefix}Coverage_valid : {prefix}Coverage.valid = true := by decide",
         "", "end RFElectionLaw", ""
     ])
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def flatten(rule: dict) -> dict:
@@ -305,10 +305,10 @@ def export(root: Path) -> dict:
         (root / "RFElectionLaw" / f"Article{article}.lean").write_text(render_lean(article, rows, data), encoding="utf-8")
         stem = f"article{article}"
         (root / "results" / f"{stem}-rules.jsonl").write_text(
-            "".join(json.dumps(rule, ensure_ascii=False, separators=(",", ":")) + "\\n" for rule in rules),
+            "".join(json.dumps(rule, ensure_ascii=False, separators=(",", ":")) + "\n" for rule in rules),
             encoding="utf-8")
         with (root / "results" / f"{stem}-rules.csv").open("w", encoding="utf-8-sig", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\\r\\n")
+            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\\r\n")
             writer.writeheader()
             writer.writerows(flatten(rule) for rule in rules)
 
@@ -330,7 +330,7 @@ def export(root: Path) -> dict:
             "coverage_effect": "none; 67-FZ remains locator_recorded",
             "interpretive_notes": interpretive, "transitional_notes": transitional,
         }
-        (root / "results" / f"{stem}-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        (root / "results" / f"{stem}-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         summaries[article] = {
             "structural_provision_count": summary["structural_provision_count"],
             "rule_count": summary["rule_count"],
@@ -356,7 +356,7 @@ def export(root: Path) -> dict:
         "interpretive_note_count": len(data.get("interpretive_notes", [])),
         "coverage_effect": "none; 67-FZ remains locator_recorded",
     }
-    (root / "results" / "articles72-80-summary.json").write_text(json.dumps(combined, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (root / "results" / "articles72-80-summary.json").write_text(json.dumps(combined, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return combined
 
 

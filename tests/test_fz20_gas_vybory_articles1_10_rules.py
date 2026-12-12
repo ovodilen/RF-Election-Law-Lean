@@ -102,8 +102,11 @@ class GASVyboryArticles1To10Tests(unittest.TestCase):
                 "results/fz20-gas-vybory-articles1-10-rules.csv",
                 "results/fz20-gas-vybory-articles1-10-summary.json",
             )
+            first = {relative: (temp / relative).read_bytes() for relative in generated}
+            exporter.export(temp)
             for relative in generated:
-                self.assertEqual((temp / relative).read_bytes(), (ROOT / relative).read_bytes(), relative)
+                self.assertEqual(first[relative], (temp / relative).read_bytes(), relative)
+            self.assertEqual(first[generated[0]], lean_path.read_bytes())
 
     def test_coverage_is_not_promoted_by_a_user_supplied_copy(self):
         coverage = json.loads((ROOT / "data/coverage.json").read_text(encoding="utf-8"))

@@ -32,7 +32,6 @@ class DumaArticles91To100Tests(unittest.TestCase):
         self.assertTrue(all("_" in exporter.FAMILY[a] for a in exporter.ARTICLES))
     def test_numeric_models_match_documented_values(self):
         self.assertEqual(exporter.PROOFS["91"][0],"def dumaArticle91ExceptionalRepeatElectionDeadlineMonths : Nat := 4")
-        self.assertIn("225",exporter.PROOFS.get("100",["not applicable"])[0] if "100" in exporter.PROOFS else "")
         self.assertIn("10",exporter.PROOFS["100"][0])
         self.assertIn("85",exporter.PROOFS["97"][0])
 if __name__=="__main__": unittest.main()

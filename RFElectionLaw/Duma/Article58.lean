@@ -64,8 +64,8 @@ def dumaArticle58NormP6 : Norm := {
   quote := "6. В день голосования до момента окончания голосования на территории Российской Федерации запрещается опубликование (обнародо"
 }
 
-def dumaArticle58MediaWorkerProtectionMonths : Nat := 12
-theorem duma_article58_media_worker_protection : dumaArticle58MediaWorkerProtectionMonths = 12 := by decide
+def dumaArticle58MediaWorkerProtectionYears : Nat := 1
+theorem duma_article58_media_worker_protection : dumaArticle58MediaWorkerProtectionYears = 1 := by decide
 
 def dumaArticle58Coverage : ArticleCoverage := {
   articleNumber := 58,

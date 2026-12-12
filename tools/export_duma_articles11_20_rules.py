@@ -240,8 +240,7 @@ def render_lean(article: str, data: dict) -> str:
     lines += ["-/", ""]
     for unit in active:
         lines += [
-            f"def {declaration(article, unit)} : Norm :=",
-            "{",
+            f"def {declaration(article, unit)} : Norm := {{",
             f"  kind := .{unit['rule_kind']},",
             f"  who := {json.dumps(unit['actor'], ensure_ascii=False)},",
             f"  what := {json.dumps(unit['what'], ensure_ascii=False)},",
@@ -253,8 +252,7 @@ def render_lean(article: str, data: dict) -> str:
     if proofs:
         lines += proofs + [""]
     lines += [
-        f"def {p}Coverage : ArticleCoverage :=",
-        "{",
+        f"def {p}Coverage : ArticleCoverage := {{",
         f"  articleNumber := {article},",
         "  expectedProvisionIds := [" + ", ".join(json.dumps(u["provision_id"], ensure_ascii=False) for u in units) + "],",
         "  provisions := [",

@@ -50,7 +50,7 @@ EXTRA_LIMITS = {
 }
 PROOFS = {
  "32":["def dumaArticle32MediaEmploymentLeadMonths : Nat := 2","theorem duma_article32_media_employment_lead_months : dumaArticle32MediaEmploymentLeadMonths = 2 := by decide"],
- "33":["def dumaArticle33ObserverListSubmissionLeadDays : Nat := 3","def dumaArticle33ObserversPerCommissionPerVotingDayMaximum : Nat := 3","theorem duma_article33_observer_constraints : dumaArticle33ObserverListSubmissionLeadDays = 3 ∧ dumaArticle33ObserversPerCommissionPerVotingDayMaximum = 3 := by decide"],
+ "33":["def dumaArticle33ObserverListSubmissionLeadDays : Nat := 3","def dumaArticle33ObserversPerAppointingSubjectCommissionPerVotingDayMaximum : Nat := 3","theorem duma_article33_observer_constraints : dumaArticle33ObserverListSubmissionLeadDays = 3 ∧ dumaArticle33ObserversPerAppointingSubjectCommissionPerVotingDayMaximum = 3 := by decide"],
  "35":["def dumaArticle35AccreditationApplicationLeadDays : Nat := 7","theorem duma_article35_accreditation_deadline : dumaArticle35AccreditationApplicationLeadDays = 7 := by decide"],
  "36":["def dumaArticle36PartyListPublicationDeadlineDays : Nat := 3","theorem duma_article36_party_list_publication_deadline : dumaArticle36PartyListPublicationDeadlineDays = 3 := by decide"],
  "38":["def dumaArticle38PartyRepresentativesMaximum : Nat := 500","def dumaArticle38FinancialRepresentativeOrdinaryTermDays : Nat := 90","theorem duma_article38_numeric_limits : dumaArticle38PartyRepresentativesMaximum = 500 ∧ dumaArticle38FinancialRepresentativeOrdinaryTermDays = 90 := by decide"],

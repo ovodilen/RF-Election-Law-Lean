@@ -71,8 +71,8 @@ def dumaArticle33NormP7 : Norm := {
 }
 
 def dumaArticle33ObserverListSubmissionLeadDays : Nat := 3
-def dumaArticle33ObserversPerCommissionPerVotingDayMaximum : Nat := 3
-theorem duma_article33_observer_constraints : dumaArticle33ObserverListSubmissionLeadDays = 3 ∧ dumaArticle33ObserversPerCommissionPerVotingDayMaximum = 3 := by decide
+def dumaArticle33ObserversPerAppointingSubjectCommissionPerVotingDayMaximum : Nat := 3
+theorem duma_article33_observer_constraints : dumaArticle33ObserverListSubmissionLeadDays = 3 ∧ dumaArticle33ObserversPerAppointingSubjectCommissionPerVotingDayMaximum = 3 := by decide
 
 def dumaArticle33Coverage : ArticleCoverage := {
   articleNumber := 33,

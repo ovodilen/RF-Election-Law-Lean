@@ -66,6 +66,7 @@ class DumaArticles31To40Tests(unittest.TestCase):
             self.assertIn(f"theorem dumaArticle{article}Coverage_valid",lean)
         for article,theorem in checks.items():
             self.assertIn(f"theorem {theorem}",(ROOT/"RFElectionLaw"/"Duma"/f"Article{article}.lean").read_text(encoding="utf-8"))
+        self.assertIn("dumaArticle33ObserversPerAppointingSubjectCommissionPerVotingDayMaximum",(ROOT/"RFElectionLaw"/"Duma"/"Article33.lean").read_text(encoding="utf-8"))
 
     def test_exports_match_metadata(self):
         exporter.export(ROOT)

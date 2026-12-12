@@ -25,70 +25,70 @@ def gasArticle21NormP2 : Norm := {
   quote := "2. Основными мерами защиты являются:"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item1 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "1) сертификация ГАС \"Выборы\", а также средств ее защиты в порядке, установленном федеральным законодательством;",
   quote := "1) сертификация ГАС \"Выборы\", а также средств ее защиты в порядке, установленном федеральным законодательством;"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item2 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "2) применение сертифицированных специальных программных средств и лицензионных программных средств общего назначения, а также сертифицированных технических средств и средств связи;",
   quote := "2) применение сертифицированных специальных программных средств и лицензионных программных средств общего назначения, а также"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item3 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "3) исключение несанкционированного доступа к ГАС \"Выборы\";",
   quote := "3) исключение несанкционированного доступа к ГАС \"Выборы\";"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item4 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "4) обеспечение подлинности и целостности информации в ГАС \"Выборы\";",
   quote := "4) обеспечение подлинности и целостности информации в ГАС \"Выборы\";"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item5 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "5) защита информации при ее передаче по сетям связи;",
   quote := "5) защита информации при ее передаче по сетям связи;"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item6 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "6) специальная всесторонняя проверка готовности ГАС \"Выборы\" и ее фрагментов перед подготовкой и проведением выборов и референдума;",
   quote := "6) специальная всесторонняя проверка готовности ГАС \"Выборы\" и ее фрагментов перед подготовкой и проведением выборов и рефере"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item7 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "7) применение утвержденной в установленном порядке эксплуатационной документации;",
   quote := "7) применение утвержденной в установленном порядке эксплуатационной документации;"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item8 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "8) организация и проведение работ по обеспечению сохранности и работоспособности комплексов средств автоматизации;",
   quote := "8) организация и проведение работ по обеспечению сохранности и работоспособности комплексов средств автоматизации;"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item9 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "9) подготовка работников, подтвержденная сертификатом о праве эксплуатации комплекса средств автоматизации;",
   quote := "9) подготовка работников, подтвержденная сертификатом о праве эксплуатации комплекса средств автоматизации;"
 }
 
-def gasArticle21NormP2 : Norm := {
+def gasArticle21NormP2Item10 : Norm := {
   kind := .duty,
   who := "Органы и организации, обеспечивающие безопасность информации в ГАС «Выборы»; организации с лицензиями на соответствующие виды деятельности",
   what := "10) установление ответственности за нарушение правил использования и эксплуатации ГАС \"Выборы\" и ее фрагментов.",
@@ -108,16 +108,16 @@ def gasArticle21Coverage : ArticleCoverage := {
   provisions := [
     { id := "article-21/paragraph-1", status := .active, rules := [gasArticle21NormP1] },
     { id := "article-21/paragraph-2", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-1", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-2", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-3", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-4", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-5", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-6", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-7", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-8", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-9", status := .active, rules := [gasArticle21NormP2] },
-    { id := "article-21/paragraph-2/item-10", status := .active, rules := [gasArticle21NormP2] },
+    { id := "article-21/paragraph-2/item-1", status := .active, rules := [gasArticle21NormP2Item1] },
+    { id := "article-21/paragraph-2/item-2", status := .active, rules := [gasArticle21NormP2Item2] },
+    { id := "article-21/paragraph-2/item-3", status := .active, rules := [gasArticle21NormP2Item3] },
+    { id := "article-21/paragraph-2/item-4", status := .active, rules := [gasArticle21NormP2Item4] },
+    { id := "article-21/paragraph-2/item-5", status := .active, rules := [gasArticle21NormP2Item5] },
+    { id := "article-21/paragraph-2/item-6", status := .active, rules := [gasArticle21NormP2Item6] },
+    { id := "article-21/paragraph-2/item-7", status := .active, rules := [gasArticle21NormP2Item7] },
+    { id := "article-21/paragraph-2/item-8", status := .active, rules := [gasArticle21NormP2Item8] },
+    { id := "article-21/paragraph-2/item-9", status := .active, rules := [gasArticle21NormP2Item9] },
+    { id := "article-21/paragraph-2/item-10", status := .active, rules := [gasArticle21NormP2Item10] },
     { id := "article-21/paragraph-3", status := .active, rules := [gasArticle21NormP3] }
   ]
 }
@@ -174,63 +174,63 @@ def gasArticle23NormP3 : Norm := {
   quote := "3. Группа контроля имеет право:"
 }
 
-def gasArticle23NormP3 : Norm := {
+def gasArticle23NormP3Item1 : Norm := {
   kind := .right,
   who := "Избирательные комиссии и комиссии референдума; группа контроля; работники информационного центра",
   what := "1) проверять готовность к работе комплекса средств автоматизации, других технических средств ГАС \"Выборы\";",
   quote := "1) проверять готовность к работе комплекса средств автоматизации, других технических средств ГАС \"Выборы\";"
 }
 
-def gasArticle23NormP3 : Norm := {
+def gasArticle23NormP3Item2 : Norm := {
   kind := .right,
   who := "Избирательные комиссии и комиссии референдума; группа контроля; работники информационного центра",
   what := "2) следить за соблюдением требований инструкций и других документов Центральной избирательной комиссии Российской Федерации и Федерального центра информатизации к использованию ГАС \"Выборы\", в том числе комплексов обработки избирательных бюллетеней, бюллетеней для голосования на референдуме;",
   quote := "2) следить за соблюдением требований инструкций и других документов Центральной избирательной комиссии Российской Федерации и"
 }
 
-def gasArticle23NormP3 : Norm := {
+def gasArticle23NormP3Item3 : Norm := {
   kind := .right,
   who := "Избирательные комиссии и комиссии референдума; группа контроля; работники информационного центра",
   what := "3) знакомиться с любой информацией, вводимой в ГАС \"Выборы\" и выводимой из нее, передаваемой в соответствующую избирательную комиссию, комиссию референдума по сетям связи, а также с иной информацией, необходимой для осуществления контрольных функций;",
   quote := "3) знакомиться с любой информацией, вводимой в ГАС \"Выборы\" и выводимой из нее, передаваемой в соответствующую избирательную "
 }
 
-def gasArticle23NormP3 : Norm := {
+def gasArticle23NormP3Item4 : Norm := {
   kind := .right,
   who := "Избирательные комиссии и комиссии референдума; группа контроля; работники информационного центра",
   what := "4) контролировать правильность ввода данных из протоколов избирательных комиссий, комиссий референдума и правильность повторного ввода или корректировки введенных данных, если об этом было принято соответствующее решение избирательной комиссии;",
   quote := "4) контролировать правильность ввода данных из протоколов избирательных комиссий, комиссий референдума и правильность повторн"
 }
 
-def gasArticle23NormP3 : Norm := {
+def gasArticle23NormP3Item5 : Norm := {
   kind := .right,
   who := "Избирательные комиссии и комиссии референдума; группа контроля; работники информационного центра",
   what := "5) сопоставлять результаты ручной и автоматизированной обработки информации;",
   quote := "5) сопоставлять результаты ручной и автоматизированной обработки информации;"
 }
 
-def gasArticle23NormP3 : Norm := {
+def gasArticle23NormP3Item6 : Norm := {
   kind := .right,
   who := "Избирательные комиссии и комиссии референдума; группа контроля; работники информационного центра",
   what := "6) требовать разъяснения действий у работников, эксплуатирующих комплексы средств автоматизации в соответствующей избирательной комиссии, комиссии референдума;",
   quote := "6) требовать разъяснения действий у работников, эксплуатирующих комплексы средств автоматизации в соответствующей избирательн"
 }
 
-def gasArticle23NormP3 : Norm := {
+def gasArticle23NormP3Item7 : Norm := {
   kind := .right,
   who := "Избирательные комиссии и комиссии референдума; группа контроля; работники информационного центра",
   what := "7) следить за обязательным документированием фактов выполнения действий, предусмотренных регламентами и планами соответствующих избирательных комиссий (записями в журнале, актами, компьютерными распечатками, заверенными подписями членов группы контроля);",
   quote := "7) следить за обязательным документированием фактов выполнения действий, предусмотренных регламентами и планами соответствующ"
 }
 
-def gasArticle23NormP3 : Norm := {
+def gasArticle23NormP3Item8 : Norm := {
   kind := .right,
   who := "Избирательные комиссии и комиссии референдума; группа контроля; работники информационного центра",
   what := "8) привлекать к своей работе экспертов и специалистов в области автоматизированных систем обработки информации по запросу руководителя группы контроля;",
   quote := "8) привлекать к своей работе экспертов и специалистов в области автоматизированных систем обработки информации по запросу рук"
 }
 
-def gasArticle23NormP3 : Norm := {
+def gasArticle23NormP3Item9 : Norm := {
   kind := .right,
   who := "Избирательные комиссии и комиссии референдума; группа контроля; работники информационного центра",
   what := "9) обращаться в соответствующий информационный центр с предложениями и замечаниями.",
@@ -265,15 +265,15 @@ def gasArticle23Coverage : ArticleCoverage := {
     { id := "article-23/paragraph-1", status := .active, rules := [gasArticle23NormP1] },
     { id := "article-23/paragraph-2", status := .active, rules := [gasArticle23NormP2] },
     { id := "article-23/paragraph-3", status := .active, rules := [gasArticle23NormP3] },
-    { id := "article-23/paragraph-3/item-1", status := .active, rules := [gasArticle23NormP3] },
-    { id := "article-23/paragraph-3/item-2", status := .active, rules := [gasArticle23NormP3] },
-    { id := "article-23/paragraph-3/item-3", status := .active, rules := [gasArticle23NormP3] },
-    { id := "article-23/paragraph-3/item-4", status := .active, rules := [gasArticle23NormP3] },
-    { id := "article-23/paragraph-3/item-5", status := .active, rules := [gasArticle23NormP3] },
-    { id := "article-23/paragraph-3/item-6", status := .active, rules := [gasArticle23NormP3] },
-    { id := "article-23/paragraph-3/item-7", status := .active, rules := [gasArticle23NormP3] },
-    { id := "article-23/paragraph-3/item-8", status := .active, rules := [gasArticle23NormP3] },
-    { id := "article-23/paragraph-3/item-9", status := .active, rules := [gasArticle23NormP3] },
+    { id := "article-23/paragraph-3/item-1", status := .active, rules := [gasArticle23NormP3Item1] },
+    { id := "article-23/paragraph-3/item-2", status := .active, rules := [gasArticle23NormP3Item2] },
+    { id := "article-23/paragraph-3/item-3", status := .active, rules := [gasArticle23NormP3Item3] },
+    { id := "article-23/paragraph-3/item-4", status := .active, rules := [gasArticle23NormP3Item4] },
+    { id := "article-23/paragraph-3/item-5", status := .active, rules := [gasArticle23NormP3Item5] },
+    { id := "article-23/paragraph-3/item-6", status := .active, rules := [gasArticle23NormP3Item6] },
+    { id := "article-23/paragraph-3/item-7", status := .active, rules := [gasArticle23NormP3Item7] },
+    { id := "article-23/paragraph-3/item-8", status := .active, rules := [gasArticle23NormP3Item8] },
+    { id := "article-23/paragraph-3/item-9", status := .active, rules := [gasArticle23NormP3Item9] },
     { id := "article-23/paragraph-4", status := .active, rules := [gasArticle23NormP4] },
     { id := "article-23/paragraph-5", status := .active, rules := [gasArticle23NormP5] },
     { id := "article-23/paragraph-6", status := .active, rules := [gasArticle23NormP6] }

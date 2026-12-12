@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "act_id": "fkz-5-2004-referendum",
+  "batch": "articles-21-30",
+  "scope": "Federal Constitutional Law No. 5-FKZ of 28.06.2004, Articles 21–30",
+  "source": {
+    "source_basis": "user_supplied_mhtml_export",
+    "source_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.manifest.json",
+    "sha256": "0b934387caf7fab0a8a77d43ed654340d76c3d09b0d7b8267ae685fb841eb87f",
+    "byte_length": 423034,
+    "html_payload_sha256": "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929802a9b24c71b59b",
+    "html_payload_byte_length": 421974,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown",
+    "server_authenticated_by_tls": null,
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594",
+    "official_raw_response_archived": false,
+    "edition_date_reported": "2021-12-30",
+    "latest_amending_act_listed": "Federal Constitutional Law of 30.12.2021 No. 4-FKZ",
+    "checked_on": "2026-12-12"
+  },
+  "article_titles": {
+    "21": "Реализация инициативы проведения всенародного голосования по проекту новой Конституции Российской Федерации",
+    "22": "Реализация инициативы проведения референдума в соответствии с международным договором Российской Федерации",
+    "23": "Назначение референдума",
+    "24": "Система и статус комиссий референдума",
+    "25": "Порядок формирования специальных территориальных комиссий",
+    "26": "Порядок и сроки формирования участковых комиссий",
+    "27": "Порядок назначения и срок полномочий членов комиссий референдума с правом совещательного голоса",
+    "28": "Организация деятельности комиссий референдума",
+    "29": "Статус членов комиссий референдума",
+    "30": "Полномочия Центральной избирательной комиссии Российской Федерации"
+  },
+  "expected_article_counts": {
+    "21": 1,
+    "22": 2,
+    "23": 7,
+    "24": 9,
+    "25": 4,
+    "26": 12,
+    "27": 7,
+    "28": 16,
+    "29": 1,
+    "30": 21
+  },
+  "current_text_cross_checks": {
+    "21": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/5d9260b50a892d8a88fa4f3b63efc88c225aba66/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "22": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/29c1b60c9620bedfc65429a57cbb91138a90e169/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "23": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/6a034c9b7a80bc07fdc4728ba1ee14e77031c213/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "24": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/42ad11bd3e7f0e80ca5677f5268d6047103f779b/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "25": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/f0a51d466de530e10ab48cd665fb1e52280751d8/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "26": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/d531591c47e01d086cf46244a762f5b0eaabd674/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "27": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/9a888d0bd384d636e46dbadf1715ba11e098940b/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "28": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/5b17f4b4a9aa5211b3ed70cbbd784fd8d5968d65/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "29": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/9c344b9d852c6307c5f75e37e5b424286364a91f/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    },
+    "30": {
+      "provider": "ConsultantPlus",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/93adba1b215394acd9177cef570a7e21a4ac22ac/",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "status": "secondary_reference_cross_check_only"
+    }
+  },
+  "actors": {
+    "21": "Конституционное Собрание; федеральные органы государственной власти; Президент Российской Федерации",
+    "22": "Федеральные органы государственной власти; органы, к компетенции которых международным договором отнесено рассмотрение проекта нормативного акта или вопроса государственного значения",
+    "23": "Президент Российской Федерации; Конституционный Суд Российской Федерации; федеральные органы государственной власти",
+    "24": "Избирательные комиссии; Центральная избирательная комиссия Российской Федерации; избирательные комиссии субъектов Российской Федерации; специальные территориальные комиссии; участковые комиссии референдума; суды",
+    "25": "Избирательные комиссии субъектов Российской Федерации; Центральная избирательная комиссия Российской Федерации; специальные территориальные комиссии; участковые комиссии референдума",
+    "26": "Территориальные комиссии; участковые комиссии референдума; органы и лица, участвующие в формировании комиссий",
+    "27": "Инициативная группа по проведению референдума; политические партии; члены комиссий референдума с правом совещательного голоса",
+    "28": "Комиссии референдума; члены комиссий с правом решающего голоса; председатели, заместители председателей и секретари комиссий",
+    "29": "Члены комиссий референдума с правом решающего голоса и с правом совещательного голоса",
+    "30": "Центральная избирательная комиссия Российской Федерации"
+  },
+  "family": {
+    "21": "constitutional_assembly_initiative",
+    "22": "treaty_based_referendum_initiative",
+    "23": "referendum_appointment",
+    "24": "referendum_commission_system",
+    "25": "special_territorial_commission_formation",
+    "26": "precinct_commission_formation",
+    "27": "advisory_vote_commission_members",
+    "28": "referendum_commission_procedure",
+    "29": "commission_member_status",
+    "30": "central_election_commission_powers"
+  },
+  "structure_notes": {
+    "21": "Статья не содержит нумерованных частей; текст сохранён как article_body.",
+    "23": "Вставная часть 1¹ сохранена с буквальной нумерацией источника.",
+    "24": "Часть 2 содержит четыре комиссии; элементы перечня сохранены дочерними узлами части 2.",
+    "26": "Вложенные перечни части 1 (3 элемента) и части 6 (2 элемента) сохранены дочерними узлами.",
+    "28": "Часть 2 содержит перечень из 12 решений; все решения сохранены дочерними узлами части 2.",
+    "29": "Статья не содержит нумерованных частей; текст сохранён как article_body.",
+    "30": "Вводная формула о полномочиях ЦИК России и перечень из 20 подпунктов представлены как article_body и 20 дочерних list_item узлов."
+  },
+  "interpretive_limits": [
+    "NormKind and actor annotations are provisional navigation hints, not authoritative legal conclusions.",
+    "Lean proves structural inventory and validity of represented data, not legal correctness, applicability to a case, constitutionality, or interpretation.",
+    "The MHTML has no embedded source-origin proof. SHA-256 identifies the supplied bytes only; transport and TLS authentication are unknown.",
+    "The official portal raw response is not archived. The secondary-reference edition cross-check does not authenticate the supplied MHTML.",
+    "Numeric values remain source text; this batch does not calculate deadlines, dates, committee composition, or the real-world satisfaction of statutory conditions."
+  ]
+}

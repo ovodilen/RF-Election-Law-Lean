@@ -41,7 +41,8 @@ def classify(article, text):
     return "other"
 
 def part_code(value):
-    return re.sub(r"[.-]", "_", value.translate(str.maketrans("¹²³⁴⁵⁶⁷⁸⁹", "123456789")))
+    superscript_digits = str.maketrans({char: f"_{digit}" for digit, char in enumerate("⁰¹²³⁴⁵⁶⁷⁸⁹")})
+    return re.sub(r"[.-]", "_", value.translate(superscript_digits))
 
 def declaration(article, unit):
     if unit["node_type"] == "article_body":

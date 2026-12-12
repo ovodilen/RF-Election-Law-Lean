@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Articles 51–60",
+  "article_count": 10,
+  "structural_provision_count": 59,
+  "active_provision_count": 59,
+  "rule_count": 59,
+  "provisional_rule_count": 59,
+  "repealed_provision_count": 0,
+  "article_summaries": {
+    "51": {
+      "structural_provision_count": 15,
+      "active_provision_count": 15,
+      "rule_count": 15,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 4,
+        "effect": 1,
+        "procedure": 5,
+        "prohibition": 2,
+        "right": 3
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "52": {
+      "structural_provision_count": 3,
+      "active_provision_count": 3,
+      "rule_count": 3,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "prohibition": 1,
+        "right": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "53": {
+      "structural_provision_count": 6,
+      "active_provision_count": 6,
+      "rule_count": 6,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 1,
+        "prohibition": 3
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "54": {
+      "structural_provision_count": 4,
+      "active_provision_count": 4,
+      "rule_count": 4,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "prohibition": 2
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "55": {
+      "structural_provision_count": 8,
+      "active_provision_count": 8,
+      "rule_count": 8,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 2,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 2
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "56": {
+      "structural_provision_count": 9,
+      "active_provision_count": 9,
+      "rule_count": 9,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 2,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 5
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "57": {
+      "structural_provision_count": 1,
+      "active_provision_count": 1,
+      "rule_count": 1,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "58": {
+      "structural_provision_count": 7,
+      "active_provision_count": 7,
+      "rule_count": 7,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 1,
+        "prohibition": 3,
+        "right": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "59": {
+      "structural_provision_count": 3,
+      "active_provision_count": 3,
+      "rule_count": 3,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "60": {
+      "structural_provision_count": 3,
+      "active_provision_count": 3,
+      "rule_count": 3,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "prohibition": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    }
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "latest_consolidation_context": {
+    "federal_law_99_fz": {
+      "date": "2024-05-15",
+      "number": "99-ФЗ",
+      "affected_articles": [
+        "51",
+        "52",
+        "55",
+        "60"
+      ],
+      "transition": "Для соответствующих редакций статей 51, 52, 55 и 60 закреплено применение к правоотношениям по выборам и референдумам, назначенным после 15.05.2024."
+    },
+    "federal_law_184_fz": {
+      "date": "2023-05-29",
+      "number": "184-ФЗ",
+      "affected_articles": [
+        "51",
+        "55"
+      ],
+      "transition": "Для соответствующих положений статей 51 и 55 переходные примечания указывают на применение к выборам, назначенным после 29.05.2023."
+    },
+    "federal_law_115_fz": {
+      "date": "2021-04-30",
+      "number": "115-ФЗ",
+      "affected_articles": [
+        "51"
+      ],
+      "transition": "Редакция статьи 51 в связи с Федеральным законом № 115-ФЗ применяется к правоотношениям по выборам, назначенным после 30.04.2021."
+    },
+    "federal_law_154_fz": {
+      "date": "2020-05-23",
+      "number": "154-ФЗ",
+      "affected_articles": [
+        "51"
+      ],
+      "transition": "Редакция статьи 51 по Федеральному закону № 154-ФЗ применяется к правоотношениям по выборам, назначенным после 23.05.2020."
+    },
+    "federal_law_267_fz": {
+      "date": "2020-07-31",
+      "number": "267-ФЗ",
+      "affected_articles": [
+        "56",
+        "60"
+      ],
+      "transition": "Положения статей 56 и 60 в соответствующих редакциях применяются к правоотношениям по выборам и референдумам, назначенным после 31.07.2020."
+    },
+    "federal_law_91_fz": {
+      "date": "2021-04-20",
+      "number": "91-ФЗ",
+      "affected_articles": [
+        "58"
+      ],
+      "transition": "Положения статьи 58 в редакции Федерального закона № 91-ФЗ применяются к правоотношениям по выборам, назначенным после 20.04.2021."
+    },
+    "federal_law_498_fz": {
+      "date": "2022-12-05",
+      "number": "498-ФЗ",
+      "affected_articles": [
+        "58"
+      ],
+      "transition": "Изменения части 4.1 статьи 58 по Федеральному закону № 498-ФЗ применяются к правоотношениям по выборам, назначенным после 05.12.2022."
+    },
+    "federal_law_60_fz": {
+      "date": "2022-03-14",
+      "number": "60-ФЗ",
+      "affected_articles": [
+        "54"
+      ],
+      "transition": "Часть 4 статьи 54 введена Федеральным законом № 60-ФЗ; отдельное переходное условие в сверенной странице статьи не отображено."
+    }
+  },
+  "interpretive_notes": {},
+  "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed"
+}

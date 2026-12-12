@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 57",
+  "article_title": "Информационное обеспечение выборов депутатов Государственной Думы",
+  "structural_provision_count": 1,
+  "active_provision_count": 1,
+  "rule_count": 1,
+  "provisional_rule_count": 1,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "effect": 1
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/15d1e8b286be303846a2a302dd55fcd85179f160/",
+    "transitional_applicability": "На сверенной странице КонсультантПлюс отдельная примечательная оговорка о переходном применении статьи 57 не отображена.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [],
+  "structure_notes": [
+    "Статья 57 состоит из одного ненумерованного абзаца. Он сохранён как article-57/body, а не как вымышленная часть 1."
+  ],
+  "interpretive_notes": []
+}

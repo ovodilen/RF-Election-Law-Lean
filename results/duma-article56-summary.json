@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 56",
+  "article_title": "Выбытие кандидатов, отзыв федеральных списков кандидатов",
+  "structural_provision_count": 9,
+  "active_provision_count": 9,
+  "rule_count": 9,
+  "provisional_rule_count": 9,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "effect": 2,
+    "procedure": 1,
+    "prohibition": 1,
+    "right": 5
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/8e9ed5491b5eec018b3a9a29a277ead59f669701/",
+    "transitional_applicability": "Положения статьи 56 в редакции Федерального закона от 31.07.2020 № 267-ФЗ применяются к правоотношениям по выборам и референдумам, назначенным после 31.07.2020.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 56 - Федеральный закон от 31.07.2020 № 267-ФЗ)"
+  ],
+  "structure_notes": [
+    "Девять частей регулируют отказ кандидата от участия, отзыв списков и последствия выбытия; внутренние перечисления не выделяются в отдельные части."
+  ],
+  "interpretive_notes": []
+}

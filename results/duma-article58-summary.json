@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 58",
+  "article_title": "Информирование избирателей",
+  "structural_provision_count": 7,
+  "active_provision_count": 7,
+  "rule_count": 7,
+  "provisional_rule_count": 7,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 2,
+    "effect": 1,
+    "prohibition": 3,
+    "right": 1
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/bb70796201d63834ccbf78cf1cb387487d0cffdf/",
+    "transitional_applicability": "Редакция статьи 58 по Федеральному закону № 91-ФЗ применяется к правоотношениям по выборам, назначенным после 20.04.2021; изменения части 4.1 по Федеральному закону № 498-ФЗ применяются к правоотношениям по выборам, назначенным после 05.12.2022.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 58 - Федеральный закон от 20.04.2021 № 91-ФЗ)"
+  ],
+  "structure_notes": [
+    "Вставная часть 4.1 сохранена как самостоятельное верхнеуровневое положение article-58/paragraph-4.1. Часть введена Федеральным законом № 91-ФЗ и изменена Федеральным законом № 498-ФЗ."
+  ],
+  "interpretive_notes": []
+}

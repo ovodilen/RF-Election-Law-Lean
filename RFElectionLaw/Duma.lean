@@ -48,3 +48,13 @@ import RFElectionLaw.Duma.Article47
 import RFElectionLaw.Duma.Article48
 import RFElectionLaw.Duma.Article49
 import RFElectionLaw.Duma.Article50
+import RFElectionLaw.Duma.Article51
+import RFElectionLaw.Duma.Article52
+import RFElectionLaw.Duma.Article53
+import RFElectionLaw.Duma.Article54
+import RFElectionLaw.Duma.Article55
+import RFElectionLaw.Duma.Article56
+import RFElectionLaw.Duma.Article57
+import RFElectionLaw.Duma.Article58
+import RFElectionLaw.Duma.Article59
+import RFElectionLaw.Duma.Article60

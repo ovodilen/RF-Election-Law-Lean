@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-19-2003",
+  "scope": "Federal Law No. 19-FZ of 10.01.2003, Articles 71–80",
+  "article_count": 10,
+  "structural_provision_count": 190,
+  "active_provision_count": 174,
+  "repealed_provision_count": 16,
+  "rule_count": 174,
+  "provisional_rule_count": 174,
+  "articles": {
+    "71": {
+      "source_article_number": "71",
+      "structural_provision_count": 25,
+      "active_provision_count": 25,
+      "repealed_provision_count": 0,
+      "rule_count": 25,
+      "rule_kind_counts": {
+        "duty": 2,
+        "other": 13,
+        "power": 1,
+        "procedure": 2,
+        "prohibition": 5,
+        "right": 2
+      }
+    },
+    "72": {
+      "source_article_number": "72",
+      "structural_provision_count": 15,
+      "active_provision_count": 14,
+      "repealed_provision_count": 1,
+      "rule_count": 14,
+      "rule_kind_counts": {
+        "duty": 1,
+        "other": 13
+      }
+    },
+    "73": {
+      "source_article_number": "73",
+      "structural_provision_count": 46,
+      "active_provision_count": 39,
+      "repealed_provision_count": 7,
+      "rule_count": 39,
+      "rule_kind_counts": {
+        "duty": 4,
+        "effect": 2,
+        "other": 17,
+        "power": 4,
+        "procedure": 2,
+        "prohibition": 4,
+        "right": 6
+      }
+    },
+    "74": {
+      "source_article_number": "74",
+      "structural_provision_count": 26,
+      "active_provision_count": 24,
+      "repealed_provision_count": 2,
+      "rule_count": 24,
+      "rule_kind_counts": {
+        "duty": 5,
+        "effect": 1,
+        "other": 14,
+        "procedure": 1,
+        "right": 3
+      }
+    },
+    "75": {
+      "source_article_number": "75",
+      "structural_provision_count": 24,
+      "active_provision_count": 22,
+      "repealed_provision_count": 2,
+      "rule_count": 22,
+      "rule_kind_counts": {
+        "duty": 5,
+        "other": 14,
+        "power": 1,
+        "right": 2
+      }
+    },
+    "76": {
+      "source_article_number": "76",
+      "structural_provision_count": 29,
+      "active_provision_count": 26,
+      "repealed_provision_count": 3,
+      "rule_count": 26,
+      "rule_kind_counts": {
+        "duty": 2,
+        "other": 19,
+        "power": 3,
+        "right": 2
+      }
+    },
+    "77": {
+      "source_article_number": "77",
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "repealed_provision_count": 0,
+      "rule_count": 5,
+      "rule_kind_counts": {
+        "other": 2,
+        "power": 1,
+        "procedure": 2
+      }
+    },
+    "78": {
+      "source_article_number": "78",
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "repealed_provision_count": 0,
+      "rule_count": 5,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "power": 1,
+        "procedure": 1,
+        "prohibition": 1
+      }
+    },
+    "79": {
+      "source_article_number": "79",
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "repealed_provision_count": 0,
+      "rule_count": 5,
+      "rule_kind_counts": {
+        "other": 2,
+        "procedure": 2,
+        "right": 1
+      }
+    },
+    "80": {
+      "source_article_number": "80",
+      "structural_provision_count": 10,
+      "active_provision_count": 9,
+      "repealed_provision_count": 1,
+      "rule_count": 9,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "other": 5,
+        "power": 1,
+        "prohibition": 1
+      }
+    }
+  },
+  "source": {
+    "source_basis": "user_supplied_mhtml_export",
+    "source_path": "sources/user-provided/2026-12-11/fz-19-2003.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/fz-19-2003.manifest.json",
+    "sha256": "5063ac7e95c625cd16d7427f863c3b690546e450c56bb2ca10cd4074e9282f4e",
+    "byte_length": 684590,
+    "html_payload_sha256": "d34307d6af1e909e9981f4b7d055f57e0d33369917bbf5743959a5696745128d",
+    "html_payload_byte_length": 678682,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown",
+    "server_authenticated_by_tls": null,
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102079674",
+    "official_raw_response_archived": false,
+    "edition_date_reported": "2024-08-08",
+    "latest_amendment_listed": "Федеральный закон от 08.08.2024 № 232-ФЗ",
+    "checked_on": "2026-12-12"
+  },
+  "article_source_numbers": {
+    "71": "71",
+    "72": "72",
+    "73": "73",
+    "74": "74",
+    "75": "75",
+    "76": "76",
+    "77": "77",
+    "78": "78",
+    "79": "79",
+    "80": "80"
+  },
+  "current_text_cross_checks": {
+    "71": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/c96677de6e310bdd8622a68189cac0f0e3125a13/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    },
+    "72": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/9330d6db3859e07d1f8dd4432a6805bc7ba0c0d5/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    },
+    "73": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/24719a65f47c40dff993cd37221de6b7cb4ae12a/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    },
+    "74": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/692173fca2ecb1b03714ba594a2b976b00d27385/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    },
+    "75": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/70c064cb8c6c3e41ff7515a86b4783bdf0ae3f52/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    },
+    "76": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/79ca6635046f29e9531b8a59c1348fb66e438cff/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    },
+    "77": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/a90a2145a34de6130bfb4367daec059ac75a9614/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    },
+    "78": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/1ce0da0c0d969c9324f3adef85b01af49c446288/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    },
+    "79": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/c501b0f09507a9306ded33771ded1bc191a04fb2/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    },
+    "80": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_only",
+      "edition_date_reported": "2024-08-08",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/dd810594e3185d7efa273ed48114d63a3aaf69df/",
+      "additional_secondary_reference": "https://base.garant.ru/185413/"
+    }
+  },
+  "latest_consolidation_context": {
+    "latest_amending_act_listed": "Federal Law of 08.08.2024 No. 232-FZ",
+    "edition_date_reported": "2024-08-08",
+    "checked_on": "2026-12-12",
+    "secondary_sources": [
+      {
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/"
+      },
+      {
+        "provider": "Garant",
+        "url": "https://base.garant.ru/185413/"
+      }
+    ],
+    "affects_this_batch": false,
+    "affected_batch_articles": [],
+    "note": "ConsultantPlus lists the current consolidated edition as amended on 08.08.2024, including Federal Law No. 232-FZ. Article pages 71–80 use that same edition. This secondary cross-check does not authenticate the supplied MHTML archive."
+  },
+  "article_structure_notes": {
+    "71": "Сохранены пункты 7¹ и 10¹, а также два самостоятельных перечня: пункт 7 (три порога количества переносных ящиков) и пункт 7¹ (четыре основания увеличения числа ящиков). Числовая модель отражает окно подачи заявления, пороги числа ящиков, предел выдачи бюллетеней и минимальное число участников выездного голосования.",
+    "72": "Сохранён вставной пункт 1¹ об электронном протоколе и девять подпунктов пункта 2. Пункт 4 прямо помечен утратившим силу; он остаётся отдельным узлом покрытия без активной Norm.",
+    "73": "Сохранены все 31 верхнеуровневый пункт, включая отменённый вставной пункт 6¹, и два перечня по семь подпунктов в пунктах 5 и 6. В каждом перечне подпункты 5–7 утратили силу; они не удаляются и не получают действующую Norm.",
+    "74": "Сохранены 18 пунктов и два вложенных перечня (пункты 7 и 9). Вставной подпункт 2¹ пункта 7 сохранён; отменённые подпункт 4 пункта 7 и подпункт 3 пункта 9 остаются в структуре.",
+    "75": "Сохранены 16 пунктов и два перечня (пункты 6 и 8). Отменены подпункт 5 пункта 6 и подпункт 3 пункта 8; оба остаются отдельными узлами с родительскими ссылками.",
+    "76": "Сохранены вставной пункт 2¹ и три перечня (пункты 2, 4 и 5). Отменены подпункты 5¹ и 9 пункта 2 и подпункт 1 пункта 4; все три имеют явные статусы repealed.",
+    "77": "Пять действующих пунктов описывают повторное голосование, назначение двух кандидатов с наибольшим результатом, замену выбывшего кандидата и исключительный случай голосования по одной кандидатуре.",
+    "78": "Пять действующих пунктов описывают основания и сроки повторных выборов, сокращение избирательных сроков и ограничения повторного выдвижения кандидатов.",
+    "79": "Пять действующих пунктов регулируют ознакомление с итогами, предварительные данные и официальное опубликование региональных и федеральных результатов.",
+    "80": "Сохранены десять пунктов, из которых пункт 5 прямо утратил силу. Пункты 1–4 и 6–10 описывают использование ГАС «Выборы», передачу данных, контроль и доступность информации."
+  },
+  "interpretive_notes": [
+    "Пакет представляет предварительную текстовую и структурную формализацию, а не юридическое заключение.",
+    "Все 190 узлов статей 71–80 извлечены из закреплённого MHTML; полный текст каждого узла сохраняется без сокращения в поле what.",
+    "Вложенные подпункты сохранены отдельными узлами с parent_provision_id; вставные номера с надстрочными цифрами сохранены в исходном виде.",
+    "Отменённые пункты и подпункты остаются в ArticleCoverage и в JSONL/CSV со статусом repealed, но не получают действующей декларации Norm.",
+    "Числовые модели содержат только явно выраженные величины, используемые в этих статьях; они не вычисляют даты, фактическое исполнение условий или юридические последствия.",
+    "NormKind и actor являются предварительными навигационными аннотациями, а не юридически установленными квалификациями.",
+    "Lean ArticleCoverage проверяет структурную полноту и наличие Norm для действующих узлов, но не доказывает верность юридической интерпретации."
+  ],
+  "numeric_models": {
+    "71": {
+      "voter_request_submission_window_days_before_vote": 10,
+      "voter_request_latest_submission_hours_before_close": 6,
+      "commission_notice_before_offsite_departure_minutes": 30,
+      "portable_box_tier_1_voter_boundary": 501,
+      "portable_box_tier_1_box_count": 1,
+      "portable_box_tier_2_voter_boundary": 1001,
+      "portable_box_tier_2_box_count": 2,
+      "portable_box_tier_3_voter_threshold": 1001,
+      "portable_box_tier_3_box_count": 3,
+      "additional_portable_boxes_maximum": 2,
+      "additional_boxes_special_voter_count_threshold": 50,
+      "additional_boxes_special_voter_age_threshold": 80,
+      "offsite_ballot_issue_maximum_excess_percent": 5,
+      "offsite_ballot_issue_minimum_absolute_count": 2,
+      "minimum_commission_members_offsite_voting": 2,
+      "minimum_observers_for_equal_access": 2,
+      "earliest_additional_offsite_voting_days_before_vote": 7
+    },
+    "72": {},
+    "73": {},
+    "74": {
+      "territorial_commission_tabulation_deadline_days_after_vote": 3
+    },
+    "75": {
+      "subject_commission_tabulation_deadline_days_after_vote": 5
+    },
+    "76": {
+      "cec_results_determination_deadline_days_after_vote": 10,
+      "winner_minimum_vote_share_percent": 50,
+      "invalidated_precincts_voter_list_share_threshold_percent": 25
+    },
+    "77": {
+      "candidate_count_trigger_for_runoff": 2,
+      "runoff_day_after_general_election": 21,
+      "runoff_publication_deadline_days_after_decision": 2,
+      "replacement_candidate_consent_deadline_days_after_withdrawal": 2,
+      "replacement_runoff_first_sunday_offset_days": 14,
+      "single_candidate_runoff_minimum_vote_share_percent": 50
+    },
+    "78": {
+      "repeat_election_notice_deadline_days_after_decision": 3,
+      "repeat_election_voting_deadline_months_after_initial_vote_or_invalidity": 4,
+      "maximum_reduction_of_election_action_deadlines_fraction_numerator": 1,
+      "maximum_reduction_of_election_action_deadlines_fraction_denominator": 3
+    },
+    "79": {
+      "regional_publication_deadline_weeks_after_vote": 2,
+      "corrected_results_publication_deadline_weeks_after_decision": 1,
+      "cec_results_publication_deadline_days_after_protocol": 3,
+      "cec_full_protocol_data_publication_deadline_days_after_protocol": 10,
+      "cec_complete_voting_information_publication_deadline_months_after_vote": 2,
+      "cec_online_publication_deadline_days_after_print_publication": 7,
+      "cec_online_information_retention_minimum_years": 1
+    },
+    "80": {}
+  },
+  "limits": [
+    "Формализация предварительная, текстовая и не является юридическим заключением.",
+    "Использован закреплённый пользовательский MHTML-архив; SHA-256 подтверждает идентичность байтов, но не происхождение от официального сервера.",
+    "Транспорт загрузки неизвестен; TLS-аутентификация не подтверждена. Официальный raw response портала в этом PR не архивируется.",
+    "Редакция от 08.08.2024 проверена по страницам статей в ConsultantPlus и истории изменений Garant как по вторичным источникам; это не доказывает подлинность MHTML.",
+    "Полный текст каждого положения сохраняется в Norm.what; quote является префиксом до 160 символов.",
+    "Actor и rule_kind являются предварительными навигационными аннотациями, а не доказанной юридической квалификацией.",
+    "Теоремы ArticleCoverage проверяют структуру и наличие норм, но не истинность юридической интерпретации."
+  ],
+  "official_raw_response_archived": false,
+  "coverage_effect": "none; data/coverage.json remains locator_recorded because the archived MHTML has no embedded proof of source origin"
+}

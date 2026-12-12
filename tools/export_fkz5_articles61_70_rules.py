@@ -343,10 +343,10 @@ def export(root: Path = ROOT) -> dict:
     results = root / "results"
     results.mkdir(parents=True, exist_ok=True)
     lean_path.write_text(render_lean(result), encoding="utf-8")
-    (results / "fkz5-articles51-60-rules.jsonl").write_text(
+    (results / "fkz5-articles61-70-rules.jsonl").write_text(
         "".join(json.dumps(rule, ensure_ascii=False, separators=(",", ":")) + "\n" for rule in rules), encoding="utf-8"
     )
-    with (results / "fkz5-articles51-60-rules.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+    with (results / "fkz5-articles61-70-rules.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\r\n")
         writer.writeheader()
         writer.writerows(flatten(rule) for rule in rules)
@@ -364,7 +364,7 @@ def export(root: Path = ROOT) -> dict:
         "interpretive_limits": data["interpretive_limits"], "official_raw_response_archived": False,
         "coverage_effect": "none; data/coverage.json remains locator_recorded because the user-supplied MHTML has no embedded source-origin proof"
     }
-    (results / "fkz5-articles51-60-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (results / "fkz5-articles61-70-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return summary
 
 

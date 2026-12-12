@@ -786,6 +786,10 @@
       "note": "Справочная редакция подтверждается по перечню изменений и странице документа; она не заменяет архив оригинального официального raw response."
     }
   },
+  "latest_consolidation_context": [
+    "The supplied MHTML revision list ends with Federal Law of 08.08.2024 No. 232-FZ.",
+    "ConsultantPlus lists the edition of 08.08.2024 and no later amending act in its document history as checked on 12.12.2026."
+  ],
   "article_structure_notes": {
     "1": [
       "Two numbered paragraphs."

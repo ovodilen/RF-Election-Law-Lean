@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 67",
+  "article_title": "Условия проведения предвыборной агитации посредством агитационных публичных мероприятий",
+  "structural_provision_count": 9,
+  "active_provision_count": 9,
+  "rule_count": 9,
+  "provisional_rule_count": 9,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 4,
+    "effect": 1,
+    "procedure": 1,
+    "prohibition": 2,
+    "right": 1
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/3ea4fe719d83296c690172fd5b551ed1bd16c179/",
+    "transitional_applicability": "На сверенной странице КонсультантПлюс отдельная примечательная оговорка о переходном применении статьи 67 не отображена.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [],
+  "structure_notes": [
+    "Перечни случаев и условий внутри частей 4 и 8 сохраняются как вложенный текст; самостоятельные структурные положения — части 1–9."
+  ],
+  "interpretive_notes": []
+}

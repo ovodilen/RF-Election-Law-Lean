@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 68",
+  "article_title": "Условия изготовления и распространения печатных, аудиовизуальных и иных предвыборных агитационных материалов",
+  "structural_provision_count": 12,
+  "active_provision_count": 12,
+  "rule_count": 12,
+  "provisional_rule_count": 12,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 5,
+    "effect": 1,
+    "prohibition": 4,
+    "right": 2
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/0115c4681d3545fbfa84513cc0c6afae97f2c26a/",
+    "transitional_applicability": "Статья 68 в редакции Федерального закона № 43-ФЗ применяется к правоотношениям по выборам, назначенным после 09.03.2021; редакция по Федеральному закону № 91-ФЗ — после 20.04.2021. Положения статьи 68 в редакции Федерального закона № 130-ФЗ применяются к правоотношениям по выборам и референдумам, назначенным после 02.05.2026.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 68 - федеральные законы от 09.03.2021 № 43-ФЗ, от 20.04.2021 № 91-ФЗ, от 02.05.2026 № 130-ФЗ)"
+  ],
+  "structure_notes": [
+    "Перечни условий и подпункты внутри частей остаются вложенными элементами родительских частей; самостоятельных вставных частей в этой статье нет."
+  ],
+  "interpretive_notes": []
+}

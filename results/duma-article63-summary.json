@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 63",
+  "article_title": "Агитационный период",
+  "structural_provision_count": 4,
+  "active_provision_count": 4,
+  "rule_count": 4,
+  "provisional_rule_count": 4,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "effect": 1,
+    "procedure": 2,
+    "prohibition": 1
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/46d66ff64bb83827b0c5cdcc3fb591405dcdeb42/",
+    "transitional_applicability": "Статья 63 в редакции Федерального закона № 89-ФЗ применяется к правоотношениям по выборам, назначенным после 05.04.2021; редакция по Федеральному закону № 115-ФЗ — к правоотношениям по выборам, назначенным после 30.04.2021.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 63 - федеральные законы от 05.04.2021 № 89-ФЗ, от 30.04.2021 № 115-ФЗ)"
+  ],
+  "structure_notes": [
+    "Четыре части регулируют начало и окончание агитационного периода, период агитации в СМИ и ограничения дня голосования. Они представлены самостоятельными верхнеуровневыми положениями."
+  ],
+  "interpretive_notes": []
+}

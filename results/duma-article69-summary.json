@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 69",
+  "article_title": "Ограничения при проведении предвыборной агитации",
+  "structural_provision_count": 10,
+  "active_provision_count": 10,
+  "rule_count": 10,
+  "provisional_rule_count": 10,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 3,
+    "prohibition": 7
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/40eea858c7959c67c42e02c0f63eaae8ab6735b0/",
+    "transitional_applicability": "Статья 69 в редакции Федерального закона № 43-ФЗ применяется к правоотношениям по выборам, назначенным после 09.03.2021; редакция по Федеральному закону № 184-ФЗ — к правоотношениям по выборам, назначенным после 29.05.2023.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 69 - федеральные законы от 09.03.2021 № 43-ФЗ, от 29.05.2023 № 184-ФЗ)"
+  ],
+  "structure_notes": [
+    "Перечни запретов и ограничений внутри частей остаются вложенными элементами; самостоятельные структурные положения — части 1–10."
+  ],
+  "interpretive_notes": []
+}

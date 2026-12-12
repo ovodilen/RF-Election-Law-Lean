@@ -33,6 +33,8 @@ jobs:
       - run: git diff --exit-code -- results/rules.csv results/summary.json
       - run: python tools/export_articles1_10_1_rules.py
       - run: git diff --exit-code -- RFElectionLaw/Articles1_10_1.lean results/articles1-10_1-rules.jsonl results/articles1-10_1-rules.csv results/articles1-10_1-summary.json
+      - run: python tools/export_presidential_articles1_10_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/PresidentialElection/Articles1_10.lean results/presidential-articles1-10-rules.jsonl results/presidential-articles1-10-rules.csv results/presidential-articles1-10-summary.json
       - run: python tools/export_article12_rules.py
       - run: git diff --exit-code -- results/article12-rules.csv results/article12-summary.json
       - run: python tools/export_article13_rules.py

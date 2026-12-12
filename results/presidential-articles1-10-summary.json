@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-19-2003",
+  "scope": "Federal Law No. 19-FZ, Articles 1–10",
+  "article_count": 10,
+  "structural_provision_count": 52,
+  "active_provision_count": 52,
+  "repealed_provision_count": 0,
+  "rule_count": 52,
+  "provisional_rule_count": 52,
+  "articles": {
+    "1": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "repealed_provision_count": 0,
+      "rule_count": 2,
+      "rule_kind_counts": {
+        "other": 1,
+        "prohibition": 1
+      }
+    },
+    "2": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "repealed_provision_count": 0,
+      "rule_count": 2,
+      "rule_kind_counts": {
+        "effect": 1,
+        "other": 1
+      }
+    },
+    "3": {
+      "structural_provision_count": 24,
+      "active_provision_count": 24,
+      "repealed_provision_count": 0,
+      "rule_count": 24,
+      "rule_kind_counts": {
+        "other": 4,
+        "power": 3,
+        "procedure": 10,
+        "prohibition": 5,
+        "right": 2
+      }
+    },
+    "4": {
+      "structural_provision_count": 1,
+      "active_provision_count": 1,
+      "repealed_provision_count": 0,
+      "rule_count": 1,
+      "rule_kind_counts": {
+        "effect": 1
+      }
+    },
+    "5": {
+      "structural_provision_count": 8,
+      "active_provision_count": 8,
+      "repealed_provision_count": 0,
+      "rule_count": 8,
+      "rule_kind_counts": {
+        "duty": 4,
+        "procedure": 4
+      }
+    },
+    "6": {
+      "structural_provision_count": 3,
+      "active_provision_count": 3,
+      "repealed_provision_count": 0,
+      "rule_count": 3,
+      "rule_kind_counts": {
+        "other": 1,
+        "prohibition": 2
+      }
+    },
+    "7": {
+      "structural_provision_count": 4,
+      "active_provision_count": 4,
+      "repealed_provision_count": 0,
+      "rule_count": 4,
+      "rule_kind_counts": {
+        "other": 3,
+        "power": 1
+      }
+    },
+    "8": {
+      "structural_provision_count": 4,
+      "active_provision_count": 4,
+      "repealed_provision_count": 0,
+      "rule_count": 4,
+      "rule_kind_counts": {
+        "other": 3,
+        "right": 1
+      }
+    },
+    "9": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "repealed_provision_count": 0,
+      "rule_count": 2,
+      "rule_kind_counts": {
+        "duty": 1,
+        "other": 1
+      }
+    },
+    "10": {
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "repealed_provision_count": 0,
+      "rule_count": 2,
+      "rule_kind_counts": {
+        "effect": 1,
+        "other": 1
+      }
+    }
+  },
+  "source": {
+    "source_basis": "user_supplied_mhtml_export",
+    "source_path": "sources/user-provided/2026-12-11/fz-19-2003.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/fz-19-2003.manifest.json",
+    "sha256": "5063ac7e95c625cd16d7427f863c3b690546e450c56bb2ca10cd4074e9282f4e",
+    "byte_length": 684590,
+    "html_payload_sha256": "d34307d6af1e909e9981f4b7d055f57e0d33369917bbf5743959a5696745128d",
+    "html_payload_byte_length": 678682,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown",
+    "server_authenticated_by_tls": null,
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102079674",
+    "official_raw_response_archived": false,
+    "edition_date_reported": "2024-08-08",
+    "latest_amendment_listed": "Федеральный закон от 08.08.2024 № 232-ФЗ",
+    "checked_on": "2026-12-12"
+  },
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_only",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/",
+    "edition_date_reported": "2024-08-08",
+    "checked_on": "2026-12-12",
+    "note": "Справочная редакция подтверждается по перечню изменений и странице документа; она не заменяет архив оригинального официального raw response."
+  },
+  "latest_consolidation_context": [
+    "The supplied MHTML revision list ends with Federal Law of 08.08.2024 No. 232-FZ.",
+    "ConsultantPlus lists the edition of 08.08.2024 and no later amending act in its document history as checked on 12.12.2026."
+  ],
+  "limits": [
+    "Формализация предварительная, текстовая и не является юридическим заключением.",
+    "Источник — пользовательский MHTML-архив из репозитория; встроенный файл не содержит подтверждения происхождения. Транспорт загрузки неизвестен, поэтому не утверждается ни HTTP, ни TLS-аутентификация.",
+    "SHA-256 подтверждает идентичность архивных байтов, но не юридическую аутентичность и не происхождение от официального сервера.",
+    "Справочная редакция 08.08.2024 подтверждена по вторичному источнику; официальный raw response и полный пакет официальных изменений в этом PR не архивируются.",
+    "actor и rule_kind являются предварительными навигационными аннотациями, а не доказанной юридической квалификацией.",
+    "Теоремы ArticleCoverage проверяют структуру и наличие Norm, но не истинность юридической интерпретации.",
+    "Факты о гражданстве, сроках проживания, судимости, административных наказаниях, участии в организациях, календаре выборов и иных условиях остаются внешними входными данными.",
+    "Вложенные подпункты статьи 3 в пункте 5² сохранены как отдельные дочерние структурные узлы; Lean Coverage хранит их плоский перечень ID, а связь с родителем сохранена в metadata/JSONL."
+  ],
+  "official_raw_response_archived": false,
+  "coverage_effect": "none; data/coverage.json remains locator_recorded because the archived MHTML has no embedded proof of source origin"
+}

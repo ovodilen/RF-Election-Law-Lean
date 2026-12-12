@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 51",
+  "article_title": "Регистрация кандидата, выдвинутого по одномандатному избирательному округу",
+  "structural_provision_count": 15,
+  "active_provision_count": 15,
+  "rule_count": 15,
+  "provisional_rule_count": 15,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 4,
+    "effect": 1,
+    "procedure": 5,
+    "prohibition": 2,
+    "right": 3
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/e8af356b7140b46c5348865a01598a84497a9eba/",
+    "transitional_applicability": "Редакция статьи 51 по Федеральному закону № 99-ФЗ применяется к правоотношениям по выборам и референдумам, назначенным после 15.05.2024; редакция по № 184-ФЗ — к выборам, назначенным после 29.05.2023; редакция по № 115-ФЗ — к выборам, назначенным после 30.04.2021; редакция по № 154-ФЗ — к выборам, назначенным после 23.05.2020.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 51 - федеральные законы от 23.05.2020 № 154-ФЗ, от 30.04.2021 № 115-ФЗ, от 29.05.2023 № 184-ФЗ, от 15.05.2024 № 99-ФЗ)"
+  ],
+  "structure_notes": [
+    "Перечень оснований отказа в регистрации внутри части 7 остаётся вложенным в часть 7; он не создаёт самостоятельные части статьи. Часть 15 введена Федеральным законом № 184-ФЗ."
+  ],
+  "interpretive_notes": []
+}

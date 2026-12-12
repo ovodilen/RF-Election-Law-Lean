@@ -64,7 +64,7 @@ class PresidentialArticles21To30Tests(unittest.TestCase):
 
     def test_editorial_and_heading_notes_are_separate(self):
         self.assertTrue(any("Статья в редакции" in n for n in self.data["article_editorial_notes"]["21"]))
-        self.assertTrue(any("Наименование в редакции" in n for n in self.data["article_heading_notes"]["28"]))
+        self.assertTrue(self.data["article_heading_notes"]["28"].startswith("(Наименование в редакции"))
 
     def test_numeric_models_are_literal(self):
         n = self.data["numeric_models"]

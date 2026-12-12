@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 8",
+  "article_title": "Гласность при подготовке и проведении выборов депутатов Государственной Думы",
+  "structural_provision_count": 2,
+  "rule_count": 2,
+  "provisional_rule_count": 2,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 1,
+    "procedure": 1
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "url": "https://www.consultant.ru/document/cons_doc_LAW_159349/6e24082b0e98e57a0d005f9c20016b1393e16380/",
+    "edition_date_reported": "2026-05-02",
+    "checked_on": "2026-12-12",
+    "status": "secondary_reference_cross_check_only"
+  },
+  "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed",
+  "editorial_notes": []
+}

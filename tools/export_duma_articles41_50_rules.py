@@ -102,7 +102,7 @@ def strip_markup(value: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]*>", " ", value)).replace(chr(160), " ").split())
 
 def git_blob_sha1(payload: bytes) -> str:
-    return hashlib.sha1(f"blob {len(payload)}\\0".encode("ascii") + payload).hexdigest()
+    return hashlib.sha1(f"blob {len(payload)}\0".encode("ascii") + payload).hexdigest()
 
 def classify(article: str, what: str) -> str:
     if re.search(r"(?:не вправе|не могут|не допускается|запрещается|не допускают)", what, re.I):
@@ -124,10 +124,10 @@ def extract_articles(text: str) -> dict:
             continue
         next_match = next((x for x in matches[index+1:] if int(x.group(1)) > int(article)), None)
         raw = text[match.start():next_match.start() if next_match else len(text)]
-        body = raw[raw.find("\\n")+1:]
-        body = "\\n".join(line for line in body.splitlines() if not re.match(r"^Глава\\s+\\d+\\.", line)).strip()
+        body = raw[raw.find("\n")+1:]
+        body = "\n".join(line for line in body.splitlines() if not re.match(r"^Глава\s+\d+\.", line)).strip()
         editorial_note = ""
-        note = re.search(r"\\n+\\((Особенности применения статьи\\s+[^)]*)\\)\\s*$", body, re.I)
+        note = re.search(r"\n+\((Особенности применения статьи\s+[^)]*)\)\s*$", body, re.I)
         if note:
             editorial_note = f"({note.group(1)})"
             body = body[:note.start()].strip()
@@ -138,7 +138,7 @@ def extract_articles(text: str) -> dict:
         for j, part_match in enumerate(parts):
             number = part_match.group(1) + (f".{part_match.group(2)}" if part_match.group(2) else "")
             value = body[part_match.start():parts[j+1].start() if j+1 < len(parts) else len(body)].strip()
-            status = "repealed" if re.search(r"\\(\\s*Часть (?:утратила силу|признана утратившей силу)", value, re.I) else "active"
+            status = "repealed" if re.search(r"\(\s*Часть (?:утратила силу|признана утратившей силу)", value, re.I) else "active"
             units.append({
                 "provision_id":f"article-{article}/paragraph-{number}",
                 "part":number,
@@ -205,7 +205,7 @@ def render_lean(article: str, data: dict) -> str:
         f"theorem dumaArticle{article}Coverage_valid : dumaArticle{article}Coverage.valid = true := by decide","",
         "end RFElectionLaw.Duma","",
     ]
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 def rule(article: str, unit: dict, data: dict) -> dict:
     name = declaration(article,unit)
@@ -297,9 +297,9 @@ def export(root: Path) -> None:
         rules = [rule(article,u,data) for u in active]
         stem = f"duma-article{article}"
         (root/"RFElectionLaw"/"Duma"/f"Article{article}.lean").write_text(render_lean(article,data),encoding="utf-8")
-        (root/"results"/f"{stem}-rules.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\\n" for x in rules),encoding="utf-8")
+        (root/"results"/f"{stem}-rules.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n" for x in rules),encoding="utf-8")
         with (root/"results"/f"{stem}-rules.csv").open("w",encoding="utf-8-sig",newline="") as stream:
-            writer = csv.DictWriter(stream,fieldnames=FIELDS,lineterminator="\\r\\n")
+            writer = csv.DictWriter(stream,fieldnames=FIELDS,lineterminator="\r\n")
             writer.writeheader()
             writer.writerows(flatten_rule(x) for x in rules)
         kinds = dict(sorted(Counter(x["rule_kind"] for x in rules).items()))
@@ -316,7 +316,7 @@ def export(root: Path) -> None:
             "structure_notes":[data.get("article_structure_notes",{}).get(article)] if data.get("article_structure_notes",{}).get(article) else [],
             "interpretive_notes":data.get("interpretive_notes",{}).get(article,[]),
         }
-        (root/"results"/f"{stem}-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        (root/"results"/f"{stem}-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         combined_articles[article] = {
             "structural_provision_count":len(units),"active_provision_count":len(active),
             "rule_count":len(rules),"repealed_provision_count":len(units)-len(active),
@@ -335,7 +335,7 @@ def export(root: Path) -> None:
         "interpretive_notes":data["interpretive_notes"],
         "coverage_effect":"none; act-level coverage remains text_archived until full-act structure and provenance are completed",
     }
-    (root/"results"/"duma-articles41-50-summary.json").write_text(json.dumps(final,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (root/"results"/"duma-articles41-50-summary.json").write_text(json.dumps(final,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)

@@ -54,7 +54,7 @@ class ParagraphParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag.lower() == "p":
             self.current = []
-        elif tag.lower() == "sup" and self.current is not None:
+        elif self.current is not None:
             self.current.append(" ")
 
     def handle_data(self, data: str) -> None:
@@ -62,13 +62,13 @@ class ParagraphParser(HTMLParser):
             self.current.append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag.lower() == "sup" and self.current is not None:
-            self.current.append(" ")
         if tag.lower() == "p" and self.current is not None:
             value = norm("".join(self.current))
             if value:
                 self.paragraphs.append(value)
             self.current = None
+        elif self.current is not None:
+            self.current.append(" ")
 
 
 def source_payload(path: Path) -> tuple[bytes, bytes, str]:

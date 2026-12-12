@@ -334,13 +334,13 @@ PROOFS = {
   ]
 }
 
-HEADER = re.compile(r"^Статья\\s+([0-9]+(?:[-.][0-9]+)*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?)(?:\\.\\s*|\\s+)(.*)$", re.I)
-PART = re.compile(r"^(\\d+(?:\\.\\d+)*[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:-[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)*)\\.\\s+")
-ITEM = re.compile(r"^(\\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)\\)\\s+")
-CHAPTER = re.compile(r"^ГЛАВА\\s+", re.I)
-HEADING_NOTE = re.compile(r"^\\(Наименование(?:\\s|$)", re.I)
-EDITORIAL = re.compile(r"^\\((?:Дополнение|В редакции|Статья(?:\\s|$)|Утратил|Утратила|Утратило|Пункт(?:\\s|$)|Часть(?:\\s|$))", re.I)
-WHOLE_ARTICLE_REPEAL = re.compile(r"Статья\\s+утратила\\s+силу", re.I)
+HEADER = re.compile(r"^Статья\s+([0-9]+(?:[-.][0-9]+)*(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?)(?:\.\s*|\s+)(.*)$", re.I)
+PART = re.compile(r"^(\d+(?:\.\d+)*[⁰¹²³⁴⁵⁶⁷⁸⁹]*(?:-[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)*)\.\s+")
+ITEM = re.compile(r"^(\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*)\)\s+")
+CHAPTER = re.compile(r"^ГЛАВА\s+", re.I)
+HEADING_NOTE = re.compile(r"^\(Наименование(?:\s|$)", re.I)
+EDITORIAL = re.compile(r"^\((?:Дополнение|В редакции|Статья(?:\s|$)|Утратил|Утратила|Утратило|Пункт(?:\s|$)|Часть(?:\s|$))", re.I)
+WHOLE_ARTICLE_REPEAL = re.compile(r"Статья\s+утратила\s+силу", re.I)
 
 def article_key(source_number: str) -> str:
     return SOURCE_ARTICLE_TO_KEY.get(source_number, source_number)
@@ -378,10 +378,10 @@ def rule_id(article: str, unit: dict) -> str:
     return f"fz-19-2003-art{code}-p{part_code(unit['part'])}"
 
 def is_repealed_tail(tail: str) -> bool:
-    return bool(re.search(r"утратил(?:а|о)?\\s+силу", tail, re.I) and re.fullmatch(r"(?:\\s*\\([^)]*\\)\\s*)+", tail))
+    return bool(re.search(r"утратил(?:а|о)?\s+силу", tail, re.I) and re.fullmatch(r"(?:\s*\([^)]*\)\s*)+", tail))
 
 def has_list_chapeau_colon(value: str) -> bool:
-    stripped = re.sub(r"\\s*\\((?:В редакции|Дополнение)[^)]*\\)\\s*$", "", value, flags=re.I).rstrip()
+    stripped = re.sub(r"\s*\((?:В редакции|Дополнение)[^)]*\)\s*$", "", value, flags=re.I).rstrip()
     return stripped.endswith(":")
 
 def read_source(root: Path):
@@ -450,7 +450,7 @@ def extract_articles(blocks: list[dict]) -> dict:
                 })
                 continue
             if current is not None:
-                current["what"] += "\\n" + value
+                current["what"] += "\n" + value
                 current["quote"] = current["what"][:160]
             else:
                 current = {
@@ -604,9 +604,9 @@ def export(root: Path = ROOT) -> dict:
           "rule_kind_counts":dict(sorted(kinds.items()))}
     (root/"RFElectionLaw/PresidentialElection/Articles61_70.lean").write_text(render_lean(data),encoding="utf-8")
     (root/"results/presidential-articles61-70-rules.jsonl").write_text(
-      "".join(json.dumps(r,ensure_ascii=False,separators=(",",":"))+"\\n" for r in rules),encoding="utf-8")
+      "".join(json.dumps(r,ensure_ascii=False,separators=(",",":"))+"\n" for r in rules),encoding="utf-8")
     with (root/"results/presidential-articles61-70-rules.csv").open("w",encoding="utf-8-sig",newline="") as stream:
-        writer=csv.DictWriter(stream,fieldnames=FIELDS,lineterminator="\\r\\n")
+        writer=csv.DictWriter(stream,fieldnames=FIELDS,lineterminator="\r\n")
         writer.writeheader();writer.writerows(flatten(r) for r in rules)
     summary={"schema_version":1,"dataset":"rules","act_id":"fz-19-2003","scope":data["scope"],
       "article_count":len(ARTICLES),"structural_provision_count":158,"active_provision_count":136,
@@ -616,7 +616,7 @@ def export(root: Path = ROOT) -> dict:
       "article_structure_notes":data["article_structure_notes"],"interpretive_notes":data["interpretive_notes"],
       "numeric_models":data["numeric_models"],"limits":data["limits"],"official_raw_response_archived":False,
       "coverage_effect":"none; data/coverage.json remains locator_recorded because the archived MHTML has no embedded proof of source origin"}
-    (root/"results/presidential-articles61-70-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (root/"results/presidential-articles61-70-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return summary
 
 def main() -> int:

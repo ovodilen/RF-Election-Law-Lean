@@ -118,7 +118,7 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
         nested_parent = None
         for block in blocks[start + 1:end]:
             value = block["text"]
-            if article == "93" and value == "Президент Российской Федерации":
+            if article == "93" and re.match(r"^Президент\\s+Российской Федерации\\b", value):
                 break
             if re.match(r"^Приложение\s+\d+\b", value, re.I):
                 break

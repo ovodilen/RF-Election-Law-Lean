@@ -14,6 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/export_fkz5_articles11_20_rules.py
       - uses: leanprover/lean-action@v1
         with:
           build: true
@@ -137,3 +141,14 @@ jobs:
       - run: python -m unittest tests.test_fkz5_articles1_10_rules -v
       - run: python tools/export_fkz5_articles1_10_rules.py
       - run: git diff --exit-code -- RFElectionLaw/FKZ5Referendum/Articles1_10.lean results/fkz5-articles1-10-rules.jsonl results/fkz5-articles1-10-rules.csv results/fkz5-articles1-10-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles11_20_rules -v
+      - run: python tools/export_fkz5_articles11_20_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles11-20-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles11_20.lean
+            results/fkz5-articles11-20-rules.jsonl
+            results/fkz5-articles11-20-rules.csv
+            results/fkz5-articles11-20-summary.json

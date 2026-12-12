@@ -308,7 +308,7 @@ def export(root: Path) -> dict:
             "".join(json.dumps(rule, ensure_ascii=False, separators=(",", ":")) + "\n" for rule in rules),
             encoding="utf-8")
         with (root / "results" / f"{stem}-rules.csv").open("w", encoding="utf-8-sig", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\\r\n")
+            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\r\n")
             writer.writeheader()
             writer.writerows(flatten(rule) for rule in rules)
 

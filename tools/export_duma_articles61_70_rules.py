@@ -72,9 +72,9 @@ PROOFS = {
   "theorem duma_article66_print_agitation_thresholds : (dumaArticle66NationalWeeklyFreePrintSpaceMinimumPercent, dumaArticle66RegionalCandidateWeeklyFreePrintSpaceMinimumPercent, dumaArticle66PrintSpaceTermsPublicationDeadlineDays, dumaArticle66PrintLotteryLeadDays) = (10, 5, 30, 30) := by decide",
  ],
  "67":[
-  "def dumaArticle67PublicEventVenueOwnershipThresholdPercent : Nat := 30",
+  "def dumaArticle67PublicAuthorityShareInVenueOwnerThresholdPercent : Nat := 30",
   "def dumaArticle67MilitaryUnitMeetingNoticeLeadDays : Nat := 3",
-  "theorem duma_article67_public_event_thresholds : (dumaArticle67PublicEventVenueOwnershipThresholdPercent, dumaArticle67MilitaryUnitMeetingNoticeLeadDays) = (30, 3) := by decide",
+  "theorem duma_article67_public_event_thresholds : (dumaArticle67PublicAuthorityShareInVenueOwnerThresholdPercent, dumaArticle67MilitaryUnitMeetingNoticeLeadDays) = (30, 3) := by decide",
  ],
  "68":[
   "def dumaArticle68AgitationMaterialTermsPublicationDeadlineDays : Nat := 30",

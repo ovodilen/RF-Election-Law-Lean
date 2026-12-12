@@ -107,6 +107,19 @@
       "rule_count": 0,
       "rule_kind_counts": {}
     },
+    "68.1": {
+      "source_article_number": "68¹",
+      "structural_provision_count": 8,
+      "active_provision_count": 8,
+      "repealed_provision_count": 0,
+      "rule_count": 8,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 1,
+        "other": 5,
+        "prohibition": 1
+      }
+    },
     "69": {
       "source_article_number": "69",
       "structural_provision_count": 18,
@@ -134,19 +147,6 @@
         "procedure": 2,
         "prohibition": 1,
         "right": 3
-      }
-    },
-    "68.1": {
-      "source_article_number": "68¹",
-      "structural_provision_count": 8,
-      "active_provision_count": 8,
-      "repealed_provision_count": 0,
-      "rule_count": 8,
-      "rule_kind_counts": {
-        "duty": 1,
-        "effect": 1,
-        "other": 5,
-        "prohibition": 1
       }
     }
   },

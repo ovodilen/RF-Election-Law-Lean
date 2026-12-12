@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 61",
+  "article_title": "Организации телерадиовещания и периодические печатные издания, используемые для информационного обеспечения выборов депутатов Государственной Думы",
+  "structural_provision_count": 12,
+  "active_provision_count": 12,
+  "rule_count": 12,
+  "provisional_rule_count": 12,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 7,
+    "effect": 4,
+    "prohibition": 1
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/67ba49810a1c6d570ceff4af7b274c5b78af8a65/",
+    "transitional_applicability": "В консолидированном тексте отражена редакция статьи 61 по Федеральному закону от 08.08.2024 № 232-ФЗ; изменения этого закона вступили в силу 19.08.2024. На сверенной странице статьи отдельная оговорка о специальной дате применения к выборам не отображена.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [],
+  "structure_notes": [
+    "Пункты перечней в частях 5, 7–9 и 11 остаются вложенными элементами соответствующих частей и не становятся самостоятельными положениями статьи."
+  ],
+  "interpretive_notes": []
+}

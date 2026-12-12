@@ -41,7 +41,7 @@ LIMITS = [
 
 def norm(value: str) -> str:
     text = " ".join(value.replace("\u00a0", " ").split())
-    return re.sub(r"\\s+([,;:.!?])", r"\\1", text)
+    return re.sub(r"\s+([,;:.!?])", r"\1", text)
 
 
 class ParagraphParser(HTMLParser):

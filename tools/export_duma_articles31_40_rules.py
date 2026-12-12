@@ -287,9 +287,9 @@ def export(root: Path) -> None:
         rules=[rule(article,u,data) for u in active]
         stem=f"duma-article{article}"
         (root/"RFElectionLaw"/"Duma"/f"Article{article}.lean").write_text(render_lean(article,data),encoding="utf-8")
-        (root/"results"/f"{stem}-rules.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\\n" for x in rules),encoding="utf-8")
+        (root/"results"/f"{stem}-rules.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n" for x in rules),encoding="utf-8")
         with (root/"results"/f"{stem}-rules.csv").open("w",encoding="utf-8-sig",newline="") as stream:
-            writer=csv.DictWriter(stream,fieldnames=FIELDS,lineterminator="\\r\\n")
+            writer=csv.DictWriter(stream,fieldnames=FIELDS,lineterminator="\\r\n")
             writer.writeheader()
             writer.writerows(flatten_rule(x) for x in rules)
         kinds=dict(sorted(Counter(x["rule_kind"] for x in rules).items()))
@@ -306,7 +306,7 @@ def export(root: Path) -> None:
             "structure_notes":[data.get("article_structure_notes",{}).get(article)] if data.get("article_structure_notes",{}).get(article) else [],
             "interpretive_notes":data.get("interpretive_notes",{}).get(article,[]),
         }
-        (root/"results"/f"{stem}-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        (root/"results"/f"{stem}-summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         combined_articles[article]={
             "structural_provision_count":len(units),"active_provision_count":len(active),
             "rule_count":len(rules),"repealed_provision_count":len(units)-len(active),
@@ -325,7 +325,7 @@ def export(root: Path) -> None:
         "interpretive_notes":data["interpretive_notes"],
         "coverage_effect":"none; act-level coverage remains text_archived until full-act structure and provenance are completed",
     }
-    (root/"results"/"duma-articles31-40-summary.json").write_text(json.dumps(final,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    (root/"results"/"duma-articles31-40-summary.json").write_text(json.dumps(final,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)

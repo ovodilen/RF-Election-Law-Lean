@@ -43,7 +43,7 @@ class DumaArticles41To50Tests(unittest.TestCase):
             self.assertTrue(check["locator"].startswith("https://www.consultant.ru/document/cons_doc_LAW_159349/"))
         for article,date in (("41","02.05.2026"),("42","02.05.2026"),("45","23.05.2020"),("46","15.05.2024"),("47","15.05.2024"),("48","15.05.2024"),("49","15.05.2024"),("50","15.05.2024")):
             self.assertIn(f"после {date}",self.data["current_text_cross_checks"][article]["transitional_applicability"])
-        self.assertIn("назначенных после 29.05.2023",self.data["current_text_cross_checks"]["50"]["transitional_applicability"])
+        self.assertIn("назначенным после 29.05.2023",self.data["current_text_cross_checks"]["50"]["transitional_applicability"])
 
     def test_lean_coverage_and_numeric_theorems(self):
         checks={"41":"duma_article41_nomination_deadline","42":"duma_article42_submission_and_review_deadlines","43":"duma_article43_submission_deadline","44":"duma_article44_support_thresholds","48":"duma_article48_signature_check_thresholds","49":"duma_article49_signature_check_thresholds","50":"duma_article50_registration_periods"}

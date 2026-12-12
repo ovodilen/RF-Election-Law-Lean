@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Articles 91–100",
+  "article_count": 10,
+  "structural_provision_count": 73,
+  "active_provision_count": 73,
+  "rule_count": 73,
+  "provisional_rule_count": 73,
+  "repealed_provision_count": 0,
+  "articles": {
+    "91": {
+      "structural_provision_count": 3,
+      "active_provision_count": 3,
+      "rule_count": 3,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "prohibition": 2,
+        "right": 1
+      }
+    },
+    "92": {
+      "structural_provision_count": 6,
+      "active_provision_count": 6,
+      "rule_count": 6,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 2,
+        "prohibition": 2
+      }
+    },
+    "93": {
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "rule_count": 5,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 1,
+        "procedure": 1,
+        "right": 1
+      }
+    },
+    "94": {
+      "structural_provision_count": 9,
+      "active_provision_count": 9,
+      "rule_count": 9,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 6,
+        "prohibition": 1,
+        "right": 1
+      }
+    },
+    "95": {
+      "structural_provision_count": 6,
+      "active_provision_count": 6,
+      "rule_count": 6,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 2,
+        "procedure": 4
+      }
+    },
+    "96": {
+      "structural_provision_count": 6,
+      "active_provision_count": 6,
+      "rule_count": 6,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 3,
+        "procedure": 1,
+        "right": 2
+      }
+    },
+    "97": {
+      "structural_provision_count": 6,
+      "active_provision_count": 6,
+      "rule_count": 6,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 2,
+        "procedure": 1,
+        "prohibition": 1
+      }
+    },
+    "98": {
+      "structural_provision_count": 3,
+      "active_provision_count": 3,
+      "rule_count": 3,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "right": 2
+      }
+    },
+    "99": {
+      "structural_provision_count": 16,
+      "active_provision_count": 16,
+      "rule_count": 16,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "effect": 7,
+        "right": 9
+      }
+    },
+    "100": {
+      "structural_provision_count": 13,
+      "active_provision_count": 13,
+      "rule_count": 13,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 1,
+        "effect": 9,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 1
+      }
+    }
+  },
+  "source": {
+    "source_path": "sources/federal/2014-20-FZ/text.md",
+    "upstream_repository": "lexifina/russia-law",
+    "upstream_source_commit_sha": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+    "upstream_path": "федеральные-законы/2014/20-ФЗ/text.md",
+    "upstream_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+    "upstream_file_url": "https://github.com/lexifina/russia-law/blob/9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194/федеральные-законы/2014/20-ФЗ/text.md",
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102171479",
+    "edition_as_of": "2026-05-02",
+    "checked_on": "2026-12-12",
+    "official_raw_response_archived": false
+  },
+  "current_text_cross_checks": {
+    "91": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; проверка временной применимости изменений проводится по истории редакций и переходным нормам конкретных федеральных законов."
+    },
+    "92": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; сроки частей статьи отсчитываются от юридически значимых событий, указанных в каждой части."
+    },
+    "93": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; даты публикации привязаны к дню голосования и решениям/поступлению уточнённых данных."
+    },
+    "94": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; юридическое значение предварительных данных и порядок применения ГАС «Выборы» определяются полным текстом нормы."
+    },
+    "95": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; сроки хранения зависят от категории документов и события начала отсчёта."
+    },
+    "96": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; учитывается редакционная ссылка на Федеральный закон от 05.10.2015 № 287-ФЗ в частях 2 и 3."
+    },
+    "97": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; срок назначения дополнительных выборов должен исчисляться относительно дня голосования по конкретным выборам."
+    },
+    "98": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; отдельные сроки рассмотрения обращения зависят от даты его поступления и необходимости дополнительной проверки."
+    },
+    "99": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Концевая редакционная оговорка указывает Федеральные законы от 31.07.2020 № 267-ФЗ и от 15.05.2024 № 99-ФЗ. История изменений и переходные положения этих законов не сведены к единой универсальной дате применимости."
+    },
+    "100": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_pointer_only",
+      "edition_date_reported": "2026-05-02",
+      "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/",
+      "transitional_applicability": "Отдельная концевая оговорка об особенностях применения статьи в закреплённом тексте отсутствует; основания судебной отмены сохраняются в тексте частей и требуют установления соответствующих фактов."
+    }
+  },
+  "latest_consolidation_context": [
+    "Закреплённая upstream-копия указывает редакцию от 02.05.2026 и последний включённый закон об изменении — Федеральный закон от 02.05.2026 № 130-ФЗ.",
+    "В статьях 91–100 отдельная концевая оговорка об особенностях применения имеется у статьи 99 и перечисляет федеральные законы № 267-ФЗ и № 99-ФЗ.",
+    "Указанные в статьях сроки имеют разные точки отсчёта: день голосования, получение извещения, решение Государственной Думы, официальное опубликование либо соответствующее судебное/комиссионное решение.",
+    "Ссылка ConsultantPlus приведена как вторичный указатель; самостоятельная постатейная проверка каждого положения по raw response официального портала не заявляется."
+  ],
+  "interpretive_notes": {
+    "91": [
+      "Повторные выборы могут назначаться по разным основаниям с разными предельными сроками; четыре месяца и один год не трактуются как взаимозаменяемые периоды.",
+      "Сокращение сроков избирательных действий не более чем на одну треть является отдельным полномочием ЦИК; теорема проверяет числитель и знаменатель, а не вычисляет календарный план."
+    ],
+    "92": [
+      "Пятидневный срок представления документа, трёхдневный срок подачи заявления об освобождении от обязанностей и право отказаться от мандата различаются по юридическому действию и субъекту."
+    ],
+    "93": [
+      "Сроки публикации отсчитываются от прямо названных событий; недельные, двухнедельные, трёхнедельные и месячные периоды не переводятся в фиксированное число дней."
+    ],
+    "94": [
+      "Данные ГАС «Выборы» в предусмотренных законом случаях предварительны и не имеют юридического значения; система, каналы связи и доступность данных не моделируются как безусловная гарантия."
+    ],
+    "95": [
+      "Разные группы избирательных документов имеют различные минимальные сроки хранения (один год и пять лет); событие начала срока — официальное опубликование результатов выборов."
+    ],
+    "96": [
+      "Политическая партия получает 14 дней на реализацию предусмотренного частью 1 права; кандидат может участвовать в замещении (получении) депутатских мандатов не более двух раз."
+    ],
+    "97": [
+      "85 дней — срок назначения дополнительных выборов до дня голосования, а не длительность всей избирательной кампании."
+    ],
+    "98": [
+      "Пятидневный срок обычного ответа и десятидневный срок при дополнительной проверке сохраняются раздельно; обращения в день голосования требуют немедленного ответа."
+    ],
+    "99": [
+      "Порог более 25 процентов относится к выбытию кандидатов и исключению региональных групп из федерального списка; менее 20 региональных групп — самостоятельное основание аннулирования регистрации.",
+      "Порог более 5 процентов относится к дополнительным средствам и расходам избирательных фондов в перечисленных законом случаях; это не автоматическая отмена регистрации без предусмотренного судебного/комиссионного основания.",
+      "Пятидневный и восьмидневный сроки относятся к разным обращениям и судебным заявлениям в разных частях статьи."
+    ],
+    "100": [
+      "Порог более 10 процентов относится к отдельным основаниям судебной отмены решений о результатах выборов и перераспределения мандатов; он не заменяет установления остальных условий соответствующей части."
+    ]
+  },
+  "limits": [
+    "Формализация предварительная и текстовая; она не является юридическим заключением и не устанавливает фактические обстоятельства.",
+    "Классификация rule_kind и actor — навигационные подсказки, а не доказанная юридическая квалификация.",
+    "Условия, исключения и сроки сохраняются в what и quote; автоматическая семантическая декомпозиция свободного текста не заявляется.",
+    "Теоремы ArticleCoverage проверяют структурную полноту и валидность хранения Norm, но не доказывают истинность правовой интерпретации.",
+    "Числовые определения являются буквальными моделями отдельных явно указанных значений; они не устанавливают даты, фактическое наличие оснований, юридические последствия или применимость нормы.",
+    "Основной исходник — закреплённая upstream Git-копия. Raw response официального портала не архивирован; ConsultantPlus используется только как вторичный указатель."
+  ],
+  "official_raw_response_archived": false,
+  "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed"
+}

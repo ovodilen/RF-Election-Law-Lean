@@ -90,3 +90,14 @@ import RFElectionLaw.Duma.Article87
 import RFElectionLaw.Duma.Article88
 import RFElectionLaw.Duma.Article89
 import RFElectionLaw.Duma.Article90
+
+import RFElectionLaw.Duma.Article91
+import RFElectionLaw.Duma.Article92
+import RFElectionLaw.Duma.Article93
+import RFElectionLaw.Duma.Article94
+import RFElectionLaw.Duma.Article95
+import RFElectionLaw.Duma.Article96
+import RFElectionLaw.Duma.Article97
+import RFElectionLaw.Duma.Article98
+import RFElectionLaw.Duma.Article99
+import RFElectionLaw.Duma.Article100

@@ -1,0 +1,10 @@
+import RFElectionLaw.Duma.Article1
+import RFElectionLaw.Duma.Article2
+import RFElectionLaw.Duma.Article3
+import RFElectionLaw.Duma.Article4
+import RFElectionLaw.Duma.Article5
+import RFElectionLaw.Duma.Article6
+import RFElectionLaw.Duma.Article7
+import RFElectionLaw.Duma.Article8
+import RFElectionLaw.Duma.Article9
+import RFElectionLaw.Duma.Article10

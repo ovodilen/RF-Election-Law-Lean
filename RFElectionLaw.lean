@@ -88,3 +88,4 @@ import RFElectionLaw.Article82
 import RFElectionLaw.Article83
 import RFElectionLaw.Article84
 import RFElectionLaw.Article85
+import RFElectionLaw.Duma

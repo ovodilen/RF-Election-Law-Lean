@@ -12,9 +12,9 @@ ARTICLES = tuple(str(i) for i in range(21, 31))
 EXPECTED = {"21": 8, "22": 5, "23": 5, "24": 1, "25": 5, "26": 2, "27": 32, "28": 21, "29": 2, "30": 2}
 KINDS = {"duty", "prohibition", "permission", "power", "right", "procedure", "exception", "responsibility", "effect", "delegation", "other"}
 FIELDS = ["rule_id", "act_id", "provision_id", "article", "rule_family", "rule_kind", "status", "source_upstream_commit", "source_git_blob_sha1", "edition_as_of", "current_text_cross_check", "quote", "formal_rule", "lean_module", "lean_declarations"]
-HEADER = re.compile(r"^Статья\s+(\\d+)(?:<sup>(\\d+)</sup>)?\\.\\s+([^\\n]+)", re.MULTILINE)
-PART = re.compile(r"^(\\d+)(?:<sup>(\\d+)</sup>)?\\.\\s+", re.MULTILINE)
-ITEM = re.compile(r"^(\\d+)\\)\\s+", re.MULTILINE)
+HEADER = re.compile(r"^Статья\s+(\d+)(?:<sup>(\d+)</sup>)?\.\s+([^\n]+)", re.MULTILINE)
+PART = re.compile(r"^(\d+)(?:<sup>(\d+)</sup>)?\.\s+", re.MULTILINE)
+ITEM = re.compile(r"^(\d+)\)\s+", re.MULTILINE)
 FAMILY = {
  "21":"district_commission_formation","22":"territorial_commission_formation",
  "23":"precinct_commission_formation","24":"advisory_vote_commission_members",
@@ -27,7 +27,7 @@ def strip_markup(value: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]*>", " ", value)).replace(chr(160), " ").split())
 
 def git_blob_sha1(payload: bytes) -> str:
-    return hashlib.sha1(f"blob {len(payload)}\\0".encode("ascii") + payload).hexdigest()
+    return hashlib.sha1(f"blob {len(payload)}\0".encode("ascii") + payload).hexdigest()
 
 def extract_articles(text: str) -> dict:
     matches = list(HEADER.finditer(text))
@@ -37,20 +37,20 @@ def extract_articles(text: str) -> dict:
         if article not in ARTICLES or match.group(2):
             continue
         raw = text[match.start():matches[index + 1].start() if index + 1 < len(matches) else len(text)]
-        body = raw[raw.find("\\n") + 1:]
-        body = "\\n".join(line for line in body.splitlines() if not re.match(r"^Глава\\s+\\d+\\.", line)).strip()
-        head_note = re.match(r"^\\((Наименование[^\\n]*?)\\)\\s*", body)
+        body = raw[raw.find("\n") + 1:]
+        body = "\n".join(line for line in body.splitlines() if not re.match(r"^Глава\s+\d+\.", line)).strip()
+        head_note = re.match(r"^\((Наименование[^\n]*?)\)\s*", body)
         if head_note:
             heading_note = f"({head_note.group(1)})"
             body = body[head_note.end():].strip()
         else:
             heading_note = ""
-        revision_note = re.match(r"^\\((?:в ред\\.|В редакции)[^\\n]*\\)\\s*", body)
+        revision_note = re.match(r"^\((?:в ред\.|В редакции)[^\n]*\)\s*", body)
         if revision_note:
             heading_note = revision_note.group(0).strip()
             body = body[revision_note.end():].strip()
         editorial_note = ""
-        note = re.search(r"\\n+\\((Особенности применения статьи\\s+[^)]*)\\)\\s*$", body, re.IGNORECASE)
+        note = re.search(r"\n+\((Особенности применения статьи\s+[^)]*)\)\s*$", body, re.IGNORECASE)
         if note:
             editorial_note = f"({note.group(1)})"
             body = body[:note.start()].strip()
@@ -70,7 +70,7 @@ def extract_articles(text: str) -> dict:
             for item_index, item in enumerate(items):
                 number = item.group(1)
                 value = body[item.start():items[item_index + 1].start() if item_index + 1 < len(items) else len(body)].strip()
-                status = "repealed" if re.search(r"\\(\\s*Пункт (?:утратил силу|признан утратившим силу)", value, re.IGNORECASE) else "active"
+                status = "repealed" if re.search(r"\(\s*Пункт (?:утратил силу|признан утратившим силу)", value, re.IGNORECASE) else "active"
                 units.append({
                     "provision_id": f"article-{article}/item-{number}", "part": f"item-{number}", "node_type": "item",
                     "status": status, "rule_kind": "power", "actor": "",
@@ -88,7 +88,7 @@ def extract_articles(text: str) -> dict:
                 for part_index, part_match in enumerate(parts):
                     number = part_match.group(1) + (f".{part_match.group(2)}" if part_match.group(2) else "")
                     value = body[part_match.start():parts[part_index + 1].start() if part_index + 1 < len(parts) else len(body)].strip()
-                    status = "repealed" if re.search(r"\\(\\s*Часть (?:утратила силу|признана утратившей силу)", value, re.IGNORECASE) else "active"
+                    status = "repealed" if re.search(r"\(\s*Часть (?:утратила силу|признана утратившей силу)", value, re.IGNORECASE) else "active"
                     units.append({
                         "provision_id": f"article-{article}/paragraph-{number}", "part": number, "node_type": "paragraph",
                         "status": status, "rule_kind": "procedure", "actor": "",
@@ -216,7 +216,7 @@ def render_lean(article: str, data: dict) -> str:
         f"theorem dumaArticle{article}Coverage_valid : dumaArticle{article}Coverage.valid = true := by decide", "",
         "end RFElectionLaw.Duma", "",
     ]
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 def rule(article: str, unit: dict, data: dict) -> dict:
     name = declaration(article, unit)
@@ -313,11 +313,11 @@ def export(root: Path) -> None:
         stem = f"duma-article{article}"
         (root / "RFElectionLaw" / "Duma" / f"Article{article}.lean").write_text(render_lean(article, data), encoding="utf-8")
         (root / "results" / f"{stem}-rules.jsonl").write_text(
-            "".join(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\\n" for item in rules),
+            "".join(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n" for item in rules),
             encoding="utf-8",
         )
         with (root / "results" / f"{stem}-rules.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\\r\\n")
+            writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\r\n")
             writer.writeheader()
             writer.writerows(flatten(item) for item in rules)
         kinds = dict(sorted(Counter(item["rule_kind"] for item in rules).items()))
@@ -334,7 +334,7 @@ def export(root: Path) -> None:
             "article_revision_note": data.get("article_revision_notes", {}).get(article),
             "nested_repealed_items": data.get("nested_provision_notes", {}).get(article, []),
         }
-        (root / "results" / f"{stem}-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        (root / "results" / f"{stem}-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     final = {
         "schema_version": 1, "dataset": "rules", "act_id": "fz-20-2014-gd",
         "scope": "Federal Law No. 20-FZ, Articles 21–30", "article_count": len(ARTICLES),
@@ -345,7 +345,7 @@ def export(root: Path) -> None:
         "official_raw_response_archived": False, "latest_consolidation_context": data["latest_consolidation_context"],
         "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed",
     }
-    (root / "results" / "duma-articles21-30-summary.json").write_text(json.dumps(final, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    (root / "results" / "duma-articles21-30-summary.json").write_text(json.dumps(final, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)

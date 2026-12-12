@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 55",
+  "article_title": "Доверенные лица политических партий, кандидатов",
+  "structural_provision_count": 8,
+  "active_provision_count": 8,
+  "rule_count": 8,
+  "provisional_rule_count": 8,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 2,
+    "effect": 2,
+    "procedure": 1,
+    "prohibition": 1,
+    "right": 2
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/b5cca420dfeab0ad809e2c4b5c179ddf34027265/",
+    "transitional_applicability": "Статья 55 в редакции Федерального закона № 99-ФЗ применяется к правоотношениям по выборам и референдумам, назначенным после 15.05.2024; положения в редакции № 184-ФЗ применяются к правоотношениям по выборам, назначенным после 29.05.2023.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 55 - федеральные законы от 29.05.2023 № 184-ФЗ, от 15.05.2024 № 99-ФЗ)"
+  ],
+  "structure_notes": [
+    "Подпункты 1) и 2) внутри части 3 остаются вложенными элементами части 3, не повышаются до уровня самостоятельных частей."
+  ],
+  "interpretive_notes": []
+}

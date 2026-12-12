@@ -12,7 +12,7 @@ The MHTML has no embedded source-origin proof; transport and TLS authentication 
 The official portal raw response is not archived; these hashes identify the supplied bytes only.
 Full text is retained in Norm.what. Actor hints and NormKind classifications are provisional.
 The two unnumbered repeal clauses in Article 87 paragraph 2 have technical order IDs, not invented statutory numbers.
-Closing signature material following Article 88 and appendices are not modeled as legal norms.
+The Article 88 signature block and appendices are not modeled as legal norms.
 -/
 
 def article81NormP1 : Norm := {

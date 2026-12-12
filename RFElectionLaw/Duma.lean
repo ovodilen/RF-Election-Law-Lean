@@ -101,3 +101,7 @@ import RFElectionLaw.Duma.Article97
 import RFElectionLaw.Duma.Article98
 import RFElectionLaw.Duma.Article99
 import RFElectionLaw.Duma.Article100
+import RFElectionLaw.Duma.Article101
+import RFElectionLaw.Duma.Article102
+import RFElectionLaw.Duma.Article103
+import RFElectionLaw.Duma.Article104

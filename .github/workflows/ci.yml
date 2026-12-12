@@ -106,6 +106,9 @@ jobs:
       - run: python tools/export_duma_articles81_90_rules.py
       - run: python tools/export_duma_articles91_100_rules.py
       - run: python -m unittest tests.test_duma_articles91_100_rules -v
+      - run: python tools/export_duma_articles101_104_rules.py
+      - run: python -m unittest tests.test_duma_articles101_104_rules -v
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article101.lean RFElectionLaw/Duma/Article102.lean RFElectionLaw/Duma/Article103.lean RFElectionLaw/Duma/Article104.lean results/duma-articles101-104-rules.jsonl results/duma-articles101-104-rules.csv results/duma-articles101-104-summary.json
       - run: git diff --exit-code -- RFElectionLaw/Duma/Article91.lean RFElectionLaw/Duma/Article92.lean RFElectionLaw/Duma/Article93.lean RFElectionLaw/Duma/Article94.lean RFElectionLaw/Duma/Article95.lean RFElectionLaw/Duma/Article96.lean RFElectionLaw/Duma/Article97.lean RFElectionLaw/Duma/Article98.lean RFElectionLaw/Duma/Article99.lean RFElectionLaw/Duma/Article100.lean results/duma-articles91-100-rules.jsonl results/duma-articles91-100-rules.csv results/duma-articles91-100-summary.json
       - run: python -m unittest tests.test_duma_articles81_90_rules -v
       - run: git diff --exit-code -- RFElectionLaw/Duma/Article81.lean RFElectionLaw/Duma/Article82.lean RFElectionLaw/Duma/Article83.lean RFElectionLaw/Duma/Article84.lean RFElectionLaw/Duma/Article85.lean RFElectionLaw/Duma/Article86.lean RFElectionLaw/Duma/Article87.lean RFElectionLaw/Duma/Article88.lean RFElectionLaw/Duma/Article89.lean RFElectionLaw/Duma/Article90.lean results/duma-articles81-90-rules.jsonl results/duma-articles81-90-rules.csv results/duma-articles81-90-summary.json

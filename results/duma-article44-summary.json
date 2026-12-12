@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 44",
+  "article_title": "Поддержка выдвижения федеральных списков кандидатов, кандидатов",
+  "structural_provision_count": 6,
+  "active_provision_count": 6,
+  "rule_count": 6,
+  "provisional_rule_count": 6,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 3,
+    "effect": 3
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/6ddf587240f921d7fd7d0c0ed83d0ceafb99b687/",
+    "transitional_applicability": "На сверенной странице КонсультантПлюс отдельная примечательная оговорка о переходном применении статьи 44 не отображена; это не является утверждением об отсутствии иных переходных норм.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [],
+  "structure_notes": [
+    "Подпункты перечней внутри частей 2 и 3 остаются вложенными элементами соответствующих частей. Утративший силу подпункт 3 части 2 не меняет статус всей части 2."
+  ],
+  "interpretive_notes": []
+}

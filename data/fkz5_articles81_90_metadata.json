@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "act_id": "fkz-5-2004-referendum",
+  "batch": "articles-81-90",
+  "scope": "Federal Constitutional Law No. 5-FKZ of 28.06.2004, Articles 81–90",
+  "source": {
+    "source_basis": "user_supplied_mhtml_export",
+    "source_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/fkz-5-2004-referendum.manifest.json",
+    "sha256": "0b934387caf7fab0a8a77d43ed654340d76c3d09b0d7b8267ae685fb841eb87f",
+    "byte_length": 423034,
+    "html_payload_sha256": "4fea3176dab0d2e0cef64c5b8e74078e48780b60cd492b929802a9b24c71b59b",
+    "html_payload_byte_length": 421974,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown",
+    "server_authenticated_by_tls": null,
+    "official_portal_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102087594",
+    "official_raw_response_archived": false,
+    "edition_date_reported": "2021-12-30",
+    "latest_amending_act_listed": "Federal Constitutional Law of 30.12.2021 No. 4-FKZ",
+    "checked_on": "2026-12-12"
+  },
+  "article_titles": {
+    "81": "Повторное голосование на референдуме",
+    "82": "Опубликование (обнародование) итогов голосования и результатов референдума",
+    "83": "Вступление в силу и юридическая сила решения, принятого на референдуме",
+    "84": "Порядок и сроки хранения документов референдума",
+    "85": "Порядок рассмотрения комиссиями референдума обращений о нарушениях законодательства Российской Федерации о референдуме",
+    "86": "Осуществление комиссиями референдума контроля за установлением итогов голосования нижестоящими комиссиями референдума",
+    "87": "Обжалование в суд решений и действий (бездействия), нарушающих право на участие в референдуме",
+    "88": "Основания для отмены судом решения комиссии референдума об итогах голосования",
+    "89": "Основания прекращения деятельности инициативной группы по проведению референдума, инициативной агитационной группы",
+    "90": "Ответственность за нарушение права на участие в референдуме"
+  },
+  "expected_article_counts": {
+    "81": 4,
+    "82": 6,
+    "83": 5,
+    "84": 7,
+    "85": 11,
+    "86": 3,
+    "87": 1,
+    "88": 2,
+    "89": 10,
+    "90": 1
+  },
+  "current_text_cross_checks": {
+    "81": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/ef80bc3ce1b1b83ce6f626c7b5f78883ee933b9d/"
+    },
+    "82": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/1809a6d85455758ff881b324e238c6c4acc5d6d0/"
+    },
+    "83": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/c989c27ca53da099b9f423e0e6f24e8b03fde9a5/"
+    },
+    "84": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/282fad94b99e8d3bc56cd831588663e304d19b5d/"
+    },
+    "85": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/2236100fdcc141169da80fb543ebc79c36f4efc2/"
+    },
+    "86": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/76d302a5b37982c08387ad7483f6fd47c65863d1/"
+    },
+    "87": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/586defcb5237c6c520a5aa6d7cf774b96f22a24a/"
+    },
+    "88": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/cafe0398cd208087993e318d5bf76fba4e6ef78b/"
+    },
+    "89": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/df3f813a0ae2a7bec9234912c5d716691adc7f70/"
+    },
+    "90": {
+      "provider": "ConsultantPlus",
+      "status": "secondary_reference_cross_check_only",
+      "edition_date_reported": "2021-12-30",
+      "checked_on": "2026-12-12",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_48221/3fabe179f7001821ad0548c01698b2599476e250/"
+    }
+  },
+  "actors": {
+    "81": "Центральная избирательная комиссия Российской Федерации; участковые и территориальные комиссии референдума; участники референдума",
+    "82": "Центральная избирательная комиссия Российской Федерации; избирательные комиссии субъектов Российской Федерации; участники референдума; иностранные (международные) наблюдатели; представители средств массовой информации",
+    "83": "Центральная избирательная комиссия Российской Федерации; федеральные органы государственной власти; участники референдума",
+    "84": "Участковые, территориальные и региональные комиссии референдума; Центральная избирательная комиссия Российской Федерации; председатели, заместители председателей и секретари комиссий; архивные учреждения",
+    "85": "Комиссии референдума всех уровней; вышестоящие комиссии; Центральная избирательная комиссия Российской Федерации; избирательные комиссии субъектов Российской Федерации; суды; инициативные группы; заявители",
+    "86": "Вышестоящие комиссии референдума; нижестоящие комиссии; Центральная избирательная комиссия Российской Федерации; участники референдума",
+    "87": "Органы государственной власти; органы местного самоуправления; политические партии и иные общественные объединения; комиссии референдума; их должностные лица; участники референдума",
+    "88": "Суды; комиссии референдума всех уровней; участники референдума",
+    "89": "Центральная избирательная комиссия Российской Федерации; Верховный Суд Российской Федерации; инициативная группа по проведению референдума; инициативная агитационная группа; участники референдума",
+    "90": "Лица, нарушающие законодательство Российской Федерации о референдуме; органы, уполномоченные применять уголовную, административную и иную ответственность; участники референдума"
+  },
+  "family": {
+    "81": "repeat_vote",
+    "82": "publication_of_vote_results",
+    "83": "legal_force_of_referendum_decision",
+    "84": "retention_of_referendum_documents",
+    "85": "complaints_handling_by_referendum_commissions",
+    "86": "supervisory_control_over_lower_commissions",
+    "87": "judicial_appeal_of_referendum_right_violations",
+    "88": "judicial_cancellation_of_vote_results",
+    "89": "termination_of_initiative_group",
+    "90": "liability_for_referendum_right_violation"
+  },
+  "structure_notes": [
+    "Articles 81–84 preserve their separately numbered paragraphs: 4, 6, 5, and 7 respectively.",
+    "Article 85 preserves three numbered decision outcomes under paragraph 5.",
+    "Articles 87 and 90 are preserved as unnumbered article_body provisions; no numbered paragraph is invented.",
+    "Article 89 preserves seven numbered grounds as child provisions under paragraph 1.",
+    "Chapter headings between articles are excluded from article text."
+  ],
+  "interpretive_limits": [
+    "NormKind and actor annotations are provisional navigation hints, not authoritative legal conclusions.",
+    "Lean proves structural inventory and validity of represented data, not legal correctness, applicability to a case, constitutionality, or interpretation.",
+    "The MHTML has no embedded source-origin proof. SHA-256 identifies the supplied bytes only; transport and TLS authentication are unknown.",
+    "The official portal raw response is not archived. The secondary-reference edition check does not authenticate the supplied MHTML.",
+    "Numeric values remain source text; this batch does not calculate deadlines, dates, percentages, or whether statutory conditions are satisfied in a real-world case."
+  ]
+}

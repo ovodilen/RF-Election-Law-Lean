@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 META = "data/fz20_gas_vybory_articles21_25_metadata.json"
-ARTICLES = tuple(str(i) for i in range(11, 21))
+ARTICLES = tuple(str(i) for i in range(21, 26))
 EXPECTED = {"21": 13, "22": 2, "23": 15, "24": 3, "25": 5}
 REPEALED: set[str] = set()
 KINDS = {"duty", "prohibition", "permission", "power", "right", "procedure", "exception", "responsibility", "effect", "delegation", "other", "repeal"}

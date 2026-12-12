@@ -44,7 +44,7 @@ EXTRA_LIMITS = {
  "32":["Article 32 contains inserted paragraphs 1.1 and 1.2; its 2023 amendment transition applies only where the election appointment date condition is met."],
  "33":["Article 33 contains inserted paragraph 3.1; observer limits apply per appointing subject, commission and voting day."],
  "35":["Nested items 1–3 of paragraph 1 remain within their parent provision record."],
- "37":["Article 37 was amended by Federal Law No. 130-FZ of 02.05.2026; the amendment's application is limited to elections and referenda appointed after 02.05.2026."],
+ "37":["Article 37 was amended by Federal Law No. 130-FZ of 02.05.2026; the amendment's application is limited to elections and referenda appointed после 02.05.2026."],
  "39":["Article 39 in the wording of Federal Law No. 96-FZ of 20.04.2021 has a separate appointment-date transition."],
  "40":["Constitutional Court Judgment No. 11-P of 13.04.2017 recognizes a limited constitutional defect in the application of paragraph 2; it does not mark the entire paragraph as repealed."],
 }
@@ -263,11 +263,11 @@ def load_metadata(root: Path) -> dict:
     repealed={u["provision_id"] for u in data["articles"]["31"] if u["status"]=="repealed"}
     if repealed!={"article-31/item-4"}:
         raise ValueError(f"unexpected repealed article 31 items: {repealed}")
-    if "after 02.05.2026" not in data["current_text_cross_checks"]["37"].get("transitional_applicability",""):
+    if "после 02.05.2026" not in data["current_text_cross_checks"]["37"].get("transitional_applicability",""):
         raise ValueError("Article 37 transition condition missing")
-    if "after 29.05.2023" not in data["current_text_cross_checks"]["32"].get("transitional_applicability",""):
+    if "после 29.05.2023" not in data["current_text_cross_checks"]["32"].get("transitional_applicability",""):
         raise ValueError("Article 32 transition condition missing")
-    if "after 15.05.2024" not in data["current_text_cross_checks"]["33"].get("transitional_applicability",""):
+    if "после 15.05.2024" not in data["current_text_cross_checks"]["33"].get("transitional_applicability",""):
         raise ValueError("Article 33 transition condition missing")
     note=data["interpretive_notes"]["40"][0]
     part2=next(u for u in data["articles"]["40"] if u["part"]=="2")

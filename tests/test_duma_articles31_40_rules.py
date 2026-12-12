@@ -45,11 +45,11 @@ class DumaArticles31To40Tests(unittest.TestCase):
         for article in exporter.ARTICLES:
             check=self.data["current_text_cross_checks"][article]
             self.assertEqual((check["provider"],check["status"],check["edition_date_reported"]),("ConsultantPlus","secondary_reference_cross_check_only","2026-05-02"))
-        self.assertIn("after 29.05.2023",self.data["current_text_cross_checks"]["32"]["transitional_applicability"])
-        self.assertIn("after 15.05.2024",self.data["current_text_cross_checks"]["33"]["transitional_applicability"])
-        self.assertIn("after 15.05.2024",self.data["current_text_cross_checks"]["35"]["transitional_applicability"])
-        self.assertIn("after 02.05.2026",self.data["current_text_cross_checks"]["37"]["transitional_applicability"])
-        self.assertIn("after 20.04.2021",self.data["current_text_cross_checks"]["39"]["transitional_applicability"])
+        self.assertIn("после 29.05.2023",self.data["current_text_cross_checks"]["32"]["transitional_applicability"])
+        self.assertIn("после 15.05.2024",self.data["current_text_cross_checks"]["33"]["transitional_applicability"])
+        self.assertIn("после 15.05.2024",self.data["current_text_cross_checks"]["35"]["transitional_applicability"])
+        self.assertIn("после 02.05.2026",self.data["current_text_cross_checks"]["37"]["transitional_applicability"])
+        self.assertIn("после 20.04.2021",self.data["current_text_cross_checks"]["39"]["transitional_applicability"])
 
     def test_constitutional_court_note_is_limited_not_a_repeal(self):
         note=self.data["interpretive_notes"]["40"][0]["note"]

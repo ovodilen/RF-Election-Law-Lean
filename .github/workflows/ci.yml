@@ -39,6 +39,8 @@ jobs:
       - run: git diff --exit-code -- RFElectionLaw/PresidentialElection/Articles11_20.lean results/presidential-articles11-20-rules.jsonl results/presidential-articles11-20-rules.csv results/presidential-articles11-20-summary.json
       - run: python tools/export_presidential_articles21_30_rules.py
       - run: git diff --exit-code -- RFElectionLaw/PresidentialElection/Articles21_30.lean results/presidential-articles21-30-rules.jsonl results/presidential-articles21-30-rules.csv results/presidential-articles21-30-summary.json
+      - run: python tools/export_presidential_articles31_40_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/PresidentialElection/Articles31_40.lean results/presidential-articles31-40-rules.jsonl results/presidential-articles31-40-rules.csv results/presidential-articles31-40-summary.json
       - run: python tools/export_article12_rules.py
       - run: git diff --exit-code -- results/article12-rules.csv results/article12-summary.json
       - run: python tools/export_article13_rules.py

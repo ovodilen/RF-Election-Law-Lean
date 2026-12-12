@@ -325,7 +325,7 @@ def render_lean(data: dict) -> str:
         units=data["articles"][article]
         for unit in units:
             if unit["status"]!="active": continue
-            lines += ["",f"def {declaration(article,unit)} : Norm := {",
+            lines += ["",f"def {declaration(article,unit)} : Norm := {{",
               f"  kind := .{unit['rule_kind']},",
               "  who := "+json.dumps(unit["actor"],ensure_ascii=False)+",",
               "  what := "+json.dumps(unit["what"],ensure_ascii=False)+",",

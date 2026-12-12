@@ -58,9 +58,18 @@ def split_article_30_powers(units: list[dict], actor: str) -> list[dict]:
     if not match:
         raise ValueError("Article 30 list chapeau or first item not found")
     chapeau = match.group(1).rstrip() + ":"
-    pieces = re.split(r";\s*(?=(?:\([^)]*\)\s*)*(?:[2-9]|1[0-9]|20)\)\s)", match.group(2))
-    values = ["1) " + pieces[0], *[piece.strip() for piece in pieces[1:]]]
+    remainder = match.group(2)
+    markers = list(re.finditer(r"(?<!\\w)([0-9]{1,2})\\)\\s+", remainder))
     expected_numbers = [str(n) for n in range(1, 21)]
+    found_numbers = [marker.group(1) for marker in markers]
+    if found_numbers != expected_numbers:
+        raise ValueError(f"Article 30 power markers mismatch: {found_numbers}")
+    values = [
+        remainder[marker.start():markers[index + 1].start()].strip().rstrip(" ;")
+        if index + 1 < len(markers)
+        else remainder[marker.start():].strip().rstrip(" ;")
+        for index, marker in enumerate(markers)
+    ]
     numbered = []
     for value, expected in zip(values, expected_numbers, strict=True):
         item = ITEM_RE.match(value)

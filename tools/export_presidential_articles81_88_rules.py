@@ -113,8 +113,8 @@ EXPECTED_CHILDREN = {
     "6"
   ],
   "87|2": [
-    null,
-    null
+    None,
+    None
   ]
 }
 EXPECTED_NUMERIC_MODELS = {

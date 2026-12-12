@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 33",
+  "article_title": "Наблюдатели",
+  "structural_provision_count": 8,
+  "active_provision_count": 8,
+  "rule_count": 8,
+  "provisional_rule_count": 8,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 2,
+    "prohibition": 3,
+    "right": 3
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "checked_on": "2026-12-12",
+    "transitional_applicability": "Для редакций статьи 33 по Федеральным законам № 184-ФЗ и № 99-ФЗ действуют разные переходные условия: соответственно выборы, назначенные после 29.05.2023, и выборы/референдумы, назначенные после 15.05.2024."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 33 - федеральные законы от 31.07.2020 № 267-ФЗ, от 29.05.2023 № 184-ФЗ, от 15.05.2024 № 99-ФЗ)"
+  ],
+  "structure_notes": [
+    "Вставная часть 3.1 сохранена как самостоятельная часть. Внутренние перечни прав и запретов внутри частей статьи остаются в полном тексте родительской части и не считаются отдельными частями статьи."
+  ],
+  "interpretive_notes": []
+}

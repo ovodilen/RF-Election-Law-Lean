@@ -159,7 +159,6 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
                     "rule_kind": classify(value), "actor": data["actors"][article], "what": value,
                     "quote": value[:160], "technical_id": False, "numbering_origin": "statutory"
                 })
-                nested_parent = None
             else:
                 if current is None:
                     unit = {

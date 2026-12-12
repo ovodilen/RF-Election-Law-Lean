@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 50",
+  "article_title": "Регистрация федерального списка кандидатов",
+  "structural_provision_count": 12,
+  "active_provision_count": 12,
+  "rule_count": 12,
+  "provisional_rule_count": 12,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 5,
+    "effect": 1,
+    "procedure": 4,
+    "right": 2
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/6323c43111dc159d2df9cb251ba79892f8fa472d/",
+    "transitional_applicability": "Редакция статьи 50 по Федеральному закону № 99-ФЗ применяется к правоотношениям по выборам и референдумам, назначенным после 15.05.2024; редакция № 184-ФЗ — к выборам, назначенным после 29.05.2023; редакция № 154-ФЗ — к выборам, назначенным после 23.05.2020.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 50 - федеральные законы от 23.05.2020 № 154-ФЗ, от 29.05.2023 № 184-ФЗ, от 15.05.2024 № 99-ФЗ)"
+  ],
+  "structure_notes": [
+    "Внутренние перечни оснований отказа и исключения кандидатов в частях 3 и 4 остаются вложенными элементами этих частей."
+  ],
+  "interpretive_notes": []
+}

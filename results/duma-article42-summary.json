@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 42",
+  "article_title": "Представление федеральных списков кандидатов, списков кандидатов по одномандатным избирательным округам и иных избирательных документов в Центральную избирательную комиссию Российской Федерации",
+  "structural_provision_count": 16,
+  "active_provision_count": 16,
+  "rule_count": 16,
+  "provisional_rule_count": 16,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 7,
+    "effect": 3,
+    "procedure": 1,
+    "prohibition": 1,
+    "right": 4
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/f6bcc96015037ae3bc8e18a18fd7293a0a363406/",
+    "transitional_applicability": "Положения статьи 42 в редакции Федерального закона № 130-ФЗ применяются к правоотношениям по выборам и референдумам, назначенным после 02.05.2026; редакция № 99-ФЗ — после 15.05.2024; редакция № 91-ФЗ — после 20.04.2021; редакция № 89-ФЗ — после 05.04.2021; пункт 4 части 5 в редакции № 90-ФЗ — после 12.04.2022.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 42 - федеральные законы от 05.04.2021 № 89-ФЗ, от 20.04.2021 № 91-ФЗ, от 15.05.2024 № 99-ФЗ, от 02.05.2026 № 130-ФЗ)"
+  ],
+  "structure_notes": [
+    "Вставные части 3.1 и 5.1 представлены отдельно. Пункты перечней документов внутри частей 4 и 5 не превращаются в самостоятельные части статьи."
+  ],
+  "interpretive_notes": []
+}

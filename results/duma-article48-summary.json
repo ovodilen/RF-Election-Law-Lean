@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Article 48",
+  "article_title": "Проверка Центральной избирательной комиссией Российской Федерации соблюдения требований настоящего Федерального закона при выдвижении политическими партиями федеральных списков кандидатов, кандидатов по одномандатным избирательным округам. Проверка достоверности сведений о кандидатах, порядка сбора подписей избирателей и подписных листов",
+  "structural_provision_count": 24,
+  "active_provision_count": 24,
+  "rule_count": 24,
+  "provisional_rule_count": 24,
+  "repealed_provision_count": 0,
+  "rule_kind_counts": {
+    "duty": 3,
+    "effect": 11,
+    "procedure": 3,
+    "prohibition": 3,
+    "right": 4
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "ConsultantPlus",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2026-05-02",
+    "locator": "https://www.consultant.ru/document/cons_doc_LAW_159349/c60ec48d16b36ab6f7d94eb860e9d7c7ef3f973c/",
+    "transitional_applicability": "Редакция статьи 48 по Федеральному закону № 99-ФЗ применяется к правоотношениям по выборам и референдумам, назначенным после 15.05.2024; редакция № 154-ФЗ — к выборам, назначенным после 23.05.2020.",
+    "note": "Сверка консолидированной редакции по вторичному правовому источнику. Не заменяет архивирование официальной публикации и не устанавливает применимость нормы к конкретной кампании."
+  },
+  "editorial_notes": [
+    "(Особенности применения статьи 48 - федеральные законы от 23.05.2020 № 154-ФЗ, от 15.05.2024 № 99-ФЗ)"
+  ],
+  "structure_notes": [
+    "Внутренние перечни оснований недействительности подписей и иных условий остаются вложенными элементами соответствующих частей; отдельные подпункты не повышаются до уровня частей статьи."
+  ],
+  "interpretive_notes": []
+}

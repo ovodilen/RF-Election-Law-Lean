@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2014-gd",
+  "scope": "Federal Law No. 20-FZ, Articles 41–50",
+  "article_count": 10,
+  "structural_provision_count": 125,
+  "active_provision_count": 124,
+  "rule_count": 124,
+  "provisional_rule_count": 124,
+  "repealed_provision_count": 1,
+  "article_summaries": {
+    "41": {
+      "structural_provision_count": 12,
+      "active_provision_count": 12,
+      "rule_count": 12,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 7,
+        "effect": 1,
+        "right": 4
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "42": {
+      "structural_provision_count": 16,
+      "active_provision_count": 16,
+      "rule_count": 16,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 7,
+        "effect": 3,
+        "procedure": 1,
+        "prohibition": 1,
+        "right": 4
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "43": {
+      "structural_provision_count": 7,
+      "active_provision_count": 7,
+      "rule_count": 7,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 4,
+        "effect": 1,
+        "right": 2
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "44": {
+      "structural_provision_count": 6,
+      "active_provision_count": 6,
+      "rule_count": 6,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 3
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "45": {
+      "structural_provision_count": 17,
+      "active_provision_count": 16,
+      "rule_count": 16,
+      "repealed_provision_count": 1,
+      "rule_kind_counts": {
+        "duty": 8,
+        "effect": 5,
+        "prohibition": 2,
+        "right": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "46": {
+      "structural_provision_count": 4,
+      "active_provision_count": 4,
+      "rule_count": 4,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 1,
+        "prohibition": 1
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "47": {
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "rule_count": 5,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 2
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "48": {
+      "structural_provision_count": 24,
+      "active_provision_count": 24,
+      "rule_count": 24,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "effect": 11,
+        "procedure": 3,
+        "prohibition": 3,
+        "right": 4
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "49": {
+      "structural_provision_count": 22,
+      "active_provision_count": 22,
+      "rule_count": 22,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 9,
+        "procedure": 3,
+        "prohibition": 3,
+        "right": 5
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    },
+    "50": {
+      "structural_provision_count": 12,
+      "active_provision_count": 12,
+      "rule_count": 12,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 5,
+        "effect": 1,
+        "procedure": 4,
+        "right": 2
+      },
+      "current_text_cross_check": "secondary_reference_cross_check_only"
+    }
+  },
+  "source_upstream_commit": "9318c2cd4dbd5dfe04d8d6c75c2f41b8845eb194",
+  "source_git_blob_sha1": "baa28df216fee02db3d4354144b52a96210e4494",
+  "edition_as_of": "2026-05-02",
+  "official_raw_response_archived": false,
+  "latest_consolidation_context": {
+    "federal_law_130_fz": {
+      "date": "2026-05-02",
+      "number": "130-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "41",
+        "42"
+      ],
+      "transition": "Часть 2 статьи 6 ФЗ № 130-ФЗ прямо относит статьи 41 и 42 ФЗ № 20-ФЗ к положениям, применяемым к правоотношениям по выборам и референдумам, назначенным после вступления закона в силу 02.05.2026.",
+      "consultantplus_locator": "https://www.consultant.ru/document/cons_doc_LAW_533418/46b4b351a6eb6bf3c553d41eb663011c2cb38810/"
+    },
+    "federal_law_99_fz": {
+      "date": "2024-05-15",
+      "number": "99-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "42",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50"
+      ],
+      "transition": "Для соответствующих редакций статей 42 и 46–50 отражено применение к правоотношениям по выборам и референдумам, назначенным после 15.05.2024."
+    },
+    "federal_law_184_fz": {
+      "date": "2023-05-29",
+      "number": "184-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "50"
+      ],
+      "transition": "Редакция статьи 50 по ФЗ № 184-ФЗ применяется к правоотношениям по выборам, назначенным после 29.05.2023."
+    },
+    "federal_law_154_fz": {
+      "date": "2020-05-23",
+      "number": "154-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "45",
+        "48",
+        "49",
+        "50"
+      ],
+      "transition": "Для соответствующих редакций статей 45, 48, 49 и 50 отмечено применение к правоотношениям по выборам, назначенным после 23.05.2020."
+    },
+    "federal_law_91_fz": {
+      "date": "2021-04-20",
+      "number": "91-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "41",
+        "42",
+        "45"
+      ],
+      "transition": "Для соответствующих редакций статей 41, 42 и 45 отмечено применение к правоотношениям по выборам, назначенным после 20.04.2021."
+    },
+    "federal_law_90_fz": {
+      "date": "2022-04-01",
+      "number": "90-ФЗ",
+      "affects_this_batch": true,
+      "affected_articles": [
+        "41",
+        "42",
+        "43"
+      ],
+      "transition": "Отдельные положения о расходах кандидата в статьях 41, 42 и 43 применяются к правоотношениям по выборам, назначенным после 12.04.2022."
+    }
+  },
+  "interpretive_notes": {},
+  "coverage_effect": "none; act-level coverage remains text_archived until full-act structure and provenance are completed"
+}

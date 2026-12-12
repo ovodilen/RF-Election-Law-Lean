@@ -11,7 +11,7 @@ Edition reported in archive and secondary cross-check: 2024-08-08.
 The MHTML has no embedded source-origin proof; transport and TLS authentication are unknown.
 The official portal raw response is not archived; these hashes identify the supplied bytes only.
 Full text is retained in Norm.what. Actor hints and NormKind classifications are provisional.
-The two unnumbered repeal clauses in Article 87 paragraph 2 use explicitly technical order IDs, not invented statutory numbers.
+The two unnumbered repeal clauses in Article 87 paragraph 2 have technical order IDs, not invented statutory numbers.
 Closing signature material following Article 88 and appendices are not modeled as legal norms.
 -/
 

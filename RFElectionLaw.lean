@@ -82,3 +82,9 @@ import RFElectionLaw.Article77
 import RFElectionLaw.Article78
 import RFElectionLaw.Article79
 import RFElectionLaw.Article80
+import RFElectionLaw.Article81
+import RFElectionLaw.Article81_1
+import RFElectionLaw.Article82
+import RFElectionLaw.Article83
+import RFElectionLaw.Article84
+import RFElectionLaw.Article85

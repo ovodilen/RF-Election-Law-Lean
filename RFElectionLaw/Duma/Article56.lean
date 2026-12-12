@@ -82,8 +82,8 @@ def dumaArticle56DistrictCandidateWithdrawalLeadDays : Nat := 5
 def dumaArticle56EmergencyWithdrawalLeadDays : Nat := 1
 def dumaArticle56CommissionRemovalPeriodDays : Nat := 3
 def dumaArticle56PostponementMaximumMonths : Nat := 3
-def dumaArticle56ForcedFederalListWithdrawalPercent : Nat := 25
-theorem duma_article56_withdrawal_thresholds : (dumaArticle56FederalListCandidateWithdrawalLeadDays, dumaArticle56DistrictCandidateWithdrawalLeadDays, dumaArticle56EmergencyWithdrawalLeadDays, dumaArticle56CommissionRemovalPeriodDays, dumaArticle56PostponementMaximumMonths, dumaArticle56ForcedFederalListWithdrawalPercent) = (15, 5, 1, 3, 3, 25) := by decide
+def dumaArticle56ForcedFederalListWithdrawalThresholdPercent : Nat := 25
+theorem duma_article56_withdrawal_thresholds : (dumaArticle56FederalListCandidateWithdrawalLeadDays, dumaArticle56DistrictCandidateWithdrawalLeadDays, dumaArticle56EmergencyWithdrawalLeadDays, dumaArticle56CommissionRemovalPeriodDays, dumaArticle56PostponementMaximumMonths, dumaArticle56ForcedFederalListWithdrawalThresholdPercent) = (15, 5, 1, 3, 3, 25) := by decide
 
 def dumaArticle56Coverage : ArticleCoverage := {
   articleNumber := 56,

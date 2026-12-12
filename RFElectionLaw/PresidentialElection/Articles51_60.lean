@@ -12,7 +12,7 @@ The MHTML has no embedded source-origin proof; transport and TLS authentication 
 The official portal raw response is not archived; the hashes prove identity with supplied bytes only.
 Full provision text is retained in Norm.what. Actor hints and NormKind classifications are provisional.
 Lists in articles 51, 56, 58 and 59 retain parent provision IDs; inserted superscripted provision numbers are distinct nodes.
-Repealed provisions remain visible in ArticleCoverage and do not receive active Norm declarations.
+Repealed provisions remain visible without active Norm declarations.
 -/
 
 def article51NormP1 : Norm := {

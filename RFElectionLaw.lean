@@ -2,6 +2,7 @@ import RFElectionLaw.Inventory
 import RFElectionLaw.Scope
 import RFElectionLaw.Coverage
 import RFElectionLaw.RevisionHistory
+import RFElectionLaw.Articles1_10_1
 import RFElectionLaw.Article11
 import RFElectionLaw.Article11Fallback
 import RFElectionLaw.Article11Framework

@@ -364,6 +364,7 @@ def render(data: dict) -> dict[str, str]:
     summary = {"schema_version": 1, "act_id": data["act_id"], "package": data["package"],
                "as_of": data["as_of"], "citation": data["citation"], "counts": data["counts"],
                "scope": data["scope"], "source": data["source"],
+               "unresolved_text_conflicts": data["unresolved_text_conflicts"],
                "article_headings": [{"article_label": a["article_label"], "article_title": a["article_title"],
                                      "status": "repealed" if a["article_label"] == "98" else "active"}
                                     for a in data["articles"]],

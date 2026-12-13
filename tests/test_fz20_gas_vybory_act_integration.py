@@ -107,7 +107,7 @@ class FZ20GASVyboryActIntegrationTests(unittest.TestCase):
                 target = temp / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(content, encoding="utf-8", newline="")
-                self.assertEqual(target.read_text(encoding="utf-8"), content)
+                self.assertEqual(target.read_bytes().decode("utf-8"), content)
 
     def test_act_wide_lean_module_and_root_facade_are_canonical(self):
         self.assertEqual((ROOT / act.ACT_MODULE).read_text(encoding="utf-8"), act.render_act_coverage())

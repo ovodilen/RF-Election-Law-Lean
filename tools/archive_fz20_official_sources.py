@@ -125,7 +125,7 @@ def capture_all(root: Path = ROOT) -> dict:
             record["last_capture_error"] = f"{type(last_error).__name__}: {last_error}"
             failures.append(f"{spec['key']}: {record['last_capture_error']}")
             registry_path.write_text(
-                json.dumps(registry, ensure_ascii=False, indent=2) + "\\n",
+                json.dumps(registry, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
             continue
@@ -141,7 +141,7 @@ def capture_all(root: Path = ROOT) -> dict:
             "server_authenticated_by_tls": True,
         })
         manifest_path.write_text(
-            json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         record["capture_status"] = "tls_capture_verified"
@@ -164,7 +164,7 @@ def capture_all(root: Path = ROOT) -> dict:
                     break
         captured_now += 1
         registry_path.write_text(
-            json.dumps(registry, ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(registry, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
 
@@ -180,7 +180,7 @@ def capture_all(root: Path = ROOT) -> dict:
         if registry[spec["key"]].get("capture_status") == "tls_capture_verified"
     )
     registry_path.write_text(
-        json.dumps(registry, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(registry, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     registry["_capture_failures"] = failures

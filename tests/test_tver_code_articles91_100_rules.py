@@ -38,6 +38,7 @@ class TverCodeArticles91To100Tests(unittest.TestCase):
         self.assertEqual(len(article["provisions"]), 2)
         self.assertEqual(len(article["article_editorial_notes"]), 1)
         self.assertIn("федеральным законом", article["provisions"][0]["text"])
+        self.assertIn("законом Тверской области", article["provisions"][0]["text"])
 
     def test_article_100_keeps_unumbered_blocks_unumbered(self):
         article = self.data["articles"][2]

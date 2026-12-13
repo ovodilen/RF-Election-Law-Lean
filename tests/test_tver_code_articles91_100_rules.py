@@ -91,7 +91,7 @@ class TverCodeArticles91To100Tests(unittest.TestCase):
         )
 
     def test_csv_has_union_of_fields_from_active_and_repealed_records(self):
-        csv_text = render(self.data)["results/tver-code-articles91-100-rules.csv"]
+        csv_text = (ROOT / "results/tver-code-articles91-100-rules.csv").read_text(encoding="utf-8")
         header = csv_text.splitlines()[0]
         self.assertIn("norm_kind", header)
         self.assertIn("who", header)

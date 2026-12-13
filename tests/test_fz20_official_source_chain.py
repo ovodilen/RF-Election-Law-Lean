@@ -60,7 +60,7 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
         self.assertEqual(amendment["publication_number"], "0001202505230024")
         self.assertEqual(amendment["amends_fz20_in_article"], 3)
         self.assertEqual(amendment["affected_articles"], [2, 6, 14, 15, 18])
-        self.assertEqual(amendment["capture_status"], "pending_tls_capture")
+        self.assertIn(amendment["capture_status"], {"pending_tls_capture", "tls_capture_verified", "capture_failed"})
 
     def test_current_consolidated_text_uses_official_integrated_bank_locator(self):
         source = self.data["official_current_text"]
@@ -70,7 +70,20 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
             "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=9&nd=102079678&intelsearch=",
         )
         self.assertEqual(source["edition_date"], "2025-05-23")
-        self.assertEqual(source["capture_status"], "pending_tls_capture")
+        self.assertIn(source["capture_status"], {"pending_tls_capture", "tls_capture_verified", "capture_failed"})
+
+    def test_capture_state_and_artifact_claims_are_consistent(self):
+        for key in ("official_current_text", "amendment_115_fz"):
+            source = self.data[key]
+            if source["capture_status"] == "tls_capture_verified":
+                self.assertTrue(source["artifact_path"])
+                self.assertTrue(source["manifest_path"])
+                self.assertRegex(source["sha256"], r"^[0-9a-f]{64}$")
+                self.assertGreater(source["byte_length"], 0)
+            else:
+                self.assertIsNone(source["artifact_path"])
+                self.assertIsNone(source["manifest_path"])
+                self.assertIsNone(source["sha256"])
 
     def test_old_amendments_are_not_mislabeled_as_archived_official_copies(self):
         for act in self.data["amendment_history"]["acts"][:-1]:

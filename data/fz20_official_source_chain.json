@@ -38,10 +38,11 @@
     "official_status_reference": "https://www.pravo.gov.ru/",
     "edition_date": "2025-05-23",
     "edition_basis": "Consolidated text records the amendments introduced by Federal Law No. 115-FZ of 23.05.2025. The 2025 amendment history is independently cross-checked against the separate published 115-FZ text.",
-    "capture_status": "pending_tls_capture",
+    "capture_status": "capture_failed",
     "artifact_path": null,
     "manifest_path": null,
-    "sha256": null
+    "sha256": null,
+    "last_capture_error": "URLError: <urlopen error timed out>"
   },
   "amendment_history": {
     "evidence_source": {
@@ -145,7 +146,7 @@
       18
     ],
     "amendment_operations": 6,
-    "capture_status": "pending_tls_capture",
+    "capture_status": "capture_failed",
     "artifact_path": null,
     "manifest_path": null,
     "sha256": null,
@@ -180,6 +181,11 @@
         "target_article": 18,
         "description": "Дополняет пункт 2 статьи 18 указанием на работников иных учреждений и организаций, созданных для обеспечения деятельности ЦИК России."
       }
-    ]
-  }
+    ],
+    "last_capture_error": "URLError: <urlopen error timed out>"
+  },
+  "_capture_failures": [
+    "amendment_115_fz: URLError: <urlopen error timed out>",
+    "official_current_text: URLError: <urlopen error timed out>"
+  ]
 }

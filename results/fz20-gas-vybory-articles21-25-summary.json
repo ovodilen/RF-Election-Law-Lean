@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "dataset": "rules",
+  "act_id": "fz-20-2003-gas-vybory",
+  "scope": "Federal Law No. 20-FZ of 10.01.2003, Articles 21–25",
+  "article_count": 5,
+  "structural_provision_count": 38,
+  "active_provision_count": 38,
+  "repealed_provision_count": 0,
+  "article_summaries": {
+    "21": {
+      "article_title": "Обеспечение безопасности информации в ГАС \"Выборы\"",
+      "structural_provision_count": 13,
+      "active_provision_count": 13,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 12,
+        "other": 1
+      }
+    },
+    "22": {
+      "article_title": "Использование сетей связи в ГАС \"Выборы\"",
+      "structural_provision_count": 2,
+      "active_provision_count": 2,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "procedure": 1,
+        "responsibility": 1
+      }
+    },
+    "23": {
+      "article_title": "Контроль за использованием ГАС \"Выборы\"",
+      "structural_provision_count": 15,
+      "active_provision_count": 15,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 3,
+        "power": 1,
+        "procedure": 1,
+        "right": 10
+      }
+    },
+    "24": {
+      "article_title": "Ответственность за нарушения настоящего Федерального закона",
+      "structural_provision_count": 3,
+      "active_provision_count": 3,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "responsibility": 2,
+        "right": 1
+      }
+    },
+    "25": {
+      "article_title": "Финансирование использования, эксплуатации и развития ГАС \"Выборы\"",
+      "structural_provision_count": 5,
+      "active_provision_count": 5,
+      "repealed_provision_count": 0,
+      "rule_kind_counts": {
+        "duty": 2,
+        "effect": 3
+      }
+    }
+  },
+  "source_sha256": "6d563687741e91c20e6939e61da8a48bcc4c619348eddc2d22f2c498bec17405",
+  "source_byte_length": 77640,
+  "source_transport_security": "unknown",
+  "source_authenticated_by_tls": null,
+  "official_raw_response_archived": false,
+  "current_text_cross_check": {
+    "provider": "Kontur.Normativ",
+    "status": "secondary_reference_cross_check_only",
+    "edition_date_reported": "2025-05-23",
+    "checked_on": "2026-12-13",
+    "url": "https://www.kontur-extern.ru/info/normativ/document/1/500521-federalnyy-zakon-ot-10-01-2003-n-20-fz",
+    "amendment_history_reference": "https://base.garant.ru/185412/",
+    "corroborating_references": [
+      {
+        "article": "21",
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_40419/a4a54c6c0de52c5cae6d13127afe2043e144d9a2/"
+      },
+      {
+        "article": "22",
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_40419/6d31923435244f37c5a03a01f5585b0137d76f02/"
+      },
+      {
+        "article": "23",
+        "provider": "ConsultantPlus",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_40419/f90f98d8e77b7b1e4842d682ff2b467832648786/"
+      },
+      {
+        "article": "24",
+        "provider": "ConsultantPlus; Kontur.Normativ; MegaNorm",
+        "url": "https://meganorm.ru/mega_doc/FZ/federalnyj-zakon/0/federalnyy_zakon_ot_10_01_2003_N_20-fz_red_ot_23_05_2025_o.html"
+      },
+      {
+        "article": "25",
+        "provider": "ConsultantPlus; Garant",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_40419/9f1d7792686760bd2f7ff59094c5f5eb74b386fb/"
+      }
+    ]
+  },
+  "coverage_effect": "none; act-level coverage remains locator_recorded",
+  "limitations": [
+    "Provisional text-based formalization, not a legal opinion.",
+    "The MHTML was supplied by the user; its embedded origin and retrieval transport are unknown. Its SHA-256 identifies the supplied bytes only.",
+    "No official raw HTTPS response is archived. The official portal URL is a locator, not evidence that the archived MHTML came from that endpoint.",
+    "Kontur, Garant and ConsultantPlus are secondary cross-checks; they do not authenticate the supplied MHTML.",
+    "NormKind and actor annotations are provisional navigation hints, not authoritative legal conclusions.",
+    "Lean checks the provision inventory and represented data; it does not prove legal interpretation, practical applicability, facts, or compliance.",
+    "This batch covers Articles 21–25 only; act-level coverage remains locator_recorded until an authenticated official text capture is archived."
+  ]
+}

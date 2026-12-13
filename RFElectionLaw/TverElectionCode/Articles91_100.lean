@@ -8,7 +8,7 @@ Provisional structural formalization of the actual Article 91–100 headings in 
 Source bytes: 1316092; SHA-256: 0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747.
 The user-supplied MHTML was reported as retrieved over unencrypted HTTP; it is not an authenticated official TLS capture.
 Only Articles 98, 99 and 100 have headings in this range. Article 98 is repealed; Articles 91–97 are expressly excluded.
-Article 99(1) matches the 2025 amendment; Article 100(3) retains the MHTML quote and stores the six-month wording confirmed by the 2009 amendment.
+Article 99(1) reflects the 2015 amendment; Article 100(3) retains the MHTML quote and stores the six-month wording established by the 2009 amendment.
 Lean validates inventory completeness and internal references only; it does not prove statutory interpretation or currency.
 -/
 

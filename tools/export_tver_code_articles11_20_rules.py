@@ -253,7 +253,7 @@ def parse_source() -> dict:
         "repealed": sum(p["status"] == "repealed" for p in all_provisions),
         "excluded": sum(p["status"] == "excluded" for p in all_provisions),
         "editorial_note_count": sum(len(p["editorial_notes"]) for p in all_provisions)
-            + sum(len(a["article_editorial_notes"]) for a in articles),
+,
     }
     expected_counts = {
         "article_count": 12,

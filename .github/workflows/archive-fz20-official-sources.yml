@@ -7,8 +7,6 @@ on:
     paths:
       - ".github/workflows/archive-fz20-official-sources.yml"
       - "tools/archive_fz20_official_sources.py"
-      - "tests/test_fz20_official_source_chain.py"
-      - "docs/FZ20_OFFICIAL_SOURCE_CHAIN.md"
   workflow_dispatch:
 
 concurrency:

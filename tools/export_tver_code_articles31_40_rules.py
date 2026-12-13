@@ -15,12 +15,12 @@ class SpacedBlockTextParser(BlockTextParser):
     """Match the conservative tag-to-space extraction used for this package."""
 
     def handle_starttag(self, tag, attrs):
-        if self.current is not None and tag not in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "br"}:
+        if self.current is not None and tag not in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "br", "span", "sup"}:
             self.current["parts"].append(" ")
         super().handle_starttag(tag, attrs)
 
     def handle_endtag(self, tag):
-        if self.current is not None and tag not in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "br"}:
+        if self.current is not None and tag not in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "br", "span", "sup"}:
             self.current["parts"].append(" ")
         super().handle_endtag(tag)
 

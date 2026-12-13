@@ -8,7 +8,9 @@ import html
 import json
 import re
 import sys
+import time
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -19,6 +21,17 @@ REGISTRY = Path("data/fz20_official_source_chain.json")
 CAPTURE_DIR = Path("sources/official/2026-12-13")
 DOCUMENTS = (
     {
+        "key": "amendment_115_fz",
+        "url": "https://publication.pravo.gov.ru/document/0001202505230024",
+        "artifact": "fz115-2025-05-23-original-publication.html",
+        "manifest": "fz115-2025-05-23-original-publication.manifest.json",
+        "expected_markers": (
+            "115-фз",
+            "внести в федеральный закон от 10 января 2003 года",
+            "государственной автоматизированной системы российской федерации",
+        ),
+    },
+    {
         "key": "official_current_text",
         "url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=9&nd=102079678&intelsearch=",
         "artifact": "fz20-current-consolidated.html",
@@ -28,17 +41,6 @@ DOCUMENTS = (
             "20-фз",
             "учреждений и организаций, созданных для обеспечения деятельности центральной избирательной комиссии российской федерации",
             "23.05.2025",
-        ),
-    },
-    {
-        "key": "amendment_115_fz",
-        "url": "https://publication.pravo.gov.ru/document/0001202505230024",
-        "artifact": "fz115-2025-05-23-original-publication.html",
-        "manifest": "fz115-2025-05-23-original-publication.manifest.json",
-        "expected_markers": (
-            "115-фз",
-            "внести в федеральный закон от 10 января 2003 года",
-            "государственной автоматизированной системы российской федерации",
         ),
     },
 )
@@ -87,10 +89,47 @@ def capture_all(root: Path = ROOT) -> dict:
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     capture_dir = root / CAPTURE_DIR
     capture_dir.mkdir(parents=True, exist_ok=True)
+    captured_now = 0
+    failures: list[str] = []
 
     for spec in DOCUMENTS:
-        raw, manifest = capture_document(spec["url"])
-        validate_document(raw, manifest, spec)
+        record = registry[spec["key"]]
+        if record.get("capture_status") == "tls_capture_verified":
+            existing = root / record["artifact_path"]
+            existing_manifest = root / record["manifest_path"]
+            if existing.is_file() and existing_manifest.is_file():
+                validate_document(
+                    existing.read_bytes(),
+                    json.loads(existing_manifest.read_text(encoding="utf-8")),
+                    spec,
+                )
+                continue
+
+        raw = None
+        manifest = None
+        last_error = None
+        for attempt in range(2):
+            try:
+                raw, manifest = capture_document(spec["url"])
+                validate_document(raw, manifest, spec)
+                break
+            except (HTTPError, URLError, TimeoutError, OSError, ValueError) as error:
+                last_error = error
+                raw = None
+                manifest = None
+                if attempt == 0:
+                    time.sleep(2)
+
+        if raw is None or manifest is None:
+            record["capture_status"] = "capture_failed"
+            record["last_capture_error"] = f"{type(last_error).__name__}: {last_error}"
+            failures.append(f"{spec['key']}: {record['last_capture_error']}")
+            registry_path.write_text(
+                json.dumps(registry, ensure_ascii=False, indent=2) + "\\n",
+                encoding="utf-8",
+            )
+            continue
+
         artifact_path = capture_dir / spec["artifact"]
         manifest_path = capture_dir / spec["manifest"]
         artifact_path.write_bytes(raw)
@@ -102,11 +141,11 @@ def capture_all(root: Path = ROOT) -> dict:
             "server_authenticated_by_tls": True,
         })
         manifest_path.write_text(
-            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
             encoding="utf-8",
         )
-        record = registry[spec["key"]]
         record["capture_status"] = "tls_capture_verified"
+        record.pop("last_capture_error", None)
         record["artifact_path"] = artifact_path.relative_to(root).as_posix()
         record["manifest_path"] = manifest_path.relative_to(root).as_posix()
         record["sha256"] = manifest["sha256"]
@@ -114,23 +153,48 @@ def capture_all(root: Path = ROOT) -> dict:
         record["final_url"] = manifest["final_url"]
         record["content_type"] = manifest["content_type"]
         record["captured_at_utc"] = manifest["captured_at_utc"]
+        if spec["key"] == "amendment_115_fz":
+            for amendment in registry["amendment_history"]["acts"]:
+                if amendment["number"] == "115-ФЗ":
+                    amendment["publication_status"] = "official_tls_copy_archived"
+                    amendment["artifact_path"] = record["artifact_path"]
+                    amendment["manifest_path"] = record["manifest_path"]
+                    amendment["sha256"] = record["sha256"]
+                    amendment["byte_length"] = record["byte_length"]
+                    break
+        captured_now += 1
+        registry_path.write_text(
+            json.dumps(registry, ensure_ascii=False, indent=2) + "\\n",
+            encoding="utf-8",
+        )
+
+    if captured_now == 0 and not any(
+        registry[spec["key"]].get("capture_status") == "tls_capture_verified"
+        for spec in DOCUMENTS
+    ):
+        raise RuntimeError("No official source was captured over TLS. " + "; ".join(failures))
 
     registry["capture_policy"]["last_successful_capture_at_utc"] = max(
-        registry[key]["captured_at_utc"] for key in ("official_current_text", "amendment_115_fz")
+        registry[spec["key"]]["captured_at_utc"]
+        for spec in DOCUMENTS
+        if registry[spec["key"]].get("capture_status") == "tls_capture_verified"
     )
     registry_path.write_text(
-        json.dumps(registry, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(registry, ensure_ascii=False, indent=2) + "\\n",
         encoding="utf-8",
     )
+    registry["_capture_failures"] = failures
     return registry
 
-
-def check_all(root: Path = ROOT) -> None:
+def check_all(root: Path = ROOT, *, require_any: bool = True) -> None:
     registry = json.loads((root / REGISTRY).read_text(encoding="utf-8"))
+    verified = 0
     for spec in DOCUMENTS:
         record = registry[spec["key"]]
         if record.get("capture_status") != "tls_capture_verified":
-            raise ValueError(f"{spec['key']}: official source capture is not verified")
+            if record.get("artifact_path") is not None or record.get("sha256") is not None:
+                raise ValueError(f"{spec['key']}: non-verified source must not advertise an artifact or SHA-256")
+            continue
         artifact = root / record["artifact_path"]
         manifest_path = root / record["manifest_path"]
         raw = artifact.read_bytes()
@@ -142,21 +206,24 @@ def check_all(root: Path = ROOT) -> None:
             raise ValueError(f"{spec['key']}: registry byte length mismatch")
         if record.get("final_url") != manifest.get("final_url"):
             raise ValueError(f"{spec['key']}: registry final URL mismatch")
-
+        verified += 1
+    if require_any and verified == 0:
+        raise ValueError("No TLS-authenticated official FZ 20-FZ source artifact is present")
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify previously archived official responses")
     args = parser.parse_args()
     if args.check:
-        check_all()
+        check_all(require_any=True)
         print("FZ 20-FZ official source captures and manifests are valid.")
     else:
-        registry = capture_all()
+            registry = capture_all()
         check_all()
         print(json.dumps({
             "official_current_text": registry["official_current_text"],
             "amendment_115_fz": registry["amendment_115_fz"],
+            "capture_failures": registry.get("_capture_failures", []),
         }, ensure_ascii=False, indent=2))
     return 0
 

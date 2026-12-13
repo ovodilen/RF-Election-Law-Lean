@@ -121,8 +121,10 @@ def parse_source() -> dict:
            ],
            "article_editorial_notes": [{"source_block": 3, "text": b99[2]}],
            "status_references": [], "structural_headings": []}
-    current100p3 = b100[4].replace("через один год", "через шесть месяцев", 1)
-    assert current100p3 != b100[4]
+    # Keep the source wording verbatim. It conflicts with the 2009 amendment and
+    # a current consolidated copy; the available evidence does not justify silently
+    # replacing one year with six months in this user-supplied MHTML capture.
+    current100p3 = b100[4]
     a100 = {"article_number": 100, "article_label": "100", "article_title": by_label["100"]["title"],
             "source_block_count": 5,
             "provisions": [
@@ -156,30 +158,37 @@ def parse_source() -> dict:
         {"source_block_index": exclusion[0] + 1, "boundary_kind": "cross_package_exclusion_evidence", "text": exclusion[1]},
     ]
     amendments = [
+        {"citation": "Закон Тверской области от 28.05.2009 № 38-ЗО",
+         "secondary_text_url": "https://tver-gov.ru/doc/85709", "published_on": "2009-05-28",
+         "affected_articles_in_this_package": ["98", "99", "100"],
+         "affected_provisions": ["article-99/paragraph-2", "article-100/paragraph-3"],
+         "official_binary_archived": False,
+         "verification_note": "Пункт 32 статьи 1 изменяет исторический текст статьи 98; пункт 33 меняет статью 99(2); пункт 34 добавляет статью 100(3) со сроком шесть месяцев. Статья 98 позже полностью утратила силу."},
         {"citation": "Закон Тверской области от 06.07.2010 № 53-ЗО",
          "secondary_text_url": "https://base.garant.ru/16320053/", "published_on": "2010-07-06",
          "affected_articles_in_this_package": ["98"],
          "affected_provisions": ["article-98/article-status"],
          "official_binary_archived": False,
          "verification_note": "Пункт 34 статьи 1 прямо признаёт статью 98 утратившей силу."},
-        {"citation": "Закон Тверской области от 28.05.2009 № 38-ЗО",
-         "secondary_text_url": "https://tver-gov.ru/doc/85709", "published_on": "2009-05-28",
-         "affected_articles_in_this_package": ["98", "99", "100"],
-         "affected_provisions": ["article-98/article-status", "article-99/paragraph-2", "article-100/paragraph-3"],
-         "official_binary_archived": False,
-         "verification_note": "Пункты 32–34 статьи 1 изменяли статьи 98 и 99 и добавили пункт 3 статьи 100 со сроком шесть месяцев. Цитата поставленного MHTML расходится с этим текстом по сроку статьи 100(3)."},
         {"citation": "Закон Тверской области от 28.05.2015 № 39-ЗО",
          "secondary_text_url": "https://base.garant.ru/16320939/", "published_on": "2015-05-29",
          "affected_articles_in_this_package": ["99"],
          "affected_provisions": ["article-99/paragraph-1"],
          "official_binary_archived": False,
-         "verification_note": "Пункт 32 статьи 1 заменил в пункте 1 статьи 99 формулировку о сроке «не менее двух и не более пяти лет» словами «законом Тверской области». Это Закон № 39-ЗО от 2015 года, не одноимённый закон 2025 года."},
+         "verification_note": "Пункт 32 изменений заменил в статье 99(1) прежнюю формулировку о сроке «не менее двух и не более пяти лет» словами «законом Тверской области». Эта редакция затем изменена Законом № 39-ЗО от 01.07.2025."},
         {"citation": "Закон Тверской области от 01.07.2025 № 39-ЗО",
          "publication_url": "https://publication.pravo.gov.ru/document/6900202507020003",
+         "secondary_text_url": "https://base.garant.ru/412272442/",
          "publication_number": "6900202507020003", "published_on": "2025-07-02",
+         "affected_articles_in_this_package": ["99", "100"],
+         "affected_provisions": ["article-99/paragraph-1", "article-99/paragraph-2", "article-100/paragraph-3"],
+         "official_binary_archived": False,
+         "verification_note": "Пункт 63(а) статьи 1 заменяет в статье 99(1) слова «законом Тверской области» словами «федеральным законом»; пункт 63(б) уточняет ссылку в статье 99(2); пункт 64 уточняет ссылку в статье 100(3). Срок в статье 100(3) этим пунктом не меняется."},
+        {"citation": "Закон Тверской области от 02.06.2020 № 36-ЗО",
+         "secondary_text_url": "https://base.garant.ru/74208526/", "published_on": "2020-06-03",
          "affected_articles_in_this_package": [], "affected_provisions": [],
          "official_binary_archived": False,
-         "verification_note": "Проверка этой редакции не выявила прямых изменений статей 98–100. Не смешивать с Законом № 39-ЗО от 28.05.2015."},
+         "verification_note": "Проверенные положения Закона № 36-ЗО относятся к другим статьям; прямого изменения статей 98–100 не выявлено."},
         {"citation": "Закон Тверской области от 20.02.2026 № 1-ЗО", "published_on": "2026-02-20",
          "affected_articles_in_this_package": [], "affected_provisions": [],
          "official_binary_archived": False,
@@ -189,19 +198,19 @@ def parse_source() -> dict:
          "publication_number": "6900202606010010", "published_on": "2026-06-01",
          "affected_articles_in_this_package": [], "affected_provisions": [],
          "official_binary_archived": False,
-         "verification_note": "Поправки к Избирательному кодексу касаются других положений; прямого изменения статей 98–100 не выявлено."},
+         "verification_note": "Статья 2 меняет переходные положения Закона № 39-ЗО от 01.07.2025, касающиеся отложенного применения правил дистанционного открытия специальных избирательных счетов; нормы статей 98–100 непосредственно не изменяются."},
         {"citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
          "publication_url": "https://publication.pravo.gov.ru/document/6900202606160002",
          "publication_number": "6900202606160002", "published_on": "2026-06-16",
          "affected_articles_in_this_package": [], "affected_provisions": [],
          "official_binary_archived": False,
-         "verification_note": "Поправки относятся к другим положениям Избирательного кодекса; прямого изменения статей 98–100 не выявлено."},
+         "verification_note": "В проверенных положениях прямых изменений статей 98–100 не выявлено."},
         {"citation": "Закон Тверской области от 09.11.2026 № 58-ЗО",
          "publication_url": "https://publication.pravo.gov.ru/document/6900202611100014",
          "publication_number": "6900202611100014", "published_on": "2026-11-10",
          "affected_articles_in_this_package": [], "affected_provisions": [],
          "official_binary_archived": False,
-         "verification_note": "В проверенном перечне поправок прямых изменений статей 98–100 не выявлено."},
+         "verification_note": "В проверенных положениях прямых изменений статей 98–100 не выявлено."},
     ]
     raw_count = len(raw)
     metadata = {
@@ -214,7 +223,7 @@ def parse_source() -> dict:
                   "explicitly_excluded_range": "88–97",
                   "scope_note": "Источник прямо исключает статьи 88–97. В диапазоне 91–100 присутствуют заголовки только статей 98, 99 и 100; отсутствующий текст не синтезируется.",
                   "article_100_numbering_note": "Два ненумерованных блока статьи 100 сохранены как article_body; номер пункта 1 не придуман.",
-                  "amendment_reconciliation_note": "Статья 99(1) отражает поправку Закона № 39-ЗО от 28.05.2015. В статье 100(3) цитата MHTML содержит «один год», поле text содержит шесть месяцев по Закону № 38-ЗО от 28.05.2009."},
+                  "amendment_reconciliation_note": "Статья 99(1) отражает последовательные изменения: Закон № 39-ЗО от 28.05.2015 заменил прежнее ограничение срока формулировкой «законом Тверской области», а Закон № 39-ЗО от 01.07.2025 заменил её словами «федеральным законом». Статья 100(3) сохранена дословно из MHTML («один год»); эта формулировка расходится с шестимесячным сроком в Законе № 38-ЗО от 28.05.2009 и текущей сводной редакции ГАРАНТ. Поправка 2025 года меняет только ссылку на федеральный закон, не срок. Конфликт помечен отдельно, автоматическая подмена не выполняется."},
         "source": {"path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
                    "manifest_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json",
                    "source_kind": "user_supplied_mhtml_export", "source_sha256": SOURCE_SHA,
@@ -227,6 +236,16 @@ def parse_source() -> dict:
         "boundary_headings": boundaries,
         "cross_package_exclusion": {"target_range": "88–97", "status": "excluded",
                                     "source_block_index": exclusion[0] + 1, "source_text": exclusion[1]},
+        "unresolved_text_conflicts": [{
+            "provision_id": "article-100/paragraph-3",
+            "source_quote": b100[4],
+            "historical_amendment": "Закон Тверской области от 28.05.2009 № 38-ЗО, статья 1, пункт 34",
+            "historical_amendment_text": "через шесть месяцев со дня его создания",
+            "secondary_consolidated_source_url": "https://base.garant.ru/16303420/89300effb84a59912210b23abe10a68f/",
+            "secondary_consolidated_text": "через шесть месяцев со дня его создания",
+            "later_amendment_review": "Пункт 64 статьи 1 Закона № 39-ЗО от 01.07.2025 меняет только ссылку на Федеральный закон № 67-ФЗ, а не срок.",
+            "resolution": "unresolved; source text remains verbatim and is not silently normalized"
+        }],
         "parser": {"implementation": "deterministic extraction of p, h1–h6 and pre blocks from preserved MHTML HTML part",
                    "status_policy": "whole-article repeal stored as article_status record",
                    "unnumbered_policy": "two unnumbered article body blocks preserved without invented numbering"},
@@ -247,7 +266,7 @@ def render_lean(data: dict) -> str:
         f"Source bytes: {data['source']['source_byte_length']}; SHA-256: {SOURCE_SHA}.",
         "The user-supplied MHTML was reported as retrieved over unencrypted HTTP; it is not an authenticated official TLS capture.",
         "Only Articles 98, 99 and 100 have headings in this range. Article 98 is repealed; Articles 91–97 are expressly excluded.",
-        "Article 99(1) reflects the 2025 amendment; Article 100(3) preserves the source quote and records the six-month wording confirmed by the 2009 amendment.",
+        "Article 99(1) reflects the 2015 and 2025 amendments; Article 100(3) preserves a source quotation that conflicts with the 2009 amendment and a current consolidated copy.",
         "Lean validates inventory completeness and internal references only; it does not prove statutory interpretation or currency.", "-/", ""
     ]
     norm_names = {}

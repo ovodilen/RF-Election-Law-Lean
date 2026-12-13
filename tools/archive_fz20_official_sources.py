@@ -174,11 +174,13 @@ def capture_all(root: Path = ROOT) -> dict:
     ):
         registry["_capture_failures"] = failures
 
-    registry["capture_policy"]["last_successful_capture_at_utc"] = max(
+    successful_times = [
         registry[spec["key"]]["captured_at_utc"]
         for spec in DOCUMENTS
         if registry[spec["key"]].get("capture_status") == "tls_capture_verified"
-    )
+    ]
+    if successful_times:
+        registry["capture_policy"]["last_successful_capture_at_utc"] = max(successful_times)
     registry_path.write_text(
         json.dumps(registry, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

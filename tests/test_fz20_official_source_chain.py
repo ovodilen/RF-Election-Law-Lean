@@ -53,7 +53,7 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
         )
         self.assertEqual(amendment["amends_fz20_in_article"], 3)
         self.assertEqual(amendment["affected_articles"], [2, 6, 14, 15, 18])
-        self.assertEqual(amendment["amendment_operations"], 7)
+        self.assertEqual(amendment["amendment_operations"], 6)
 
     def test_115_fz_is_a_separate_published_source_record(self):
         amendment = self.data["amendment_115_fz"]

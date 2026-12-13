@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-code-20-zo-2003",
+  "package": "articles-71-80",
+  "as_of": "2026-12-13",
+  "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+  "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+  "formalization_status": "provisional_formalization_from_user_supplied_http_copy",
+  "coverage_stage": "locator_recorded",
+  "article_count": 13,
+  "source_block_count": 145,
+  "provision_count": 141,
+  "active": 140,
+  "repealed": 1,
+  "excluded": 0,
+  "article_status_count": 0,
+  "editorial_note_count": 4,
+  "status_reference_count": 0,
+  "structural_heading_count": 0,
+  "repealed_section_count": 1,
+  "boundary_heading_count": 4,
+  "norm_count": 140,
+  "rule_classification": "provisional_lexical_normkind_annotations",
+  "legal_interpretation_proven": "no",
+  "recent_amendment_checks": [
+    {
+      "provision_id": "article-75-5/paragraph-3",
+      "article_label": "75-5",
+      "expected_status": "repealed"
+    },
+    {
+      "provision_id": "article-75-5/paragraph-2",
+      "article_label": "75-5",
+      "required_phrase": "депутаты представительных органов городских округов, муниципальных округов"
+    },
+    {
+      "provision_id": "article-75-7/paragraph-6/subitem-2-1",
+      "article_label": "75-7",
+      "required_phrase": "отсутствие нотариального засвидетельствования подлинности подписи"
+    }
+  ],
+  "official_amendment_references": [
+    {
+      "citation": "Закон Тверской области от 01.07.2025 № 39-ЗО «О внесении изменений в Избирательный кодекс Тверской области»",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/6900202507020003",
+      "publication_number": "6900202507020003",
+      "published_on": "2025-07-02",
+      "entry_into_force": "2025-07-02",
+      "official_binary_archived": false,
+      "secondary_context_url": "https://base.garant.ru/412272442/",
+      "affected_articles_in_this_package": [
+        "75-4",
+        "75-5",
+        "75-6",
+        "75-7"
+      ],
+      "affected_provisions": [
+        "article-75-5/paragraph-3",
+        "article-75-7/paragraph-6/subitem-2-1"
+      ],
+      "scope_note": "The law's Article 1 changes Articles 75-4, 75-5, 75-6 and 75-7. The source text retains Article 75-5 paragraph 3 as repealed and Article 75-7 paragraph 6 subitem 2-1 with the notarization condition. The official publication locator is recorded; its binary is not archived here."
+    },
+    {
+      "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО «О внесении изменений в Избирательный кодекс Тверской области»",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/6900202606160002",
+      "publication_number": "6900202606160002",
+      "published_on": "2026-06-16",
+      "entry_into_force": "2026-06-16",
+      "official_binary_archived": false,
+      "secondary_context_url": "https://base.garant.ru/",
+      "affected_articles": [
+        61
+      ],
+      "affected_articles_in_this_package": [],
+      "scope_note": "The published amendment concerns Article 61, outside this package; no direct amendment of the included article labels was found."
+    },
+    {
+      "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО «О внесении изменений в Избирательный кодекс Тверской области»",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/6900202611100014",
+      "publication_number": "6900202611100014",
+      "published_on": "2026-11-10",
+      "entry_into_force": "2026-11-10",
+      "official_binary_archived": false,
+      "secondary_context_url": "https://base.garant.ru/415251283/",
+      "affected_articles": [
+        32,
+        34,
+        36
+      ],
+      "affected_articles_in_this_package": [],
+      "scope_note": "The latest checked amendment adds provisions only to Articles 32, 34 and 36. It does not directly amend Articles 71–75 or 75-1–75-8; a new cross-reference to Article 71 is not an amendment to Article 71 itself."
+    }
+  ],
+  "articles": [
+    {
+      "article_number": 71,
+      "article_label": "71",
+      "article_title": "Обжалование решений и действий (бездействия), нарушающих избирательные права граждан Российской Федерации",
+      "source_block_count": 17,
+      "provision_count": 17,
+      "active": 17,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 72,
+      "article_label": "72",
+      "article_title": "Основания аннулирования регистрации кандидата (списка кандидатов), отмены решения избирательной комиссии о регистрации кандидата (списка кандидатов), об отказе в регистрации кандидата (списка кандидатов), исключении кандидата из списка кандидатов, отмены регистрации кандидата (списка кандидатов)",
+      "source_block_count": 30,
+      "provision_count": 29,
+      "active": 29,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 1,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 73,
+      "article_label": "73",
+      "article_title": "Отмена решения об итогах голосования, о результатах выборов",
+      "source_block_count": 26,
+      "provision_count": 25,
+      "active": 25,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 1,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 74,
+      "article_label": "74",
+      "article_title": "Сроки подачи и рассмотрения жалоб и заявлений",
+      "source_block_count": 6,
+      "provision_count": 6,
+      "active": 6,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 75,
+      "article_label": "75",
+      "article_title": "Ответственность за нарушение законодательства Российской Федерации о выборах",
+      "source_block_count": 1,
+      "provision_count": 1,
+      "active": 1,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-1",
+      "article_title": "Назначение выборов Губернатора Тверской области",
+      "source_block_count": 2,
+      "provision_count": 2,
+      "active": 2,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-2",
+      "article_title": "Система избирательных комиссий по выборам Губернатора Тверской области",
+      "source_block_count": 4,
+      "provision_count": 4,
+      "active": 4,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-3",
+      "article_title": "Выборы Губернатора Тверской области",
+      "source_block_count": 2,
+      "provision_count": 2,
+      "active": 2,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-4",
+      "article_title": "Выдвижение кандидатов на должность Губернатора Тверской области",
+      "source_block_count": 3,
+      "provision_count": 3,
+      "active": 3,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-5",
+      "article_title": "Поддержка выдвижения кандидата на должность Губернатора Тверской области",
+      "source_block_count": 10,
+      "provision_count": 10,
+      "active": 9,
+      "repealed": 1,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-6",
+      "article_title": "Сбор подписей депутатов представительных органов муниципальных образований в поддержку выдвижения кандидата на должность Губернатора Тверской области (В редакции Законов Тверской области от 27.12.2012 г. N 133-ЗО; от 01.07.2025 г. № 39-ЗО)",
+      "source_block_count": 17,
+      "provision_count": 16,
+      "active": 16,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 1,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-7",
+      "article_title": "Проверка достоверности данных, содержащихся в листах поддержки кандидата на должность Губернатора Тверской области, и сведений, представленных кандидатами",
+      "source_block_count": 15,
+      "provision_count": 15,
+      "active": 15,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-8",
+      "article_title": "Условия избрания Губернатором Тверской области. Повторное голосование",
+      "source_block_count": 12,
+      "provision_count": 11,
+      "active": 11,
+      "repealed": 0,
+      "excluded": 0,
+      "article_status_count": 0,
+      "editorial_note_count": 1,
+      "status_reference_count": 0,
+      "structural_heading_count": 0
+    }
+  ],
+  "repealed_sections": [
+    {
+      "section_label": "III",
+      "section_title": "РАЗДЕЛ 3. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ГУБЕРНАТОРА ТВЕРСКОЙ ОБЛАСТИ",
+      "status": "repealed",
+      "source_block_index": 1961,
+      "quote": "(Раздел III утратил силу - Закон Тверской области от 21.06.2005 г. N 91-ЗО)",
+      "amending_act": "Закон Тверской области от 21.06.2005 № 91-ЗО",
+      "official_binary_archived": false,
+      "scope_note": "The repeal applies to the former Section III as a whole; no synthetic Article 76–80 records are created from absent headings."
+    }
+  ],
+  "boundary_headings": [
+    {
+      "source_block_index": 1959,
+      "boundary_kind": "part_heading",
+      "text": "II. ОСОБЕННАЯ ЧАСТЬ"
+    },
+    {
+      "source_block_index": 1960,
+      "boundary_kind": "repealed_section_heading",
+      "text": "РАЗДЕЛ 3. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ГУБЕРНАТОРА ТВЕРСКОЙ ОБЛАСТИ"
+    },
+    {
+      "source_block_index": 1962,
+      "boundary_kind": "current_section_heading",
+      "text": "РАЗДЕЛ 3-1. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ГУБЕРНАТОРА ТВЕРСКОЙ ОБЛАСТИ"
+    },
+    {
+      "source_block_index": 2036,
+      "boundary_kind": "next_section_boundary",
+      "text": "РАЗДЕЛ 4. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ДЕПУТАТОВ ЗАКОНОДАТЕЛЬНОГО СОБРАНИЯ ТВЕРСКОЙ ОБЛАСТИ"
+    }
+  ]
+}

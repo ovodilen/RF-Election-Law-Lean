@@ -1,0 +1,1897 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-code-20-zo-2003",
+  "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
+  "package": "articles-71-80",
+  "scope": {
+    "requested_range": "71–80",
+    "actual_article_labels": [
+      "71",
+      "72",
+      "73",
+      "74",
+      "75",
+      "75-1",
+      "75-2",
+      "75-3",
+      "75-4",
+      "75-5",
+      "75-6",
+      "75-7",
+      "75-8"
+    ],
+    "labels_not_present": [
+      "76",
+      "77",
+      "78",
+      "79",
+      "80"
+    ],
+    "scope_note": "The consolidated source contains Articles 71–75 followed by the current Section 3-1 with Articles 75-1–75-8. The former Section III is expressly repealed. Article labels 76–80 are not fabricated as empty or active article records."
+  },
+  "as_of": "2026-12-13",
+  "status": "provisional_formalization_from_user_supplied_http_copy",
+  "edition_note": "The archived MHTML research input was reported as retrieved over unencrypted HTTP and is not a TLS-authenticated official capture. It contains the consolidated text available in the user-supplied copy; exact currency of every provision has not been independently established. Source coverage remains locator_recorded.",
+  "source": {
+    "path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json",
+    "source_kind": "user_supplied_mhtml_export",
+    "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+    "source_byte_length": 1316092,
+    "html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
+    "html_payload_byte_length": 1303598,
+    "reported_provenance": "reported_http_in_existing_source_intake",
+    "official_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
+    "transport_security": "unencrypted_http",
+    "server_authentication": "not_authenticated_by_tls",
+    "coverage_effect": "none; coverage remains locator_recorded"
+  },
+  "parser": {
+    "implementation": "fragment-first MHTML block extraction in tools/export_tver_code_articles71_80_rules.py",
+    "block_tags": "p, h1–h6 and pre; source text is extracted fragment-first",
+    "article_heading_policy": "Statutory article labels are preserved exactly, including hyphenated inserted labels 75-1 through 75-8.",
+    "scope_boundary_policy": "Article 75 ends before the separate Part II / Section III interstitial. Article 75-8 ends before the next Section IV heading. Interstitial headings and repeal note are preserved as package-level records.",
+    "section_status_policy": "The former Section III repeal note is a section-level status record, not a fictional article-level provision. Its source block index is one-based in the global extracted block stream.",
+    "bare_number_policy": "A hyphenated paragraph label without terminal punctuation is recognized as a top-level paragraph; ordinary numeric prose is not accepted without punctuation.",
+    "nested_list_policy": "A list introduction ending in a colon creates a sublist_intro node and owns the following lettered provisions until the list ends. Numbered child lists following a numbered paragraph ending in a colon are preserved as child subitems.",
+    "numbering_policy": "Statutory article labels and provision numbers are retained as strings, including hyphenated, dotted and Cyrillic-letter forms. Gaps are preserved and no missing provision is synthesized.",
+    "parent_policy": "Unnumbered source paragraphs are attached to a numbered parent only when they follow that parent in the source; article-body paragraphs use technical body-N IDs.",
+    "status_policy": "Explicit repeal/exclusion statements at the beginning of a numbered, lettered or ranged subitem set its status; amendment notes referring to absent or unnumbered paragraphs are stored as status references, not synthetic provisions.",
+    "article_status_policy": "Articles whose own heading states that the entire article is repealed are represented by one article_status record with source_block 0; this is not counted as a body text block.",
+    "editorial_note_policy": "Standalone amendment and section-addition notes are retained separately with their source block positions and are not converted into active provisions.",
+    "structural_heading_policy": "Chapter and section headings inside article boundaries are preserved separately; headings between articles are stored as scope boundary records.",
+    "norm_kind_policy": "NormKind labels are provisional lexical classifications. Actor labels are deliberately generic; the Lean model does not decide legal interpretation or facts."
+  },
+  "counts": {
+    "article_count": 13,
+    "source_block_count": 145,
+    "provision_count": 141,
+    "active": 140,
+    "repealed": 1,
+    "excluded": 0,
+    "article_status_count": 0,
+    "editorial_note_count": 4,
+    "status_reference_count": 0,
+    "structural_heading_count": 0,
+    "repealed_section_count": 1,
+    "boundary_heading_count": 4
+  },
+  "recent_amendment_checks": [
+    {
+      "provision_id": "article-75-5/paragraph-3",
+      "article_label": "75-5",
+      "expected_status": "repealed"
+    },
+    {
+      "provision_id": "article-75-5/paragraph-2",
+      "article_label": "75-5",
+      "required_phrase": "депутаты представительных органов городских округов, муниципальных округов"
+    },
+    {
+      "provision_id": "article-75-7/paragraph-6/subitem-2-1",
+      "article_label": "75-7",
+      "required_phrase": "отсутствие нотариального засвидетельствования подлинности подписи"
+    }
+  ],
+  "official_amendment_references": [
+    {
+      "citation": "Закон Тверской области от 01.07.2025 № 39-ЗО «О внесении изменений в Избирательный кодекс Тверской области»",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/6900202507020003",
+      "publication_number": "6900202507020003",
+      "published_on": "2025-07-02",
+      "entry_into_force": "2025-07-02",
+      "official_binary_archived": false,
+      "secondary_context_url": "https://base.garant.ru/412272442/",
+      "affected_articles_in_this_package": [
+        "75-4",
+        "75-5",
+        "75-6",
+        "75-7"
+      ],
+      "affected_provisions": [
+        "article-75-5/paragraph-3",
+        "article-75-7/paragraph-6/subitem-2-1"
+      ],
+      "scope_note": "The law's Article 1 changes Articles 75-4, 75-5, 75-6 and 75-7. The source text retains Article 75-5 paragraph 3 as repealed and Article 75-7 paragraph 6 subitem 2-1 with the notarization condition. The official publication locator is recorded; its binary is not archived here."
+    },
+    {
+      "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО «О внесении изменений в Избирательный кодекс Тверской области»",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/6900202606160002",
+      "publication_number": "6900202606160002",
+      "published_on": "2026-06-16",
+      "entry_into_force": "2026-06-16",
+      "official_binary_archived": false,
+      "secondary_context_url": "https://base.garant.ru/",
+      "affected_articles": [
+        61
+      ],
+      "affected_articles_in_this_package": [],
+      "scope_note": "The published amendment concerns Article 61, outside this package; no direct amendment of the included article labels was found."
+    },
+    {
+      "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО «О внесении изменений в Избирательный кодекс Тверской области»",
+      "official_publication_url": "https://publication.pravo.gov.ru/document/6900202611100014",
+      "publication_number": "6900202611100014",
+      "published_on": "2026-11-10",
+      "entry_into_force": "2026-11-10",
+      "official_binary_archived": false,
+      "secondary_context_url": "https://base.garant.ru/415251283/",
+      "affected_articles": [
+        32,
+        34,
+        36
+      ],
+      "affected_articles_in_this_package": [],
+      "scope_note": "The latest checked amendment adds provisions only to Articles 32, 34 and 36. It does not directly amend Articles 71–75 or 75-1–75-8; a new cross-reference to Article 71 is not an amendment to Article 71 itself."
+    }
+  ],
+  "repealed_sections": [
+    {
+      "section_label": "III",
+      "section_title": "РАЗДЕЛ 3. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ГУБЕРНАТОРА ТВЕРСКОЙ ОБЛАСТИ",
+      "status": "repealed",
+      "source_block_index": 1961,
+      "quote": "(Раздел III утратил силу - Закон Тверской области от 21.06.2005 г. N 91-ЗО)",
+      "amending_act": "Закон Тверской области от 21.06.2005 № 91-ЗО",
+      "official_binary_archived": false,
+      "scope_note": "The repeal applies to the former Section III as a whole; no synthetic Article 76–80 records are created from absent headings."
+    }
+  ],
+  "boundary_headings": [
+    {
+      "source_block_index": 1959,
+      "boundary_kind": "part_heading",
+      "text": "II. ОСОБЕННАЯ ЧАСТЬ"
+    },
+    {
+      "source_block_index": 1960,
+      "boundary_kind": "repealed_section_heading",
+      "text": "РАЗДЕЛ 3. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ГУБЕРНАТОРА ТВЕРСКОЙ ОБЛАСТИ"
+    },
+    {
+      "source_block_index": 1962,
+      "boundary_kind": "current_section_heading",
+      "text": "РАЗДЕЛ 3-1. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ГУБЕРНАТОРА ТВЕРСКОЙ ОБЛАСТИ"
+    },
+    {
+      "source_block_index": 2036,
+      "boundary_kind": "next_section_boundary",
+      "text": "РАЗДЕЛ 4. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ДЕПУТАТОВ ЗАКОНОДАТЕЛЬНОГО СОБРАНИЯ ТВЕРСКОЙ ОБЛАСТИ"
+    }
+  ],
+  "articles": [
+    {
+      "article_number": 71,
+      "article_label": "71",
+      "article_title": "Обжалование решений и действий (бездействия), нарушающих избирательные права граждан Российской Федерации",
+      "source_block_count": 17,
+      "provisions": [
+        {
+          "provision_id": "article-71/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. Решения и действия (бездействие) органов государственной власти, органов местного самоуправления, общественных объединений и должностных лиц, а также решения и действия (бездействие) избирательных комиссий и их должностных лиц, нарушающие избирательные права граждан могут быть обжалованы в суд.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 2,
+          "text": "2. Решения и действия (бездействие) избирательной комиссии Тверской области, окружных избирательных комиссий по выборам в Законодательное Собрание Тверской области обжалуются в Тверской областной суд, решения и действия (бездействие) иных избирательных комиссий обжалуются в районные суды.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-3",
+          "number": "3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 3,
+          "text": "3. Решения суда обязательны для исполнения соответствующими избирательными комиссиями.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-4",
+          "number": "4",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 4,
+          "text": "4. Решения избирательных комиссий об итогах голосования, о результатах выборов обжалуются в суды соответствующего уровня, по подсудности, установленной федеральным законодательством, пунктом 2 настоящей статьи. При этом суд соответствующего уровня рассматривает решение избирательной комиссии, организующей выборы, а также решения нижестоящих избирательных комиссий, принимавших участие в проведении данных выборов в соответствии с законом, если допущенные ими нарушения могли повлиять на результаты данных выборов. (В редакции Закона Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-5",
+          "number": "5",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 5,
+          "text": "5. В случаях, предусмотренных Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», настоящим Кодексом, иными законами, суд может отменить решение соответствующей избирательной комиссии о регистрации кандидата (списка кандидатов), об отказе в регистрации кандидата (списка кандидатов), об итогах голосования, о результатах выборов или иное решение избирательной комиссии. (В редакции Законов Тверской области от 28.04.2007 г. N 42-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-6",
+          "number": "6",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 6,
+          "text": "6. Решения и действия (бездействие) избирательных комиссий и их должностных лиц, нарушающие избирательные права граждан могут быть обжалованы в непосредственно вышестоящую избирательную комиссию, которая обязана, не направляя жалобу в нижестоящую избирательную комиссию, за исключением случая, когда обстоятельства, изложенные в жалобе, не были предметом рассмотрения нижестоящей избирательной комиссии, рассмотреть жалобу и вынести одно из следующих решений:",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-6/subitem-а",
+          "number": "а",
+          "parent_id": "article-71/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 7,
+          "text": "а) оставить жалобу без удовлетворения;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-6/subitem-б",
+          "number": "б",
+          "parent_id": "article-71/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 8,
+          "text": "б) отменить обжалуемое решение полностью или в части (признать незаконным действие (бездействие) и принять решение по существу;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-6/subitem-в",
+          "number": "в",
+          "parent_id": "article-71/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 9,
+          "text": "в) отменить обжалуемое решение полностью или в части (признать незаконным действие (бездействие), обязав нижестоящую избирательную комиссию повторно рассмотреть вопрос и принять решение по существу (совершить определенное действие).",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-7",
+          "number": "7",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 10,
+          "text": "7. Решения или действия (бездействие) территориальной избирательной комиссии, организующей выборы в органы местного самоуправления муниципального района, городского округа, муниципального округа или ее должностного лица, нарушающие избирательные права граждан, могут быть обжалованы в избирательную комиссию Тверской области. Решения или действия (бездействие) избирательной комиссии Тверской области или ее должностного лица, нарушающие избирательные права граждан, могут быть обжалованы в Центральную избирательную комиссию Российской Федерации. Избирательные комиссии, рассматривающие жалобы, обязаны принять решение в соответствии с пунктом 6 настоящей статьи. (В редакции Законов Тверской области от 10.10.2006 г. N 99-ЗО; от 05.06.2019 г. № 28-ЗО; от 12.05.2022 г. № 20-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-7-1",
+          "number": "7-1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 11,
+          "text": "7-1. Решение комиссии, принятое по жалобе на решение комиссии об отказе в регистрации кандидата (списка кандидатов), об отказе в заверении списка кандидатов, списка кандидатов по одномандатным (многомандатным) избирательным округам, о признании кандидата (кандидатов) утратившим статус кандидата (кандидатов), может быть обжаловано только в суд. (Дополнен - Закон Тверской области от 28.05.2021 г. № 35-ЗО; в редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-8",
+          "number": "8",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 12,
+          "text": "8. Предварительное обращение в вышестоящую избирательную комиссию, избирательную комиссию Тверской области, Центральную избирательную комиссию Российской Федерации не является обязательным условием для обращения в суд.",
+          "norm_kind": "effect",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-9",
+          "number": "9",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 13,
+          "text": "9. В случае принятия жалобы к рассмотрению судом и обращения того же заявителя с аналогичной жалобой в соответствующую избирательную комиссию эта избирательная комиссия приостанавливает рассмотрение жалобы до вступления решения суда в законную силу. В случае вынесения судом решения по существу жалобы избирательная комиссия прекращает ее рассмотрение. (В редакции Закона Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-9-1",
+          "number": "9-1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 14,
+          "text": "9-1. По запросам избирательных комиссий суд сообщает о принятых к рассмотрению жалобах (заявлениях) на нарушение избирательных прав граждан, а также о принятых им по таким жалобам (заявлениям) решениях. (Дополнен - Закон Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-10",
+          "number": "10",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 15,
+          "text": "10. С жалобами на решения и действия (бездействие), нарушающие избирательные права граждан, могут обратиться избиратели, кандидаты, их доверенные лица, избирательные объединения, их доверенные лица, иные общественные объединения, наблюдатели, а также избирательные комиссии. Избиратели вправе обратиться с жалобами на решения, действия (бездействие) участковой избирательной комиссии, связанные с установлением итогов голосования на том избирательном участке, на котором они принимали участие в выборах. (В редакции Законов Тверской области от 10.10.2006 г. N 99-ЗО; от 29.05.2014 г. N 31-ЗО)",
+          "norm_kind": "right",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-11",
+          "number": "11",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 16,
+          "text": "11. Суды и органы прокуратуры обязаны организовать свою работу (в том числе в выходные дни) таким образом, чтобы обеспечить своевременное рассмотрение жалоб.",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-71/paragraph-12",
+          "number": "12",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 17,
+          "text": "12. При рассмотрении избирательной комиссией жалоб (заявлений), а также в иных случаях, когда избирательной комиссией рассматривается вопрос о нарушении избирательных прав граждан, на заседание избирательной комиссии приглашаются заявители, а также лица, действия (бездействие) которых обжалуются или являются предметом рассмотрения. (В редакции Закона Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 72,
+      "article_label": "72",
+      "article_title": "Основания аннулирования регистрации кандидата (списка кандидатов), отмены решения избирательной комиссии о регистрации кандидата (списка кандидатов), об отказе в регистрации кандидата (списка кандидатов), исключении кандидата из списка кандидатов, отмены регистрации кандидата (списка кандидатов)",
+      "source_block_count": 30,
+      "provisions": [
+        {
+          "provision_id": "article-72/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. Решение избирательной комиссии о регистрации кандидата аннулируется вышестоящей избирательной комиссией в случае нарушения требования пункта 19 статьи 38 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пункта 5 статьи 36 настоящего Кодекса. При этом аннулированию подлежат все решения о регистрации кандидата, за исключением первого. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 2,
+          "text": "2. Регистрация кандидата (списка кандидатов) аннулируется решением избирательной комиссии, зарегистрировавшей кандидата (список кандидатов), на основании заявления кандидата о снятии своей кандидатуры, решения избирательного объединения об отзыве кандидата (списка кандидатов), представленных в данную избирательную комиссию в соответствии с пунктом 30, 31 или 32 статьи 38 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктом 13, 14 или 15 статьи 36 настоящего Кодекса, а также в связи со смертью кандидата. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-3",
+          "number": "3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 3,
+          "text": "3. Регистрация кандидата аннулируется избирательной комиссией, зарегистрировавшей кандидата, в случае отсутствия у него пассивного избирательного права. (В редакции Закона Тверской области от 29.04.2016 № 26-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-4",
+          "number": "4",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 4,
+          "text": "4. Регистрация кандидата (списка кандидатов), выдвинутого политической партией, ее региональным отделением или иным структурным подразделением, аннулируется избирательной комиссией, зарегистрировавшей кандидата (список кандидатов), на основании вступившего в законную силу решения суда о приостановлении деятельности либо ликвидации соответственно политической партии, ее регионального отделения, иного структурного подразделения. Регистрация кандидата, выдвинутого иным общественным объединением, аннулируется избирательной комиссией, зарегистрировавшей кандидата, на основании решения соответствующего должностного лица или органа о приостановлении деятельности общественного объединения (если это решение не обжаловано или не признано судом незаконным) либо в случае ликвидации общественного объединения. (В редакции Закона Тверской области от 28.05.2009 г. N 38-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-5",
+          "number": "5",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 5,
+          "text": "5. Регистрация списка кандидатов аннулируется, если число кандидатов, исключенных из списка кандидатов по заявлениям кандидатов о снятии своих кандидатур, по решению избирательного объединения об исключении кандидатов из списка кандидатов (кроме выбытия по вынуждающим к тому обстоятельствам), а также по основаниям, предусмотренным пунктом 26 статья 38 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктом 82 статьи 36 настоящего Кодекса и пунктом 9 настоящей статьи, превышает 50 процентов от числа кандидатов в заверенном областном, муниципальном списке кандидатов. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-6",
+          "number": "6",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 6,
+          "text": "6. Решение избирательной комиссии о регистрации кандидата (списка кандидатов), об отказе в регистрации кандидата (списка кандидатов) может быть отменено судом, а решение избирательной комиссии об отказе в регистрации кандидата (списка кандидатов) - также избирательной комиссией в порядке, предусмотренном статьей 75 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», статьей 71 настоящего Кодекса по заявлению зарегистрировавшей кандидата (список кандидатов) избирательной комиссии, кандидата, избирательного объединения, в отношении которых вынесено такое решение, кандидата, зарегистрированного по тому же избирательному округу, избирательного объединения, список кандидатов которого зарегистрирован по тому же избирательному округу, если будет установлено, что решение было принято избирательной комиссией с нарушением требований, предусмотренных пунктами 24 - 26 статьи 38 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктами 8 - 82 статьи 36 настоящего Кодекса, иных требований, предусмотренных Федеральным законом, настоящим Кодексом. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7",
+          "number": "7",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 7,
+          "text": "7. Регистрация кандидата может быть отменена судом по заявлению зарегистрировавшей кандидата избирательной комиссии, кандидата, зарегистрированного по тому же избирательному округу, в случаях:",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-а",
+          "number": "а",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 8,
+          "text": "а) вновь открывшихся обстоятельств, являющихся основанием для отказа в регистрации кандидата, предусмотренным подпунктом \"а\", \"б\", \"е\", \"з\", \"и\", \"к\", \"л\" или \"о\" пункта 24 статьи 38 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», подпунктом \"а\", \"б\", \"е\", \"з\", \"и\", \"к\", \"л\" или \"о\" пункта 8 статьи 36 настоящего Кодекса. При этом вновь открывшимися, в соответствии с Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», считаются те обстоятельства, которые существовали на момент принятия решения о регистрации кандидата, но не были и не могли быть известны избирательной комиссии, зарегистрировавшей кандидата; (В редакции Закона Тверской области от 28.05.2009 г. N 38-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-б",
+          "number": "б",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 9,
+          "text": "б) использования кандидатом в целях достижения определенного результата на выборах денежных средств помимо средств собственного избирательного фонда, если их сумма превысила 5 процентов от предельного размера расходования средств избирательного фонда, установленного настоящим Кодексом, или превышения предельного размера расходования средств избирательного фонда, установленного законом, более чем на 5 процентов; (В редакции Закона Тверской области от 27.12.2012 г. N 133-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-в",
+          "number": "в",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 10,
+          "text": "в) неоднократного использования кандидатом преимуществ своего должностного или служебного положения;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-г",
+          "number": "г",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 11,
+          "text": "г) установления факта подкупа избирателей кандидатом, его доверенным лицом, уполномоченным представителем по финансовым вопросам, а также действующими по их поручению иным лицом или организацией;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-д",
+          "number": "д",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 12,
+          "text": "д) несоблюдения кандидатом ограничений, предусмотренных пунктом 1 или 1.1 статьи 56 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктом 1 или 1-1 статьи 52 настоящего Кодекса; (Подпункт в редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-е",
+          "number": "е",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 13,
+          "text": "е) неоднократного несоблюдения кандидатом ограничений, предусмотренных пунктом 5.2 статьи 56 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктом 5-2 статьи 52 настоящего Кодекса; (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-ж",
+          "number": "ж",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 14,
+          "text": "ж) установления в отношении кандидата факта, свидетельствующего о том, что в течение периода, указанного в подпункте «г» пункта 3-2 статьи 4 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», подпункте \"г\" пункта 3-2 статьи 5 настоящего Кодекса (но до приобретения статуса кандидата), этот гражданин в своих выступлениях на публичных мероприятиях, в средствах массовой информации или в распространяемых им материалах (в том числе размещаемых в информационно-телекоммуникационных сетях, доступ к которым не ограничен определенным кругом лиц включая сеть \"Интернет\") призывал к совершению деяний, определяемых в статье 1 Федерального закона от 25.07.2002 № 114-ФЗ «О противодействии экстремистской деятельности» как экстремистская деятельность, либо иным способом побуждал к таким деяниям, обосновывал или оправдывал экстремизм, либо совершал действия, направленные на возбуждение социальной, расовой, национальной или религиозной розни, унижение национального достоинства, пропаганду исключительности, превосходства либо неполноценности граждан по признаку их отношения к религии, социальной, расовой, национальной, религиозной или языковой принадлежности, либо пропагандировал и публично демонстрировал нацистскую атрибутику или символику либо атрибутику или символику, сходные с нацистской атрибутикой или символикой до степени их смешения; (В редакции Законов Тверской области от 06.10.2011 г. N 58-ЗО; от 12.05.2022 г. № 20-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-з",
+          "number": "з",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 15,
+          "text": "з) установления факта сокрытия кандидатом сведений о своей судимости.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-и",
+          "number": "и",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 16,
+          "text": "и) при проведении выборов Губернатора Тверской области, депутатов Законодательного Собрания Тверской области, глав городских округов и глав муниципальных округов - установления факта открытия или наличия у зарегистрированного кандидата счетов (вкладов), хранения наличных денежных средств и ценностей в иностранных банках, расположенных за пределами территории Российской Федерации, владения и (или) пользования иностранными финансовыми инструментами. (В редакции Законов Тверской области от 30.05.2013 г. N 32-ЗО; от 05.06.2019 г. № 28-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7/subitem-к",
+          "number": "к",
+          "parent_id": "article-72/paragraph-7",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 17,
+          "text": "к) установления факта наличия у зарегистрированного кандидата статуса иностранного агента. (Дополнен - Закон Тверской области от 27.05.2024 г. № 11-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-7-1",
+          "number": "7-1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 18,
+          "text": "7-1. Решение избирательной комиссии о регистрации кандидата (списка кандидатов) не может быть отменено судом в связи с выявлением среди документов, необходимых для уведомления о выдвижении и регистрации кандидата (списка кандидатов) документов, не содержащих каких-либо сведений, предусмотренных Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», настоящим Кодексом и (или) не отвечающих требованиям Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», настоящего Кодекса к оформлению документов, либо в связи с отсутствием копий каких-либо документов, указанных в пункте 2-2 статьи 33 Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», в пункте 3-2 статьи 29, подпункте «л» пункта 2, подпункте «д» пункта 8, пункте 9 статьи 32 настоящего Кодекса, если избирательная комиссия не известила кандидата, избирательное объединение о соответствующих нарушениях в соответствии с пунктом 1-1 статьи 38 Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктом 1-1 статьи 35 настоящего Кодекса при условии, если эти нарушения являлись очевидными для избирательной комиссии и не были известны и не могли быть известны кандидату, избирательному объединению на момент представления документов в избирательную комиссию. Под очевидными нарушениями понимаются нарушения, выявление которых возможно без проведения проверки сведений, содержащихся в документах, представленных в избирательную комиссию для уведомления о выдвижении и регистрации кандидата (списка кандидатов). (Дополнен - Закон Тверской области от 28.05.2021 г. № 35-ЗО; в редакции Законов Тверской области от 12.05.2022 г. № 20-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-8",
+          "number": "8",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 19,
+          "text": "8. Регистрация списка кандидатов может быть отменена судом по заявлению избирательной комиссии, зарегистрировавшей список кандидатов, избирательного объединения, список кандидатов которого зарегистрирован по тому же избирательному округу, в случаях:",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-8/subitem-а",
+          "number": "а",
+          "parent_id": "article-72/paragraph-8",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 20,
+          "text": "а) вновь открывшихся обстоятельств, являющихся основанием для отказа в регистрации списка кандидатов, предусмотренным подпунктом \"а\", \"е\", \"ж\", \"и\", \"к\" или \"н\" пункта 25 статьи 38 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», подпунктом \"е\", \"ж\" или \"л\" пункта 8-1 статьи 36 настоящего Кодекса. При этом вновь открывшимися, в соответствии с Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», считаются те обстоятельства, которые существовали на момент принятия решения о регистрации списка кандидатов, но не были и не могли быть известны избирательной комиссии, зарегистрировавшей список кандидатов; (В редакции Законов Тверской области от 28.05.2009 г. N 38-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-8/subitem-б",
+          "number": "б",
+          "parent_id": "article-72/paragraph-8",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 21,
+          "text": "б) использования избирательным объединением в целях достижения определенного результата на выборах денежных средств помимо средств собственного избирательного фонда, если их сумма превысила 5 процентов от предельного размера расходования средств избирательного фонда, установленного настоящим Кодексом, или превышения предельного размера расходования средств избирательного фонда, установленного законом, более чем на 5 процентов; (В редакции Закона Тверской области от 27.12.2012 г. N 133-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-8/subitem-в",
+          "number": "в",
+          "parent_id": "article-72/paragraph-8",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 22,
+          "text": "в) неоднократного использования руководителем избирательного объединения преимуществ своего должностного или служебного положения;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-8/subitem-г",
+          "number": "г",
+          "parent_id": "article-72/paragraph-8",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 23,
+          "text": "г) установления факта подкупа избирателей избирательным объединением, его доверенным лицом, уполномоченным представителем, а также действующими по их поручению иным лицом или организацией;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-8/subitem-д",
+          "number": "д",
+          "parent_id": "article-72/paragraph-8",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 24,
+          "text": "д) несоблюдения избирательным объединением ограничений, предусмотренных пунктом 1 или 1.1 статьи 56 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктом 1 или 1-1 статьи 52 настоящего Кодекса, а также несоблюдения кандидатом, включенным в зарегистрированный список кандидатов, ограничений, предусмотренных пунктом 1 статьи 56 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктом 1 статьи 52 настоящего Кодекса, если избирательное объединение, выдвинувшее этот список, не исключит такого кандидата из списка в соответствии с пунктом 10 настоящей статьи; (В редакции Законов Тверской области от 18.11.2010 г. N 99-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-8/subitem-е",
+          "number": "е",
+          "parent_id": "article-72/paragraph-8",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 25,
+          "text": "е) неоднократного несоблюдения избирательным объединением ограничений, предусмотренных пунктом 5.2 статьи 56 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктом 52 статьи 52 настоящего Кодекса; (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-8/subitem-ж",
+          "number": "ж",
+          "parent_id": "article-72/paragraph-8",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 26,
+          "text": "ж) установления в отношении избирательного объединения факта, свидетельствующего о том, что в течение периода, указанного в подпункте «г» пункта 32 статьи 4 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», подпункте \"г\" пункта 3-2 статьи 5 настоящего Кодекса (но до выдвижения списка кандидатов), это избирательное объединение на публичных мероприятиях, в средствах массовой информации или в распространяемых им материалах (в том числе размещаемых в информационно-телекоммуникационных сетях, доступ к которым не ограничен определенным кругом лиц включая сеть \"Интернет\") призывало к совершению деяний, определяемых в статье 1 Федерального закона от 25.07.2002 № 114-ФЗ «О противодействии экстремистской деятельности» как экстремистская деятельность, либо иным способом побуждало к таким деяниям, обосновывало или оправдывало экстремизм, либо осуществляло деятельность, направленную на возбуждение социальной, расовой, национальной или религиозной розни, унижение национального достоинства, пропаганду исключительности, превосходства либо неполноценности граждан по признаку их отношения к религии, социальной, расовой, национальной, религиозной или языковой принадлежности, либо пропагандировало и публично демонстрировало нацистскую атрибутику или символику либо атрибутику или символику, сходные с нацистской атрибутикой или символикой до степени их смешения, а также установления такого факта в отношении кандидата, включенного в зарегистрированный список кандидатов, в течение указанного периода (но до приобретения гражданином статуса кандидата), если избирательное объединение, выдвинувшее этот список, не исключит такого кандидата из списка в соответствии с пунктом 10 настоящей статьи. (В редакции Законов Тверской области от 18.11.2010 г. N 99-ЗО; от 06.10.2011 г. N 58-ЗО; от 12.05.2022 г. № 20-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-9",
+          "number": "9",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 27,
+          "text": "9. Регистрация кандидата, включенного в зарегистрированный список кандидатов, может быть отменена судом по заявлению избирательной комиссии, зарегистрировавшей список кандидатов, избирательного объединения, список кандидатов которого зарегистрирован по тому же избирательному округу, в случае, предусмотренном подпунктом «в», «д», «з», «и» или «к» пункта 7 настоящей статьи, либо в случае установления факта подкупа избирателей кандидатом, а также действующими по его поручению иным лицом или организацией, либо в случае вновь открывшихся обстоятельств, являющихся основанием для исключения кандидата из списка кандидатов, предусмотренным подпунктом \"а\", \"б\", \"в\", \"г\" или \"е\" пункта 26 статьи 38 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», подпунктом \"а\", \"б\", \"в\", \"г\" или \"е\" пункта 8-2 статьи 36 настоящего Кодекса. При этом вновь открывшимися считаются те обстоятельства, которые существовали на момент принятия решения о регистрации списка кандидатов, но не были и не могли быть известны избирательной комиссии, зарегистрировавшей список кандидатов. (В редакции Законов Тверской области от 30.05.2013 г. N 32-ЗО; от 27.05.2024 г. № 11-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-10",
+          "number": "10",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 28,
+          "text": "10. Избирательное объединение, в отношении которого возбуждено дело о защите избирательных прав и права на участие в референдуме граждан по основанию, предусмотренному подпунктом \"д\" или \"ж\" пункта 8 настоящей статьи, вправе исключить из выдвинутого им списка кандидатов кандидата, действия которого послужили поводом для обращения в суд. Исключение избирательным объединением такого кандидата из списка кандидатов до принятия судом решения по делу является основанием для прекращения производства по делу.",
+          "norm_kind": "right",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-72/paragraph-11",
+          "number": "11",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 29,
+          "text": "11. В случае несоблюдения кандидатом, избирательным объединением ограничений, предусмотренных пунктом 1 статьи 56 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», пунктом 1 статьи 52 настоящего Кодекса, либо совершения гражданином до приобретения им статуса кандидата, а избирательным объединением до выдвижения им списка кандидатов деяний, предусмотренных соответственно подпунктом \"ж\" пункта 7, подпунктом \"ж\" пункта 8 настоящей статьи, и в случаях, предусмотренных подпунктами \"б\", \"в\", \"г\" и \"з\" пункта 7, подпунктами \"б\", \"в\" и \"г\" пункта 8 настоящей статьи, регистрация кандидата (списка кандидатов) может быть отменена судом по заявлению прокурора. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [
+        {
+          "source_block": 30,
+          "text": "(Статья 72 в редакции Закона Тверской области от 28.04.2007 г. N 42-ЗО)"
+        }
+      ],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 73,
+      "article_label": "73",
+      "article_title": "Отмена решения об итогах голосования, о результатах выборов",
+      "source_block_count": 26,
+      "provisions": [
+        {
+          "provision_id": "article-73/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. Если при проведении голосования или установлении итогов голосования были допущены нарушения Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», настоящего Кодекса, вышестоящая избирательная комиссия до установления ею итогов голосования, определения результатов выборов может отменить решение нижестоящей избирательной комиссии об итогах голосования, о результатах выборов и принять решение о повторном подсчете голосов, а если допущенные нарушения не позволяют с достоверностью определить результаты волеизъявления избирателей - о признании итогов голосования, результатов выборов недействительными. (В редакции Законов Тверской области от 18.11.2010 г. N 99-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-1-1",
+          "number": "1-1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 2,
+          "text": "1-1. После установления итогов голосования, определения результатов выборов вышестоящей избирательной комиссией решение нижестоящей избирательной комиссии об итогах голосования, о результатах выборов может быть отменено только судом либо судом может быть принято решение о внесении изменений в протокол избирательной комиссии об итогах голосования, о результатах выборов и (или) сводную таблицу. О принятом избирательной комиссией решении об обращении в суд с заявлением об отмене итогов голосования, результатов выборов, о внесении изменений в протокол комиссии об итогах голосования, о результатах выборов и (или) сводную таблицу данная избирательная комиссия информирует избирательную комиссию, организующую выборы. В случае принятия судом решения о внесении изменений в протокол избирательной комиссии об итогах голосования, о результатах выборов и (или) сводную таблицу избирательная комиссия, составившая данные протокол и (или) сводную таблицу, составляет новый протокол об итогах голосования, о результатах выборов с отметкой: \"Повторный\" и (или) новую сводную таблицу с отметкой: \"Повторная\". (Дополнен - Закон Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-1.2",
+          "number": "1.2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 3,
+          "text": "1.2. В соответствии с федеральным законодательством суд соответствующего уровня может отменить решение избирательной комиссии об итогах голосования в случае:",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-1.2/subitem-а",
+          "number": "а",
+          "parent_id": "article-73/paragraph-1.2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 4,
+          "text": "а) нарушения правил составления списков избирателей, если указанное нарушение не позволяет с достоверностью определить результаты волеизъявления избирателей;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-1.2/subitem-б",
+          "number": "б",
+          "parent_id": "article-73/paragraph-1.2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 5,
+          "text": "б) нарушения порядка голосования и установления итогов голосования, если указанное нарушение не позволяет с достоверностью определить результаты волеизъявления избирателей;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-1.2/subitem-в",
+          "number": "в",
+          "parent_id": "article-73/paragraph-1.2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 6,
+          "text": "в) воспрепятствования наблюдению за проведением голосования и подсчета голосов избирателей, если указанное нарушение не позволяет с достоверностью определить результаты волеизъявления избирателей;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-1.2/subitem-г",
+          "number": "г",
+          "parent_id": "article-73/paragraph-1.2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 7,
+          "text": "г) нарушения порядка формирования избирательной комиссии, если указанное нарушение не позволяет выявить действительную волю избирателей;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-1.2/subitem-д",
+          "number": "д",
+          "parent_id": "article-73/paragraph-1.2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 8,
+          "text": "д) других нарушений законодательства Российской Федерации о выборах, если эти нарушения не позволяют выявить",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-1.3",
+          "number": "1.3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 10,
+          "text": "1.3. В соответствии с федеральным законодательством суд соответствующего уровня по заявлению избирателя об оспаривании итогов голосования на избирательном участке, на котором этот избиратель принял участие в выборах, может отменить решение участковой избирательной комиссии об итогах голосования на избирательном участке в случаях, указанных в подпунктах \"а\" и \"б\" пункта 1.2 настоящей статьи. (Дополнен - Закон Тверской области от 29.05.2014 г. N 31-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-1.4",
+          "number": "1.4",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 11,
+          "text": "1.4. Отмена судом решения избирательной комиссии об итогах голосования в связи с тем, что допущенные нарушения не позволяют с достоверностью определить результаты волеизъявления избирателей (выявить действительную волю избирателей), влечет признание соответствующей комиссией этих итогов голосования недействительными. (Дополнен - Закон Тверской области от 29.05.2014 г. N 31-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 12,
+          "text": "2. В соответствии с федеральным законодательством суд соответствующего уровня может отменить решение избирательной комиссии о результатах соответствующих выборов после определения результатов выборов в случае установления им одного из следующих обстоятельств: (В редакции Закона Тверской области от 29.05.2014 г. N 31-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-2/subitem-а",
+          "number": "а",
+          "parent_id": "article-73/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 13,
+          "text": "а) кандидат, признанный избранным, избирательное объединение, выдвинувшее список кандидатов, допущенный к распределению депутатских мандатов, израсходовали на проведение своей избирательной кампании помимо средств собственного избирательного фонда средства в размере, составляющем более чем 10 процентов от предельного размера расходования средств избирательного фонда, установленного настоящим Кодексом; (В редакции Закона Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-2/block-1",
+          "number": null,
+          "parent_id": "article-73/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 14,
+          "text": "а1) отсутствие пассивного избирательного права у кандидата, признанного избранным; (Дополнен - Закон Тверской области от 29.04.2016 № 26-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-2/subitem-б",
+          "number": "б",
+          "parent_id": "article-73/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 15,
+          "text": "б) кандидат, признанный избранным, избирательное объединение, выдвинувшее список кандидатов, допущенный к распределению депутатских мандатов, осуществляли подкуп избирателей, и указанное нарушение не позволяет выявить действительную волю избирателей; (В редакции Закона Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-2/subitem-в",
+          "number": "в",
+          "parent_id": "article-73/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 16,
+          "text": "в) кандидат, признанный избранным, избирательное объединение, выдвинувшее список кандидатов, допущенный к распределению депутатских мандатов, при проведении агитации вышли за рамки ограничений, предусмотренных пунктом 1 статьи 52 настоящего Кодекса, что не позволяет выявить действительную волю избирателей; (В редакции Закона Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-2/subitem-г",
+          "number": "г",
+          "parent_id": "article-73/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 17,
+          "text": "г) кандидат, признанный избранным, руководитель избирательного объединения, выдвинувшего список кандидатов, допущенный к распределению депутатских мандатов, использовали преимущества должностного или служебного положения, и указанное нарушение не позволяет выявить действительную волю избирателей.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-2/subitem-д",
+          "number": "д",
+          "parent_id": "article-73/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 18,
+          "text": "д) признание после дня голосования незаконным отказа в регистрации кандидата, списка кандидатов, если это нарушение не позволяет выявить действительную волю избирателей; (Дополнен - Закон Тверской области от 29.05.2014 г. N 31-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-2/subitem-е",
+          "number": "е",
+          "parent_id": "article-73/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 19,
+          "text": "е) установление иных нарушений законодательства Российской Федерации о выборах, если эти нарушения не позволяют выявить действительную волю избирателей. (Дополнен - Закон Тверской области от 29.05.2014 г. N 31-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-3",
+          "number": "3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 20,
+          "text": "3. В соответствии с федеральным законодательством суд соответствующего уровня, отменив решение комиссии об итогах голосования, о результатах выборов, может принять решение о проведении повторного подсчета голосов избирателей, если при проведении голосования или установлении его итогов, определении результатов выборов были допущены нарушения Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», настоящего Кодекса. (В редакции Законов Тверской области от 29.05.2014 г. N 31-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-4",
+          "number": "4",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 21,
+          "text": "4. Не могут служить основанием для отмены решения о результатах выборов, признания итогов голосования, результатов выборов недействительными нарушения настоящего Кодекса, способствовавшие избранию либо имевшие целью побудить или побуждавшие избирателей голосовать за не избранных по результатам голосования кандидатов, за не принявшие участия в распределении депутатских мандатов списки кандидатов.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-5",
+          "number": "5",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 22,
+          "text": "5. Отмена избирательной комиссией или судом решения о результатах выборов в случае, если допущенные нарушения не позволяют выявить действительную волю избирателей, влечет признание результатов выборов по данному избирательному округу недействительными.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-6",
+          "number": "6",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 23,
+          "text": "6. При проведении выборов по многомандатному избирательному округу нарушения со стороны отдельных кандидатов, указанные в пункте 2 настоящей статьи, могут повлечь отмену решения о результатах выборов только в части, касающейся этих кандидатов.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-7",
+          "number": "7",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 24,
+          "text": "7. При голосовании за списки кандидатов нарушения со стороны отдельных избирательных объединений, указанные в пункте 2 настоящей статьи, могут повлечь отмену судом решения о допуске этих избирательных объединений, избирательных блоков к распределению депутатских мандатов и перераспределение депутатских мандатов. (В редакции Закона Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-8",
+          "number": "8",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 25,
+          "text": "8. В случае признания итогов голосования на избирательном участке, территории, в Тверской области недействительными после составления соответствующей вышестоящей избирательной комиссией протокола об итогах голосования, о результатах выборов эта комиссия обязана составить новый протокол об итогах голосования, о результатах выборов с отметкой: \"Повторный\". (В редакции Закона Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-73/paragraph-9",
+          "number": "9",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 26,
+          "text": "9. На основании протоколов избирательных комиссий об итогах голосования с отметкой: \"Повторный\" или \"Повторный подсчет голосов\", составленных после составления вышестоящей избирательной комиссией протокола об итогах голосования, о результатах выборов и сводной таблицы, в протокол и сводную таблицу, составленные вышестоящей избирательной комиссией, вносятся соответствующие изменения. (Дополнен - Закон Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [
+        {
+          "source_block": 9,
+          "text": "(Пункт 1-2 в редакции Закона Тверской области от 29.05.2014 г. N 31-ЗО)"
+        }
+      ],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 74,
+      "article_label": "74",
+      "article_title": "Сроки подачи и рассмотрения жалоб и заявлений",
+      "source_block_count": 6,
+      "provisions": [
+        {
+          "provision_id": "article-74/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. Суд соответствующего уровня не вправе отказать в приеме жалобы на нарушение избирательных прав граждан Российской Федерации.",
+          "norm_kind": "prohibition",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-74/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 2,
+          "text": "2. Жалоба на решение избирательной комиссии о регистрации, об отказе в регистрации кандидата (списка кандидатов), о заверении, об отказе в заверении списка кандидатов, списка кандидатов по одномандатным (многомандатным) избирательным округам может быть подана в суд в течение десяти дней со дня принятия обжалуемого решения. Жалоба на решение комиссии об отказе в регистрации кандидата (списка кандидатов), об отказе в заверении списка кандидатов, списка кандидатов по одномандатным (многомандатным) избирательным округам может быть подана в соответствующую избирательную комиссию в течение пяти дней со дня принятия обжалуемого решения. Жалоба на решение комиссии об отказе в регистрации кандидата (списка кандидатов), об отказе в заверении списка кандидатов, списка кандидатов по одномандатным (многомандатным) избирательным округам в случае его обжалования в соответствии с пунктом 6 или 7 статьи 75 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» может быть подана в суд в течение пяти дней со дня принятия соответствующей комиссией решения об оставлении жалобы без удовлетворения. Жалоба на решение, действие (бездействие) избирательной комиссии по иным (кроме заверения, регистрации, отказа в заверении, регистрации списка кандидатов, кандидата, утраты их статуса) вопросам в период избирательной кампании может быть подана в соответствующую избирательную комиссию в течение 15 дней, а после завершения избирательной кампании - в течение 30 дней со дня принятия обжалуемого решения. Жалоба на решение избирательной комиссии о признании кандидата (кандидатов) утратившим статус кандидата (кандидатов), принятое в соответствии с пунктами 6 и 7 статьи 75 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», может быть подана в период избирательной кампании в течение пяти дней со дня принятия обжалуемого решения, а после завершения избирательной кампании - в течение 15 дней со дня принятия обжалуемого решения. Указанные сроки восстановлению не подлежат. (В редакции Законов Тверской области от 29.04.2016 № 26-ЗО; от 28.05.2021 г. № 35-ЗО; от 12.05.2022 г. № 20-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-74/paragraph-2-1",
+          "number": "2-1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 3,
+          "text": "2-1. Жалоба на решение или действие (бездействие) комиссии или ее должностного лица, нарушающее избирательные права граждан, подается в комиссию, уполномоченную на ее рассмотрение, непосредственно либо через комиссию, решение или действие (бездействие) которой (должностного лица которой) обжалуется. Указанная жалоба может быть подана лично или иными способами, обеспечивающими получение жалобы до истечения сроков, предусмотренных пунктом 2 статьи 78 Федерального закона. (Дополнен - Закон Тверской области от 28.05.2021 г. № 35-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-74/paragraph-3",
+          "number": "3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 4,
+          "text": "3. Заявление об отмене решения комиссии об итогах голосования может быть подано в суд в течение десяти дней со дня принятия решения об итогах голосования. Заявление об отмене решения комиссии о результатах выборов может быть подано в суд в течение трех месяцев со дня официального опубликования результатов соответствующих выборов. Указанные процессуальные сроки восстановлению не подлежат. (В редакции Закона Тверской области от 29.05.2014 г. N 31-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-74/paragraph-4",
+          "number": "4",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 5,
+          "text": "4. Решения по жалобам, поступившим до дня голосования в период избирательной кампании, принимаются в пятидневный срок, но не позднее дня, предшествующего дню голосования, а в день голосования или в день, следующий за днем голосования, - немедленно. Если факты, содержащиеся в жалобах, требуют дополнительной проверки, решения по ним принимаются не позднее чем в десятидневный срок, а по жалобам на решение комиссии об отказе в регистрации кандидата (списка кандидатов), об отказе в заверении списка кандидатов, списка кандидатов по одномандатным (многомандатным) избирательным округам, поданным в соответствии с пунктом 6 или 7 статьи 75 Федерального закона, - не позднее чем в семидневный срок. По жалобе на решение избирательной комиссии об итогах голосования, о результатах выборов суд обязан принять решение в течение одного месяца со дня поступления жалобы в суд. (В редакции Законов Тверской области от 10.10.2006 г. N 99-ЗО; от 28.05.2021 г. № 35-ЗО; от 27.05.2024 г. № 11-ЗО)",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-74/paragraph-5",
+          "number": "5",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 6,
+          "text": "5. Заявление об отмене регистрации кандидата, списка кандидатов может быть подано в суд не позднее чем за восемь дней до дня (первого дня) голосования (в том числе повторного). Решение суда должно быть принято не позднее чем за пять дней до дня (первого дня) голосования. (В редакции Закона Тверской области от 05.04.2021 г. № 15-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 75,
+      "article_label": "75",
+      "article_title": "Ответственность за нарушение законодательства Российской Федерации о выборах",
+      "source_block_count": 1,
+      "provisions": [
+        {
+          "provision_id": "article-75/body-1",
+          "number": null,
+          "parent_id": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block": 1,
+          "text": "Ответственность за нарушение законодательства Российской Федерации о выборах устанавливается федеральными законами. (В редакции Закона Тверской области от 10.10.2006 г. N 99-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-1",
+      "article_title": "Назначение выборов Губернатора Тверской области",
+      "source_block_count": 2,
+      "provisions": [
+        {
+          "provision_id": "article-75-1/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. Выборы Губернатора Тверской области назначаются Законодательным Собранием Тверской области в соответствии со статьей 11 настоящего Кодекса.",
+          "norm_kind": "procedure",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-1/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 2,
+          "text": "2. Решение о назначении выборов Губернатора Тверской области должно быть принято не ранее чем за 100 дней и не позднее чем за 90 дней до дня голосования.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-2",
+      "article_title": "Система избирательных комиссий по выборам Губернатора Тверской области",
+      "source_block_count": 4,
+      "provisions": [
+        {
+          "provision_id": "article-75-2/body-1",
+          "number": null,
+          "parent_id": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block": 1,
+          "text": "Подготовку и проведение выборов Губернатора Тверской области осуществляют:",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-2/body-2",
+          "number": null,
+          "parent_id": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block": 2,
+          "text": "избирательная комиссия Тверской области;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-2/body-3",
+          "number": null,
+          "parent_id": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block": 3,
+          "text": "территориальные избирательные комиссии;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-2/body-4",
+          "number": null,
+          "parent_id": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block": 4,
+          "text": "участковые избирательные комиссии.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-3",
+      "article_title": "Выборы Губернатора Тверской области",
+      "source_block_count": 2,
+      "provisions": [
+        {
+          "provision_id": "article-75-3/body-1",
+          "number": null,
+          "parent_id": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block": 1,
+          "text": "Выборы Губернатора Тверской области проводятся по единому избирательному округу, включающему в себя всю территорию Тверской области по мажоритарной избирательной системе абсолютного большинства.",
+          "norm_kind": "procedure",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-3/body-2",
+          "number": null,
+          "parent_id": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block": 2,
+          "text": "В соответствии с Уставом Тверской области Губернатор Тверской области избирается сроком на пять лет.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-4",
+      "article_title": "Выдвижение кандидатов на должность Губернатора Тверской области",
+      "source_block_count": 3,
+      "provisions": [
+        {
+          "provision_id": "article-75-4/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. Кандидатом на должность высшего должностного лица Тверской области может быть выдвинут гражданин Российской Федерации, постоянно проживающий в Российской Федерации, не имеющий гражданства (подданства) иностранного государства либо вида на жительство или иного документа, подтверждающего право на постоянное проживание гражданина Российской Федерации на территории иностранного государства, обладающий в соответствии с Конституцией Российской Федерации, федеральным законом пассивным избирательным правом и достигший возраста 30 лет. (В редакции Закона Тверской области от 12.05.2022 г. № 20-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-4/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 2,
+          "text": "2. Выдвижение кандидатов на должность Губернатора Тверской области и представление в избирательную комиссию Тверской области документов о выдвижении кандидата на должность Губернатора Тверской области осуществляется не ранее чем через 5 дней и не позднее чем через 25 дней после дня официального опубликования решения о назначении выборов - до 18 часов по московскому времени. (В редакции Закона Тверской области от 29.04.2016 № 26-ЗО)",
+          "norm_kind": "procedure",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-4/paragraph-3",
+          "number": "3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 3,
+          "text": "3. Кандидаты на должность Губернатора Тверской области выдвигаются политическими партиями, их региональными отделениями. Политическая партия, ее региональное отделение вправе выдвинуть кандидатом на указанную должность лицо, являющееся членом данной политической партии, либо лицо, не являющееся членом данной или иной политической партии.",
+          "norm_kind": "right",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-5",
+      "article_title": "Поддержка выдвижения кандидата на должность Губернатора Тверской области",
+      "source_block_count": 10,
+      "provisions": [
+        {
+          "provision_id": "article-75-5/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. В поддержку выдвижения кандидата должны быть собраны подписи депутатов представительных органов муниципальных образований. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-5/paragraph-1/block-1",
+          "number": null,
+          "parent_id": "article-75-5/paragraph-1",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 2,
+          "text": "Число таких подписей должно составлять 7 процентов от общего числа указанных депутатов, предусмотренного уставами этих муниципальных образований на день принятия решения о назначении выборов Губернатора Тверской области. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-5/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 3,
+          "text": "2. В числе лиц, поддержавших кандидата, должны быть депутаты представительных органов городских округов, муниципальных округов. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-5/paragraph-2/block-1",
+          "number": null,
+          "parent_id": "article-75-5/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 4,
+          "text": "Число подписей таких депутатов должно составлять 7 процентов от общего числа депутатов представительных органов городских округов, муниципальных округов, предусмотренного уставами этих муниципальных районов и городских округов на день принятия решения о назначении выборов Губернатора Тверской области. (В редакции Законов Тверской области от 28.05.2015 № 39-ЗО; от 02.06.2020 г. № 36-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-5/paragraph-3",
+          "number": "3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "repealed",
+          "source_block": 5,
+          "text": "3. (Утратил силу - Закон Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "status_evidence": "3. (Утратил силу - Закон Тверской области от 01.07.2025 г. № 39-ЗО)"
+        },
+        {
+          "provision_id": "article-75-5/paragraph-4",
+          "number": "4",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 6,
+          "text": "4. Если на день принятия решения о назначении выборов Губернатора Тверской области представительный орган муниципального образования не сформирован, в том числе в связи с досрочным прекращением соответствующих полномочий, число депутатов такого представительного органа, определенное уставом муниципального образования, не учитывается при установлении числа лиц, необходимого для поддержки кандидата. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-5/paragraph-5",
+          "number": "5",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 7,
+          "text": "5. Кандидат должен быть поддержан депутатами представительных органов городских округов, муниципальных округов не менее чем в трех четвертях городских округов, муниципальных округов, находящихся на территории Тверской области. В случае, если при определении абсолютного числа муниципальных образований, составляющих три четверти городских округов, муниципальных округов, результат превышает целое число, он подлежит округлению до целого числа в сторону увеличения. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-5/paragraph-6",
+          "number": "6",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 8,
+          "text": "6. Число лиц в абсолютном выражении, которое необходимо для поддержки выдвижения кандидата в соответствии с пунктами 1-4 настоящей статьи, а также число муниципальных образований (в абсолютном выражении), указанное в пункте 5 настоящей статьи, определяется и обнародуется избирательной комиссией Тверской области в течение трех дней со дня официального опубликования решения о назначении выборов Губернатора Тверской области.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-5/paragraph-6/block-1",
+          "number": null,
+          "parent_id": "article-75-5/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 9,
+          "text": "Если полученное число лиц, которое необходимо для поддержки выдвижения кандидата в соответствии с пунктами 1 и 2 настоящей статьи, имеет дробную часть, оно подлежит округлению в сторону ближайшего большего целого числа. (Дополнен - Закон Тверской области от 28.05.2015 № 39-ЗО; в редакции Закона Тверской области от 05.04.2021 г. № 15-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-5/paragraph-7",
+          "number": "7",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 10,
+          "text": "7. Депутат представительного органа муниципального образования может поддержать только одного кандидата, выдвинутого любой политической партией (ее региональным отделением). (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-6",
+      "article_title": "Сбор подписей депутатов представительных органов муниципальных образований в поддержку выдвижения кандидата на должность Губернатора Тверской области (В редакции Законов Тверской области от 27.12.2012 г. N 133-ЗО; от 01.07.2025 г. № 39-ЗО)",
+      "source_block_count": 17,
+      "provisions": [
+        {
+          "provision_id": "article-75-6/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. Лист поддержки кандидата изготавливается за счет средств соответствующего избирательного фонда кандидата по форме, согласно приложению 9 к настоящему Кодексу.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-1/block-1",
+          "number": null,
+          "parent_id": "article-75-6/paragraph-1",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 2,
+          "text": "На каждом листе поддержки кандидата размещается только одна подпись депутата представительного органа муниципального образования в поддержку выдвижения кандидата на должность Губернатора Тверской области. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 3,
+          "text": "2. Сбор подписей в поддержку выдвижения кандидата может осуществляться после представления документов о выдвижении кандидата в избирательную комиссию Тверской области.",
+          "norm_kind": "permission",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-3",
+          "number": "3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 4,
+          "text": "3. В каждом листе поддержки кандидата указываются фамилия, имя, отчество кандидата, дата его рождения, основное место работы или службы и занимаемая должность (в случае отсутствия основного места работы или службы - род занятий) кандидата, наименование субъекта Российской Федерации, района, города, иного населенного пункта, где находится место жительства кандидата, а также наименование политической партии (ее регионального отделения), выдвинувшей (выдвинувшего) кандидата. Если у кандидата, данные которого указываются в листе поддержки кандидата, имелась или имеется судимость, дополнительно в подписном листе указываются сведения о судимости кандидата. (В редакции Закона Тверской области от 29.05.2014 г. N 31-ЗО; от 28.05.2015 № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-3/block-1",
+          "number": null,
+          "parent_id": "article-75-6/paragraph-3",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 5,
+          "text": "В листе поддержки кандидата также указываются фамилия, имя, отчество и дата рождения депутата представительного органа муниципального образования ставящего подпись; наименование представительного органа муниципального образования, депутатом которого является лицо, ставящее подпись, наименование муниципального образования. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "effect",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-4",
+          "number": "4",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 6,
+          "text": "4. Депутат представительного органа муниципального образования ставит свою подпись собственноручно, а также указывает дату и время ее проставления. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-4/block-1",
+          "number": null,
+          "parent_id": "article-75-6/paragraph-4",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 7,
+          "text": "Подлинность подписи должна быть нотариально засвидетельствована.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-4/block-2",
+          "number": null,
+          "parent_id": "article-75-6/paragraph-4",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 8,
+          "text": "Отзыв депутатом представительного органа муниципального образования своей подписи не допускается. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "prohibition",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-5",
+          "number": "5",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 9,
+          "text": "5. В процессе сбора подписей запрещается принуждать депутатов представительных органов муниципальных образований ставить свои подписи и вознаграждать их за это в любой форме. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "prohibition",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-6",
+          "number": "6",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 10,
+          "text": "6. При сборе подписей депутатов представительных органов муниципальных образований допускается заполнение листа поддержки кандидата только на лицевой стороне. Для проставления удостоверительной надписи нотариуса (должностных лиц, уполномоченных совершать нотариальные действия в соответствии с законодательством Российской Федерации) о засвидетельствовании подлинности подписи используется только лицевая сторона листа поддержки кандидата. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-7",
+          "number": "7",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 11,
+          "text": "7. После окончания сбора подписей депутатов представительных органов муниципальных образований составляется список лиц, которые поставили свои подписи в листах поддержки кандидата, по форме, определенной избирательной комиссией Тверской области, содержащий сведения о кандидате и о лицах, поставивших подписи в его поддержку, в объеме, предусмотренном пунктом 3 настоящей статьи. Указанный список подписывается, а также прошивается и заверяется кандидатом. (В редакции Законов Тверской области от 17.04.2017 № 21-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-8",
+          "number": "8",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 12,
+          "text": "8. Листы поддержки кандидата представляются кандидатом в избирательную комиссию Тверской области единовременно вместе с иными документами, необходимыми для регистрации кандидата. Листы поддержки кандидата, представляемые в избирательную комиссию Тверской области, должны быть сброшюрованы в одну или несколько папок и рассортированы по городским округам, муниципальным округам, находящимся на территории Тверской области, где проводился сбор подписей депутатов представительных органов муниципальных образований и пронумерованы. (В редакции Законов Тверской области от 02.06.2020 г. № 36-ЗО; от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-9",
+          "number": "9",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 13,
+          "text": "9. Число подписей депутатов представительных органов муниципальных образований, представляемое в избирательную комиссию Тверской области, может превышать число подписей депутатов представительных органов муниципальных образований, определенное в соответствии с пунктом 6 статьи 755 настоящего Кодекса, но не более чем на 5 процентов.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-9/block-1",
+          "number": null,
+          "parent_id": "article-75-6/paragraph-9",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 14,
+          "text": "Число подписей депутатов представительных органов городских округов, муниципальных округов, представляемое в избирательную комиссию Тверской области, может превышать число подписей, определенное в соответствии с пунктом 6 статьи 755 настоящего Кодекса, но не более чем на 5 процентов.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-9/block-2",
+          "number": null,
+          "parent_id": "article-75-6/paragraph-9",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 15,
+          "text": "Если для регистрации кандидата требуется представить менее 40 подписей депутатов представительных органов муниципальных образований, число представляемых подписей может превышать число подписей, необходимое для регистрации кандидата, не более чем на две подписи.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-6/paragraph-10",
+          "number": "10",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 17,
+          "text": "10. Избирательная комиссия Тверской области в течение трех дней со дня представления избирательных документов для регистрации кандидата размещает список лиц, которые поставили свои подписи в листах поддержки кандидата, на своем официальном сайте в информационно-телекоммуникационной сети \"Интернет\". (В редакции Закона Тверской области от 12.05.2022 г. № 20-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [
+        {
+          "source_block": 16,
+          "text": "(Пункт 9 в редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)"
+        }
+      ],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-7",
+      "article_title": "Проверка достоверности данных, содержащихся в листах поддержки кандидата на должность Губернатора Тверской области, и сведений, представленных кандидатами",
+      "source_block_count": 15,
+      "provisions": [
+        {
+          "provision_id": "article-75-7/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. Проверка сведений, представленных кандидатами, осуществляется в порядке, установленной Общей частью настоящего Кодекса.",
+          "norm_kind": "procedure",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 2,
+          "text": "2. Избирательная комиссия Тверской области для проведения проверки соблюдения порядка сбора подписей депутатов представительных органов муниципальных образований, оформления листов поддержки кандидата, достоверности сведений о депутатах представительных органов муниципальных образований и их подписей, содержащихся в этих листах поддержки кандидата, может своим решением создавать рабочие группы из числа членов избирательной комиссии, работников аппарата избирательной комиссии, привлеченных специалистов. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-3",
+          "number": "3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 3,
+          "text": "3. Проверке подлежат все подписи, собранные в поддержку выдвижения каждого кандидата.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-4",
+          "number": "4",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 4,
+          "text": "4. Избирательная комиссия Тверской области проверяет достоверность подписей, проставленных в листах поддержки кандидата.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-5",
+          "number": "5",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 5,
+          "text": "5. В случае возникновения сомнения в достоверности подписи в листе поддержки кандидата, в том числе в связи с недостатками в оформлении листа поддержки кандидата, избирательная комиссия Тверской области вправе провести опрос лица, достоверность подписи которого вызвала сомнение.",
+          "norm_kind": "right",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-5/block-1",
+          "number": null,
+          "parent_id": "article-75-7/paragraph-5",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 6,
+          "text": "Письменное заявление этого лица, представленное в избирательную комиссию Тверской области до окончания срока проверки, является основанием для признания его подписи в листе поддержки кандидата достоверной.",
+          "norm_kind": "effect",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-6",
+          "number": "6",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 7,
+          "text": "6. Подпись, проставленная в листе поддержки кандидата, признается недостоверной в случае:",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-6/subitem-1",
+          "number": "1",
+          "parent_id": "article-75-7/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 8,
+          "text": "1) если она проставлена лицом, не являющимся на момент проставления подписи депутатом представительного органа муниципального образования либо собрана с нарушением пункта 5 статьи 75-6 настоящего Кодекса; (Подпункт в редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-6/subitem-2",
+          "number": "2",
+          "parent_id": "article-75-7/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 9,
+          "text": "2) если она собрана с нарушением пункта 3 статьи 756 настоящего Кодекса и этот недостаток не восполнен в порядке, предусмотренном пунктом 5 настоящей статьи;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-6/subitem-2-1",
+          "number": "2-1",
+          "parent_id": "article-75-7/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 10,
+          "text": "2-1) если она собрана с нарушением пункта 4 статьи 756 настоящего Кодекса (отсутствие нотариального засвидетельствования подлинности подписи);",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-6/subitem-3",
+          "number": "3",
+          "parent_id": "article-75-7/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 11,
+          "text": "3) если подпись проставлена до дня представления документов о выдвижении кандидата либо дата проставлении подписи не совпадает с датой ее нотариального засвидетельствования;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-6/subitem-4",
+          "number": "4",
+          "parent_id": "article-75-7/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 12,
+          "text": "4) если какое-либо из указанных в листе поддержки кандидата сведений о кандидате, депутате представительного органа муниципального образования, подписавшем лист поддержки кандидата, не соответствует действительности и этот недостаток не восполнен в порядке пункта 5 настоящей статьи; (Подпункт в редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-6/subitem-5",
+          "number": "5",
+          "parent_id": "article-75-7/paragraph-6",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 13,
+          "text": "5) если сведения о депутате представительного органа муниципального образования либо дата и (или) время проставления подписи содержат неоговоренные исправления и этот недостаток не восполнен в порядке, предусмотренном пунктом 5 настоящей статьи. (Подпункт в редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-7",
+          "number": "7",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 14,
+          "text": "7. Если при проверке подписей будет выявлено, что депутат представительного органа муниципального образования поставил несколько подписей в поддержку одного и того же кандидата, то засчитывается только одна подпись. Если при проверке подписей будет выявлено, что депутат представительного органа муниципального образования или избранный на муниципальных выборах глава муниципального образования поддержал более одного кандидата, засчитывается подпись, которая по времени была проставлена раньше. (В редакции Закона Тверской области от 01.07.2025 г. № 39-ЗО)",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-7/paragraph-8",
+          "number": "8",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 15,
+          "text": "8. По окончании проверки листов поддержки кандидата по каждому кандидату составляется итоговый протокол, который подписывается руководителем рабочей группы - членом избирательной комиссии Тверской области с правом решающего голоса и представляется в избирательную комиссию Тверской области для принятия решения. В протоколе указываются количество заявленных, количество представленных листов поддержки кандидата, количество подписей, проставленных в листах поддержки кандидата, признанных недостоверными с указанием оснований признания их таковыми, а также количество подписей незачтенных в соответствии с пунктом 7 настоящей статьи. Протокол прилагается к решению избирательной комиссии Тверской области. Копия протокола передается кандидату не менее чем за три дня до дня заседания избирательной комиссии Тверской области, на котором должен рассматриваться вопрос о регистрации кандидата. Кандидат вправе получить в избирательной комиссии Тверской области одновременно с копией протокола заверенную руководителем рабочей группы ведомость проверки, в которой называются основания (причины) признания подписей недостоверными (незачтенными) с указанием номера папки, листа поддержки кандидата, а также копии официальных документов, на основании которых соответствующие подписи были признаны недостоверными (незачтенными). (В редакции Закона Тверской области от 28.05.2015 № 39-ЗО)",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [],
+      "status_references": [],
+      "structural_headings": []
+    },
+    {
+      "article_number": 75,
+      "article_label": "75-8",
+      "article_title": "Условия избрания Губернатором Тверской области. Повторное голосование",
+      "source_block_count": 12,
+      "provisions": [
+        {
+          "provision_id": "article-75-8/paragraph-1",
+          "number": "1",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 1,
+          "text": "1. На выборах Губернатора Тверской области избранным считается зарегистрированный кандидат, набравший более 50 процентов голосов избирателей, принявших участие в голосовании.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-2",
+          "number": "2",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 2,
+          "text": "2. Если в избирательный бюллетень было включено более двух зарегистрированных кандидатов и ни один из них не был избран Губернатором Тверской области, избирательной комиссией Тверской области назначается повторное голосование по двум зарегистрированным кандидатам, получившим наибольшее число голосов избирателей. Повторное голосование проводится через 21 день со дня голосования на общих выборах с соблюдением требований настоящего Кодекса, за исключением требований, предусмотренных пунктом 1 настоящей статьи. (В редакции Закона Тверской области от 05.06.2019 г. № 28-ЗО)",
+          "norm_kind": "procedure",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-2/block-1",
+          "number": null,
+          "parent_id": "article-75-8/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 3,
+          "text": "Повторное голосование проводится не позднее чем через 21 день со дня голосования на общих выборах с соблюдением требований настоящего Кодекса, за исключением требований, предусмотренных пунктом 1 настоящей статьи. Сообщение о проведении повторного голосования публикуется в средствах массовой информации не позднее чем через два дня со дня принятия соответствующего решения избирательной комиссией Тверской области.",
+          "norm_kind": "procedure",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-2/block-2",
+          "number": null,
+          "parent_id": "article-75-8/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 4,
+          "text": "Если один из зарегистрированных кандидатов, по которому должно проводиться повторное голосование, снял свою кандидатуру или выбыл по иным обстоятельствам до дня (первого дня) голосования, его место по решению избирательной комиссии Тверской области передается следующему по числу полученных голосов зарегистрированному кандидату после кандидатур, по которым избирательная комиссия Тверской области первоначально назначила повторное голосование, при наличии письменного заявления указанного зарегистрированного кандидата о согласии на проведение по его кандидатуре повторного голосования. Такое заявление должно быть подано не позднее чем на второй день со дня выбытия кандидата, по которому первоначально назначено повторное голосование. В этом случае повторное голосование проводится в первое воскресенье по истечении 14 дней со дня подачи заявления в соответствии с пунктом 13 статьи 36 настоящего Кодекса либо со дня выбытия по иным обстоятельствам. (В редакции Закона Тверской области от 05.04.2021 г. № 15-ЗО)",
+          "norm_kind": "procedure",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-2/block-3",
+          "number": null,
+          "parent_id": "article-75-8/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 5,
+          "text": "По итогам повторного голосования избранным на должность Губернатора Тверской области считается зарегистрированный кандидат, получивший при голосовании большее число голосов избирателей, принявших участие в голосовании, по отношению к числу голосов избирателей, поданных за другого зарегистрированного кандидата.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-2/block-4",
+          "number": null,
+          "parent_id": "article-75-8/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 6,
+          "text": "При проведении повторного голосования избирательные комиссии обязаны оповестить избирателей о дне, времени и месте голосования через средства массовой информации либо иным способом не позднее чем за пять дней до дня голосования. (Дополнен - Закон Тверской области от 05.06.2019 г. № 28-ЗО)",
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-2/block-5",
+          "number": null,
+          "parent_id": "article-75-8/paragraph-2",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 7,
+          "text": "Повторное голосование может проводиться по одной кандидатуре в случае, если после выбытия зарегистрированных кандидатов останется только один зарегистрированный кандидат. При этом зарегистрированный кандидат считается избранным на должность Губернатора Тверской области, если он получил не менее 50 процентов голосов избирателей, принявших участие в голосовании.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-3",
+          "number": "3",
+          "parent_id": null,
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block": 8,
+          "text": "3. Избирательная комиссия Тверской области признает выборы Губернатора Тверской области несостоявшимися, если:",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-3/subitem-а",
+          "number": "а",
+          "parent_id": "article-75-8/paragraph-3",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 9,
+          "text": "а) в соответствии с пунктом 2 настоящей статьи голосование проводилось по одной кандидатуре и за соответствующего кандидата проголосовало менее 50 процентов от числа избирателей, принявших участие в голосовании;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-3/subitem-б",
+          "number": "б",
+          "parent_id": "article-75-8/paragraph-3",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 10,
+          "text": "б) на общих выборах в бюллетень были включены два кандидата и ни один из них не получил более половины числа голосов избирателей, принявших участие в голосовании;",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-75-8/paragraph-3/subitem-в",
+          "number": "в",
+          "parent_id": "article-75-8/paragraph-3",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block": 11,
+          "text": "в) если все кандидаты, включенные в избирательный бюллетень на общих выборах, выбыли при проведении повторного голосования.",
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "article_editorial_notes": [
+        {
+          "source_block": 12,
+          "text": "(Раздел 3-1 дополнен - Закон Тверской области от 05.07.2012 г. N 51-ЗО)"
+        }
+      ],
+      "status_references": [],
+      "structural_headings": []
+    }
+  ]
+}

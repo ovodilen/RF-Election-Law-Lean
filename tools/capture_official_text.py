@@ -73,7 +73,7 @@ class OfficialPortalRedirectHandler(HTTPRedirectHandler):
 
 
 def capture_document(
-    url: str, opener=None, *, allow_insecure_http: bool = False
+    url: str, opener=None, *, allow_insecure_http: bool = False, timeout_seconds: int = 30
 ) -> tuple[bytes, dict]:
     if not is_official_portal_url(url, allow_http=allow_insecure_http):
         raise ValueError(
@@ -87,7 +87,7 @@ def capture_document(
         )
 
     request = Request(url, headers={"User-Agent": USER_AGENT})
-    with opener.open(request, timeout=30) as response:
+    with opener.open(request, timeout=timeout_seconds) as response:
         final_url = response.geturl()
         if not is_official_portal_url(
             final_url, allow_http=allow_insecure_http

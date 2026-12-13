@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
@@ -114,7 +115,10 @@ def capture_all(root: Path = ROOT) -> dict:
         raw = None
         manifest = None
         last_error = None
+        attempt_count = 0
+        attempt_started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         for attempt in range(2):
+            attempt_count += 1
             try:
                 raw, manifest = capture_document(spec["url"], timeout_seconds=12)
                 validate_document(raw, manifest, spec)
@@ -136,6 +140,13 @@ def capture_all(root: Path = ROOT) -> dict:
                 )
                 amendment["publication_status"] = "official_publication_tls_capture_failed"
                 amendment["last_capture_error"] = record["last_capture_error"]
+            record.setdefault("capture_attempts", []).append({
+                "attempted_at_utc": attempt_started_at,
+                "requested_url": spec["url"],
+                "attempt_count": attempt_count,
+                "result": "capture_failed",
+                "error": record["last_capture_error"],
+            })
             failures.append(f"{spec['key']}: {record['last_capture_error']}")
             registry_path.write_text(
                 json.dumps(registry, ensure_ascii=False, indent=2) + "\n",
@@ -166,6 +177,13 @@ def capture_all(root: Path = ROOT) -> dict:
         record["final_url"] = manifest["final_url"]
         record["content_type"] = manifest["content_type"]
         record["captured_at_utc"] = manifest["captured_at_utc"]
+        record.setdefault("capture_attempts", []).append({
+            "attempted_at_utc": attempt_started_at,
+            "requested_url": spec["url"],
+            "attempt_count": attempt_count,
+            "result": "tls_capture_verified",
+            "sha256": manifest["sha256"],
+        })
         if spec["key"] == "amendment_115_fz":
             for amendment in registry["amendment_history"]["acts"]:
                 if amendment["number"] == "115-ФЗ":

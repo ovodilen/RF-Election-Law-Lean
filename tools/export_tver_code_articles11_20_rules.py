@@ -238,7 +238,6 @@ def parse_source() -> dict:
             "article_title": heading["title"],
             "source_block_count": len(body),
             "structural_headings": structural_headings,
-            "article_editorial_notes": article_editorial_notes,
             "provisions": provisions,
         })
 

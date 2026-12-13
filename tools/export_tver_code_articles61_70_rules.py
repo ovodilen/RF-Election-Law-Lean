@@ -366,8 +366,7 @@ def parse_source() -> dict:
                   "structural_heading_policy":"Chapter and section headings inside article boundaries are preserved separately and are not treated as legal provisions.",
                   "norm_kind_policy":"NormKind labels are provisional lexical classifications. Actor labels are deliberately generic; the Lean model does not decide legal interpretation or facts."},
         "counts":counts,
-        "recent_amendment_checks":[{"provision_id":p,"article_label":a,"number":n,"required_phrase":phrase}
-                                      for p,a,n,phrase in amendment_checks],
+        "recent_amendment_checks":amendment_checks,
         "official_amendment_references":official_amendment_references,
         "articles":articles,
     }

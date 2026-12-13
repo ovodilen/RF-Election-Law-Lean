@@ -19,7 +19,7 @@ structure Norm where
   deriving Repr
 
 inductive ProvisionStatus where
-  | active | repealed
+  | active | repealed | excluded
   deriving DecidableEq, Repr
 
 structure Provision where
@@ -44,6 +44,7 @@ def Provision.valid (provision : Provision) : Bool :=
   match provision.status with
   | .active => !provision.rules.isEmpty && provision.rules.all Norm.valid
   | .repealed => provision.rules.isEmpty
+  | .excluded => provision.rules.isEmpty
 
 def ArticleCoverage.valid (coverage : ArticleCoverage) : Bool :=
   coverage.complete && decide coverage.expectedProvisionIds.Nodup && coverage.provisions.all Provision.valid

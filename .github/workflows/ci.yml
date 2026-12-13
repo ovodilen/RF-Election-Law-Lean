@@ -28,9 +28,18 @@ jobs:
       - run: python tools/export_fz20_gas_vybory_articles1_10_rules.py
       - run: python tools/export_fz20_gas_vybory_articles11_20_rules.py
       - run: python tools/export_fz20_gas_vybory_articles21_25_rules.py
+      - run: python tools/export_tver_code_articles1_10_rules.py
       - uses: leanprover/lean-action@v1
         with:
           build: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tver-code-articles1-10-formalization
+          path: |
+            RFElectionLaw/TverElectionCode/Articles1_10.lean
+            results/tver-code-articles1-10-rules.jsonl
+            results/tver-code-articles1-10-rules.csv
+            results/tver-code-articles1-10-summary.json
 
   inventory:
     name: Inventory validation
@@ -40,6 +49,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python tools/export_tver_code_articles1_10_rules.py
+      - run: git diff --exit-code -- data/tver_code_articles1_10_metadata.json RFElectionLaw/TverElectionCode/Articles1_10.lean results/tver-code-articles1-10-rules.jsonl results/tver-code-articles1-10-rules.csv results/tver-code-articles1-10-summary.json
       - run: python -m unittest discover -s tests -p "test_*.py" -v
       - run: python tools/validate_inventory.py
       - run: python tools/validate_coverage.py

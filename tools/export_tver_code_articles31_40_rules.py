@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 SUPER_DIGITS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-BLOCK_HTML_RE = re.compile(r"<(p|h[1-6])\\b([^>]*)>([\\s\\S]*?)</\\1\\s*>", re.I)
+BLOCK_HTML_RE = re.compile(r"<(p|h[1-6])\b([^>]*)>([\s\S]*?)</\1\s*>", re.I)
 
 
 def extract_blocks(html: str) -> list[str]:
@@ -21,18 +21,18 @@ def extract_blocks(html: str) -> list[str]:
         def preserve_superscript(element):
             tag, attrs, inner = element.group(1), element.group(2), element.group(3)
             is_sup = tag.lower() == "sup" or re.search(
-                r"\\bclass\\s*=\\s*['\"][^'\"]*\\b(?:W9|WA|WB)\\b", attrs, re.I
+                r"\bclass\s*=\s*['\"][^'\"]*\b(?:W9|WA|WB)\b", attrs, re.I
             )
             return inner.translate(SUPER_DIGITS) if is_sup else inner
 
         fragment = re.sub(
-            r"<(sup|span)\\b([^>]*)>([\\s\\S]*?)</\\1\\s*>",
+            r"<(sup|span)\b([^>]*)>([\s\S]*?)</\1\s*>",
             preserve_superscript,
             fragment,
             flags=re.I,
         )
-        fragment = re.sub(r"<br\\b[^>]*>", " ", fragment, flags=re.I)
-        fragment = re.sub(r"<(script|style)\\b[\\s\\S]*?</\\1\\s*>", " ", fragment, flags=re.I)
+        fragment = re.sub(r"<br\b[^>]*>", " ", fragment, flags=re.I)
+        fragment = re.sub(r"<(script|style)\b[\s\S]*?</\1\s*>", " ", fragment, flags=re.I)
         plain = re.sub(r"<[^>]*>", " ", fragment)
         value = " ".join(html_lib.unescape(plain).split())
         if value:

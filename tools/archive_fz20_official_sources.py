@@ -116,7 +116,7 @@ def capture_all(root: Path = ROOT) -> dict:
         last_error = None
         for attempt in range(2):
             try:
-                raw, manifest = capture_document(spec["url"])
+                raw, manifest = capture_document(spec["url"], timeout_seconds=12)
                 validate_document(raw, manifest, spec)
                 break
             except (HTTPError, URLError, TimeoutError, OSError, ValueError) as error:

@@ -1,14 +1,6 @@
 name: Record official FZ 20-FZ source capture outcome
 
 on:
-  push:
-    branches:
-      - codex/fz20-official-source-chain-2026-12-13
-    paths:
-      - ".github/workflows/archive-fz20-official-sources.yml"
-      - "tools/archive_fz20_official_sources.py"
-      - "tools/capture_official_text.py"
-      - "tests/test_capture_official_text.py"
   workflow_dispatch:
 
 concurrency:
@@ -58,7 +50,7 @@ jobs:
               error = (record.get("last_capture_error") or "").replace("|", "\\|")
               rows.append(f"| {label} | {record['capture_status']} | {record.get('sha256') or '—'} | {error or '—'} |")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-              summary.write("\\n".join(rows) + "\\n")
+              summary.write("\n".join(rows) + "\n")
           PY
 
       - name: Commit capture outcomes and any verified official artifacts

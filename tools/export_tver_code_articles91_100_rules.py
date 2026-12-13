@@ -311,16 +311,20 @@ def render_lean(data: dict) -> str:
                 f"theorem tverArticle{label}Coverage_complete : tverArticle{label}Coverage.complete = true := by decide",
                 f"theorem tverArticle{label}Coverage_valid : tverArticle{label}Coverage.valid = true := by decide", ""]
     recon = next(p for p in articles["100"]["provisions"] if p["provision_id"] == "article-100/paragraph-3")
+    conflict = data["unresolved_text_conflicts"][0]
     out += [
         "structure TverCodeAmendmentReconciliation91_100 where",
         "  articleLabel : String",
         "  provisionId : String",
         "  citation : String",
         "  sourceText : String",
-        "  currentText : String",
+        "  formalizedText : String",
+        "  comparisonText : String",
+        "  status : String",
+        "  note : String",
         "  deriving Repr", "",
         "def tverCodeArticles91_100AmendmentReconciliations : List TverCodeAmendmentReconciliation91_100 := [",
-        f"  {{ articleLabel := \"100\", provisionId := \"article-100/paragraph-3\", citation := {q('Закон Тверской области от 28.05.2009 № 38-ЗО')}, sourceText := {q(recon['quote'])}, currentText := {q(recon['text'])} }}",
+        f"  {{ articleLabel := \"100\", provisionId := \"article-100/paragraph-3\", citation := {q('Закон Тверской области от 28.05.2009 № 38-ЗО')}, sourceText := {q(recon['quote'])}, formalizedText := {q(recon['text'])}, comparisonText := {q(conflict['historical_amendment_text'])}, status := \"unresolved\", note := {q('MHTML содержит «один год», тогда как Закон № 38-ЗО и сводная редакция ГАРАНТ указывают шесть месяцев; без подтверждённой промежуточной поправки расхождение не устраняется.')} }}",
         "]", "",
         "def tverCodeArticles91_100Coverage : List ArticleCoverage := [tverArticle98Coverage, tverArticle99Coverage, tverArticle100Coverage]", "",
         "def tverCodeArticles91_100Norms : List Norm := [" + ", ".join(norm_names.values()) + "]", "",

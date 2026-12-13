@@ -22,7 +22,7 @@
   },
   "parser": {
     "implementation": "fragment-first MHTML block extraction in tools/export_tver_code_articles51_60_rules.py",
-    "block_tags": "p, h1–h6 and pre; pre is used for some headings in the archived export",
+    "block_tags": "p, h1–h6 and pre; pre is required for article headings 44 and 50 in this source",
     "numbering_policy": "Statutory article labels and provision numbers are retained as strings, including hyphenated, dotted and Cyrillic-letter forms. Gaps are preserved and no missing provision is synthesized.",
     "parent_policy": "Unnumbered source paragraphs are attached to a numbered parent only when they follow that parent in the source; article-body paragraphs use technical body-N IDs.",
     "status_policy": "Explicit repeal/exclusion statements at the beginning of a numbered, lettered or ranged subitem set its status; amendment notes referring to absent or unnumbered paragraphs are stored as status references, not synthetic provisions.",

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-code-20-zo-2003",
+  "package": "articles-1-10",
+  "as_of": "2026-12-13",
+  "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+  "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+  "formalization_status": "provisional_formalization_from_user_supplied_http_copy",
+  "coverage_stage": "locator_recorded",
+  "article_count": 10,
+  "source_block_count": 118,
+  "provision_count": 115,
+  "active_provisions": 110,
+  "repealed_provisions": 4,
+  "excluded_provisions": 1,
+  "editorial_note_count": 3,
+  "rule_classification": "provisional_lexical_normkind_annotations",
+  "legal_interpretation_proven": "no",
+  "articles": [
+    {
+      "article_number": 1,
+      "article_title": "Пределы действия настоящего Кодекса",
+      "source_block_count": 2,
+      "provision_count": 2,
+      "active": 2,
+      "repealed": 0,
+      "excluded": 0
+    },
+    {
+      "article_number": 2,
+      "article_title": "Законодательство о выборах",
+      "source_block_count": 1,
+      "provision_count": 1,
+      "active": 1,
+      "repealed": 0,
+      "excluded": 0
+    },
+    {
+      "article_number": 3,
+      "article_title": "Основные термины и понятия",
+      "source_block_count": 72,
+      "provision_count": 71,
+      "active": 68,
+      "repealed": 2,
+      "excluded": 1
+    },
+    {
+      "article_number": 4,
+      "article_title": "Основные принципы выборов в Тверской области",
+      "source_block_count": 5,
+      "provision_count": 5,
+      "active": 5,
+      "repealed": 0,
+      "excluded": 0
+    },
+    {
+      "article_number": 5,
+      "article_title": "Всеобщее избирательное право",
+      "source_block_count": 29,
+      "provision_count": 27,
+      "active": 25,
+      "repealed": 2,
+      "excluded": 0
+    },
+    {
+      "article_number": 6,
+      "article_title": "Равное избирательное право",
+      "source_block_count": 3,
+      "provision_count": 3,
+      "active": 3,
+      "repealed": 0,
+      "excluded": 0
+    },
+    {
+      "article_number": 7,
+      "article_title": "Прямое избирательное право",
+      "source_block_count": 1,
+      "provision_count": 1,
+      "active": 1,
+      "repealed": 0,
+      "excluded": 0
+    },
+    {
+      "article_number": 8,
+      "article_title": "Тайное голосование",
+      "source_block_count": 1,
+      "provision_count": 1,
+      "active": 1,
+      "repealed": 0,
+      "excluded": 0
+    },
+    {
+      "article_number": 9,
+      "article_title": "Срок полномочий Губернатора Тверской области, Законодательного Собрания Тверской области и органов местного самоуправления (В редакции Законов Тверской области от 21.06.2005 г. N 91-ЗО; от 05.07.2012 г. N 51-ЗО)",
+      "source_block_count": 3,
+      "provision_count": 3,
+      "active": 3,
+      "repealed": 0,
+      "excluded": 0
+    },
+    {
+      "article_number": 10,
+      "article_title": "Обязательность проведения выборов",
+      "source_block_count": 1,
+      "provision_count": 1,
+      "active": 1,
+      "repealed": 0,
+      "excluded": 0
+    }
+  ]
+}

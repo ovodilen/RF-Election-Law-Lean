@@ -42,7 +42,16 @@
     "artifact_path": null,
     "manifest_path": null,
     "sha256": null,
-    "last_capture_error": "URLError: <urlopen error timed out>"
+    "last_capture_error": "URLError: <urlopen error timed out>",
+    "capture_attempts": [
+      {
+        "attempted_at_utc": "2026-12-13",
+        "requested_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=9&nd=102079678&intelsearch=",
+        "attempt_count": 2,
+        "result": "capture_failed",
+        "error": "URLError: <urlopen error timed out>"
+      }
+    ]
   },
   "amendment_history": {
     "evidence_source": {
@@ -183,7 +192,16 @@
         "description": "Дополняет пункт 2 статьи 18 указанием на работников иных учреждений и организаций, созданных для обеспечения деятельности ЦИК России."
       }
     ],
-    "last_capture_error": "URLError: <urlopen error timed out>"
+    "last_capture_error": "URLError: <urlopen error timed out>",
+    "capture_attempts": [
+      {
+        "attempted_at_utc": "2026-12-13",
+        "requested_url": "https://publication.pravo.gov.ru/document/0001202505230024",
+        "attempt_count": 2,
+        "result": "capture_failed",
+        "error": "URLError: <urlopen error timed out>"
+      }
+    ]
   },
   "_capture_failures": [
     "amendment_115_fz: URLError: <urlopen error timed out>",

@@ -9,13 +9,14 @@ import json
 from collections import Counter
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 from tools import (
     export_fz20_gas_vybory_articles1_10_rules as articles1_10,
     export_fz20_gas_vybory_articles11_20_rules as articles11_20,
     export_fz20_gas_vybory_articles21_25_rules as articles21_25,
 )
-
-ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = (
     (articles1_10, tuple(str(i) for i in range(1, 11)), "RFElectionLaw/FZ20GASVybory/Articles1_10.lean"),
     (articles11_20, tuple(str(i) for i in range(11, 21)), "RFElectionLaw/FZ20GASVybory/Articles11_20.lean"),
@@ -269,7 +270,6 @@ def render_outputs(root: Path = ROOT) -> dict[str, str]:
     writer = csv.DictWriter(csv_buffer, fieldnames=fields, lineterminator="\r\n")
     writer.writeheader()
     for rule in rules:
-        exporter = next(module for module, _, _ in PACKAGES if module.META == next(m for m in (articles1_10.META, articles11_20.META, articles21_25.META) if True)) if False else None
         source_exporter = next(module for module, _, _ in PACKAGES if rule["lean"]["module"].endswith(
             "Articles1_10" if rule["article"] <= 10 else "Articles11_20" if rule["article"] <= 20 else "Articles21_25"
         ))

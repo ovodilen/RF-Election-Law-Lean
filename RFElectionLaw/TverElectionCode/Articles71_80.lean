@@ -12,7 +12,7 @@ Each active structural provision has one typed Norm with a verbatim extracted qu
 The former Section III is explicitly repealed; its section-level status is preserved without synthesizing absent Articles 76–80.
 Current inserted labels 75-1 through 75-8 are retained as distinct ArticleCoverage labels under ArticleNumber 75.
 Lean proves inventory completeness and internal validity only; NormKind and actor annotations are provisional.
-No missing statutory text is synthesized.
+Inserted article labels are stored exactly in ArticleCoverage.articleLabel. No missing statutory text is synthesized.
 -/
 
 def tverArticle71Norm1 : Norm := {

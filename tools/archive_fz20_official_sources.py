@@ -129,6 +129,13 @@ def capture_all(root: Path = ROOT) -> dict:
         if raw is None or manifest is None:
             record["capture_status"] = "capture_failed"
             record["last_capture_error"] = f"{type(last_error).__name__}: {last_error}"
+            if spec["key"] == "amendment_115_fz":
+                amendment = next(
+                    item for item in registry["amendment_history"]["acts"]
+                    if item["number"] == "115-ФЗ"
+                )
+                amendment["publication_status"] = "official_publication_tls_capture_failed"
+                amendment["last_capture_error"] = record["last_capture_error"]
             failures.append(f"{spec['key']}: {record['last_capture_error']}")
             registry_path.write_text(
                 json.dumps(registry, ensure_ascii=False, indent=2) + "\n",
@@ -167,6 +174,7 @@ def capture_all(root: Path = ROOT) -> dict:
                     amendment["manifest_path"] = record["manifest_path"]
                     amendment["sha256"] = record["sha256"]
                     amendment["byte_length"] = record["byte_length"]
+                    amendment.pop("last_capture_error", None)
                     break
         captured_now += 1
         registry_path.write_text(

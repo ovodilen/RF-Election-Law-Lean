@@ -218,8 +218,8 @@ def main() -> int:
         check_all(require_any=True)
         print("FZ 20-FZ official source captures and manifests are valid.")
     else:
-            registry = capture_all()
-        check_all()
+        registry = capture_all()
+        check_all(require_any=True)
         print(json.dumps({
             "official_current_text": registry["official_current_text"],
             "amendment_115_fz": registry["amendment_115_fz"],

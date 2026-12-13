@@ -37,19 +37,25 @@ class TverCodeArticles91To100Tests(unittest.TestCase):
         article = self.data["articles"][1]
         self.assertEqual(len(article["provisions"]), 2)
         self.assertEqual(len(article["article_editorial_notes"]), 1)
-        self.assertIn("федеральным законом", article["provisions"][0]["text"])
-        self.assertIn("законом Тверской области", article["provisions"][0]["text"])
+        provision = article["provisions"][0]
+        self.assertIn("федеральным законом", provision["quote"])
+        self.assertEqual(provision["text"], provision["quote"])
 
     def test_article_100_keeps_unumbered_blocks_unumbered(self):
         article = self.data["articles"][2]
         self.assertEqual([p["number"] for p in article["provisions"]], [None, None, "2", "3"])
         self.assertEqual([p["provision_kind"] for p in article["provisions"][:2]], ["article_body", "article_body"])
 
-    def test_article_100_quote_and_current_six_month_text_are_separate(self):
+    def test_article_100_source_quote_is_preserved_and_term_conflict_is_explicit(self):
         provision = self.data["articles"][2]["provisions"][3]
         self.assertIn("через один год", provision["quote"])
-        self.assertIn("через шесть месяцев", provision["text"])
-        self.assertNotEqual(provision["quote"], provision["text"])
+        self.assertEqual(provision["text"], provision["quote"])
+        conflicts = self.data["unresolved_text_conflicts"]
+        self.assertEqual(len(conflicts), 1)
+        self.assertEqual(conflicts[0]["provision_id"], "article-100/paragraph-3")
+        self.assertIn("через шесть месяцев", conflicts[0]["historical_amendment_text"])
+        self.assertIn("через шесть месяцев", conflicts[0]["secondary_consolidated_text"])
+        self.assertIn("unresolved", conflicts[0]["resolution"])
 
     def test_every_source_body_block_is_accounted_for_once(self):
         for article in self.data["articles"][1:]:
@@ -75,7 +81,10 @@ class TverCodeArticles91To100Tests(unittest.TestCase):
         self.assertIn("article-100/paragraph-3", refs["Закон Тверской области от 28.05.2009 № 38-ЗО"]["affected_provisions"])
         self.assertIn("article-98/article-status", refs["Закон Тверской области от 06.07.2010 № 53-ЗО"]["affected_provisions"])
         self.assertIn("article-99/paragraph-1", refs["Закон Тверской области от 28.05.2015 № 39-ЗО"]["affected_provisions"])
-        self.assertEqual(refs["Закон Тверской области от 01.07.2025 № 39-ЗО"]["affected_articles_in_this_package"], [])
+        self.assertEqual(
+            refs["Закон Тверской области от 01.07.2025 № 39-ЗО"]["affected_provisions"],
+            ["article-99/paragraph-1", "article-99/paragraph-2", "article-100/paragraph-3"],
+        )
         self.assertNotEqual(
             refs["Закон Тверской области от 28.05.2015 № 39-ЗО"]["citation"],
             refs["Закон Тверской области от 01.07.2025 № 39-ЗО"]["citation"],

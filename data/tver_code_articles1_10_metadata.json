@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "act_id": "tver-code-20-zo-2003",
-  "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО",
+  "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
   "package": "articles-1-10",
   "as_of": "2026-12-13",
   "status": "provisional_formalization_from_user_supplied_http_copy",
-  "edition_note": "The supplied MHTML is a research input from the 2026-12-11 intake. Official locator and the 2026-11-10 amendment are recorded in the source-chain registry; the MHTML itself has no TLS-authenticated retrieval evidence.",
+  "edition_note": "The supplied MHTML is a research input from the 2026-12-11 intake. The official locator and the 2026-11-10 amendment date are recorded in the source-chain registry; the MHTML itself has no TLS-authenticated retrieval evidence.",
   "source": {
     "path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
     "manifest_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json",

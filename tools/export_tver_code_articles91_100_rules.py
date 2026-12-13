@@ -213,3 +213,24 @@ def parse_source() -> dict:
          "affected_articles_outside_package": ["22"], "official_binary_archived": False,
          "verification_note": "Law No. 1-ZO 2026 changes Article 22; no change to Articles 98-100 in the screened text."},
         },
+         "affected_articles_in_this_package": [], "affected_articles_outside_package": ["4", "13", "16", "17", "23", "26", "30", "32", "34", "39", "45", "47", "51", "54", "60", "61", "63", "64", "65"],
+         "official_binary_archived": False, "verification_note": "Закон содержит также корректировку переходных положений закона 39-ЗО 2025 года; прямого изменения статей 98–100 не выявлено."},
+        {"citation": "Закон Тверской области от 16.06.2026 № 34-ЗО", "publication_url": "https://publication.pravo.gov.ru/document/6900202606160002",
+         "publication_number": "6900202606160002", "published_on": "2026-06-16", "entry_into_force": "2026-06-16",
+         "affected_articles_in_this_package": [], "affected_articles_outside_package": ["32", "34", "36"],
+         "official_binary_archived": False, "verification_note": "Прямого изменения статей 98–100 не выявлено."},
+        {"citation": "Закон Тверской области от 09.11.2026 № 58-ЗО", "publication_url": "https://publication.pravo.gov.ru/document/6900202611100014",
+         "publication_number": "6900202611100014", "published_on": "2026-11-10", "entry_into_force": "2026-11-10",
+         "affected_articles_in_this_package": [], "affected_articles_outside_package": ["32", "34", "36"],
+         "official_binary_archived": False, "verification_note": "Прямого изменения статей 98–100 не выявлено."},
+    ]
+
+    return {
+        "schema_version": 1, "act_id": "tver-code-20-zo-2003",
+        "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
+        "package": "articles-91-100", "as_of": "2026-12-14",
+        "status": "provisional_formalization_from_user_supplied_http_copy_with_amendment_reconciliation",
+        "scope": {
+            "requested_range": "91-100", "actual_article_labels": ["98", "99", "100"],
+            "labels_without_article_heading": ["91", "92", "93", "94", "95", "96", "97"],
+            "explicitly_excluded_range": "88-97",

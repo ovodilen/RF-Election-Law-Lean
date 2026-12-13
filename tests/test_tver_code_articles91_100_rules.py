@@ -69,10 +69,23 @@ class TverCodeArticles91To100Tests(unittest.TestCase):
         self.assertEqual(source["transport_security"], "unencrypted_http")
         self.assertEqual(source["coverage_effect"], "none; coverage remains locator_recorded")
 
-    def test_amendment_evidence_records_2025_and_2009_changes(self):
-        refs = self.data["official_amendment_references"]
-        self.assertTrue(any("01.07.2025 № 39-ЗО" in r["citation"] for r in refs))
-        self.assertTrue(any("28.05.2009 № 38-ЗО" in r["citation"] for r in refs))
+    def test_amendment_evidence_distinguishes_2009_2010_2015_and_2025_laws(self):
+        refs = {r["citation"]: r for r in self.data["official_amendment_references"]}
+        self.assertIn("article-100/paragraph-3", refs["Закон Тверской области от 28.05.2009 № 38-ЗО"]["affected_provisions"])
+        self.assertIn("article-98/article-status", refs["Закон Тверской области от 06.07.2010 № 53-ЗО"]["affected_provisions"])
+        self.assertIn("article-99/paragraph-1", refs["Закон Тверской области от 28.05.2015 № 39-ЗО"]["affected_provisions"])
+        self.assertEqual(refs["Закон Тверской области от 01.07.2025 № 39-ЗО"]["affected_articles_in_this_package"], [])
+        self.assertNotEqual(
+            refs["Закон Тверской области от 28.05.2015 № 39-ЗО"]["citation"],
+            refs["Закон Тверской области от 01.07.2025 № 39-ЗО"]["citation"],
+        )
+
+    def test_csv_has_union_of_fields_from_active_and_repealed_records(self):
+        csv_text = render(self.data)["results/tver-code-articles91-100-rules.csv"]
+        header = csv_text.splitlines()[0]
+        self.assertIn("norm_kind", header)
+        self.assertIn("who", header)
+        self.assertIn("status_evidence", header)
 
     def test_lean_and_exports_are_generated(self):
         lean = (ROOT / "RFElectionLaw/TverElectionCode/Articles91_100.lean").read_text(encoding="utf-8")

@@ -10,9 +10,8 @@ The source is a user-supplied MHTML export reported as downloaded over unencrypt
 This module preserves statutory structure and literal text. It does not claim an authenticated official capture or raise the act coverage stage.
 Each active structural provision has one typed Norm with a verbatim extracted quote. Repealed and excluded provisions remain visible without active Norms.
 Articles 55 and 59 are wholly repealed; their article-heading status is preserved without inventing numbered paragraphs.
-Combined subitem repeal ranges are represented as ranged status records; absent or unnumbered repeals are kept as historical references rather than synthesized active provisions.
 Lean proves inventory completeness and internal validity only; NormKind and actor annotations are provisional.
-Exact article labels are stored in ArticleCoverage.articleLabel. No missing statutory text is synthesized.
+Exact inserted article labels are stored in ArticleCoverage.articleLabel. No missing statutory text is synthesized.
 -/
 
 def tverArticle51Norm1 : Norm := {
@@ -111,6 +110,7 @@ def tverArticle51Coverage : ArticleCoverage := {
     { id := "article-51/paragraph-11", status := .active, rules := [tverArticle51Norm12] }
   ]
 }
+
 theorem tverArticle51Coverage_complete : tverArticle51Coverage.complete = true := by decide
 theorem tverArticle51Coverage_valid : tverArticle51Coverage.valid = true := by decide
 
@@ -257,6 +257,7 @@ def tverArticle52Coverage : ArticleCoverage := {
     { id := "article-52/paragraph-9", status := .active, rules := [tverArticle52Norm17] }
   ]
 }
+
 theorem tverArticle52Coverage_complete : tverArticle52Coverage.complete = true := by decide
 theorem tverArticle52Coverage_valid : tverArticle52Coverage.valid = true := by decide
 
@@ -453,6 +454,7 @@ def tverArticle53Coverage : ArticleCoverage := {
     { id := "article-53/paragraph-13", status := .active, rules := [tverArticle53Norm25] }
   ]
 }
+
 theorem tverArticle53Coverage_complete : tverArticle53Coverage.complete = true := by decide
 theorem tverArticle53Coverage_valid : tverArticle53Coverage.valid = true := by decide
 
@@ -997,6 +999,7 @@ def tverArticle54Coverage : ArticleCoverage := {
     { id := "article-54/paragraph-18", status := .active, rules := [tverArticle54Norm72] }
   ]
 }
+
 theorem tverArticle54Coverage_complete : tverArticle54Coverage.complete = true := by decide
 theorem tverArticle54Coverage_valid : tverArticle54Coverage.valid = true := by decide
 
@@ -1008,6 +1011,7 @@ def tverArticle55Coverage : ArticleCoverage := {
     { id := "article-55/article-status", status := .repealed, rules := [] }
   ]
 }
+
 theorem tverArticle55Coverage_complete : tverArticle55Coverage.complete = true := by decide
 theorem tverArticle55Coverage_valid : tverArticle55Coverage.valid = true := by decide
 
@@ -1188,6 +1192,7 @@ def tverArticle56Coverage : ArticleCoverage := {
     { id := "article-56/paragraph-16", status := .active, rules := [tverArticle56Norm23] }
   ]
 }
+
 theorem tverArticle56Coverage_complete : tverArticle56Coverage.complete = true := by decide
 theorem tverArticle56Coverage_valid : tverArticle56Coverage.valid = true := by decide
 
@@ -1318,6 +1323,7 @@ def tverArticle57Coverage : ArticleCoverage := {
     { id := "article-57/paragraph-6/block-1", status := .active, rules := [tverArticle57Norm15] }
   ]
 }
+
 theorem tverArticle57Coverage_complete : tverArticle57Coverage.complete = true := by decide
 theorem tverArticle57Coverage_valid : tverArticle57Coverage.valid = true := by decide
 
@@ -1466,6 +1472,7 @@ def tverArticle58Coverage : ArticleCoverage := {
     { id := "article-58/paragraph-11", status := .active, rules := [tverArticle58Norm19] }
   ]
 }
+
 theorem tverArticle58Coverage_complete : tverArticle58Coverage.complete = true := by decide
 theorem tverArticle58Coverage_valid : tverArticle58Coverage.valid = true := by decide
 
@@ -1477,6 +1484,7 @@ def tverArticle59Coverage : ArticleCoverage := {
     { id := "article-59/article-status", status := .repealed, rules := [] }
   ]
 }
+
 theorem tverArticle59Coverage_complete : tverArticle59Coverage.complete = true := by decide
 theorem tverArticle59Coverage_valid : tverArticle59Coverage.valid = true := by decide
 
@@ -1834,6 +1842,7 @@ def tverArticle60Coverage : ArticleCoverage := {
     { id := "article-60/paragraph-19", status := .excluded, rules := [] }
   ]
 }
+
 theorem tverArticle60Coverage_complete : tverArticle60Coverage.complete = true := by decide
 theorem tverArticle60Coverage_valid : tverArticle60Coverage.valid = true := by decide
 

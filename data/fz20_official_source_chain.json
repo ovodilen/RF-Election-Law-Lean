@@ -96,7 +96,7 @@
         "date": "2025-05-23",
         "number": "115-ФЗ",
         "title": "О внесении изменений в отдельные законодательные акты Российской Федерации",
-        "publication_status": "official_portal_publication_locator_recorded_pending_tls_capture",
+        "publication_status": "official_publication_tls_capture_failed",
         "publication_number": "0001202505230024",
         "official_publication_url": "https://publication.pravo.gov.ru/document/0001202505230024",
         "entry_into_force": "2025-05-23",
@@ -111,7 +111,8 @@
         "amendment_operations": 6,
         "cross_check_url": "https://aikodex.ru/laws/fz/2025/115-o-vnesenii-izmeneniy-v-otdelnye-zakonodatelnye-akty-rossiysk/",
         "cross_check_find_url": "https://www.consultant.ru/document/cons_doc_LAW_505824/",
-        "note": "Article 3 of 115-FZ expressly amends Federal Law No. 20-FZ. The publication number is 0001202505230024."
+        "note": "Article 3 of 115-FZ expressly amends Federal Law No. 20-FZ. The publication number is 0001202505230024.",
+        "last_capture_error": "URLError: <urlopen error timed out>"
       }
     ]
   },

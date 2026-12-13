@@ -55,6 +55,13 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
         self.assertEqual(amendment["affected_articles"], [2, 6, 14, 15, 18])
         self.assertEqual(amendment["amendment_operations"], 7)
 
+    def test_115_fz_is_a_separate_published_source_record(self):
+        amendment = self.data["amendment_115_fz"]
+        self.assertEqual(amendment["publication_number"], "0001202505230024")
+        self.assertEqual(amendment["amends_fz20_in_article"], 3)
+        self.assertEqual(amendment["affected_articles"], [2, 6, 14, 15, 18])
+        self.assertEqual(amendment["capture_status"], "pending_tls_capture")
+
     def test_current_consolidated_text_uses_official_integrated_bank_locator(self):
         source = self.data["official_current_text"]
         self.assertEqual(source["role"], "official_consolidated_current_text")

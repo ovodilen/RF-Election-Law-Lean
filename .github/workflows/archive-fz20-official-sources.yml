@@ -51,4 +51,6 @@ jobs:
             exit 0
           fi
           git commit -m "Archive official FZ 20-FZ sources over TLS"
-          git push origin HEAD
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"

@@ -285,6 +285,7 @@ def parse_source() -> dict:
         "counts":counts,
         "law_58_zo_amendment_checks":[{"provision_id":p,"article_label":a,"number":n,"required_phrase":phrase}
                                       for p,a,n,phrase in amendment_checks],
+        "official_amendment_references":official_amendment_references,
         "articles":articles,
     }
 

@@ -142,6 +142,7 @@ jobs:
             results/tver-code-articles81-90-boundary-headings.jsonl
             results/tver-code-articles81-90-summary.json
 
+
       - uses: actions/upload-artifact@v4
         with:
           name: tver-code-articles91-100-formalization
@@ -154,9 +155,6 @@ jobs:
             results/tver-code-articles91-100-amendment-evidence.jsonl
             results/tver-code-articles91-100-boundary-headings.jsonl
             results/tver-code-articles91-100-summary.json
-
-
-      
 
   inventory:
     name: Inventory validation
@@ -244,3 +242,203 @@ jobs:
       - run: git diff --exit-code -- RFElectionLaw/Article35.lean RFElectionLaw/Article35_1.lean RFElectionLaw/Article36.lean RFElectionLaw/Article37.lean results/article35-rules.jsonl results/article35_1-rules.jsonl results/article36-rules.jsonl results/article37-rules.jsonl results/article35-rules.csv results/article35_1-rules.csv results/article36-rules.csv results/article37-rules.csv results/article35-summary.json results/article35_1-summary.json results/article36-summary.json results/article37-summary.json results/articles35-37-summary.json
 
       - run: python tools/export_article38_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Article38.lean results/article38-rules.jsonl results/article38-rules.csv results/article38-summary.json
+
+      - run: python tools/export_articles39_41_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Article39.lean RFElectionLaw/Article40.lean RFElectionLaw/Article41.lean results/article39-rules.jsonl results/article40-rules.jsonl results/article41-rules.jsonl results/article39-rules.csv results/article40-rules.csv results/article41-rules.csv results/article39-summary.json results/article40-summary.json results/article41-summary.json results/articles39-41-summary.json
+
+      - run: python tools/export_articles42_51_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Article42.lean RFElectionLaw/Article43.lean RFElectionLaw/Article44.lean RFElectionLaw/Article45.lean RFElectionLaw/Article46.lean RFElectionLaw/Article47.lean RFElectionLaw/Article48.lean RFElectionLaw/Article49.lean RFElectionLaw/Article50.lean RFElectionLaw/Article51.lean results/article42-rules.jsonl results/article43-rules.jsonl results/article44-rules.jsonl results/article45-rules.jsonl results/article46-rules.jsonl results/article47-rules.jsonl results/article48-rules.jsonl results/article49-rules.jsonl results/article50-rules.jsonl results/article51-rules.jsonl results/article42-rules.csv results/article43-rules.csv results/article44-rules.csv results/article45-rules.csv results/article46-rules.csv results/article47-rules.csv results/article48-rules.csv results/article49-rules.csv results/article50-rules.csv results/article51-rules.csv results/article42-summary.json results/article43-summary.json results/article44-summary.json results/article45-summary.json results/article46-summary.json results/article47-summary.json results/article48-summary.json results/article49-summary.json results/article50-summary.json results/article51-summary.json results/articles42-51-summary.json
+
+      - run: python tools/export_articles52_61_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Article52.lean RFElectionLaw/Article53.lean RFElectionLaw/Article54.lean RFElectionLaw/Article55.lean RFElectionLaw/Article56.lean RFElectionLaw/Article57.lean RFElectionLaw/Article58.lean RFElectionLaw/Article59.lean RFElectionLaw/Article60.lean RFElectionLaw/Article61.lean results/article52-rules.jsonl results/article53-rules.jsonl results/article54-rules.jsonl results/article55-rules.jsonl results/article56-rules.jsonl results/article57-rules.jsonl results/article58-rules.jsonl results/article59-rules.jsonl results/article60-rules.jsonl results/article61-rules.jsonl results/article52-rules.csv results/article53-rules.csv results/article54-rules.csv results/article55-rules.csv results/article56-rules.csv results/article57-rules.csv results/article58-rules.csv results/article59-rules.csv results/article60-rules.csv results/article61-rules.csv results/article52-summary.json results/article53-summary.json results/article54-summary.json results/article55-summary.json results/article56-summary.json results/article57-summary.json results/article58-summary.json results/article59-summary.json results/article60-summary.json results/article61-summary.json results/articles52-61-summary.json
+
+      - run: python tools/export_articles62_71_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Article62.lean results/article62-rules.jsonl results/article62-rules.csv results/article62-summary.json RFElectionLaw/Article63.lean results/article63-rules.jsonl results/article63-rules.csv results/article63-summary.json RFElectionLaw/Article63_1.lean results/article63_1-rules.jsonl results/article63_1-rules.csv results/article63_1-summary.json RFElectionLaw/Article64.lean results/article64-rules.jsonl results/article64-rules.csv results/article64-summary.json RFElectionLaw/Article64_1.lean results/article64_1-rules.jsonl results/article64_1-rules.csv results/article64_1-summary.json RFElectionLaw/Article65.lean results/article65-rules.jsonl results/article65-rules.csv results/article65-summary.json RFElectionLaw/Article66.lean results/article66-rules.jsonl results/article66-rules.csv results/article66-summary.json RFElectionLaw/Article67.lean results/article67-rules.jsonl results/article67-rules.csv results/article67-summary.json RFElectionLaw/Article68.lean results/article68-rules.jsonl results/article68-rules.csv results/article68-summary.json RFElectionLaw/Article69.lean results/article69-rules.jsonl results/article69-rules.csv results/article69-summary.json RFElectionLaw/Article70.lean results/article70-rules.jsonl results/article70-rules.csv results/article70-summary.json RFElectionLaw/Article71.lean results/article71-rules.jsonl results/article71-rules.csv results/article71-summary.json results/articles62-71-summary.json
+
+      - run: python tools/export_articles72_80_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Article72.lean results/article72-rules.jsonl results/article72-rules.csv results/article72-summary.json RFElectionLaw/Article73.lean results/article73-rules.jsonl results/article73-rules.csv results/article73-summary.json RFElectionLaw/Article74.lean results/article74-rules.jsonl results/article74-rules.csv results/article74-summary.json RFElectionLaw/Article75.lean results/article75-rules.jsonl results/article75-rules.csv results/article75-summary.json RFElectionLaw/Article76.lean results/article76-rules.jsonl results/article76-rules.csv results/article76-summary.json RFElectionLaw/Article77.lean results/article77-rules.jsonl results/article77-rules.csv results/article77-summary.json RFElectionLaw/Article78.lean results/article78-rules.jsonl results/article78-rules.csv results/article78-summary.json RFElectionLaw/Article79.lean results/article79-rules.jsonl results/article79-rules.csv results/article79-summary.json RFElectionLaw/Article80.lean results/article80-rules.jsonl results/article80-rules.csv results/article80-summary.json results/articles72-80-summary.json
+
+      - run: python tools/export_articles81_85_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Article81.lean RFElectionLaw/Article81_1.lean RFElectionLaw/Article82.lean RFElectionLaw/Article83.lean RFElectionLaw/Article84.lean RFElectionLaw/Article85.lean results/article81-rules.jsonl results/article81_1-rules.jsonl results/article82-rules.jsonl results/article83-rules.jsonl results/article84-rules.jsonl results/article85-rules.jsonl results/article81-rules.csv results/article81_1-rules.csv results/article82-rules.csv results/article83-rules.csv results/article84-rules.csv results/article85-rules.csv results/article81-summary.json results/article81_1-summary.json results/article82-summary.json results/article83-summary.json results/article84-summary.json results/article85-summary.json results/articles81-85-summary.json
+
+      - run: python tools/export_duma_articles1_10_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article1.lean RFElectionLaw/Duma/Article2.lean RFElectionLaw/Duma/Article3.lean RFElectionLaw/Duma/Article4.lean RFElectionLaw/Duma/Article5.lean RFElectionLaw/Duma/Article6.lean RFElectionLaw/Duma/Article7.lean RFElectionLaw/Duma/Article8.lean RFElectionLaw/Duma/Article9.lean RFElectionLaw/Duma/Article10.lean results/duma-article1-rules.jsonl results/duma-article2-rules.jsonl results/duma-article3-rules.jsonl results/duma-article4-rules.jsonl results/duma-article5-rules.jsonl results/duma-article6-rules.jsonl results/duma-article7-rules.jsonl results/duma-article8-rules.jsonl results/duma-article9-rules.jsonl results/duma-article10-rules.jsonl results/duma-article1-rules.csv results/duma-article2-rules.csv results/duma-article3-rules.csv results/duma-article4-rules.csv results/duma-article5-rules.csv results/duma-article6-rules.csv results/duma-article7-rules.csv results/duma-article8-rules.csv results/duma-article9-rules.csv results/duma-article10-rules.csv results/duma-article1-summary.json results/duma-article2-summary.json results/duma-article3-summary.json results/duma-article4-summary.json results/duma-article5-summary.json results/duma-article6-summary.json results/duma-article7-summary.json results/duma-article8-summary.json results/duma-article9-summary.json results/duma-article10-summary.json results/duma-articles1-10-summary.json
+      - run: python tools/export_duma_articles11_20_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article11.lean results/duma-article11-rules.jsonl results/duma-article11-rules.csv results/duma-article11-summary.json RFElectionLaw/Duma/Article12.lean results/duma-article12-rules.jsonl results/duma-article12-rules.csv results/duma-article12-summary.json RFElectionLaw/Duma/Article13.lean results/duma-article13-rules.jsonl results/duma-article13-rules.csv results/duma-article13-summary.json RFElectionLaw/Duma/Article14.lean results/duma-article14-rules.jsonl results/duma-article14-rules.csv results/duma-article14-summary.json RFElectionLaw/Duma/Article15.lean results/duma-article15-rules.jsonl results/duma-article15-rules.csv results/duma-article15-summary.json RFElectionLaw/Duma/Article16.lean results/duma-article16-rules.jsonl results/duma-article16-rules.csv results/duma-article16-summary.json RFElectionLaw/Duma/Article17.lean results/duma-article17-rules.jsonl results/duma-article17-rules.csv results/duma-article17-summary.json RFElectionLaw/Duma/Article18.lean results/duma-article18-rules.jsonl results/duma-article18-rules.csv results/duma-article18-summary.json RFElectionLaw/Duma/Article19.lean results/duma-article19-rules.jsonl results/duma-article19-rules.csv results/duma-article19-summary.json RFElectionLaw/Duma/Article20.lean results/duma-article20-rules.jsonl results/duma-article20-rules.csv results/duma-article20-summary.json results/duma-articles11-20-summary.json
+      - run: python tools/export_duma_articles21_30_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article21.lean results/duma-article21-rules.jsonl results/duma-article21-rules.csv results/duma-article21-summary.json RFElectionLaw/Duma/Article22.lean results/duma-article22-rules.jsonl results/duma-article22-rules.csv results/duma-article22-summary.json RFElectionLaw/Duma/Article23.lean results/duma-article23-rules.jsonl results/duma-article23-rules.csv results/duma-article23-summary.json RFElectionLaw/Duma/Article24.lean results/duma-article24-rules.jsonl results/duma-article24-rules.csv results/duma-article24-summary.json RFElectionLaw/Duma/Article25.lean results/duma-article25-rules.jsonl results/duma-article25-rules.csv results/duma-article25-summary.json RFElectionLaw/Duma/Article26.lean results/duma-article26-rules.jsonl results/duma-article26-rules.csv results/duma-article26-summary.json RFElectionLaw/Duma/Article27.lean results/duma-article27-rules.jsonl results/duma-article27-rules.csv results/duma-article27-summary.json RFElectionLaw/Duma/Article28.lean results/duma-article28-rules.jsonl results/duma-article28-rules.csv results/duma-article28-summary.json RFElectionLaw/Duma/Article29.lean results/duma-article29-rules.jsonl results/duma-article29-rules.csv results/duma-article29-summary.json RFElectionLaw/Duma/Article30.lean results/duma-article30-rules.jsonl results/duma-article30-rules.csv results/duma-article30-summary.json results/duma-articles21-30-summary.json
+
+      - run: python tools/export_duma_articles31_40_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article31.lean results/duma-article31-rules.jsonl results/duma-article31-rules.csv results/duma-article31-summary.json RFElectionLaw/Duma/Article32.lean results/duma-article32-rules.jsonl results/duma-article32-rules.csv results/duma-article32-summary.json RFElectionLaw/Duma/Article33.lean results/duma-article33-rules.jsonl results/duma-article33-rules.csv results/duma-article33-summary.json RFElectionLaw/Duma/Article34.lean results/duma-article34-rules.jsonl results/duma-article34-rules.csv results/duma-article34-summary.json RFElectionLaw/Duma/Article35.lean results/duma-article35-rules.jsonl results/duma-article35-rules.csv results/duma-article35-summary.json RFElectionLaw/Duma/Article36.lean results/duma-article36-rules.jsonl results/duma-article36-rules.csv results/duma-article36-summary.json RFElectionLaw/Duma/Article37.lean results/duma-article37-rules.jsonl results/duma-article37-rules.csv results/duma-article37-summary.json RFElectionLaw/Duma/Article38.lean results/duma-article38-rules.jsonl results/duma-article38-rules.csv results/duma-article38-summary.json RFElectionLaw/Duma/Article39.lean results/duma-article39-rules.jsonl results/duma-article39-rules.csv results/duma-article39-summary.json RFElectionLaw/Duma/Article40.lean results/duma-article40-rules.jsonl results/duma-article40-rules.csv results/duma-article40-summary.json results/duma-articles31-40-summary.json
+      - run: python tools/export_duma_articles41_50_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article41.lean results/duma-article41-rules.jsonl results/duma-article41-rules.csv results/duma-article41-summary.json RFElectionLaw/Duma/Article42.lean results/duma-article42-rules.jsonl results/duma-article42-rules.csv results/duma-article42-summary.json RFElectionLaw/Duma/Article43.lean results/duma-article43-rules.jsonl results/duma-article43-rules.csv results/duma-article43-summary.json RFElectionLaw/Duma/Article44.lean results/duma-article44-rules.jsonl results/duma-article44-rules.csv results/duma-article44-summary.json RFElectionLaw/Duma/Article45.lean results/duma-article45-rules.jsonl results/duma-article45-rules.csv results/duma-article45-summary.json RFElectionLaw/Duma/Article46.lean results/duma-article46-rules.jsonl results/duma-article46-rules.csv results/duma-article46-summary.json RFElectionLaw/Duma/Article47.lean results/duma-article47-rules.jsonl results/duma-article47-rules.csv results/duma-article47-summary.json RFElectionLaw/Duma/Article48.lean results/duma-article48-rules.jsonl results/duma-article48-rules.csv results/duma-article48-summary.json RFElectionLaw/Duma/Article49.lean results/duma-article49-rules.jsonl results/duma-article49-rules.csv results/duma-article49-summary.json RFElectionLaw/Duma/Article50.lean results/duma-article50-rules.jsonl results/duma-article50-rules.csv results/duma-article50-summary.json results/duma-articles41-50-summary.json
+
+      - run: python tools/export_duma_articles51_60_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article51.lean results/duma-article51-rules.jsonl results/duma-article51-rules.csv results/duma-article51-summary.json RFElectionLaw/Duma/Article52.lean results/duma-article52-rules.jsonl results/duma-article52-rules.csv results/duma-article52-summary.json RFElectionLaw/Duma/Article53.lean results/duma-article53-rules.jsonl results/duma-article53-rules.csv results/duma-article53-summary.json RFElectionLaw/Duma/Article54.lean results/duma-article54-rules.jsonl results/duma-article54-rules.csv results/duma-article54-summary.json RFElectionLaw/Duma/Article55.lean results/duma-article55-rules.jsonl results/duma-article55-rules.csv results/duma-article55-summary.json RFElectionLaw/Duma/Article56.lean results/duma-article56-rules.jsonl results/duma-article56-rules.csv results/duma-article56-summary.json RFElectionLaw/Duma/Article57.lean results/duma-article57-rules.jsonl results/duma-article57-rules.csv results/duma-article57-summary.json RFElectionLaw/Duma/Article58.lean results/duma-article58-rules.jsonl results/duma-article58-rules.csv results/duma-article58-summary.json RFElectionLaw/Duma/Article59.lean results/duma-article59-rules.jsonl results/duma-article59-rules.csv results/duma-article59-summary.json RFElectionLaw/Duma/Article60.lean results/duma-article60-rules.jsonl results/duma-article60-rules.csv results/duma-article60-summary.json results/duma-articles51-60-summary.json
+
+      - run: python tools/export_duma_articles61_70_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article61.lean results/duma-article61-rules.jsonl results/duma-article61-rules.csv results/duma-article61-summary.json RFElectionLaw/Duma/Article62.lean results/duma-article62-rules.jsonl results/duma-article62-rules.csv results/duma-article62-summary.json RFElectionLaw/Duma/Article63.lean results/duma-article63-rules.jsonl results/duma-article63-rules.csv results/duma-article63-summary.json RFElectionLaw/Duma/Article64.lean results/duma-article64-rules.jsonl results/duma-article64-rules.csv results/duma-article64-summary.json RFElectionLaw/Duma/Article65.lean results/duma-article65-rules.jsonl results/duma-article65-rules.csv results/duma-article65-summary.json RFElectionLaw/Duma/Article66.lean results/duma-article66-rules.jsonl results/duma-article66-rules.csv results/duma-article66-summary.json RFElectionLaw/Duma/Article67.lean results/duma-article67-rules.jsonl results/duma-article67-rules.csv results/duma-article67-summary.json RFElectionLaw/Duma/Article68.lean results/duma-article68-rules.jsonl results/duma-article68-rules.csv results/duma-article68-summary.json RFElectionLaw/Duma/Article69.lean results/duma-article69-rules.jsonl results/duma-article69-rules.csv results/duma-article69-summary.json RFElectionLaw/Duma/Article70.lean results/duma-article70-rules.jsonl results/duma-article70-rules.csv results/duma-article70-summary.json results/duma-articles61-70-summary.json
+
+      - run: python tools/export_duma_articles71_80_rules.py
+      - run: python tools/export_duma_articles81_90_rules.py
+      - run: python tools/export_duma_articles91_100_rules.py
+      - run: python -m unittest tests.test_duma_articles91_100_rules -v
+      - run: python tools/export_duma_articles101_104_rules.py
+      - run: python -m unittest tests.test_duma_articles101_104_rules -v
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article101.lean RFElectionLaw/Duma/Article102.lean RFElectionLaw/Duma/Article103.lean RFElectionLaw/Duma/Article104.lean results/duma-articles101-104-rules.jsonl results/duma-articles101-104-rules.csv results/duma-articles101-104-summary.json
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article91.lean RFElectionLaw/Duma/Article92.lean RFElectionLaw/Duma/Article93.lean RFElectionLaw/Duma/Article94.lean RFElectionLaw/Duma/Article95.lean RFElectionLaw/Duma/Article96.lean RFElectionLaw/Duma/Article97.lean RFElectionLaw/Duma/Article98.lean RFElectionLaw/Duma/Article99.lean RFElectionLaw/Duma/Article100.lean results/duma-articles91-100-rules.jsonl results/duma-articles91-100-rules.csv results/duma-articles91-100-summary.json
+      - run: python -m unittest tests.test_duma_articles81_90_rules -v
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article81.lean RFElectionLaw/Duma/Article82.lean RFElectionLaw/Duma/Article83.lean RFElectionLaw/Duma/Article84.lean RFElectionLaw/Duma/Article85.lean RFElectionLaw/Duma/Article86.lean RFElectionLaw/Duma/Article87.lean RFElectionLaw/Duma/Article88.lean RFElectionLaw/Duma/Article89.lean RFElectionLaw/Duma/Article90.lean results/duma-articles81-90-rules.jsonl results/duma-articles81-90-rules.csv results/duma-articles81-90-summary.json
+      - run: git diff --exit-code -- RFElectionLaw/Duma/Article71.lean RFElectionLaw/Duma/Article72.lean RFElectionLaw/Duma/Article73.lean RFElectionLaw/Duma/Article74.lean RFElectionLaw/Duma/Article75.lean RFElectionLaw/Duma/Article76.lean RFElectionLaw/Duma/Article77.lean RFElectionLaw/Duma/Article78.lean RFElectionLaw/Duma/Article79.lean RFElectionLaw/Duma/Article80.lean RFElectionLaw/Duma/Article80_1.lean results/duma-articles71-80_1-rules.jsonl results/duma-articles71-80_1-rules.csv results/duma-articles71-80_1-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles1_10_rules -v
+      - run: python tools/export_fkz5_articles1_10_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/FKZ5Referendum/Articles1_10.lean results/fkz5-articles1-10-rules.jsonl results/fkz5-articles1-10-rules.csv results/fkz5-articles1-10-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles11_20_rules -v
+      - run: python tools/export_fkz5_articles11_20_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles11-20-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles11_20.lean
+            results/fkz5-articles11-20-rules.jsonl
+            results/fkz5-articles11-20-rules.csv
+            results/fkz5-articles11-20-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles21_30_rules -v
+      - run: python tools/export_fkz5_articles21_30_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles21-30-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles21_30.lean
+            results/fkz5-articles21-30-rules.jsonl
+            results/fkz5-articles21-30-rules.csv
+            results/fkz5-articles21-30-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles31_40_rules -v
+      - run: python tools/export_fkz5_articles31_40_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles31-40-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles31_40.lean
+            results/fkz5-articles31-40-rules.jsonl
+            results/fkz5-articles31-40-rules.csv
+            results/fkz5-articles31-40-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles41_50_rules -v
+      - run: python tools/export_fkz5_articles41_50_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles41-50-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles41_50.lean
+            results/fkz5-articles41-50-rules.jsonl
+            results/fkz5-articles41-50-rules.csv
+            results/fkz5-articles41-50-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles51_60_rules -v
+      - run: python tools/export_fkz5_articles51_60_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles51-60-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles51_60.lean
+            results/fkz5-articles51-60-rules.jsonl
+            results/fkz5-articles51-60-rules.csv
+            results/fkz5-articles51-60-summary.json
+      - run: python -m unittest tests.test_fkz5_articles61_70_rules -v
+      - run: python tools/export_fkz5_articles61_70_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles61-70-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles61_70.lean
+            results/fkz5-articles61-70-rules.jsonl
+            results/fkz5-articles61-70-rules.csv
+            results/fkz5-articles61-70-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles71_80_rules -v
+      - run: python tools/export_fkz5_articles71_80_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles71-80-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles71_80.lean
+            results/fkz5-articles71-80-rules.jsonl
+            results/fkz5-articles71-80-rules.csv
+            results/fkz5-articles71-80-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles81_90_rules -v
+      - run: python tools/export_fkz5_articles81_90_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles81-90-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles81_90.lean
+            results/fkz5-articles81-90-rules.jsonl
+            results/fkz5-articles81-90-rules.csv
+            results/fkz5-articles81-90-summary.json
+
+      - run: python -m unittest tests.test_fkz5_articles91_93_rules -v
+      - run: python tools/export_fkz5_articles91_93_rules.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fkz5-articles91-93-formalization
+          path: |
+            RFElectionLaw/FKZ5Referendum/Articles91_93.lean
+            results/fkz5-articles91-93-rules.jsonl
+            results/fkz5-articles91-93-rules.csv
+            results/fkz5-articles91-93-summary.json
+
+      - run: python -m unittest tests.test_fz20_gas_vybory_articles1_10_rules -v
+      - run: python tools/export_fz20_gas_vybory_articles1_10_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/FZ20GASVybory/Articles1_10.lean results/fz20-gas-vybory-articles1-10-rules.jsonl results/fz20-gas-vybory-articles1-10-rules.csv results/fz20-gas-vybory-articles1-10-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fz20-gas-vybory-articles1-10-formalization
+          path: |
+            RFElectionLaw/FZ20GASVybory/Articles1_10.lean
+            results/fz20-gas-vybory-articles1-10-rules.jsonl
+            results/fz20-gas-vybory-articles1-10-rules.csv
+            results/fz20-gas-vybory-articles1-10-summary.json
+
+      - run: python -m unittest tests.test_fz20_gas_vybory_articles11_20_rules -v
+      - run: python tools/export_fz20_gas_vybory_articles11_20_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/FZ20GASVybory/Articles11_20.lean results/fz20-gas-vybory-articles11-20-rules.jsonl results/fz20-gas-vybory-articles11-20-rules.csv results/fz20-gas-vybory-articles11-20-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fz20-gas-vybory-articles11-20-formalization
+          path: |
+            RFElectionLaw/FZ20GASVybory/Articles11_20.lean
+            results/fz20-gas-vybory-articles11-20-rules.jsonl
+            results/fz20-gas-vybory-articles11-20-rules.csv
+            results/fz20-gas-vybory-articles11-20-summary.json
+
+      - run: python -m unittest tests.test_fz20_gas_vybory_articles21_25_rules -v
+      - run: python tools/export_fz20_gas_vybory_articles21_25_rules.py
+      - run: git diff --exit-code -- RFElectionLaw/FZ20GASVybory/Articles21_25.lean results/fz20-gas-vybory-articles21-25-rules.jsonl results/fz20-gas-vybory-articles21-25-rules.csv results/fz20-gas-vybory-articles21-25-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fz20-gas-vybory-articles21-25-formalization
+          path: |
+            RFElectionLaw/FZ20GASVybory/Articles21_25.lean
+            results/fz20-gas-vybory-articles21-25-rules.jsonl
+            results/fz20-gas-vybory-articles21-25-rules.csv
+            results/fz20-gas-vybory-articles21-25-summary.json
+
+      - run: python -m unittest tests.test_fz20_gas_vybory_act_integration -v
+      - run: python tools/validate_fz20_gas_vybory_act.py --check
+      - run: git diff --exit-code -- RFElectionLaw.lean RFElectionLaw/FZ20GASVybory/ActCoverage.lean RFElectionLaw/FZ20GASVybory.lean results/fz20-gas-vybory-act-rules.jsonl results/fz20-gas-vybory-act-rules.csv results/fz20-gas-vybory-act-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fz20-gas-vybory-complete-act-inventory
+          path: |
+            RFElectionLaw/FZ20GASVybory/ActCoverage.lean
+            RFElectionLaw/FZ20GASVybory.lean
+            results/fz20-gas-vybory-act-rules.jsonl
+            results/fz20-gas-vybory-act-rules.csv
+            results/fz20-gas-vybory-act-summary.json

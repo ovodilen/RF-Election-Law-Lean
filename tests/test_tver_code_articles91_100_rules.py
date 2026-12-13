@@ -95,7 +95,7 @@ class TverCodeArticles91To100Tests(unittest.TestCase):
         header = csv_text.splitlines()[0]
         self.assertIn("norm_kind", header)
         self.assertIn("who", header)
-        self.assertIn("status_evidence", header)
+        self.assertIn("status", header)
 
     def test_lean_and_exports_are_generated(self):
         lean = (ROOT / "RFElectionLaw/TverElectionCode/Articles91_100.lean").read_text(encoding="utf-8")

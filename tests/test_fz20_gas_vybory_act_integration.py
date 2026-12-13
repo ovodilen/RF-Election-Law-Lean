@@ -123,9 +123,9 @@ class FZ20GASVyboryActIntegrationTests(unittest.TestCase):
 
     def test_act_summary_does_not_promote_official_coverage(self):
         summary = json.loads(self.outputs["results/fz20-gas-vybory-act-summary.json"])
-        self.assertEqual(summary["structural_provision_count"], 166)
-        self.assertEqual(summary["active_provision_count"], 164)
-        self.assertEqual(summary["repealed_provision_count"], 2)
+        self.assertEqual(summary["structural_provisions"], 166)
+        self.assertEqual(summary["active_provisions"], 164)
+        self.assertEqual(summary["repealed_provisions"], 2)
         self.assertEqual(summary["coverage"]["stage"], "locator_recorded")
         self.assertIsNone(summary["coverage"]["official_text_artifact"])
         self.assertIsNone(summary["coverage"]["lean_module"])

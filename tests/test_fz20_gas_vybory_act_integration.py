@@ -84,9 +84,7 @@ class FZ20GASVyboryActIntegrationTests(unittest.TestCase):
     def test_combined_exports_are_byte_reproducible(self):
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)
-            for package, (_, _, lean_path) in zip(
-                self.data["packages"], act.PACKAGES, strict=True
-            ):
+            for _, (_, _, lean_path) in zip(self.data["packages"], act.PACKAGES, strict=True):
                 module, _, _ = next(item for item in act.PACKAGES if item[2] == lean_path)
                 metadata = json.loads((ROOT / module.META).read_text(encoding="utf-8"))
                 for relative in (
@@ -98,6 +96,10 @@ class FZ20GASVyboryActIntegrationTests(unittest.TestCase):
                     target = temp / relative
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes((ROOT / relative).read_bytes())
+            for relative in ("RFElectionLaw.lean", act.ACT_MODULE, act.FACADE_MODULE):
+                target = temp / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / relative).read_bytes())
             first = act.render_outputs(temp)
             second = act.render_outputs(temp)
             self.assertEqual(first, second)

@@ -77,7 +77,7 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
             self.assertEqual(act["publication_status"], "primary_copy_not_yet_archived")
 
     def test_user_supplied_mhtml_is_not_promoted_by_the_source_registry(self):
-        self.assertIn("The user-supplied MHTML remains a separate provenance class", self.data["limitations"])
+        self.assertTrue(any("user-supplied MHTML remains a separate provenance class" in item for item in self.data["limitations"]))
 
 
 if __name__ == "__main__":

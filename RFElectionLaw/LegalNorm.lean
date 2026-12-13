@@ -30,6 +30,7 @@ structure Provision where
 
 structure ArticleCoverage where
   articleNumber : Nat
+  articleLabel : String := ""
   expectedProvisionIds : List String
   provisions : List Provision
   deriving Repr

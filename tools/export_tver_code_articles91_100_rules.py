@@ -293,3 +293,70 @@ def parse_source() -> dict:
         "articles": articles,
     }
 
+        "Provisional structural formalization of the actual Article 91–100 headings in the supplied Tver Election Code MHTML.",
+        f"Source bytes: {data['source']['source_byte_length']}; SHA-256: {SOURCE_SHA}.",
+        "The user-supplied MHTML was reported as retrieved over unencrypted HTTP; it is not an authenticated official TLS capture.",
+        "Only Articles 98, 99 and 100 have headings in this range. Article 98 is repealed; Articles 91–97 are expressly excluded.",
+        "Article 99(1) matches the 2025 amendment; Article 100(3) retains the MHTML quote and stores the six-month wording confirmed by the 2009 amendment.",
+        "Lean validates inventory completeness and internal references only; it does not prove statutory interpretation or currency.",
+        "-/", "",
+    ]
+    all_norms = []
+    for article in data["articles"]:
+        names = []
+        for index, provision in enumerate(article["provisions"]):
+            if provision["status"] != "active":
+                names.append(None)
+                continue
+            name = norm_name(article["article_label"], index)
+            names.append(name)
+            all_norms.append(name)
+            lines += [
+                f"def {name}Text : String := {lean_string(provision['text'])}",
+                f"def {name}Quote : String := {lean_string(provision['quote']}",
+                f"def {name} : Norm := {{", f"  kind := .{provision['norm_kind']},",
+                f"  who := {lean_string(provision['who'])},", f"  what := {name}Text,",
+                f"  quote := {name}Quote", "}", "",
+            ]
+        coverage = coverage_name(article["article_label"])
+        lines += [
+            f"def {coverage} : ArticleCoverage := {{",
+            f"  articleNumber := {article['article_number']},",
+            f"  articleLabel := {lean_string(article['article_label'])},",
+            "  expectedProvisionIds := [" + ", ".join(lean_string(p["provision_id"]) for p in article["provisions"]) + "],",
+            "  provisions := [",
+        ]
+        for index, provision in enumerate(article["provisions"]):
+            rules = f"[{names[index]}]" if names[index] else "[]"
+            comma = "," if index + 1 < len(article["provisions"]) else ""
+            lines.append(f"    {{ id := {lean_string(provision['provision_id'])}, status := .{provision['status']}, rules := {rules} }}{comma}")
+        lines += [
+            "  ]", "}", "",
+            f"theorem {coverage}_complete : {coverage}.complete = true := by decide",            f"theorem {coverage}_valid : {coverage}.valid = true := by decide", "",
+        ]
+
+    lines += [
+        "structure TverCodeAmendmentReconciliation91_100 where",
+        "  articleLabel : String", "  provisionId : String", "  citation : String",
+        "  sourceText : String", "  currentText : String", "  deriving Repr", "",
+        "def tverCodeArticles91_100AmendmentReconciliations : List TverCodeAmendmentReconciliation91_100 :=", "  [",
+    ]
+    reconcilations = [
+        ("100", "article-100/paragraph-3", "Закон Тверской области от 28.05.2009 № 38-ЗО",
+         next(p for p in data["articles"][2]["provisions"] if p["provision_id"] == "article-100/paragraph-3"),)
+    ]
+    for index, (label, provision_id, citation, provision) in enumerate(reconciliations):
+        comma = "," if index + 1 < len(reconciliations) else ""
+        lines.append(
+            "    { articleLabel := " + lean_string(label)
+            + ", provisionId := " + lean_string(provision_id)
+            + ", citation := " + lean_string(citation)
+            + ", sourceText := " + lean_string(provision["quote"])
+            + ", currentText := " + lean_string(provision["text"]) + " }" + comma
+        )
+    lines += [
+        "  ]", "",
+        "def tverCodeArticles91_100Coverage : List ArticleCoverage := [tverArticle98Coverage, tverArticle99Coverage, tverArticle100Coverage]", "",
+        "def tverCodeArticles91_100Norms : List Norm := [" + ", ".join(all_norms) + "]", "",
+        f"theorem tverCodeArticles91_100_article_count : tverCodeArticles91_100Coverage.length = {counts['article_count']} := by decide",
+        "theorem tverCodeArticles91_100_provision_count :",

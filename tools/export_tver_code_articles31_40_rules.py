@@ -10,6 +10,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from parse_official_export import BlockTextParser
 
+
+class SpacedBlockTextParser(BlockTextParser):
+    """Match the conservative tag-to-space extraction used for this package."""
+
+    def handle_starttag(self, tag, attrs):
+        if self.current is not None and tag not in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "br"}:
+            self.current["parts"].append(" ")
+        super().handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if self.current is not None and tag not in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "br"}:
+            self.current["parts"].append(" ")
+        super().handle_endtag(tag)
+
 SOURCE_PATH = ROOT / "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht"
 MANIFEST_PATH = ROOT / "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json"
 ACT_ID = "tver-code-20-zo-2003"
@@ -72,7 +86,7 @@ def parse_source() -> dict:
     html_digest = hashlib.sha256(html_bytes).hexdigest()
     if html_digest != manifest["html_payload_sha256"]: raise ValueError("HTML payload SHA-256 mismatch")
 
-    parser = BlockTextParser()
+    parser = SpacedBlockTextParser()
     parser.feed(html)
     parser.close()
     blocks = [b["text"] for b in parser.blocks]

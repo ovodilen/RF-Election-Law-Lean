@@ -72,6 +72,7 @@ jobs:
             results/tver-code-articles31-40-editorial-notes.jsonl
             results/tver-code-articles31-40-status-references.jsonl
             results/tver-code-articles31-40-summary.json
+            data/tver_code_articles31_40_metadata.json
 
   inventory:
     name: Inventory validation

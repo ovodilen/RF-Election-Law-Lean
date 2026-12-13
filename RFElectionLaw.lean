@@ -114,8 +114,4 @@ import RFElectionLaw.FKZ5Referendum.Articles61_70
 import RFElectionLaw.FKZ5Referendum.Articles71_80
 import RFElectionLaw.FKZ5Referendum.Articles81_90
 import RFElectionLaw.FKZ5Referendum.Articles91_93
-
-import RFElectionLaw.FZ20GASVybory.Articles1_10
-
-import RFElectionLaw.FZ20GASVybory.Articles11_20
-import RFElectionLaw.FZ20GASVybory.Articles21_25
+import RFElectionLaw.FZ20GASVybory

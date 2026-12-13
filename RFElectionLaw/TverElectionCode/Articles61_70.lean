@@ -206,6 +206,7 @@ def tverArticle61Coverage : ArticleCoverage := {
     { id := "article-61/paragraph-16", status := .active, rules := [tverArticle61Norm23] }
   ]
 }
+
 theorem tverArticle61Coverage_complete : tverArticle61Coverage.complete = true := by decide
 theorem tverArticle61Coverage_valid : tverArticle61Coverage.valid = true := by decide
 
@@ -346,6 +347,7 @@ def tverArticle61_1Coverage : ArticleCoverage := {
     { id := "article-61-1/paragraph-16", status := .repealed, rules := [] }
   ]
 }
+
 theorem tverArticle61_1Coverage_complete : tverArticle61_1Coverage.complete = true := by decide
 theorem tverArticle61_1Coverage_valid : tverArticle61_1Coverage.valid = true := by decide
 
@@ -357,6 +359,7 @@ def tverArticle61_2Coverage : ArticleCoverage := {
     { id := "article-61-2/article-status", status := .repealed, rules := [] }
   ]
 }
+
 theorem tverArticle61_2Coverage_complete : tverArticle61_2Coverage.complete = true := by decide
 theorem tverArticle61_2Coverage_valid : tverArticle61_2Coverage.valid = true := by decide
 
@@ -599,6 +602,7 @@ def tverArticle62Coverage : ArticleCoverage := {
     { id := "article-62/paragraph-19", status := .active, rules := [tverArticle62Norm29] }
   ]
 }
+
 theorem tverArticle62Coverage_complete : tverArticle62Coverage.complete = true := by decide
 theorem tverArticle62Coverage_valid : tverArticle62Coverage.valid = true := by decide
 
@@ -873,6 +877,7 @@ def tverArticle63Coverage : ArticleCoverage := {
     { id := "article-63/paragraph-5/block-3", status := .active, rules := [tverArticle63Norm33] }
   ]
 }
+
 theorem tverArticle63Coverage_complete : tverArticle63Coverage.complete = true := by decide
 theorem tverArticle63Coverage_valid : tverArticle63Coverage.valid = true := by decide
 
@@ -1330,6 +1335,7 @@ def tverArticle64Coverage : ArticleCoverage := {
     { id := "article-64/paragraph-32", status := .active, rules := [tverArticle64Norm62] }
   ]
 }
+
 theorem tverArticle64Coverage_complete : tverArticle64Coverage.complete = true := by decide
 theorem tverArticle64Coverage_valid : tverArticle64Coverage.valid = true := by decide
 
@@ -1468,6 +1474,7 @@ def tverArticle65Coverage : ArticleCoverage := {
     { id := "article-65/paragraph-9", status := .active, rules := [tverArticle65Norm16] }
   ]
 }
+
 theorem tverArticle65Coverage_complete : tverArticle65Coverage.complete = true := by decide
 theorem tverArticle65Coverage_valid : tverArticle65Coverage.valid = true := by decide
 
@@ -1647,6 +1654,7 @@ def tverArticle65_1Coverage : ArticleCoverage := {
     { id := "article-65-1/paragraph-8", status := .repealed, rules := [] }
   ]
 }
+
 theorem tverArticle65_1Coverage_complete : tverArticle65_1Coverage.complete = true := by decide
 theorem tverArticle65_1Coverage_valid : tverArticle65_1Coverage.valid = true := by decide
 
@@ -1697,6 +1705,7 @@ def tverArticle65_2Coverage : ArticleCoverage := {
     { id := "article-65-2/paragraph-5", status := .active, rules := [tverArticle65_2Norm5] }
   ]
 }
+
 theorem tverArticle65_2Coverage_complete : tverArticle65_2Coverage.complete = true := by decide
 theorem tverArticle65_2Coverage_valid : tverArticle65_2Coverage.valid = true := by decide
 
@@ -1940,6 +1949,7 @@ def tverArticle66Coverage : ArticleCoverage := {
     { id := "article-66/paragraph-9", status := .active, rules := [tverArticle66Norm30] }
   ]
 }
+
 theorem tverArticle66Coverage_complete : tverArticle66Coverage.complete = true := by decide
 theorem tverArticle66Coverage_valid : tverArticle66Coverage.valid = true := by decide
 
@@ -1991,6 +2001,7 @@ def tverArticle67Coverage : ArticleCoverage := {
     { id := "article-67/paragraph-5", status := .active, rules := [tverArticle67Norm6] }
   ]
 }
+
 theorem tverArticle67Coverage_complete : tverArticle67Coverage.complete = true := by decide
 theorem tverArticle67Coverage_valid : tverArticle67Coverage.valid = true := by decide
 
@@ -2041,6 +2052,7 @@ def tverArticle67_1Coverage : ArticleCoverage := {
     { id := "article-67-1/paragraph-5", status := .active, rules := [tverArticle67_1Norm5] }
   ]
 }
+
 theorem tverArticle67_1Coverage_complete : tverArticle67_1Coverage.complete = true := by decide
 theorem tverArticle67_1Coverage_valid : tverArticle67_1Coverage.valid = true := by decide
 
@@ -2083,6 +2095,7 @@ def tverArticle68Coverage : ArticleCoverage := {
     { id := "article-68/paragraph-4", status := .active, rules := [tverArticle68Norm4] }
   ]
 }
+
 theorem tverArticle68Coverage_complete : tverArticle68Coverage.complete = true := by decide
 theorem tverArticle68Coverage_valid : tverArticle68Coverage.valid = true := by decide
 
@@ -2101,6 +2114,7 @@ def tverArticle69Coverage : ArticleCoverage := {
     { id := "article-69/body-1", status := .active, rules := [tverArticle69Norm1] }
   ]
 }
+
 theorem tverArticle69Coverage_complete : tverArticle69Coverage.complete = true := by decide
 theorem tverArticle69Coverage_valid : tverArticle69Coverage.valid = true := by decide
 
@@ -2159,6 +2173,7 @@ def tverArticle70Coverage : ArticleCoverage := {
     { id := "article-70/paragraph-5", status := .active, rules := [tverArticle70Norm6] }
   ]
 }
+
 theorem tverArticle70Coverage_complete : tverArticle70Coverage.complete = true := by decide
 theorem tverArticle70Coverage_valid : tverArticle70Coverage.valid = true := by decide
 

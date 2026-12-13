@@ -50,3 +50,85 @@ def norm_kind(text: str) -> str:
         return "prohibition"
     if re.search(r"\b(?:обязан|обязаны|должен|должны|должно)\b", text, re.I):
         return "duty"
+    if re.search(r"имеет\s+право|имеют\s+право|обладает\s+правом|вправе", text, re.I):
+        return "right"
+    if re.search(r"разрешается|может\s+быть\s+использован|может\s+осуществ", text, re.I):
+        return "permission"
+    if re.search(r"назначаются|назначается|проводятся|проводится|порядок\s+организации|осуществляется|устанавливается|устанавливаются|определяется\s+порядок", text, re.I):
+        return "procedure"
+    if re.search(r"является|имеет\s+прямое\s+действие|применяется", text, re.I):
+        return "effect"
+    return "other"
+
+
+def make_norm(article_label: str, provision_id: str, number: str | None, parent_id: str | None,
+              provision_kind: str, source_block: int, source_text: str, current_text: str | None = None) -> dict:
+    text = source_text if current_text is None else current_text
+    return {
+        "provision_id": provision_id,
+        "number": number,
+        "parent_id": parent_id,
+        "provision_kind": provision_kind,
+        "status": "active",
+        "source_block": source_block,
+        "text": text,
+        "quote": source_text,
+        "norm_kind": norm_kind(text),
+        "who": "Субъект, указанный в тексте положения",
+    }
+
+
+def parse_source() -> dict:
+    raw = SOURCE.read_bytes()
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    source_digest = hashlib.sha256(raw).hexdigest()
+    assert source_digest == SOURCE_SHA == manifest["source_sha256"], source_digest
+    assert len(raw) == manifest["source_byte_length"]
+
+    message = BytesParser(policy=policy.default).parsebytes(raw)
+    html_parts = [part for part in message.walk() if part.get_content_type() == "text/html"]
+    assert len(html_parts) == 1
+    part = html_parts[0]
+    html_bytes = part.get_payload(decode=True)
+    assert hashlib.sha256(html_bytes).hexdigest() == HTML_SHA == manifest["html_payload_sha256"]
+    assert len(html_bytes) == manifest["html_payload_byte_length"]
+    blocks = extract_blocks(html_bytes.decode(part.get_content_charset() or "windows-1251", errors="strict"))
+
+    headings = []
+    for index, value in enumerate(blocks):        match = ARTICLE_RE.match(value)
+        if match:
+            headings.append({"index": index, "label": match.group(1).replace(".", "-"),
+                             "raw_label": match.group(1), "title": match.group(2).strip()})
+    by_label = {heading["label"]: heading for heading in headings}
+    assert all(label in by_label for label in ARTICLE_LABELS)
+    assert "91" not in by_label and "92" not in by_label and "93" not in by_label
+    assert "94" not in by_label and "95" not in by_label and "96" not in by_label and "97" not in by_label
+
+    section5_index = next(i for i, value in enumerate(blocks) if value.startswith("РАЗДЕЛ 5. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ДЕПУТАТОВ ПРЕДСТАВИТЕЛЬНЫХ"))
+    next_article = next(h for h in headings if h["index"] > by_label["100"]["index"])
+    assert next_article["label"] == "101"
+
+    def body_for(label: str) -> list[str]:
+        start = by_label[label]["index"] + 1
+        following = [h["index"] for h in headings if h["index"] > by_label[label]["index"]]
+        stop = min(following) if following else len(blocks)
+        return blocks[start:stop]
+
+    body98, body99, body100 = body_for("98"), body_for("99"), body_for("100")
+    assert body98 == []
+    assert len(body99) == 3 and body99[2].startswith("(Статья 99 в редакции")
+    assert len(body100) == 5 and body100[0].startswith("(Наименование статьи в редакции")
+    assert "федеральным законом" in body99[0]
+    assert "через один год" in body100[4]
+
+    article98_quote = f"Статья {by_label['98']['raw_label']}. {by_label['98']['title']}"
+    article98 = {
+        "article_number": 98, "article_label": "98", "article_title": by_label["98"]["title"],
+        "source_block_count": 0,
+        "provisions": [{"provision_id": "article-98/article-status", "number": None, "parent_id": None,
+                        "provision_kind": "article_status", "status": "repealed", "source_block": 0,
+                        "text": article98_quote, "quote": article98_quote, "status_evidence": article98_quote}],
+        "article_editorial_notes": [], "status_references": [], "structural_headings": [],
+    }
+
+    # The 2025 amendment changed the prior regional-law wording to "федеральным законом";

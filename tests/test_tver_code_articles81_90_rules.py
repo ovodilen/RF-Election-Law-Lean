@@ -57,7 +57,7 @@ class TverCodeArticles81To90Tests(unittest.TestCase):
         article = next(a for a in self.data["articles"] if a["article_label"] == "87-1")
         children = [p for p in article["provisions"] if p["parent_id"] == "article-87-1/paragraph-2"]
         self.assertEqual([p["number"] for p in children], ["1", "2", "3"])
-        self.assertIn("порядка очередности", children[2]["text"])
+        self.assertIn("по порядку размещения в зарегистрированном списке кандидатов", children[2]["text"])
         vacancy = next(p for p in article["provisions"] if p["provision_id"] == "article-87-1/paragraph-4-2")
         self.assertIn("14 дней", vacancy["text"])
         self.assertTrue(any("семи рабочих дней" in p["text"] for p in article["provisions"]))

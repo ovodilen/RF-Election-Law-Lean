@@ -404,12 +404,12 @@ def parse_source() -> dict:
                   "official_locator":manifest["official_portal_locator"],"transport_security":"unencrypted_http",
                   "server_authentication":"not_authenticated_by_tls","coverage_effect":"none; coverage remains locator_recorded"},
         "parser":{"implementation":"fragment-first MHTML block extraction in tools/export_tver_code_articles71_80_rules.py",
-                  "block_tags":"p, h1–h6 and pre; pre is required for article headings 44 and 50 in this source",
+                  "block_tags":"p, h1–h6 and pre; source text is extracted fragment-first",
                   "article_heading_policy":"Statutory article labels are preserved exactly, including hyphenated inserted labels 75-1 through 75-8.",
                    "scope_boundary_policy":"Article 75 ends before the separate Part II / Section III interstitial. Article 75-8 ends before the next Section IV heading. Interstitial headings and repeal note are preserved as package-level records.",
                    "section_status_policy":"The former Section III repeal note is a section-level status record, not a fictional article-level provision. Its source block index is one-based in the global extracted block stream.",
-                  "bare_number_policy":"A hyphenated paragraph label without terminal punctuation (for example, '8-1 Решением ...') is recognized as a top-level paragraph; ordinary numeric prose is not accepted without punctuation.",
-                  "nested_list_policy":"A list introduction ending in a colon creates a sublist_intro node and owns following lettered clauses; numbered child lists after a numbered paragraph ending in a colon are represented as nested subitems.",
+                  "bare_number_policy":"A hyphenated paragraph label without terminal punctuation is recognized as a top-level paragraph; ordinary numeric prose is not accepted without punctuation.",
+                  "nested_list_policy":"A list introduction ending in a colon creates a sublist_intro node and owns the following lettered provisions until the list ends. Numbered child lists following a numbered paragraph ending in a colon are preserved as child subitems.",
                   "numbering_policy":"Statutory article labels and provision numbers are retained as strings, including hyphenated, dotted and Cyrillic-letter forms. Gaps are preserved and no missing provision is synthesized.",
                   "parent_policy":"Unnumbered source paragraphs are attached to a numbered parent only when they follow that parent in the source; article-body paragraphs use technical body-N IDs.",
                   "status_policy":"Explicit repeal/exclusion statements at the beginning of a numbered, lettered or ranged subitem set its status; amendment notes referring to absent or unnumbered paragraphs are stored as status references, not synthetic provisions.",
@@ -573,15 +573,15 @@ def render_outputs(data: dict) -> dict[str, str]:
     section_records = [{"act_id":data["act_id"], **section,
                         "source_path":data["source"]["path"], "source_sha256":data["source"]["source_sha256"]}
                        for section in data["repealed_sections"]]
-    section_text = "".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\\n" for r in section_records)
+    section_text = "".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in section_records)
     summary["repealed_sections"] = data["repealed_sections"]
     summary["boundary_headings"] = data["boundary_headings"]
     return {
       OUT_PATHS[0]:metadata_text, OUT_PATHS[1]:render_lean(data),
       OUT_PATHS[2]:jsonl_text, OUT_PATHS[3]:stream.getvalue(),
-      OUT_PATHS[4]:"".join(json.dumps(r,ensure_ascii=False,separators=(",",":"))+"\\n" for r in editorial_records),
+      OUT_PATHS[4]:"".join(json.dumps(r,ensure_ascii=False,separators=(",",":"))+"\n" for r in editorial_records),
       OUT_PATHS[5]:references_text,
-      OUT_PATHS[6]:json.dumps(summary,ensure_ascii=False,indent=2)+"\\n",
+      OUT_PATHS[6]:json.dumps(summary,ensure_ascii=False,indent=2)+"\n",
       OUT_PATHS[7]:section_text,
     }
 

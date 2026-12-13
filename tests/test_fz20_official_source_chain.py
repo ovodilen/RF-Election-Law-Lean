@@ -54,7 +54,9 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
         self.assertEqual(amendment["amends_fz20_in_article"], 3)
         self.assertEqual(amendment["affected_articles"], [2, 6, 14, 15, 18])
         self.assertEqual(amendment["amendment_operations"], 6)
-        operations = amendment["amendments_to_fz20"]
+        amendment_source = self.data["amendment_115_fz"]
+        self.assertEqual(amendment_source["amendment_operations"], 6)
+        operations = amendment_source["amendments_to_fz20"]
         self.assertEqual([x["clause"] for x in operations], ["1", "2", "3", "4", "5(a)", "5(b)"])
         self.assertEqual([x["target_article"] for x in operations], [2, 6, 14, 15, 18, 18])
         self.assertEqual(sorted({x["target_article"] for x in operations}), [2, 6, 14, 15, 18])

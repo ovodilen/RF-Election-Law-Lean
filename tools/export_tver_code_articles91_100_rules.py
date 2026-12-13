@@ -171,3 +171,33 @@ def parse_source() -> dict:
         ids = [provision["provision_id"] for provision in article["provisions"]]
         assert len(ids) == len(set(ids))
         for provision in article["provisions"]:
+            if provision["parent_id"] is not None:
+                assert provision["parent_id"] in ids
+
+    all_provisions = [p for article in articles for p in article["provisions"]]
+    all_notes = [n for article in articles for n in article["article_editorial_notes"]]
+    counts = {
+        "article_count": len(articles), "source_block_count": sum(a["source_block_count"] for a in articles),
+        "provision_count": len(all_provisions), "active": sum(p["status"] == "active" for p in all_provisions),
+        "repealed": sum(p["status"] == "repealed" for p in all_provisions),
+        "excluded": sum(p["status"] == "excluded" for p in all_provisions),
+        "article_status_count": sum(p["provision_kind"] == "article_status" for p in all_provisions),
+        "editorial_note_count": len(all_notes), "status_reference_count": 0, "structural_heading_count": 0,
+    }
+    assert counts == {"article_count": 3, "source_block_count": 8, "provision_count": 7, "active": 6,
+                      "repealed": 1, "excluded": 0, "article_status_count": 1,
+                      "editorial_note_count": 2, "status_reference_count": 0, "structural_heading_count": 0}
+
+    exclusion = next((i, value) for i, value in enumerate(blocks) if re.match(r"^Статьи\s+88\s*[-–]\s*97\s*\.\s*\(Исключены", value, re.I))
+    boundary = [
+        {"source_block_index": section5_index + 1, "boundary_kind": "preceding_section_heading", "text": blocks[section5_index]},
+        {"source_block_index": next_article["index"] + 1, "boundary_kind": "next_article_heading", "text": blocks[next_article["index"]]},
+        {"source_block_index": exclusion[0] + 1, "boundary_kind": "cross_package_exclusion_evidence", "text": exclusion[1]},
+    ]
+
+    amendments = [
+        {"citation": "Закон Тверской области от 28.05.2009 № 38-ЗО", "publication_url": None,
+         "secondary_text_url": "https://tver-gov.ru/doc/85709", "publication_number": None,
+         "published_on": "2009-05-28", "entry_into_force": "после истечения десяти дней со дня официального опубликования (точная дата публикации не установлена)",
+         "affected_articles_in_this_package": ["100"], "affected_provisions": ["article-100/paragraph-3"],
+         "official_binary_archived": False,

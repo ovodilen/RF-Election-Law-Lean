@@ -4,3 +4,4 @@ import RFElectionLaw.TverElectionCode.Articles21_30
 import RFElectionLaw.TverElectionCode.Articles31_40
 import RFElectionLaw.TverElectionCode.Articles41_50
 import RFElectionLaw.TverElectionCode.Articles51_60
+import RFElectionLaw.TverElectionCode.Articles61_70

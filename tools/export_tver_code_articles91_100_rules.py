@@ -132,3 +132,42 @@ def parse_source() -> dict:
     }
 
     # The 2025 amendment changed the prior regional-law wording to "федеральным законом";
+    # the supplied MHTML already contains that amended wording.
+    article99_p1_current = body99[0]
+    article99 = {
+        "article_number": 99, "article_label": "99", "article_title": by_label["99"]["title"],
+        "source_block_count": len(body99),
+        "provisions": [
+            make_norm("99", "article-99/paragraph-1", "1", None, "paragraph", 1, body99[0], article99_p1_current),
+            make_norm("99", "article-99/paragraph-2", "2", None, "paragraph", 2, body99[1]),
+        ],
+        "article_editorial_notes": [{"source_block": 3, "text": body99[2]}],
+        "status_references": [], "structural_headings": [],
+    }
+
+    article100_p3_current = body100[4].replace("через один год", "через шесть месяцев")
+    assert article100_p3_current != body100[4]
+    article100 = {
+        "article_number": 100, "article_label": "100", "article_title": by_label["100"]["title"],
+        "source_block_count": len(body100),
+        "provisions": [
+            make_norm("100", "article-100/body-1", None, None, "article_body", 2, body100[1]),
+            make_norm("100", "article-100/body-2", None, None, "article_body", 3, body100[2]),
+            make_norm("100", "article-100/paragraph-2", "2", None, "paragraph", 4, body100[3]),
+            make_norm("100", "article-100/paragraph-3", "3", None, "paragraph", 5, body100[4], article100_p3_current),
+        ],
+        "article_editorial_notes": [{"source_block": 1, "text": body100[0]}],
+        "status_references": [], "structural_headings": [],
+    }
+
+    articles = [article98, article99, article100]
+    assert [article["article_label"] for article in articles] == ARTICLE_LABELS
+    for article in articles:
+        assigned = ([p["source_block"] for p in article["provisions"] if p["source_block"] > 0]
+                    + [note["source_block"] for note in article["article_editorial_notes"]]
+                    + [ref["source_block"] for ref in article["status_references"]]
+                    + [heading["source_block"] for heading in article["structural_headings"]])
+        assert sorted(assigned) == list(range(1, article["source_block_count"] + 1)), (article["article_label"], assigned)
+        ids = [provision["provision_id"] for provision in article["provisions"]]
+        assert len(ids) == len(set(ids))
+        for provision in article["provisions"]:

@@ -130,9 +130,16 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
             )
             self.assertNotIn("sha256", acts[number])
 
-    def test_old_amendments_are_not_mislabeled_as_archived_official_copies(self):
-        for act in self.data["amendment_history"]["acts"][:-1]:
-            self.assertEqual(act["publication_status"], "primary_copy_not_yet_archived")
+    def test_older_amendments_keep_locator_and_archive_statuses_separate(self):
+        acts = {item["number"]: item for item in self.data["amendment_history"]["acts"]}
+        for number in ("292-ФЗ", "83-ФЗ", "200-ФЗ", "396-ФЗ", "33-ФЗ", "104-ФЗ"):
+            self.assertEqual(acts[number]["publication_status"], "primary_copy_not_yet_archived")
+        for number in ("60-ФЗ", "287-ФЗ"):
+            self.assertEqual(
+                acts[number]["publication_status"],
+                "official_portal_publication_locator_recorded_pending_tls_capture",
+            )
+            self.assertIsNone(acts[number].get("sha256"))
 
     def test_user_supplied_mhtml_is_not_promoted_by_the_source_registry(self):
         self.assertTrue(any("user-supplied MHTML remains a separate provenance class" in item for item in self.data["limitations"]))

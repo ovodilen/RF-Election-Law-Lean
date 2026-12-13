@@ -10,9 +10,9 @@ The source is a user-supplied MHTML export reported as downloaded over unencrypt
 This module preserves statutory structure and literal text. It does not claim an authenticated official capture or raise the act coverage stage.
 Each active structural provision has one typed Norm with a verbatim extracted quote. Repealed and excluded provisions remain visible without active Norms.
 Article 61-2 is wholly repealed; its article-heading status is preserved without inventing numbered paragraphs.
-Unpunctuated hyphenated paragraph 8-1 in Article 62 and the two separate lettered lists in Article 66 retain their distinct statutory hierarchy.
+Unpunctuated paragraph 8-1 in Article 62 and the two distinct lettered lists in Article 66 retain their statutory hierarchy.
 Lean proves inventory completeness and internal validity only; NormKind and actor annotations are provisional.
-Exact inserted article labels are stored in ArticleCoverage.articleLabel. No missing statutory text is synthesized.
+Inserted article labels are stored exactly in ArticleCoverage.articleLabel. No missing statutory text is synthesized.
 -/
 
 def tverArticle61Norm1 : Norm := {

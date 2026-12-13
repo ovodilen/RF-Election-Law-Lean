@@ -117,6 +117,19 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
                 self.assertIsNone(source["manifest_path"])
                 self.assertIsNone(source["sha256"])
 
+    def test_2022_and_2023_amendments_have_exact_official_publication_locators_only(self):
+        acts = {item["number"]: item for item in self.data["amendment_history"]["acts"]}
+        self.assertEqual(acts["60-ФЗ"]["publication_number"], "0001202203140017")
+        self.assertEqual(acts["60-ФЗ"]["official_publication_url"], "https://publication.pravo.gov.ru/document/0001202203140017")
+        self.assertEqual(acts["287-ФЗ"]["publication_number"], "0001202307100006")
+        self.assertEqual(acts["287-ФЗ"]["official_publication_url"], "https://publication.pravo.gov.ru/document/0001202307100006")
+        for number in ("60-ФЗ", "287-ФЗ"):
+            self.assertEqual(
+                acts[number]["publication_status"],
+                "official_portal_publication_locator_recorded_pending_tls_capture",
+            )
+            self.assertNotIn("sha256", acts[number])
+
     def test_old_amendments_are_not_mislabeled_as_archived_official_copies(self):
         for act in self.data["amendment_history"]["acts"][:-1]:
             self.assertEqual(act["publication_status"], "primary_copy_not_yet_archived")

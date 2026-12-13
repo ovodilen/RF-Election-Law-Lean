@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import io
 import json
 from collections import Counter
@@ -36,12 +35,6 @@ ACT_ID = "fz-20-2003-gas-vybory"
 ACT_MODULE = "RFElectionLaw/FZ20GASVybory/ActCoverage.lean"
 FACADE_MODULE = "RFElectionLaw/FZ20GASVybory.lean"
 FIELDS = articles1_10.FIELDS
-OUTPUTS = {
-    "results/fz20-gas-vybory-act-rules.jsonl": "jsonl",
-    "results/fz20-gas-vybory-act-rules.csv": "csv",
-    "results/fz20-gas-vybory-act-summary.json": "summary",
-}
-
 
 def render_act_coverage() -> str:
     out = [
@@ -95,6 +88,7 @@ def validate_act(root: Path = ROOT) -> dict:
     all_rows: list[tuple[str, dict, object, dict]] = []
     source_fingerprints: list[dict] = []
     current_editions: list[dict] = []
+    article_titles: dict[str, str] = {}
 
     for (exporter, expected_articles, lean_path), expected_totals in zip(PACKAGES, EXPECTED_BATCH_TOTALS, strict=True):
         data = exporter.load_metadata(root)
@@ -134,6 +128,7 @@ def validate_act(root: Path = ROOT) -> dict:
             if article in articles:
                 raise ValueError(f"Duplicate article package: {article}")
             rows = data["articles"][article]
+            article_titles[article] = data["article_titles"][article]
             if len(rows) != exporter.EXPECTED[article]:
                 raise ValueError(f"Article {article}: package row count mismatch")
             articles[article] = rows
@@ -170,13 +165,12 @@ def validate_act(root: Path = ROOT) -> dict:
     article_summaries: dict[str, dict] = {}
     for article in expected_numbers:
         rows = articles[article]
-        article_ids: set[str] = set()
+        rows_by_id = {row["provision_id"]: row for row in rows}
         for row in rows:
             provision_id = row["provision_id"]
             if provision_id in ids:
                 raise ValueError(f"Duplicate provision ID: {provision_id}")
             ids.add(provision_id)
-            article_ids.add(provision_id)
             if not provision_id.startswith(f"article-{article}/"):
                 raise ValueError(f"{provision_id}: ID points to another article")
             if row["status"] not in {"active", "repealed"}:
@@ -184,11 +178,9 @@ def validate_act(root: Path = ROOT) -> dict:
             status_totals[row["status"]] += 1
             if row["node_type"] == "list_item":
                 parent_id = row["parent_provision_id"]
-                if not parent_id or parent_id not in article_ids and parent_id not in {
-                    item["provision_id"] for item in rows
-                }:
+                if not parent_id or parent_id not in rows_by_id:
                     raise ValueError(f"{provision_id}: missing parent within Article {article}")
-                parent = next(item for item in rows if item["provision_id"] == parent_id)
+                parent = rows_by_id[parent_id]
                 if parent["node_type"] not in {"paragraph", "body"}:
                     raise ValueError(f"{provision_id}: list item parent must be a paragraph/body")
                 if row["item"] is None or row["part"] is not None:
@@ -208,7 +200,7 @@ def validate_act(root: Path = ROOT) -> dict:
                 raise ValueError(f"{provision_id}: quote prefix mismatch")
 
         article_summaries[article] = {
-            "article_title": next(data["article_titles"][article] for _, _, _, data in all_rows if False) if False else None,
+            "article_title": article_titles[article],
             "structural_provision_count": len(rows),
             "active_provision_count": sum(row["status"] == "active" for row in rows),
             "repealed_provision_count": sum(row["status"] == "repealed" for row in rows),
@@ -233,13 +225,6 @@ def validate_act(root: Path = ROOT) -> dict:
     if actual_repealed != EXPECTED_REPEALED:
         raise ValueError(f"Unexpected repealed inventory: {sorted(actual_repealed)}")
 
-    for article in expected_numbers:
-        article_summaries[article]["article_title"] = next(
-            data["article_titles"][article]
-            for exporter, _, _ in PACKAGES
-            for data in [exporter.load_metadata(root)]
-            if article in data["article_titles"]
-        )
 
     root_text = (root / "RFElectionLaw.lean").read_text(encoding="utf-8")
     if root_text.count("import RFElectionLaw.FZ20GASVybory") != 1 or "import RFElectionLaw.FZ20GASVybory\n" not in root_text:

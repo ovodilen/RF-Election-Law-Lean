@@ -236,3 +236,94 @@ def parse_source() -> dict:
             "explicitly_excluded_range": "88–97",
             "scope_note": "The source explicitly excludes Articles 88–97. Within requested range 91–100, only Article 98 (repealed), Article 99 and Article 100 have headings. No absent article text is synthesized.",
             "article_100_numbering_note": "The supplied MHTML has two unnumbered text blocks before numbered paragraph 2. They are retained as article_body records; no paragraph number 1 is invented.",
+            "amendment_reconciliation_note": "Article 99(1) already reflects the 2025 amendment. The MHTML Article 100(3) wording says one year, while the 2009 amending law and checked consolidated text say six months; the original MHTML wording remains in quote and the reconciled wording is stored in what.",
+        },
+        "source": {
+            "path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+            "manifest_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json",
+            "source_kind": "user_supplied_mhtml_export", "source_sha256": SOURCE_SHA,
+            "source_byte_length": len(raw), "html_payload_sha256": HTML_SHA,
+            "html_payload_byte_length": len(html_bytes),
+            "reported_provenance": "reported_http_in_existing_source_intake",
+            "official_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
+            "transport_security": "unencrypted_http", "server_authentication": "not_authenticated_by_tls",
+            "coverage_effect": "none; coverage remains locator_recorded",
+            "secondary_consolidated_checks": [
+                {"url": "https://base.garant.ru/16303420/bab13c3f029f87b90e0f9dad5e0f916b/",
+                 "assessment": "conflicts_with_2025_amendment_text",
+                 "note": "The displayed Article 99(1) says 'в соответствии с законом Тверской области'. The 2025 Law No. 39-ZO amendment text changes those words to 'федеральным законом'; the MHTML contains the amended wording. This secondary consolidated page is not used to override the amendment text."},
+                {"url": "https://base.garant.ru/16303420/89300effb84a59912210b23abe10a68f/",
+                 "assessment": "confirms_six_month_period",
+                 "note": "The displayed Article 100(3) says six months, consistent with the text added by Law No. 38-ZO of 28 May 2009."},
+            ],
+            "2025_amendment_text_evidence": {
+                "url": "https://zakonbaza.com/zakon-tverskaya-oblast-2025-07-01-39-zo/",                "source_note": "OCR transcription of the official publication scan; the official publication locator is stored separately in the amendment registry.",
+                "relevant_clauses": ["63(a): Article 99(1), regional-law wording replaced with federal-law wording", "64: Article 100(3), generic Federal Law citation updated to the full 67-FZ citation"],
+            },
+        },
+        "parser": {
+            "implementation": "deterministic extraction of p, h1–h6 and pre blocks from the preserved MHTML HTML part",
+            "article_heading_policy": "Only actual source article headings are included; absent Articles 91–97 are not synthesized.",
+            "status_policy": "Whole-article repeal appears as an article_status record without an active Norm.",
+            "unnumbered_policy": "Article 100's two unnumbered source blocks remain article_body records; structural labels are not invented.",
+            "amendment_policy": "Source quote is retained verbatim; Article 100(3) what is reconciled to the six-month period in the 2009 amending law and checked consolidated text. Article 99(1) is consistent with the 2025 amendment.",
+            "norm_kind_policy": "NormKind and actor annotations are lexical and generic; not legal interpretation.",
+        },
+        "counts": counts, "official_amendment_references": amendments,
+        "boundary_headings": boundary,
+        "cross_package_exclusion": {"target_range": "88–97", "status": "excluded", "source_block_index": exclusion[0] + 1, "source_text": exclusion[1]},
+        "articles": articles,
+    }
+
+def lean_string(value: str) -> str:
+    return json.dumps(value, ensure_ascii=False)
+
+
+def norm_name(label: str, index: int) -> str:
+    return f"tverArticle{label}Norm{index + 1}"
+
+
+def coverage_name(label: str) -> str:
+    return f"tverArticle{label}Coverage"
+
+
+def render_lean(data: dict) -> str:
+    counts = data["counts"]
+    lines = [
+        "import RFElectionLaw.LegalNorm", "", "namespace RFElectionLaw.TverElectionCode",
+        "open RFElectionLaw.LegalNorm", "", "/-!",
+        "Provisional structural formalization of the actual Article 91–100 headings in the supplied Tver Election Code MHTML.",
+        f"Source bytes: {data['source']['source_byte_length']}; SHA-256: {SOURCE_SHA}.",
+        "The user-supplied MHTML was reported as retrieved over unencrypted HTTP; it is not an authenticated official TLS capture.",
+        "Only Articles 98, 99 and 100 have headings in this range. Article 98 is repealed; Articles 91–97 are expressly excluded.",
+        "Article 99(1) matches the 2025 amendment; Article 100(3) retains the MHTML quote and stores the six-month wording confirmed by the 2009 amendment.",
+        "Lean validates inventory completeness and internal references only; it does not prove statutory interpretation or currency.",
+        "-/", "",
+    ]
+    all_norms = []
+    for article in data["articles"]:
+        names = []
+        for index, provision in enumerate(article["provisions"]):
+            if provision["status"] != "active":
+                names.append(None)
+                continue
+            name = norm_name(article["article_label"], index)
+            names.append(name)
+            all_norms.append(name)
+            lines += [
+                f"def {name}Text : String := {lean_string(provision['text'])}",
+                f"def {name}Quote : String := {lean_string(provision['quote'])}",
+                f"def {name} : Norm := {{", f"  kind := .{provision['norm_kind']},",
+                f"  who := {lean_string(provision['who'])},", f"  what := {name}Text,",
+                f"  quote := {name}Quote", "}", "",
+            ]
+        coverage = coverage_name(article["article_label"])
+        lines += [
+            f"def {coverage} : ArticleCoverage := {{",
+            f"  articleNumber := {article['article_number']},",
+            f"  articleLabel := {lean_string(article['article_label'])},",
+            "  expectedProvisionIds := [" + ", ".join(lean_string(p["provision_id"]) for p in article["provisions"]) + "],",
+            "  provisions := [",
+        ]
+        for index, provision in enumerate(article["provisions"]):
+            rules = f"[{names[index]}]" if names[index] else "[]"

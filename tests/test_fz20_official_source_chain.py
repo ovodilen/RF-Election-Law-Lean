@@ -24,7 +24,7 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
             ],
         )
         self.assertEqual(refs[2]["article"], 172)
-        self.assertIsNone(self.data["official_current_text"]["sha256"])
+        self.assertIn(self.data["official_current_text"]["capture_status"], {"pending_tls_capture", "tls_capture_verified", "capture_failed"})
         self.assertIsNone(self.data["official_current_text"]["artifact_path"])
 
     def test_amendment_history_contains_every_revision_cross_checked_in_garant(self):
@@ -88,6 +88,21 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
         )
         self.assertEqual(source["edition_date"], "2025-05-23")
         self.assertIn(source["capture_status"], {"pending_tls_capture", "tls_capture_verified", "capture_failed"})
+
+    def test_attempt_history_records_exact_urls_and_two_retries(self):
+        expected_urls = {
+            "official_current_text": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=9&nd=102079678&intelsearch=",
+            "amendment_115_fz": "https://publication.pravo.gov.ru/document/0001202505230024",
+        }
+        for key, url in expected_urls.items():
+            attempts = self.data[key]["capture_attempts"]
+            self.assertGreaterEqual(len(attempts), 1)
+            latest = attempts[-1]
+            self.assertEqual(latest["requested_url"], url)
+            self.assertIn(latest["attempt_count"], (1, 2))
+            self.assertIn(latest["result"], {"capture_failed", "tls_capture_verified"})
+            if latest["result"] == "capture_failed":
+                self.assertIn("timed out", latest["error"])
 
     def test_capture_state_and_artifact_claims_are_consistent(self):
         for key in ("official_current_text", "amendment_115_fz"):

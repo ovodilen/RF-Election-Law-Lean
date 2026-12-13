@@ -332,7 +332,7 @@ def write_outputs(root: Path = ROOT) -> dict:
 def check_outputs(root: Path = ROOT) -> None:
     for relative, expected in render_outputs(root).items():
         path = root / relative
-        if not path.is_file() or path.read_text(encoding="utf-8") != expected:
+        if not path.is_file() or path.read_bytes() != expected.encode("utf-8"):
             raise ValueError(f"{relative} is missing or differs from the deterministic export")
 
 

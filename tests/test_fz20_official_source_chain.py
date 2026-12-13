@@ -1,0 +1,77 @@
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "data/fz20_official_source_chain.json"
+
+
+class FZ20OfficialSourceChainTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(REGISTRY.read_text(encoding="utf-8"))
+
+    def test_original_publication_bibliography_is_separate_from_consolidated_text(self):
+        refs = self.data["act"]["original_publication"]["references"]
+        self.assertEqual(
+            [(x["publication"], x["issue"], x["date"]) for x in refs],
+            [
+                ("Российская газета", 5, "2003-01-15"),
+                ("Парламентская газета", 7, "2003-01-15"),
+                ("Собрание законодательства Российской Федерации", 2, "2003-01-13"),
+            ],
+        )
+        self.assertEqual(refs[2]["article"], 172)
+        self.assertIsNone(self.data["official_current_text"]["sha256"])
+        self.assertIsNone(self.data["official_current_text"]["artifact_path"])
+
+    def test_amendment_history_contains_every_revision_cross_checked_in_garant(self):
+        actual = [(x["date"], x["number"]) for x in self.data["amendment_history"]["acts"]]
+        self.assertEqual(
+            actual,
+            [
+                ("2008-12-25", "292-ФЗ"),
+                ("2010-05-08", "83-ФЗ"),
+                ("2011-07-11", "200-ФЗ"),
+                ("2013-12-28", "396-ФЗ"),
+                ("2014-03-12", "33-ФЗ"),
+                ("2019-05-29", "104-ФЗ"),
+                ("2022-03-14", "60-ФЗ"),
+                ("2023-07-10", "287-ФЗ"),
+                ("2025-05-23", "115-ФЗ"),
+            ],
+        )
+
+    def test_115_fz_official_publication_locator_and_changed_articles_are_explicit(self):
+        amendment = self.data["amendment_history"]["acts"][-1]
+        self.assertEqual(amendment["publication_number"], "0001202505230024")
+        self.assertEqual(
+            amendment["official_publication_url"],
+            "https://publication.pravo.gov.ru/document/0001202505230024",
+        )
+        self.assertEqual(amendment["amends_fz20_in_article"], 3)
+        self.assertEqual(amendment["affected_articles"], [2, 6, 14, 15, 18])
+        self.assertEqual(amendment["amendment_operations"], 7)
+
+    def test_current_consolidated_text_uses_official_integrated_bank_locator(self):
+        source = self.data["official_current_text"]
+        self.assertEqual(source["role"], "official_consolidated_current_text")
+        self.assertEqual(
+            source["locator"],
+            "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=9&nd=102079678&intelsearch=",
+        )
+        self.assertEqual(source["edition_date"], "2025-05-23")
+        self.assertEqual(source["capture_status"], "pending_tls_capture")
+
+    def test_old_amendments_are_not_mislabeled_as_archived_official_copies(self):
+        for act in self.data["amendment_history"]["acts"][:-1]:
+            self.assertEqual(act["publication_status"], "primary_copy_not_yet_archived")
+
+    def test_user_supplied_mhtml_is_not_promoted_by_the_source_registry(self):
+        self.assertIn("The user-supplied MHTML remains a separate provenance class", self.data["limitations"])
+
+
+if __name__ == "__main__":
+    unittest.main()

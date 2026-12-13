@@ -457,7 +457,7 @@ def render_lean(data: dict) -> str:
               "theorem tverCodeArticles61_70_complete : tverCodeArticles61_70Coverage.all ArticleCoverage.complete = true := by decide",
               "theorem tverCodeArticles61_70_valid : tverCodeArticles61_70Coverage.all ArticleCoverage.valid = true := by decide", "",
               "end RFElectionLaw.TverElectionCode", ""]
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def render_records(data: dict) -> list[dict]:

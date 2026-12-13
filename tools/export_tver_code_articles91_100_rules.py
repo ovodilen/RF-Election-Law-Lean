@@ -278,14 +278,14 @@ def render_lean(data: dict) -> str:
             name = f"tverArticle{label}Norm{i}"
             norm_names[p["provision_id"]] = name
             out += [
-                f"def {name}Text : String := {q(p['text'])}",
-                f"def {name}Quote : String := {q(p['quote'])}",
-                f"def {name} : Norm := {{",
-                f"  kind := {kind_map[p['norm_kind']]},",
-                f"  who := {q(p['who'])},",
-                f"  what := {name}Text,",
-                f"  quote := {name}Quote",
-                "}", ""
+                f"def {name} : Norm :=",
+                f"  let text : String := {q(p['text'])}",
+                "  {",
+                f"    kind := {kind_map[p['norm_kind']]},",
+                f"    who := {q(p['who'])},",
+                "    what := text,",
+                "    quote := text",
+                "  }", ""
             ]
     out += [
         "def tverArticle98Coverage : ArticleCoverage := {",
@@ -324,7 +324,7 @@ def render_lean(data: dict) -> str:
         "  note : String",
         "  deriving Repr", "",
         "def tverCodeArticles91_100AmendmentReconciliations : List TverCodeAmendmentReconciliation91_100 := [",
-        f"  {{ articleLabel := \"100\", provisionId := \"article-100/paragraph-3\", citation := {q('Закон Тверской области от 28.05.2009 № 38-ЗО')}, sourceText := {q(recon['quote'])}, formalizedText := {q(recon['text'])}, comparisonText := {q(conflict['historical_amendment_text'])}, status := \"unresolved\", note := {q('MHTML содержит «один год», тогда как Закон № 38-ЗО и сводная редакция ГАРАНТ указывают шесть месяцев; без подтверждённой промежуточной поправки расхождение не устраняется.')} }}",
+        f"  {{ articleLabel := \"100\", provisionId := \"article-100/paragraph-3\", citation := {q('Закон Тверской области от 28.05.2009 № 38-ЗО')}, sourceText := tverArticle100Norm4.what, formalizedText := tverArticle100Norm4.quote, comparisonText := {q(conflict['historical_amendment_text'])}, status := \"unresolved\", note := {q('MHTML содержит «один год», тогда как Закон № 38-ЗО и сводная редакция ГАРАНТ указывают шесть месяцев; без подтверждённой промежуточной поправки расхождение не устраняется.')} }}",
         "]", "",
         "def tverCodeArticles91_100Coverage : List ArticleCoverage := [tverArticle98Coverage, tverArticle99Coverage, tverArticle100Coverage]", "",
         "def tverCodeArticles91_100Norms : List Norm := [" + ", ".join(norm_names.values()) + "]", "",

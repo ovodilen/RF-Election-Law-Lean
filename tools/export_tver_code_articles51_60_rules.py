@@ -418,6 +418,7 @@ def render_outputs(data: dict) -> dict[str, str]:
                             "active":sum(p["status"]=="active" for p in a["provisions"]),
                             "repealed":sum(p["status"]=="repealed" for p in a["provisions"]),
                             "excluded":sum(p["status"]=="excluded" for p in a["provisions"]),
+                            "article_status_count":sum(p["provision_kind"]=="article_status" for p in a["provisions"]),
                             "editorial_note_count":len(a["article_editorial_notes"]),
                             "status_reference_count":len(a["status_references"]),
                             "structural_heading_count":len(a["structural_headings"])} for a in data["articles"]]}

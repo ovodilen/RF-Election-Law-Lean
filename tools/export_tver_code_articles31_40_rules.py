@@ -1,28 +1,43 @@
 #!/usr/bin/env python3
 """Generate the Tver Election Code Articles 31–40 Lean and machine-readable outputs."""
 from __future__ import annotations
-import argparse, csv, hashlib, io, json, re, sys
+import argparse, csv, hashlib, html as html_lib, io, json, re, sys
 from email import policy
 from email.parser import BytesParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from parse_official_export import BlockTextParser
+SUPER_DIGITS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+BLOCK_HTML_RE = re.compile(r"<(p|h[1-6])\\b([^>]*)>([\\s\\S]*?)</\\1\\s*>", re.I)
 
 
-class SpacedBlockTextParser(BlockTextParser):
-    """Match the conservative tag-to-space extraction used for this package."""
+def extract_blocks(html: str) -> list[str]:
+    """Extract text using the same fragment-first tag handling as the committed export."""
+    blocks = []
+    for match in BLOCK_HTML_RE.finditer(html):
+        fragment = match.group(3)
 
-    def handle_starttag(self, tag, attrs):
-        if self.current is not None and tag not in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "br", "span", "sup"}:
-            self.current["parts"].append(" ")
-        super().handle_starttag(tag, attrs)
+        def preserve_superscript(element):
+            tag, attrs, inner = element.group(1), element.group(2), element.group(3)
+            is_sup = tag.lower() == "sup" or re.search(
+                r"\\bclass\\s*=\\s*['\"][^'\"]*\\b(?:W9|WA|WB)\\b", attrs, re.I
+            )
+            return inner.translate(SUPER_DIGITS) if is_sup else inner
 
-    def handle_endtag(self, tag):
-        if self.current is not None and tag not in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "br", "span", "sup"}:
-            self.current["parts"].append(" ")
-        super().handle_endtag(tag)
+        fragment = re.sub(
+            r"<(sup|span)\\b([^>]*)>([\\s\\S]*?)</\\1\\s*>",
+            preserve_superscript,
+            fragment,
+            flags=re.I,
+        )
+        fragment = re.sub(r"<br\\b[^>]*>", " ", fragment, flags=re.I)
+        fragment = re.sub(r"<(script|style)\\b[\\s\\S]*?</\\1\\s*>", " ", fragment, flags=re.I)
+        plain = re.sub(r"<[^>]*>", " ", fragment)
+        value = " ".join(html_lib.unescape(plain).split())
+        if value:
+            blocks.append(value)
+    return blocks
 
 SOURCE_PATH = ROOT / "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht"
 MANIFEST_PATH = ROOT / "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json"
@@ -86,10 +101,7 @@ def parse_source() -> dict:
     html_digest = hashlib.sha256(html_bytes).hexdigest()
     if html_digest != manifest["html_payload_sha256"]: raise ValueError("HTML payload SHA-256 mismatch")
 
-    parser = SpacedBlockTextParser()
-    parser.feed(html)
-    parser.close()
-    blocks = [b["text"] for b in parser.blocks]
+    blocks = extract_blocks(html)
     headings = []
     for i, value in enumerate(blocks):
         match = ARTICLE_RE.match(value)

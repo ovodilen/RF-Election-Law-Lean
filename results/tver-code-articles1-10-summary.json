@@ -10,8 +10,8 @@
   "article_count": 10,
   "source_block_count": 118,
   "provision_count": 115,
-  "active_provisions": 110,
-  "repealed_provisions": 4,
+  "active_provisions": 109,
+  "repealed_provisions": 5,
   "excluded_provisions": 1,
   "editorial_note_count": 3,
   "rule_classification": "provisional_lexical_normkind_annotations",
@@ -40,8 +40,8 @@
       "article_title": "Основные термины и понятия",
       "source_block_count": 72,
       "provision_count": 71,
-      "active": 68,
-      "repealed": 2,
+      "active": 67,
+      "repealed": 3,
       "excluded": 1
     },
     {

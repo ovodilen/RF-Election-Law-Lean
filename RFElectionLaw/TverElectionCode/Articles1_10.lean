@@ -197,13 +197,6 @@ def tverArticle3Norm20 : Norm := {
   quote := "документ, удостоверяющий личность гражданина Российской Федерации, по которому гражданин Российской Федерации осуществляет въезд в Российскую Федерацию в соответствии с федеральным законом, регулирующим порядок выезда из Российской Федерации и въезда в Российскую Федерацию (для лиц, постоянно проживающих за пределами территории Российской Федерации);"
 }
 
-def tverArticle3Norm21 : Norm := {
-  kind := .other,
-  who := "Субъект, указанный в тексте положения",
-  what := "(Абзац утратил силу - Закон Тверской области от 28.05.2009 г. N 38-ЗО)",
-  quote := "(Абзац утратил силу - Закон Тверской области от 28.05.2009 г. N 38-ЗО)"
-}
-
 def tverArticle3Norm22 : Norm := {
   kind := .other,
   who := "Субъект, указанный в тексте положения",
@@ -557,7 +550,7 @@ def tverArticle3Coverage : ArticleCoverage := {
     { id := "article-3/item-15/block-1", status := .active, rules := [tverArticle3Norm18] },
     { id := "article-3/item-15/block-2", status := .active, rules := [tverArticle3Norm19] },
     { id := "article-3/item-15/block-3", status := .active, rules := [tverArticle3Norm20] },
-    { id := "article-3/item-15/block-4", status := .active, rules := [tverArticle3Norm21] },
+    { id := "article-3/item-15/block-4", status := .repealed, rules := [] },
     { id := "article-3/item-15/block-5", status := .active, rules := [tverArticle3Norm22] },
     { id := "article-3/item-15/block-6", status := .active, rules := [tverArticle3Norm23] },
     { id := "article-3/item-16", status := .active, rules := [tverArticle3Norm24] },

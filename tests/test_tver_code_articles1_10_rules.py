@@ -33,7 +33,7 @@ class TverCodeArticles1To10Tests(unittest.TestCase):
         self.assertEqual([a["article_number"] for a in self.data["articles"]], list(range(1, 11)))
         self.assertEqual(self.data["counts"], {
             "article_count": 10, "source_block_count": 118, "provision_count": 115,
-            "active": 110, "repealed": 4, "excluded": 1, "editorial_note_count": 3,
+            "active": 109, "repealed": 5, "excluded": 1, "editorial_note_count": 3,
         })
 
     def test_provision_ids_are_unique_and_parent_links_resolve(self):
@@ -71,6 +71,7 @@ class TverCodeArticles1To10Tests(unittest.TestCase):
                 ("article-3/item-39", "repealed"),
                 ("article-3/item-43", "excluded"),
                 ("article-3/item-45", "repealed"),
+                ("article-5/paragraph-4/block-1", "repealed"),
                 ("article-5/paragraph-5", "repealed"),
             },
         )

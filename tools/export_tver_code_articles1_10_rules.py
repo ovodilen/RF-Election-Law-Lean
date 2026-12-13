@@ -62,8 +62,10 @@ def norm_kind(text: str) -> str:
 
 
 def provision_status(text: str) -> str:
-    value = NUMBER_RE.sub("", text, count=1).strip()
-    value = re.sub(r"^\s*абзац\.?\s*", "", value, flags=re.I).strip()
+    numeric = NUMBER_RE.match(text)
+    value = numeric.group(3).strip() if numeric else text.strip()
+    value = value.lstrip("(").strip()
+    value = re.sub(r"^абзац\.?\s*", "", value, flags=re.I).strip()
     value = value.lstrip("(").strip().lower()
     if value.startswith(("утратил силу", "утратила силу", "утратило силу")):
         return "repealed"
@@ -243,7 +245,7 @@ def parse_source() -> dict:
     }
     expected_counts = {
         "article_count": 10, "source_block_count": 118, "provision_count": 115,
-        "active": 110, "repealed": 4, "excluded": 1, "editorial_note_count": 3,
+        "active": 109, "repealed": 5, "excluded": 1, "editorial_note_count": 3,
     }
     if counts != expected_counts:
         raise ValueError(f"unexpected Articles 1–10 structure: {counts}")

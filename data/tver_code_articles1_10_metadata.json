@@ -31,8 +31,8 @@
     "article_count": 10,
     "source_block_count": 118,
     "provision_count": 115,
-    "active": 110,
-    "repealed": 4,
+    "active": 109,
+    "repealed": 5,
     "excluded": 1,
     "editorial_note_count": 3
   },
@@ -337,12 +337,11 @@
           "number": null,
           "parent_id": "article-3/item-15",
           "provision_kind": "subitem",
-          "status": "active",
+          "status": "repealed",
           "source_block": 21,
           "text": "(Абзац утратил силу - Закон Тверской области от 28.05.2009 г. N 38-ЗО)",
           "editorial_notes": [],
-          "norm_kind": "other",
-          "who": "Субъект, указанный в тексте положения"
+          "status_evidence": "(Абзац утратил силу - Закон Тверской области от 28.05.2009 г. N 38-ЗО)"
         },
         {
           "provision_id": "article-3/item-15/block-5",

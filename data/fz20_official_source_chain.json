@@ -94,12 +94,16 @@
       {
         "date": "2022-03-14",
         "number": "60-ФЗ",
-        "publication_status": "primary_copy_not_yet_archived"
+        "publication_status": "official_portal_publication_locator_recorded_pending_tls_capture",
+        "publication_number": "0001202203140017",
+        "official_publication_url": "https://publication.pravo.gov.ru/document/0001202203140017"
       },
       {
         "date": "2023-07-10",
         "number": "287-ФЗ",
-        "publication_status": "primary_copy_not_yet_archived"
+        "publication_status": "official_portal_publication_locator_recorded_pending_tls_capture",
+        "publication_number": "0001202307100006",
+        "official_publication_url": "https://publication.pravo.gov.ru/document/0001202307100006"
       },
       {
         "date": "2025-05-23",

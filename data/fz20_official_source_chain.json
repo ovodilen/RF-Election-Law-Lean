@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "act_id": "fz-20-2003-gas-vybory",
+  "act": {
+    "citation": "Федеральный закон от 10.01.2003 № 20-ФЗ «О Государственной автоматизированной системе Российской Федерации „Выборы“»",
+    "adopted_by_state_duma": "2002-12-20",
+    "approved_by_federation_council": "2002-12-27",
+    "signed": "2003-01-10",
+    "original_publication": {
+      "references": [
+        {
+          "publication": "Российская газета",
+          "issue": 5,
+          "date": "2003-01-15"
+        },
+        {
+          "publication": "Парламентская газета",
+          "issue": 7,
+          "date": "2003-01-15"
+        },
+        {
+          "publication": "Собрание законодательства Российской Федерации",
+          "issue": 2,
+          "date": "2003-01-13",
+          "article": 172
+        }
+      ],
+      "evidence_status": "bibliographic_cross_check_secondary_sources",
+      "source_url": "https://base.garant.ru/185412/",
+      "note": "Эти реквизиты относятся к первому опубликованию закона. Сам выпуск 2003 года пока не архивирован в этом репозитории."
+    }
+  },
+  "official_current_text": {
+    "document_id": "fz20-current-consolidated-text",
+    "role": "official_consolidated_current_text",
+    "locator": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=9&nd=102079678&intelsearch=",
+    "official_status_basis": "The official portal states that federal laws in the integrated full-text bank 'Законодательство России' have official status.",
+    "official_status_reference": "https://www.pravo.gov.ru/",
+    "edition_date": "2025-05-23",
+    "edition_basis": "Consolidated text records the amendments introduced by Federal Law No. 115-FZ of 23.05.2025. The 2025 amendment history is independently cross-checked against the separate published 115-FZ text.",
+    "capture_status": "capture_failed",
+    "artifact_path": null,
+    "manifest_path": null,
+    "sha256": null,
+    "last_capture_error": "URLError: <urlopen error timed out>",
+    "capture_attempts": [
+      {
+        "attempted_at_utc": "2026-12-13",
+        "requested_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=9&nd=102079678&intelsearch=",
+        "attempt_count": 2,
+        "result": "capture_failed",
+        "error": "URLError: <urlopen error timed out>"
+      }
+    ]
+  },
+  "amendment_history": {
+    "evidence_source": {
+      "provider": "Garant",
+      "url": "https://base.garant.ru/185412/",
+      "type": "secondary_change_history_cross_check",
+      "note": "Dates and numbers below match the change-history list shown by the secondary legal reference. Primary copies of older amending acts have not all been separately archived yet."
+    },
+    "acts": [
+      {
+        "date": "2008-12-25",
+        "number": "292-ФЗ",
+        "publication_status": "primary_copy_not_yet_archived"
+      },
+      {
+        "date": "2010-05-08",
+        "number": "83-ФЗ",
+        "publication_status": "primary_copy_not_yet_archived"
+      },
+      {
+        "date": "2011-07-11",
+        "number": "200-ФЗ",
+        "publication_status": "primary_copy_not_yet_archived"
+      },
+      {
+        "date": "2013-12-28",
+        "number": "396-ФЗ",
+        "publication_status": "primary_copy_not_yet_archived"
+      },
+      {
+        "date": "2014-03-12",
+        "number": "33-ФЗ",
+        "publication_status": "primary_copy_not_yet_archived"
+      },
+      {
+        "date": "2019-05-29",
+        "number": "104-ФЗ",
+        "publication_status": "primary_copy_not_yet_archived"
+      },
+      {
+        "date": "2022-03-14",
+        "number": "60-ФЗ",
+        "publication_status": "official_portal_publication_locator_recorded_pending_tls_capture",
+        "publication_number": "0001202203140017",
+        "official_publication_url": "https://publication.pravo.gov.ru/document/0001202203140017"
+      },
+      {
+        "date": "2023-07-10",
+        "number": "287-ФЗ",
+        "publication_status": "official_portal_publication_locator_recorded_pending_tls_capture",
+        "publication_number": "0001202307100006",
+        "official_publication_url": "https://publication.pravo.gov.ru/document/0001202307100006"
+      },
+      {
+        "date": "2025-05-23",
+        "number": "115-ФЗ",
+        "title": "О внесении изменений в отдельные законодательные акты Российской Федерации",
+        "publication_status": "official_publication_tls_capture_failed",
+        "publication_number": "0001202505230024",
+        "official_publication_url": "https://publication.pravo.gov.ru/document/0001202505230024",
+        "entry_into_force": "2025-05-23",
+        "amends_fz20_in_article": 3,
+        "affected_articles": [
+          2,
+          6,
+          14,
+          15,
+          18
+        ],
+        "amendment_operations": 6,
+        "cross_check_url": "https://aikodex.ru/laws/fz/2025/115-o-vnesenii-izmeneniy-v-otdelnye-zakonodatelnye-akty-rossiysk/",
+        "cross_check_find_url": "https://www.consultant.ru/document/cons_doc_LAW_505824/",
+        "note": "Article 3 of 115-FZ expressly amends Federal Law No. 20-FZ. The publication number is 0001202505230024.",
+        "last_capture_error": "URLError: <urlopen error timed out>"
+      }
+    ]
+  },
+  "capture_policy": {
+    "protocol": "HTTPS only",
+    "server_authentication": "TLS certificate validation by Python urllib default SSL context",
+    "redirects": "Only pravo.gov.ru and publication.pravo.gov.ru; no HTTPS downgrade",
+    "raw_bytes": "Preserve the exact response body without HTML rewriting or normalization",
+    "hashes": "SHA-256 and byte length recorded in a separate manifest",
+    "coverage_effect": "No coverage stage is advanced automatically by this registry."
+  },
+  "limitations": [
+    "A TLS-authenticated response from the official integrated full-text bank is distinct from the original printed 2003 publication.",
+    "The 115-FZ original publication is archived separately and must not be merged into the 20-FZ text artifact.",
+    "Older amending acts are identified from a secondary change-history cross-check; their individual primary publications still need to be archived.",
+    "The user-supplied MHTML remains a separate provenance class and is not promoted to an official source."
+  ],
+  "amendment_115_fz": {
+    "document_id": "fz115-2025-05-23-original-publication",
+    "role": "original_published_amendment_act",
+    "publication_number": "0001202505230024",
+    "locator": "https://publication.pravo.gov.ru/document/0001202505230024",
+    "title": "Федеральный закон от 23.05.2025 № 115-ФЗ «О внесении изменений в отдельные законодательные акты Российской Федерации»",
+    "published_at": "2025-05-23",
+    "entry_into_force": "2025-05-23",
+    "amends_fz20_in_article": 3,
+    "affected_articles": [
+      2,
+      6,
+      14,
+      15,
+      18
+    ],
+    "amendment_operations": 6,
+    "capture_status": "capture_failed",
+    "artifact_path": null,
+    "manifest_path": null,
+    "sha256": null,
+    "amendments_to_fz20": [
+      {
+        "clause": "1",
+        "target_article": 2,
+        "description": "Расширяет подпункт 10 пункта 1 статьи 2 указанием на деятельность учреждений и организаций, созданных для обеспечения деятельности ЦИК России."
+      },
+      {
+        "clause": "2",
+        "target_article": 6,
+        "description": "Расширяет подпункт 2 пункта 2 статьи 6 указанием на учреждения и организации, созданные для обеспечения деятельности ЦИК России."
+      },
+      {
+        "clause": "3",
+        "target_article": 14,
+        "description": "Дополняет пункт 2 статьи 14 предложением о передаче имущества Федеральным центром информатизации таким учреждениям и организациям."
+      },
+      {
+        "clause": "4",
+        "target_article": 15,
+        "description": "Уточняет перечень органов в статье 15 и добавляет учреждения и организации, созданные для обеспечения деятельности ЦИК России."
+      },
+      {
+        "clause": "5(a)",
+        "target_article": 18,
+        "description": "Расширяет категорию лиц с правом доступа в подпункте 1 пункта 1 статьи 18."
+      },
+      {
+        "clause": "5(b)",
+        "target_article": 18,
+        "description": "Дополняет пункт 2 статьи 18 указанием на работников иных учреждений и организаций, созданных для обеспечения деятельности ЦИК России."
+      }
+    ],
+    "last_capture_error": "URLError: <urlopen error timed out>",
+    "capture_attempts": [
+      {
+        "attempted_at_utc": "2026-12-13",
+        "requested_url": "https://publication.pravo.gov.ru/document/0001202505230024",
+        "attempt_count": 2,
+        "result": "capture_failed",
+        "error": "URLError: <urlopen error timed out>"
+      }
+    ]
+  },
+  "_capture_failures": [
+    "amendment_115_fz: URLError: <urlopen error timed out>",
+    "official_current_text: URLError: <urlopen error timed out>"
+  ]
+}

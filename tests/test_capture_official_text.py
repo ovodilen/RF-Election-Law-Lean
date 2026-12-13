@@ -113,6 +113,12 @@ class OfficialSourceCaptureTests(unittest.TestCase):
             "RF-Election-Law-Lean-source-capture/1.0",
         )
 
+    def test_capture_timeout_can_be_overridden(self):
+        url = "https://publication.pravo.gov.ru/document/0001202607260020"
+        opener = FakeOpener(FakeResponse(b"official source bytes", url))
+        capture_document(url, opener=opener, timeout_seconds=12)
+        self.assertEqual(opener.timeout, 12)
+
     def test_http_capture_requires_opt_in(self):
         url = "http://pravo.gov.ru/proxy/ips/?docbody=&nd=102074279"
         opener = FakeOpener(FakeResponse(b"x", url))

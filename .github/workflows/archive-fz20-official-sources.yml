@@ -1,0 +1,71 @@
+name: Record official FZ 20-FZ source capture outcome
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: fz20-official-source-capture
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    name: HTTPS capture attempt and provenance verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Attempt HTTPS capture of each official source independently
+        run: python tools/archive_fz20_official_sources.py
+
+      - name: Verify every captured raw response and its TLS manifest
+        run: |
+          python tools/archive_fz20_official_sources.py --check
+          python -m unittest tests.test_fz20_official_source_chain -v
+          git diff --check
+
+      - name: Summarize per-document source status
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          registry = json.loads(Path("data/fz20_official_source_chain.json").read_text(encoding="utf-8"))
+          sources = [
+              ("Consolidated FZ 20-FZ text", registry["official_current_text"]),
+              ("FZ 115-FZ original publication", registry["amendment_115_fz"]),
+          ]
+          rows = ["### Official source capture status", "", "| Source | Status | SHA-256 | Last error |", "|---|---|---|---|"]
+          for label, record in sources:
+              error = (record.get("last_capture_error") or "").replace("|", "\\|")
+              rows.append(f"| {label} | {record['capture_status']} | {record.get('sha256') or '—'} | {error or '—'} |")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("\n".join(rows) + "\n")
+          PY
+
+      - name: Commit capture outcomes and any verified official artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fz20_official_source_chain.json
+          if find sources/official/2026-12-13 -type f -print -quit 2>/dev/null | grep -q .; then
+            git add sources/official/2026-12-13
+          fi
+          if git diff --cached --quiet; then
+            echo "No verified source artifacts changed."
+            exit 0
+          fi
+          git commit -m "Archive official FZ 20-FZ sources over TLS"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"

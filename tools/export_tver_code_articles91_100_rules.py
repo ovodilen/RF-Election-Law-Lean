@@ -327,3 +327,111 @@ def render_lean(data: dict) -> str:
         ]
         for index, provision in enumerate(article["provisions"]):
             rules = f"[{names[index]}]" if names[index] else "[]"
+        f"    (tverCodeArticles91_100Coverage.flatMap (fun coverage => coverage.provisions)).length = {counts['provision_count']} := by decide",
+        "theorem tverCodeArticles91_100_active_provision_count :",
+        f"    ((tverCodeArticles91_100Coverage.flatMap (fun coverage => coverage.provisions)).filter (fun provision => decide (provision.status = .active))).length = {counts['active']} := by decide",
+        "theorem tverCodeArticles91_100_repealed_provision_count :",
+        f"    ((tverCodeArticles91_100Coverage.flatMap (fun coverage => coverage.provisions)).filter (fun provision => decide (provision.status = .repealed))).length = {counts['repealed']} := by decide",
+        f"theorem tverCodeArticles91_100_norm_count : tverCodeArticles91_100Norms.length = {counts['active']} := by decide",
+        "theorem tverCodeArticles91_100_complete : tverCodeArticles91_100Coverage.all ArticleCoverage.complete = true := by decide",
+        "theorem tverCodeArticles91_100_valid : tverCodeArticles91_100Coverage.all ArticleCoverage.valid = true := by decide",
+        "theorem tverCodeArticles91_100_amendment_reconciliation_count : tverCodeArticles91_100AmendmentReconciliations.length = 1 := by decide",
+        "", "end RFElectionLaw.TverElectionCode", "",
+    ]
+    return "\n".join(lines)
+
+
+def render(data: dict) -> dict[str, str]:
+    rows = []
+    for article in data["articles"]:
+        for provision in article["provisions"]:
+            active = provision["status"] == "active"
+            rows.append({
+                "act_id": data["act_id"], "article_number": str(article["article_number"]),
+                "article_label": article["article_label"], "article_title": article["article_title"],
+                "provision_id": provision["provision_id"], "parent_id": provision["parent_id"],
+                "statutory_number": provision["number"], "provision_kind": provision["provision_kind"],
+                "status": provision["status"], "norm_kind": provision.get("norm_kind"),
+                "who": provision.get("who"), "what": provision["text"] if active else None,
+                "quote": provision["quote"], "source_block": provision["source_block"],
+                "source_path": data["source"]["path"], "source_sha256": SOURCE_SHA,
+                "source_provenance": data["source"]["source_kind"],
+            })
+    columns = list(rows[0].keys())
+    csv_stream = io.StringIO(newline="")
+    writer = csv.DictWriter(csv_stream, fieldnames=columns, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    jsonl = lambda items: "".join(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n" for item in items)
+
+    editorial = [
+        {"act_id": data["act_id"], "article_label": article["article_label"], **note,
+         "source_path": data["source"]["path"], "source_sha256": SOURCE_SHA}
+        for article in data["articles"] for note in article["article_editorial_notes"]
+    ]
+    amendment_rows = []
+    for amendment in data["official_amendment_references"]:
+        for provision_id in amendment.get("affected_provisions", []):
+            amendment_rows.append({"act_id": data["act_id"], **amendment,
+                                   "provision_id": provision_id, "source_path": data["source"]["path"],
+                                   "source_sha256": SOURCE_SHA})
+    summary = {
+        "schema_version": 1, "act_id": data["act_id"], "package": data["package"], "as_of": data["as_of"],
+        "source_sha256": SOURCE_SHA,
+        "source_path": data["source"]["path"],
+        "formalization_status": data["status"], "coverage_stage": "locator_recorded",
+        **data["counts"], "norm_count": data["counts"]["active"],
+        "rule_classification": "provisional_lexical_normkind_annotations",
+        "legal_interpretation_proven": "no", "articles": [
+            {"article_label": article["article_label"], "article_title": article["article_title"],
+            "source_block_count": article["source_block_count"], "provision_count": len(article["provisions"]),
+            "active": sum(p["status"] == "active" for p in article["provisions"]),
+            "repealed": sum(p["status"] == "repealed" for p in article["provisions"]),
+            "editorial_note_count": len(article["article_editorial_notes"])} for article in data["articles"]],
+        "scope": data["scope"], "official_amendment_references": data["official_amendment_references"],
+        "boundary_headings": data["boundary_headings"], "cross_package_exclusion": data["cross_package_exclusion"],
+    }
+    boundary = [{"act_id": data["act_id"], **item, "source_path": data["source"]["path"], "source_sha256": SOURCE_SHA} for item in data["boundary_headings"]]
+    return {
+        "data/tver_code_articles91_100_metadata.json": json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        "RFElectionLaw/TverElectionCode/Articles91_100.lean": render_lean(data),
+        "results/tver-code-articles91-100-rules.jsonl": jsonl(rows),
+        "results/tver-code-articles91-100-rules.csv": csv_stream.getvalue(),
+        "results/tver-code-articles91-100-editorial-notes.jsonl": jsonl(editorial),
+        "results/tver-code-articles91-100-amendment-evidence.jsonl": jsonl(amendment_rows),
+        "results/tver-code-articles91-100-boundary-headings.jsonl": jsonl(boundary),
+        "results/tver-code-articles91-100-summary.json": json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    data = parse_source()
+    outputs = render(data)
+    tracked = {"RFElectionLaw/TverElectionCode/Articles91_100.lean"}
+    mismatches = []
+    for relative, content in outputs.items():
+        path = ROOT / relative
+        if relative not in tracked:
+            if not args.check:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8", newline="\n")
+            continue
+        if args.check:
+            if not path.exists() or path.read_text(encoding="utf-8") != content:
+                mismatches.append(relative)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="\n")
+    if mismatches:
+        raise SystemExit("Generated outputs differ: " + ", ".join(mismatches)))
+    if args.check:
+        print("Tver Election Code Articles 91–100 Lean output is reproducible.")
+    else:
+        print(json.dumps(data["counts"], ensure_ascki=False))
+
+
+if __name__ == "__main__":
+    main()

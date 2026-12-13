@@ -68,6 +68,17 @@ class FZ20OfficialSourceChainTests(unittest.TestCase):
         self.assertEqual(amendment["affected_articles"], [2, 6, 14, 15, 18])
         self.assertIn(amendment["capture_status"], {"pending_tls_capture", "tls_capture_verified", "capture_failed"})
 
+    def test_115_fz_history_capture_state_matches_the_primary_source_record(self):
+        source = self.data["amendment_115_fz"]
+        history = self.data["amendment_history"]["acts"][-1]
+        if source["capture_status"] == "capture_failed":
+            self.assertEqual(history["publication_status"], "official_publication_tls_capture_failed")
+            self.assertEqual(history["last_capture_error"], source["last_capture_error"])
+        elif source["capture_status"] == "tls_capture_verified":
+            self.assertEqual(history["publication_status"], "official_tls_copy_archived")
+        else:
+            self.assertEqual(history["publication_status"], "official_portal_publication_locator_recorded_pending_tls_capture")
+
     def test_current_consolidated_text_uses_official_integrated_bank_locator(self):
         source = self.data["official_current_text"]
         self.assertEqual(source["role"], "official_consolidated_current_text")

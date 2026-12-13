@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-13",
+  "act": {
+    "act_id": "tver-code-20-zo-2003",
+    "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
+    "adopted_by_legislative_assembly": "2003-03-25",
+    "signed": "2003-04-07",
+    "official_current_text_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
+    "official_current_text_capture_status": "locator_recorded_not_archived",
+    "last_located_amendment": {
+      "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО «О внесении изменений в Избирательный кодекс Тверской области»",
+      "adopted_by_legislative_assembly": "2026-10-29",
+      "signed": "2026-11-09",
+      "official_publication_date": "2026-11-10",
+      "official_publication_number": "6900202611100014",
+      "official_publication_locator": "https://publication.pravo.gov.ru/document/6900202611100014",
+      "effective_from": "2026-11-10",
+      "metadata_cross_check": "https://base.garant.ru/415251283/"
+    }
+  },
+  "source_artifacts": {
+    "user_supplied_mhtml": {
+      "path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "manifest_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json",
+      "source_kind": "user_supplied_mhtml_export",
+      "original_filename": "З-20-ЗО-07_04_2003.rtf",
+      "byte_length": 1316092,
+      "sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+      "html_payload_byte_length": 1303598,
+      "html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
+      "reported_download_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=117032849&page=all",
+      "transport_security": "unencrypted_http",
+      "server_authentication": "not_authenticated_by_tls",
+      "evidence_role": "research_input_only_not_an_official_capture"
+    },
+    "heading_preview": {
+      "path": "data/structure-preview/tver-code-20-zo-2003.json",
+      "evidence_role": "heading_level_preview_only",
+      "counts": {
+        "html_blocks": 2209,
+        "section_heading_occurrences": 14,
+        "article_heading_occurrences": 117,
+        "active_or_unspecified_article_headings": 103,
+        "repealed_article_headings": 11,
+        "excluded_article_headings": 3
+      },
+      "limitations": [
+        "Article-heading occurrences are not a count of legal provisions or formalized norms.",
+        "The preview does not represent paragraph, item, subitem or paragraph-level parent-child structure.",
+        "The preview must be manually validated before use as an authoritative inventory."
+      ]
+    }
+  },
+  "amendment_history_snapshots": [
+    {
+      "snapshot_id": "2026-58-ZO-preamble",
+      "stated_by": "Закон Тверской области от 09.11.2026 № 58-ЗО",
+      "source_class": "secondary_transcription_of_amending_act_preamble",
+      "reference_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+      "items": [
+        {
+          "date": "2003-09-03",
+          "number": "64-ЗО"
+        },
+        {
+          "date": "2004-04-12",
+          "number": "17-ЗО"
+        },
+        {
+          "date": "2005-06-21",
+          "number": "91-ЗО"
+        },
+        {
+          "date": "2006-10-10",
+          "number": "99-ЗО"
+        },
+        {
+          "date": "2007-04-28",
+          "number": "42-ЗО"
+        },
+        {
+          "date": "2007-09-27",
+          "number": "102-ЗО"
+        },
+        {
+          "date": "2008-07-01",
+          "number": "73-ЗО"
+        },
+        {
+          "date": "2009-05-28",
+          "number": "38-ЗО"
+        },
+        {
+          "date": "2010-07-06",
+          "number": "53-ЗО"
+        },
+        {
+          "date": "2010-11-18",
+          "number": "99-ЗО"
+        },
+        {
+          "date": "2011-10-06",
+          "number": "58-ЗО"
+        },
+        {
+          "date": "2012-07-05",
+          "number": "51-ЗО"
+        },
+        {
+          "date": "2012-12-27",
+          "number": "133-ЗО"
+        },
+        {
+          "date": "2013-05-30",
+          "number": "32-ЗО"
+        },
+        {
+          "date": "2014-05-29",
+          "number": "31-ЗО"
+        },
+        {
+          "date": "2014-12-24",
+          "number": "107-ЗО"
+        },
+        {
+          "date": "2015-05-28",
+          "number": "39-ЗО"
+        },
+        {
+          "date": "2016-04-29",
+          "number": "26-ЗО"
+        },
+        {
+          "date": "2016-06-16",
+          "number": "38-ЗО"
+        },
+        {
+          "date": "2017-04-17",
+          "number": "21-ЗО"
+        },
+        {
+          "date": "2017-05-26",
+          "number": "34-ЗО"
+        },
+        {
+          "date": "2018-05-11",
+          "number": "19-ЗО"
+        },
+        {
+          "date": "2018-11-09",
+          "number": "48-ЗО"
+        },
+        {
+          "date": "2019-06-05",
+          "number": "28-ЗО"
+        },
+        {
+          "date": "2020-06-02",
+          "number": "36-ЗО"
+        },
+        {
+          "date": "2021-04-05",
+          "number": "15-ЗО"
+        },
+        {
+          "date": "2021-05-28",
+          "number": "35-ЗО"
+        },
+        {
+          "date": "2022-05-12",
+          "number": "20-ЗО"
+        },
+        {
+          "date": "2023-04-12",
+          "number": "11-ЗО"
+        },
+        {
+          "date": "2023-07-11",
+          "number": "31-ЗО"
+        },
+        {
+          "date": "2024-05-27",
+          "number": "11-ЗО"
+        },
+        {
+          "date": "2024-12-21",
+          "number": "54-ЗО"
+        },
+        {
+          "date": "2025-07-01",
+          "number": "39-ЗО"
+        },
+        {
+          "date": "2026-05-29",
+          "number": "30-ЗО"
+        },
+        {
+          "date": "2026-06-16",
+          "number": "34-ЗО"
+        }
+      ]
+    },
+    {
+      "snapshot_id": "2025-39-ZO-preamble",
+      "stated_by": "Закон Тверской области от 01.07.2025 № 39-ЗО",
+      "source_class": "secondary_transcription_of_amending_act_preamble",
+      "reference_url": "https://base.garant.ru/412272442/1cafb24d049dcd1e7707a22d98e9858f/",
+      "items": [
+        {
+          "date": "2003-09-03",
+          "number": "64-ЗО"
+        },
+        {
+          "date": "2004-04-12",
+          "number": "17-ЗО"
+        },
+        {
+          "date": "2005-06-21",
+          "number": "91-ЗО"
+        },
+        {
+          "date": "2006-10-10",
+          "number": "99-ЗО"
+        },
+        {
+          "date": "2007-04-28",
+          "number": "42-ЗО"
+        },
+        {
+          "date": "2007-09-27",
+          "number": "102-ЗО"
+        },
+        {
+          "date": "2008-07-01",
+          "number": "73-ЗО"
+        },
+        {
+          "date": "2009-05-28",
+          "number": "38-ЗО"
+        },
+        {
+          "date": "2010-07-06",
+          "number": "53-ЗО"
+        },
+        {
+          "date": "2010-11-18",
+          "number": "99-ЗО"
+        },
+        {
+          "date": "2011-10-06",
+          "number": "58-ЗО"
+        },
+        {
+          "date": "2012-05-28",
+          "number": "34-ЗО"
+        },
+        {
+          "date": "2012-07-05",
+          "number": "51-ЗО"
+        },
+        {
+          "date": "2012-12-27",
+          "number": "133-ЗО"
+        },
+        {
+          "date": "2013-05-30",
+          "number": "32-ЗО"
+        },
+        {
+          "date": "2013-12-19",
+          "number": "122-ЗО"
+        },
+        {
+          "date": "2014-05-29",
+          "number": "31-ЗО"
+        },
+        {
+          "date": "2014-12-24",
+          "number": "107-ЗО"
+        },
+        {
+          "date": "2015-05-28",
+          "number": "39-ЗО"
+        },
+        {
+          "date": "2016-04-29",
+          "number": "26-ЗО"
+        },
+        {
+          "date": "2016-06-16",
+          "number": "38-ЗО"
+        },
+        {
+          "date": "2017-04-17",
+          "number": "21-ЗО"
+        },
+        {
+          "date": "2017-05-26",
+          "number": "34-ЗО"
+        },
+        {
+          "date": "2018-05-11",
+          "number": "19-ЗО"
+        },
+        {
+          "date": "2018-11-09",
+          "number": "48-ЗО"
+        },
+        {
+          "date": "2019-06-05",
+          "number": "28-ЗО"
+        },
+        {
+          "date": "2019-11-06",
+          "number": "64-ЗО"
+        },
+        {
+          "date": "2020-06-02",
+          "number": "36-ЗО"
+        },
+        {
+          "date": "2021-04-05",
+          "number": "15-ЗО"
+        },
+        {
+          "date": "2021-05-28",
+          "number": "35-ЗО"
+        },
+        {
+          "date": "2022-05-12",
+          "number": "20-ЗО"
+        },
+        {
+          "date": "2022-12-23",
+          "number": "91-ЗО"
+        },
+        {
+          "date": "2023-04-12",
+          "number": "11-ЗО"
+        },
+        {
+          "date": "2023-07-11",
+          "number": "31-ЗО"
+        },
+        {
+          "date": "2023-12-25",
+          "number": "82-ЗО"
+        },
+        {
+          "date": "2024-05-27",
+          "number": "11-ЗО"
+        },
+        {
+          "date": "2024-12-21",
+          "number": "54-ЗО"
+        }
+      ]
+    }
+  ],
+  "history_reconciliation": {
+    "status": "unresolved_difference_between_preambles",
+    "present_in_2025_39_zo_preamble_but_absent_from_2026_58_zo_preamble": [
+      {
+        "date": "2012-05-28",
+        "number": "34-ЗО"
+      },
+      {
+        "date": "2013-12-19",
+        "number": "122-ЗО"
+      },
+      {
+        "date": "2019-11-06",
+        "number": "64-ЗО"
+      },
+      {
+        "date": "2022-12-23",
+        "number": "91-ЗО"
+      },
+      {
+        "date": "2023-12-25",
+        "number": "82-ЗО"
+      }
+    ],
+    "interpretation": "An omission from the later amending-law preamble is not, by itself, evidence that the earlier amending act was repealed, never affected the Code, or is irrelevant to the Code's version history.",
+    "required_follow_up": "Check each discrepant amending law against its official publication and compare its operative provisions with the consolidated Code before declaring a complete amendment ledger."
+  },
+  "2026_58_zo_amendments": {
+    "source_class": "secondary_transcription_of_amending_act",
+    "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+    "official_publication_locator": "https://publication.pravo.gov.ru/document/6900202611100014",
+    "operations": [
+      {
+        "target": "Статья 32, пункт 7-1",
+        "effect": "При отмене отказа в заверении списка кандидатов организующая выборы комиссия повторно рассматривает вопрос о заверении не позднее одного дня после соответствующего решения комиссии или вступления в силу решения суда."
+      },
+      {
+        "target": "Статья 34, пункт 7",
+        "effect": "В предусмотренном случае документы для регистрации могут быть представлены после обычного срока, но не позднее пяти дней после решения о заверении и не позднее чем за пятнадцать дней до дня голосования."
+      },
+      {
+        "target": "Статья 36, пункт 1-1",
+        "effect": "Комиссия принимает решение о регистрации или отказе в регистрации в срок пункта 1 статьи 36, но не позднее чем за восемь дней до дня голосования."
+      }
+    ],
+    "evidence_limit": "The amendment's official publication is located, but its original official response bytes and TLS-authenticated capture are not present in this repository."
+  },
+  "coverage_policy": {
+    "current_stage": "locator_recorded",
+    "stage_change_in_this_package": false,
+    "reason": "Neither the user-supplied HTTP MHTML nor a heading-only preview satisfies the repository's requirement for an archived TLS-authenticated official text and a structure artifact derived from exactly those bytes."
+  },
+  "open_evidence_gaps": [
+    "Capture the consolidated Code from the official portal over HTTPS, preserving exact response bytes, final URL, headers, byte length, time and SHA-256.",
+    "Archive the original official publication of Law No. 58-ZO as a separate artifact.",
+    "Resolve the five amendment-history differences between the 2025 and 2026 amending-law preambles.",
+    "Build and test a provision-level parser; the current preview only extracts section and article headings.",
+    "Only after source and structure validation, formalize provisions in Lean in auditable batches."
+  ]
+}

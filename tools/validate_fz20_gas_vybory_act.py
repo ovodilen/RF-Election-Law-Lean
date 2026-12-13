@@ -69,7 +69,7 @@ def render_act_coverage() -> str:
         "theorem gasVyboryAct_article_count : gasVyboryActCoverage.length = 25 := by decide",
         "",
         "theorem gasVyboryAct_article_numbers :",
-        "    gasVyboryActArticleNumbers = List.range 25 |>.map (· + 1) := by decide",
+        "    gasVyboryActArticleNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25] := by decide",
         "",
         "theorem gasVyboryAct_coverage_complete :",
         "    gasVyboryActCoverage.all ArticleCoverage.complete = true := by decide",

@@ -161,3 +161,78 @@ def parse_source() -> dict:
     }
 
     articles = [article98, article99, article100]
+    assert [article["article_label"] for article in articles] == ARTICLE_LABELS
+    for article in articles:
+        assigned = ([p["source_block"] for p in article["provisions"] if p["source_block"] > 0]
+                    + [note["source_block"] for note in article["article_editorial_notes"]]
+                    + [ref["source_block"] for ref in article["status_references"]]
+                    + [heading["source_block"] for heading in article["structural_headings"]])
+        assert sorted(assigned) == list(range(1, article["source_block_count"] + 1)), (article["article_label"], assigned)
+        ids = [provision["provision_id"] for provision in article["provisions"]]
+        assert len(ids) == len(set(ids))
+        for provision in article["provisions"]:
+            if provision["parent_id"] is not None:
+                assert provision["parent_id"] in ids
+
+    all_provisions = [p for article in articles for p in article["provisions"]]
+    all_notes = [n for article in articles for n in article["article_editorial_notes"]]
+    counts = {
+        "article_count": len(articles), "source_block_count": sum(a["source_block_count"] for a in articles),
+        "provision_count": len(all_provisions), "active": sum(p["status"] == "active" for p in all_provisions),
+        "repealed": sum(p["status"] == "repealed" for p in all_provisions),
+        "excluded": sum(p["status"] == "excluded" for p in all_provisions),
+        "article_status_count": sum(p["provision_kind"] == "article_status" for p in all_provisions),
+        "editorial_note_count": len(all_notes), "status_reference_count": 0, "structural_heading_count": 0,
+    }
+    assert counts == {"article_count": 3, "source_block_count": 8, "provision_count": 7, "active": 6,
+                      "repealed": 1, "excluded": 0, "article_status_count": 1,
+                      "editorial_note_count": 2, "status_reference_count": 0, "structural_heading_count": 0}
+
+    exclusion = next((i, value) for i, value in enumerate(blocks) if re.match(r"^Статьи\s+88\s*[-–]\s*97\s*\.\s*\(Исключены", value, re.I))
+    boundary = [
+        {"source_block_index": section5_index + 1, "boundary_kind": "preceding_section_heading", "text": blocks[section5_index]},
+        {"source_block_index": next_article["index"] + 1, "boundary_kind": "next_article_heading", "text": blocks[next_article["index"]]},
+        {"source_block_index": exclusion[0] + 1, "boundary_kind": "cross_package_exclusion_evidence", "text": exclusion[1]},
+    ]
+
+    amendments = [
+        {"citation": "Закон Тверской области от 28.05.2009 № 38-ЗО", "publication_url": None,
+         "secondary_text_url": "https://tver-gov.ru/doc/85709", "publication_number": None,
+         "published_on": "2009-05-28", "entry_into_force": "после истечения десяти дней со дня официального опубликования (точная дата публикации не установлена)",
+         "affected_articles_in_this_package": ["100"], "affected_provisions": ["article-100/paragraph-3"],
+         "official_binary_archived": False,
+         "verification_note": "Статья 1, пункт 34 закона дополнил статью 100 пунктом 3 с формулой «не позднее чем через шесть месяцев». В MHTML записано «через один год»; в Norm.what применяется подтверждённая редакция, а Norm.quote сохраняет расхождение исходной копии."},
+        {"citation": "Закон Тверской области от 01.07.2025 № 39-ЗО", "publication_url": "https://publication.pravo.gov.ru/document/6900202507020003",
+         "publication_number": "6900202507020003", "published_on": "2025-07-02", "entry_into_force": "2025-07-02",
+         "affected_articles_in_this_package": ["99", "100"], "affected_provisions": ["article-99/paragraph-1", "article-100/paragraph-3"],
+         "official_binary_archived": False,         "verification_note": "Статья 1, пункт 63 заменяет в пункте 1 статьи 99 слова «законом Тверской области» словами «федеральным законом»; MHTML уже содержит эту редакцию. Пункт 64 статьи 1 уточняет ссылку на Федеральный закон в пункте 3 статьи 100; MHTML также содержит полную ссылку. Это не меняет шестимесячный срок, установленный Законом № 38-ЗО от 28.05.2009."},
+        {"citation": "Закон Тверской области от 20.02.2026 № 1-ЗО", "publication_url": None,
+         "secondary_text_url": "https://www.garant.ru/hotlaw/tver/2018938/", "publication_number": None,
+         "published_on": "2026-02-20", "entry_into_force": "2026-02-20", "affected_articles_in_this_package": [],
+         "affected_articles_outside_package": ["22"], "official_binary_archived": False,
+         "verification_note": "Изменяет статью 22; прямого изменения статей 98–100 не выявлено."},
+        {"citation": "Закон Тверской области от 29.05.2026 № 30-ЗО", "publication_url": "https://publication.pravo.gov.ru/document/6900202606010010",
+         "publication_number": "6900202606010010", "published_on": "2026-06-01", "entry_into_force": "2026-06-01",
+         "affected_articles_in_this_package": [], "affected_articles_outside_package": ["4", "13", "16", "17", "23", "26", "30", "32", "34", "39", "45", "47", "51", "54", "60", "61", "63", "64", "65"],
+         "official_binary_archived": False, "verification_note": "Закон содержит также корректировку переходных положений закона 39-ЗО 2025 года; прямого изменения статей 98–100 не выявлено."},
+        {"citation": "Закон Тверской области от 16.06.2026 № 34-ЗО", "publication_url": "https://publication.pravo.gov.ru/document/6900202606160002",
+         "publication_number": "6900202606160002", "published_on": "2026-06-16", "entry_into_force": "2026-06-16",
+         "affected_articles_in_this_package": [], "affected_articles_outside_package": ["32", "34", "36"],
+         "official_binary_archived": False, "verification_note": "Прямого изменения статей 98–100 не выявлено."},
+        {"citation": "Закон Тверской области от 09.11.2026 № 58-ЗО", "publication_url": "https://publication.pravo.gov.ru/document/6900202611100014",
+         "publication_number": "6900202611100014", "published_on": "2026-11-10", "entry_into_force": "2026-11-10",
+         "affected_articles_in_this_package": [], "affected_articles_outside_package": ["32", "34", "36"],
+         "official_binary_archived": False, "verification_note": "Прямого изменения статей 98–100 не выявлено."},
+    ]
+
+    return {
+        "schema_version": 1, "act_id": "tver-code-20-zo-2003",
+        "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
+        "package": "articles-91-100", "as_of": "2026-12-14",
+        "status": "provisional_formalization_from_user_supplied_http_copy_with_amendment_reconciliation",
+        "scope": {
+            "requested_range": "91–100", "actual_article_labels": ARTICLE_LABELS,
+            "labels_without_article_heading": ["91", "92", "93", "94", "95", "96", "97"],
+            "explicitly_excluded_range": "88–97",
+            "scope_note": "The source explicitly excludes Articles 88–97. Within requested range 91–100, only Article 98 (repealed), Article 99 and Article 100 have headings. No absent article text is synthesized.",
+            "article_100_numbering_note": "The supplied MHTML has two unnumbered text blocks before numbered paragraph 2. They are retained as article_body records; no paragraph number 1 is invented.",

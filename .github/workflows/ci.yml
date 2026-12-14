@@ -38,6 +38,7 @@ jobs:
       - run: python tools/export_tver_code_articles71_80_rules.py
       - run: python tools/export_tver_code_articles81_90_rules.py
       - run: python tools/export_tver_code_articles91_100_rules.py
+      - run: python tools/export_tver_code_articles101_110_rules.py
       - uses: leanprover/lean-action@v1
         with:
           build: true
@@ -156,6 +157,22 @@ jobs:
             results/tver-code-articles91-100-boundary-headings.jsonl
             results/tver-code-articles91-100-summary.json
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tver-code-articles101-110-formalization
+          path: |
+            RFElectionLaw/TverElectionCode/Articles101_110.lean
+            data/tver_code_articles101_110_metadata.json
+            results/tver-code-articles101-110-rules.jsonl
+            results/tver-code-articles101-110-rules.csv
+            results/tver-code-articles101-110-editorial-notes.jsonl
+            results/tver-code-articles101-110-status-references.jsonl
+            results/tver-code-articles101-110-amendment-evidence.jsonl
+            results/tver-code-articles101-110-boundary-headings.jsonl
+            results/tver-code-articles101-110-historical-heading-notes.jsonl
+            results/tver-code-articles101-110-structural-conflicts.jsonl
+            results/tver-code-articles101-110-summary.json
+
   inventory:
     name: Inventory validation
     runs-on: ubuntu-latest
@@ -174,6 +191,7 @@ jobs:
       - run: python tools/export_tver_code_articles71_80_rules.py
       - run: python tools/export_tver_code_articles81_90_rules.py
       - run: python tools/export_tver_code_articles91_100_rules.py
+      - run: python tools/export_tver_code_articles101_110_rules.py
       - run: git diff --exit-code -- data/tver_code_articles1_10_metadata.json RFElectionLaw/TverElectionCode/Articles1_10.lean results/tver-code-articles1-10-rules.jsonl results/tver-code-articles1-10-rules.csv results/tver-code-articles1-10-summary.json
       - run: git diff --exit-code -- data/tver_code_articles11_20_metadata.json RFElectionLaw/TverElectionCode/Articles11_20.lean results/tver-code-articles11-20-rules.jsonl results/tver-code-articles11-20-rules.csv results/tver-code-articles11-20-summary.json
       - run: git diff --exit-code -- data/tver_code_articles21_30_metadata.json RFElectionLaw/TverElectionCode/Articles21_30.lean results/tver-code-articles21-30-rules.jsonl results/tver-code-articles21-30-rules.csv results/tver-code-articles21-30-structured-lists.jsonl results/tver-code-articles21-30-status-references.jsonl results/tver-code-articles21-30-editorial-notes.jsonl results/tver-code-articles21-30-summary.json

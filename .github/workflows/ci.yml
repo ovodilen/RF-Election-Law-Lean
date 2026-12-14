@@ -170,6 +170,7 @@ jobs:
             results/tver-code-articles101-110-amendment-evidence.jsonl
             results/tver-code-articles101-110-boundary-headings.jsonl
             results/tver-code-articles101-110-historical-heading-notes.jsonl
+            results/tver-code-articles101-110-structural-headings.jsonl
             results/tver-code-articles101-110-structural-conflicts.jsonl
             results/tver-code-articles101-110-summary.json
 

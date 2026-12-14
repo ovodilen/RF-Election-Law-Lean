@@ -464,7 +464,7 @@ jobs:
 
   commit_tver_101_110_generated:
     name: Commit generated Articles 101–110 outputs
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'codex/tver-code-articles101-110-lean-2026-12-14'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/tver-code-articles101-110-lean-2026-12-14'
     needs: [lean, inventory]
     runs-on: ubuntu-latest
     permissions:
@@ -472,7 +472,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref }}
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -480,7 +480,7 @@ jobs:
       - run: python tools/export_tver_code_articles101_110_rules.py
       - name: Commit reproducible outputs when changed
         env:
-          BRANCH: ${{ github.head_ref }}
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -108,8 +108,14 @@ class TverCodeArticles101To110Tests(unittest.TestCase):
                 [p["source_block"] for p in article["provisions"] if p["source_block"] > 0]
                 + [n["source_block"] for n in article["article_editorial_notes"]]
                 + [r["source_block"] for r in article["status_references"]]
+                + [h["source_block"] for h in article["structural_headings"]]
             )
             self.assertEqual(sorted(assigned), list(range(1, article["source_block_count"] + 1)))
+
+    def test_article_107_boundary_heading_is_preserved(self):
+        article = next(a for a in self.data["articles"] if a["article_label"] == "107")
+        self.assertEqual(len(article["structural_headings"]), 1)
+        self.assertTrue(article["structural_headings"][0]["text"].startswith("РАЗДЕЛ 6."))
 
     def test_all_amendment_references_are_separately_identified(self):
         refs = {r["citation"]: r for r in self.data["official_amendment_references"]}
@@ -132,6 +138,7 @@ class TverCodeArticles101To110Tests(unittest.TestCase):
             ROOT / "results/tver-code-articles101-110-rules.csv",
             ROOT / "results/tver-code-articles101-110-status-references.jsonl",
             ROOT / "results/tver-code-articles101-110-amendment-evidence.jsonl",
+            ROOT / "results/tver-code-articles101-110-structural-headings.jsonl",
         ]:
             self.assertTrue(path.exists())
 

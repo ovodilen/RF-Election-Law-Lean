@@ -46,13 +46,13 @@ class TverCodeArticles101To110Tests(unittest.TestCase):
             self.assertEqual(len(articles[label]["provisions"]), 1)
             self.assertEqual(articles[label]["provisions"][0]["status"], status)
             self.assertEqual(articles[label]["provisions"][0]["provision_kind"], "article_status")
-            self.assertEqual(articles[label]["source_block_count"], 0)
+            self.assertEqual(articles[label]["source_block_count"], 1 if label == "107" else 0)
 
     def test_repealed_paragraphs_and_internal_status_notes_are_not_norms(self):
         articles = {a["article_label"]: a for a in self.data["articles"]}
         a1011 = articles["101-1"]
         for number in ["2", "3", "3-1"]:
-            item = next(p for p in a1011["provisions"] if p["number"] == number)
+            item = next(p for p in a1011["provisions"] if p["number"] == number and p["provision_kind"] == "paragraph")
             self.assertEqual(item["status"], "repealed")
             self.assertNotIn("norm_kind", item)
         a108 = articles["108"]

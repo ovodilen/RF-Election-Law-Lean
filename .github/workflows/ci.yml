@@ -476,33 +476,3 @@ jobs:
             results/fz20-gas-vybory-act-rules.jsonl
             results/fz20-gas-vybory-act-rules.csv
             results/fz20-gas-vybory-act-summary.json
-
-  commit_tver_101_110_generated:
-    name: Commit generated Articles 101–110 outputs
-    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/tver-code-articles101-110-lean-2026-12-14'
-    needs: [lean, inventory]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python tools/export_tver_code_articles101_110_rules.py
-      - name: Commit reproducible outputs when changed
-        env:
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add RFElectionLaw/TverElectionCode/Articles101_110.lean data/tver_code_articles101_110_metadata.json results/tver-code-articles101-110-*
-          if git diff --cached --quiet; then
-            echo "Generated Articles 101–110 outputs are already committed."
-          else
-            git commit -m "Add generated Tver Election Code Articles 101–110 outputs"
-            git push origin "HEAD:refs/heads/$BRANCH"
-          fi

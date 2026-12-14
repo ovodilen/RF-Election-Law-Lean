@@ -9,3 +9,4 @@ import RFElectionLaw.TverElectionCode.Articles71_80
 import RFElectionLaw.TverElectionCode.Articles81_90
 import RFElectionLaw.TverElectionCode.Articles91_100
 import RFElectionLaw.TverElectionCode.Articles101_110
+import RFElectionLaw.TverElectionCode.Article111_Appendices

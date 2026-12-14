@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-code-20-zo-2003",
+  "package": "article-111-and-appendices-1-9",
+  "as_of": "2026-12-14",
+  "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
+  "source": {
+    "path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json",
+    "source_kind": "user_supplied_mhtml_export",
+    "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+    "source_byte_length": 1316092,
+    "html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
+    "html_payload_byte_length": 1303598,
+    "reported_provenance": "reported_http_in_existing_source_intake",
+    "official_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
+    "transport_security": "unencrypted_http",
+    "server_authentication": "not_authenticated_by_tls",
+    "coverage_effect": "none; coverage remains locator_recorded"
+  },
+  "formalization_status": "provisional_structural_formalization_from_user_supplied_http_copy",
+  "coverage_stage": "locator_recorded",
+  "scope": {
+    "actual_article_labels": [
+      "111"
+    ],
+    "absent_article_labels": [
+      "112",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120"
+    ],
+    "appendix_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "no_fictitious_articles": true,
+    "note": "The supplied MHTML contains Article 111 as the final article heading. It marks Article 111 as repealed. The document then proceeds to Appendices 1–9; no Article 112–120 headings occur in the supplied source. The appendices are inventoried separately and are not represented as numbered articles."
+  },
+  "counts": {
+    "article_count": 1,
+    "appendix_count": 9,
+    "active_appendices": 1,
+    "repealed_appendices": 5,
+    "excluded_appendices": 3,
+    "appendices_source_block_count": 81,
+    "source_block_count": 86,
+    "closing_metadata_count": 4,
+    "appendix9_form_field_group_count": 14
+  },
+  "appendix_statuses": [
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "appendix_number": 1,
+      "status": "repealed",
+      "source_heading": "Приложение N 1",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 05.07.2012 N 51-ЗО.",
+      "source_block_count": 4,
+      "form_field_group_count": 0,
+      "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747"
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "appendix_number": 2,
+      "status": "repealed",
+      "source_heading": "Приложение N 2",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 29.05.2014 N 31-ЗО.",
+      "source_block_count": 4,
+      "form_field_group_count": 0,
+      "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747"
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "appendix_number": 3,
+      "status": "repealed",
+      "source_heading": "Приложение N 3",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 29.05.2014 N 31-ЗО.",
+      "source_block_count": 4,
+      "form_field_group_count": 0,
+      "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747"
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "appendix_number": 4,
+      "status": "excluded",
+      "source_heading": "Приложение N 4",
+      "title": "ИТОГОВЫЙ ПРОТОКОЛ проверки и подсчета числа подписей избирателей в поддержку выдвижения кандидата в депутаты (на должность)",
+      "status_text": "Приложение исключено. - Закон Тверской области от 12.04.2004 N 17-ЗО.",
+      "source_block_count": 6,
+      "form_field_group_count": 0,
+      "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747"
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "appendix_number": 5,
+      "status": "excluded",
+      "source_heading": "Приложение N 5",
+      "title": "СВЕДЕНИЯ О РАЗМЕРЕ И ОБ ИСТОЧНИКАХ ДОХОДОВ, ИМУЩЕСТВЕ, ПРИНАДЛЕЖАЩЕМ КАНДИДАТУ НА ПРАВЕ СОБСТВЕННОСТИ, О ВКЛАДАХ В БАНКАХ, ЦЕННЫХ БУМАГАХ",
+      "status_text": "Исключены. - Закон Тверской области от 28.04.2007 N 42-ЗО.",
+      "source_block_count": 6,
+      "form_field_group_count": 0,
+      "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747"
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "appendix_number": 6,
+      "status": "excluded",
+      "source_heading": "Приложение N 6",
+      "title": "Контрольные соотношения данных, внесенных в протокол об итогах голосования (числами обозначены строки протокола, пронумерованные в соответствии со статьей 63 настоящего Кодекса)",
+      "status_text": "Приложение N 6 исключено. - Закон Тверской области от 10.10.2006 N 99-ЗО.",
+      "source_block_count": 6,
+      "form_field_group_count": 0,
+      "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747"
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "appendix_number": 7,
+      "status": "repealed",
+      "source_heading": "Приложение N 7",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 05.07.2012 N 51-ЗО.",
+      "source_block_count": 4,
+      "form_field_group_count": 0,
+      "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747"
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "appendix_number": 8,
+      "status": "repealed",
+      "source_heading": "Приложение N 8",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 29.05.2014 N 31-ЗО.",
+      "source_block_count": 4,
+      "form_field_group_count": 0,
+      "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747"
+    },
+    {
+      "act_id": "tver-code-20-zo-2003",
+      "appendix_number": 9,
+      "status": "active",
+      "source_heading": "Приложение 9",
+      "title": "ЛИСТ ПОДДЕРЖКИ КАНДИДАТА — Выборы Губернатора Тверской области",
+      "status_text": null,
+      "source_block_count": 43,
+      "form_field_group_count": 14,
+      "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+      "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747"
+    }
+  ],
+  "official_amendment_reference_count": 10,
+  "legal_interpretation_proven": false,
+  "notes": [
+    "The source is a user-provided MHTML copy reported as retrieved over unencrypted HTTP. The byte hash pins the supplied file but does not authenticate the official server or transport.",
+    "The status classifications reproduce the status labels shown in the supplied copy; they are not an independent legal-currentness determination.",
+    "Appendix 9 is a form. Its blank fields, table columns, notarial endorsement, note and footnote are modeled as source structure and form-field groups, not as 14 separate substantive legal norms.",
+    "The cited amending laws are recorded as source evidence; their official binary texts are not archived in this package."
+  ]
+}

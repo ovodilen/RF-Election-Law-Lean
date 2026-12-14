@@ -20,7 +20,7 @@ ARTICLE_LABELS = ["101", "101-1", "102", "103", "104", "104-1", "105", "106", "1
 ARTICLE_RE = re.compile(r"^Статья\s+([0-9]+(?:[-.][0-9]+)*)\s*\.?\s*(.*)$", re.I)
 NUMBER_RE = re.compile(r"^(\d+(?:[-.]\d+)*)([.)])\s*(.*)$")
 LETTER_RE = re.compile(r"^([а-яё](?:-\d+)?)[)]\s*(.*)$", re.I)
-STATUS_RE = re.compile(r"(утратил[аи]? силу|утратили силу|исключен[аыо]?)", re.I)
+STATUS_RE = re.compile(r"(утратил[аи]? силу|утратили силу|исключен[аыо]?\\b)", re.I)
 SECTION_RE = re.compile(r"^(?:ГЛАВА|РАЗДЕЛ|ПОДРАЗДЕЛ)\s+", re.I)
 EDITORIAL_RE = re.compile(
     r"^\((?:(?:наименовани[ея]|статья|пункт(?:ы)?|абзац(?:ы)?|подпункт(?:ы)?|часть|части)"
@@ -248,12 +248,16 @@ def parse_source() -> dict:
                 if letter and parent:
                     number = letter.group(1)
                     pid = f"{parent}/subitem-{number}"
-                    provisions.append({
+                    status = status_of(value) if STATUS_RE.search(value) else "active"
+                    record = {
                         "provision_id": pid, "number": number, "parent_id": parent,
-                        "provision_kind": "subitem", "status": "active", "source_block": block_no,
-                        "text": value, "quote": value, "norm_kind": norm_kind(value),
-                        "who": "Субъект, указанный в тексте положения",
-                    })
+                        "provision_kind": "subitem", "status": status, "source_block": block_no,
+                        "text": value, "quote": value,
+                    }
+                    if status == "active":
+                        record["norm_kind"] = norm_kind(value)
+                        record["who"] = "Субъект, указанный в тексте положения"
+                    provisions.append(record)
                     if value.rstrip().endswith("."):
                         parent = None
                         list_parent = None

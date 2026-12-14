@@ -185,7 +185,7 @@ def render_lean(data: dict) -> str:
         )
     package_indices = ", ".join(str(item["source_block_index"]) for item in source_records(data))
     lines += [
-        " ]", "",
+        "]", "",
         "def tverCodeArticle111AppendicesCoverage : List ArticleCoverage := [tverArticle111Coverage]",
         "",
         f"def tverCodeArticle111AppendicesPackageSourceBlockIndices : List Nat := [{package_indices}]",

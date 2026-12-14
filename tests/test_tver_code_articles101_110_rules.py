@@ -60,6 +60,16 @@ class TverCodeArticles101To110Tests(unittest.TestCase):
             item = next(p for p in a108["provisions"] if p["number"] == number)
             self.assertEqual(item["status"], "repealed")
             self.assertNotIn("norm_kind", item)
+        a106 = articles["106"]
+        item = next(p for p in a106["provisions"] if p["provision_id"] == "article-106/paragraph-6/subitem-в")
+        self.assertEqual(item["status"], "repealed")
+        self.assertNotIn("norm_kind", item)
+
+    def test_article_106_1_clause_containing_the_word_exception_remains_active(self):
+        article = next(a for a in self.data["articles"] if a["article_label"] == "106-1")
+        item = next(p for p in article["provisions"] if p["provision_id"] == "article-106-1/paragraph-4-3")
+        self.assertEqual(item["status"], "active")
+        self.assertIn("не более двух раз", item["text"])
 
     def test_article_101_preserves_repeal_notes_and_live_commission_text(self):
         article = next(a for a in self.data["articles"] if a["article_label"] == "101")

@@ -156,7 +156,7 @@ def render_lean(data: dict) -> str:
             f"statusText := {q(appendix['status_text'] or '')}, sourceBlockIndices := [{source_indices}] }}"
             + ("," if index + 1 < len(data["appendices"]) else "")
         )
-    lines += [" ]", "", "def tverCodeAppendixSourceBlocks : List TverCodeAppendixSourceBlock := ["]
+    lines += ["]", "", "def tverCodeAppendixSourceBlocks : List TverCodeAppendixSourceBlock := ["]
     source_blocks = [
         (appendix["appendix_number"], block)
         for appendix in data["appendices"] for block in appendix["source_blocks"]
@@ -168,7 +168,7 @@ def render_lean(data: dict) -> str:
             f"kind := {q(block['kind'])}, text := {q(block['text'])} }}"
             + ("," if index + 1 < len(source_blocks) else "")
         )
-    lines += [" ]", "", "def tverCodeAppendix9FormFields : List TverCodeAppendixFormField := ["]
+    lines += ["]", "", "def tverCodeAppendix9FormFields : List TverCodeAppendixFormField := ["]
     fields = next(item for item in data["appendices"] if item["appendix_number"] == 9)["form_fields"]
     for index, field in enumerate(fields):
         indices = ", ".join(str(item) for item in field["source_block_indices"])
@@ -177,7 +177,7 @@ def render_lean(data: dict) -> str:
             f"sourceBlockIndices := [{indices}] }}"
             + ("," if index + 1 < len(fields) else "")
         )
-    lines += [" ]", "", "def tverCodeClosingMetadata : List TverCodeClosingMetadata := ["]
+    lines += ["]", "", "def tverCodeClosingMetadata : List TverCodeClosingMetadata := ["]
     for index, item in enumerate(data["closing_metadata"]):
         lines.append(
             f"  {{ sourceBlockIndex := {item['source_block_index']}, kind := {q(item['kind'])}, text := {q(item['text'])} }}"

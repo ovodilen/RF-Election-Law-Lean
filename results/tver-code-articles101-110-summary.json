@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-code-20-zo-2003",
+  "package": "articles-101-110",
+  "as_of": "2026-12-14",
+  "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
+  "source": {
+    "path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json",
+    "source_kind": "user_supplied_mhtml_export",
+    "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+    "source_byte_length": 1316092,
+    "html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
+    "html_payload_byte_length": 1303598,
+    "reported_provenance": "reported_http_in_existing_source_intake",
+    "official_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
+    "transport_security": "unencrypted_http",
+    "server_authentication": "not_authenticated_by_tls",
+    "coverage_effect": "none; coverage remains locator_recorded"
+  },
+  "formalization_status": "provisional_formalization_from_user_supplied_http_copy_with_structural_reconciliation",
+  "coverage_stage": "locator_recorded",
+  "counts": {
+    "article_count": 13,
+    "source_block_count": 95,
+    "provision_count": 81,
+    "active": 68,
+    "repealed": 11,
+    "excluded": 2,
+    "article_status_count": 5,
+    "editorial_note_count": 12,
+    "status_reference_count": 6,
+    "historical_heading_note_count": 1,
+    "structural_heading_count": 1
+  },
+  "scope": {
+    "requested_range": "101–110",
+    "actual_article_labels": [
+      "101",
+      "101-1",
+      "102",
+      "103",
+      "104",
+      "104-1",
+      "105",
+      "106",
+      "106-1",
+      "107",
+      "108",
+      "109",
+      "110"
+    ],
+    "labels_without_article_heading": [],
+    "inserted_article_labels": [
+      "101-1",
+      "104-1",
+      "106-1"
+    ],
+    "duplicate_heading_labels": [
+      "106"
+    ],
+    "historical_heading_events": [
+      {
+        "article_label": "106",
+        "status": "excluded",
+        "source_block_index": 2146,
+        "source_text": "Статья 106 . Исключена. - Закон Тверской области от 10.10.2006 N 99 -ЗО.",
+        "note": "A separate active Article 106 heading follows; this exclusion line is retained as a historical heading event."
+      }
+    ],
+    "scope_note": "All numeric labels 101–110 occur in the extracted source, with inserted labels 101-1, 104-1 and 106-1. The source has two Article 106 heading events: an exclusion note followed by a separate substantive Article 106 heading. The former is preserved as a historical heading event, not merged into the active Article 106.",
+    "unnumbered_policy": "Unnumbered body blocks remain source-order records; no paragraph number is inferred when source numbering is absent."
+  },
+  "unresolved_structural_conflicts": [
+    {
+      "issue_id": "article-101-1-paragraph-3-structure",
+      "provision_id": "article-101-1/paragraph-3",
+      "source_status_line": "3. (Утратил силу - Закон Тверской области от 01.07.2025 г. № 39-ЗО)",
+      "following_source_text": "В случае преобразования муниципальных образований Тверской области вид избирательной системы, применяемой при проведении выборов депутатов представительного органа преобразованного муниципального образования первого созыва, устанавливается соответствующим законом Тверской области в соответствии с установленными пунктами 2 и 3 настоящей статьи видами избирательных систем. (Дополнен - Закон Тверской области от 12.05.2022 г. № 20-ЗО)",
+      "following_editorial_note": "(Пункт 3 в редакции Закона Тверской области от 28.05.2012 г. N 34-ЗО)",
+      "cross_reference_in_source": "Пункт 5 статьи 101-1 отсылает к установленным пунктом 3 видам избирательных систем.",
+      "status": "unresolved",
+      "handling": "The numbered repealed paragraph record and the following unnumbered text are preserved separately; no paragraph number is inferred for the unnumbered text."
+    }
+  ],
+  "article_headings": [
+    {
+      "article_label": "101",
+      "article_title": "Система избирательных комиссий по выборам в органы местного самоуправления",
+      "status": "active"
+    },
+    {
+      "article_label": "101-1",
+      "article_title": "Избирательные системы, которые могут применяться при проведении выборов в органы местного самоуправления (В редакции Закона Тверской области от 28.05.2009 г. N 38-ЗО)",
+      "status": "active"
+    },
+    {
+      "article_label": "102",
+      "article_title": "Выдвижение кандидатов (списков кандидатов) в депутаты представительных органов муниципальных образований, на выборные должности муниципальных образований (В редакции Законов Тверской области от 10.10.2006 г. N 99-ЗО; от 12.05.2022 г. № 20-ЗО)",
+      "status": "active"
+    },
+    {
+      "article_label": "103",
+      "article_title": "(Утратила силу - Закон Тверской области от 21.12.2024 г. № 54-ЗО)",
+      "status": "repealed"
+    },
+    {
+      "article_label": "104",
+      "article_title": "Финансовое обеспечение подготовки и проведения выборов депутатов представительных органов муниципальных образований, выборных должностных лиц местного самоуправления",
+      "status": "active"
+    },
+    {
+      "article_label": "104-1",
+      "article_title": "(Утратила силу - Закон Тверской области от 28.05.2015 № 39-ЗО)",
+      "status": "repealed"
+    },
+    {
+      "article_label": "105",
+      "article_title": "Утратила силу. - Закон Тверской области от 06.07.2010 N 53-ЗО.",
+      "status": "repealed"
+    },
+    {
+      "article_label": "106",
+      "article_title": "Особенности проведения выборов главы муниципального образования с применением мажоритарной избирательной системы абсолютного большинства",
+      "status": "active"
+    },
+    {
+      "article_label": "106-1",
+      "article_title": "Распределение депутатских мандатов внутри муниципального списка кандидатов",
+      "status": "active"
+    },
+    {
+      "article_label": "107",
+      "article_title": "(Исключена - Закон Тверской области от 10.10.2006 г. N 99-ЗО)",
+      "status": "excluded"
+    },
+    {
+      "article_label": "108",
+      "article_title": "Вступление в силу настоящего Кодекса",
+      "status": "active"
+    },
+    {
+      "article_label": "109",
+      "article_title": "Применение настоящего Кодекса",
+      "status": "active"
+    },
+    {
+      "article_label": "110",
+      "article_title": "(Исключена - Закон Тверской области от 21.06.2005 г. N 91-ЗО)",
+      "status": "excluded"
+    }
+  ],
+  "legal_interpretation_proven": false
+}

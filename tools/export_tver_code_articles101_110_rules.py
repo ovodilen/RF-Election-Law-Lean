@@ -21,6 +21,7 @@ ARTICLE_RE = re.compile(r"^Статья\s+([0-9]+(?:[-.][0-9]+)*)\s*\.?\s*(.*)$"
 NUMBER_RE = re.compile(r"^(\d+(?:[-.]\d+)*)([.)])\s*(.*)$")
 LETTER_RE = re.compile(r"^([а-яё](?:-\d+)?)[)]\s*(.*)$", re.I)
 STATUS_RE = re.compile(r"(утратил[аи]? силу|утратили силу|исключен[аыо]?)", re.I)
+SECTION_RE = re.compile(r"^(?:ГЛАВА|РАЗДЕЛ|ПОДРАЗДЕЛ)\s+", re.I)
 EDITORIAL_RE = re.compile(
     r"^\((?:(?:наименовани[ея]|статья|пункт(?:ы)?|абзац(?:ы)?|подпункт(?:ы)?|часть|части)"
     r"[\s\S]*?(?:дополнен|дополнена|дополнено|дополнены|в редакции|изложен|изложена)"
@@ -152,6 +153,7 @@ def parse_source() -> dict:
         provisions = []
         notes = []
         status_refs = []
+        structural = []
         disposition = None
         if re.search(r"утратил[аи]? силу", title, re.I):
             disposition = "repealed"
@@ -170,11 +172,27 @@ def parse_source() -> dict:
                 "text": quote,
                 "quote": quote,
             })
+            for block_no, value in enumerate(body_blocks, 1):
+                if SECTION_RE.match(value):
+                    structural.append({"source_block": block_no, "text": value})
+                elif is_status_note(value):
+                    status_refs.append({
+                        "target_id": f"article-{label}/historical-status-{len(status_refs) + 1}",
+                        "target_kind": "historical_status_note", "status": status_of(value),
+                        "source_block": block_no, "text": value, "quote": value,
+                    })
+                else:
+                    structural.append({"source_block": block_no, "text": value})
         else:
             parent = None
             list_parent = None
             child_counts = {}
             for block_no, value in enumerate(body_blocks, 1):
+                if SECTION_RE.match(value):
+                    structural.append({"source_block": block_no, "text": value})
+                    parent = None
+                    list_parent = None
+                    continue
                 if is_status_note(value):
                     status_refs.append({
                         "target_id": f"article-{label}/historical-status-{len(status_refs) + 1}",
@@ -271,7 +289,7 @@ def parse_source() -> dict:
             "provisions": provisions,
             "article_editorial_notes": notes,
             "status_references": status_refs,
-            "structural_headings": [],
+            "structural_headings": structural,
         })
 
     for article in articles:
@@ -279,6 +297,7 @@ def parse_source() -> dict:
             [p["source_block"] for p in article["provisions"] if p["source_block"] > 0]
             + [n["source_block"] for n in article["article_editorial_notes"]]
             + [r["source_block"] for r in article["status_references"]]
+            + [h["source_block"] for h in article["structural_headings"]]
         )
         assert sorted(assigned) == list(range(1, article["source_block_count"] + 1)), (
             article["article_label"], article["source_block_count"], assigned
@@ -292,6 +311,7 @@ def parse_source() -> dict:
     all_provisions = [p for article in articles for p in article["provisions"]]
     all_notes = [n for article in articles for n in article["article_editorial_notes"]]
     all_status_refs = [r for article in articles for r in article["status_references"]]
+    all_structural = [h for article in articles for h in article["structural_headings"]]
     counts = {
         "article_count": len(articles),
         "source_block_count": sum(a["source_block_count"] for a in articles),
@@ -303,6 +323,7 @@ def parse_source() -> dict:
         "editorial_note_count": len(all_notes),
         "status_reference_count": len(all_status_refs),
         "historical_heading_note_count": len(legacy_106),
+        "structural_heading_count": len(all_structural),
     }
 
     historical_heading_notes = [{
@@ -543,7 +564,26 @@ def render_lean(data: dict) -> str:
             f"theorem {cov}_valid : {cov}.valid = true := by decide", "",
         ]
 
+    structural_headings = [
+        {"article_label": article["article_label"], **heading}
+        for article in data["articles"] for heading in article["structural_headings"]
+    ]
     lines += [
+        "structure TverCodeStructuralHeading101_110 where",
+        "  articleLabel : String",
+        "  sourceBlock : Nat",
+        "  text : String",
+        "  deriving Repr", "",
+        "def tverCodeArticles101_110StructuralHeadings : List TverCodeStructuralHeading101_110 := [",
+    ]
+    for index, heading in enumerate(structural_headings):
+        comma = "," if index + 1 < len(structural_headings) else ""
+        lines.append(
+            f"  {{ articleLabel := {q(heading['article_label'])}, sourceBlock := {heading['source_block']}, "
+            f"text := {q(heading['text'])} }}{comma}"
+        )
+    lines += [
+        "]", "",
         "structure TverCodeHistoricalHeading101_110 where",
         "  articleLabel : String",
         "  status : ProvisionStatus",
@@ -587,6 +627,7 @@ def render_lean(data: dict) -> str:
         "theorem tverCodeArticles101_110_complete : tverCodeArticles101_110Coverage.all ArticleCoverage.complete = true := by decide",
         "theorem tverCodeArticles101_110_valid : tverCodeArticles101_110Coverage.all ArticleCoverage.valid = true := by decide",
         f"theorem tverCodeArticles101_110_historical_heading_count : tverCodeArticles101_110HistoricalHeadings.length = {len(data['historical_heading_notes'])} := by decide",
+        f"theorem tverCodeArticles101_110_structural_heading_count : tverCodeArticles101_110StructuralHeadings.length = {counts['structural_heading_count']} := by decide",
         f"theorem tverCodeArticles101_110_structural_conflict_count : tverCodeArticles101_110StructuralConflicts.length = {len(data['unresolved_structural_conflicts'])} := by decide",
         "", "end RFElectionLaw.TverElectionCode", "",
     ]
@@ -634,6 +675,11 @@ def render(data: dict) -> dict[str, str]:
         for article in data["articles"] for reference in article["status_references"]
     ]
     amendments = [{"act_id": data["act_id"], **item} for item in data["official_amendment_references"]]
+    structural_headings = [
+        {"act_id": data["act_id"], "article_label": article["article_label"], **heading,
+         "source_path": data["source"]["path"], "source_sha256": SOURCE_SHA}
+        for article in data["articles"] for heading in article["structural_headings"]
+    ]
     boundary = [{"act_id": data["act_id"], **item} for item in data["boundary_headings"]]
     summary = {
         "schema_version": 1, "act_id": data["act_id"], "package": data["package"], "as_of": data["as_of"],
@@ -656,6 +702,7 @@ def render(data: dict) -> dict[str, str]:
         "results/tver-code-articles101-110-amendment-evidence.jsonl": jsonl(amendments),
         "results/tver-code-articles101-110-boundary-headings.jsonl": jsonl(boundary),
         "results/tver-code-articles101-110-historical-heading-notes.jsonl": jsonl(data["historical_heading_notes"]),
+        "results/tver-code-articles101-110-structural-headings.jsonl": jsonl(structural_headings),
         "results/tver-code-articles101-110-structural-conflicts.jsonl": jsonl(data["unresolved_structural_conflicts"]),
         "results/tver-code-articles101-110-summary.json": json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
     }

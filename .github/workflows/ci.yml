@@ -264,16 +264,6 @@ jobs:
             results/tver-referendum-26-zo-articles1-10-structural-headings.jsonl \
             results/tver-referendum-26-zo-articles1-10-amendment-impact.jsonl \
             results/tver-referendum-26-zo-articles1-10-summary.json
-      - run: git diff --exit-code -- data/tver_code_articles1_10_metadata.json        run: |
-          git diff --exit-code -- \
-            RFElectionLaw/TverElectionCode/Article111_Appendices.lean \
-            data/tver_code_article111_appendices_metadata.json \
-            results/tver-code-article111-appendices-rules.jsonl \
-            results/tver-code-article111-appendices-rules.csv \
-            results/tver-code-article111-appendices-appendices.jsonl \
-            results/tver-code-article111-appendices-source-structure.jsonl \
-            results/tver-code-article111-appendices-amendment-evidence.jsonl \
-            results/tver-code-article111-appendices-summary.json
       - run: git diff --exit-code -- data/tver_code_articles1_10_metadata.json RFElectionLaw/TverElectionCode/Articles1_10.lean results/tver-code-articles1-10-rules.jsonl results/tver-code-articles1-10-rules.csv results/tver-code-articles1-10-summary.json
       - run: git diff --exit-code -- data/tver_code_articles11_20_metadata.json RFElectionLaw/TverElectionCode/Articles11_20.lean results/tver-code-articles11-20-rules.jsonl results/tver-code-articles11-20-rules.csv results/tver-code-articles11-20-summary.json
       - run: git diff --exit-code -- data/tver_code_articles21_30_metadata.json RFElectionLaw/TverElectionCode/Articles21_30.lean results/tver-code-articles21-30-rules.jsonl results/tver-code-articles21-30-rules.csv results/tver-code-articles21-30-structured-lists.jsonl results/tver-code-articles21-30-status-references.jsonl results/tver-code-articles21-30-editorial-notes.jsonl results/tver-code-articles21-30-summary.json

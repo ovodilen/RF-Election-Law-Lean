@@ -143,7 +143,7 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
             [1, 2, 4, 7, 8, 9, 11, 12, 13],
         )
         self.assertEqual(amendment["transition_reference_articles"], [10, 11])
-        self.assertIn("not merged", amendment["reconciliation_status"])
+        self.assertIn("has not been applied", amendment["reconciliation_status"])
         self.assertFalse(self.data["current_edition_proven"])
         self.assertFalse(self.data["legal_interpretation_proven"])
 

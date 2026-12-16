@@ -1,0 +1,840 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-code-20-zo-2003",
+  "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
+  "package": "article-111-and-appendices-1-9",
+  "as_of": "2026-12-14",
+  "status": "provisional_structural_formalization_from_user_supplied_http_copy",
+  "coverage_stage": "locator_recorded",
+  "source": {
+    "path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.manifest.json",
+    "source_kind": "user_supplied_mhtml_export",
+    "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+    "source_byte_length": 1316092,
+    "html_payload_sha256": "0c69fce565192c19ff3318e6945390037240651b4da364a5fdd2fbd67a2c196b",
+    "html_payload_byte_length": 1303598,
+    "reported_provenance": "reported_http_in_existing_source_intake",
+    "official_locator": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=117032849",
+    "transport_security": "unencrypted_http",
+    "server_authentication": "not_authenticated_by_tls",
+    "coverage_effect": "none; coverage remains locator_recorded"
+  },
+  "scope": {
+    "actual_article_labels": [
+      "111"
+    ],
+    "absent_article_labels": [
+      "112",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120"
+    ],
+    "appendix_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "no_fictitious_articles": true,
+    "note": "The supplied MHTML contains Article 111 as the final article heading. It marks Article 111 as repealed. The document then proceeds to Appendices 1–9; no Article 112–120 headings occur in the supplied source. The appendices are inventoried separately and are not represented as numbered articles."
+  },
+  "article": {
+    "article_number": 111,
+    "article_label": "111",
+    "source_heading": "Статья 111 . (Утратила силу - Закон Тверской области от 06.10.2011 г. N 58-ЗО)",
+    "status": "repealed",
+    "status_text": "Утратила силу - Закон Тверской области от 06.10.2011 г. N 58-ЗО",
+    "repeal_citation": "Закон Тверской области от 06.10.2011 г. № 58-ЗО",
+    "source_block_index": 2349
+  },
+  "closing_metadata": [
+    {
+      "source_block_index": 2352,
+      "kind": "signatory",
+      "text": "Губернатор Тверской области В.И. Платов"
+    },
+    {
+      "source_block_index": 2354,
+      "kind": "city",
+      "text": "Тверь"
+    },
+    {
+      "source_block_index": 2355,
+      "kind": "enactment_date",
+      "text": "7 апреля 2003 г."
+    },
+    {
+      "source_block_index": 2356,
+      "kind": "law_number",
+      "text": "N 20-ЗО"
+    }
+  ],
+  "appendices": [
+    {
+      "appendix_number": 1,
+      "status": "repealed",
+      "source_heading": "Приложение N 1",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 05.07.2012 N 51-ЗО.",
+      "status_citation": "Закон Тверской области от 05.07.2012 № 51-ЗО",
+      "source_blocks": [
+        {
+          "source_block_index": 2360,
+          "kind": "heading",
+          "text": "Приложение N 1"
+        },
+        {
+          "source_block_index": 2361,
+          "kind": "act_reference",
+          "text": "к Избирательному кодексу Тверской области"
+        },
+        {
+          "source_block_index": 2363,
+          "kind": "form_title",
+          "text": "ПОДПИСНОЙ ЛИСТ"
+        },
+        {
+          "source_block_index": 2365,
+          "kind": "status",
+          "text": "Утратил силу. - Закон Тверской области от 05.07.2012 N 51-ЗО."
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "appendix_number": 2,
+      "status": "repealed",
+      "source_heading": "Приложение N 2",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 29.05.2014 N 31-ЗО.",
+      "status_citation": "Закон Тверской области от 29.05.2014 № 31-ЗО",
+      "source_blocks": [
+        {
+          "source_block_index": 2368,
+          "kind": "heading",
+          "text": "Приложение N 2"
+        },
+        {
+          "source_block_index": 2369,
+          "kind": "act_reference",
+          "text": "к Избирательному кодексу Тверской области"
+        },
+        {
+          "source_block_index": 2371,
+          "kind": "form_title",
+          "text": "ПОДПИСНОЙ ЛИСТ"
+        },
+        {
+          "source_block_index": 2373,
+          "kind": "status",
+          "text": "Утратил силу. - Закон Тверской области от 29.05.2014 N 31-ЗО."
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "appendix_number": 3,
+      "status": "repealed",
+      "source_heading": "Приложение N 3",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 29.05.2014 N 31-ЗО.",
+      "status_citation": "Закон Тверской области от 29.05.2014 № 31-ЗО",
+      "source_blocks": [
+        {
+          "source_block_index": 2376,
+          "kind": "heading",
+          "text": "Приложение N 3"
+        },
+        {
+          "source_block_index": 2377,
+          "kind": "act_reference",
+          "text": "к Избирательному кодексу Тверской области"
+        },
+        {
+          "source_block_index": 2379,
+          "kind": "form_title",
+          "text": "ПОДПИСНОЙ ЛИСТ"
+        },
+        {
+          "source_block_index": 2381,
+          "kind": "status",
+          "text": "Утратил силу. - Закон Тверской области от 29.05.2014 N 31-ЗО."
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "appendix_number": 4,
+      "status": "excluded",
+      "source_heading": "Приложение N 4",
+      "title": "ИТОГОВЫЙ ПРОТОКОЛ проверки и подсчета числа подписей избирателей в поддержку выдвижения кандидата в депутаты (на должность)",
+      "status_text": "Приложение исключено. - Закон Тверской области от 12.04.2004 N 17-ЗО.",
+      "status_citation": "Закон Тверской области от 12.04.2004 № 17-ЗО",
+      "source_blocks": [
+        {
+          "source_block_index": 2384,
+          "kind": "heading",
+          "text": "Приложение N 4"
+        },
+        {
+          "source_block_index": 2386,
+          "kind": "form_title",
+          "text": "ИТОГОВЫЙ ПРОТОКОЛ"
+        },
+        {
+          "source_block_index": 2387,
+          "kind": "title_continuation",
+          "text": "проверки и подсчета числа подписей избирателей"
+        },
+        {
+          "source_block_index": 2388,
+          "kind": "title_continuation",
+          "text": "в поддержку выдвижения кандидата в депутаты"
+        },
+        {
+          "source_block_index": 2389,
+          "kind": "title_continuation",
+          "text": "(на должность)"
+        },
+        {
+          "source_block_index": 2391,
+          "kind": "status",
+          "text": "Приложение исключено. - Закон Тверской области от 12.04.2004 N 17-ЗО."
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "appendix_number": 5,
+      "status": "excluded",
+      "source_heading": "Приложение N 5",
+      "title": "СВЕДЕНИЯ О РАЗМЕРЕ И ОБ ИСТОЧНИКАХ ДОХОДОВ, ИМУЩЕСТВЕ, ПРИНАДЛЕЖАЩЕМ КАНДИДАТУ НА ПРАВЕ СОБСТВЕННОСТИ, О ВКЛАДАХ В БАНКАХ, ЦЕННЫХ БУМАГАХ",
+      "status_text": "Исключены. - Закон Тверской области от 28.04.2007 N 42-ЗО.",
+      "status_citation": "Закон Тверской области от 28.04.2007 № 42-ЗО",
+      "source_blocks": [
+        {
+          "source_block_index": 2394,
+          "kind": "heading",
+          "text": "Приложение N 5"
+        },
+        {
+          "source_block_index": 2396,
+          "kind": "form_title",
+          "text": "СВЕДЕНИЯ"
+        },
+        {
+          "source_block_index": 2397,
+          "kind": "title_continuation",
+          "text": "О РАЗМЕРЕ И ОБ ИСТОЧНИКАХ ДОХОДОВ, ИМУЩЕСТВЕ,"
+        },
+        {
+          "source_block_index": 2398,
+          "kind": "title_continuation",
+          "text": "ПРИНАДЛЕЖАЩЕМ КАНДИДАТУ НА ПРАВЕ СОБСТВЕННОСТИ,"
+        },
+        {
+          "source_block_index": 2399,
+          "kind": "title_continuation",
+          "text": "О ВКЛАДАХ В БАНКАХ, ЦЕННЫХ БУМАГАХ"
+        },
+        {
+          "source_block_index": 2401,
+          "kind": "status",
+          "text": "Исключены. - Закон Тверской области от 28.04.2007 N 42-ЗО."
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "appendix_number": 6,
+      "status": "excluded",
+      "source_heading": "Приложение N 6",
+      "title": "Контрольные соотношения данных, внесенных в протокол об итогах голосования (числами обозначены строки протокола, пронумерованные в соответствии со статьей 63 настоящего Кодекса)",
+      "status_text": "Приложение N 6 исключено. - Закон Тверской области от 10.10.2006 N 99-ЗО.",
+      "status_citation": "Закон Тверской области от 10.10.2006 № 99-ЗО",
+      "source_blocks": [
+        {
+          "source_block_index": 2404,
+          "kind": "heading",
+          "text": "Приложение N 6"
+        },
+        {
+          "source_block_index": 2406,
+          "kind": "title",
+          "text": "Контрольные соотношения данных, внесенных"
+        },
+        {
+          "source_block_index": 2407,
+          "kind": "title_continuation",
+          "text": "в протокол об итогах голосования"
+        },
+        {
+          "source_block_index": 2408,
+          "kind": "title_continuation",
+          "text": "(числами обозначены строки протокола, пронумерованные"
+        },
+        {
+          "source_block_index": 2409,
+          "kind": "title_continuation",
+          "text": "в соответствии со статьей 63 настоящего Кодекса)"
+        },
+        {
+          "source_block_index": 2411,
+          "kind": "status",
+          "text": "Приложение N 6 исключено. - Закон Тверской области от 10.10.2006 N 99-ЗО."
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "appendix_number": 7,
+      "status": "repealed",
+      "source_heading": "Приложение N 7",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 05.07.2012 N 51-ЗО.",
+      "status_citation": "Закон Тверской области от 05.07.2012 № 51-ЗО",
+      "source_blocks": [
+        {
+          "source_block_index": 2414,
+          "kind": "heading",
+          "text": "Приложение N 7"
+        },
+        {
+          "source_block_index": 2415,
+          "kind": "act_reference",
+          "text": "к Избирательному кодексу Тверской области"
+        },
+        {
+          "source_block_index": 2417,
+          "kind": "form_title",
+          "text": "ПОДПИСНОЙ ЛИСТ"
+        },
+        {
+          "source_block_index": 2419,
+          "kind": "status",
+          "text": "Утратил силу. - Закон Тверской области от 05.07.2012 N 51-ЗО."
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "appendix_number": 8,
+      "status": "repealed",
+      "source_heading": "Приложение N 8",
+      "title": "ПОДПИСНОЙ ЛИСТ",
+      "status_text": "Утратил силу. - Закон Тверской области от 29.05.2014 N 31-ЗО.",
+      "status_citation": "Закон Тверской области от 29.05.2014 № 31-ЗО",
+      "source_blocks": [
+        {
+          "source_block_index": 2422,
+          "kind": "heading",
+          "text": "Приложение N 8"
+        },
+        {
+          "source_block_index": 2423,
+          "kind": "act_reference",
+          "text": "к Избирательному кодексу Тверской области"
+        },
+        {
+          "source_block_index": 2425,
+          "kind": "form_title",
+          "text": "ПОДПИСНОЙ ЛИСТ"
+        },
+        {
+          "source_block_index": 2427,
+          "kind": "status",
+          "text": "Утратил силу. - Закон Тверской области от 29.05.2014 N 31-ЗО."
+        }
+      ],
+      "form_fields": []
+    },
+    {
+      "appendix_number": 9,
+      "status": "active",
+      "source_heading": "Приложение 9",
+      "title": "ЛИСТ ПОДДЕРЖКИ КАНДИДАТА — Выборы Губернатора Тверской области",
+      "status_text": null,
+      "status_citation": null,
+      "source_blocks": [
+        {
+          "source_block_index": 2431,
+          "kind": "heading",
+          "text": "Приложение 9"
+        },
+        {
+          "source_block_index": 2432,
+          "kind": "act_reference",
+          "text": "к Избирательному кодексу Тверской области"
+        },
+        {
+          "source_block_index": 2434,
+          "kind": "amendment_note",
+          "text": "(Дополнен Закон Тверской области от 05.07.2012 N 51-ЗО;"
+        },
+        {
+          "source_block_index": 2435,
+          "kind": "amendment_note",
+          "text": "в редакции Законов Тверской области"
+        },
+        {
+          "source_block_index": 2436,
+          "kind": "amendment_note",
+          "text": "от 24.12.2014 N 107-ЗО; от 28.05.2015 N 39-ЗО;"
+        },
+        {
+          "source_block_index": 2437,
+          "kind": "amendment_note",
+          "text": "от 05.04.2021 г. № 15-ЗО; от 01.07.2025 г. № 39-ЗО)"
+        },
+        {
+          "source_block_index": 2439,
+          "kind": "form_title",
+          "text": "ЛИСТ ПОДДЕРЖКИ КАНДИДАТА"
+        },
+        {
+          "source_block_index": 2441,
+          "kind": "form_scope",
+          "text": "Выборы Губернатора Тверской области"
+        },
+        {
+          "source_block_index": 2443,
+          "kind": "field_placeholder",
+          "text": "\"___\" ______________________ года"
+        },
+        {
+          "source_block_index": 2444,
+          "kind": "field_label",
+          "text": "(дата голосования) <*>"
+        },
+        {
+          "source_block_index": 2446,
+          "kind": "field_placeholder",
+          "text": "Я, ____________________________________________, _____________________,"
+        },
+        {
+          "source_block_index": 2447,
+          "kind": "field_label",
+          "text": "(фамилия, имя, отчество) (дата рождения)"
+        },
+        {
+          "source_block_index": 2448,
+          "kind": "field_placeholder",
+          "text": "___________________________________________________________________________"
+        },
+        {
+          "source_block_index": 2449,
+          "kind": "field_label",
+          "text": "(статус лица: депутат представительного органа муниципального"
+        },
+        {
+          "source_block_index": 2450,
+          "kind": "field_label",
+          "text": "образования с указанием наименования представительного органа,"
+        },
+        {
+          "source_block_index": 2451,
+          "kind": "field_label",
+          "text": "с указанием наименования муниципального образования ,"
+        },
+        {
+          "source_block_index": 2452,
+          "kind": "field_label",
+          "text": "где осуществляют свои полномочия депутат представительного органа"
+        },
+        {
+          "source_block_index": 2453,
+          "kind": "field_label",
+          "text": "муниципального образования)"
+        },
+        {
+          "source_block_index": 2454,
+          "kind": "field_placeholder",
+          "text": "поддерживаю выдвижение ____________________________________________________"
+        },
+        {
+          "source_block_index": 2455,
+          "kind": "field_placeholder",
+          "text": "___________________________________________________________________________"
+        },
+        {
+          "source_block_index": 2456,
+          "kind": "field_label",
+          "text": "(наименование политической партии, ее регионального отделения)"
+        },
+        {
+          "source_block_index": 2457,
+          "kind": "field_label",
+          "text": "кандидата на должность Губернатора Тверской области гражданина Российской"
+        },
+        {
+          "source_block_index": 2458,
+          "kind": "field_placeholder",
+          "text": "Федерации ________________________________________________________________,"
+        },
+        {
+          "source_block_index": 2459,
+          "kind": "field_label",
+          "text": "(фамилия, имя, отчество)"
+        },
+        {
+          "source_block_index": 2460,
+          "kind": "field_placeholder",
+          "text": "________________, работающего ____________________________________________,"
+        },
+        {
+          "source_block_index": 2461,
+          "kind": "field_label",
+          "text": "(дата рождения) (основное место работы или службы,"
+        },
+        {
+          "source_block_index": 2462,
+          "kind": "field_label",
+          "text": "занимаемая им должность (в случае отсутствия"
+        },
+        {
+          "source_block_index": 2463,
+          "kind": "field_label",
+          "text": "основного места работы или службы – род занятий)"
+        },
+        {
+          "source_block_index": 2464,
+          "kind": "field_placeholder",
+          "text": "проживающего _____________________________________________________________."
+        },
+        {
+          "source_block_index": 2465,
+          "kind": "field_label",
+          "text": "(наименование субъекта Российской Федерации, района, города,"
+        },
+        {
+          "source_block_index": 2466,
+          "kind": "field_label",
+          "text": "иного населенного пункта, где находится место"
+        },
+        {
+          "source_block_index": 2467,
+          "kind": "field_label",
+          "text": "жительства кандидата)"
+        },
+        {
+          "source_block_index": 2468,
+          "kind": "amendment_note",
+          "text": "(В редакции Законов Тверской области от 28.05.2015 № 39-ЗО;"
+        },
+        {
+          "source_block_index": 2469,
+          "kind": "amendment_note",
+          "text": "от 01.07.2025 г. № 39-ЗО)"
+        },
+        {
+          "source_block_index": 2471,
+          "kind": "table_column",
+          "text": "Фамилия, имя, отчество"
+        },
+        {
+          "source_block_index": 2472,
+          "kind": "table_column",
+          "text": "Подпись"
+        },
+        {
+          "source_block_index": 2473,
+          "kind": "table_column",
+          "text": "Дата внесения подписи"
+        },
+        {
+          "source_block_index": 2474,
+          "kind": "table_column",
+          "text": "Время внесения подписи"
+        },
+        {
+          "source_block_index": 2480,
+          "kind": "notarial_endorsement",
+          "text": "Удостоверительная надпись нотариуса о засвидетельствовании подлинности подписи"
+        },
+        {
+          "source_block_index": 2482,
+          "kind": "note",
+          "text": "Примечание. Если у кандидата, данные которого указываются в подписном листе, имелась или имеется судимость, в подписном листе после отчества кандидата указываются сведения о судимости кандидата."
+        },
+        {
+          "source_block_index": 2483,
+          "kind": "amendment_note",
+          "text": "(В редакции Закона Тверской области от 24.12.2014 № 107-ЗО; от 28.05.2015 № 39-ЗО)"
+        },
+        {
+          "source_block_index": 2485,
+          "kind": "separator",
+          "text": "--------------------------------"
+        },
+        {
+          "source_block_index": 2486,
+          "kind": "footnote",
+          "text": "<*> Текст подстрочников, а также примечание и сноска в изготовленном листе поддержки кандидата могут не воспроизводиться."
+        }
+      ],
+      "form_fields": [
+        {
+          "field_id": "voting_date",
+          "description": "Дата голосования",
+          "source_block_indices": [
+            2443,
+            2444
+          ]
+        },
+        {
+          "field_id": "supporter_name_and_birth_date",
+          "description": "Фамилия, имя, отчество и дата рождения лица, поддерживающего выдвижение",
+          "source_block_indices": [
+            2446,
+            2447
+          ]
+        },
+        {
+          "field_id": "supporter_municipal_deputy_status",
+          "description": "Статус депутата представительного органа муниципального образования с указанием органа и муниципального образования",
+          "source_block_indices": [
+            2448,
+            2449,
+            2450,
+            2451,
+            2452,
+            2453
+          ]
+        },
+        {
+          "field_id": "nominating_party",
+          "description": "Наименование политической партии и её регионального отделения",
+          "source_block_indices": [
+            2454,
+            2455,
+            2456
+          ]
+        },
+        {
+          "field_id": "candidate_full_name",
+          "description": "Фамилия, имя и отчество кандидата на должность Губернатора Тверской области",
+          "source_block_indices": [
+            2457,
+            2458,
+            2459
+          ]
+        },
+        {
+          "field_id": "candidate_birth_date_and_work",
+          "description": "Дата рождения, основное место работы или службы, должность либо род занятий кандидата",
+          "source_block_indices": [
+            2460,
+            2461,
+            2462,
+            2463
+          ]
+        },
+        {
+          "field_id": "candidate_residence",
+          "description": "Место жительства кандидата",
+          "source_block_indices": [
+            2464,
+            2465,
+            2466,
+            2467
+          ]
+        },
+        {
+          "field_id": "signer_full_name",
+          "description": "Фамилия, имя и отчество лица, вносящего подпись",
+          "source_block_indices": [
+            2471
+          ]
+        },
+        {
+          "field_id": "signature",
+          "description": "Подпись лица",
+          "source_block_indices": [
+            2472
+          ]
+        },
+        {
+          "field_id": "signature_date",
+          "description": "Дата внесения подписи",
+          "source_block_indices": [
+            2473
+          ]
+        },
+        {
+          "field_id": "signature_time",
+          "description": "Время внесения подписи",
+          "source_block_indices": [
+            2474
+          ]
+        },
+        {
+          "field_id": "notarial_endorsement",
+          "description": "Удостоверительная надпись нотариуса о засвидетельствовании подлинности подписи",
+          "source_block_indices": [
+            2480
+          ]
+        },
+        {
+          "field_id": "candidate_conviction_note",
+          "description": "Сведения о судимости кандидата, если судимость имелась или имеется",
+          "source_block_indices": [
+            2482,
+            2483
+          ]
+        },
+        {
+          "field_id": "optional_omission_footnote",
+          "description": "Сноска о возможности не воспроизводить подстрочники, примечание и сноску в изготовленном листе поддержки",
+          "source_block_indices": [
+            2485,
+            2486
+          ]
+        }
+      ]
+    }
+  ],
+  "official_amendment_references": [
+    {
+      "citation": "Закон Тверской области от 06.10.2011 № 58-ЗО",
+      "affected_items": [
+        "article-111/article-status"
+      ],
+      "evidence_source_block_indices": [
+        2349
+      ],
+      "official_binary_archived": false
+    },
+    {
+      "citation": "Закон Тверской области от 05.07.2012 № 51-ЗО",
+      "affected_items": [
+        "appendix-1/status",
+        "appendix-7/status",
+        "appendix-9/addition"
+      ],
+      "evidence_source_block_indices": [
+        2365,
+        2419,
+        2434
+      ],
+      "official_binary_archived": false
+    },
+    {
+      "citation": "Закон Тверской области от 29.05.2014 № 31-ЗО",
+      "affected_items": [
+        "appendix-2/status",
+        "appendix-3/status",
+        "appendix-8/status"
+      ],
+      "evidence_source_block_indices": [
+        2373,
+        2381,
+        2427
+      ],
+      "official_binary_archived": false
+    },
+    {
+      "citation": "Закон Тверской области от 12.04.2004 № 17-ЗО",
+      "affected_items": [
+        "appendix-4/status"
+      ],
+      "evidence_source_block_indices": [
+        2391
+      ],
+      "official_binary_archived": false
+    },
+    {
+      "citation": "Закон Тверской области от 28.04.2007 № 42-ЗО",
+      "affected_items": [
+        "appendix-5/status"
+      ],
+      "evidence_source_block_indices": [
+        2401
+      ],
+      "official_binary_archived": false
+    },
+    {
+      "citation": "Закон Тверской области от 10.10.2006 № 99-ЗО",
+      "affected_items": [
+        "appendix-6/status"
+      ],
+      "evidence_source_block_indices": [
+        2411
+      ],
+      "official_binary_archived": false
+    },
+    {
+      "citation": "Закон Тверской области от 24.12.2014 № 107-ЗО",
+      "affected_items": [
+        "appendix-9/amendment-note",
+        "appendix-9/candidate-conviction-note"
+      ],
+      "evidence_source_block_indices": [
+        2436,
+        2483
+      ],
+      "official_binary_archived": false
+    },
+    {
+      "citation": "Закон Тверской области от 28.05.2015 № 39-ЗО",
+      "affected_items": [
+        "appendix-9/amendment-note"
+      ],
+      "evidence_source_block_indices": [
+        2436,
+        2468,
+        2483
+      ],
+      "official_binary_archived": false
+    },
+    {
+      "citation": "Закон Тверской области от 05.04.2021 № 15-ЗО",
+      "affected_items": [
+        "appendix-9/amendment-note"
+      ],
+      "evidence_source_block_indices": [
+        2437
+      ],
+      "official_binary_archived": false
+    },
+    {
+      "citation": "Закон Тверской области от 01.07.2025 № 39-ЗО",
+      "affected_items": [
+        "appendix-9/amendment-note"
+      ],
+      "evidence_source_block_indices": [
+        2437,
+        2469
+      ],
+      "official_binary_archived": false
+    }
+  ],
+  "counts": {
+    "article_count": 1,
+    "appendix_count": 9,
+    "active_appendices": 1,
+    "repealed_appendices": 5,
+    "excluded_appendices": 3,
+    "appendices_source_block_count": 81,
+    "source_block_count": 86,
+    "closing_metadata_count": 4,
+    "appendix9_form_field_group_count": 14
+  },
+  "legal_interpretation_proven": false,
+  "notes": [
+    "The source is a user-provided MHTML copy reported as retrieved over unencrypted HTTP. The byte hash pins the supplied file but does not authenticate the official server or transport.",
+    "The status classifications reproduce the status labels shown in the supplied copy; they are not an independent legal-currentness determination.",
+    "Appendix 9 is a form. Its blank fields, table columns, notarial endorsement, note and footnote are modeled as source structure and form-field groups, not as 14 separate substantive legal norms.",
+    "The cited amending laws are recorded as source evidence; their official binary texts are not archived in this package."
+  ]
+}

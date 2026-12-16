@@ -35,6 +35,7 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
             cwd=ROOT, check=True, capture_output=True, text=True,
         )
         cls.data = json.loads(META.read_text(encoding="utf-8"))
+        cls.raw = SOURCE.read_bytes()
         cls.blocks = blocks_from_source()
         message = BytesParser(policy=policy.default).parsebytes(cls.raw)
         part = next(p for p in message.walk() if p.get_content_type() == "text/html")

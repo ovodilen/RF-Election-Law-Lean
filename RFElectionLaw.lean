@@ -116,3 +116,4 @@ import RFElectionLaw.FKZ5Referendum.Articles81_90
 import RFElectionLaw.FKZ5Referendum.Articles91_93
 import RFElectionLaw.FZ20GASVybory
 import RFElectionLaw.TverElectionCode
+import RFElectionLaw.TverReferendum

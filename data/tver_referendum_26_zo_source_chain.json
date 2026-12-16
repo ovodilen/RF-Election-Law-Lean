@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-16",
+  "act": {
+    "act_id": "tver-referendum-law-26-zo-2007",
+    "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+    "signed": "2007-04-12",
+    "official_current_text_locator_status": "exact_locator_pending",
+    "current_consolidated_text_capture_status": "not_archived"
+  },
+  "source_artifacts": {
+    "user_supplied_mhtml": {
+      "path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.mht",
+      "manifest_path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.manifest.json",
+      "source_kind": "user_supplied_mhtml_export",
+      "original_filename": "З-26-ЗО-12_04_2007.rtf",
+      "byte_length": 398264,
+      "sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+      "html_payload_byte_length": 393592,
+      "html_payload_sha256": "1844ee3b2b0b4ac1931c40effa98744f37de307970a3e75e3bcf57a4b90365fa",
+      "reported_provenance": "origin_not_embedded_in_upload",
+      "evidence_role": "research_input_only_not_an_official_capture"
+    },
+    "latest_amendment_pdf": {
+      "path": "sources/tver/2026-75-ZO.pdf",
+      "manifest_path": "sources/tver/2026-75-ZO.manifest.json",
+      "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+      "publication_number": "6900202612100005",
+      "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+      "published_on": "2026-12-10",
+      "byte_length": 1893383,
+      "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+      "retrieval_transport": "http",
+      "transport_security": "unencrypted_http",
+      "server_authentication": "not_authenticated_by_tls",
+      "evidence_role": "official_publication_copy_downloaded_over_http_not_tls_authenticated"
+    }
+  },
+  "latest_amendment": {
+    "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "adopted_on": "2026-12-07",
+    "legislative_assembly_passed_on": "2026-11-27",
+    "official_publication_number": "6900202612100005",
+    "published_on": "2026-12-10",
+    "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+    "effective_date_evidence": {
+      "repository_manifest_date": "2026-12-10",
+      "legislative_assembly_website_displayed_date": "2026-12-07",
+      "reconciliation_status": "unresolved_displayed_date_difference"
+    },
+    "amended_articles_visible_in_secondary_transcription": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13
+    ],
+    "transition_reference_articles": [
+      10,
+      11
+    ],
+    "transitional_rule": {
+      "source": "Article 2, part 2 of Law No. 75-ZO (repository manifest)",
+      "subject": "Opening special accounts of a referendum fund without personal attendance",
+      "application_start": "For legal relations connected with referendums appointed after 2028-01-01",
+      "exact_primary_wording_status": "not_independently_reconciled_against_tls_authenticated_primary_copy"
+    },
+    "transcription_source": "https://infocodex.ru/region/act.php?id=7670892",
+    "transcription_evidence_class": "secondary_transcription_only",
+    "reconciliation_status": "open; amendment operations have not been merged into the user-supplied 2007 MHTML snapshot",
+    "official_binary_archived": true,
+    "tls_authenticated": false
+  },
+  "scope_history": {
+    "act_snapshot_contains_amendment_notes_through": "2021-06-25",
+    "later_amendment_not_integrated": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "notes": "The archived user-supplied MHTML is a historical research input. It contains amendment notes through Law No. 44-ZO of 25.06.2021 and must not be presented as the consolidated text currently in force after Law No. 75-ZO."
+  },
+  "coverage_policy": {
+    "current_stage": "locator_pending",
+    "stage_change_in_this_package": false,
+    "reason": "The parent act's exact official consolidated-text locator and an authenticated official capture have not been established. A user MHTML export and an amendment PDF downloaded over HTTP do not satisfy the source policy."
+  },
+  "open_evidence_gaps": [
+    "Locate the exact official current consolidated-text record for Law No. 26-ZO on the official portal.",
+    "Capture the consolidated parent act from the official portal over HTTPS, preserving exact response bytes, final URL, headers, byte length, time and SHA-256.",
+    "Obtain or verify the exact primary wording and effective-date clause of Law No. 75-ZO from a TLS-authenticated official source.",
+    "Apply all verified amendment operations before calling any package a current consolidated edition."
+  ]
+}

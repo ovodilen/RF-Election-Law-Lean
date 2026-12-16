@@ -503,7 +503,13 @@ def render_lean(data: dict) -> str:
         "  deriving Repr",
         "",
         "def tverReferendumArticles1_10StructuralHeadings : List TverReferendumStructuralHeading := [",
-        *[f"  {{ text := {quote(h[\"text\"])}, sourceHtmlCharacterOffset := {h[\"source_html_character_offset\"]} }}" for article in data["articles"] for h in article["structural_headings"]],
+    ]
+    for article in data["articles"]:
+        for heading in article["structural_headings"]:
+            lines.append(
+                f"  {{ text := {quote(heading['text'])}, sourceHtmlCharacterOffset := {heading['source_html_character_offset']} }}"
+            )
+    lines += [
         "]",
         "",
         "theorem tverReferendumArticles1_10_article_count : tverReferendumArticles1_10Coverage.length = 10 := by decide",

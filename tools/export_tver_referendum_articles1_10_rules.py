@@ -64,7 +64,7 @@ def norm_kind(text: str) -> str:
     return "other"
 
 
-def load_source_blocks() -> tuple[list[str], dict]:
+def load_source_blocks() -> tuple[list[str], dict, str]:
     raw = SOURCE.read_bytes()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     if len(raw) != SOURCE_LENGTH or hashlib.sha256(raw).hexdigest() != SOURCE_SHA:
@@ -97,16 +97,20 @@ def load_source_blocks() -> tuple[list[str], dict]:
 
 def extract_pre_section_headings(html_text: str) -> list[dict]:
     headings = []
-    pattern = re.compile(r"<pre\\b[^>]*>(.*?)</pre\\s*>", re.I | re.S)
+    pattern = re.compile(r"<pre\b[^>]*>(.*?)</pre\s*>", re.I | re.S)
     for match in pattern.finditer(html_text):
         text = re.sub(r"<[^>]*>", " ", match.group(1))
         text = " ".join(html.unescape(text).split())
         if text.startswith("Глава II. ИНИЦИАТИВА ПРОВЕДЕНИЯ РЕФЕРЕНДУМА."):
+            text_offset = match.group(1).find(text)
+            if text_offset < 0:
+                raise ValueError("could not locate Chapter II text inside its PRE element")
+            character_offset = match.start(1) + text_offset
             headings.append({
                 "kind": "section_heading",
                 "source_element": "pre",
-                "source_html_character_offset": match.start(),
-                "source_html_byte_offset": len(html_text[:match.start()].encode("windows-1251")),
+                "source_html_character_offset": character_offset,
+                "source_html_byte_offset": len(html_text[:character_offset].encode("windows-1251")),
                 "text": text,
             })
     if len(headings) != 1:

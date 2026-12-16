@@ -78,7 +78,8 @@
   "scope_history": {
     "act_snapshot_contains_amendment_notes_through": "2021-06-25",
     "later_amendment_not_integrated": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-    "notes": "The archived user-supplied MHTML is a historical research input. It contains amendment notes through Law No. 44-ZO of 25.06.2021 and must not be presented as the consolidated text currently in force after Law No. 75-ZO."
+    "notes": "The archived user-supplied MHTML is a historical research input. It contains amendment notes through Law No. 44-ZO of 25.06.2021 and must not be presented as the consolidated text currently in force after Law No. 75-ZO.",
+    "chapter_heading_note": "The Chapter II heading is encoded in a PRE element, which the shared BlockTextParser intentionally excludes. The package stores this heading with an HTML source offset rather than inventing a normal block index."
   },
   "coverage_policy": {
     "current_stage": "locator_pending",

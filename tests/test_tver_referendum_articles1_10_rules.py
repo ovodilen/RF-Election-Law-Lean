@@ -36,6 +36,9 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
         )
         cls.data = json.loads(META.read_text(encoding="utf-8"))
         cls.blocks = blocks_from_source()
+        message = BytesParser(policy=policy.default).parsebytes(cls.raw)
+        part = next(p for p in message.walk() if p.get_content_type() == "text/html")
+        cls.html_text = part.get_payload(decode=True).decode(part.get_content_charset() or "windows-1251")
 
     def test_user_source_bytes_and_html_payload_are_pinned(self):
         raw = SOURCE.read_bytes()
@@ -75,13 +78,12 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
     def test_all_body_source_blocks_have_one_owner(self):
         self.assertEqual(
             [article["source_block_count"] for article in self.data["articles"]],
-            [1, 26, 5, 6, 1, 1, 12, 5, 3, 13],
+            [1, 26, 5, 6, 1, 1, 12, 4, 3, 13],
         )
-        self.assertEqual(sum(a["source_block_count"] for a in self.data["articles"]), 73)
+        self.assertEqual(sum(a["source_block_count"] for a in self.data["articles"]), 72)
         for article in self.data["articles"]:
             assigned = (
                 [p["source_block_index"] for p in article["provisions"]]
-                + [p["source_block_index"] for p in article["structural_headings"]]
                 + [p["source_block_index"] for p in article["editorial_notes"]]
             )
             expected = range(
@@ -90,7 +92,7 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
             )
             self.assertEqual(sorted(assigned), list(expected))
             self.assertEqual(len(assigned), len(set(assigned)))
-            for record in [*article["provisions"], *article["structural_headings"], *article["editorial_notes"]]:
+            for record in [*article["provisions"], *article["editorial_notes"]]:
                 self.assertEqual(self.blocks[record["source_block_index"]], record["text"])
 
     def test_article_2_definitions_remain_individually_addressable(self):
@@ -112,7 +114,12 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
     def test_chapter_heading_is_not_misclassified_as_a_legal_norm(self):
         article8 = next(a for a in self.data["articles"] if a["article_label"] == "8")
         self.assertEqual(len(article8["structural_headings"]), 1)
-        self.assertTrue(article8["structural_headings"][0]["text"].startswith("Глава II."))
+        heading = article8["structural_headings"][0]
+        self.assertTrue(heading["text"].startswith("Глава II."))
+        self.assertEqual(heading["source_element"], "pre")
+        offset = heading["source_html_character_offset"]
+        self.assertEqual(self.html_text[offset:offset + len(heading["text"])], heading["text"])
+        self.assertEqual(heading["source_html_byte_offset"], len(self.html_text[:offset].encode("windows-1251")))
         self.assertEqual(len(article8["provisions"]), 4)
 
     def test_article_10_un_numbered_continuations_keep_the_parent_relationship(self):

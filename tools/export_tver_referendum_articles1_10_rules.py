@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import html
 import io
 import json
 import re
@@ -88,12 +89,32 @@ def load_source_blocks() -> tuple[list[str], dict]:
     from parse_official_export import BlockTextParser
 
     parser = BlockTextParser()
-    parser.feed(html_bytes.decode(part.get_content_charset() or "windows-1251", errors="strict"))
+    html_text = html_bytes.decode(part.get_content_charset() or "windows-1251", errors="strict")
+    parser.feed(html_text)
     parser.close()
-    return [item["text"] for item in parser.blocks], manifest
+    return [item["text"] for item in parser.blocks], manifest, html_text
 
 
-def parse_articles(blocks: list[str]) -> list[dict]:
+def extract_pre_section_headings(html_text: str) -> list[dict]:
+    headings = []
+    pattern = re.compile(r"<pre\\b[^>]*>(.*?)</pre\\s*>", re.I | re.S)
+    for match in pattern.finditer(html_text):
+        text = re.sub(r"<[^>]*>", " ", match.group(1))
+        text = " ".join(html.unescape(text).split())
+        if text.startswith("Глава II. ИНИЦИАТИВА ПРОВЕДЕНИЯ РЕФЕРЕНДУМА."):
+            headings.append({
+                "kind": "section_heading",
+                "source_element": "pre",
+                "source_html_character_offset": match.start(),
+                "source_html_byte_offset": len(html_text[:match.start()].encode("windows-1251")),
+                "text": text,
+            })
+    if len(headings) != 1:
+        raise ValueError(f"expected exactly one preformatted Chapter II heading, got {len(headings)}")
+    return headings
+
+
+def parse_articles(blocks: list[str], html_text: str) -> list[dict]:
     headings = []
     for index, text in enumerate(blocks):
         match = ARTICLE_RE.match(text)
@@ -261,10 +282,12 @@ def parse_articles(blocks: list[str]) -> list[dict]:
     if [a["article_label"] for a in articles] != [str(n) for n in range(1, 11)]:
         raise ValueError("source did not yield Articles 1–10 in sequence")
 
+    article8 = next(a for a in articles if a["article_label"] == "8")
+    article8["structural_headings"] = extract_pre_section_headings(html_text)
+
     for article in articles:
         assigned = (
             [p["source_block_index"] for p in article["provisions"]]
-            + [p["source_block_index"] for p in article["structural_headings"]]
             + [p["source_block_index"] for p in article["editorial_notes"]]
         )
         expected = list(range(
@@ -295,7 +318,7 @@ def parse_articles(blocks: list[str]) -> list[dict]:
     }
     expected_counts = {
         "article_count": 10,
-        "source_block_count": 73,
+        "source_block_count": 72,
         "provision_count": 72,
         "active_provisions": 72,
         "repealed_provisions": 0,
@@ -308,8 +331,8 @@ def parse_articles(blocks: list[str]) -> list[dict]:
     return articles
 
 
-def build_metadata(blocks: list[str], manifest: dict) -> dict:
-    articles = parse_articles(blocks)
+def build_metadata(blocks: list[str], manifest: dict, html_text: str) -> dict:
+    articles = parse_articles(blocks, html_text)
     provisions = [p for article in articles for p in article["provisions"]]
     return {
         "schema_version": 1,
@@ -413,7 +436,6 @@ def render_lean(data: dict) -> str:
     ]
     all_norms = []
     all_coverages = []
-    package_source_indices = []
     provision_source_indices = []
     for article in data["articles"]:
         norm_names = []
@@ -425,7 +447,6 @@ def render_lean(data: dict) -> str:
             norm_names.append(name)
             all_norms.append(name)
             provision_source_indices.append(provision["source_block_index"])
-            package_source_indices.append(provision["source_block_index"])
             lines += [
                 f"def {name} : Norm := {{",
                 f"  kind := .{provision['norm_kind']},",
@@ -435,8 +456,6 @@ def render_lean(data: dict) -> str:
                 "}",
                 "",
             ]
-        for heading in article["structural_headings"]:
-            package_source_indices.append(heading["source_block_index"])
         coverage_name = f"tverReferendumArticle{article['article_number']}Coverage"
         all_coverages.append(coverage_name)
         lines += [
@@ -473,13 +492,23 @@ def render_lean(data: dict) -> str:
         + ", ".join(str(n) for n in provision_source_indices) + "]",
         "",
         "def tverReferendumArticles1_10PackageSourceBlockIndices : List Nat := ["
-        + ", ".join(str(n) for n in package_source_indices) + "]",
+        + ", ".join(str(n) for n in provision_source_indices) + "]",
+        "",
+        "structure TverReferendumStructuralHeading where",
+        "  text : String",
+        "  sourceHtmlCharacterOffset : Nat",
+        "  sourceHtmlByteOffset : Nat",
+        "  deriving Repr",
+        "",
+        "def tverReferendumArticles1_10StructuralHeadings : List TverReferendumStructuralHeading := [",
+        *[f"  {{ text := {quote(h[\"text\"])}, sourceHtmlCharacterOffset := {h[\"source_html_character_offset\"]}, sourceHtmlByteOffset := {h[\"source_html_byte_offset\"]} }}" for article in data["articles"] for h in article["structural_headings"]],
+        "]",
         "",
         "theorem tverReferendumArticles1_10_article_count : tverReferendumArticles1_10Coverage.length = 10 := by decide",
         "theorem tverReferendumArticles1_10_provision_count : tverReferendumArticles1_10Norms.length = 72 := by decide",
         "theorem tverReferendumArticles1_10_source_block_count : tverReferendumArticles1_10ProvisionSourceBlockIndices.length = 72 := by decide",
-        "theorem tverReferendumArticles1_10_package_source_block_count : tverReferendumArticles1_10PackageSourceBlockIndices.length = 73 := by decide",
-        "theorem tverReferendumArticles1_10_structural_heading_count : tverReferendumArticles1_10PackageSourceBlockIndices.length - tverReferendumArticles1_10ProvisionSourceBlockIndices.length = 1 := by decide",
+        "theorem tverReferendumArticles1_10_package_source_block_count : tverReferendumArticles1_10PackageSourceBlockIndices.length = 72 := by decide",
+        "theorem tverReferendumArticles1_10_structural_heading_count : tverReferendumArticles1_10StructuralHeadings.length = 1 := by decide",
         "theorem tverReferendumArticles1_10_source_block_indices_nodup : tverReferendumArticles1_10PackageSourceBlockIndices.Nodup := by decide",
         "theorem tverReferendumArticles1_10_complete : tverReferendumArticles1_10Coverage.all ArticleCoverage.complete = true := by decide",
         "theorem tverReferendumArticles1_10_valid : tverReferendumArticles1_10Coverage.all ArticleCoverage.valid = true := by decide",
@@ -573,8 +602,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    blocks, manifest = load_source_blocks()
-    data = build_metadata(blocks, manifest)
+    blocks, manifest, html_text = load_source_blocks()
+    data = build_metadata(blocks, manifest, html_text)
     outputs = render(data)
     mismatches = []
     for relative, content in outputs.items():

@@ -693,15 +693,24 @@ def tverReferendumArticles1_10Coverage : List ArticleCoverage := [tverReferendum
 
 def tverReferendumArticles1_10Norms : List Norm := [tverReferendumArticle1Norm1, tverReferendumArticle2Norm1, tverReferendumArticle2Norm2, tverReferendumArticle2Norm3, tverReferendumArticle2Norm4, tverReferendumArticle2Norm5, tverReferendumArticle2Norm6, tverReferendumArticle2Norm7, tverReferendumArticle2Norm8, tverReferendumArticle2Norm9, tverReferendumArticle2Norm10, tverReferendumArticle2Norm11, tverReferendumArticle2Norm12, tverReferendumArticle2Norm13, tverReferendumArticle2Norm14, tverReferendumArticle2Norm15, tverReferendumArticle2Norm16, tverReferendumArticle2Norm17, tverReferendumArticle2Norm18, tverReferendumArticle2Norm19, tverReferendumArticle2Norm20, tverReferendumArticle2Norm21, tverReferendumArticle2Norm22, tverReferendumArticle2Norm23, tverReferendumArticle2Norm24, tverReferendumArticle2Norm25, tverReferendumArticle2Norm26, tverReferendumArticle3Norm1, tverReferendumArticle3Norm2, tverReferendumArticle3Norm3, tverReferendumArticle3Norm4, tverReferendumArticle3Norm5, tverReferendumArticle4Norm1, tverReferendumArticle4Norm2, tverReferendumArticle4Norm3, tverReferendumArticle4Norm4, tverReferendumArticle4Norm5, tverReferendumArticle4Norm6, tverReferendumArticle5Norm1, tverReferendumArticle6Norm1, tverReferendumArticle7Norm1, tverReferendumArticle7Norm2, tverReferendumArticle7Norm3, tverReferendumArticle7Norm4, tverReferendumArticle7Norm5, tverReferendumArticle7Norm6, tverReferendumArticle7Norm7, tverReferendumArticle7Norm8, tverReferendumArticle7Norm9, tverReferendumArticle7Norm10, tverReferendumArticle7Norm11, tverReferendumArticle7Norm12, tverReferendumArticle8Norm1, tverReferendumArticle8Norm2, tverReferendumArticle8Norm3, tverReferendumArticle8Norm4, tverReferendumArticle9Norm1, tverReferendumArticle9Norm2, tverReferendumArticle9Norm3, tverReferendumArticle10Norm1, tverReferendumArticle10Norm2, tverReferendumArticle10Norm3, tverReferendumArticle10Norm4, tverReferendumArticle10Norm5, tverReferendumArticle10Norm6, tverReferendumArticle10Norm7, tverReferendumArticle10Norm8, tverReferendumArticle10Norm9, tverReferendumArticle10Norm10, tverReferendumArticle10Norm11, tverReferendumArticle10Norm12, tverReferendumArticle10Norm13]
 
-def tverReferendumArticles1_10ProvisionSourceBlockIndices : List Nat := [14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 49, 50, 51, 52, 53, 54, 56, 58, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 73, 74, 75, 76, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]
+def tverReferendumArticles1_10ProvisionSourceBlockIndices : List Nat := [8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48, 50, 52, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 69, 70, 72, 73, 74, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88]
 
-def tverReferendumArticles1_10PackageSourceBlockIndices : List Nat := [14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 49, 50, 51, 52, 53, 54, 56, 58, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 73, 74, 75, 76, 77, 79, 80, 81, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]
+def tverReferendumArticles1_10PackageSourceBlockIndices : List Nat := [8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48, 50, 52, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68, 69, 70, 72, 73, 74, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88]
+
+structure TverReferendumStructuralHeading where
+  text : String
+  sourceHtmlCharacterOffset : Nat
+  deriving Repr
+
+def tverReferendumArticles1_10StructuralHeadings : List TverReferendumStructuralHeading := [
+  { text := "Глава II. ИНИЦИАТИВА ПРОВЕДЕНИЯ РЕФЕРЕНДУМА. НАЗНАЧЕНИЕ РЕФЕРЕНДУМА", sourceHtmlCharacterOffset := 29796 }
+]
 
 theorem tverReferendumArticles1_10_article_count : tverReferendumArticles1_10Coverage.length = 10 := by decide
 theorem tverReferendumArticles1_10_provision_count : tverReferendumArticles1_10Norms.length = 72 := by decide
 theorem tverReferendumArticles1_10_source_block_count : tverReferendumArticles1_10ProvisionSourceBlockIndices.length = 72 := by decide
-theorem tverReferendumArticles1_10_package_source_block_count : tverReferendumArticles1_10PackageSourceBlockIndices.length = 73 := by decide
-theorem tverReferendumArticles1_10_structural_heading_count : tverReferendumArticles1_10PackageSourceBlockIndices.length - tverReferendumArticles1_10ProvisionSourceBlockIndices.length = 1 := by decide
+theorem tverReferendumArticles1_10_package_source_block_count : tverReferendumArticles1_10PackageSourceBlockIndices.length = 72 := by decide
+theorem tverReferendumArticles1_10_structural_heading_count : tverReferendumArticles1_10StructuralHeadings.length = 1 := by decide
 theorem tverReferendumArticles1_10_source_block_indices_nodup : tverReferendumArticles1_10PackageSourceBlockIndices.Nodup := by decide
 theorem tverReferendumArticles1_10_complete : tverReferendumArticles1_10Coverage.all ArticleCoverage.complete = true := by decide
 theorem tverReferendumArticles1_10_valid : tverReferendumArticles1_10Coverage.all ArticleCoverage.valid = true := by decide

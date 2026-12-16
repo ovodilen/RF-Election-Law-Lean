@@ -119,7 +119,6 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
         self.assertEqual(heading["source_element"], "pre")
         offset = heading["source_html_character_offset"]
         self.assertEqual(self.html_text[offset:offset + len(heading["text"])], heading["text"])
-        self.assertEqual(heading["source_html_byte_offset"], len(self.html_text[:offset].encode("windows-1251")))
         self.assertEqual(len(article8["provisions"]), 4)
 
     def test_article_10_un_numbered_continuations_keep_the_parent_relationship(self):

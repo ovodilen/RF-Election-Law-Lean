@@ -110,7 +110,6 @@ def extract_pre_section_headings(html_text: str) -> list[dict]:
                 "kind": "section_heading",
                 "source_element": "pre",
                 "source_html_character_offset": character_offset,
-                "source_html_byte_offset": len(html_text[:character_offset].encode("windows-1251")),
                 "text": text,
             })
     if len(headings) != 1:
@@ -501,11 +500,10 @@ def render_lean(data: dict) -> str:
         "structure TverReferendumStructuralHeading where",
         "  text : String",
         "  sourceHtmlCharacterOffset : Nat",
-        "  sourceHtmlByteOffset : Nat",
         "  deriving Repr",
         "",
         "def tverReferendumArticles1_10StructuralHeadings : List TverReferendumStructuralHeading := [",
-        *[f"  {{ text := {quote(h[\"text\"])}, sourceHtmlCharacterOffset := {h[\"source_html_character_offset\"]}, sourceHtmlByteOffset := {h[\"source_html_byte_offset\"]} }}" for article in data["articles"] for h in article["structural_headings"]],
+        *[f"  {{ text := {quote(h[\"text\"])}, sourceHtmlCharacterOffset := {h[\"source_html_character_offset\"]} }}" for article in data["articles"] for h in article["structural_headings"]],
         "]",
         "",
         "theorem tverReferendumArticles1_10_article_count : tverReferendumArticles1_10Coverage.length = 10 := by decide",

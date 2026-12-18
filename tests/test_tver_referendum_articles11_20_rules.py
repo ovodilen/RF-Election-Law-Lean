@@ -26,7 +26,7 @@ class TverReferendumArticles11To20Tests(unittest.TestCase):
         )
 
     def test_all_source_blocks_have_exactly_one_owner(self):
-        self.assertEqual(self.data["counts"]["source_block_count"], 137)
+        self.assertEqual(self.data["counts"]["source_block_count"], 138)
         for article in self.data["articles"]:
             assigned = (
                 [p["source_block_index"] for p in article["provisions"]]

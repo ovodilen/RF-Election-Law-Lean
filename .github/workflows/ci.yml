@@ -206,6 +206,19 @@ jobs:
             results/tver-referendum-26-zo-articles1-10-amendment-impact.jsonl
             results/tver-referendum-26-zo-articles1-10-summary.json
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tver-referendum-26-zo-articles11-20-formalization
+          path: |
+            RFElectionLaw/TverReferendum/Articles11_20.lean
+            data/tver_referendum_articles11_20_metadata.json
+            results/tver-referendum-26-zo-articles11-20-rules.jsonl
+            results/tver-referendum-26-zo-articles11-20-rules.csv
+            results/tver-referendum-26-zo-articles11-20-editorial-notes.jsonl
+            results/tver-referendum-26-zo-articles11-20-structural-headings.jsonl
+            results/tver-referendum-26-zo-articles11-20-amendment-impact.jsonl
+            results/tver-referendum-26-zo-articles11-20-summary.json
+
   inventory:
     name: Inventory validation
     runs-on: ubuntu-latest

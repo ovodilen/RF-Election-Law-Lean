@@ -41,6 +41,9 @@ jobs:
       - run: python tools/export_tver_code_articles101_110_rules.py
       - run: python tools/export_tver_code_article111_appendices_rules.py
       - run: python tools/export_tver_referendum_articles1_10_rules.py
+      - run: python tools/export_tver_referendum_articles11_20_rules.py
+      - run: python -m unittest tests.test_tver_referendum_articles11_20_rules -v
+      - run: python tools/export_tver_referendum_articles11_20_rules.py --check
       - uses: leanprover/lean-action@v1
         with:
           build: true

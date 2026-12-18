@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   lean:
@@ -41,6 +41,9 @@ jobs:
       - run: python tools/export_tver_code_articles101_110_rules.py
       - run: python tools/export_tver_code_article111_appendices_rules.py
       - run: python tools/export_tver_referendum_articles1_10_rules.py
+      - run: python tools/export_tver_referendum_articles11_20_rules.py
+      - run: python -m unittest tests.test_tver_referendum_articles11_20_rules -v
+      - run: python tools/export_tver_referendum_articles11_20_rules.py --check
       - uses: leanprover/lean-action@v1
         with:
           build: true
@@ -202,6 +205,33 @@ jobs:
             results/tver-referendum-26-zo-articles1-10-structural-headings.jsonl
             results/tver-referendum-26-zo-articles1-10-amendment-impact.jsonl
             results/tver-referendum-26-zo-articles1-10-summary.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tver-referendum-26-zo-articles11-20-formalization
+          path: |
+            RFElectionLaw/TverReferendum/Articles11_20.lean
+            data/tver_referendum_articles11_20_metadata.json
+            results/tver-referendum-26-zo-articles11-20-rules.jsonl
+            results/tver-referendum-26-zo-articles11-20-rules.csv
+            results/tver-referendum-26-zo-articles11-20-editorial-notes.jsonl
+            results/tver-referendum-26-zo-articles11-20-structural-headings.jsonl
+            results/tver-referendum-26-zo-articles11-20-amendment-impact.jsonl
+            results/tver-referendum-26-zo-articles11-20-summary.json
+
+
+      - name: Commit generated Tver referendum Articles 11–20 outputs
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RFElectionLaw/TverReferendum/Articles11_20.lean data/tver_referendum_articles11_20_metadata.json results/tver-referendum-26-zo-articles11-20-rules.jsonl results/tver-referendum-26-zo-articles11-20-rules.csv results/tver-referendum-26-zo-articles11-20-editorial-notes.jsonl results/tver-referendum-26-zo-articles11-20-structural-headings.jsonl results/tver-referendum-26-zo-articles11-20-amendment-impact.jsonl results/tver-referendum-26-zo-articles11-20-summary.json
+          if git diff --cached --quiet; then
+            echo "Generated outputs are already committed."
+            exit 0
+          fi
+          git commit -m "Generate Tver referendum Articles 11–20 outputs"
+          git push
 
   inventory:
     name: Inventory validation

@@ -87,6 +87,8 @@ class TverReferendumArticles31To40Tests(unittest.TestCase):
             [1, 2, 4, 7, 8, 9, 11, 12, 13],
         )
         self.assertEqual(self.data["amendment_context"]["this_package_articles_listed_as_affected"], [])
+        self.assertEqual(self.data["amendment_context"]["package_impact_note"].split("Articles ")[1].split(" ")[0], "31–40")
+        self.assertIn("editorial_note_policy", self.data["parser"])
         self.assertEqual(self.data["source"]["coverage_effect"], "none; act coverage remains locator_pending")
 
     def test_export_is_reproducible(self):

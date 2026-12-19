@@ -208,6 +208,7 @@ def build_metadata(blocks: list[str], manifest: dict) -> dict:
             "article_numbering_policy": "Article labels, inserted paragraph numbers, Cyrillic subitems and parent-linked continuation blocks are retained as printed.",
             "parent_policy": "Numbered paragraphs, items, Cyrillic subitems, bullets and continuation blocks retain source-linked parent identifiers.",
             "status_policy": "Only explicit repeal wording marks a provision or whole article repealed; whole-article repeal is stored separately from provision status.",
+        "editorial_note_policy": "Standalone parenthetical editorial notes are separated from provisions, including '(Пункт N ...)' and '(Часть N ...)' notes.",
             "norm_kind_policy": "NormKind and actor annotations are lexical and provisional; Lean checks inventory integrity, not legal interpretation or currentness.",
         },
         "counts": {
@@ -374,7 +375,7 @@ def render(data: dict) -> dict[str, str]:
         "publication_number": "6900202612100005", "publication_date": "2026-12-10",
         "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
         "affected_articles_in_secondary_transcription": [1, 2, 4, 7, 8, 9, 11, 12, 13],
-        "package_articles": [21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+        "package_articles": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40],
         "package_articles_listed_as_affected": [],
         "reconciliation_status": "open; amendment not merged into supplied base-law snapshot",
         "provenance": "Secondary transcription only; no amended wording is used as verbatim Lean text. Absence of package articles from its list is not proof of no amendment.",

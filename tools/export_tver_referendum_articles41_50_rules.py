@@ -386,13 +386,13 @@ def render(data: dict) -> dict[str, str]:
     return {
         "RFElectionLaw/TverReferendum/Articles41_50.lean": render_lean(data),
         "data/tver_referendum_articles41_50_metadata.json": json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-        "results/tver-referendum-26-zo-articles31-40-rules.jsonl": jsonl(rows),
-        "results/tver-referendum-26-zo-articles31-40-rules.csv": stream.getvalue(),
-        "results/tver-referendum-26-zo-articles31-40-editorial-notes.jsonl": jsonl(editorial),
-        "results/tver-referendum-26-zo-articles31-40-structural-headings.jsonl": jsonl(structural),
-        "results/tver-referendum-26-zo-articles31-40-article-status.jsonl": jsonl(article_status),
-        "results/tver-referendum-26-zo-articles31-40-amendment-impact.jsonl": jsonl([amendment]),
-        "results/tver-referendum-26-zo-articles31-40-summary.json": json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        "results/tver-referendum-26-zo-articles41-50-rules.jsonl": jsonl(rows),
+        "results/tver-referendum-26-zo-articles41-50-rules.csv": stream.getvalue(),
+        "results/tver-referendum-26-zo-articles41-50-editorial-notes.jsonl": jsonl(editorial),
+        "results/tver-referendum-26-zo-articles41-50-structural-headings.jsonl": jsonl(structural),
+        "results/tver-referendum-26-zo-articles41-50-article-status.jsonl": jsonl(article_status),
+        "results/tver-referendum-26-zo-articles41-50-amendment-impact.jsonl": jsonl([amendment]),
+        "results/tver-referendum-26-zo-articles41-50-summary.json": json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
     }
 
 

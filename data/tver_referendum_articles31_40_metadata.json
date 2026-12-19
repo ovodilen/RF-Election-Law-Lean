@@ -53,7 +53,6 @@
     "article_numbering_policy": "Article labels, inserted paragraph numbers, Cyrillic subitems and parent-linked continuation blocks are retained as printed.",
     "parent_policy": "Numbered paragraphs, items, Cyrillic subitems, bullets and continuation blocks retain source-linked parent identifiers.",
     "status_policy": "Only explicit repeal wording marks a provision or whole article repealed; whole-article repeal is stored separately from provision status.",
-    "editorial_note_policy": "Standalone parenthetical editorial notes are separated from provisions, including '(Пункт N ...)' and '(Часть N ...)' notes.",
     "norm_kind_policy": "NormKind and actor annotations are lexical and provisional; Lean checks inventory integrity, not legal interpretation or currentness."
   },
   "counts": {

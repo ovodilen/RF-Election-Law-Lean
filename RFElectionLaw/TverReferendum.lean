@@ -2,3 +2,4 @@ import RFElectionLaw.TverReferendum.Articles1_10
 import RFElectionLaw.TverReferendum.Articles11_20
 import RFElectionLaw.TverReferendum.Articles21_30
 import RFElectionLaw.TverReferendum.Articles31_40
+import RFElectionLaw.TverReferendum.Articles41_50

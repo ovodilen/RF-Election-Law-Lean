@@ -68,10 +68,10 @@
   "articles": [
     {
       "article_number": 21,
-      "article_label": "21",
-      "article_title": "(Утратил силу - Закон Тверской области от 06.10.2011 г. N 59-ЗО)",
       "article_status": "repealed",
       "article_repeal_evidence": "(Утратил силу - Закон Тверской области от 06.10.2011 г. N 59-ЗО)",
+      "article_label": "21",
+      "article_title": "(Утратил силу - Закон Тверской области от 06.10.2011 г. N 59-ЗО)",
       "heading_source_block_index": 238,
       "source_block_count": 0,
       "provisions": [],
@@ -80,10 +80,10 @@
     },
     {
       "article_number": 22,
-      "article_label": "22",
-      "article_title": "Гласность в деятельности комиссий референдума",
       "article_status": "active_or_unspecified",
       "article_repeal_evidence": null,
+      "article_label": "22",
+      "article_title": "Гласность в деятельности комиссий референдума",
       "heading_source_block_index": 239,
       "source_block_count": 48,
       "provisions": [
@@ -663,10 +663,10 @@
     },
     {
       "article_number": 23,
-      "article_label": "23",
-      "article_title": "Информационное обеспечение референдума",
       "article_status": "active_or_unspecified",
       "article_repeal_evidence": null,
+      "article_label": "23",
+      "article_title": "Информационное обеспечение референдума",
       "heading_source_block_index": 288,
       "source_block_count": 1,
       "provisions": [
@@ -688,10 +688,10 @@
     },
     {
       "article_number": 24,
-      "article_label": "24",
-      "article_title": "Информирование участников референдума",
       "article_status": "active_or_unspecified",
       "article_repeal_evidence": null,
+      "article_label": "24",
+      "article_title": "Информирование участников референдума",
       "heading_source_block_index": 290,
       "source_block_count": 8,
       "provisions": [
@@ -797,10 +797,10 @@
     },
     {
       "article_number": 25,
-      "article_label": "25",
-      "article_title": "Опросы общественного мнения",
       "article_status": "active_or_unspecified",
       "article_repeal_evidence": null,
+      "article_label": "25",
+      "article_title": "Опросы общественного мнения",
       "heading_source_block_index": 299,
       "source_block_count": 3,
       "provisions": [
@@ -846,10 +846,10 @@
     },
     {
       "article_number": 26,
-      "article_label": "26",
-      "article_title": "Организации телерадиовещания и периодические печатные издания, используемые для информационного обеспечения референдума",
       "article_status": "active_or_unspecified",
       "article_repeal_evidence": null,
+      "article_label": "26",
+      "article_title": "Организации телерадиовещания и периодические печатные издания, используемые для информационного обеспечения референдума",
       "heading_source_block_index": 303,
       "source_block_count": 15,
       "provisions": [
@@ -1039,10 +1039,10 @@
     },
     {
       "article_number": 27,
-      "article_label": "27",
-      "article_title": "Агитация по вопросам референдума",
       "article_status": "active_or_unspecified",
       "article_repeal_evidence": null,
+      "article_label": "27",
+      "article_title": "Агитация по вопросам референдума",
       "heading_source_block_index": 319,
       "source_block_count": 23,
       "provisions": [
@@ -1328,10 +1328,10 @@
     },
     {
       "article_number": 28,
-      "article_label": "28",
-      "article_title": "Агитационный период",
       "article_status": "active_or_unspecified",
       "article_repeal_evidence": null,
+      "article_label": "28",
+      "article_title": "Агитационный период",
       "heading_source_block_index": 343,
       "source_block_count": 6,
       "provisions": [
@@ -1413,10 +1413,10 @@
     },
     {
       "article_number": 29,
-      "article_label": "29",
-      "article_title": "Общие условия проведения агитации по вопросам референдума на каналах организаций телерадиовещания, в периодических печатных изданиях и сетевых изданиях (В редакции Закона Тверской области от 18.07.2017 № 43-ЗО)",
       "article_status": "active_or_unspecified",
       "article_repeal_evidence": null,
+      "article_label": "29",
+      "article_title": "Общие условия проведения агитации по вопросам референдума на каналах организаций телерадиовещания, в периодических печатных изданиях и сетевых изданиях (В редакции Закона Тверской области от 18.07.2017 № 43-ЗО)",
       "heading_source_block_index": 350,
       "source_block_count": 16,
       "provisions": [
@@ -1618,10 +1618,10 @@
     },
     {
       "article_number": 30,
-      "article_label": "30",
-      "article_title": "Условия проведения агитации по вопросам референдума на телевидении и радио",
       "article_status": "active_or_unspecified",
       "article_repeal_evidence": null,
+      "article_label": "30",
+      "article_title": "Условия проведения агитации по вопросам референдума на телевидении и радио",
       "heading_source_block_index": 367,
       "source_block_count": 20,
       "provisions": [

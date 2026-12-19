@@ -231,8 +231,11 @@ def parse_source_structure(blocks: list[str]) -> tuple[list[dict], list[dict]]:
         + [i for a in appendices for i in a["source_block_indices"]]
     )
     article_heading_indices = {h["index"] for h in headings}
+    first_package_heading = next(
+        h for h in headings if h["label"] == LABELS[0]
+    )
     expected = [
-        index for index in range(headings[0]["index"] + 1, len(blocks))
+        index for index in range(first_package_heading["index"] + 1, len(blocks))
         if index not in article_heading_indices
     ]
     if sorted(assigned) != expected or len(assigned) != len(set(assigned)):

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-referendum-law-26-zo-2007",
+  "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+  "package": "articles-41-50",
+  "as_of": "2026-12-19",
+  "formalization_status": "provisional_provision_level_formalization_from_user_supplied_mhtml",
+  "source": {
+    "path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.manifest.json",
+    "source_kind": "user_supplied_mhtml_export",
+    "source_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+    "source_byte_length": 398264,
+    "html_payload_sha256": "1844ee3b2b0b4ac1931c40effa98744f37de307970a3e75e3bcf57a4b90365fa",
+    "html_payload_byte_length": 393592,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown_origin_not_embedded_in_upload",
+    "server_authentication": "not_authenticated_by_tls",
+    "coverage_effect": "none; act coverage remains locator_pending"
+  },
+  "edition": {
+    "status": "not_verified_as_current_2026-12-19",
+    "source_snapshot_note": "The user-supplied MHTML includes amendment notes through at least Law No. 44-ZO of 25.06.2021. It predates the separately archived Law No. 75-ZO of 07.12.2026 and is not a consolidated 2026 edition.",
+    "latest_known_amendment_id": "tver-referendum-amendment-75-zo-2026"
+  },
+  "amendment_context": {
+    "latest_amendment": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "publication_number": "6900202612100005",
+    "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+    "publication_date": "2026-12-10",
+    "archive_path": "sources/tver/2026-75-ZO.pdf",
+    "artifact_sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+    "transport_security": "unencrypted_http",
+    "server_authentication": "not_authenticated_by_tls",
+    "changed_articles_in_secondary_transcription": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13
+    ],
+    "this_package_articles_listed_as_affected": [],
+    "package_impact_note": "The secondary transcription does not list Articles 41–50 (including Article 42.1) among the affected articles; this absence is not primary-source evidence that their wording is unchanged.",
+    "reconciliation_status": "open; amendment not merged into supplied base-law snapshot",
+    "provenance": "Secondary transcription only; not used as verbatim source for Lean quotations."
+  },
+  "counts": {
+    "article_count": 11,
+    "repealed_articles": 1,
+    "source_block_count": 181,
+    "provision_count": 173,
+    "active_provisions": 168,
+    "repealed_provisions": 5,
+    "editorial_note_count": 8,
+    "structural_heading_count": 0
+  },
+  "legal_interpretation_proven": false,
+  "current_edition_proven": false,
+  "coverage_effect": "none; act coverage remains locator_pending"
+}

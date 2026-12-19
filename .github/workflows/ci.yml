@@ -53,6 +53,9 @@ jobs:
       - run: python tools/export_tver_referendum_articles41_50_rules.py
       - run: python -m unittest tests.test_tver_referendum_articles41_50_rules -v
       - run: python tools/export_tver_referendum_articles41_50_rules.py --check
+      - run: python tools/export_tver_referendum_articles51_55_appendices1_2_rules.py
+      - run: python -m unittest tests.test_tver_referendum_articles51_55_appendices1_2_rules -v
+      - run: python tools/export_tver_referendum_articles51_55_appendices1_2_rules.py --check
       - uses: leanprover/lean-action@v1
         with:
           build: true
@@ -270,6 +273,21 @@ jobs:
             results/tver-referendum-26-zo-articles41-50-amendment-impact.jsonl
             results/tver-referendum-26-zo-articles41-50-summary.json
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tver-referendum-26-zo-articles51-55-appendices1-2-formalization
+          path: |
+            RFElectionLaw/TverReferendum/Articles51_55_Appendices1_2.lean
+            data/tver_referendum_articles51_55_appendices1_2_metadata.json
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-rules.jsonl
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-rules.csv
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-editorial-notes.jsonl
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-structural-headings.jsonl
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-article-status.jsonl
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-appendices.jsonl
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-amendment-impact.jsonl
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-summary.json
+
       - name: Commit generated Tver referendum Articles 11–20 outputs
         if: github.event_name == 'push' && github.ref_type == 'branch'
         run: |
@@ -322,6 +340,19 @@ jobs:
           git commit -m "Generate Tver referendum Articles 41–50 outputs"
           git push
 
+      - name: Commit generated Tver referendum Articles 51–55 and Appendices 1–2 outputs
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RFElectionLaw/TverReferendum/Articles51_55_Appendices1_2.lean data/tver_referendum_articles51_55_appendices1_2_metadata.json results/tver-referendum-26-zo-articles51-55-appendices1-2-rules.jsonl results/tver-referendum-26-zo-articles51-55-appendices1-2-rules.csv results/tver-referendum-26-zo-articles51-55-appendices1-2-editorial-notes.jsonl results/tver-referendum-26-zo-articles51-55-appendices1-2-structural-headings.jsonl results/tver-referendum-26-zo-articles51-55-appendices1-2-article-status.jsonl results/tver-referendum-26-zo-articles51-55-appendices1-2-appendices.jsonl results/tver-referendum-26-zo-articles51-55-appendices1-2-amendment-impact.jsonl results/tver-referendum-26-zo-articles51-55-appendices1-2-summary.json
+          if git diff --cached --quiet; then
+            echo "Generated outputs are already committed."
+            exit 0
+          fi
+          git commit -m "Generate Tver referendum Articles 51–55 and Appendices 1–2 outputs"
+          git push
+
   inventory:
     name: Inventory validation
     runs-on: ubuntu-latest
@@ -346,6 +377,7 @@ jobs:
       - run: python tools/export_tver_referendum_articles21_30_rules.py --check
       - run: python tools/export_tver_referendum_articles31_40_rules.py --check
       - run: python tools/export_tver_referendum_articles41_50_rules.py --check
+      - run: python tools/export_tver_referendum_articles51_55_appendices1_2_rules.py --check
       - name: Verify committed Articles 101–110 outputs
         run: |
           git diff --exit-code -- \
@@ -428,6 +460,21 @@ jobs:
             results/tver-referendum-26-zo-articles41-50-article-status.jsonl \
             results/tver-referendum-26-zo-articles41-50-amendment-impact.jsonl \
             results/tver-referendum-26-zo-articles41-50-summary.json
+      - name: Verify Tver Referendum Law No. 26-ZO Articles 51–55 and Appendices 1–2 outputs
+        run: |
+          git diff --exit-code -- \
+            RFElectionLaw/TverReferendum.lean \
+            RFElectionLaw/TverReferendum/Articles51_55_Appendices1_2.lean \
+            data/tver_referendum_articles51_55_appendices1_2_metadata.json \
+            docs/TVER_REFERENDUM_26_ZO_SOURCE_CHAIN.md \
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-rules.jsonl \
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-rules.csv \
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-editorial-notes.jsonl \
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-structural-headings.jsonl \
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-article-status.jsonl \
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-appendices.jsonl \
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-amendment-impact.jsonl \
+            results/tver-referendum-26-zo-articles51-55-appendices1-2-summary.json
       - run: git diff --exit-code -- data/tver_code_articles1_10_metadata.json RFElectionLaw/TverElectionCode/Articles1_10.lean results/tver-code-articles1-10-rules.jsonl results/tver-code-articles1-10-rules.csv results/tver-code-articles1-10-summary.json
       - run: git diff --exit-code -- data/tver_code_articles11_20_metadata.json RFElectionLaw/TverElectionCode/Articles11_20.lean results/tver-code-articles11-20-rules.jsonl results/tver-code-articles11-20-rules.csv results/tver-code-articles11-20-summary.json
       - run: git diff --exit-code -- data/tver_code_articles21_30_metadata.json RFElectionLaw/TverElectionCode/Articles21_30.lean results/tver-code-articles21-30-rules.jsonl results/tver-code-articles21-30-rules.csv results/tver-code-articles21-30-structured-lists.jsonl results/tver-code-articles21-30-status-references.jsonl results/tver-code-articles21-30-editorial-notes.jsonl results/tver-code-articles21-30-summary.json

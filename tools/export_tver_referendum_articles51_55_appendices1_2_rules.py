@@ -467,11 +467,11 @@ def render(data: dict) -> dict[str, str]:
                 "source_provenance": data["source"]["reported_provenance"],
             })
     stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=CSV_COLUMNS, lineterminator="\\n")
+    writer = csv.DictWriter(stream, fieldnames=CSV_COLUMNS, lineterminator=chr(10))
     writer.writeheader()
     writer.writerows(rows)
     jsonl = lambda items: "".join(
-        json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\\n"
+        json.dumps(item, ensure_ascii=False, separators=(",", ":")) + chr(10)
         for item in items
     )
     editorial = [
@@ -530,7 +530,7 @@ def render(data: dict) -> dict[str, str]:
     }
     return {
         "RFElectionLaw/TverReferendum/Articles51_55_Appendices1_2.lean": render_lean(data),
-        "data/tver_referendum_articles51_55_appendices1_2_metadata.json": json.dumps(data, ensure_ascii=False, indent=2) + "\\n",
+        "data/tver_referendum_articles51_55_appendices1_2_metadata.json": json.dumps(data, ensure_ascii=False, indent=2) + chr(10),
         "results/tver-referendum-26-zo-articles51-55-appendices1-2-rules.jsonl": jsonl(rows),
         "results/tver-referendum-26-zo-articles51-55-appendices1-2-rules.csv": stream.getvalue(),
         "results/tver-referendum-26-zo-articles51-55-appendices1-2-editorial-notes.jsonl": jsonl(editorial),
@@ -538,7 +538,7 @@ def render(data: dict) -> dict[str, str]:
         "results/tver-referendum-26-zo-articles51-55-appendices1-2-article-status.jsonl": jsonl(article_status),
         "results/tver-referendum-26-zo-articles51-55-appendices1-2-appendices.jsonl": jsonl(appendices),
         "results/tver-referendum-26-zo-articles51-55-appendices1-2-amendment-impact.jsonl": jsonl([amendment]),
-        "results/tver-referendum-26-zo-articles51-55-appendices1-2-summary.json": json.dumps(summary, ensure_ascii=False, indent=2) + "\\n",
+        "results/tver-referendum-26-zo-articles51-55-appendices1-2-summary.json": json.dumps(summary, ensure_ascii=False, indent=2) + chr(10),
     }
 
 

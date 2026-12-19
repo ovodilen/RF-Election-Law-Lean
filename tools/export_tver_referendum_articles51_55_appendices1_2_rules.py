@@ -143,7 +143,7 @@ def parse_source_structure(blocks: list[str]) -> tuple[list[dict], list[dict]]:
                 provision_id = f"article-{article_key(label)}/body-{body_count}"
                 provision_kind = "article_body"
                 statutory_number = None
-                if label == "54" and text.rstrip().endswith("в случаях:"):
+                if label == "54" and "в случаях:" in text:
                     current_parent = provision_id
 
             status = (

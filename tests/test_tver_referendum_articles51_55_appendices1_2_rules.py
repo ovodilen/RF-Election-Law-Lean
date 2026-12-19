@@ -80,7 +80,7 @@ class TverReferendumArticles51To55AndAppendicesTests(unittest.TestCase):
         article54 = next(a for a in self.data["articles"] if a["article_label"] == "54")
         provisions = {p["provision_id"]: p for p in article54["provisions"]}
         leadin = provisions["article-54/body-1"]
-        self.assertTrue(leadin["text"].endswith("в случаях:"))
+        self.assertIn("в случаях:", leadin["text"])
         for letter in ["а", "б", "в", "г", "д"]:
             item = provisions[f"article-54/body-1/subitem-{letter}"]
             self.assertEqual(item["parent_id"], leadin["provision_id"])

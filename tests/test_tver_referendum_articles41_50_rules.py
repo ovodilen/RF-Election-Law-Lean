@@ -32,8 +32,8 @@ class TverReferendumArticles41To50Tests(unittest.TestCase):
         self.assertEqual(self.data["counts"]["article_count"], 11)
         self.assertEqual(self.data["counts"]["source_block_count"], 181)
         self.assertEqual(self.data["counts"]["provision_count"], 173)
-        self.assertEqual(self.data["counts"]["active_provisions"], 172)
-        self.assertEqual(self.data["counts"]["repealed_provisions"], 1)
+        self.assertEqual(self.data["counts"]["active_provisions"], 168)
+        self.assertEqual(self.data["counts"]["repealed_provisions"], 5)
         self.assertEqual(self.data["counts"]["repealed_articles"], 1)
         self.assertEqual(self.data["counts"]["editorial_note_count"], 8)
         self.assertEqual(self.data["counts"]["structural_heading_count"], 0)
@@ -74,13 +74,25 @@ class TverReferendumArticles41To50Tests(unittest.TestCase):
         self.assertEqual(by_label["43"]["article_status"], "repealed")
         self.assertIn("Утратила силу", by_label["43"]["article_repeal_evidence"])
         self.assertEqual(len(by_label["43"]["provisions"]), 0)
-        article49 = next(
-            p for p in by_label["49"]["provisions"]
-            if p["provision_id"] == "article-49/paragraph-6"
-        )
-        self.assertEqual(article49["status"], "repealed")
-        self.assertIsNone(article49["norm_kind"])
-        self.assertIsNone(article49["who"])
+        provision_by_id = {
+            p["provision_id"]: p
+            for article in self.data["articles"]
+            for p in article["provisions"]
+        }
+        repealed_ids = {
+            provision_id for provision_id, provision in provision_by_id.items()
+            if provision["status"] == "repealed"
+        }
+        self.assertEqual(repealed_ids, {
+            "article-46/paragraph-5/subitem-д",
+            "article-46/paragraph-5/subitem-е",
+            "article-46/paragraph-15",
+            "article-47/paragraph-4/item-3",
+            "article-49/paragraph-6",
+        })
+        for provision_id in repealed_ids:
+            self.assertIsNone(provision_by_id[provision_id]["norm_kind"])
+            self.assertIsNone(provision_by_id[provision_id]["who"])
 
     def test_editorial_notes_are_separate_and_linked_conservatively(self):
         by_label = {a["article_label"]: a for a in self.data["articles"]}

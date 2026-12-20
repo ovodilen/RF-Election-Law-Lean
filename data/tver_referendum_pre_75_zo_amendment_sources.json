@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "base_act": {
+    "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+    "act_id": "tver-referendum-law-26-zo-2007"
+  },
+  "evidence_policy": {
+    "exact_amendment_text_required_for_operation_ledger": true,
+    "official_legislative_report_is_explanatory_evidence_not_normative_text": true,
+    "topic_summaries_are_not_article_level_operations": true,
+    "amendment_operations_extracted": false,
+    "consolidated_parent_law_reconstructed": false,
+    "coverage_stage": "locator_pending"
+  },
+  "amendments": [
+    {
+      "amendment_id": "tver-referendum-amendment-26-zo-2022",
+      "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+      "title": "О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+      "adopted_on": "2022-06-30",
+      "signed_on": "2022-07-13",
+      "published_on": "2022-07-13",
+      "effective_on": "2022-07-13",
+      "official_publication_number": "6900202207130015",
+      "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202207130015",
+      "metadata_sources": [
+        {
+          "kind": "legal_reference_metadata",
+          "url": "https://base.garant.ru/404989323/",
+          "evidence_role": "citation_dates_and_publication_metadata"
+        },
+        {
+          "kind": "repository_catalog_record",
+          "url": "https://raw.githubusercontent.com/lexifina/russia-tver-law/main/zakony-2022/26-zo.md",
+          "blob_sha": "01885b4822292fe386e0c67d2bb097daa289cd7d",
+          "repository_commit": "8a335f5cb091a19352ca6463de6cd4a35b13a8bd",
+          "evidence_role": "metadata_card_only_not_full_amendment_text"
+        }
+      ],
+      "official_explanatory_source": {
+        "authority": "Законодательное Собрание Тверской области",
+        "title": "Доклад «О состоянии законодательства Тверской области в 2022 году»",
+        "url": "https://www.zsto.ru/upload/iblock/671/h5chud38ladjt4ooep0x142u5v8n3zqv.pdf",
+        "printed_pages_reviewed": [
+          16
+        ],
+        "manually_reviewed_page_image": true,
+        "text_location": "paragraph describing Law No. 26-ZO dated 13 July 2022",
+        "evidence_role": "official_legislative_explanatory_summary_not_normative_text"
+      },
+      "verified_topic_summary": [
+        "Проведение референдума при введении режима повышенной готовности или чрезвычайной ситуации.",
+        "Составление списка участников референдума в электронном виде.",
+        "Проведение дистанционного электронного голосования.",
+        "Осуществление наблюдения в помещении для голосования, а также в помещении приёма и суммирования протоколов.",
+        "Исключение членов комиссий с правом совещательного голоса из числа субъектов референдумного процесса.",
+        "Закупка товаров, работ или услуг, связанных с подготовкой и проведением референдума."
+      ],
+      "exact_text_status": {
+        "full_primary_amendment_text_archived": false,
+        "article_level_operations_extracted": false,
+        "full_text_source_limitation": "The repository record is a metadata card. The official publication locator and Garant metadata identify the act, but the complete normative body has not yet been archived and independently verified.",
+        "next_required_step": "Acquire and fingerprint the full official publication text, then enumerate its numbered operations and target articles."
+      }
+    },
+    {
+      "amendment_id": "tver-referendum-amendment-83-zo-2023",
+      "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+      "title": "О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+      "adopted_on": "2023-12-21",
+      "signed_on": "2023-12-25",
+      "published_on": "2023-12-26",
+      "effective_on": "2023-12-26",
+      "official_publication_number": "6900202312260001",
+      "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202312260001",
+      "metadata_sources": [
+        {
+          "kind": "legal_reference_metadata",
+          "url": "https://base.garant.ru/408284405/",
+          "evidence_role": "citation_dates_and_publication_metadata"
+        },
+        {
+          "kind": "repository_catalog_record",
+          "url": "https://raw.githubusercontent.com/lexifina/russia-tver-law/main/zakony-2023/83-zo.md",
+          "blob_sha": "ef375884056aec217b8f40ad9672b84ad393f1d6",
+          "repository_commit": "8a335f5cb091a19352ca6463de6cd4a35b13a8bd",
+          "evidence_role": "metadata_card_only_not_full_amendment_text"
+        }
+      ],
+      "official_explanatory_source": {
+        "authority": "Законодательное Собрание Тверской области",
+        "title": "Доклад «О состоянии законодательства Тверской области в 2023 году»",
+        "url": "https://www.zsto.ru/upload/iblock/698/j230h6z0xz2lhl5rjkzprswz0m2ia7gi.pdf",
+        "printed_pages_reviewed": [
+          28
+        ],
+        "manually_reviewed_page_image": true,
+        "text_location": "paragraphs describing Laws No. 83-ZO and No. 84-ZO dated 25 December 2023",
+        "evidence_role": "official_legislative_explanatory_summary_not_normative_text"
+      },
+      "verified_topic_summary": [
+        "Уточнение положений, связанных со статусом иностранного агента.",
+        "Фото- и видеосъёмка должна проводиться с соблюдением режима конфиденциальности.",
+        "В помещениях для голосования в воинских частях фото- и видеосъёмка допускается только аккредитованным представителям СМИ по согласованию с командиром воинской части; наблюдатели исключены из числа лиц, ведущих такую съёмку.",
+        "Определение мест для наблюдателей и представителей СМИ с учётом требований Центральной избирательной комиссии Российской Федерации.",
+        "Возможность ведения в электронном виде специального реестра заявлений и устных обращений участников референдума о голосовании вне помещения для голосования."
+      ],
+      "exact_text_status": {
+        "full_primary_amendment_text_archived": false,
+        "article_level_operations_extracted": false,
+        "full_text_source_limitation": "The repository record is a metadata card. The official publication locator and Garant metadata identify the act, but the complete normative body has not yet been archived and independently verified.",
+        "next_required_step": "Acquire and fingerprint the full official publication text, then enumerate its numbered operations and target articles."
+      }
+    }
+  ]
+}

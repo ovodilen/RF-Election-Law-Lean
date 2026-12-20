@@ -34,6 +34,20 @@
       "transport_security": "unencrypted_http",
       "server_authentication": "not_authenticated_by_tls",
       "evidence_role": "official_publication_copy_downloaded_over_http_not_tls_authenticated"
+    },
+    "prior_amendment_explanatory_reports": {
+      "report_2022": {
+        "url": "https://www.zsto.ru/upload/iblock/671/h5chud38ladjt4ooep0x142u5v8n3zqv.pdf",
+        "authority": "Законодательное Собрание Тверской области",
+        "printed_page_reviewed": 16,
+        "evidence_role": "official_explanatory_report_not_normative_act"
+      },
+      "report_2023": {
+        "url": "https://www.zsto.ru/upload/iblock/698/j230h6z0xz2lhl5rjkzprswz0m2ia7gi.pdf",
+        "authority": "Законодательное Собрание Тверской области",
+        "printed_page_reviewed": 28,
+        "evidence_role": "official_explanatory_report_not_normative_act"
+      }
     }
   },
   "latest_amendment": {
@@ -201,29 +215,35 @@
   "scope_history": {
     "act_snapshot_contains_amendment_notes_through": "2021-06-25",
     "later_amendment_not_integrated": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-    "notes": "The archived user-supplied MHTML is a historical research input. Its amendment notes end on 25.06.2021. The preamble to Law No. 75-ZO identifies later amendment layers from 13.07.2022 No. 26-ZO and 25.12.2023 No. 83-ZO; these are not integrated. The MHTML must not be presented as the consolidated text currently in force.",
+    "notes": "The user-supplied MHTML remains a historical research input with amendment notes ending on 25.06.2021. Official Legislative Assembly reports for 2022 and 2023 were manually reviewed at printed pages 16 and 28 respectively and provide explanatory summaries of Laws No. 26-ZO (13.07.2022) and No. 83-ZO (25.12.2023). Repository records for those laws are metadata cards only. Their full normative bodies have not been archived and no article-level operations have been extracted. The 2026 Law No. 75-ZO has a separate operation ledger. The MHTML must not be presented as the consolidated text currently in force.",
     "chapter_heading_note": "The Chapter II heading is encoded in a PRE element, which the shared BlockTextParser intentionally excludes. The package stores this heading with an HTML source offset rather than inventing a normal block index.",
     "missing_amendment_layers_identified_in_75_zo_preamble": [
       {
         "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
-        "status": "not_integrated_into_supplied_mhtml_snapshot; exact consolidated parent text still required"
+        "official_publication_number": "6900202207130015",
+        "status": "official_metadata_and_explanatory_report_summary_verified; full_normative_body_not_archived; article_level_operations_not_extracted"
       },
       {
         "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
-        "status": "not_integrated_into_supplied_mhtml_snapshot; exact consolidated parent text still required"
+        "official_publication_number": "6900202312260001",
+        "status": "official_metadata_and_explanatory_report_summary_verified; full_normative_body_not_archived; article_level_operations_not_extracted"
       }
-    ]
+    ],
+    "prior_amendment_evidence_inventory": "data/tver_referendum_pre_75_zo_amendment_sources.json",
+    "prior_amendment_evidence_status": "official_metadata_and_legislative_report_summaries_located; full_normative_texts_not_archived"
   },
   "coverage_policy": {
     "current_stage": "locator_pending",
     "stage_change_in_this_package": false,
-    "reason": "The parent act's exact official consolidated-text locator and an authenticated official capture have not been established. A user MHTML export and an amendment PDF downloaded over HTTP do not satisfy the source policy.",
+    "reason": "Official publication locators and metadata are known for the 2022 and 2023 amendment acts, and official legislative reports summarize their subject matter. The full normative bodies of those amendments and an authenticated official consolidated parent text have not been archived. A user MHTML export, metadata cards, explanatory report summaries and a 2026 amendment PDF downloaded over HTTP do not satisfy the source policy.",
     "scope_change_in_this_package": false
   },
   "open_evidence_gaps": [
-    "Verify byte identity between the manually reviewed 14-page publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",
-    "Obtain and integrate the exact texts of the 13.07.2022 No. 26-ZO and 25.12.2023 No. 83-ZO amendment layers before reconstructing the consolidated parent act.",
+    "Acquire, archive and fingerprint the full official-publication text of Tver Law No. 26-ZO dated 13.07.2022 (publication No. 6900202207130015); the official 2022 legislative report is explanatory evidence only.",
+    "Acquire, archive and fingerprint the full official-publication text of Tver Law No. 83-ZO dated 25.12.2023 (publication No. 6900202312260001); the official 2023 legislative report is explanatory evidence only.",
+    "Extract article-level operations and affected-article labels from the full verified texts of the 2022 and 2023 amendments before applying them to base-law quotations.",
     "Capture an authenticated official copy or another authoritative HTTPS rendition of the full consolidated Law No. 26-ZO.",
+    "Verify byte identity between the manually reviewed 14-page publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",
     "Apply all verified amendment operations before calling any package the current consolidated edition."
   ]
 }

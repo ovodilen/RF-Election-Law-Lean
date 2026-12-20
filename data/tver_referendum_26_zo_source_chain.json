@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "act": {
     "act_id": "tver-referendum-law-26-zo-2007",
     "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
@@ -47,8 +47,10 @@
       "repository_manifest_publication_date": "2026-12-10",
       "official_publication_record_date": "2026-12-10",
       "legislative_assembly_website_displayed_effective_date": "2026-12-07",
-      "amendment_clause_as_reported_by_secondary_transcription": "The law enters into force on the day of its official publication.",
-      "reconciliation_status": "date discrepancy retained pending visual verification of the archived primary PDF"
+      "primary_article_2_part_1_as_visually_reviewed": "The law enters into force on the day of its official publication.",
+      "resolved_effective_date": "2026-12-10",
+      "reconciliation_status": "resolved_by_visual_review_of_publication_copy_and_official_publication_record",
+      "viewed_copy_byte_identity_to_archived_repository_pdf": "not_verified"
     },
     "amended_articles_visible_in_secondary_transcription": [
       1,
@@ -105,7 +107,7 @@
     },
     "transcription_source": "https://infocodex.ru/region/act.php?id=7670892",
     "transcription_evidence_class": "secondary_ocr_transcription",
-    "reconciliation_status": "article-impact scope corrected from the full secondary OCR transcription; exact primary operations are not merged into the user-supplied base-law snapshot and require page-image verification",
+    "reconciliation_status": "43 numbered amendment operations are recorded in a separate Lean ledger after page-image review; they are not applied to historical base-law quotations. Byte identity between the viewed publication copy and archived PDF is not verified.",
     "official_binary_archived": true,
     "tls_authenticated": false,
     "amended_article_labels_visible_in_secondary_transcription": [
@@ -159,13 +161,58 @@
     "transition_reference_parts": [
       "10",
       "11"
-    ]
+    ],
+    "primary_visual_review": {
+      "method": "manual_page_image_review",
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "viewed_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+      "archived_repository_pdf_path": "sources/tver/2026-75-ZO.pdf",
+      "byte_identity_to_archived_pdf": "not_verified",
+      "findings": [
+        "Article 2 part 1: the law enters into force on the day of its official publication.",
+        "Article 2 part 2: the delayed application provision concerns Parts 10 and 11 of Article 37 of Law No. 26-ZO."
+      ],
+      "limitation": "The viewed publication copy was not byte-compared with the HTTP-retrieved PDF archived in the repository; the review confirms wording in the viewed copy, not byte identity of the two artifacts."
+    },
+    "primary_operation_ledger": {
+      "json_path": "data/tver_referendum_75_zo_amendment_operations.json",
+      "lean_path": "RFElectionLaw/TverReferendum/Amendment75ZO.lean",
+      "operation_count": 43,
+      "article_label_count": 43,
+      "action_count": 63,
+      "operations_applied_to_historical_base_act_modules": false
+    }
   },
   "scope_history": {
     "act_snapshot_contains_amendment_notes_through": "2021-06-25",
     "later_amendment_not_integrated": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-    "notes": "The archived user-supplied MHTML is a historical research input. It contains amendment notes through Law No. 44-ZO of 25.06.2021 and must not be presented as the consolidated text currently in force after Law No. 75-ZO.",
-    "chapter_heading_note": "The Chapter II heading is encoded in a PRE element, which the shared BlockTextParser intentionally excludes. The package stores this heading with an HTML source offset rather than inventing a normal block index."
+    "notes": "The archived user-supplied MHTML is a historical research input. Its amendment notes end on 25.06.2021. The preamble to Law No. 75-ZO identifies later amendment layers from 13.07.2022 No. 26-ZO and 25.12.2023 No. 83-ZO; these are not integrated. The MHTML must not be presented as the consolidated text currently in force.",
+    "chapter_heading_note": "The Chapter II heading is encoded in a PRE element, which the shared BlockTextParser intentionally excludes. The package stores this heading with an HTML source offset rather than inventing a normal block index.",
+    "missing_amendment_layers_identified_in_75_zo_preamble": [
+      {
+        "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+        "status": "not_integrated_into_supplied_mhtml_snapshot; exact consolidated parent text still required"
+      },
+      {
+        "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+        "status": "not_integrated_into_supplied_mhtml_snapshot; exact consolidated parent text still required"
+      }
+    ]
   },
   "coverage_policy": {
     "current_stage": "locator_pending",
@@ -174,9 +221,9 @@
     "scope_change_in_this_package": false
   },
   "open_evidence_gaps": [
-    "Verify every OCR-derived operation and article/part number against page images of the archived 14-page official-publication PDF.",
+    "Verify byte identity between the manually reviewed 14-page publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",
+    "Obtain and integrate the exact texts of the 13.07.2022 No. 26-ZO and 25.12.2023 No. 83-ZO amendment layers before reconstructing the consolidated parent act.",
     "Capture an authenticated official copy or another authoritative HTTPS rendition of the full consolidated Law No. 26-ZO.",
-    "Obtain the exact official consolidated parent-act text after Law No. 75-ZO; do not merge OCR transcription text into Lean quotations.",
-    "Apply verified amendment operations before calling any package the current consolidated edition."
+    "Apply all verified amendment operations before calling any package the current consolidated edition."
   ]
 }

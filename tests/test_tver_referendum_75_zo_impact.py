@@ -60,9 +60,13 @@ class TverReferendum75ZOImpactTests(unittest.TestCase):
 
     def test_secondary_ocr_is_not_promoted_to_primary_verbatim_evidence(self):
         self.assertEqual(self.matrix["transcription"]["evidence_class"], "secondary_ocr_transcription")
-        self.assertFalse(self.matrix["project_status"]["amendment_operations_merged_into_lean"])
+        self.assertTrue(self.matrix["project_status"]["amendment_operations_merged_into_lean"])
+        self.assertFalse(self.matrix["project_status"]["operations_applied_to_historical_base_act_modules"])
         self.assertFalse(self.matrix["project_status"]["base_law_current_edition_proven"])
         self.assertEqual(self.matrix["project_status"]["coverage_stage"], "locator_pending")
+        self.assertEqual(self.matrix["effective_date"]["effective_on"], "2026-12-10")
+        self.assertEqual(self.matrix["effective_date"]["status"], "resolved_by_visual_review_of_publication_copy_and_official_publication_record")
+        self.assertEqual(self.matrix["primary_pdf_visual_review"]["byte_identity_to_archived_pdf"], "not_verified")
         self.assertEqual(self.chain["coverage_policy"]["current_stage"], "locator_pending")
 
     def test_all_existing_packages_have_corrected_impact_slices(self):

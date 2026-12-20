@@ -4,3 +4,4 @@ import RFElectionLaw.TverReferendum.Articles21_30
 import RFElectionLaw.TverReferendum.Articles31_40
 import RFElectionLaw.TverReferendum.Articles41_50
 import RFElectionLaw.TverReferendum.Articles51_55_Appendices1_2
+import RFElectionLaw.TverReferendum.Amendment75ZO

@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-referendum-law-26-zo-2007",
+  "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+  "package": "articles-51-55-appendices-1-2",
+  "as_of": "2026-12-19",
+  "formalization_status": "provisional_provision_level_formalization_from_user_provided_mhtml",
+  "source": {
+    "path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.mht",
+    "manifest_path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.manifest.json",
+    "source_kind": "user_supplied_mhtml_export",
+    "source_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+    "source_byte_length": 398264,
+    "html_payload_sha256": "1844ee3b2b0b4ac1931c40effa98744f37de307970a3e75e3bcf57a4b90365fa",
+    "html_payload_byte_length": 393592,
+    "reported_provenance": "origin_not_embedded_in_upload",
+    "transport_security": "unknown_origin_not_embedded_in_upload",
+    "server_authentication": "not_authenticated_by_tls",
+    "coverage_effect": "none; act coverage remains locator_pending"
+  },
+  "edition": {
+    "status": "not_verified_as_current_2026-12-19",
+    "source_snapshot_note": "The user-supplied MHTML includes amendment notes through at least Law No. 44-ZO of 25.06.2021. It predates the separately archived Law No. 75-ZO of 07.12.2026 and is not a consolidated 2026 edition.",
+    "latest_known_amendment_id": "tver-referendum-amendment-75-zo-2026"
+  },
+  "amendment_context": {
+    "latest_amendment": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "publication_number": "6900202612100005",
+    "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+    "publication_date": "2026-12-10",
+    "archive_path": "sources/tver/2026-75-ZO.pdf",
+    "artifact_sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+    "transport_security": "unencrypted_http",
+    "server_authentication": "not_authenticated_by_tls",
+    "changed_articles_in_secondary_transcription": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13
+    ],
+    "this_package_articles_listed_as_affected": [],
+    "package_articles": [
+      "51",
+      "52",
+      "53",
+      "54",
+      "55"
+    ],
+    "package_appendices": [
+      1,
+      2
+    ],
+    "package_impact_note": "The secondary transcription does not list Articles 51–55 among the affected articles; this absence is not primary-source evidence that their wording is unchanged.",
+    "reconciliation_status": "open; amendment not merged into supplied base-law snapshot",
+    "provenance": "Secondary transcription only; not used as verbatim source for Lean quotations."
+  },
+  "parser": {
+    "implementation": "tools/parse_official_export.py::BlockTextParser plus local provision and appendix grouping",
+    "article_numbering_policy": "The source snapshot contains numbered Articles 51–55 only; Articles 56–60 are not present. The source ends with separately numbered Appendices 1 and 2.",
+    "parent_policy": "Paragraphs, lettered subitems, numbered list items and continuation blocks retain source-linked parent identifiers. Article 54's lettered grounds are attached to its unnumbered lead-in.",
+    "status_policy": "Explicit repeal wording marks provisions or appendices repealed. Article 55's historical list of superseded laws is not misclassified as repeal of Article 55.",
+    "editorial_note_policy": "Amendment wording embedded in provision text is preserved verbatim; the repealed status of Appendix 1 is recorded as appendix evidence.",
+    "norm_kind_policy": "NormKind and actor annotations are lexical and provisional; Lean checks inventory integrity, not legal interpretation or currentness."
+  },
+  "counts": {
+    "article_count": 5,
+    "repealed_articles": 0,
+    "article_body_source_block_count": 26,
+    "appendix_count": 2,
+    "appendix_source_block_count": 10,
+    "source_block_count": 36,
+    "provision_count": 26,
+    "active_provisions": 26,
+    "repealed_provisions": 0,
+    "editorial_note_count": 0,
+    "structural_heading_count": 0,
+    "active_appendices": 1,
+    "repealed_appendices": 1
+  },
+  "articles": [
+    {
+      "article_number": 51,
+      "article_status": "active_or_unspecified",
+      "article_repeal_evidence": null,
+      "article_label": "51",
+      "article_title": "Юридическая сила решения, принятого на референдуме",
+      "heading_source_block_index": 728,
+      "source_block_count": 9,
+      "provisions": [
+        {
+          "provision_id": "article-51/paragraph-1",
+          "parent_id": null,
+          "statutory_number": "1",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 729,
+          "text": "1. Решение, принятое на референдуме, вступает в силу со дня официального опубликования избирательной комиссией Тверской области результатов референдума.",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-51/paragraph-2",
+          "parent_id": null,
+          "statutory_number": "2",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 730,
+          "text": "2. Решение, принятое на референдуме, является обязательным и не нуждается в дополнительном утверждении.",
+          "editorial_notes": [],
+          "norm_kind": "effect",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-51/paragraph-3",
+          "parent_id": null,
+          "statutory_number": "3",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 731,
+          "text": "3. Решение, принятое на референдуме, действует на территории Тверской области.",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-51/paragraph-4",
+          "parent_id": null,
+          "statutory_number": "4",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 732,
+          "text": "4. Решение, принятое на референдуме, подлежит регистрации в Правительстве Тверской области, в порядке, установленном для регистрации законов Тверской области, а также нормативных правовых актов, принимаемых Губернатором Тверской области и Правительством Тверской области. (В редакции Закона Тверской области от 06.10.2011 г. N 59-ЗО)",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-51/paragraph-5",
+          "parent_id": null,
+          "statutory_number": "5",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 733,
+          "text": "5. Решение, принятое на референдуме, может быть отменено или изменено путем принятия иного решения на референдуме, но не ранее чем через два года после его принятия либо признано недействительным (недействующим) в судебном порядке. В случае принятия на референдуме нормативного правового акта он может быть изменен в порядке, установленном указанным нормативным правовым актом. Если данный порядок не установлен, изменения могут быть также внесены в порядке, предусмотренном для внесения изменений в соответствующий нормативный акт, но не ранее чем через пять лет со дня принятия соответствующего решения на референдуме.",
+          "editorial_notes": [],
+          "norm_kind": "procedure",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-51/paragraph-6",
+          "parent_id": null,
+          "statutory_number": "6",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 734,
+          "text": "6. Отмена судом решения, принятого на референдуме, может быть произведена по основаниям, предусмотренным пунктом 7 статьи 73 Федерального закона.",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-51/paragraph-7",
+          "parent_id": null,
+          "statutory_number": "7",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 735,
+          "text": "7. Если результаты референдума признаны недействительными, избирательная комиссия Тверской области назначает повторное голосование.",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-51/paragraph-8",
+          "parent_id": null,
+          "statutory_number": "8",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 736,
+          "text": "8. Если для реализации решения, принятого на референдуме, дополнительно требуется издание нормативного правового акта, орган государственной власти Тверской области, в чью компетенцию входит данный вопрос, обязан в течение 15 дней со дня вступления в силу решения, принятого на референдуме, определить срок подготовки и (или) принятия данного нормативного правового акта. Указанный срок не может превышать три месяца.",
+          "editorial_notes": [],
+          "norm_kind": "duty",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-51/paragraph-9",
+          "parent_id": null,
+          "statutory_number": "9",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 737,
+          "text": "9. Если после проведения референдума Тверской области по вопросу, находящемуся в совместном ведении Российской Федерации и Тверской области, как субъекта Российской Федерации, вступил в силу федеральный закон по данному вопросу, решение, принятое на референдуме и не соответствующее этому федеральному закону, не применяется.",
+          "editorial_notes": [],
+          "norm_kind": "effect",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "structural_headings": [],
+      "editorial_notes": []
+    },
+    {
+      "article_number": 52,
+      "article_status": "active_or_unspecified",
+      "article_repeal_evidence": null,
+      "article_label": "52",
+      "article_title": "Использование ГАС \"Выборы\" при проведении референдума",
+      "heading_source_block_index": 738,
+      "source_block_count": 2,
+      "provisions": [
+        {
+          "provision_id": "article-52/body-1",
+          "parent_id": null,
+          "statutory_number": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block_index": 739,
+          "text": "При подготовке и проведении референдума, а также для осуществления иных полномочий комиссий референдума по обеспечению права на участие в референдуме граждан Российской Федерации используется ГАС \"Выборы\" в порядке, предусмотренном федеральными законами. (В редакции Закона Тверской области от 06.11.2019 г. № 65-ЗО)",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-52/body-2",
+          "parent_id": null,
+          "statutory_number": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block_index": 740,
+          "text": "Федеральным законом может быть предусмотрено использование иных государственных информационных систем при подготовке и проведении референдума, а также для осуществления иных полномочий комиссий референдума по обеспечению права на участие в референдуме граждан Российской Федерации. (Дополнен - Закон Тверской области от 25.06.2021 г. № 44-ЗО)",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "structural_headings": [],
+      "editorial_notes": []
+    },
+    {
+      "article_number": 53,
+      "article_status": "active_or_unspecified",
+      "article_repeal_evidence": null,
+      "article_label": "53",
+      "article_title": "Обжалование решений и действий (бездействия), нарушающих права на участие в референдуме граждан Российской Федерации и ответственность за нарушение законодательства о референдумах",
+      "heading_source_block_index": 741,
+      "source_block_count": 4,
+      "provisions": [
+        {
+          "provision_id": "article-53/paragraph-1",
+          "parent_id": null,
+          "statutory_number": "1",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 742,
+          "text": "1. Решения и действия (бездействие) органов государственной власти, органов местного самоуправления, общественных объединений и должностных лиц, а также решения и действия (бездействие) комиссий референдума и их должностных лиц, нарушающие право граждан на участие в референдуме, могут быть обжалованы в суд в соответствии со статьями 75-78 Федерального закона",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-53/paragraph-2",
+          "parent_id": null,
+          "statutory_number": "2",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 743,
+          "text": "2. Решения и действия (бездействие) избирательной комиссии Тверской области обжалуются в Тверской областной суд, решения и действия (бездействие) иных комиссий референдума обжалуются в районные суды.",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-53/paragraph-3",
+          "parent_id": null,
+          "statutory_number": "3",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 744,
+          "text": "3. Решения суда обязательны для исполнения соответствующими комиссиями референдума.",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-53/paragraph-4",
+          "parent_id": null,
+          "statutory_number": "4",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 745,
+          "text": "4. Ответственность за нарушение законодательства Российской Федерации о референдумах устанавливается федеральными законами.",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "structural_headings": [],
+      "editorial_notes": []
+    },
+    {
+      "article_number": 54,
+      "article_status": "active_or_unspecified",
+      "article_repeal_evidence": null,
+      "article_label": "54",
+      "article_title": "Основания отмены регистрации инициативной группы по проведению референдума",
+      "heading_source_block_index": 746,
+      "source_block_count": 6,
+      "provisions": [
+        {
+          "provision_id": "article-54/body-1",
+          "parent_id": null,
+          "statutory_number": null,
+          "provision_kind": "article_body",
+          "status": "active",
+          "source_block_index": 747,
+          "text": "В соответствии с федеральным законодательством регистрация инициативной группы по проведению референдума, иной группы участников референдума может быть отменена судом по заявлению избирательной комиссии Тверской области не позднее чем за три дня до дня (первого дня) голосования в случаях: (В редакции Закона Тверской области от 25.06.2021 г. № 44-ЗО)",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-54/body-1/subitem-а",
+          "parent_id": "article-54/body-1",
+          "statutory_number": "а",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block_index": 748,
+          "text": "а) нарушения порядка выдвижения инициативы проведения референдума;",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-54/body-1/subitem-б",
+          "parent_id": "article-54/body-1",
+          "statutory_number": "б",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block_index": 749,
+          "text": "б) нарушения членами и (или) уполномоченными представителями инициативной группы по проведению референдума, иной группы участников референдума порядка проведения агитации по вопросам референдума и финансирования кампании референдума;",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-54/body-1/subitem-в",
+          "parent_id": "article-54/body-1",
+          "statutory_number": "в",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block_index": 750,
+          "text": "в) использования членами и (или) уполномоченными представителями инициативной группы по проведению референдума, иной группы участников референдума преимуществ своего должностного или служебного положения;",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-54/body-1/subitem-г",
+          "parent_id": "article-54/body-1",
+          "statutory_number": "г",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block_index": 751,
+          "text": "г) установления факта подкупа участников референдума членами и (или) уполномоченными представителями инициативной группы по проведению референдума, иной группы участников референдума;",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-54/body-1/subitem-д",
+          "parent_id": "article-54/body-1",
+          "statutory_number": "д",
+          "provision_kind": "subitem",
+          "status": "active",
+          "source_block_index": 752,
+          "text": "д) наличия иных оснований, установленных Федеральным законом, иным законом.",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "structural_headings": [],
+      "editorial_notes": []
+    },
+    {
+      "article_number": 55,
+      "article_status": "active_or_unspecified",
+      "article_repeal_evidence": null,
+      "article_label": "55",
+      "article_title": "Вступление в силу настоящего закона",
+      "heading_source_block_index": 753,
+      "source_block_count": 5,
+      "provisions": [
+        {
+          "provision_id": "article-55/paragraph-1",
+          "parent_id": null,
+          "statutory_number": "1",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 754,
+          "text": "1. Настоящий закон вступает в силу по истечении десяти дней после дня его официального опубликования и не распространяется на правоотношения, возникшие в связи с проведением референдумов, назначенных до его вступления в силу.",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-55/paragraph-2",
+          "parent_id": null,
+          "statutory_number": "2",
+          "provision_kind": "paragraph",
+          "status": "active",
+          "source_block_index": 755,
+          "text": "2. Со дня вступления в силу настоящего закона признать утратившими",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-55/paragraph-2/block-1",
+          "parent_id": "article-55/paragraph-2",
+          "statutory_number": null,
+          "provision_kind": "block",
+          "status": "active",
+          "source_block_index": 756,
+          "text": "силу:",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-55/paragraph-2/item-1",
+          "parent_id": "article-55/paragraph-2",
+          "statutory_number": "1",
+          "provision_kind": "item",
+          "status": "active",
+          "source_block_index": 757,
+          "text": "1) закон Тверской области от 21.03.1996 N 19 \"О референдуме Тверской области\";",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        },
+        {
+          "provision_id": "article-55/paragraph-2/item-2",
+          "parent_id": "article-55/paragraph-2",
+          "statutory_number": "2",
+          "provision_kind": "item",
+          "status": "active",
+          "source_block_index": 758,
+          "text": "2) закон Тверской области от 09.04.2002 N 18-ЗО \"О внесении изменений и дополнений в закон Тверской области от 21.03.1996 N 19 \"Об областном референдуме\".",
+          "editorial_notes": [],
+          "norm_kind": "other",
+          "who": "Субъект, указанный в тексте положения"
+        }
+      ],
+      "structural_headings": [],
+      "editorial_notes": []
+    }
+  ],
+  "appendices": [
+    {
+      "appendix_number": 1,
+      "appendix_label": "Приложение № 1",
+      "title": "ПОДПИСНОЙ ЛИСТ РЕФЕРЕНДУМА",
+      "status": "repealed",
+      "repeal_evidence": "Утратил силу - Закон Тверской области от 07.11.2014 г. N 77-ЗО",
+      "repeal_source_block_index": 763,
+      "heading_source_block_index": 759,
+      "source_block_count": 5,
+      "source_block_indices": [
+        759,
+        760,
+        761,
+        762,
+        763
+      ],
+      "title_source_block_indices": [
+        762
+      ],
+      "source_blocks": [
+        {
+          "source_block_index": 759,
+          "text": "Приложение N 1"
+        },
+        {
+          "source_block_index": 760,
+          "text": "к закону Тверской области"
+        },
+        {
+          "source_block_index": 761,
+          "text": "\"О референдуме Тверской области"
+        },
+        {
+          "source_block_index": 762,
+          "text": "ПОДПИСНОЙ ЛИСТ РЕФЕРЕНДУМА"
+        },
+        {
+          "source_block_index": 763,
+          "text": "Утратил силу - Закон Тверской области от 07.11.2014 г. N 77-ЗО"
+        }
+      ]
+    },
+    {
+      "appendix_number": 2,
+      "appendix_label": "Приложение № 2",
+      "title": "Контрольные соотношения данных, внесенных в протокол об итогах Голосования (числами обозначены строки протокола, пронумерованные в соответствии со статьей 45 настоящего закона)",
+      "status": "active_or_unspecified",
+      "repeal_evidence": null,
+      "repeal_source_block_index": null,
+      "heading_source_block_index": 764,
+      "source_block_count": 5,
+      "source_block_indices": [
+        764,
+        765,
+        766,
+        767,
+        768
+      ],
+      "title_source_block_indices": [
+        767,
+        768
+      ],
+      "source_blocks": [
+        {
+          "source_block_index": 764,
+          "text": "Приложение N 2"
+        },
+        {
+          "source_block_index": 765,
+          "text": "к закону Тверской области"
+        },
+        {
+          "source_block_index": 766,
+          "text": "от 12.04.2007 N 26-ЗО"
+        },
+        {
+          "source_block_index": 767,
+          "text": "Контрольные соотношения данных, внесенных в протокол об итогах"
+        },
+        {
+          "source_block_index": 768,
+          "text": "Голосования (числами обозначены строки протокола, пронумерованные в соответствии со статьей 45 настоящего закона)"
+        }
+      ]
+    }
+  ],
+  "numbered_articles_after_55_found": [],
+  "legal_interpretation_proven": false,
+  "current_edition_proven": false
+}

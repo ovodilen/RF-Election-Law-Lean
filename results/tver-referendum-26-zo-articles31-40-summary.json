@@ -202,14 +202,45 @@
     "transcription_source": "https://infocodex.ru/region/act.php?id=7670892",
     "transcription_evidence_class": "secondary_ocr_transcription",
     "transcription_provenance": "Secondary OCR transcription is used for impact navigation only, not as the verbatim source for Lean quotations.",
-    "reconciliation_status": "Impact scope corrected from the full secondary OCR transcription; exact primary operations are not merged into the supplied historical base-law MHTML and require page-image verification.",
+    "operation_ledger_path": "data/tver_referendum_75_zo_amendment_operations.json",
+    "primary_pdf_visual_review": {
+      "method": "manual_page_image_review",
+      "reviewed_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "viewed_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+      "archived_repository_pdf_path": "sources/tver/2026-75-ZO.pdf",
+      "byte_identity_to_archived_pdf": "not_verified",
+      "findings": [
+        "Article 2 part 1: the law enters into force on the day of its official publication.",
+        "Article 2 part 2: the delayed application provision concerns Parts 10 and 11 of Article 37 of Law No. 26-ZO."
+      ],
+      "limitation": "The viewed publication copy was not byte-compared with the HTTP-retrieved PDF archived in the repository; the review confirms wording in the viewed copy, not byte identity of the two artifacts."
+    },
+    "effective_date": "2026-12-10",
+    "reconciliation_status": "The 43 amendment operations are recorded in a separate Lean ledger after page-image review. They are not applied to historical base-law quotations; byte identity of the viewed copy to the archived PDF is not verified.",
     "provenance": "The official publication PDF is archived, but its retrieval was over HTTP without TLS authentication. The OCR transcription is secondary and is not used as verbatim legal text.",
     "effective_date_reconciliation": {
       "repository_source_manifest": "2026-12-10",
       "official_publication_record_date": "2026-12-10",
       "legislative_assembly_website_displayed_date": "2026-12-07",
       "clause_as_reported_by_secondary_transcription": "The law enters into force on the day of its official publication.",
-      "status": "discrepancy retained pending visual verification of the archived primary PDF"
+      "status": "resolved_by_visual_review_of_publication_copy_and_official_publication_record",
+      "effective_on": "2026-12-10",
+      "primary_clause": "The law enters into force on the day of its official publication."
     }
   },
   "counts": {

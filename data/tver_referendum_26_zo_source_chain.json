@@ -215,7 +215,7 @@
   "scope_history": {
     "act_snapshot_contains_amendment_notes_through": "2021-06-25",
     "later_amendment_not_integrated": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-    "notes": "The user-supplied MHTML remains a historical research input with amendment notes ending on 25.06.2021. Official Legislative Assembly reports for 2022 and 2023 were manually reviewed at printed pages 16 and 28 respectively and provide explanatory summaries of Laws No. 26-ZO (13.07.2022) and No. 83-ZO (25.12.2023). Repository records for those laws are metadata cards only. Their full normative bodies have not been archived and no article-level operations have been extracted. The 2026 Law No. 75-ZO has a separate operation ledger. The MHTML must not be presented as the consolidated text currently in force.",
+    "notes": "The user-supplied MHTML remains a historical research input with amendment notes ending on 25.06.2021. Official Legislative Assembly reports for 2022 and 2023 were manually reviewed at printed pages 16 and 28 respectively and provide explanatory summaries of Laws No. 26-ZO (13.07.2022) and No. 83-ZO (25.12.2023). Repository records for those laws are metadata cards only. Their full normative bodies have not been archived and no article-level operations have been extracted. The 2026 Law No. 75-ZO has a separate operation ledger. The MHTML must not be presented as the consolidated text currently in force. A path-specific Git history audit on 2026-12-21 found exactly one commit for each lexifina catalog file (2022: f3d709a; 2023: c40b5de). The contents at both sole commits are metadata cards, and each commit message explicitly classifies the entries as facts only, no law text. No historical full-text revision is available at those paths.",
     "chapter_heading_note": "The Chapter II heading is encoded in a PRE element, which the shared BlockTextParser intentionally excludes. The package stores this heading with an HTML source offset rather than inventing a normal block index.",
     "missing_amendment_layers_identified_in_75_zo_preamble": [
       {
@@ -230,7 +230,29 @@
       }
     ],
     "prior_amendment_evidence_inventory": "data/tver_referendum_pre_75_zo_amendment_sources.json",
-    "prior_amendment_evidence_status": "official_metadata_and_legislative_report_summaries_located; full_normative_texts_not_archived"
+    "prior_amendment_evidence_status": "official_metadata_and_legislative_report_summaries_located; full_normative_texts_not_archived",
+    "repository_git_history_audit": {
+      "repository": "lexifina/russia-tver-law",
+      "checked_on": "2026-12-21",
+      "method": "path-specific GitHub commits API and content retrieval at each reported commit",
+      "result": "one commit per amendment catalog file; each sole version is a metadata card and the commit message explicitly says facts only, no law text",
+      "files": [
+        {
+          "path": "zakony-2022/26-zo.md",
+          "commit": "f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
+          "commit_url": "https://github.com/lexifina/russia-tver-law/commit/f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
+          "observed_commit_count": 1,
+          "historical_full_text_version_found": false
+        },
+        {
+          "path": "zakony-2023/83-zo.md",
+          "commit": "c40b5de0582afe4c0291da939f339995c2c7d7e0",
+          "commit_url": "https://github.com/lexifina/russia-tver-law/commit/c40b5de0582afe4c0291da939f339995c2c7d7e0",
+          "observed_commit_count": 1,
+          "historical_full_text_version_found": false
+        }
+      ]
+    }
   },
   "coverage_policy": {
     "current_stage": "locator_pending",
@@ -239,8 +261,8 @@
     "scope_change_in_this_package": false
   },
   "open_evidence_gaps": [
-    "Acquire, archive and fingerprint the full official-publication text of Tver Law No. 26-ZO dated 13.07.2022 (publication No. 6900202207130015); the official 2022 legislative report is explanatory evidence only.",
-    "Acquire, archive and fingerprint the full official-publication text of Tver Law No. 83-ZO dated 25.12.2023 (publication No. 6900202312260001); the official 2023 legislative report is explanatory evidence only.",
+    "Acquire, archive and fingerprint the full official-publication text of Tver Law No. 26-ZO dated 13.07.2022 (publication No. 6900202207130015); the official 2022 legislative report is explanatory evidence only. The sole lexifina file-history commit is metadata-only (f3d709a); no earlier full-text revision exists at that path.",
+    "Acquire, archive and fingerprint the full official-publication text of Tver Law No. 83-ZO dated 25.12.2023 (publication No. 6900202312260001); the official 2023 legislative report is explanatory evidence only. The sole lexifina file-history commit is metadata-only (c40b5de); no earlier full-text revision exists at that path.",
     "Extract article-level operations and affected-article labels from the full verified texts of the 2022 and 2023 amendments before applying them to base-law quotations.",
     "Capture an authenticated official copy or another authoritative HTTPS rendition of the full consolidated Law No. 26-ZO.",
     "Verify byte identity between the manually reviewed 14-page publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",

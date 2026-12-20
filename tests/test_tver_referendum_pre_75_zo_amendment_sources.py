@@ -14,6 +14,10 @@ EXPECTED = [
     ("2022-07-13", "6900202207130015", 16, 6),
     ("2023-12-26", "6900202312260001", 28, 5),
 ]
+EXPECTED_HISTORY_COMMITS = [
+    "f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
+    "c40b5de0582afe4c0291da939f339995c2c7d7e0",
+]
 
 
 class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
@@ -50,12 +54,22 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
             self.assertEqual(card["evidence_role"], "metadata_card_only_not_full_amendment_text")
             self.assertEqual(len(card["blob_sha"]), 40)
 
+    def test_git_history_contains_only_metadata_card_creation_commit(self):
+        audit = self.inventory["repository_history_audit"]
+        self.assertEqual(audit["result"], "one metadata-only creation commit for each catalog file; no earlier full-text file revision exists at either path")
+        for index, row in enumerate(self.inventory["amendments"]):
+            history = row["repository_history"]
+            self.assertEqual(history["observed_commit_count"], 1)
+            self.assertFalse(history["historical_full_text_version_found"])
+            self.assertEqual(history["only_observed_commit"]["sha"], EXPECTED_HISTORY_COMMITS[index])
+            self.assertIn("facts only, no law text", history["only_observed_commit"]["message_scope"])
+
     def test_lean_evidence_registry_matches_json(self):
         lean_rows = re.findall(r'publicationNumber := "([^"]+)", effectiveOn := "([^"]+)", reportPage := (\d+)', self.lean)
         expected = [(row[1], row[0], str(row[2])) for row in EXPECTED]
         self.assertEqual(lean_rows, expected)
-        self.assertEqual(self.lean.count("fullPrimaryTextArchived := false"), 2)
-        self.assertEqual(self.lean.count("articleOperationsExtracted := false"), 2)
+        self.assertEqual(self.lean.count("repositoryHistoryCommitCount := 1"), 2)
+        self.assertIn("theorem priorAmendmentHistoryMetadataOnly_true", self.lean)
         self.assertIn("theorem priorAmendmentEvidenceCount_exact", self.lean)
         self.assertIn("theorem priorAmendmentAllTextsUnarchived_true", self.lean)
 

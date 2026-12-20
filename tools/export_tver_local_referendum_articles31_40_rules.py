@@ -528,7 +528,7 @@ def build_outputs(data: dict) -> dict[str, str]:
         row["editorial_notes"] = json.dumps(row["editorial_notes"], ensure_ascii=False)
         writer.writerow({key: row.get(key) for key in CSV_COLUMNS})
 
-    prefix = "results/tver-local-referendum-70-zo-articles21-30"
+    prefix = "results/tver-local-referendum-70-zo-articles31-40"
     return {
         "RFElectionLaw/TverLocalReferendum/Articles31_40.lean": render_lean(data),
         "data/tver_local_referendum_articles31_40_metadata.json": json.dumps(data, ensure_ascii=False, indent=2) + "\n",

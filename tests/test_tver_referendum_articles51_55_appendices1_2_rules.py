@@ -128,13 +128,14 @@ class TverReferendumArticles51To55AndAppendicesTests(unittest.TestCase):
     def test_amendment_and_currentness_are_not_overclaimed(self):
         context = self.data["amendment_context"]
         self.assertEqual(
-            context["changed_articles_in_secondary_transcription"],
-            [1, 2, 4, 7, 8, 9, 11, 12, 13],
+            context["amended_articles_visible_in_secondary_transcription"],
+            [1, 2, 4, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 50, 51, 53, 54],
         )
-        self.assertEqual(context["this_package_articles_listed_as_affected"], [])
+        self.assertEqual(context["this_package_amended_article_labels_visible_in_secondary_transcription"], ["51", "53", "54"])
+        self.assertTrue(context["this_package_affected_by_amendment"])
         self.assertEqual(context["package_articles"], EXPECTED_LABELS)
         self.assertEqual(context["package_appendices"], [1, 2])
-        self.assertIn("Articles 51–55", context["package_impact_note"])
+        self.assertEqual(context["this_package_amended_article_labels_visible_in_secondary_transcription"], ["51", "53", "54"])
         self.assertFalse(self.data["legal_interpretation_proven"])
         self.assertFalse(self.data["current_edition_proven"])
 

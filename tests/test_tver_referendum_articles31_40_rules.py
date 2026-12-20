@@ -83,11 +83,12 @@ class TverReferendumArticles31To40Tests(unittest.TestCase):
 
     def test_amendment_and_currentness_are_not_overclaimed(self):
         self.assertEqual(
-            self.data["amendment_context"]["changed_articles_in_secondary_transcription"],
-            [1, 2, 4, 7, 8, 9, 11, 12, 13],
+            self.data["amendment_context"]["amended_articles_visible_in_secondary_transcription"],
+            [1, 2, 4, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 50, 51, 53, 54],
         )
-        self.assertEqual(self.data["amendment_context"]["this_package_articles_listed_as_affected"], [])
-        self.assertEqual(self.data["amendment_context"]["package_impact_note"].split("Articles ")[1].split(" ")[0], "31–40")
+        self.assertEqual(self.data["amendment_context"]["this_package_amended_article_labels_visible_in_secondary_transcription"], ["31", "32", "34", "35", "37", "38", "39", "40"])
+        self.assertTrue(self.data["amendment_context"]["this_package_affected_by_amendment"])
+        self.assertIn("35", self.data["amendment_context"]["this_package_amended_article_labels_visible_in_secondary_transcription"])
         self.assertIn("editorial_note_policy", self.data["parser"])
         self.assertEqual(self.data["source"]["coverage_effect"], "none; act coverage remains locator_pending")
 

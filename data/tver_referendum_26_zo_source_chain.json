@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-20",
   "act": {
     "act_id": "tver-referendum-law-26-zo-2007",
     "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
@@ -44,9 +44,11 @@
     "published_on": "2026-12-10",
     "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
     "effective_date_evidence": {
-      "repository_manifest_date": "2026-12-10",
-      "legislative_assembly_website_displayed_date": "2026-12-07",
-      "reconciliation_status": "unresolved_displayed_date_difference"
+      "repository_manifest_publication_date": "2026-12-10",
+      "official_publication_record_date": "2026-12-10",
+      "legislative_assembly_website_displayed_effective_date": "2026-12-07",
+      "amendment_clause_as_reported_by_secondary_transcription": "The law enters into force on the day of its official publication.",
+      "reconciliation_status": "date discrepancy retained pending visual verification of the archived primary PDF"
     },
     "amended_articles_visible_in_secondary_transcription": [
       1,
@@ -57,23 +59,107 @@
       9,
       11,
       12,
-      13
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      34,
+      35,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      47,
+      50,
+      51,
+      53,
+      54
     ],
     "transition_reference_articles": [
-      10,
-      11
+      37
     ],
     "transitional_rule": {
-      "source": "Article 2, part 2 of Law No. 75-ZO (repository manifest)",
-      "subject": "Opening special accounts of a referendum fund without personal attendance",
+      "source": "Article 2, part 2 of Law No. 75-ZO (archived official-publication PDF manifest and secondary OCR transcription)",
+      "subject": "Remote opening of special referendum-fund accounts without personal presence",
+      "base_act_provisions": "Parts 10 and 11 of Article 37 of Law No. 26-ZO, in the wording of Law No. 75-ZO",
       "application_start": "For legal relations connected with referendums appointed after 2028-01-01",
-      "exact_primary_wording_status": "not_independently_reconciled_against_tls_authenticated_primary_copy"
+      "exact_primary_wording_status": "not independently reconciled against a TLS-authenticated primary copy"
     },
     "transcription_source": "https://infocodex.ru/region/act.php?id=7670892",
-    "transcription_evidence_class": "secondary_transcription_only",
-    "reconciliation_status": "open; amendment operations have not been merged into the user-supplied 2007 MHTML snapshot",
+    "transcription_evidence_class": "secondary_ocr_transcription",
+    "reconciliation_status": "article-impact scope corrected from the full secondary OCR transcription; exact primary operations are not merged into the user-supplied base-law snapshot and require page-image verification",
     "official_binary_archived": true,
-    "tls_authenticated": false
+    "tls_authenticated": false,
+    "amended_article_labels_visible_in_secondary_transcription": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "8",
+      "9",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14¹",
+      "15",
+      "16",
+      "17",
+      "19",
+      "20",
+      "22",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "34",
+      "35",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "42.1",
+      "44",
+      "45",
+      "46",
+      "47",
+      "50",
+      "51",
+      "53",
+      "54"
+    ],
+    "change_item_count": 43,
+    "article_label_count": 43,
+    "distinct_article_number_count": 41,
+    "transition_reference_parts": [
+      "10",
+      "11"
+    ]
   },
   "scope_history": {
     "act_snapshot_contains_amendment_notes_through": "2021-06-25",
@@ -84,12 +170,13 @@
   "coverage_policy": {
     "current_stage": "locator_pending",
     "stage_change_in_this_package": false,
-    "reason": "The parent act's exact official consolidated-text locator and an authenticated official capture have not been established. A user MHTML export and an amendment PDF downloaded over HTTP do not satisfy the source policy."
+    "reason": "The parent act's exact official consolidated-text locator and an authenticated official capture have not been established. A user MHTML export and an amendment PDF downloaded over HTTP do not satisfy the source policy.",
+    "scope_change_in_this_package": false
   },
   "open_evidence_gaps": [
-    "Locate the exact official current consolidated-text record for Law No. 26-ZO on the official portal.",
-    "Capture the consolidated parent act from the official portal over HTTPS, preserving exact response bytes, final URL, headers, byte length, time and SHA-256.",
-    "Obtain or verify the exact primary wording and effective-date clause of Law No. 75-ZO from a TLS-authenticated official source.",
-    "Apply all verified amendment operations before calling any package a current consolidated edition."
+    "Verify every OCR-derived operation and article/part number against page images of the archived 14-page official-publication PDF.",
+    "Capture an authenticated official copy or another authoritative HTTPS rendition of the full consolidated Law No. 26-ZO.",
+    "Obtain the exact official consolidated parent-act text after Law No. 75-ZO; do not merge OCR transcription text into Lean quotations.",
+    "Apply verified amendment operations before calling any package the current consolidated edition."
   ]
 }

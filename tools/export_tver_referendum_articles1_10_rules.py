@@ -14,6 +14,10 @@ from email import policy
 from email.parser import BytesParser
 from pathlib import Path
 
+from tver_referendum_75_zo_impact import (
+    ARTICLE_LABELS, ARTICLE_NUMBERS, make_amendment_context, make_amendment_summary,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.mht"
 MANIFEST = ROOT / "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.manifest.json"
@@ -365,30 +369,7 @@ def build_metadata(blocks: list[str], manifest: dict, html_text: str) -> dict:
             ),
             "latest_known_amendment_id": "tver-referendum-amendment-75-zo-2026",
         },
-        "amendment_context": {
-            "latest_amendment": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-            "publication_number": "6900202612100005",
-            "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
-            "publication_date": "2026-12-10",
-            "archive_path": "sources/tver/2026-75-ZO.pdf",
-            "artifact_sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
-            "artifact_byte_length": 1893383,
-            "transport_security": "unencrypted_http",
-            "server_authentication": "not_authenticated_by_tls",
-            "amended_articles_visible_in_secondary_transcription": [1, 2, 4, 7, 8, 9, 11, 12, 13],
-            "transition_reference_articles": [10, 11],
-            "delayed_application": (
-                "The separate source manifest states that the special-account provisions of Articles 10 and 11 "
-                "apply to referendum relations connected with referendums appointed after 01.01.2028."
-            ),
-            "transcription_provenance": "secondary_transcription_only; not used as the verbatim text source for Lean rules",
-            "reconciliation_status": "open; the 2026 amendment has not been applied to the supplied base-law MHTML",
-            "effective_date_reconciliation": {
-                "repository_source_manifest": "2026-12-10",
-                "legislative_assembly_website_displayed_date": "2026-12-07",
-                "status": "unresolved_displayed_date_difference; primary Article 2 wording must be checked before asserting a single effective date",
-            },
-        },
+        "amendment_context": make_amendment_context(["1","2","4","7","8","9"]),
         "parser": {
             "implementation": "tools/parse_official_export.py::BlockTextParser plus local provision grouping",
             "numbering_policy": (
@@ -564,20 +545,8 @@ def render(data: dict) -> dict[str, str]:
         for article in data["articles"]
         for item in article["structural_headings"]
     ]
-    amendment = {
-        "act_id": ACT_ID,
-        "amendment_citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-        "publication_number": "6900202612100005",
-        "publication_date": "2026-12-10",
-        "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
-        "artifact_path": "sources/tver/2026-75-ZO.pdf",
-        "artifact_sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
-        "transport_security": "unencrypted_http",
-        "amended_articles_visible_in_secondary_transcription": [1, 2, 4, 7, 8, 9, 11, 12, 13],
-        "transition_reference_articles": [10, 11],
-        "reconciliation_status": "open; amendment not merged into supplied base-law snapshot",
-        "provenance": "Official publication locator and PDF artifact are recorded; PDF retrieval was over HTTP. Transcribed amendment wording is secondary and is not used as verbatim Norm source.",
-    }
+    amendment = make_amendment_summary()
+    amendment["act_id"] = ACT_ID
     summary = {
         "schema_version": 1,
         "act_id": ACT_ID,

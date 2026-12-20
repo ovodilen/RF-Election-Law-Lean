@@ -14,6 +14,8 @@ from export_tver_referendum_articles1_10_rules import (
     ACT_ID, CITATION, SOURCE_SHA, SOURCE_LENGTH, WHO, load_source_blocks, norm_kind,
 )
 
+from tver_referendum_75_zo_impact import make_amendment_context
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "articles-11-20"
 LABELS = ["11", "12", "13", "14", "14¹", "15", "16", "17", "18", "19", "20"]
@@ -185,19 +187,7 @@ def build_metadata(blocks: list[str], manifest: dict) -> dict:
             ),
             "latest_known_amendment_id": "tver-referendum-amendment-75-zo-2026",
         },
-        "amendment_context": {
-            "latest_amendment": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-            "publication_number": "6900202612100005",
-            "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
-            "publication_date": "2026-12-10",
-            "archive_path": "sources/tver/2026-75-ZO.pdf",
-            "artifact_sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
-            "transport_security": "unencrypted_http",
-            "server_authentication": "not_authenticated_by_tls",
-            "articles_11_13_affected_in_secondary_transcription": [11, 12, 13],
-            "reconciliation_status": "open; amendment not merged into supplied base-law snapshot",
-            "provenance": "Secondary transcription only; not used as verbatim source for Lean quotations.",
-        },
+        "amendment_context": make_amendment_context(["11","12","13","14","14¹","15","16","17","19","20"]),
         "parser": {
             "implementation": "tools/parse_official_export.py::BlockTextParser plus local provision grouping",
             "article_numbering_policy": "The inserted Article 14¹ is retained as a distinct article label; article 17 paragraph 2-1 and item 12.1 retain their source numbering.",

@@ -14,6 +14,8 @@ from export_tver_referendum_articles1_10_rules import (
     ACT_ID, CITATION, SOURCE_SHA, SOURCE_LENGTH, WHO, load_source_blocks, norm_kind,
 )
 
+from tver_referendum_75_zo_impact import make_amendment_context
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "articles-41-50"
 LABELS = ["41", "42", "42.1", "43", "44", "45", "46", "47", "48", "49", "50"]
@@ -190,21 +192,7 @@ def build_metadata(blocks: list[str], manifest: dict) -> dict:
             ),
             "latest_known_amendment_id": "tver-referendum-amendment-75-zo-2026",
         },
-        "amendment_context": {
-            "latest_amendment": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-            "publication_number": "6900202612100005",
-            "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
-            "publication_date": "2026-12-10",
-            "archive_path": "sources/tver/2026-75-ZO.pdf",
-            "artifact_sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
-            "transport_security": "unencrypted_http",
-            "server_authentication": "not_authenticated_by_tls",
-            "changed_articles_in_secondary_transcription": [1, 2, 4, 7, 8, 9, 11, 12, 13],
-            "this_package_articles_listed_as_affected": [],
-            "package_impact_note": "The secondary transcription does not list Articles 41–50 (including Article 42.1) among the affected articles; this absence is not primary-source evidence that their wording is unchanged.",
-            "reconciliation_status": "open; amendment not merged into supplied base-law snapshot",
-            "provenance": "Secondary transcription only; not used as verbatim source for Lean quotations.",
-        },
+        "amendment_context": make_amendment_context(["41","42","42.1","44","45","46","47","50"]),
         "parser": {
             "implementation": "tools/parse_official_export.py::BlockTextParser plus local provision grouping",
             "article_numbering_policy": "Article labels, including separately numbered Article 42.1, inserted paragraph numbers, Cyrillic subitems and parent-linked continuation blocks are retained as printed.",

@@ -78,9 +78,24 @@ jobs:
       - run: python tools/export_tver_local_referendum_articles61_64_rules.py
       - run: python -m unittest tests.test_tver_local_referendum_articles61_64_rules -v
       - run: python tools/export_tver_local_referendum_articles61_64_rules.py --check
+      - run: python tools/export_articles35_37_rules.py
+      - run: python tools/export_article38_rules.py
       - uses: leanprover/lean-action@v1
         with:
           build: true
+
+      - name: Commit generated Federal 67-FZ Articles 35 and 38 outputs
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RFElectionLaw/Article35.lean RFElectionLaw/Article35_1.lean RFElectionLaw/Article36.lean RFElectionLaw/Article37.lean RFElectionLaw/Article38.lean results/article35-rules.jsonl results/article35_1-rules.jsonl results/article36-rules.jsonl results/article37-rules.jsonl results/article38-rules.jsonl results/article35-rules.csv results/article35_1-rules.csv results/article36-rules.csv results/article37-rules.csv results/article38-rules.csv results/article35-summary.json results/article35_1-summary.json results/article36-summary.json results/article37-summary.json results/article38-summary.json results/articles35-37-summary.json
+          if git diff --cached --quiet; then
+            echo "Generated Federal 67-FZ Article 35/38 outputs are already committed."
+            exit 0
+          fi
+          git commit -m "Update generated Federal Law 67-FZ Articles 35 and 38 outputs"
+          git push
       - uses: actions/upload-artifact@v4
         with:
           name: tver-code-articles1-10-formalization

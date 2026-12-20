@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "act_id": "fz-67-2002",
+  "amendment_id": "federal-67fz-amendment-261fz-2026",
+  "citation": "Федеральный закон от 26.07.2026 № 261-ФЗ",
+  "title": "О внесении изменений в статьи 35 и 38 Федерального закона № 67-ФЗ",
+  "adopted_on": "2026-07-26",
+  "officially_published_on": "2026-07-26",
+  "effective_on": "2026-07-26",
+  "official_publication": {
+    "number": "0001202607260020",
+    "url": "https://publication.pravo.gov.ru/document/0001202607260020",
+    "binary_archive_status": "not_archived"
+  },
+  "consolidated_text_source": {
+    "path": "sources/user-provided/2026-12-11/fz-67-2002.mht",
+    "sha256": "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba",
+    "byte_length": 1147641,
+    "reported_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=102076507&page=all",
+    "transport_security": "unencrypted_http",
+    "server_authenticated_by_tls": false,
+    "role": "user_supplied_consolidated_law_snapshot_not_official_amendment_binary"
+  },
+  "evidence": {
+    "official_binary_archived": false,
+    "consolidated_paragraph_text_source": "user_supplied_consolidated_mhtml",
+    "cross_checks": [
+      {
+        "provider": "Garant",
+        "url": "https://base.garant.ru/414652982/1cafb24d049dcd1e7707a22d98e9858f/",
+        "role": "secondary_full_text_cross_check_only"
+      },
+      {
+        "provider": "Kontur.Extern",
+        "url": "https://www.kontur-extern.ru/info/normativ/document/1/507353-federalnyy-zakon-ot-26-07-2026-n-261-fz",
+        "role": "secondary_full_text_cross_check_only"
+      },
+      {
+        "provider": "ConsultantPlus Article 35",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/669e131275baa0c84e52ad39ae2a3cafc4be1548/",
+        "role": "secondary_provision_and_temporal_cross_check_only"
+      },
+      {
+        "provider": "ConsultantPlus Article 38",
+        "url": "https://www.consultant.ru/document/cons_doc_LAW_37119/32f345a13c6ae8d5afd61eb2746dcd75354a2663/",
+        "role": "secondary_provision_and_temporal_cross_check_only"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "item": 1,
+      "action": "add_paragraph",
+      "target_article": "35",
+      "paragraph_label": "14.2-1",
+      "target_provision_id": "article-35/paragraph-14.2-1",
+      "verbatim_text": "Если решение организующей выборы избирательной комиссии об отказе в заверении списка кандидатов, списка кандидатов по одномандатным (многомандатным) избирательным округам отменено избирательной комиссией в порядке, установленном пунктами 6 и 7 статьи 75 настоящего Федерального закона, или судом, организующая выборы избирательная комиссия обязана повторно рассмотреть вопрос о заверении списка кандидатов, списка кандидатов по одномандатным (многомандатным) избирательным округам не позднее чем через один день после дня вступления в законную силу соответствующего решения суда или дня принятия соответствующего решения избирательной комиссии, предусмотренного подпунктом \"в\" пункта 6 статьи 75 настоящего Федерального закона.",
+      "source": "consolidated_67_fz_mhtml",
+      "source_label_rendered": "14 2-1",
+      "label_normalization": "14 2-1 => 14.2-1",
+      "editorial_amendment_note_in_mhtml": "Дополнение пунктом - Федеральный закон от 26.07.2026 № 261-ФЗ"
+    },
+    {
+      "item": 2,
+      "action": "add_paragraph",
+      "target_article": "38",
+      "paragraph_label": "18.1",
+      "target_provision_id": "article-38/paragraph-18.1",
+      "verbatim_text": "В случае, предусмотренном пунктом 14.2-1 статьи 35 настоящего Федерального закона, при принятии решения о заверении списка кандидатов, списка кандидатов по одномандатным (многомандатным) избирательным округам документы, необходимые для регистрации списка кандидатов, кандидата, выдвинутого по одномандатному (многомандатному) избирательному округу, могут быть представлены в соответствующую избирательную комиссию после истечения установленного законом срока их представления, но не позднее чем через пять дней со дня принятия избирательной комиссией соответствующего решения и не позднее чем за пятнадцать дней до дня голосования. В таком случае избирательная комиссия обязана принять решение о регистрации кандидата, списка кандидатов либо об отказе в регистрации в течение срока, указанного в пункте 18 настоящей статьи, но не позднее чем за восемь дней до дня голосования.",
+      "source": "consolidated_67_fz_mhtml_cross_checked_against_secondary_text",
+      "source_label_rendered": "18 1",
+      "label_normalization": "18 1 => 18.1",
+      "first_character_normalization": "The archived MHTML renders the first letter of this paragraph as ASCII B; the Cyrillic В is normalized against the Garant and Kontur full-text copies.",
+      "editorial_amendment_note_in_mhtml": "Дополнение пунктом - Федеральный закон от 26.07.2026 № 261-ФЗ"
+    }
+  ],
+  "transition": {
+    "effective_on": "2026-07-26",
+    "applies_to": [
+      "article-35/paragraph-14.2-1",
+      "article-38/paragraph-18.1"
+    ],
+    "election_appointment_condition": "appointed_after_effective_date",
+    "rule": "Положения пункта 14.2-1 статьи 35 и пункта 18.1 статьи 38 Федерального закона от 12 июня 2002 года № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» применяются к правоотношениям, возникшим в связи с проведением выборов, назначенных после дня вступления в силу настоящего Федерального закона.",
+    "rule_source": "Article 2(2) of Federal Law No. 261-FZ",
+    "exact_article_2_text_archived": false,
+    "wording_provenance": "secondary_cross_check_only",
+    "cross_check_urls": [
+      "https://base.garant.ru/414652982/1cafb24d049dcd1e7707a22d98e9858f/",
+      "https://www.kontur-extern.ru/info/normativ/document/1/507353-federalnyy-zakon-ot-26-07-2026-n-261-fz",
+      "https://www.consultant.ru/document/cons_doc_LAW_37119/669e131275baa0c84e52ad39ae2a3cafc4be1548/",
+      "https://www.consultant.ru/document/cons_doc_LAW_37119/32f345a13c6ae8d5afd61eb2746dcd75354a2663/"
+    ]
+  },
+  "limitations": [
+    "The official binary of Federal Law No. 261-FZ is not archived in this repository.",
+    "The consolidated 67-FZ MHTML was supplied by the user and reportedly downloaded over unencrypted HTTP; its SHA-256 proves byte identity of the archived file, not legal authority or authenticated origin.",
+    "The temporal transition text is cross-checked against secondary copies; it is not copied from the consolidated 67-FZ MHTML.",
+    "Coverage for Federal Law No. 67-FZ remains locator_recorded."
+  ]
+}

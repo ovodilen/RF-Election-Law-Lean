@@ -1,4 +1,5 @@
 import RFElectionLaw.Inventory
+import RFElectionLaw.Amendment261FZ
 import RFElectionLaw.Scope
 import RFElectionLaw.Coverage
 import RFElectionLaw.RevisionHistory

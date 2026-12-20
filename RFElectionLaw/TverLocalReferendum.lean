@@ -3,3 +3,4 @@ import RFElectionLaw.TverLocalReferendum.Articles11_20_And14_1
 import RFElectionLaw.TverLocalReferendum.Articles21_30
 import RFElectionLaw.TverLocalReferendum.Articles31_40
 import RFElectionLaw.TverLocalReferendum.Articles41_50
+import RFElectionLaw.TverLocalReferendum.Articles51_60

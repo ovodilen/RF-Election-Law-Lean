@@ -65,6 +65,10 @@ jobs:
       - run: python tools/export_tver_local_referendum_articles21_30_rules.py
       - run: python -m unittest tests.test_tver_local_referendum_articles21_30_rules -v
       - run: python tools/export_tver_local_referendum_articles21_30_rules.py --check
+      - run: python tools/export_tver_local_referendum_articles31_40_rules.py --check
+      - run: python tools/export_tver_local_referendum_articles31_40_rules.py
+      - run: python -m unittest tests.test_tver_local_referendum_articles31_40_rules -v
+      - run: python tools/export_tver_local_referendum_articles31_40_rules.py --check
       - uses: leanprover/lean-action@v1
         with:
           build: true
@@ -403,6 +407,33 @@ jobs:
             results/tver-local-referendum-70-zo-articles21-30-amendment-impact.jsonl
             results/tver-local-referendum-70-zo-articles21-30-summary.json
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tver-local-referendum-70-zo-articles31-40-formalization
+          path: |
+            RFElectionLaw/TverLocalReferendum/Articles31_40.lean
+            data/tver_local_referendum_articles31_40_metadata.json
+            results/tver-local-referendum-70-zo-articles31-40-rules.jsonl
+            results/tver-local-referendum-70-zo-articles31-40-rules.csv
+            results/tver-local-referendum-70-zo-articles31-40-editorial-notes.jsonl
+            results/tver-local-referendum-70-zo-articles31-40-structural-headings.jsonl
+            results/tver-local-referendum-70-zo-articles31-40-article-status.jsonl
+            results/tver-local-referendum-70-zo-articles31-40-amendment-impact.jsonl
+            results/tver-local-referendum-70-zo-articles31-40-summary.json
+
+      - name: Commit generated Tver local referendum Articles 31–40 outputs
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RFElectionLaw/TverLocalReferendum/Articles31_40.lean data/tver_local_referendum_articles31_40_metadata.json results/tver-local-referendum-70-zo-articles31-40-rules.jsonl results/tver-local-referendum-70-zo-articles31-40-rules.csv results/tver-local-referendum-70-zo-articles31-40-editorial-notes.jsonl results/tver-local-referendum-70-zo-articles31-40-structural-headings.jsonl results/tver-local-referendum-70-zo-articles31-40-article-status.jsonl results/tver-local-referendum-70-zo-articles31-40-amendment-impact.jsonl results/tver-local-referendum-70-zo-articles31-40-summary.json
+          if git diff --cached --quiet; then
+            echo "Generated outputs are already committed."
+            exit 0
+          fi
+          git commit -m "Generate Tver local referendum Articles 31–40 outputs"
+          git push
+
       - name: Commit generated Tver local referendum Articles 21–30 outputs
         if: github.event_name == 'push' && github.ref_type == 'branch'
         run: |
@@ -614,6 +645,20 @@ jobs:
             results/tver-local-referendum-70-zo-articles21-30-article-status.jsonl \
             results/tver-local-referendum-70-zo-articles21-30-amendment-impact.jsonl \
             results/tver-local-referendum-70-zo-articles21-30-summary.json
+      - name: Verify Tver Local Referendum Law No. 70-ZO Articles 31–40 outputs
+        run: |
+          git diff --exit-code -- \
+            RFElectionLaw/TverLocalReferendum.lean \
+            RFElectionLaw/TverLocalReferendum/Articles31_40.lean \
+            data/tver_local_referendum_articles31_40_metadata.json \
+            docs/TVER_LOCAL_REFERENDUM_70_ZO_SOURCE_CHAIN.md \
+            results/tver-local-referendum-70-zo-articles31-40-rules.jsonl \
+            results/tver-local-referendum-70-zo-articles31-40-rules.csv \
+            results/tver-local-referendum-70-zo-articles31-40-editorial-notes.jsonl \
+            results/tver-local-referendum-70-zo-articles31-40-structural-headings.jsonl \
+            results/tver-local-referendum-70-zo-articles31-40-article-status.jsonl \
+            results/tver-local-referendum-70-zo-articles31-40-amendment-impact.jsonl \
+            results/tver-local-referendum-70-zo-articles31-40-summary.json
       - run: git diff --exit-code -- data/tver_code_articles1_10_metadata.json RFElectionLaw/TverElectionCode/Articles1_10.lean results/tver-code-articles1-10-rules.jsonl results/tver-code-articles1-10-rules.csv results/tver-code-articles1-10-summary.json
       - run: git diff --exit-code -- data/tver_code_articles11_20_metadata.json RFElectionLaw/TverElectionCode/Articles11_20.lean results/tver-code-articles11-20-rules.jsonl results/tver-code-articles11-20-rules.csv results/tver-code-articles11-20-summary.json
       - run: git diff --exit-code -- data/tver_code_articles21_30_metadata.json RFElectionLaw/TverElectionCode/Articles21_30.lean results/tver-code-articles21-30-rules.jsonl results/tver-code-articles21-30-rules.csv results/tver-code-articles21-30-structured-lists.jsonl results/tver-code-articles21-30-status-references.jsonl results/tver-code-articles21-30-editorial-notes.jsonl results/tver-code-articles21-30-summary.json

@@ -20,6 +20,7 @@ HTML_SHA = "0ddfaf8e748689cfe0a2f5d9650d8b8c5dfd6cad29c0599e1dcd2c253c93b819"
 def source_blocks() -> tuple[list[str], str]:
     message = BytesParser(policy=policy.default).parsebytes(SOURCE.read_bytes())
     part = next(p for p in message.walk() if p.get_content_type() == "text/html")
+    sys.path.insert(0, str(ROOT / "tools"))
     from parse_official_export import BlockTextParser
     parser = BlockTextParser()
     html_text = part.get_payload(decode=True).decode(part.get_content_charset() or "windows-1251")

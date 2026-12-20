@@ -529,6 +529,8 @@ def main() -> int:
             print("\n".join(stale))
             return 1
     except (OSError, ValueError, KeyError) as error:
+        import traceback
+        traceback.print_exc()
         print(f"local referendum export failed: {error}", file=sys.stderr)
         return 1
 

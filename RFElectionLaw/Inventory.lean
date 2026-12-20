@@ -107,8 +107,8 @@ def tverRegionalReferendum : ActRecord :=
     citation := "Закон Тверской области от 12.04.2007 № 26-ЗО"
     title := "О референдуме Тверской области"
     adoptedOn := "2007-04-12"
-    officialPortalUrl := "https://publication.pravo.gov.ru/"
-    locatorStatus := .exactDocumentLocatorPending }
+    officialPortalUrl := "https://publication.pravo.gov.ru/Document/View/6900201812110004"
+    locatorStatus := .directLocator }
 
 def tverLocalReferendum : ActRecord :=
   { id := "tver-local-referendum-law-70-zo-2018"

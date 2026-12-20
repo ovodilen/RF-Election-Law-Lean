@@ -52,9 +52,12 @@ def make_amendment_context(
         "transcription_provenance": (
             "Secondary OCR transcription is used for impact navigation only, not as the verbatim source for Lean quotations."
         ),
+        "operation_ledger_path": MATRIX["project_status"]["operation_ledger_path"],
+        "primary_pdf_visual_review": MATRIX["primary_pdf_visual_review"],
+        "effective_date": MATRIX["effective_date"]["effective_on"],
         "reconciliation_status": (
-            "Impact scope corrected from the full secondary OCR transcription; exact primary operations are not merged "
-            "into the supplied historical base-law MHTML and require page-image verification."
+            "The 43 amendment operations are recorded in a separate Lean ledger after page-image review. "
+            "They are not applied to historical base-law quotations; byte identity of the viewed copy to the archived PDF is not verified."
         ),
         "provenance": (
             "The official publication PDF is archived, but its retrieval was over HTTP without TLS authentication. "
@@ -66,6 +69,8 @@ def make_amendment_context(
             "legislative_assembly_website_displayed_date": MATRIX["effective_date"]["legislative_assembly_page_displayed_effective_date"],
             "clause_as_reported_by_secondary_transcription": MATRIX["effective_date"]["clause_as_reported_by_ocr"],
             "status": MATRIX["effective_date"]["status"],
+            "effective_on": MATRIX["effective_date"]["effective_on"],
+            "primary_clause": MATRIX["effective_date"]["article_2_part_1"],
         },
     }
     if package_articles is not None:
@@ -88,8 +93,11 @@ def make_amendment_summary() -> dict:
         "amended_article_labels_visible_in_secondary_transcription": ARTICLE_LABELS,
         "transition_reference_articles": [37],
         "transition_reference_parts": ["10", "11"],
+        "effective_date": MATRIX["effective_date"]["effective_on"],
+        "operation_ledger_path": MATRIX["project_status"]["operation_ledger_path"],
+        "primary_pdf_visual_review": MATRIX["primary_pdf_visual_review"],
         "reconciliation_status": (
-            "Impact scope corrected from secondary OCR; exact operations not merged into supplied base-law snapshot."
+            "43 amendment operations are separately represented in Lean after page-image review; they are not applied to historical base-law quotations."
         ),
         "provenance": (
             "Official publication locator and PDF artifact are recorded; retrieval was over HTTP. "

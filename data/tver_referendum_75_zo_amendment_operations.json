@@ -1,0 +1,752 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-referendum-law-26-zo-2007",
+  "amendment_id": "tver-referendum-amendment-75-zo-2026",
+  "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+  "official_publication_number": "6900202612100005",
+  "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+  "adopted_on": "2026-12-07",
+  "published_on": "2026-12-10",
+  "effective_on": "2026-12-10",
+  "source_artifact": {
+    "path": "sources/tver/2026-75-ZO.pdf",
+    "manifest_path": "sources/tver/2026-75-ZO.manifest.json",
+    "byte_length": 1893383,
+    "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+    "retrieval_transport": "http",
+    "tls_authenticated": false
+  },
+  "primary_page_review": {
+    "method": "manual_page_image_review",
+    "reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "viewed_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+    "archived_repository_pdf_path": "sources/tver/2026-75-ZO.pdf",
+    "byte_identity_to_archived_pdf": "not_verified",
+    "findings": [
+      "Article 2 part 1: the law enters into force on the day of its official publication.",
+      "Article 2 part 2: the delayed application provision concerns Parts 10 and 11 of Article 37 of Law No. 26-ZO."
+    ],
+    "limitation": "The viewed publication copy was not byte-compared with the HTTP-retrieved PDF archived in the repository; the review confirms wording in the viewed copy, not byte identity of the two artifacts."
+  },
+  "evidence_policy": {
+    "operation_classification": "manual page-image review of the 14-page publication copy",
+    "exact_quoted_legal_text": false,
+    "byte_identity_to_repository_archive": "not_verified",
+    "secondary_ocr_role": "cross-check and navigation only; not a verbatim citation source",
+    "base_law_consolidation_claimed": false
+  },
+  "transition": {
+    "base_act_article": "37",
+    "base_act_parts": [
+      "10",
+      "11"
+    ],
+    "application_after": "2028-01-01",
+    "rule": "Parts 10 and 11 of Article 37, concerning remote opening of special referendum-fund accounts, apply to legal relations connected with referendums appointed after 2028-01-01.",
+    "source": "Article 2, part 2 of Law No. 75-ZO",
+    "exact_primary_wording_status": "visually_reviewed_on_separate_publication_copy_byte_identity_to_archived_pdf_not_verified",
+    "page_image_reviewed": true
+  },
+  "operation_count": 43,
+  "article_label_count": 43,
+  "distinct_article_number_count": 41,
+  "action_count": 63,
+  "article_labels": [
+    "1",
+    "2",
+    "4",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "14",
+    "14¹",
+    "15",
+    "16",
+    "17",
+    "19",
+    "20",
+    "22",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "34",
+    "35",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "42.1",
+    "44",
+    "45",
+    "46",
+    "47",
+    "50",
+    "51",
+    "53",
+    "54"
+  ],
+  "operations": [
+    {
+      "item": 1,
+      "article_label": "1",
+      "source_pages": [
+        1
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 2,
+      "article_label": "2",
+      "source_pages": [
+        1,
+        2
+      ],
+      "actions": [
+        "replaceText",
+        "repeal",
+        "insertText",
+        "replaceReference"
+      ],
+      "summary": "Переработаны определения комплекса для электронного голосования и электронного/дистанционного электронного голосования; одно прежнее определение исключено, добавлено определение электронного бюллетеня, уточнены отсылки.",
+      "targets": [
+        "понятийный аппарат статьи 2"
+      ]
+    },
+    {
+      "item": 3,
+      "article_label": "4",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 4,
+      "article_label": "7",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 5,
+      "article_label": "8",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 6,
+      "article_label": "9",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 7,
+      "article_label": "11",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 8,
+      "article_label": "12",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 9,
+      "article_label": "13",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 10,
+      "article_label": "14",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнены отсылки к Федеральному закону № 67-ФЗ в частях 1 и 7.",
+      "targets": [
+        "части 1 и 7"
+      ]
+    },
+    {
+      "item": 11,
+      "article_label": "14¹",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 12,
+      "article_label": "15",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 13,
+      "article_label": "16",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 14,
+      "article_label": "17",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference",
+        "replaceText"
+      ],
+      "summary": "Уточнены отсылки и правило формирования списков участников с использованием государственной системы регистрационного учёта.",
+      "targets": [
+        "формирование списков участников"
+      ]
+    },
+    {
+      "item": 15,
+      "article_label": "19",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 16,
+      "article_label": "20",
+      "source_pages": [
+        4
+      ],
+      "actions": [
+        "replaceReference",
+        "insertText"
+      ],
+      "summary": "Уточнены отсылки; добавлены положения о жалобах на решения и действия комиссий и об использовании сведений федерального регистра населения.",
+      "targets": [
+        "новые части 10 и 11"
+      ]
+    },
+    {
+      "item": 17,
+      "article_label": "22",
+      "source_pages": [
+        4,
+        5
+      ],
+      "actions": [
+        "replaceText",
+        "removeText",
+        "repeal",
+        "insertText"
+      ],
+      "summary": "Изменены требования к статусу и назначению наблюдателей, машиночитаемым спискам и сроку представления (с 3 до 7 дней); исключены отдельные положения об иностранных наблюдателях, часть 13 признана утратившей силу.",
+      "targets": [
+        "порядок назначения наблюдателей",
+        "часть 13"
+      ]
+    },
+    {
+      "item": 18,
+      "article_label": "24",
+      "source_pages": [
+        5
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 19,
+      "article_label": "25",
+      "source_pages": [
+        5
+      ],
+      "actions": [
+        "replaceText"
+      ],
+      "summary": "Изменён момент окончания агитации в день голосования — до окончания голосования на территории округа референдума.",
+      "targets": [
+        "окончание агитации"
+      ]
+    },
+    {
+      "item": 20,
+      "article_label": "26",
+      "source_pages": [
+        5,
+        6
+      ],
+      "actions": [
+        "replaceReference",
+        "replaceText"
+      ],
+      "summary": "Уточнены отсылки; «орган исполнительной власти» заменён на «исполнительный орган».",
+      "targets": [
+        "отсылки и терминология исполнительных органов"
+      ]
+    },
+    {
+      "item": 21,
+      "article_label": "27",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceText",
+        "replaceReference"
+      ],
+      "summary": "Изменена формулировка «в том числе» на «а также» и уточнены отсылки.",
+      "targets": [
+        "формулировка и отсылки"
+      ]
+    },
+    {
+      "item": 22,
+      "article_label": "28",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 23,
+      "article_label": "29",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 24,
+      "article_label": "30",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 25,
+      "article_label": "31",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 26,
+      "article_label": "32",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 27,
+      "article_label": "34",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 28,
+      "article_label": "35",
+      "source_pages": [
+        7
+      ],
+      "actions": [
+        "replaceText"
+      ],
+      "summary": "Переписана часть 5 о счетах бюджетных средств, учёте, отчётности и перечислении средств комиссиям референдума.",
+      "targets": [
+        "часть 5"
+      ]
+    },
+    {
+      "item": 29,
+      "article_label": "37",
+      "source_pages": [
+        7,
+        8
+      ],
+      "actions": [
+        "replaceText",
+        "repeal",
+        "insertText"
+      ],
+      "summary": "Изменены источники пожертвований; скорректирована часть 9 (порог с 6 до 50 и исключение второго абзаца); часть 10 изложена заново и добавлена часть 11 о дистанционном открытии специального счёта.",
+      "targets": [
+        "части 9–11"
+      ]
+    },
+    {
+      "item": 30,
+      "article_label": "38",
+      "source_pages": [
+        8
+      ],
+      "actions": [
+        "replaceText",
+        "removeText",
+        "insertText"
+      ],
+      "summary": "Изменены периодичность раскрытия сведений и срок размещения копий финансовых отчётов (пять дней); исключено предложение в части 10.",
+      "targets": [
+        "раскрытие финансовых сведений"
+      ]
+    },
+    {
+      "item": 31,
+      "article_label": "39",
+      "source_pages": [
+        8
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 32,
+      "article_label": "40",
+      "source_pages": [
+        8,
+        9
+      ],
+      "actions": [
+        "replaceReference",
+        "insertText",
+        "replaceText"
+      ],
+      "summary": "Уточнены отсылки; добавлены положения о технических средствах подсчёта и комплексах электронного голосования.",
+      "targets": [
+        "технические средства подсчёта",
+        "комплексы электронного голосования"
+      ]
+    },
+    {
+      "item": 33,
+      "article_label": "41",
+      "source_pages": [
+        9,
+        10
+      ],
+      "actions": [
+        "replaceText",
+        "insertText"
+      ],
+      "summary": "Изменены количество и обращение с неиспользованными бюллетенями; добавлена норма об электронном бюллетене (часть 15).",
+      "targets": [
+        "количество и погашение бюллетеней",
+        "часть 15"
+      ]
+    },
+    {
+      "item": 34,
+      "article_label": "42",
+      "source_pages": [
+        10,
+        11
+      ],
+      "actions": [
+        "replaceText",
+        "insertText"
+      ],
+      "summary": "Изменён порядок работы с испорченными бюллетенями; добавлена часть 11⁴ об электронном голосовании с сохранением бумажного голосования.",
+      "targets": [
+        "испорченные бюллетени",
+        "часть 11⁴"
+      ]
+    },
+    {
+      "item": 35,
+      "article_label": "42.1",
+      "source_pages": [
+        11
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 36,
+      "article_label": "44",
+      "source_pages": [
+        11
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 37,
+      "article_label": "45",
+      "source_pages": [
+        11
+      ],
+      "actions": [
+        "insertText"
+      ],
+      "summary": "Добавлено правило об электронном протоколе участковой комиссии референдума.",
+      "targets": [
+        "электронный протокол участковой комиссии"
+      ]
+    },
+    {
+      "item": 38,
+      "article_label": "46",
+      "source_pages": [
+        11,
+        12
+      ],
+      "actions": [
+        "replaceText",
+        "replaceReference"
+      ],
+      "summary": "Изменены правила подсчёта и погашения неиспользованных бюллетеней; уточнены отсылки.",
+      "targets": [
+        "неиспользованные бюллетени"
+      ]
+    },
+    {
+      "item": 39,
+      "article_label": "47",
+      "source_pages": [
+        12,
+        13
+      ],
+      "actions": [
+        "insertText",
+        "replaceText"
+      ],
+      "summary": "Добавлены электронные сводные таблицы и протоколы, а также бумажный экземпляр электронного протокола.",
+      "targets": [
+        "электронная сводная таблица и протокол",
+        "бумажный экземпляр"
+      ]
+    },
+    {
+      "item": 40,
+      "article_label": "50",
+      "source_pages": [
+        13
+      ],
+      "actions": [
+        "removeText"
+      ],
+      "summary": "Исключены слова об иностранных (международных) наблюдателях в части 1.",
+      "targets": [
+        "часть 1"
+      ]
+    },
+    {
+      "item": 41,
+      "article_label": "51",
+      "source_pages": [
+        13
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 42,
+      "article_label": "53",
+      "source_pages": [
+        14
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    },
+    {
+      "item": 43,
+      "article_label": "54",
+      "source_pages": [
+        14
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "summary": "Уточнена отсылка к Федеральному закону № 67-ФЗ.",
+      "targets": [
+        "отсылка на № 67-ФЗ"
+      ]
+    }
+  ]
+}

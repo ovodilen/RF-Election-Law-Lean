@@ -41,6 +41,7 @@ jobs:
       - run: python tools/export_tver_code_articles101_110_rules.py
       - run: python tools/export_tver_code_article111_appendices_rules.py
       - run: python tools/export_tver_referendum_articles1_10_rules.py
+      - run: python -m unittest tests.test_tver_referendum_75_zo_operations tests.test_tver_referendum_75_zo_impact -v
       - run: python tools/export_tver_referendum_articles11_20_rules.py
       - run: python -m unittest tests.test_tver_referendum_articles11_20_rules -v
       - run: python tools/export_tver_referendum_articles11_20_rules.py --check
@@ -305,6 +306,16 @@ jobs:
             results/tver-referendum-26-zo-articles51-55-appendices1-2-appendices.jsonl
             results/tver-referendum-26-zo-articles51-55-appendices1-2-amendment-impact.jsonl
             results/tver-referendum-26-zo-articles51-55-appendices1-2-summary.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tver-referendum-75-zo-amendment-operations
+          path: |
+            RFElectionLaw/TverReferendum/Amendment75ZO.lean
+            data/tver_referendum_75_zo_amendment_operations.json
+            data/tver_referendum_75_zo_amendment_impact.json
+            docs/TVER_REFERENDUM_75_ZO_FORMALIZATION.md
+            docs/TVER_REFERENDUM_26_ZO_SOURCE_CHAIN.md
 
       - name: Commit generated Tver referendum Articles 11–20 outputs
         if: github.event_name == 'push' && github.ref_type == 'branch'

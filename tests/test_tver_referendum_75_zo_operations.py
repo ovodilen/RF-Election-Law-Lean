@@ -1,0 +1,126 @@
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LEDGER_PATH = ROOT / "data/tver_referendum_75_zo_amendment_operations.json"
+IMPACT_PATH = ROOT / "data/tver_referendum_75_zo_amendment_impact.json"
+CHAIN_PATH = ROOT / "data/tver_referendum_26_zo_source_chain.json"
+LEAN_PATH = ROOT / "RFElectionLaw/TverReferendum/Amendment75ZO.lean"
+
+EXPECTED_LABELS = [
+    "1",
+    "2",
+    "4",
+    "7",
+    "8",
+    "9",
+    "11",
+    "12",
+    "13",
+    "14",
+    "14¹",
+    "15",
+    "16",
+    "17",
+    "19",
+    "20",
+    "22",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "34",
+    "35",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "42.1",
+    "44",
+    "45",
+    "46",
+    "47",
+    "50",
+    "51",
+    "53",
+    "54"
+]
+
+
+class TverReferendum75ZOOperationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
+        cls.impact = json.loads(IMPACT_PATH.read_text(encoding="utf-8"))
+        cls.chain = json.loads(CHAIN_PATH.read_text(encoding="utf-8"))
+        cls.lean = LEAN_PATH.read_text(encoding="utf-8")
+
+    def test_exact_43_items_and_article_labels_match_impact_map(self):
+        operations = self.ledger["operations"]
+        self.assertEqual(len(operations), 43)
+        self.assertEqual([row["item"] for row in operations], list(range(1, 44)))
+        self.assertEqual([row["article_label"] for row in operations], EXPECTED_LABELS)
+        self.assertEqual([row["article_label"] for row in operations], self.impact["scope"]["article_labels"])
+        self.assertEqual(len({row["article_label"] for row in operations}), 43)
+
+    def test_page_references_and_action_types_are_bounded(self):
+        allowed = {"replaceReference", "replaceText", "insertText", "removeText", "repeal"}
+        for row in self.ledger["operations"]:
+            self.assertTrue(row["source_pages"])
+            self.assertTrue(all(1 <= page <= 14 for page in row["source_pages"]))
+            self.assertTrue(row["actions"])
+            self.assertTrue(set(row["actions"]) <= allowed)
+            self.assertTrue(row["summary"])
+            self.assertTrue(row["targets"])
+
+    def test_lean_ledger_matches_json_items_and_action_count(self):
+        lean_rows = re.findall(r'item := (\d+), articleLabel := "([^"]+)"', self.lean)
+        expected = [(str(row["item"]), row["article_label"]) for row in self.ledger["operations"]]
+        self.assertEqual(lean_rows, expected)
+        action_rows = re.findall(r"actions := \[(.*?)\], summary :=", self.lean)
+        self.assertEqual(len(action_rows), 43)
+        lean_count = sum(len(re.findall(r"\.(?:replaceReference|replaceText|insertText|removeText|repeal)\b", row)) for row in action_rows)
+        json_count = sum(len(row["actions"]) for row in self.ledger["operations"])
+        self.assertEqual(lean_count, json_count)
+        self.assertIn(f"amendment75ZOActionCount = {json_count}", self.lean)
+
+    def test_effective_date_and_review_provenance(self):
+        review = self.ledger["primary_page_review"]
+        self.assertEqual(review["reviewed_pages"], list(range(1, 15)))
+        self.assertEqual(review["byte_identity_to_archived_pdf"], "not_verified")
+        self.assertEqual(self.ledger["effective_on"], "2026-12-10")
+        self.assertIn("day of its official publication", review["findings"][0])
+
+    def test_delayed_application_targets_article_37_parts_10_and_11(self):
+        transition = self.ledger["transition"]
+        self.assertEqual(transition["base_act_article"], "37")
+        self.assertEqual(transition["base_act_parts"], ["10", "11"])
+        self.assertEqual(transition["application_after"], "2028-01-01")
+        self.assertIn("after 2028-01-01", transition["rule"])
+
+    def test_ledger_keeps_base_law_currentness_unproven(self):
+        status = self.impact["project_status"]
+        self.assertTrue(status["amendment_operations_merged_into_lean"])
+        self.assertFalse(status["operations_applied_to_historical_base_act_modules"])
+        self.assertFalse(status["base_law_current_edition_proven"])
+        self.assertEqual(status["coverage_stage"], "locator_pending")
+        self.assertEqual(self.chain["coverage_policy"]["current_stage"], "locator_pending")
+
+    def test_lean_page_and_item_theorems_are_present(self):
+        self.assertIn("theorem amendment75ZOAllSourcePagesValid_true", self.lean)
+        self.assertIn("theorem amendment75ZOItemNumbers_nodup", self.lean)
+
+
+if __name__ == "__main__":
+    unittest.main()

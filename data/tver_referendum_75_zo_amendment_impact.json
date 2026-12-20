@@ -23,10 +23,13 @@
     "limitations": "The OCR text contains recognition errors in words, numbering and punctuation. Exact amendment operations must be checked against the archived PDF page images."
   },
   "effective_date": {
+    "effective_on": "2026-12-10",
     "official_publication_date": "2026-12-10",
+    "adopted_on": "2026-12-07",
     "legislative_assembly_page_displayed_effective_date": "2026-12-07",
     "clause_as_reported_by_ocr": "The law enters into force on the day of its official publication.",
-    "status": "discrepancy retained pending visual verification of the archived primary PDF"
+    "article_2_part_1": "The law enters into force on the day of its official publication.",
+    "status": "resolved_by_visual_review_of_publication_copy_and_official_publication_record"
   },
   "transition": {
     "base_act_article": "37",
@@ -37,7 +40,8 @@
     "application_after": "2028-01-01",
     "rule": "Parts 10 and 11 of Article 37, concerning remote opening of special referendum-fund accounts, apply to legal relations connected with referendums appointed after 2028-01-01.",
     "source": "Article 2, part 2 of Law No. 75-ZO",
-    "exact_primary_wording_status": "not independently reconciled against a TLS-authenticated primary copy"
+    "exact_primary_wording_status": "visually_reviewed_on_separate_publication_copy_byte_identity_to_archived_pdf_not_verified",
+    "page_image_reviewed": true
   },
   "scope": {
     "change_item_count": 43,
@@ -393,10 +397,40 @@
     }
   ],
   "project_status": {
-    "amendment_operations_merged_into_lean": false,
+    "amendment_operations_merged_into_lean": true,
+    "operation_ledger_path": "data/tver_referendum_75_zo_amendment_operations.json",
+    "lean_module_path": "RFElectionLaw/TverReferendum/Amendment75ZO.lean",
+    "operations_applied_to_historical_base_act_modules": false,
     "base_law_current_edition_proven": false,
     "official_consolidated_parent_text_archived": false,
     "coverage_stage": "locator_pending",
-    "note": "This corrects the formerly incomplete impact list. It does not update historical MHTML quotations or claim a consolidated current edition."
+    "note": "The operation ledger is formalized as a separate Lean module. It is not applied to historical article quotations or represented as a consolidated current edition; the base-law MHTML snapshot omits amendment layers from 2022 and 2023."
+  },
+  "primary_pdf_visual_review": {
+    "method": "manual_page_image_review",
+    "reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "viewed_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+    "archived_repository_pdf_path": "sources/tver/2026-75-ZO.pdf",
+    "byte_identity_to_archived_pdf": "not_verified",
+    "findings": [
+      "Article 2 part 1: the law enters into force on the day of its official publication.",
+      "Article 2 part 2: the delayed application provision concerns Parts 10 and 11 of Article 37 of Law No. 26-ZO."
+    ],
+    "limitation": "The viewed publication copy was not byte-compared with the HTTP-retrieved PDF archived in the repository; the review confirms wording in the viewed copy, not byte identity of the two artifacts."
   }
 }

@@ -137,14 +137,14 @@ def parse_articles(blocks: list[str], html_text: str) -> list[dict]:
         for item in body:
             text = item["text"]
             if SECTION_RE.match(text):
-                heading = {
+                section_heading = {
                     **item,
                     "kind": "section_heading",
                     "source_element": "parsed_block",
                     "source_block_indices": [item["source_block_index"]],
                 }
-                structural_headings.append(heading)
-                active_section = heading
+                structural_headings.append(section_heading)
+                active_section = section_heading
                 continue
             if active_section and text and text == text.upper() and re.search(r"[А-ЯЁ]", text):
                 active_section["text"] += " " + text

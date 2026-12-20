@@ -116,8 +116,8 @@ def tverLocalReferendum : ActRecord :=
     citation := "Закон Тверской области от 10.12.2018 № 70-ЗО"
     title := "О местном референдуме в Тверской области"
     adoptedOn := "2018-12-10"
-    officialPortalUrl := "https://publication.pravo.gov.ru/"
-    locatorStatus := .exactDocumentLocatorPending }
+    officialPortalUrl := "https://publication.pravo.gov.ru/Document/View/6900201812110004"
+    locatorStatus := .directLocator }
 
 def currentLaws : List ActRecord :=
   [ guarantees67

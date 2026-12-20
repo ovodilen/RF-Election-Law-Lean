@@ -140,10 +140,12 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
         self.assertEqual(amendment["transport_security"], "unencrypted_http")
         self.assertEqual(
             amendment["amended_articles_visible_in_secondary_transcription"],
-            [1, 2, 4, 7, 8, 9, 11, 12, 13],
+            [1, 2, 4, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 35, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 50, 51, 53, 54],
         )
-        self.assertEqual(amendment["transition_reference_articles"], [10, 11])
-        self.assertIn("has not been applied", amendment["reconciliation_status"])
+        self.assertEqual(amendment["transition_reference_articles"], [37])
+        self.assertEqual(amendment["transition_reference_parts"], ["10", "11"])
+        self.assertEqual(len(amendment["amended_article_labels_visible_in_secondary_transcription"]), 43)
+        self.assertIn("not merged", amendment["reconciliation_status"])
         self.assertFalse(self.data["current_edition_proven"])
         self.assertFalse(self.data["legal_interpretation_proven"])
 

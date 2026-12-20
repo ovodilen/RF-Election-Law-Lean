@@ -316,6 +316,9 @@ jobs:
             data/tver_referendum_75_zo_amendment_impact.json
             docs/TVER_REFERENDUM_75_ZO_FORMALIZATION.md
             docs/TVER_REFERENDUM_26_ZO_SOURCE_CHAIN.md
+            RFElectionLaw/TverReferendum/PriorAmendmentEvidence.lean
+            data/tver_referendum_pre_75_zo_amendment_sources.json
+            docs/TVER_REFERENDUM_2022_2023_AMENDMENT_EVIDENCE.md
 
       - name: Commit generated Tver referendum Articles 11–20 outputs
         if: github.event_name == 'push' && github.ref_type == 'branch'

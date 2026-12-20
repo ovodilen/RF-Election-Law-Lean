@@ -501,6 +501,7 @@ jobs:
       - run: python tools/export_tver_local_referendum_articles1_10_rules.py --check
       - run: python tools/export_tver_local_referendum_articles11_20_rules.py --check
       - run: python tools/export_tver_local_referendum_articles21_30_rules.py --check
+      - run: python tools/export_tver_local_referendum_articles31_40_rules.py
       - run: python tools/export_tver_local_referendum_articles31_40_rules.py --check
       - name: Verify committed Articles 101–110 outputs
         run: |

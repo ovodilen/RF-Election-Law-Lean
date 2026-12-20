@@ -24,3 +24,8 @@ Article 2(1) states that Law No. 261-FZ enters into force on the day of its offi
 ## Validation boundary
 
 The Lean layer counts the two amendment operations and their two temporal targets. Tests verify the full text, source fingerprint, metadata linkage, temporal condition, and the continued non-archived status of the official binary. This work does not promote `data/coverage.json`: Federal Law No. 67-FZ remains at `locator_recorded`.
+
+
+## CI regeneration
+
+On branch pushes, the Lean build job runs both existing Federal 67-FZ exporters (`export_articles35_37_rules.py` and `export_article38_rules.py`), compiles the resulting modules, and commits any generated Article 35/38 files. The inventory job then reruns the same exporters and retains its strict `git diff --exit-code` reproducibility checks.

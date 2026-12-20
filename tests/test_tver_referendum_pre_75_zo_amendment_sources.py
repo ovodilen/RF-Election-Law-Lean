@@ -54,6 +54,8 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         lean_rows = re.findall(r'publicationNumber := "([^"]+)", effectiveOn := "([^"]+)", reportPage := (\d+)', self.lean)
         expected = [(row[1], row[0], str(row[2])) for row in EXPECTED]
         self.assertEqual(lean_rows, expected)
+        self.assertEqual(self.lean.count("fullPrimaryTextArchived := false"), 2)
+        self.assertEqual(self.lean.count("articleOperationsExtracted := false"), 2)
         self.assertIn("theorem priorAmendmentEvidenceCount_exact", self.lean)
         self.assertIn("theorem priorAmendmentAllTextsUnarchived_true", self.lean)
 

@@ -239,7 +239,11 @@ def parse_articles(blocks: list[str], html_text: str) -> list[dict]:
             + [
                 index
                 for item in article["structural_headings"]
-                for index in item.get("source_block_indices", [item["source_block_index"]])
+                for index in (
+                    item["source_block_indices"]
+                    if "source_block_indices" in item
+                    else [item["source_block_index"]]
+                )
             ]
         )
         expected = list(range(

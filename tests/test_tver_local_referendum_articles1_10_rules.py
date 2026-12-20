@@ -79,9 +79,13 @@ class TverLocalReferendumArticles1To10Tests(unittest.TestCase):
                 [item["source_block_index"] for item in article["provisions"]]
                 + [item["source_block_index"] for item in article["editorial_notes"]]
                 + [
-                    item["source_block_index"]
+                    index
                     for item in article["structural_headings"]
-                    if "source_block_index" in item
+                    for index in (
+                        item["source_block_indices"]
+                        if "source_block_indices" in item
+                        else [item["source_block_index"]]
+                    )
                 ]
             )
             expected = list(range(

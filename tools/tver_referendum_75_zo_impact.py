@@ -32,6 +32,7 @@ def make_amendment_context(
         "amended_articles_visible_in_secondary_transcription": ARTICLE_NUMBERS,
         "amended_article_labels_visible_in_secondary_transcription": ARTICLE_LABELS,
         "changed_articles_in_secondary_transcription": ARTICLE_NUMBERS,
+        "articles_11_13_affected_in_secondary_transcription": [11, 12, 13],
         "this_package_amended_article_labels_visible_in_secondary_transcription": package_labels,
         "this_package_articles_listed_as_affected": package_labels,
         "this_package_affected_by_amendment": bool(package_labels),

@@ -10,7 +10,10 @@
     "topic_summaries_are_not_article_level_operations": true,
     "amendment_operations_extracted": false,
     "consolidated_parent_law_reconstructed": false,
-    "coverage_stage": "locator_pending"
+    "coverage_stage": "locator_pending",
+    "repository_git_history_checked": true,
+    "repository_history_contains_full_amendment_text": false,
+    "next_source_route": "Obtain full text from the official publication portal or another authoritative legal publication; do not treat metadata-only Git history or explanatory reports as amendment text."
   },
   "amendments": [
     {
@@ -61,6 +64,19 @@
         "article_level_operations_extracted": false,
         "full_text_source_limitation": "The repository record is a metadata card. The official publication locator and Garant metadata identify the act, but the complete normative body has not yet been archived and independently verified.",
         "next_required_step": "Acquire and fingerprint the full official publication text, then enumerate its numbered operations and target articles."
+      },
+      "repository_history": {
+        "repository_path": "zakony-2022/26-zo.md",
+        "observed_commit_count": 1,
+        "only_observed_commit": {
+          "sha": "f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
+          "url": "https://github.com/lexifina/russia-tver-law/commit/f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
+          "committed_at": "2022-07-13T09:00:00Z",
+          "message_scope": "Catalogue entries for the acts of Tver Oblast (facts only, no law text).",
+          "path_history_api": "https://api.github.com/repos/lexifina/russia-tver-law/commits?path=zakony-2022/26-zo.md&per_page=100"
+        },
+        "historical_full_text_version_found": false,
+        "content_at_only_commit_verified": true
       }
     },
     {
@@ -110,7 +126,54 @@
         "article_level_operations_extracted": false,
         "full_text_source_limitation": "The repository record is a metadata card. The official publication locator and Garant metadata identify the act, but the complete normative body has not yet been archived and independently verified.",
         "next_required_step": "Acquire and fingerprint the full official publication text, then enumerate its numbered operations and target articles."
+      },
+      "repository_history": {
+        "repository_path": "zakony-2023/83-zo.md",
+        "observed_commit_count": 1,
+        "only_observed_commit": {
+          "sha": "c40b5de0582afe4c0291da939f339995c2c7d7e0",
+          "url": "https://github.com/lexifina/russia-tver-law/commit/c40b5de0582afe4c0291da939f339995c2c7d7e0",
+          "committed_at": "2023-12-26T09:00:00Z",
+          "message_scope": "Catalogue entries for the acts of Tver Oblast (facts only, no law text).",
+          "path_history_api": "https://api.github.com/repos/lexifina/russia-tver-law/commits?path=zakony-2023/83-zo.md&per_page=100"
+        },
+        "historical_full_text_version_found": false,
+        "content_at_only_commit_verified": true
       }
     }
-  ]
+  ],
+  "repository_history_audit": {
+    "repository": "https://github.com/lexifina/russia-tver-law",
+    "checked_on": "2026-12-21",
+    "method": "GitHub path-specific commit history (per-file commits API), followed by fetching each file at its sole observed commit",
+    "result": "one metadata-only creation commit for each catalog file; no earlier full-text file revision exists at either path",
+    "files": [
+      {
+        "repository_path": "zakony-2022/26-zo.md",
+        "observed_commit_count": 1,
+        "only_observed_commit": {
+          "sha": "f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
+          "url": "https://github.com/lexifina/russia-tver-law/commit/f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
+          "committed_at": "2022-07-13T09:00:00Z",
+          "message_scope": "Catalogue entries for the acts of Tver Oblast (facts only, no law text).",
+          "path_history_api": "https://api.github.com/repos/lexifina/russia-tver-law/commits?path=zakony-2022/26-zo.md&per_page=100"
+        },
+        "historical_full_text_version_found": false,
+        "content_at_only_commit_verified": true
+      },
+      {
+        "repository_path": "zakony-2023/83-zo.md",
+        "observed_commit_count": 1,
+        "only_observed_commit": {
+          "sha": "c40b5de0582afe4c0291da939f339995c2c7d7e0",
+          "url": "https://github.com/lexifina/russia-tver-law/commit/c40b5de0582afe4c0291da939f339995c2c7d7e0",
+          "committed_at": "2023-12-26T09:00:00Z",
+          "message_scope": "Catalogue entries for the acts of Tver Oblast (facts only, no law text).",
+          "path_history_api": "https://api.github.com/repos/lexifina/russia-tver-law/commits?path=zakony-2023/83-zo.md&per_page=100"
+        },
+        "historical_full_text_version_found": false,
+        "content_at_only_commit_verified": true
+      }
+    ]
+  }
 }

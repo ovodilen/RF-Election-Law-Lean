@@ -107,28 +107,6 @@ def load_source() -> tuple[list[str], dict, str]:
     return [item["text"] for item in parser.blocks], manifest, html_text
 
 
-def preformatted_chapter_headings(html_text: str) -> list[dict]:
-    found = []
-    for match in re.finditer(r"<pre\b[^>]*>([\s\S]*?)</pre\s*>", html_text, re.I):
-        inner = match.group(1)
-        visible = re.sub(r"<br\s*/?>", " ", inner, flags=re.I)
-        visible = re.sub(r"<[^>]*>", " ", visible)
-        visible = " ".join(html.unescape(visible).split())
-        if visible.startswith("Глава II. ИНИЦИАТИВА ПРОВЕДЕНИЯ РЕФЕРЕНДУМА"):
-            offset = html_text.find("Глава II.", match.start(1), match.end(1))
-            if offset < 0:
-                raise ValueError("could not locate Chapter II text in its PRE source element")
-            found.append({
-                "kind": "section_heading",
-                "source_element": "pre",
-                "source_html_character_offset": offset,
-                "text": visible,
-            })
-    if len(found) != 1:
-        raise ValueError(f"expected one preformatted Chapter II heading, got {len(found)}")
-    return found
-
-
 def parse_articles(blocks: list[str], html_text: str) -> list[dict]:
     headings = []
     for index, text in enumerate(blocks):
@@ -155,11 +133,24 @@ def parse_articles(blocks: list[str], html_text: str) -> list[dict]:
         child_counts: dict[str, int] = {}
         body_count = 0
 
+        active_section = None
         for item in body:
             text = item["text"]
             if SECTION_RE.match(text):
-                structural_headings.append({**item, "kind": "section_heading"})
+                heading = {
+                    **item,
+                    "kind": "section_heading",
+                    "source_element": "parsed_block",
+                    "source_block_indices": [item["source_block_index"]],
+                }
+                structural_headings.append(heading)
+                active_section = heading
                 continue
+            if active_section and text and text == text.upper() and re.search(r"[А-ЯЁ]", text):
+                active_section["text"] += " " + text
+                active_section["source_block_indices"].append(item["source_block_index"])
+                continue
+            active_section = None
 
             letter = LETTER_RE.match(text)
             numeric = NUMBER_RE.match(text)
@@ -241,17 +232,14 @@ def parse_articles(blocks: list[str], html_text: str) -> list[dict]:
             + repr([article["article_label"] for article in articles])
         )
 
-    pre_headings = preformatted_chapter_headings(html_text)
-    articles[7]["structural_headings"].extend(pre_headings)
-
     for article in articles:
         assigned = (
             [item["source_block_index"] for item in article["provisions"]]
             + [item["source_block_index"] for item in article["editorial_notes"]]
             + [
-                item["source_block_index"]
+                index
                 for item in article["structural_headings"]
-                if "source_block_index" in item
+                for index in item.get("source_block_indices", [item["source_block_index"]])
             ]
         )
         expected = list(range(

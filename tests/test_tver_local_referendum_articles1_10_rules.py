@@ -122,15 +122,17 @@ class TverLocalReferendumArticles1To10Tests(unittest.TestCase):
         subitems = [p for p in article9["provisions"] if p["provision_kind"] == "item" and p["parent_id"] == paragraph4["provision_id"]]
         self.assertEqual([p["statutory_number"] for p in subitems], ["1", "2", "3", "4"])
 
-    def test_chapter_ii_pre_heading_is_structural_not_a_norm(self):
-        article8 = next(item for item in self.data["articles"] if item["article_label"] == "8")
+    def test_chapter_ii_heading_blocks_are_structural_not_norms(self):
+        article7 = next(item for item in self.data["articles"] if item["article_label"] == "7")
         heading = next(
-            item for item in article8["structural_headings"]
-            if item.get("source_element") == "pre"
+            item for item in article7["structural_headings"]
+            if item["text"].startswith("Глава II.")
         )
-        self.assertTrue(heading["text"].startswith("Глава II."))
-        offset = heading["source_html_character_offset"]
-        self.assertTrue(self.html_text[offset:].startswith("Глава II."))
+        self.assertEqual(heading["source_element"], "parsed_block")
+        source_parts = [self.blocks[index] for index in heading["source_block_indices"]]
+        self.assertTrue(source_parts[0].startswith("Глава II."))
+        self.assertIn("НАЗНАЧЕНИЕ РЕФЕРЕНДУМА", heading["text"])
+        self.assertEqual(len(source_parts), 2)
 
     def test_editorial_annotations_remain_verbatim_and_are_not_patches(self):
         self.assertFalse(self.data["current_edition_proven"])

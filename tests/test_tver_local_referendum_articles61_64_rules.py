@@ -45,7 +45,7 @@ def source_blocks() -> list[str]:
     return [item["text"] for item in parser.blocks]
 
 
-class TverLocalReferendumArticles51To60Tests(unittest.TestCase):
+class TverLocalReferendumArticles61To64Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         subprocess.run(
@@ -77,12 +77,12 @@ class TverLocalReferendumArticles51To60Tests(unittest.TestCase):
                 continue
             label = canonical_label(match.group(1))
             number = int(re.match(r"^\d+", label).group(0))
-            if 51 <= number <= 60:
+            if 61 <= number <= 64:
                 source_labels.append(label)
         actual = [article["article_label"] for article in self.data["articles"]]
         self.assertEqual(actual, source_labels)
         self.assertEqual(len(actual), len(set(actual)))
-        self.assertTrue({str(n) for n in range(51, 61)}.issubset(set(actual)))
+        self.assertTrue({str(n) for n in range(61, 65)}.issubset(set(actual)))
         for article in self.data["articles"]:
             self.assertTrue(article["article_title"].strip())
             self.assertEqual(

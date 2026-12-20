@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-local-referendum-law-70-zo-2018",
+  "citation": "Закон Тверской области от 10.12.2018 № 70-ЗО «О местном референдуме в Тверской области»",
+  "package": "articles-21-30",
+  "source_sha256": "7146502fb7adf52e6e054607af5b3c4e814f6b512d03c3d4a1fc5d7a020cf9e7",
+  "counts": {
+    "article_count": 10,
+    "source_block_count": 58,
+    "provision_count": 57,
+    "active_provisions": 57,
+    "repealed_provisions": 0,
+    "excluded_provisions": 0,
+    "editorial_note_count": 1,
+    "structural_heading_count": 1
+  },
+  "current_edition_proven": false,
+  "legal_interpretation_proven": false
+}

@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+OPERATIONS_PATH = ROOT / "data/tver_referendum_pre_75_zo_amendment_operations.json"
 AUDIT_PATH = ROOT / "data/tver_referendum_pre_75_zo_amendment_application_audit.json"
 APPLICATION_LEAN_PATH = ROOT / "RFElectionLaw/TverReferendum/PriorAmendmentApplicationAudit.lean"
 ARTICLE_METADATA_PATHS = [
@@ -34,6 +35,7 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         cls.lean = OPERATIONS_LEAN_PATH.read_text(encoding="utf-8")
         cls.evidence_lean = EVIDENCE_LEAN_PATH.read_text(encoding="utf-8")
         cls.application_audit = json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
+        cls.operations = json.loads(OPERATIONS_PATH.read_text(encoding="utf-8"))
         cls.application_lean = APPLICATION_LEAN_PATH.read_text(encoding="utf-8")
         cls.article_provisions = {}
         for path in ARTICLE_METADATA_PATHS:

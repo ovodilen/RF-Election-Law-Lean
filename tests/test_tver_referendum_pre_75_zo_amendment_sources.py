@@ -244,5 +244,24 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         self.assertTrue(chain_sources["law_26_zo_2022"]["pdf_binary_committed_to_repository"])
         self.assertTrue(chain_sources["law_83_zo_2023"]["pdf_binary_committed_to_repository"])
 
+
+    def test_evidence_document_matches_the_committed_pdf_archive(self):
+        evidence = (ROOT / "docs/TVER_REFERENDUM_2022_2023_AMENDMENT_EVIDENCE.md").read_text(encoding="utf-8")
+        expected_sources = [
+            "sources/tver/2022-26-ZO.pdf",
+            "sources/tver/2022-26-ZO.manifest.json",
+            "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+            "sources/tver/2023-83-ZO.pdf",
+            "sources/tver/2023-83-ZO.manifest.json",
+            "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+        ]
+        for source in expected_sources:
+            self.assertIn(source, evidence)
+        self.assertIn("HTTP без TLS-аутентификации", evidence)
+        self.assertIn("побайтовое равенство предоставленным пользователем копиям", evidence)
+        self.assertNotIn("PDF-бинарники пока не включены в Git", evidence)
+        self.assertNotIn("оригинальные PDF не включены в Git", evidence)
+
+
 if __name__ == "__main__":
     unittest.main()

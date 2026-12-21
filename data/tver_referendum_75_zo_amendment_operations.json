@@ -181,7 +181,7 @@
     "transition_quote_source_page": 14,
     "transition_quote_byte_identity_to_repository_archive": "not_verified",
     "verbatim_instruction_transcription": {
-      "status": "partial",
+      "status": "complete",
       "source_class": "viewed_publication_page_images",
       "viewed_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
       "completed_items": [
@@ -224,13 +224,12 @@
         37,
         38,
         39,
-        40
-      ],
-      "pending_items": [
+        40,
         41,
         42,
         43
       ],
+      "pending_items": [],
       "reviewed_source_pages": [
         1,
         2,
@@ -244,31 +243,21 @@
         10,
         11,
         12,
-        13
+        13,
+        14
       ],
       "transcription_method": "Manual transcription from page images; printed line breaks collapsed to spaces. The OCR rendering was used only as a cross-check.",
       "byte_identity_to_archived_repository_pdf": "not_verified",
-      "scope_note": "Items 11–43 retain structured summaries only; they are not represented as verbatim transcriptions.",
+      "scope_note": "All 43 numbered amendment instructions are manually transcribed from the 14-page viewed publication copy. OCR was used only as a cross-check. The byte identity of the viewed copy and sources/tver/2026-75-ZO.pdf remains not verified; transcription completeness does not authenticate the viewing copy or transport.",
       "latest_batch": {
         "completed_items": [
-          31,
-          32,
-          33,
-          34,
-          35,
-          36,
-          37,
-          38,
-          39,
-          40
+          41,
+          42,
+          43
         ],
         "reviewed_source_pages": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13
+          13,
+          14
         ],
         "transcription_method": "Manual transcription from publication page images; printed line breaks collapsed to spaces."
       }
@@ -1031,8 +1020,8 @@
       "targets": [
         "отсылка на № 67-ФЗ"
       ],
-      "verbatim_instruction": null,
-      "verbatim_transcription_status": "summary_only"
+      "verbatim_instruction": "41) в части 6 статьи 51 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "verbatim_transcription_status": "manually_transcribed_from_viewed_page_images"
     },
     {
       "item": 42,
@@ -1047,8 +1036,8 @@
       "targets": [
         "отсылка на № 67-ФЗ"
       ],
-      "verbatim_instruction": null,
-      "verbatim_transcription_status": "summary_only"
+      "verbatim_instruction": "42) в части 1 статьи 53 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "verbatim_transcription_status": "manually_transcribed_from_viewed_page_images"
     },
     {
       "item": 43,
@@ -1063,8 +1052,8 @@
       "targets": [
         "отсылка на № 67-ФЗ"
       ],
-      "verbatim_instruction": null,
-      "verbatim_transcription_status": "summary_only"
+      "verbatim_instruction": "43) в подпункте «д» статьи 54 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "verbatim_transcription_status": "manually_transcribed_from_viewed_page_images"
     }
   ]
 }

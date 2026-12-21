@@ -2533,8 +2533,6 @@
       "editorial_notes": []
     }
   ],
-  "legal_interpretation_proven": false,
-  "current_edition_proven": false,
   "amendment_reconciliation": {
     "law_26_zo_article_1_item_11": {
       "amendment_citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
@@ -2562,5 +2560,7 @@
       },
       "resolution": "The scan instructs replacing the shorter one-year retention wording with the wording that includes the date from which the period runs. The MHTML contains that date phrase twice consecutively in Article 48(5). The structured provision removes the duplicated second occurrence, preserves the exact original MHTML block in source_text, and records the scan instruction and remaining unresolved replacement separately."
     }
-  }
+  },
+  "legal_interpretation_proven": false,
+  "current_edition_proven": false
 }

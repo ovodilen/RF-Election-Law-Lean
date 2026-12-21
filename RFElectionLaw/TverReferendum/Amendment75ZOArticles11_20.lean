@@ -75,9 +75,9 @@ def tverReferendum75ZOArticles11_20RevisionCount : Nat :=
   tverReferendum75ZOArticles11_20Revisions.length
 
 def tverReferendum75ZOArticles11_20ReferenceOccurrenceCount : Nat :=
-  (tverReferendum75ZOArticles11_20Revisions.filter
+  ((tverReferendum75ZOArticles11_20Revisions.filter
     (fun row => row.status == .replacedReferences)).map
-    (fun row => row.occurrenceCount) |>.foldl (· + ·) 0
+    (fun row => row.occurrenceCount)).foldl (· + ·) 0
 
 def tverReferendum75ZOArticles11_20TextRewriteCount : Nat :=
   (tverReferendum75ZOArticles11_20Revisions.filter

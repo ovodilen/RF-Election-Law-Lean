@@ -6,3 +6,5 @@ import RFElectionLaw.TverReferendum.Articles41_50
 import RFElectionLaw.TverReferendum.Articles51_55_Appendices1_2
 import RFElectionLaw.TverReferendum.Amendment75ZO
 import RFElectionLaw.TverReferendum.PriorAmendmentEvidence
+
+import RFElectionLaw.TverReferendum.PriorAmendmentOperations

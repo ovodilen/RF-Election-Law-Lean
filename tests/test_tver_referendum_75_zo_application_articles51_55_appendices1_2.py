@@ -80,7 +80,13 @@ class TverReferendum75ZOArticles51To55ApplicationTests(unittest.TestCase):
     def test_appendix_statuses_remain_the_base_snapshot_values(self):
         self.assertEqual(self.batch["appendix_status_snapshot"]["active_appendices"], 1)
         self.assertEqual(self.batch["appendix_status_snapshot"]["repealed_appendices"], 1)
-        self.assertEqual(len(self.batch["appendix_status_snapshot"]["records"]), 2)
+        records = {
+            row["appendix_label"]: row["status"]
+            for row in self.batch["appendix_status_snapshot"]["records"]
+        }
+        self.assertEqual(records["Приложение № 1"], "repealed")
+        self.assertEqual(records["Приложение № 2"], "active_or_unspecified")
+        self.assertEqual(len(records), 2)
         for theorem in (
             "tverReferendum75ZOArticles51_55_active_appendix_count",
             "tverReferendum75ZOArticles51_55_repealed_appendix_count",

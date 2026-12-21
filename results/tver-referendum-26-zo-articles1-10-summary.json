@@ -20,8 +20,28 @@
   },
   "edition": {
     "status": "not_verified_as_current_2026-12-16",
-    "source_snapshot_note": "The MHTML includes amendment notes through at least Law No. 44-ZO of 25.06.2021. It predates the separately archived Law No. 75-ZO of 07.12.2026 and is not a consolidated 2026 edition.",
+    "source_snapshot_note": "The MHTML amendment-note header lists Law No. 83-ZO of 25.12.2023 as the latest listed amendment. It predates the separately archived Law No. 75-ZO of 07.12.2026 and is not a consolidated 2026 edition.",
     "latest_known_amendment_id": "tver-referendum-amendment-75-zo-2026"
+  },
+  "amendment_reconciliation": {
+    "law_83_zo_article_1_item_1": {
+      "amendment_citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+      "official_publication_number": "6900202312260001",
+      "source_pdf_kind": "user_supplied_scanned_publication_copy",
+      "source_pdf_sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+      "source_pdf_page": 1,
+      "article_1_item": 1,
+      "verbatim_instruction": "1) часть 1 статьи 8 дополнить словами «, за исключением случаев, предусмотренных пунктами 8 и 11 статьи 10¹ Федерального закона»;",
+      "target_article": "8",
+      "target_part": "1",
+      "mhtml_source_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+      "mhtml_observed_location": "article-7/paragraph-1",
+      "mhtml_observed_text": "1. На референдум могут быть вынесены только вопросы, находящиеся в ведении Тверской области, как субъекта Российской Федерации, или в совместном ведении Российской Федерации и субъектов Российской Федерации, если указанные вопросы не урегулированы Конституцией Российской Федерации, федеральными законами, за исключением случаев, предусмотренных пунктами 8 и 11 статьи 101 Федерального закона. (В редакции Закона Тверской области от 25.12.2023 г. № 83-ЗО)",
+      "mhtml_article_8_original_text": "1. Референдум не назначается и не проводится в условиях военного или чрезвычайного положения, введенного на территории Российской Федерации либо территории Тверской области или на части этой территории, а также в течение трех месяцев после отмены военного или чрезвычайного положения.",
+      "resolved_article_7_text": "1. На референдум могут быть вынесены только вопросы, находящиеся в ведении Тверской области, как субъекта Российской Федерации, или в совместном ведении Российской Федерации и субъектов Российской Федерации, если указанные вопросы не урегулированы Конституцией Российской Федерации, федеральными законами.",
+      "resolved_article_8_text": "1. Референдум не назначается и не проводится в условиях военного или чрезвычайного положения, введенного на территории Российской Федерации либо территории Тверской области или на части этой территории, а также в течение трех месяцев после отмены военного или чрезвычайного положения, за исключением случаев, предусмотренных пунктами 8 и 11 статьи 10¹ Федерального закона.",
+      "resolution": "The scanned Law No. 83-ZO instruction explicitly targets Article 8(1). The MHTML places the inserted words and its 83-ZO editorial marker under Article 7(1); this exporter removes that misplaced insertion from Article 7(1) and appends the exact words to Article 8(1). Original MHTML texts are retained in source_text and the source file is not modified."
+    }
   },
   "amendment_context": {
     "latest_amendment": "Закон Тверской области от 07.12.2026 № 75-ЗО",

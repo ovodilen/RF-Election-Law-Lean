@@ -8,7 +8,7 @@ Provisional provision-level formalization of Articles 21–30 of Tver Oblast Law
 Source bytes: 398264; SHA-256: d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90.
 The source is a user-provided MHTML export with no embedded retrieval origin or TLS-authenticated capture evidence.
 The source snapshot predates the separately archived 2026 amendment No. 75-ZO; this module does not claim to represent the consolidated 2026 edition.
-The secondary transcription lists no Articles 21–30 among those affected by the 2026 amendment; this is not proof that their wording is unchanged.
+The secondary transcription identifies Articles 22 and 24–30 as affected by Law No. 75-ZO; that impact is tracked separately and is not merged into these historical quotations.
 The explicit repeal of Article 21 is represented at article level, without inventing an active provision or Norm.
 NormKind and actor annotations are provisional lexical classifications; Lean checks inventory integrity, not legal interpretation or currentness.
 Repealed provisions remain in the coverage inventory with no active Norm attached.

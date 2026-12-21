@@ -94,7 +94,7 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
             self.assertEqual(sorted(assigned), list(expected))
             self.assertEqual(len(assigned), len(set(assigned)))
             for record in [*article["provisions"], *article["editorial_notes"]]:
-                self.assertEqual(self.blocks[record["source_block_index"]], record["text"])
+                self.assertEqual(self.blocks[record["source_block_index"]], record.get("source_text", record["text"]))
 
     def test_article_2_definitions_remain_individually_addressable(self):
         article = next(a for a in self.data["articles"] if a["article_label"] == "2")
@@ -121,6 +121,25 @@ class TverReferendumArticles1To10Tests(unittest.TestCase):
         offset = heading["source_html_character_offset"]
         self.assertEqual(self.html_text[offset:offset + len(heading["text"])], heading["text"])
         self.assertEqual(len(article8["provisions"]), 4)
+
+    def test_2023_law83_item1_is_reconciled_to_article8_not_mhtml_article7(self):
+        article7 = next(a for a in self.data["articles"] if a["article_label"] == "7")
+        article8 = next(a for a in self.data["articles"] if a["article_label"] == "8")
+        p7 = next(p for p in article7["provisions"] if p["provision_id"] == "article-7/paragraph-1")
+        p8 = next(p for p in article8["provisions"] if p["provision_id"] == "article-8/paragraph-1")
+        inserted = "за исключением случаев, предусмотренных пунктами 8 и 11 статьи 10¹ Федерального закона"
+        self.assertNotIn(inserted, p7["text"])
+        self.assertIn(inserted, p8["text"])
+        self.assertIn("25.12.2023 г. № 83-ЗО", p7["source_text"])
+        self.assertNotIn("83-ЗО", p7["text"])
+        reconciliation = self.data["amendment_reconciliation"]["law_83_zo_article_1_item_1"]
+        self.assertEqual(reconciliation["mhtml_observed_location"], "article-7/paragraph-1")
+        self.assertEqual(reconciliation["target_article"], "8")
+        self.assertEqual(reconciliation["target_part"], "1")
+        self.assertEqual(reconciliation["source_pdf_page"], 1)
+        self.assertEqual(reconciliation["source_pdf_sha256"], "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3")
+        self.assertIn("Law No. 83-ZO", reconciliation["resolution"])
+        self.assertIn("Law No. 83-ZO of 25.12.2023", self.data["edition"]["source_snapshot_note"])
 
     def test_article_10_un_numbered_continuations_keep_the_parent_relationship(self):
         article10 = next(a for a in self.data["articles"] if a["article_label"] == "10")

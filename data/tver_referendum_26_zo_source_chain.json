@@ -246,24 +246,12 @@
     }
   },
   "scope_history": {
-    "act_snapshot_contains_amendment_notes_through": "2021-06-25",
+    "act_snapshot_contains_amendment_notes_through": "2023-12-25",
     "later_amendment_not_integrated": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-    "notes": "The user-supplied MHTML remains a historical research input with amendment notes ending on 25.06.2021. Full page scans of Laws No. 26-ZO (13.07.2022) and No. 83-ZO (25.12.2023) were subsequently supplied by the user. All 21 numbered Article 1 amendment instructions and both Article 2 entry-into-force clauses have been transcribed into data/tver_referendum_pre_75_zo_amendment_operations.json and RFElectionLaw/TverReferendum/PriorAmendmentOperations.lean, with source page references and SHA-256 fingerprints. The lexifina file-history audit remains accurate for the two catalogue paths: those files contain metadata cards only. The amendment operations are recorded separately and are not applied to historical base-law quotations. The 2026 Law No. 75-ZO remains in its own ledger. No current consolidated text of Law No. 26-ZO is claimed.",
+    "notes": "The user-supplied MHTML amendment-note header lists amendments through Law No. 83-ZO of 25.12.2023. The derived article packages therefore already contain the source snapshot's pre-2026 wording; the separately transcribed 2022 and 2023 amendment ledger records the 21 numbered instructions for audit and is not mechanically applied again to those quotations. Review of the Law No. 83-ZO scan found a placement conflict: item 1 explicitly targets Article 8(1), while the MHTML places the inserted words and its 83-ZO revision marker under Article 7(1). The Articles 1–10 exporter now reconciles that mismatch to the scanned instruction and preserves both original MHTML strings in metadata. The MHTML remains a user-supplied export without authenticated retrieval origin. Law No. 75-ZO (2026) remains separately tracked and has not been fully reconciled against an authenticated primary copy. No current consolidated-edition claim is made.",
     "chapter_heading_note": "The Chapter II heading is encoded in a PRE element, which the shared BlockTextParser intentionally excludes. The package stores this heading with an HTML source offset rather than inventing a normal block index.",
-    "missing_amendment_layers_identified_in_75_zo_preamble": [
-      {
-        "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
-        "official_publication_number": "6900202207130015",
-        "status": "user_supplied_full_page_scan_reviewed; verbatim_numbered_instructions_transcribed; source_pdf_binary_not_archived_in_git; consolidated_parent_act_not_reconstructed"
-      },
-      {
-        "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
-        "official_publication_number": "6900202312260001",
-        "status": "user_supplied_full_page_scan_reviewed; verbatim_numbered_instructions_transcribed; source_pdf_binary_not_archived_in_git; consolidated_parent_act_not_reconstructed"
-      }
-    ],
     "prior_amendment_evidence_inventory": "data/tver_referendum_pre_75_zo_amendment_sources.json",
-    "prior_amendment_evidence_status": "user_supplied_full_page_scans_reviewed; all_21_numbered_amendment_instructions_transcribed; source_pdf_binaries_not_archived_in_git",
+    "prior_amendment_evidence_status": "Both user-supplied page scans have been reviewed; all 21 numbered amendment instructions are transcribed in the prior-amendment operation ledger. The MHTML header also lists both laws through 25.12.2023, with the Article 7/8 placement conflict for Law No. 83-ZO item 1 explicitly reconciled.",
     "repository_git_history_audit": {
       "repository": "lexifina/russia-tver-law",
       "checked_on": "2026-12-21",
@@ -287,19 +275,44 @@
       ]
     },
     "prior_amendment_operations_ledger": "data/tver_referendum_pre_75_zo_amendment_operations.json",
-    "prior_amendment_operation_count": 21
+    "prior_amendment_operation_count": 21,
+    "prior_amendment_layers_identified_in_75_zo_preamble": [
+      {
+        "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+        "official_publication_number": "6900202207130015",
+        "status": "also_listed_in_user_supplied_MHTML_through_2023-12-25; full amendment text transcribed separately from user-supplied scan; do not reapply to snapshot-derived article quotations"
+      },
+      {
+        "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+        "official_publication_number": "6900202312260001",
+        "status": "also_listed_in_user_supplied_MHTML_through_2023-12-25; full amendment text transcribed separately from user-supplied scan; do not reapply to snapshot-derived article quotations"
+      }
+    ],
+    "law_83_zo_item_1_mhtml_placement_reconciliation": {
+      "amendment_citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+      "official_publication_number": "6900202312260001",
+      "source_pdf_sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+      "source_pdf_page": 1,
+      "article_1_item": 1,
+      "mhtml_source_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+      "mhtml_observed_article": "7",
+      "mhtml_observed_part": "1",
+      "legal_target_article": "8",
+      "legal_target_part": "1",
+      "resolution": "Use the explicit target in the scanned amendment instruction. Remove the insertion and 83-ZO marker from Article 7(1) in the structured export, append the prescribed wording to Article 8(1), and retain the original MHTML wording in source_text and audit metadata."
+    }
   },
   "coverage_policy": {
     "current_stage": "locator_pending",
     "stage_change_in_this_package": false,
-    "reason": "The full numbered amendment instructions in the 2022 and 2023 laws have now been transcribed and formalized from user-supplied page scans. A current consolidated parent Law No. 26-ZO has not been captured/authenticated, the supplied PDF binaries are not archived in Git, and the 2026 PDF byte-identity caveat remains; therefore this work does not establish a current consolidated edition.",
+    "reason": "The pre-2026 user-supplied MHTML lists amendments through Law No. 83-ZO of 25.12.2023, and both 2022/2023 amendment scans have been fully transcribed. This does not authenticate the MHTML retrieval or establish a fully consolidated current text: the 2026 Law No. 75-ZO still requires complete primary-source reconciliation, the viewed copy's byte identity to the archived PDF is unverified, and the historical module quotations are not automatically rewritten as current law.",
     "scope_change_in_this_package": false
   },
   "open_evidence_gaps": [
-    "Archive the original user-supplied PDF binaries for Laws No. 26-ZO (2022) and No. 83-ZO (2023) in the repository or another durable source store; their SHA-256 fingerprints and complete text transcriptions are recorded, but raw binaries are not in Git.",
-    "Capture an authenticated official copy or another authoritative HTTPS rendition of the full consolidated Law No. 26-ZO and reconcile the intermediate amendment sequence before applying operations to article quotations.",
-    "Capture an authenticated official copy or another authoritative HTTPS rendition of the full consolidated Law No. 26-ZO.",
-    "Verify byte identity between the manually reviewed 14-page publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",
-    "Apply all verified amendment operations before calling any package the current consolidated edition."
+    "Archive the original user-supplied PDF binaries for Laws No. 26-ZO of 13.07.2022 and No. 83-ZO of 25.12.2023 in Git with their recorded SHA-256 values; the verbatim operation ledger is already committed.",
+    "Capture an authenticated official copy or another authoritative HTTPS rendition of the full consolidated Law No. 26-ZO, including all amendments effective after 25.12.2023.",
+    "Verify byte identity between the manually reviewed 14-page Law No. 75-ZO publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",
+    "Obtain or authenticate a primary full-text copy of Law No. 75-ZO and verify all 43 numbered operations against it; the current impact map remains secondary-transcription navigation evidence.",
+    "Apply 2026 amendment operations only after each operation has been verified against the authenticated primary copy and its effective-date rule."
   ]
 }

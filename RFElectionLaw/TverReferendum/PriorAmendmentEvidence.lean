@@ -13,8 +13,8 @@ namespace RFElectionLaw.TverReferendum
   This module stores bibliographic metadata and topic summaries. It does not
   encode amendment operations, quote statutory wording, or update article texts.
   All 21 numbered instructions are transcribed in a separate Lean operation
-  ledger from the user-supplied scans. Raw PDF binaries are not committed; no
-  current consolidated-edition claim is made.
+  ledger from the user-supplied scans. The raw scan PDFs are not yet committed
+  to Git; no current consolidated-edition claim is made.
 -/
 
 structure PriorAmendmentEvidence where

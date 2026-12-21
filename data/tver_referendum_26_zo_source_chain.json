@@ -33,7 +33,16 @@
       "retrieval_transport": "http",
       "transport_security": "unencrypted_http",
       "server_authentication": "not_authenticated_by_tls",
-      "evidence_role": "official_publication_copy_downloaded_over_http_not_tls_authenticated"
+      "evidence_role": "official_publication_copy_downloaded_over_http_not_tls_authenticated",
+      "transition": {
+        "base_act_article": "37",
+        "base_act_parts": [
+          "10",
+          "11"
+        ],
+        "application_after": "2028-01-01",
+        "clause": "Article 2(2) of Law No. 75-ZO"
+      }
     },
     "prior_amendment_explanatory_reports": {
       "report_2022": {
@@ -90,7 +99,7 @@
         "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
         "byte_identity_with_user_supplied_copy_confirmed": true
       },
-      "evidence_role": "User-supplied page scans are the transcription basis. Hashes and visual review are recorded, but PDF binaries are not stored in Git and source authenticity is not independently verified."
+      "evidence_role": "The user-supplied scans are the transcription basis. Both publication PDFs are now archived in Git at the paths recorded below, and each archived file matches its supplied scan by SHA-256. Retrieval from the official publication portal used HTTP without TLS server authentication; the bytes are preserved, but transport identity and document signatures are not independently authenticated."
     },
     "prior_amendment_pdf_archive": {
       "law_26_zo_2022": {
@@ -322,7 +331,8 @@
       "article_label_count": 43,
       "action_count": 63,
       "operations_applied_to_historical_base_act_modules": false
-    }
+    },
+    "transition_application_after": "2028-01-01"
   },
   "scope_history": {
     "act_snapshot_contains_amendment_notes_through": "2023-12-25",

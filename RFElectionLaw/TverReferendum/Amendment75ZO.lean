@@ -87,6 +87,12 @@ def amendment75ZOActionCount : Nat :=
   amendment75ZOOperations.foldl
     (fun total operation => total + operation.actions.length) 0
 
+def amendment75ZOReviewedPages : List Nat :=
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+
+theorem amendment75ZOReviewedPages_complete :
+    amendment75ZOReviewedPages = (List.range 14).map (fun n => n + 1) := by
+  decide
 def amendment75ZOAllSourcePagesValid : Bool :=
   amendment75ZOOperations.all (fun operation =>
     operation.sourcePages.all (fun page => decide (1 ≤ page ∧ page ≤ 14)))

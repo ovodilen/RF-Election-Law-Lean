@@ -102,6 +102,34 @@ class TverReferendum75ZOOperationTests(unittest.TestCase):
         self.assertEqual(self.ledger["effective_on"], "2026-12-10")
         self.assertIn("day of its official publication", review["findings"][0])
 
+    def test_primary_page_operation_map_is_complete_and_matches_ledger(self):
+        review = self.ledger["primary_page_review"]
+        expected = [
+            {"source_page": page, "operation_items": [
+                row["item"] for row in self.ledger["operations"]
+                if page in row["source_pages"]
+            ]}
+            for page in range(1, 15)
+        ]
+        self.assertEqual(review["reviewed_pages"], list(range(1, 15)))
+        self.assertEqual(review["page_operation_map"], expected)
+        mapped = [item for page in review["page_operation_map"] for item in page["operation_items"]]
+        self.assertEqual(sorted(mapped), list(range(1, 44)))
+        self.assertTrue(review["page_map_covers_all_operations"])
+        self.assertIn("not verbatim", review["operation_text_status"])
+
+    def test_prior_amendment_archive_metadata_matches_git_archive_state(self):
+        prior = self.chain["source_artifacts"]["prior_amendment_user_supplied_pdfs"]
+        self.assertIn("archived in Git", prior["evidence_role"])
+        self.assertNotIn("not stored in Git", prior["evidence_role"])
+        for key, path in (
+            ("law_26_zo_2022", "sources/tver/2022-26-ZO.pdf"),
+            ("law_83_zo_2023", "sources/tver/2023-83-ZO.pdf"),
+        ):
+            record = prior[key]
+            self.assertTrue(record["pdf_binary_committed_to_repository"])
+            self.assertEqual(record["archive_path"], path)
+
     def test_delayed_application_targets_article_37_parts_10_and_11(self):
         transition = self.ledger["transition"]
         self.assertEqual(transition["base_act_article"], "37")

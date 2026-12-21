@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "batch_id": "tver-referendum-75-zo-articles-51-55-appendices",
+  "title": "Derived application of Law No. 75-ZO to Articles 51–55 and Appendices 1–2",
+  "created_on": "2026-12-22",
+  "base_snapshot": {
+    "act_citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+    "metadata_path": "data/tver_referendum_articles51_55_appendices1_2_metadata.json",
+    "package": "articles-51-55-appendices-1-2",
+    "as_of": "2026-12-19",
+    "source_path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.mht",
+    "source_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+    "source_byte_length": 398264,
+    "source_provenance": "origin_not_embedded_in_upload",
+    "latest_amendment_listed_in_snapshot": "2023-12-25",
+    "authenticated": false,
+    "consolidated_current_edition_proven": false
+  },
+  "amendment_source": {
+    "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "official_publication_number": "6900202612100005",
+    "official_publication_date": "2026-12-10",
+    "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+    "archived_pdf_path": "sources/tver/2026-75-ZO.pdf",
+    "archived_pdf_manifest": "sources/tver/2026-75-ZO.manifest.json",
+    "archived_pdf_byte_length": 1893383,
+    "archived_pdf_sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+    "retrieval_transport": "http",
+    "tls_authenticated": false,
+    "manually_reviewed_transcription_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+    "manually_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "viewed_copy_byte_identity_to_archived_pdf": "not_verified",
+    "verbatim_operations_transcribed_from_viewed_page_images": true
+  },
+  "scope": {
+    "articles": [
+      "51",
+      "52",
+      "53",
+      "54",
+      "55"
+    ],
+    "appendices": [
+      "1",
+      "2"
+    ],
+    "applied_instruction_items": [
+      41,
+      42,
+      43
+    ],
+    "held_instruction_items": [],
+    "derived_layer_only": true,
+    "historical_package_modified": false,
+    "current_edition_claimed": false,
+    "legal_interpretation_claimed": false,
+    "repository_coverage_stage": "locator_pending"
+  },
+  "counts": {
+    "selected_operations": 3,
+    "applied_operations": 3,
+    "held_operations": 0,
+    "revision_records": 3,
+    "reference_occurrences_replaced": 3,
+    "reference_revision_records": 3,
+    "full_text_rewrites": 0,
+    "partial_text_replacements": 0,
+    "inserted_provisions": 0,
+    "repealed_provisions": 0
+  },
+  "operations": [
+    {
+      "item": 41,
+      "article_label": "51",
+      "source_pages": [
+        13
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "41) в части 6 статьи 51 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer"
+    },
+    {
+      "item": 42,
+      "article_label": "53",
+      "source_pages": [
+        14
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "42) в части 1 статьи 53 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer"
+    },
+    {
+      "item": 43,
+      "article_label": "54",
+      "source_pages": [
+        14
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "43) в подпункте «д» статьи 54 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer"
+    }
+  ],
+  "revisions": [
+    {
+      "operation_item": 41,
+      "article_label": "51",
+      "provision_id": "article-51/paragraph-6",
+      "source_pages": [
+        13
+      ],
+      "locator_roles": [
+        "reference_replacement"
+      ],
+      "status": "replaced_references",
+      "before_text": "6. Отмена судом решения, принятого на референдуме, может быть произведена по основаниям, предусмотренным пунктом 7 статьи 73 Федерального закона.",
+      "after_text": "6. Отмена судом решения, принятого на референдуме, может быть произведена по основаниям, предусмотренным пунктом 7 статьи 73 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации».",
+      "matched_occurrences": [
+        "Федерального закона"
+      ],
+      "reference_occurrence_count": 1,
+      "edits": [
+        {
+          "kind": "replace_reference",
+          "old": "Федерального закона",
+          "new": "Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»"
+        }
+      ]
+    },
+    {
+      "operation_item": 42,
+      "article_label": "53",
+      "provision_id": "article-53/paragraph-1",
+      "source_pages": [
+        14
+      ],
+      "locator_roles": [
+        "reference_replacement"
+      ],
+      "status": "replaced_references",
+      "before_text": "1. Решения и действия (бездействие) органов государственной власти, органов местного самоуправления, общественных объединений и должностных лиц, а также решения и действия (бездействие) комиссий референдума и их должностных лиц, нарушающие право граждан на участие в референдуме, могут быть обжалованы в суд в соответствии со статьями 75-78 Федерального закона",
+      "after_text": "1. Решения и действия (бездействие) органов государственной власти, органов местного самоуправления, общественных объединений и должностных лиц, а также решения и действия (бездействие) комиссий референдума и их должностных лиц, нарушающие право граждан на участие в референдуме, могут быть обжалованы в суд в соответствии со статьями 75-78 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»",
+      "matched_occurrences": [
+        "Федерального закона"
+      ],
+      "reference_occurrence_count": 1,
+      "edits": [
+        {
+          "kind": "replace_reference",
+          "old": "Федерального закона",
+          "new": "Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»"
+        }
+      ]
+    },
+    {
+      "operation_item": 43,
+      "article_label": "54",
+      "provision_id": "article-54/body-1/subitem-д",
+      "source_pages": [
+        14
+      ],
+      "locator_roles": [
+        "reference_replacement"
+      ],
+      "status": "replaced_references",
+      "before_text": "д) наличия иных оснований, установленных Федеральным законом, иным законом.",
+      "after_text": "д) наличия иных оснований, установленных Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», иным законом.",
+      "matched_occurrences": [
+        "Федеральным законом"
+      ],
+      "reference_occurrence_count": 1,
+      "edits": [
+        {
+          "kind": "replace_reference",
+          "old": "Федеральным законом",
+          "new": "Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»"
+        }
+      ]
+    }
+  ],
+  "appendix_status_snapshot": {
+    "active_appendices": 1,
+    "repealed_appendices": 1,
+    "records": [
+      {
+        "appendix_label": "Приложение № 1",
+        "status": "repealed",
+        "title": "ПОДПИСНОЙ ЛИСТ РЕФЕРЕНДУМА"
+      },
+      {
+        "appendix_label": "Приложение № 2",
+        "status": "active_or_unspecified",
+        "title": "Контрольные соотношения данных, внесенных в протокол об итогах Голосования (числами обозначены строки протокола, пронумерованные в соответствии со статьей 45 настоящего закона)"
+      }
+    ]
+  },
+  "limitations": [
+    "This is a derived layer over an unauthenticated user-supplied MHTML snapshot, not an authenticated consolidated edition.",
+    "The archived Law No. 75-ZO PDF was retrieved over HTTP without TLS server authentication.",
+    "The 14-page copy used for manual transcription has not been byte-compared with the archived PDF.",
+    "The historical Articles 51–55 and Appendix 1–2 package is not modified.",
+    "Appendix statuses are retained from the base snapshot and are not changed by operations 41–43.",
+    "Repository coverage remains locator_pending."
+  ]
+}

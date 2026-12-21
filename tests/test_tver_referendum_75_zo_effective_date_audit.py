@@ -61,7 +61,7 @@ class TverReferendum75ZOEffectiveDateAuditTests(unittest.TestCase):
         self.assertNotIn("статей 10 и 11 базового закона", delayed)
 
     def test_publication_date_evidence_is_not_mislabeled_as_official_mirror(self):
-        mirrors = self.audit["official_publication"]["independent_metadata_mirrors"]
+        mirrors = self.audit["official_publication"]["secondary_metadata_mirrors"]
         self.assertEqual(len(mirrors), 2)
         self.assertTrue(all(m["records_publication_date"] == "2026-12-10" for m in mirrors))
         self.assertTrue(all(m["records_publication_number"] == "6900202612100005" for m in mirrors))

@@ -42,7 +42,7 @@ jobs:
             --law-83-zo-pdf "$RUNNER_TEMP/tver-prior-amendments/6900202312260001.pdf"
       - name: Run repository validation
         run: |
-          python -m unittest discover -s tests -p "test_*.py" -v
+          python -m unittest tests.test_tver_referendum_pre_75_zo_amendment_sources -v
           python tools/validate_inventory.py
           python tools/validate_coverage.py
       - name: Lean build

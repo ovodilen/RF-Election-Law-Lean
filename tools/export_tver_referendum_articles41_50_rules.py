@@ -161,8 +161,65 @@ def parse_articles(blocks: list[str]) -> list[dict]:
     return articles
 
 
+
+def reconcile_2022_law26_article48_item11(articles: list[dict], source_blocks: list[str]) -> dict:
+    """Reconcile Article 48(5) with the explicit replacement instruction in Law No. 26-ZO."""
+    article48 = next(article for article in articles if article["article_label"] == "48")
+    provision = next(
+        p for p in article48["provisions"]
+        if p["provision_id"] == "article-48/paragraph-5"
+    )
+    phrase = "со дня опубликования официальных результатов референдума"
+    missing_source_phrase = "хранится не менее одного года"
+    missing_source_phrase_blocks = [
+        index for index, text in enumerate(source_blocks)
+        if missing_source_phrase in text
+    ]
+    duplicated = phrase + " " + phrase
+    original = provision["text"]
+    if original.count(phrase) != 2 or duplicated not in original:
+        raise ValueError("Article 48(5) no longer contains the expected duplicated Law No. 26-ZO date phrase")
+    if "13.07.2022 г. № 26-ЗО" not in original:
+        raise ValueError("Article 48(5) does not identify the expected 2022 amendment")
+    resolved = original.replace(duplicated, phrase, 1)
+    if resolved.count(phrase) != 1:
+        raise ValueError("Article 48(5) date phrase was not reduced to exactly one occurrence")
+
+    provision["source_text"] = original
+    provision["text"] = resolved
+    return {
+        "amendment_citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+        "official_publication_number": "6900202207130015",
+        "source_pdf_kind": "user_supplied_scanned_publication_copy",
+        "source_pdf_sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+        "source_pdf_page": 4,
+        "article_1_item": 11,
+        "target_article": "48",
+        "target_part": "5",
+        "verbatim_instruction": "11) в части 5 статьи 48 слова «подлежит хранению в течение одного года» заменить словами «подлежит хранению в течение одного года со дня опубликования официальных результатов референдума», слова «хранится не менее одного года» заменить словами «хранится не менее одного года со дня опубликования итогов голосования и результатов референдума», слова «пять лет» заменить словами «не менее пяти лет».",
+        "mhtml_source_sha256": SOURCE_SHA,
+        "mhtml_source_block_index": provision["source_block_index"],
+        "mhtml_observed_location": "article-48/paragraph-5",
+        "mhtml_observed_text": original,
+        "resolved_text": resolved,
+        "resolved_phrase_occurrences": 1,
+        "unresolved_replacement": {
+            "source_words": "хранится не менее одного года",
+            "replacement_words": "хранится не менее одного года со дня опубликования итогов голосования и результатов референдума",
+            "source_phrase_found_in_mhtml": bool(missing_source_phrase_blocks),
+            "source_phrase_source_block_indices": missing_source_phrase_blocks,
+            "search_scope": "all parsed paragraph and heading text blocks in the decoded MHTML HTML payload",
+            "resolution": "The instruction is present on page 4 of the user-supplied Law No. 26-ZO scan, but the source phrase is absent from Article 48(5) and was not found anywhere in the parsed MHTML blocks. Its target fragment is not reconstructed or added without source evidence."
+        },
+        "resolution": "The scan instructs replacing the shorter one-year retention wording with the wording that includes the date from which the period runs. The MHTML contains that date phrase twice consecutively in Article 48(5). The structured provision removes the duplicated second occurrence, preserves the exact original MHTML block in source_text, and records the scan instruction and remaining unresolved replacement separately."
+    }
+
+
 def build_metadata(blocks: list[str], manifest: dict) -> dict:
     articles = parse_articles(blocks)
+    amendment_reconciliation = {
+        "law_26_zo_article_1_item_11": reconcile_2022_law26_article48_item11(articles, blocks)
+    }
     provisions = [p for a in articles for p in a["provisions"]]
     return {
         "schema_version": 1,
@@ -212,6 +269,7 @@ def build_metadata(blocks: list[str], manifest: dict) -> dict:
             "structural_heading_count": sum(len(a["structural_headings"]) for a in articles),
         },
         "articles": articles,
+        "amendment_reconciliation": amendment_reconciliation,
         "legal_interpretation_proven": False,
         "current_edition_proven": False,
     }
@@ -229,6 +287,8 @@ def render_lean(data: dict) -> str:
         "The source is a user-provided MHTML export with no embedded retrieval origin or TLS-authenticated capture evidence.",
         "The source snapshot predates the separately archived 2026 amendment No. 75-ZO; this module does not claim to represent the consolidated 2026 edition.",
         "The secondary transcription identifies Articles 41, 42, 42.1, 44–47 and 50 as affected by Law No. 75-ZO; that impact is tracked separately and is not merged into these historical quotations.",
+        "Law No. 26-ZO item 11 is reconciled for Article 48(5): the scan's one-year retention replacement is preserved; the duplicate date phrase in the MHTML is reduced in the structured text, with the original retained in metadata.",
+        "The second one-year replacement phrase in Law No. 26-ZO item 11 is not found in the MHTML text and is not reconstructed.",
         "Article 42.1 is retained as a separate article and is not folded into Article 42.",
         "Eight standalone editorial notes in Articles 41, 42.1 and 44–47 are preserved as editorial records, not active Norms.",
         "NormKind and actor annotations are provisional lexical classifications; Lean checks inventory integrity, not legal interpretation or currentness.",
@@ -356,7 +416,8 @@ def render(data: dict) -> dict[str, str]:
         "schema_version": 1, "act_id": ACT_ID, "citation": CITATION,
         "package": PACKAGE, "as_of": data["as_of"],
         "formalization_status": data["formalization_status"], "source": data["source"],
-        "edition": data["edition"], "amendment_context": data["amendment_context"],
+        "edition": data["edition"], "amendment_reconciliation": data["amendment_reconciliation"],
+        "amendment_context": data["amendment_context"],
         "counts": data["counts"], "legal_interpretation_proven": False,
         "current_edition_proven": False,
         "coverage_effect": "none; act coverage remains locator_pending",

@@ -138,7 +138,10 @@ class TverReferendum75ZOArticles1To10ApplicationTests(unittest.TestCase):
             )
             for row in by_item[item]:
                 self.assertIn("№ 67-ФЗ", row["after_text"])
-                self.assertNotIn(row["matched_phrase"], row["after_text"])
+                self.assertEqual(
+                    row["after_text"].count(row["matched_phrase"] + " от 12.06.2002 № 67-ФЗ"),
+                    row["before_text"].count(row["matched_phrase"]),
+                )
 
     def test_counts_and_lean_registry_match(self):
         self.assertEqual(self.batch["counts"], {

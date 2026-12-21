@@ -100,7 +100,7 @@ class TverReferendum75ZOArticles41To50ApplicationTests(unittest.TestCase):
         row = next(r for r in self.batch["revisions"] if r["provision_id"] == "article-41/paragraph-10")
         self.assertNotIn("чем за один день до дня (первого дня)", row["after_text"])
         self.assertIn("не позднее дня, предшествующего дню (первому дню) голосования", row["after_text"])
-        self.assertIn("на участке референдума, на котором ожидается большое число участников", row["after_text"])
+        self.assertIn("На участке референдума, на котором ожидается большое число участников", row["after_text"])
         self.assertIn("При передаче бюллетеней участковым комиссиям", row["after_text"])
         self.assertEqual(row["insertion_sentence_count"], 1)
 

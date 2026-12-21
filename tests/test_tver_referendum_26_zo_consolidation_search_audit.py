@@ -27,7 +27,7 @@ class TverReferendum26ZOConsolidationSearchAuditTests(unittest.TestCase):
                    if row["act_id"] == "tver-referendum-law-26-zo-2007")
         self.assertEqual(act["stage"], "locator_pending")
         self.assertEqual(self.chain["coverage_policy"]["current_stage"], "locator_pending")
-        self.assertFalse(self.chain["coverage_policy"]["stage_change"])
+        self.assertFalse(self.chain["coverage_policy"]["stage_change_in_this_package"])
 
     def test_garant_history_is_currenter_than_its_accessible_body_header(self):
         source = next(row for row in self.audit["sources"]

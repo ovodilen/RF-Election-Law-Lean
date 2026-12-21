@@ -1,0 +1,1570 @@
+{
+  "schema_version": 1,
+  "register_id": "tver-referendum-law-75-zo-application-master-register",
+  "title": "Master application register for all 43 operations of Tver Oblast Law No. 75-ZO",
+  "created_on": "2026-12-22",
+  "amendment_source": {
+    "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "official_publication_number": "6900202612100005",
+    "official_publication_date": "2026-12-10",
+    "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+    "archived_pdf_path": "sources/tver/2026-75-ZO.pdf",
+    "archived_pdf_sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+    "archived_pdf_byte_length": 1893383,
+    "retrieval_transport": "http",
+    "tls_authenticated": false,
+    "reviewed_transcription_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+    "reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "viewed_copy_byte_identity_to_archived_pdf": "not_verified",
+    "operation_transcription_status": "all 43 operations manually transcribed from the viewed page images"
+  },
+  "base_snapshot": {
+    "act_citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+    "metadata_source_path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.mht",
+    "metadata_source_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+    "metadata_source_byte_length": 398264,
+    "source_provenance": "origin_not_embedded_in_upload",
+    "authenticated": false,
+    "consolidated_current_edition_proven": false
+  },
+  "scope": {
+    "operation_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "complete_operation_list_covered": true,
+    "duplicate_operation_items": [],
+    "missing_operation_items": [],
+    "derived_layers_only": true,
+    "historical_article_snapshots_modified": false,
+    "current_edition_claimed": false,
+    "legal_interpretation_claimed": false,
+    "repository_coverage_stage": "locator_pending"
+  },
+  "totals": {
+    "operation_count": 43,
+    "fully_applied_operations": 41,
+    "partially_applied_operations": 1,
+    "held_operations": 1,
+    "revision_records": 131,
+    "reference_occurrences_replaced": 109,
+    "source_mismatch_records": 2
+  },
+  "revision_status_counts": {
+    "source_mismatch": 2,
+    "replaced": 12,
+    "repealed": 3,
+    "inserted": 1,
+    "replaced_references": 82,
+    "replaced_text": 21,
+    "inserted_text": 6,
+    "removed_text": 4
+  },
+  "batches": [
+    {
+      "batch_id": "tver-referendum-75-zo-articles-1-10",
+      "path": "data/tver_referendum_75_zo_application_articles1_10.json",
+      "articles": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "appendices": [],
+      "operation_items": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "operation_count": 6,
+      "revision_records": 15,
+      "reference_occurrences_replaced": 9,
+      "fully_applied_operations": 5,
+      "partially_applied_operations": 0,
+      "held_operations": 1,
+      "coverage_stage": "locator_pending"
+    },
+    {
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "articles": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "14¹",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ],
+      "appendices": [],
+      "operation_items": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "operation_count": 10,
+      "revision_records": 36,
+      "reference_occurrences_replaced": 41,
+      "fully_applied_operations": 10,
+      "partially_applied_operations": 0,
+      "held_operations": 0,
+      "coverage_stage": "locator_pending"
+    },
+    {
+      "batch_id": "tver-referendum-75-zo-articles-21-30",
+      "path": "data/tver_referendum_75_zo_application_articles21_30.json",
+      "articles": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30"
+      ],
+      "appendices": [],
+      "operation_items": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "operation_count": 8,
+      "revision_records": 24,
+      "reference_occurrences_replaced": 18,
+      "fully_applied_operations": 8,
+      "partially_applied_operations": 0,
+      "held_operations": 0,
+      "coverage_stage": "locator_pending"
+    },
+    {
+      "batch_id": "tver-referendum-75-zo-articles-31-40",
+      "path": "data/tver_referendum_75_zo_application_articles31_40.json",
+      "articles": [
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "appendices": [],
+      "operation_items": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "operation_count": 8,
+      "revision_records": 19,
+      "reference_occurrences_replaced": 9,
+      "fully_applied_operations": 7,
+      "partially_applied_operations": 1,
+      "held_operations": 0,
+      "coverage_stage": "locator_pending"
+    },
+    {
+      "batch_id": "tver-referendum-75-zo-articles-41-50",
+      "path": "data/tver_referendum_75_zo_application_articles41_50.json",
+      "articles": [
+        "41",
+        "42",
+        "42.1",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50"
+      ],
+      "appendices": [],
+      "operation_items": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "operation_count": 8,
+      "revision_records": 34,
+      "reference_occurrences_replaced": 29,
+      "fully_applied_operations": 8,
+      "partially_applied_operations": 0,
+      "held_operations": 0,
+      "coverage_stage": "locator_pending"
+    },
+    {
+      "batch_id": "tver-referendum-75-zo-articles-51-55-appendices",
+      "path": "data/tver_referendum_75_zo_application_articles51_55_appendices1_2.json",
+      "articles": [
+        "51",
+        "52",
+        "53",
+        "54",
+        "55"
+      ],
+      "appendices": [
+        "1",
+        "2"
+      ],
+      "operation_items": [
+        41,
+        42,
+        43
+      ],
+      "operation_count": 3,
+      "revision_records": 3,
+      "reference_occurrences_replaced": 3,
+      "fully_applied_operations": 3,
+      "partially_applied_operations": 0,
+      "held_operations": 0,
+      "coverage_stage": "locator_pending"
+    }
+  ],
+  "unresolved_source_mismatches": [
+    {
+      "operation_item": 1,
+      "article_label": "1",
+      "provision_id": "article-1/body-1",
+      "source_pages": [
+        1
+      ],
+      "required_source_phrase": "Федеральным законом «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» (далее - Федеральный закон)",
+      "observed_difference": "The MHTML-derived text uses ASCII quotation marks around the federal-law title and has «(далее Федеральный закон)» without the dash required by the amendment's quoted target.",
+      "disposition": "Do not normalize or infer the replacement; preserve the historical text and hold this operation pending source reconciliation.",
+      "effect": "Operation 1 is held in full; the historical Article 1 text remains unchanged."
+    },
+    {
+      "operation_item": 32,
+      "subclause": "г",
+      "article_label": "40",
+      "provision_id": "article-40/paragraph-9",
+      "source_pages": [
+        8,
+        9
+      ],
+      "required_source_phrase": "Федерального закона",
+      "observed_source_phrase": "Федеральным законом",
+      "disposition": "held_without_reconstruction",
+      "effect": "Only subclause 32(г) is held. The other subclauses of operation 32 were applied."
+    }
+  ],
+  "operations": [
+    {
+      "item": 1,
+      "article_label": "1",
+      "source_pages": [
+        1
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "1) в статье 1 слова «Федеральным законом «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» (далее - Федеральный закон)» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "held_source_mismatch",
+      "batch_id": "tver-referendum-75-zo-articles-1-10",
+      "batch_path": "data/tver_referendum_75_zo_application_articles1_10.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "source_mismatch": 1
+      },
+      "reference_occurrences_replaced": 0,
+      "provision_ids": [
+        "article-1/body-1"
+      ]
+    },
+    {
+      "item": 2,
+      "article_label": "2",
+      "source_pages": [
+        1,
+        2
+      ],
+      "actions": [
+        "replaceText",
+        "repeal",
+        "insertText",
+        "replaceReference"
+      ],
+      "verbatim_instruction": "2) в части 2 статьи 2: а) в абзаце шестнадцатом слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) абзац восемнадцатый изложить в следующей редакции: «комплекс для электронного голосования - программно-техническое средство, которое предоставляется участникам референдума для проведения электронного голосования и с помощью которого обеспечиваются сохранение данных о волеизъявлении участников референдума, их передача для установления итогов голосования или автоматизированный подсчет голосов участников референдума, установление итогов голосования и составление протокола участковой комиссии референдума об итогах голосования;»; в) абзац двадцатый признать утратившим силу; г) в абзаце двадцать втором слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; д) абзац двадцать четвертый изложить в следующей редакции: «электронное голосование - голосование на участке референдума без использования бюллетеня, изготовленного на бумажном носителе, с использованием комплекса для электронного голосования;»; е) абзац двадцать пятый изложить в следующей редакции: «дистанционное электронное голосование - голосование без использования бюллетеня, изготовленного на бумажном носителе, с использованием специального программного обеспечения, размещенного на специальном портале, доступ к которому через информационно-телекоммуникационные сети предоставляется на техническом устройстве участника референдума;»; ж) дополнить абзацем двадцать шестым следующего содержания: «электронный бюллетень - бюллетень, подготовленный программно-техническими средствами в электронном виде, применяемый при проведении электронного голосования, дистанционного электронного голосования.»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-1-10",
+      "batch_path": "data/tver_referendum_75_zo_application_articles1_10.json",
+      "mapped_target_count": 6,
+      "insertion_anchor_count": 1,
+      "revision_records": 7,
+      "revision_statuses": {
+        "replaced": 5,
+        "repealed": 1,
+        "inserted": 1
+      },
+      "reference_occurrences_replaced": 2,
+      "provision_ids": [
+        "article-2/paragraph-2/definition-16",
+        "article-2/paragraph-2/definition-17",
+        "article-2/paragraph-2/definition-20",
+        "article-2/paragraph-2/definition-21",
+        "article-2/paragraph-2/definition-23",
+        "article-2/paragraph-2/definition-24",
+        "article-2/paragraph-2/definition-25"
+      ]
+    },
+    {
+      "item": 3,
+      "article_label": "4",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "3) в статье 4 слова «Федеральный закон» в соответствующем падеже заменить словами «Федеральный закон от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» в соответствующем падеже;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-1-10",
+      "batch_path": "data/tver_referendum_75_zo_application_articles1_10.json",
+      "mapped_target_count": 2,
+      "insertion_anchor_count": 0,
+      "revision_records": 2,
+      "revision_statuses": {
+        "replaced": 2
+      },
+      "reference_occurrences_replaced": 2,
+      "provision_ids": [
+        "article-4/paragraph-1-1",
+        "article-4/paragraph-5"
+      ]
+    },
+    {
+      "item": 4,
+      "article_label": "7",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "4) в статье 7 слова «Федеральный закон» в соответствующем падеже заменить словами «Федеральный закон от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» в соответствующем падеже;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-1-10",
+      "batch_path": "data/tver_referendum_75_zo_application_articles1_10.json",
+      "mapped_target_count": 2,
+      "insertion_anchor_count": 0,
+      "revision_records": 2,
+      "revision_statuses": {
+        "replaced": 2
+      },
+      "reference_occurrences_replaced": 2,
+      "provision_ids": [
+        "article-7/paragraph-2",
+        "article-7/paragraph-7"
+      ]
+    },
+    {
+      "item": 5,
+      "article_label": "8",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "5) в статье 8 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-1-10",
+      "batch_path": "data/tver_referendum_75_zo_application_articles1_10.json",
+      "mapped_target_count": 2,
+      "insertion_anchor_count": 0,
+      "revision_records": 2,
+      "revision_statuses": {
+        "replaced": 2
+      },
+      "reference_occurrences_replaced": 2,
+      "provision_ids": [
+        "article-8/paragraph-1",
+        "article-8/paragraph-4"
+      ]
+    },
+    {
+      "item": 6,
+      "article_label": "9",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "6) в части 1 статьи 9 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-1-10",
+      "batch_path": "data/tver_referendum_75_zo_application_articles1_10.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-9/paragraph-1"
+      ]
+    },
+    {
+      "item": 7,
+      "article_label": "11",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "7) в статье 11 слова «Федеральный закон» в соответствующем падеже заменить словами «Федеральный закон от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» в соответствующем падеже;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 6,
+      "insertion_anchor_count": 0,
+      "revision_records": 6,
+      "revision_statuses": {
+        "replaced_references": 6
+      },
+      "reference_occurrences_replaced": 7,
+      "provision_ids": [
+        "article-11/paragraph-4/subitem-а",
+        "article-11/paragraph-5",
+        "article-11/paragraph-7",
+        "article-11/paragraph-9",
+        "article-11/paragraph-11",
+        "article-11/paragraph-12"
+      ]
+    },
+    {
+      "item": 8,
+      "article_label": "12",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "8) в статье 12 слова «Федеральный закон» в соответствующем падеже заменить словами «Федеральный закон от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» в соответствующем падеже;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 5,
+      "insertion_anchor_count": 0,
+      "revision_records": 5,
+      "revision_statuses": {
+        "replaced_references": 5
+      },
+      "reference_occurrences_replaced": 5,
+      "provision_ids": [
+        "article-12/paragraph-2",
+        "article-12/paragraph-4/block-1",
+        "article-12/paragraph-4/block-3",
+        "article-12/paragraph-7",
+        "article-12/paragraph-8"
+      ]
+    },
+    {
+      "item": 9,
+      "article_label": "13",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "9) в статье 13 слова «Федеральный закон» в соответствующем падеже заменить словами «Федеральный закон от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» в соответствующем падеже;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 8,
+      "insertion_anchor_count": 0,
+      "revision_records": 8,
+      "revision_statuses": {
+        "replaced_references": 8
+      },
+      "reference_occurrences_replaced": 11,
+      "provision_ids": [
+        "article-13/paragraph-10/subitem-в",
+        "article-13/paragraph-10/subitem-г",
+        "article-13/paragraph-10/subitem-е",
+        "article-13/paragraph-10/subitem-и",
+        "article-13/paragraph-10/subitem-к",
+        "article-13/paragraph-10/subitem-л",
+        "article-13/paragraph-10/subitem-м",
+        "article-13/paragraph-11"
+      ]
+    },
+    {
+      "item": 10,
+      "article_label": "14",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "10) в статье 14: а) в части 1 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) в части 7: в пункте «б» слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; в пункте «ж» слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 3,
+      "insertion_anchor_count": 0,
+      "revision_records": 3,
+      "revision_statuses": {
+        "replaced_references": 3
+      },
+      "reference_occurrences_replaced": 3,
+      "provision_ids": [
+        "article-14/paragraph-1",
+        "article-14/paragraph-7/subitem-б",
+        "article-14/paragraph-7/subitem-ж"
+      ]
+    },
+    {
+      "item": 11,
+      "article_label": "14¹",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "11) в абзаце первом статьи 14¹ слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 2,
+      "provision_ids": [
+        "article-14-1/body-1"
+      ]
+    },
+    {
+      "item": 12,
+      "article_label": "15",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "12) в статье 15 слова «Федеральный закон» в соответствующем падеже заменить словами «Федеральный закон от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» в соответствующем падеже;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 3,
+      "insertion_anchor_count": 0,
+      "revision_records": 3,
+      "revision_statuses": {
+        "replaced_references": 3
+      },
+      "reference_occurrences_replaced": 4,
+      "provision_ids": [
+        "article-15/paragraph-3",
+        "article-15/paragraph-4",
+        "article-15/paragraph-7"
+      ]
+    },
+    {
+      "item": 13,
+      "article_label": "16",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "13) в статье 16 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-16/body-1"
+      ]
+    },
+    {
+      "item": 14,
+      "article_label": "17",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference",
+        "replaceText"
+      ],
+      "verbatim_instruction": "14) в статье 17: а) в части 3 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) в части 5 слова «формирует и уточняет глава местной администрации муниципального района, городского округа, муниципального округа» заменить словами «для составления списков участников референдума формируются с использованием государственной системы регистрации (учета) избирателей, участников референдума»; в) в абзаце втором части 12¹ слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 3,
+      "insertion_anchor_count": 0,
+      "revision_records": 3,
+      "revision_statuses": {
+        "replaced_references": 2,
+        "replaced_text": 1
+      },
+      "reference_occurrences_replaced": 4,
+      "provision_ids": [
+        "article-17/paragraph-3",
+        "article-17/paragraph-5",
+        "article-17/paragraph-12.1/block-1"
+      ]
+    },
+    {
+      "item": 15,
+      "article_label": "19",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "15) в абзаце первом статьи 19 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-19/body-1"
+      ]
+    },
+    {
+      "item": 16,
+      "article_label": "20",
+      "source_pages": [
+        4
+      ],
+      "actions": [
+        "replaceReference",
+        "insertText"
+      ],
+      "verbatim_instruction": "16) в статье 20: а) в части 3 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) в части 8 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; в) в части 9 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; г) дополнить частью 10 следующего содержания: «10. Обращения, в том числе жалобы, граждан, их объединений, иных организаций и их должностных лиц рассматриваются комиссиями референдума в соответствии с компетенцией в порядке, установленном Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации».»; д) дополнить частью 11 следующего содержания: «11. Сведения, содержащиеся в едином федеральном информационном регистре, содержащем сведения о населении Российской Федерации, в соответствии с Федеральным законом от 08.06.2020 № 168-ФЗ «О едином федеральном информационном регистре, содержащем сведения о населении Российской Федерации» предоставляются комиссиям референдума для использования в целях осуществления ими полномочий, предусмотренных законодательством Российской Федерации о выборах и референдумах.»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-11-20",
+      "batch_path": "data/tver_referendum_75_zo_application_articles11_20.json",
+      "mapped_target_count": 3,
+      "insertion_anchor_count": 1,
+      "revision_records": 5,
+      "revision_statuses": {
+        "replaced_references": 3,
+        "inserted_text": 2
+      },
+      "reference_occurrences_replaced": 3,
+      "provision_ids": [
+        "article-20/paragraph-3",
+        "article-20/paragraph-8",
+        "article-20/paragraph-9",
+        "article-20/paragraph-10",
+        "article-20/paragraph-11"
+      ]
+    },
+    {
+      "item": 17,
+      "article_label": "22",
+      "source_pages": [
+        4,
+        5
+      ],
+      "actions": [
+        "replaceText",
+        "removeText",
+        "repeal",
+        "insertText"
+      ],
+      "verbatim_instruction": "17) в статье 22: а) в части 2¹ слова «в соответствии с Федеральным законом» заменить словами «в соответствии с Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) в части 3 слова «, иностранные (международные) наблюдатели» исключить; в) абзац второй части 4 после слов «выборные должностные лица,» дополнить словами «сенаторы Российской Федерации,», слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», дополнить словами «, лица, включенные в реестр иностранных агентов, лица, сведения о которых включены в единый реестр сведений о лицах, причастных к деятельности экстремистской или террористической организации»; г) в части 6 слова «, иностранные (международные) наблюдатели» исключить; д) часть 7¹ изложить в следующей редакции: «7¹. Инициативная группа по проведению референдума, назначившая наблюдателей в участковые комиссии референдума и территориальные комиссии, не позднее чем за три дня до дня (первого дня) голосования представляет на бумажном носителе и в машиночитаемом виде по формам и в порядке, которые установлены Центральной избирательной комиссией Российской Федерации, список назначенных наблюдателей в соответствующую территориальную комиссию. В данном списке указываются фамилия, имя и отчество каждого наблюдателя, дата рождения, серия, номер и дата выдачи паспорта или документа, заменяющего паспорт гражданина, адрес его места жительства, номер участка референдума, наименование комиссии референдума, куда наблюдатель направляется.»; е) в подпункте «и» части 9 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; ж) в части 11² слова «три дня» заменить словами «семь дней»; з) часть 13 признать утратившей силу; и) в части 14 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; к) в части 15 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-21-30",
+      "batch_path": "data/tver_referendum_75_zo_application_articles21_30.json",
+      "mapped_target_count": 10,
+      "insertion_anchor_count": 0,
+      "revision_records": 10,
+      "revision_statuses": {
+        "replaced_references": 4,
+        "removed_text": 2,
+        "replaced_text": 3,
+        "repealed": 1
+      },
+      "reference_occurrences_replaced": 5,
+      "provision_ids": [
+        "article-22/paragraph-2-1",
+        "article-22/paragraph-3",
+        "article-22/paragraph-4/block-1",
+        "article-22/paragraph-6",
+        "article-22/paragraph-7-1",
+        "article-22/paragraph-9/subitem-и",
+        "article-22/paragraph-11-2",
+        "article-22/paragraph-13",
+        "article-22/paragraph-14",
+        "article-22/paragraph-15"
+      ]
+    },
+    {
+      "item": 18,
+      "article_label": "24",
+      "source_pages": [
+        5
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "18) в части 1 статьи 24 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-21-30",
+      "batch_path": "data/tver_referendum_75_zo_application_articles21_30.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-24/paragraph-1"
+      ]
+    },
+    {
+      "item": 19,
+      "article_label": "25",
+      "source_pages": [
+        5
+      ],
+      "actions": [
+        "replaceText"
+      ],
+      "verbatim_instruction": "19) в части 3 статьи 25 слова «, а также в день голосования» заменить словами «и до момента окончания голосования на территории округа референдума в день голосования (последний день голосования)»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-21-30",
+      "batch_path": "data/tver_referendum_75_zo_application_articles21_30.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_text": 1
+      },
+      "reference_occurrences_replaced": 0,
+      "provision_ids": [
+        "article-25/paragraph-3"
+      ]
+    },
+    {
+      "item": 20,
+      "article_label": "26",
+      "source_pages": [
+        5,
+        6
+      ],
+      "actions": [
+        "replaceReference",
+        "replaceText"
+      ],
+      "verbatim_instruction": "20) в статье 26: а) в части 2 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) в части 4 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; в) в части 6 слова «орган исполнительной власти» заменить словами «исполнительный орган»; г) в части 7 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-21-30",
+      "batch_path": "data/tver_referendum_75_zo_application_articles21_30.json",
+      "mapped_target_count": 4,
+      "insertion_anchor_count": 0,
+      "revision_records": 4,
+      "revision_statuses": {
+        "replaced_references": 3,
+        "replaced_text": 1
+      },
+      "reference_occurrences_replaced": 3,
+      "provision_ids": [
+        "article-26/paragraph-2",
+        "article-26/paragraph-4",
+        "article-26/paragraph-6",
+        "article-26/paragraph-7"
+      ]
+    },
+    {
+      "item": 21,
+      "article_label": "27",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceText",
+        "replaceReference"
+      ],
+      "verbatim_instruction": "21) в статье 27: а) в части 5 слова «в том числе» заменить словами «а также»; б) в части 6: в подпункте «е» слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; в подпункте «и» слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; в) в части 8 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-21-30",
+      "batch_path": "data/tver_referendum_75_zo_application_articles21_30.json",
+      "mapped_target_count": 4,
+      "insertion_anchor_count": 0,
+      "revision_records": 4,
+      "revision_statuses": {
+        "replaced_text": 1,
+        "replaced_references": 3
+      },
+      "reference_occurrences_replaced": 3,
+      "provision_ids": [
+        "article-27/paragraph-5",
+        "article-27/paragraph-6/subitem-е",
+        "article-27/paragraph-6/subitem-и",
+        "article-27/paragraph-8"
+      ]
+    },
+    {
+      "item": 22,
+      "article_label": "28",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "22) в части 4 статьи 28 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-21-30",
+      "batch_path": "data/tver_referendum_75_zo_application_articles21_30.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 3,
+      "provision_ids": [
+        "article-28/paragraph-4"
+      ]
+    },
+    {
+      "item": 23,
+      "article_label": "29",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "23) в части 1 статьи 29 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-21-30",
+      "batch_path": "data/tver_referendum_75_zo_application_articles21_30.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-29/paragraph-1"
+      ]
+    },
+    {
+      "item": 24,
+      "article_label": "30",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "24) в статье 30 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-21-30",
+      "batch_path": "data/tver_referendum_75_zo_application_articles21_30.json",
+      "mapped_target_count": 2,
+      "insertion_anchor_count": 0,
+      "revision_records": 2,
+      "revision_statuses": {
+        "replaced_references": 2
+      },
+      "reference_occurrences_replaced": 2,
+      "provision_ids": [
+        "article-30/paragraph-11",
+        "article-30/paragraph-13"
+      ]
+    },
+    {
+      "item": 25,
+      "article_label": "31",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "25) в статье 31 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-31-40",
+      "batch_path": "data/tver_referendum_75_zo_application_articles31_40.json",
+      "mapped_target_count": 2,
+      "insertion_anchor_count": 0,
+      "revision_records": 2,
+      "revision_statuses": {
+        "replaced_references": 2
+      },
+      "reference_occurrences_replaced": 2,
+      "provision_ids": [
+        "article-31/paragraph-4",
+        "article-31/paragraph-8"
+      ]
+    },
+    {
+      "item": 26,
+      "article_label": "32",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "26) в абзаце втором части 7 статьи 32 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-31-40",
+      "batch_path": "data/tver_referendum_75_zo_application_articles31_40.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-32/paragraph-7/block-1"
+      ]
+    },
+    {
+      "item": 27,
+      "article_label": "34",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "27) в статье 34 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-31-40",
+      "batch_path": "data/tver_referendum_75_zo_application_articles31_40.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-34/body-1"
+      ]
+    },
+    {
+      "item": 28,
+      "article_label": "35",
+      "source_pages": [
+        7
+      ],
+      "actions": [
+        "replaceText"
+      ],
+      "verbatim_instruction": "28) часть 5 статьи 35 изложить в следующей редакции: «5. Порядок открытия и ведения счетов, учета, отчетности и перечисления денежных средств, выделенных из областного бюджета Тверской области избирательной комиссии Тверской области, другим комиссиям референдума на подготовку и проведение референдума, эксплуатацию и развитие средств автоматизации, обучение организаторов референдумов, обеспечение деятельности комиссий референдума, устанавливается избирательной комиссией Тверской области по согласованию с Отделением по Тверской области Главного управления Центрального банка Российской Федерации по Центральному федеральному округу. Денежные средства перечисляются на счета, открываемые комиссиям референдума в учреждениях Центрального банка Российской Федерации, осуществляющих расчетно-кассовое обслуживание, а в случае их отсутствия на территории, на которую распространяются полномочия комиссии референдума, - в филиалах публичного акционерного общества «Сбербанк России». Денежные средства территориальным комиссиям перечисляются на счета, открываемые указанным комиссиям в филиалах публичного акционерного общества «Сбербанк России», в договоре банковского счета с которым предусматривается условие о согласии указанных комиссий на предоставление публичным акционерным обществом «Сбербанк России» сведений об операциях по счету избирательной комиссии Тверской области в целях осуществления контроля за использованием таких денежных средств.»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-31-40",
+      "batch_path": "data/tver_referendum_75_zo_application_articles31_40.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_text": 1
+      },
+      "reference_occurrences_replaced": 0,
+      "provision_ids": [
+        "article-35/paragraph-5"
+      ]
+    },
+    {
+      "item": 29,
+      "article_label": "37",
+      "source_pages": [
+        7,
+        8
+      ],
+      "actions": [
+        "replaceText",
+        "repeal",
+        "insertText"
+      ],
+      "verbatim_instruction": "29) в статье 37: а) в части 4: в подпункте «б» слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; подпункт «о» изложить в следующей редакции: «о) юридическим лицам, зарегистрированным менее чем за один год до дня начала кампании референдума, юридическим и физическим лицам, являющимся иностранными агентами, и российским юридическим лицам, учрежденным иностранными агентами, лицам, сведения о которых включены в единый реестр сведений о лицах, причастных к деятельности экстремистской или террористической организации;»; б) в части 9: в абзаце первом цифру «6» заменить цифрами «50»; абзац второй признать утратившим силу; в) часть 10 изложить в следующей редакции: «10. Все денежные средства, образующие фонд референдума, перечисляются на специальный счет фонда референдума, открытый с разрешения избирательной комиссии Тверской области уполномоченным представителем по финансовым вопросам инициативной группы по проведению референдума, иной группы участников референдума в филиале публичного акционерного общества «Сбербанк России», а при его отсутствии на территории округа референдума - в другой кредитной организации, расположенной на территории округа референдума. Специальный счет фонда референдума может быть открыт без личного присутствия (дистанционно) с учетом требований законодательства Российской Федерации.»; г) часть 11 дополнить новым вторым предложением следующего содержания: «Порядок открытия, ведения и закрытия специальных счетов фонда референдума без личного присутствия (дистанционно) устанавливается Центральной избирательной комиссией Российской Федерации по согласованию с Центральным банком Российской Федерации и федеральным органом исполнительной власти, осуществляющим функции по противодействию легализации (отмыванию) доходов, полученных преступным путем, финансированию терроризма, экстремистской деятельности и финансированию распространения оружия массового уничтожения.»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-31-40",
+      "batch_path": "data/tver_referendum_75_zo_application_articles31_40.json",
+      "mapped_target_count": 6,
+      "insertion_anchor_count": 0,
+      "revision_records": 6,
+      "revision_statuses": {
+        "replaced_references": 1,
+        "replaced_text": 3,
+        "repealed": 1,
+        "inserted_text": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-37/paragraph-4/subitem-б",
+        "article-37/paragraph-4/subitem-о",
+        "article-37/paragraph-9",
+        "article-37/paragraph-9/block-1",
+        "article-37/paragraph-10",
+        "article-37/paragraph-11"
+      ]
+    },
+    {
+      "item": 30,
+      "article_label": "38",
+      "source_pages": [
+        8
+      ],
+      "actions": [
+        "replaceText",
+        "removeText",
+        "insertText"
+      ],
+      "verbatim_instruction": "30) в статье 38: а) часть 8 изложить в следующей редакции: «8. Избирательная комиссия Тверской области до дня голосования на референдуме периодически, но не реже одного раза в две недели, размещает на своем официальном сайте в информационно-телекоммуникационной сети «Интернет» сведения о поступлении и расходовании средств фондов референдума, в объеме, предусмотренном частью 12 статьи 37 настоящего закона.»; б) четвертое предложение абзаца второго части 9 изложить в следующей редакции: «Копии финансовых отчетов, указанных в настоящей части, не позднее чем через пять дней со дня их получения размещаются избирательной комиссией Тверской области на своем официальном сайте в информационно-телекоммуникационной сети «Интернет».»; в) в части 10 второе предложение исключить;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-31-40",
+      "batch_path": "data/tver_referendum_75_zo_application_articles31_40.json",
+      "mapped_target_count": 3,
+      "insertion_anchor_count": 0,
+      "revision_records": 3,
+      "revision_statuses": {
+        "replaced_text": 2,
+        "removed_text": 1
+      },
+      "reference_occurrences_replaced": 0,
+      "provision_ids": [
+        "article-38/paragraph-8",
+        "article-38/paragraph-9/block-1",
+        "article-38/paragraph-10"
+      ]
+    },
+    {
+      "item": 31,
+      "article_label": "39",
+      "source_pages": [
+        8
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "31) в статье 39 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-31-40",
+      "batch_path": "data/tver_referendum_75_zo_application_articles31_40.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-39/body-1"
+      ]
+    },
+    {
+      "item": 32,
+      "article_label": "40",
+      "source_pages": [
+        8,
+        9
+      ],
+      "actions": [
+        "replaceReference",
+        "insertText",
+        "replaceText"
+      ],
+      "verbatim_instruction": "32) в статье 40: а) в части 1 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) в части 2 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; в) в части 7: слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; дополнить предложениями следующего содержания: «В качестве стационарных ящиков могут использоваться также технические средства подсчета голосов, в том числе программно-технические комплексы обработки бюллетеней. При проведении электронного голосования используются комплексы для электронного голосования.»; г) в части 9 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "partially_applied_source_mismatch",
+      "batch_id": "tver-referendum-75-zo-articles-31-40",
+      "batch_path": "data/tver_referendum_75_zo_application_articles31_40.json",
+      "mapped_target_count": 4,
+      "insertion_anchor_count": 0,
+      "revision_records": 4,
+      "revision_statuses": {
+        "replaced_references": 2,
+        "replaced_text": 1,
+        "source_mismatch": 1
+      },
+      "reference_occurrences_replaced": 3,
+      "provision_ids": [
+        "article-40/paragraph-1",
+        "article-40/paragraph-2",
+        "article-40/paragraph-7",
+        "article-40/paragraph-9"
+      ]
+    },
+    {
+      "item": 33,
+      "article_label": "41",
+      "source_pages": [
+        9,
+        10
+      ],
+      "actions": [
+        "replaceText",
+        "insertText"
+      ],
+      "verbatim_instruction": "33) в статье 41: а) в части 10: слова «чем за один день до дня (первого дня)» заменить словами «дня, предшествующего дню (первому дню)», слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; дополнить новым третьим предложением следующего содержания: «На участке референдума, на котором ожидается большое число участников референдума, подавших заявления о включении в список участников референдума по месту своего нахождения в порядке, установленном пунктом 16 статьи 64 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», либо участников референдума, работающих вахтовым методом и имеющих право на включение в список участников референдума в соответствии с пунктом 17 статьи 17 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», а также на участке референдума, на котором зарегистрированы менее 500 участников референдума и используются программно-технические комплексы обработки бюллетеней, количество бюллетеней по решению соответствующей комиссии референдума может быть увеличено.»; б) часть 14 изложить в следующей редакции: «14. В день голосования (последний день голосования на референдуме) после окончания времени голосования неиспользованные бюллетени, находящиеся в комиссиях референдума, подсчитываются и погашаются в соответствии с требованиями пункта 3 статьи 68 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации». Во всех комиссиях референдума, кроме участковых комиссий референдума, при погашении неиспользованных бюллетеней составляется акт, в котором указывается число погашенных бюллетеней. При погашении бюллетеней вправе присутствовать лица, указанные в пункте 3 статьи 30 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации». Эти бюллетени хранятся секретарем комиссии референдума вместе с другой документацией комиссии референдума.»; в) дополнить частью 15 следующего содержания: «15. При проведении референдума с применением комплекса для электронного голосования используется электронный бюллетень. Форма и текст электронного бюллетеня утверждаются избирательной комиссией Тверской области не позднее чем за 20 дней до дня голосования и должны соответствовать требованиям, предусмотренным пунктами 5 - 10 статьи 63 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации». В случае проведения повторного голосования текст электронного бюллетеня утверждается избирательной комиссией Тверской области одновременно с принятием решения о проведении повторного голосования.»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-41-50",
+      "batch_path": "data/tver_referendum_75_zo_application_articles41_50.json",
+      "mapped_target_count": 2,
+      "insertion_anchor_count": 1,
+      "revision_records": 3,
+      "revision_statuses": {
+        "replaced_text": 2,
+        "inserted_text": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-41/paragraph-10",
+        "article-41/paragraph-14",
+        "article-41/paragraph-15"
+      ]
+    },
+    {
+      "item": 34,
+      "article_label": "42",
+      "source_pages": [
+        10,
+        11
+      ],
+      "actions": [
+        "replaceText",
+        "insertText"
+      ],
+      "verbatim_instruction": "34) в статье 42: а) в части 1 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) в части 3 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; в) в части 9 после слов «незамедлительно погашается» дополнить словами «в соответствии с требованиями пункта 3 статьи 68 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации». В случае, если участник референдума повторно обращается с просьбой выдать новый бюллетень взамен испорченного, решение о выдаче такого бюллетеня принимается участковой комиссией референдума.»; г) в части 11 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; д) в части 11² слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; е) в части 11³ слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; ж) дополнить частью 11⁴ следующего содержания: «11⁴. При проведении референдума может проводиться электронное голосование. При проведении электронного голосования должна быть обеспечена возможность голосования с использованием бюллетеней, изготовленных на бумажном носителе, в пределах округа референдума, в котором участник референдума обладает правом на участие в референдуме. Решение о проведении электронного голосования на территории Тверской области принимается Центральной избирательной комиссией Российской Федерации или по ее поручению избирательной комиссией Тверской области. Порядок электронного голосования, подсчета голосов участников референдума, установления итогов голосования и определения результатов референдума с учетом итогов электронного голосования устанавливается Центральной избирательной комиссией Российской Федерации или по ее поручению избирательной комиссией Тверской области.»; з) часть 12 после слов «в ее работе» дополнить словами «и удаляется из помещения для голосования»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-41-50",
+      "batch_path": "data/tver_referendum_75_zo_application_articles41_50.json",
+      "mapped_target_count": 7,
+      "insertion_anchor_count": 1,
+      "revision_records": 8,
+      "revision_statuses": {
+        "replaced_references": 5,
+        "replaced_text": 2,
+        "inserted_text": 1
+      },
+      "reference_occurrences_replaced": 5,
+      "provision_ids": [
+        "article-42/paragraph-1",
+        "article-42/paragraph-3",
+        "article-42/paragraph-11",
+        "article-42/paragraph-11-2",
+        "article-42/paragraph-11-3",
+        "article-42/paragraph-9",
+        "article-42/paragraph-11-4",
+        "article-42/paragraph-12"
+      ]
+    },
+    {
+      "item": 35,
+      "article_label": "42.1",
+      "source_pages": [
+        11
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "35) в части 3 статьи 42¹ слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-41-50",
+      "batch_path": "data/tver_referendum_75_zo_application_articles41_50.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-42.1/paragraph-3"
+      ]
+    },
+    {
+      "item": 36,
+      "article_label": "44",
+      "source_pages": [
+        11
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "36) в статье 44 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-41-50",
+      "batch_path": "data/tver_referendum_75_zo_application_articles41_50.json",
+      "mapped_target_count": 3,
+      "insertion_anchor_count": 0,
+      "revision_records": 3,
+      "revision_statuses": {
+        "replaced_references": 3
+      },
+      "reference_occurrences_replaced": 4,
+      "provision_ids": [
+        "article-44/paragraph-2",
+        "article-44/paragraph-8",
+        "article-44/paragraph-8-1/subitem-в"
+      ]
+    },
+    {
+      "item": 37,
+      "article_label": "45",
+      "source_pages": [
+        11
+      ],
+      "actions": [
+        "insertText"
+      ],
+      "verbatim_instruction": "37) часть 1¹ статьи 45 изложить в следующей редакции: «1¹. По решению избирательной комиссии Тверской области в порядке, установленном Центральной избирательной комиссией Российской Федерации, протокол участковой комиссии референдума об итогах голосования может быть составлен в электронном виде. Особенности установления итогов голосования участковой комиссией референдума в таком случае определяются Центральной избирательной комиссией Российской Федерации.»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-41-50",
+      "batch_path": "data/tver_referendum_75_zo_application_articles41_50.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_text": 1
+      },
+      "reference_occurrences_replaced": 0,
+      "provision_ids": [
+        "article-45/paragraph-1-1"
+      ]
+    },
+    {
+      "item": 38,
+      "article_label": "46",
+      "source_pages": [
+        11,
+        12
+      ],
+      "actions": [
+        "replaceText",
+        "replaceReference"
+      ],
+      "verbatim_instruction": "38) в статье 46: а) в части 1 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) часть 3 изложить в следующей редакции: «3. После окончания времени голосования члены участковой комиссии референдума с правом решающего голоса в присутствии наблюдателей, иных лиц, указанных в пункте 3 статьи 30 Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», подсчитывают и, не повреждая квадраты, предназначенные для проставления отметки участника референдума, погашают неиспользованные бюллетени, повреждая такие бюллетени исключающими возможность их дальнейшего использования способами, определенными Центральной избирательной комиссией Российской Федерации, затем оглашают и вносят число погашенных неиспользованных бюллетеней, а также бюллетеней, испорченных участниками референдума при проведении голосования, в строку 7 протокола об итогах голосования и его увеличенной формы, находящейся в помещении для голосования. При использовании технических средств подсчета голосов полученные данные после их оглашения вносятся в строку 7 увеличенной формы протокола об итогах голосования.»; в) в абзаце двенадцатом части 6 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; г) в части 9 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; д) в части 16 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; е) в абзаце первом части 21 слова «Федеральному закону» заменить словами «Федеральному закону от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации», слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; ж) в части 22 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; з) в части 22¹ слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; и) в части 27 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; к) в части 29 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-41-50",
+      "batch_path": "data/tver_referendum_75_zo_application_articles41_50.json",
+      "mapped_target_count": 10,
+      "insertion_anchor_count": 0,
+      "revision_records": 10,
+      "revision_statuses": {
+        "replaced_references": 9,
+        "replaced_text": 1
+      },
+      "reference_occurrences_replaced": 11,
+      "provision_ids": [
+        "article-46/paragraph-1",
+        "article-46/paragraph-3",
+        "article-46/paragraph-6/block-1",
+        "article-46/paragraph-9",
+        "article-46/paragraph-16",
+        "article-46/paragraph-21",
+        "article-46/paragraph-22",
+        "article-46/paragraph-22-1",
+        "article-46/paragraph-27",
+        "article-46/paragraph-29"
+      ]
+    },
+    {
+      "item": 39,
+      "article_label": "47",
+      "source_pages": [
+        12,
+        13
+      ],
+      "actions": [
+        "insertText",
+        "replaceText"
+      ],
+      "verbatim_instruction": "39) в статье 47: а) в абзаце втором части 2 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; б) в части 3: слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; дополнить новым пятым предложением следующего содержания: «Если протокол составлен в электронном виде, его копия изготавливается путем распечатки протокола на бумажном носителе и заверяется в порядке, установленном Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации».»; в) дополнить частью 3¹ следующего содержания: «3¹. По решению комиссии, организующей референдум, в порядке, установленном Центральной избирательной комиссией Российской Федерации, сводная таблица и протокол об итогах голосования могут быть составлены в электронном виде. Особенности установления итогов голосования, определения результатов референдума соответствующей комиссией референдума в таком случае устанавливаются Центральной избирательной комиссией Российской Федерации.»; г) в части 5 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; д) в части 6 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; е) в части 7 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»; ж) в части 9 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-41-50",
+      "batch_path": "data/tver_referendum_75_zo_application_articles41_50.json",
+      "mapped_target_count": 6,
+      "insertion_anchor_count": 1,
+      "revision_records": 7,
+      "revision_statuses": {
+        "replaced_references": 5,
+        "replaced_text": 1,
+        "inserted_text": 1
+      },
+      "reference_occurrences_replaced": 7,
+      "provision_ids": [
+        "article-47/paragraph-2/block-1",
+        "article-47/paragraph-3",
+        "article-47/paragraph-3-1",
+        "article-47/paragraph-5",
+        "article-47/paragraph-6",
+        "article-47/paragraph-7",
+        "article-47/paragraph-9"
+      ]
+    },
+    {
+      "item": 40,
+      "article_label": "50",
+      "source_pages": [
+        13
+      ],
+      "actions": [
+        "removeText"
+      ],
+      "verbatim_instruction": "40) в части 1 статьи 50 слова «иностранным (международным) наблюдателям,» исключить;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-41-50",
+      "batch_path": "data/tver_referendum_75_zo_application_articles41_50.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "removed_text": 1
+      },
+      "reference_occurrences_replaced": 0,
+      "provision_ids": [
+        "article-50/paragraph-1"
+      ]
+    },
+    {
+      "item": 41,
+      "article_label": "51",
+      "source_pages": [
+        13
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "41) в части 6 статьи 51 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-51-55-appendices",
+      "batch_path": "data/tver_referendum_75_zo_application_articles51_55_appendices1_2.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-51/paragraph-6"
+      ]
+    },
+    {
+      "item": 42,
+      "article_label": "53",
+      "source_pages": [
+        14
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "42) в части 1 статьи 53 слова «Федерального закона» заменить словами «Федерального закона от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-51-55-appendices",
+      "batch_path": "data/tver_referendum_75_zo_application_articles51_55_appendices1_2.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-53/paragraph-1"
+      ]
+    },
+    {
+      "item": 43,
+      "article_label": "54",
+      "source_pages": [
+        14
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "verbatim_instruction": "43) в подпункте «д» статьи 54 слова «Федеральным законом» заменить словами «Федеральным законом от 12.06.2002 № 67-ФЗ «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации»;",
+      "transcription_status": "manually_transcribed_from_viewed_page_images",
+      "application_status": "applied_to_derived_revision_layer",
+      "batch_id": "tver-referendum-75-zo-articles-51-55-appendices",
+      "batch_path": "data/tver_referendum_75_zo_application_articles51_55_appendices1_2.json",
+      "mapped_target_count": 1,
+      "insertion_anchor_count": 0,
+      "revision_records": 1,
+      "revision_statuses": {
+        "replaced_references": 1
+      },
+      "reference_occurrences_replaced": 1,
+      "provision_ids": [
+        "article-54/body-1/subitem-д"
+      ]
+    }
+  ],
+  "limitations": [
+    "This register proves traceability and accounting of the amendment operations, not the completeness or authenticity of the underlying consolidated Law No. 26-ZO text.",
+    "The base MHTML snapshot has no embedded origin and is not authenticated by TLS.",
+    "The archived amendment PDF was retrieved over HTTP without TLS server authentication.",
+    "The page-image copy used for manual transcription has not been byte-compared with the archived PDF.",
+    "Repository coverage remains locator_pending until an authenticated and complete consolidated parent-law source is established."
+  ]
+}

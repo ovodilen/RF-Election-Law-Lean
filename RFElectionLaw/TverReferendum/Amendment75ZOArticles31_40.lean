@@ -6,7 +6,7 @@ namespace RFElectionLaw.TverReferendum
 Derived revision ledger for Articles 31–40 under Tver Oblast Law No. 75-ZO
 of 7 December 2026.
 
-Operations 25–30 are linked to exact source provision locators. The Article
+Operations 25–32 are linked to exact source provision locators. Subclause 32(г) is held as a source mismatch because Article 40 part 9 has a different grammatical case than the quoted target. The Article
 37(11) addition is inserted as the new second sentence, leaving the previous
 second sentence in place after it. The repeal of the Article 37(9) annual
 indexation block is separate from changing the first paragraph's spending

@@ -1,0 +1,725 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-21",
+  "base_act": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+  "source_snapshot": {
+    "kind": "user_supplied_mhtml_export",
+    "sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+    "listed_through": "2023-12-25",
+    "limitation": "User-supplied MHTML export; retrieval origin and TLS-authenticated capture are not embedded. Not independently authenticated and not asserted to be a complete consolidated current edition."
+  },
+  "status_policy": {
+    "reflected_in_snapshot": "Every sampled provision-level assertion for the operation is present in MHTML-derived structured text.",
+    "superseded_by_later_amendment": "A later amendment rewrote the same target provision; later wording is tested instead of requiring the earlier version.",
+    "partially_reconciled_source_conflict": "At least one component conflicts with the MHTML-derived text or a required source fragment is absent; the conflicting text is preserved and not guessed."
+  },
+  "counts": {
+    "total_operations": 21,
+    "reflected_in_snapshot": 18,
+    "superseded_by_later_amendment": 1,
+    "partially_reconciled_source_conflict": 2
+  },
+  "amendments": [
+    {
+      "publication_number": "6900202207130015",
+      "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+      "operations": [
+        {
+          "item": 1,
+          "target_article": "3",
+          "source_pages": [
+            1
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "3",
+              "provision_id": "article-3/paragraph-4",
+              "contains": [
+                "от 13.07.2022 г. № 26-ЗО"
+              ],
+              "not_contains": [
+                "(представительных)",
+                "государственной власти"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 2,
+          "target_article": "14¹",
+          "source_pages": [
+            1
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "14¹",
+              "provision_id": "article-14-1/body-1",
+              "contains": [
+                "от 13.07.2022 г. № 26-ЗО"
+              ],
+              "not_contains": [
+                "при наличии угрозы жизни и (или) здоровью участников референдума"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 3,
+          "target_article": "17",
+          "source_pages": [
+            1
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "17",
+              "provision_id": "article-17/paragraph-12.1",
+              "contains": [
+                "Список участников референдума может составляться",
+                "в электронном виде"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "17",
+              "provision_id": "article-17/paragraph-12.1/block-1",
+              "contains": [
+                "бумажном носителе",
+                "подписями председателя, секретаря"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 4,
+          "target_article": "22",
+          "source_pages": [
+            2
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "22",
+              "provision_id": "article-22/paragraph-1",
+              "contains": [
+                "члены вышестоящих комиссий референдума с правом решающего голоса"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "22",
+              "provision_id": "article-22/paragraph-4",
+              "contains": [
+                "не более трех наблюдателей",
+                "прием протоколов об итогах голосования"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "22",
+              "provision_id": "article-22/paragraph-7-1",
+              "contains": [
+                "территориальн"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "22",
+              "provision_id": "article-22/paragraph-8",
+              "contains": [
+                "территориальн"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "22",
+              "provision_id": "article-22/paragraph-9/subitem-а",
+              "contains": [
+                "составленными в электронном виде"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 5,
+          "target_article": "29",
+          "source_pages": [
+            2
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "29",
+              "provision_id": "article-29/paragraph-3",
+              "contains": [
+                "платные услуги по размещению агитационных материалов в сетевых изданиях"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 6,
+          "target_article": "35",
+          "source_pages": [
+            2
+          ],
+          "status": "superseded_by_later_amendment",
+          "evidence": [
+            {
+              "article": "35",
+              "provision_id": "article-35/paragraph-7",
+              "contains": [
+                "осуществляются комиссиями в соответствии",
+                "Гражданским кодексом Российской Федерации",
+                "25.12.2023 г. № 83-ЗО"
+              ],
+              "not_contains": [
+                "осуществляются избирательной комиссией Тверской области или по ее решению"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ],
+          "superseded_by": {
+            "publication_number": "6900202312260001",
+            "item": 5
+          }
+        },
+        {
+          "item": 7,
+          "target_article": "42",
+          "source_pages": [
+            2,
+            3
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "42",
+              "provision_id": "article-42/paragraph-6",
+              "contains": [
+                "ГАС «Выборы»",
+                "электронной графической подписи"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "42",
+              "provision_id": "article-42/paragraph-11-3",
+              "contains": [
+                "дистанционное электронное голосование"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "42",
+              "provision_id": "article-42/paragraph-12",
+              "contains": [
+                "Решение об отстранении члена участковой комиссии референдума",
+                "принимается судом по месту нахождения участковой комиссии референдума"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 8,
+          "target_article": "44",
+          "source_pages": [
+            3,
+            4
+          ],
+          "status": "partially_reconciled_source_conflict",
+          "evidence": [
+            {
+              "article": "44",
+              "provision_id": "article-44/paragraph-6",
+              "contains": [],
+              "not_contains": [
+                "членам участковой комиссии референдума с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "44",
+              "provision_id": "article-44/paragraph-14",
+              "contains": [
+                "не менее чем двум наблюдателям"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "44",
+              "provision_id": "article-44/paragraph-17",
+              "contains": [
+                "сведения о, проводивших голосование вне помещения для голосования",
+                "членах участковой комиссии референдума с правом совещательного голоса"
+              ],
+              "not_contains": [
+                "членам участковой комиссии референдума с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 9,
+          "target_article": "46",
+          "source_pages": [
+            4
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "46",
+              "provision_id": "article-46/paragraph-6",
+              "contains": [],
+              "not_contains": [
+                "членов участковой комиссии референдума с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "46",
+              "provision_id": "article-46/paragraph-6-1",
+              "contains": [
+                "автоматически по такому списку"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "46",
+              "provision_id": "article-46/paragraph-9",
+              "contains": [],
+              "not_contains": [
+                "членов участковой комиссии референдума с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "46",
+              "provision_id": "article-46/paragraph-10",
+              "contains": [
+                "с правом решающего голоса"
+              ],
+              "not_contains": [
+                "как с правом решающего, так и с правом совещательного"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "46",
+              "provision_id": "article-46/paragraph-20",
+              "contains": [],
+              "not_contains": [
+                "членов участковой комиссии референдума с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "46",
+              "provision_id": "article-46/paragraph-21",
+              "contains": [],
+              "not_contains": [
+                "членов участковой комиссии референдума с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "46",
+              "provision_id": "article-46/paragraph-22",
+              "contains": [
+                "с правом решающего голоса, наблюдатели"
+              ],
+              "not_contains": [
+                "с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "46",
+              "provision_id": "article-46/paragraph-29",
+              "contains": [],
+              "not_contains": [
+                "членов участковой комиссии референдума с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 10,
+          "target_article": "47",
+          "source_pages": [
+            4
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "47",
+              "provision_id": "article-47/paragraph-6",
+              "contains": [],
+              "not_contains": [
+                "с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "47",
+              "provision_id": "article-47/paragraph-8",
+              "contains": [],
+              "not_contains": [
+                "с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "47",
+              "provision_id": "article-47/paragraph-9",
+              "contains": [],
+              "not_contains": [
+                "с правом совещательного голоса"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 11,
+          "target_article": "48",
+          "source_pages": [
+            4
+          ],
+          "status": "partially_reconciled_source_conflict",
+          "evidence": [
+            {
+              "article": "48",
+              "provision_id": "article-48/paragraph-5",
+              "contains": [
+                "со дня опубликования официальных результатов референдума",
+                "не менее пяти лет"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "publication_number": "6900202312260001",
+      "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+      "operations": [
+        {
+          "item": 1,
+          "target_article": "8",
+          "source_pages": [
+            1
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "8",
+              "provision_id": "article-8/paragraph-1",
+              "contains": [
+                "пункты 8 и 11 статьи 10¹"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": [
+                "пункты 8 и 11 статьи 10¹"
+              ]
+            },
+            {
+              "article": "7",
+              "provision_id": "article-7/paragraph-1",
+              "contains": [],
+              "not_contains": [
+                "пункты 8 и 11 статьи 10¹"
+              ],
+              "source_contains": [
+                "пункты 8 и 11 статьи 101 Федерального закона"
+              ],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 2,
+          "target_article": "14¹",
+          "source_pages": [
+            1
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "14¹",
+              "provision_id": "article-14-1/body-2",
+              "contains": [
+                "При введении военного положения"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 3,
+          "target_article": "17",
+          "source_pages": [
+            1
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "17",
+              "provision_id": "article-17/paragraph-12.1/block-1",
+              "contains": [
+                "электронными подписями председателя",
+                "секретаря участковой комиссии референдума"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 4,
+          "target_article": "22",
+          "source_pages": [
+            1,
+            2
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "22",
+              "provision_id": "article-22/paragraph-1",
+              "contains": [],
+              "not_contains": [
+                "или возмездного гражданско-правового"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "22",
+              "provision_id": "article-22/paragraph-1-1",
+              "contains": [],
+              "not_contains": [
+                "или возмездного гражданско-правового"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "22",
+              "provision_id": "article-22/paragraph-14",
+              "contains": [
+                "конфиденциальность персональных данных"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            },
+            {
+              "article": "22",
+              "provision_id": "article-22/paragraph-15",
+              "contains": [
+                "воинских частях",
+                "аккредитованными",
+                "командиром соответствующей воинской части"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 5,
+          "target_article": "35",
+          "source_pages": [
+            2
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "35",
+              "provision_id": "article-35/paragraph-7",
+              "contains": [
+                "осуществляются комиссиями в соответствии",
+                "Гражданским кодексом Российской Федерации",
+                "25.12.2023 г. № 83-ЗО"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 6,
+          "target_article": "37",
+          "source_pages": [
+            2
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "37",
+              "provision_id": "article-37/paragraph-4/subitem-о",
+              "contains": [
+                "иностранными агентами",
+                "25.12.2023 г. № 83-ЗО"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 7,
+          "target_article": "40",
+          "source_pages": [
+            2
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "40",
+              "provision_id": "article-40/paragraph-2",
+              "contains": [
+                "должны быть определены места для наблюдателей",
+                "представителей средств массовой информации"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 8,
+          "target_article": "41",
+          "source_pages": [
+            2
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "41",
+              "provision_id": "article-41/paragraph-10",
+              "contains": [
+                "за исключением случая проведения дистанционного электронного голосования"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 9,
+          "target_article": "44",
+          "source_pages": [
+            2
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "44",
+              "provision_id": "article-44/paragraph-2",
+              "contains": [
+                "реестр может быть составлен в электронном виде"
+              ],
+              "not_contains": [],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        },
+        {
+          "item": 10,
+          "target_article": "46",
+          "source_pages": [
+            3
+          ],
+          "status": "reflected_in_snapshot",
+          "evidence": [
+            {
+              "article": "46",
+              "provision_id": "article-46/paragraph-5/subitem-а",
+              "contains": [
+                "без учета числа выбывших участников референдума"
+              ],
+              "not_contains": [
+                "выбывших по каким-либо причинам"
+              ],
+              "source_contains": [],
+              "source_not_contains": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "legal_scope": {
+    "article_35_7_2022_superseded_by_83_zo_item_5": true,
+    "article_44_17_2022_item_8c_conflict": "MHTML retains the declined form «членах ... с правом совещательного голоса» with malformed context, while the scan instruction removes «членам ...».",
+    "article_48_5_2022_item_11_partial": "The duplicated first date phrase is normalized with source_text preserved; the second replacement phrase is absent in MHTML and remains unresolved.",
+    "current_consolidated_edition_proven": false,
+    "coverage_stage": "locator_pending"
+  }
+}

@@ -314,6 +314,30 @@
       "confirmed_duplicate_date_phrase_removed": true,
       "unresolved_second_replacement_source_phrase_found": false,
       "note": "The first one-year retention replacement is reconciled in the structured Article 48(5) text with the original MHTML block preserved. The second replacement wording is not found in the parsed MHTML and is not reconstructed."
+    },
+    "prior_amendment_application_audit": {
+      "path": "data/tver_referendum_pre_75_zo_amendment_application_audit.json",
+      "lean_module": "RFElectionLaw/TverReferendum/PriorAmendmentApplicationAudit.lean",
+      "status_counts": {
+        "total_operations": 21,
+        "reflected_in_snapshot": 18,
+        "superseded_by_later_amendment": 1,
+        "partially_reconciled_source_conflict": 2
+      },
+      "current_consolidated_edition_proven": false
+    },
+    "law_26_zo_article_44_item_8c_mhtml_conflict": {
+      "amendment_citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+      "official_publication_number": "6900202207130015",
+      "source_pdf_page": 4,
+      "article_1_item": 8,
+      "subitem": "в",
+      "target_article": "44",
+      "target_part": "17",
+      "exact_instruction": "в части 17 статьи 44 слова «членам участковой комиссии референдума с правом совещательного голоса» исключить;",
+      "mhtml_residual_form": "членах участковой комиссии референдума с правом совещательного голоса",
+      "mhtml_damaged_context": "сведения о, проводивших голосование вне помещения для голосования",
+      "resolution": "The case form and surrounding text do not match the scanned deletion instruction. Preserve the source text and mark the operation as a source conflict; do not mechanically delete or rewrite without an authenticated consolidated source."
     }
   },
   "coverage_policy": {
@@ -328,6 +352,7 @@
     "Verify byte identity between the manually reviewed 14-page Law No. 75-ZO publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",
     "Obtain or authenticate a primary full-text copy of Law No. 75-ZO and verify all 43 numbered operations against it; the current impact map remains secondary-transcription navigation evidence.",
     "Apply 2026 amendment operations only after each operation has been verified against the authenticated primary copy and its effective-date rule.",
-    "Locate or obtain a primary source that contains the second Article 48(5) one-year retention replacement from Law No. 26-ZO item 11: the MHTML source does not contain the phrase “хранится не менее одного года” or its prescribed replacement."
+    "Locate or obtain a primary source that contains the second Article 48(5) one-year retention replacement from Law No. 26-ZO item 11: the MHTML source does not contain the phrase “хранится не менее одного года” or its prescribed replacement.",
+    "Resolve the Law No. 26-ZO Article 1 item 8(c) / Article 44(17) conflict: scan says to remove «членам участковой комиссии референдума с правом совещательного голоса», while the MHTML snapshot contains «членах ...» and a malformed surrounding fragment."
   ]
 }

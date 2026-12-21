@@ -5,6 +5,15 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+AUDIT_PATH = ROOT / "data/tver_referendum_pre_75_zo_amendment_application_audit.json"
+APPLICATION_LEAN_PATH = ROOT / "RFElectionLaw/TverReferendum/PriorAmendmentApplicationAudit.lean"
+ARTICLE_METADATA_PATHS = [
+    ROOT / "data/tver_referendum_articles1_10_metadata.json",
+    ROOT / "data/tver_referendum_articles11_20_metadata.json",
+    ROOT / "data/tver_referendum_articles21_30_metadata.json",
+    ROOT / "data/tver_referendum_articles31_40_metadata.json",
+    ROOT / "data/tver_referendum_articles41_50_metadata.json",
+]
 OPERATIONS_PATH = ROOT / "data/tver_referendum_pre_75_zo_amendment_operations.json"
 SOURCES_PATH = ROOT / "data/tver_referendum_pre_75_zo_amendment_sources.json"
 CHAIN_PATH = ROOT / "data/tver_referendum_26_zo_source_chain.json"
@@ -24,6 +33,15 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         cls.chain = json.loads(CHAIN_PATH.read_text(encoding="utf-8"))
         cls.lean = OPERATIONS_LEAN_PATH.read_text(encoding="utf-8")
         cls.evidence_lean = EVIDENCE_LEAN_PATH.read_text(encoding="utf-8")
+        cls.application_audit = json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
+        cls.application_lean = APPLICATION_LEAN_PATH.read_text(encoding="utf-8")
+        cls.article_provisions = {}
+        for path in ARTICLE_METADATA_PATHS:
+            package = json.loads(path.read_text(encoding="utf-8"))
+            for article in package["articles"]:
+                cls.article_provisions[article["article_label"]] = {
+                    provision["provision_id"]: provision for provision in article["provisions"]
+                }
 
     def test_all_21_numbered_instructions_are_present_and_ordered(self):
         rows = self.operations["amendments"]
@@ -91,6 +109,62 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         self.assertEqual(reconciliation["mhtml_observed_article"], "7")
         self.assertEqual(reconciliation["legal_target_article"], "8")
         self.assertEqual(reconciliation["source_pdf_page"], 1)
+
+
+    def test_application_audit_has_all_21_operations_and_lean_statuses(self):
+        source = {a["official_publication_number"]: a["operations"] for a in self.operations["amendments"]}
+        self.assertEqual(self.application_audit["counts"], {
+            "total_operations": 21, "reflected_in_snapshot": 18,
+            "superseded_by_later_amendment": 1, "partially_reconciled_source_conflict": 2,
+        })
+        lean_status = {
+            "reflected_in_snapshot": "reflectedInSnapshot",
+            "superseded_by_later_amendment": "supersededByLaterAmendment",
+            "partially_reconciled_source_conflict": "partiallyReconciledSourceConflict",
+        }
+        total = 0
+        for amendment in self.application_audit["amendments"]:
+            source_rows = source[amendment["publication_number"]]
+            self.assertEqual(len(source_rows), len(amendment["operations"]))
+            for audited, original in zip(amendment["operations"], source_rows, strict=True):
+                self.assertEqual((audited["item"], audited["target_article"], audited["source_pages"]),
+                                 (original["item"], original["target_article"], original["source_pages"]))
+                row = f'{{ publicationNumber := "{amendment["publication_number"]}", item := {audited["item"]}, targetArticle := "{audited["target_article"]}", sourcePages := [{", ".join(map(str, audited["source_pages"]))}], status := .{lean_status[audited["status"]]} }}'
+                self.assertIn(row, self.application_lean)
+                total += 1
+        self.assertEqual(total, 21)
+
+    def test_application_evidence_matches_article_package_text(self):
+        for amendment in self.application_audit["amendments"]:
+            for operation in amendment["operations"]:
+                for evidence in operation["evidence"]:
+                    article = evidence["article"]
+                    provision_id = evidence["provision_id"]
+                    self.assertIn(article, self.article_provisions)
+                    self.assertIn(provision_id, self.article_provisions[article])
+                    provision = self.article_provisions[article][provision_id]
+                    for phrase in evidence.get("contains", []):
+                        self.assertIn(phrase, provision["text"], f'{amendment["publication_number"]} item {operation["item"]}')
+                    for phrase in evidence.get("not_contains", []):
+                        self.assertNotIn(phrase, provision["text"], f'{amendment["publication_number"]} item {operation["item"]}')
+                    for phrase in evidence.get("source_contains", []):
+                        self.assertIn(phrase, provision.get("source_text", ""))
+                    for phrase in evidence.get("source_not_contains", []):
+                        self.assertNotIn(phrase, provision.get("source_text", ""))
+
+    def test_article44_part17_source_conflict_is_preserved(self):
+        text = self.article_provisions["44"]["article-44/paragraph-17"]["text"]
+        self.assertIn("сведения о, проводивших голосование вне помещения для голосования", text)
+        self.assertIn("членах участковой комиссии референдума с правом совещательного голоса", text)
+        self.assertNotIn("членам участковой комиссии референдума с правом совещательного голоса", text)
+
+    def test_article48_partial_reconciliation_is_preserved(self):
+        provision = self.article_provisions["48"]["article-48/paragraph-5"]
+        phrase = "со дня опубликования официальных результатов референдума"
+        self.assertEqual(provision["text"].count(phrase), 1)
+        self.assertEqual(provision["source_text"].count(phrase), 2)
+        self.assertFalse(self.chain["scope_history"]["law_26_zo_article_48_item_11_mhtml_reconciliation"]["unresolved_second_replacement_source_phrase_found"])
+
 
 
 if __name__ == "__main__":

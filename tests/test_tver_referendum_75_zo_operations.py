@@ -173,25 +173,25 @@ class TverReferendum75ZOOperationTests(unittest.TestCase):
         self.assertEqual(status["coverage_stage"], "locator_pending")
         self.assertEqual(self.chain["coverage_policy"]["current_stage"], "locator_pending")
 
-    def test_verbatim_transcription_is_complete_for_first_three_batches(self):
+    def test_verbatim_transcription_is_complete_for_first_four_batches(self):
         policy = self.ledger["evidence_policy"]["verbatim_instruction_transcription"]
         self.assertEqual(policy["status"], "partial")
-        self.assertEqual(policy["completed_items"], list(range(1, 31)))
-        self.assertEqual(policy["pending_items"], list(range(31, 44)))
-        self.assertEqual(policy["reviewed_source_pages"], list(range(1, 9)))
+        self.assertEqual(policy["completed_items"], list(range(1, 41)))
+        self.assertEqual(policy["pending_items"], [41, 42, 43])
+        self.assertEqual(policy["reviewed_source_pages"], list(range(1, 14)))
         self.assertEqual(policy["byte_identity_to_archived_repository_pdf"], "not_verified")
-        self.assertEqual(policy["latest_batch"]["completed_items"], list(range(21, 31)))
-        self.assertEqual(policy["latest_batch"]["reviewed_source_pages"], [6, 7, 8])
+        self.assertEqual(policy["latest_batch"]["completed_items"], list(range(31, 41)))
+        self.assertEqual(policy["latest_batch"]["reviewed_source_pages"], [8, 9, 10, 11, 12, 13])
         operations = self.ledger["operations"]
-        self.assertEqual([row["item"] for row in operations if row["verbatim_instruction"]], list(range(1, 31)))
-        self.assertTrue(all(row["verbatim_transcription_status"] == "manually_transcribed_from_viewed_page_images" for row in operations[:30]))
-        self.assertTrue(all(row["verbatim_transcription_status"] == "summary_only" for row in operations[30:]))
-        for row in operations[:30]:
+        self.assertEqual([row["item"] for row in operations if row["verbatim_instruction"]], list(range(1, 41)))
+        self.assertTrue(all(row["verbatim_transcription_status"] == "manually_transcribed_from_viewed_page_images" for row in operations[:40]))
+        self.assertTrue(all(row["verbatim_transcription_status"] == "summary_only" for row in operations[40:]))
+        for row in operations[:40]:
             self.assertTrue(row["verbatim_instruction"].startswith(f'{row["item"]})'))
             self.assertIn(json.dumps(row["verbatim_instruction"], ensure_ascii=False), self.lean)
         self.assertIn("amendment75ZOVerbatimInstructionCount_exact", self.lean)
         self.assertIn("amendment75ZOVerbatimInstructionItems_exact", self.lean)
-        self.assertIn("amendment75ZOVerbatimInstructionEntries.length = 30", self.lean)
+        self.assertIn("amendment75ZOVerbatimInstructionEntries.length = 40", self.lean)
 
     def test_lean_page_and_item_theorems_are_present(self):
         self.assertIn("theorem amendment75ZOAllSourcePagesValid_true", self.lean)

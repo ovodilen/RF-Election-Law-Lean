@@ -65,6 +65,49 @@ class TverReferendum26ZOConsolidationSearchAuditTests(unittest.TestCase):
         self.assertFalse(self.audit["conclusion"]["current_consolidated_text_proven"])
         self.assertEqual(self.audit["conclusion"]["coverage_stage"], "locator_pending")
 
+    def test_archive_access_routes_are_not_misrepresented_as_retrieved_primary_issues(self):
+        routes = self.audit["archive_access_routes"]
+        self.assertFalse(routes["actual_primary_issue_documents_retrieved"])
+        self.assertFalse(routes["conclusion"]["source_mismatches_resolved"])
+        self.assertFalse(routes["conclusion"]["current_consolidated_parent_act_proven"])
+        self.assertEqual(routes["conclusion"]["coverage_stage"], "locator_pending")
+        parent = next(row for row in routes["routes"]
+                      if row["route_id"] == "original-parent-law-publication-2007")
+        amendment = next(row for row in routes["routes"]
+                         if row["route_id"] == "law-40-zo-original-publication-2015")
+        self.assertEqual(parent["target_document"], "Тверские ведомости, № 17, 13–19.04.2007")
+        self.assertFalse(parent["target_issue_separately_confirmed"])
+        self.assertFalse(parent["actual_document_retrieved"])
+        self.assertEqual(amendment["target_document"], "Тверские ведомости, официальная часть к № 23, 05.06.2015")
+        self.assertTrue(amendment["target_issue_separately_confirmed"])
+        self.assertFalse(amendment["actual_document_retrieved"])
+
+    def test_rsl_and_integrum_source_records_preserve_access_limitations(self):
+        rsl = next(row for row in self.audit["sources"]
+                   if row["source_id"] == "rsl-tver-vedomosti-serial-catalogue")
+        self.assertEqual(rsl["observations"]["rsl_record_id"], "01004553643")
+        self.assertEqual(rsl["observations"]["holdings_code"], "OG О 4-г/75")
+        self.assertTrue(rsl["observations"]["fragment_copy_order_link_present"])
+        self.assertFalse(rsl["observations"]["year_2007_main_issue_17_separately_identified_in_visible_composition"])
+        self.assertTrue(rsl["observations"]["year_2015_official_part_issue_23_inside_catalogued_range"])
+        self.assertFalse(rsl["observations"]["actual_issue_2007_17_retrieved"])
+        integrum = next(row for row in self.audit["sources"]
+                        if row["source_id"] == "integrum-tver-vedomosti-archive-index")
+        self.assertEqual(integrum["observations"]["regional_media_archive_window"],
+                         ["1997-05-09", "2008-12-11"])
+        self.assertEqual(integrum["observations"]["regional_press_archive_window"],
+                         ["2004-11-05", "2024-02-21"])
+        self.assertFalse(integrum["observations"]["exact_issue_documents_retrieved"])
+        self.assertFalse(integrum["observations"]["specific_document_availability_pricing_and_delivery_confirmed"])
+
+    def test_law40_publication_route_is_secondary_metadata_only(self):
+        source = next(row for row in self.audit["sources"]
+                      if row["source_id"] == "garant-law40-zo-publication-metadata")
+        self.assertFalse(source["is_official_publisher"])
+        self.assertEqual(source["observations"]["newspaper_issue"], "№ 23")
+        self.assertEqual(source["observations"]["newspaper_publication_date"], "2015-06-05")
+        self.assertFalse(source["observations"]["law_text_or_scan_retrieved"])
+
     def test_zsto_committee_note_is_explanatory_not_normative(self):
         source = next(row for row in self.audit["sources"]
                       if row["source_id"] == "zsto-committee-explanatory-note-2026")

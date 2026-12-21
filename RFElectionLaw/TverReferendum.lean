@@ -12,3 +12,4 @@ import RFElectionLaw.TverReferendum.PriorAmendmentApplicationAudit
 import RFElectionLaw.TverReferendum.Amendment75ZOApplicationAudit
 import RFElectionLaw.TverReferendum.Amendment75ZOArticles1_10
 import RFElectionLaw.TverReferendum.Amendment75ZOArticles11_20
+import RFElectionLaw.TverReferendum.Amendment75ZOArticles21_30

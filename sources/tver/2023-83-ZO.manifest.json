@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-referendum-amendment-83-zo-2023",
+  "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+  "title": "О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+  "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
+  "retrieval_transport": "http",
+  "retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
+  "transport_security": "unencrypted_http",
+  "server_authentication": "not_authenticated_by_tls",
+  "original_filename": "6900202312260001.pdf",
+  "archive_path": "sources/tver/2023-83-ZO.pdf",
+  "manifest_path": "sources/tver/2023-83-ZO.manifest.json",
+  "byte_length": 273679,
+  "sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+  "adopted_on": "2023-12-21",
+  "signed_on": "2023-12-25",
+  "published_on": "2023-12-26",
+  "official_publication_number": "6900202312260001",
+  "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202312260001",
+  "effective_from": "2023-12-26",
+  "parent_act_id": "tver-referendum-law-26-zo-2007",
+  "page_count": 3,
+  "user_supplied_copy": {
+    "filename": "6900202312260001.pdf",
+    "byte_length": 273679,
+    "sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+    "byte_identical": true
+  },
+  "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
+  "coverage_effect": "none; an amendment publication does not constitute a consolidated parent-act text",
+  "archived_at_utc": "2026-12-21T17:01:43+00:00"
+}

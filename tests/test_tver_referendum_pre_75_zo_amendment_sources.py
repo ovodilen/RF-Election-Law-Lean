@@ -69,24 +69,30 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
             source = row["source"]
             self.assertEqual(len(source["sha256"]), 64)
             self.assertEqual(source["source_kind"], "user_supplied_scanned_publication_copy")
-            self.assertFalse(source["pdf_binary_committed_to_repository"])
+            archived = self.sources["evidence_policy"]["source_pdf_binaries_archived_in_repository"]
+            self.assertEqual(source["pdf_binary_committed_to_repository"], archived)
             self.assertEqual(len(source["manually_reviewed_pages"]), source["page_count"])
 
     def test_source_inventory_distinguishes_transcription_from_pdf_archival(self):
         policy = self.sources["evidence_policy"]
         self.assertTrue(policy["amendment_operations_extracted"])
         self.assertTrue(policy["verbatim_amendment_text_transcribed"])
-        self.assertFalse(policy["source_pdf_binaries_archived_in_repository"])
+        archived = policy["source_pdf_binaries_archived_in_repository"]
         self.assertEqual(policy["coverage_stage"], "locator_pending")
         for row in self.sources["amendments"]:
             status = row["exact_text_status"]
             self.assertTrue(status["verbatim_amendment_text_transcribed"])
             self.assertTrue(status["article_level_operations_extracted"])
-            self.assertFalse(status["source_pdf_binary_archived_in_repository"])
+            self.assertEqual(status["source_pdf_binary_archived_in_repository"], archived)
 
-    def test_lean_evidence_registry_records_transcription(self):
+    def test_lean_evidence_registry_records_transcription_and_archive_state(self):
         self.assertIn("priorAmendmentOperationTextTranscribed_true", self.evidence_lean)
-        self.assertIn("priorAmendmentSourcePdfsUnarchived_true", self.evidence_lean)
+        archived = self.sources["evidence_policy"]["source_pdf_binaries_archived_in_repository"]
+        if archived:
+            self.assertIn("priorAmendmentSourcePdfsArchived_true", self.evidence_lean)
+            self.assertNotIn("priorAmendmentSourcePdfsUnarchived_true", self.evidence_lean)
+        else:
+            self.assertIn("priorAmendmentSourcePdfsUnarchived_true", self.evidence_lean)
         self.assertEqual(self.evidence_lean.count("verbatimOperationTextTranscribed := true"), 2)
 
     def test_2026_amendment_article_impact_notes_are_not_false_negatives(self):
@@ -104,7 +110,12 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         self.assertEqual(self.chain["coverage_policy"]["current_stage"], "locator_pending")
         self.assertNotEqual(self.chain["act"]["current_consolidated_text_capture_status"], "archived")
         self.assertEqual(self.chain["scope_history"]["prior_amendment_operation_count"], 21)
-        self.assertIn("Archive the original user-supplied PDF binaries", self.chain["open_evidence_gaps"][0])
+        archive_gap = any(
+            gap.startswith("Archive the original user-supplied PDF binaries")
+            for gap in self.chain["open_evidence_gaps"]
+        )
+        archived = self.sources["evidence_policy"]["source_pdf_binaries_archived_in_repository"]
+        self.assertEqual(archive_gap, not archived)
         self.assertEqual(self.chain["scope_history"]["act_snapshot_contains_amendment_notes_through"], "2023-12-25")
         self.assertEqual(len(self.chain["scope_history"]["prior_amendment_layers_identified_in_75_zo_preamble"]), 2)
         reconciliation = self.chain["scope_history"]["law_83_zo_item_1_mhtml_placement_reconciliation"]
@@ -168,6 +179,41 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         self.assertFalse(self.chain["scope_history"]["law_26_zo_article_48_item_11_mhtml_reconciliation"]["unresolved_second_replacement_source_phrase_found"])
 
 
+    def test_archived_amendment_pdfs_match_the_recorded_scans_and_manifests(self):
+        if not self.sources["evidence_policy"]["source_pdf_binaries_archived_in_repository"]:
+            self.skipTest("PDF archive is created by the source-archive workflow")
+        import hashlib
+        expected = {
+            "6900202207130015": ("sources/tver/2022-26-ZO.pdf", "sources/tver/2022-26-ZO.manifest.json"),
+            "6900202312260001": ("sources/tver/2023-83-ZO.pdf", "sources/tver/2023-83-ZO.manifest.json"),
+        }
+        for amendment in self.sources["amendments"]:
+            publication = amendment["official_publication_number"]
+            pdf_path, manifest_path = expected[publication]
+            status = amendment["exact_text_status"]
+            source = amendment["verbatim_source"]
+            archived_pdf = ROOT / pdf_path
+            self.assertEqual(status["source_pdf_archive_path"], pdf_path)
+            self.assertEqual(status["source_pdf_manifest_path"], manifest_path)
+            self.assertEqual(source["archive_path"], pdf_path)
+            self.assertTrue(archived_pdf.is_file())
+            raw = archived_pdf.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            self.assertEqual(len(raw), status["source_pdf_byte_length"])
+            self.assertEqual(digest, status["source_pdf_sha256"])
+            manifest = json.loads((ROOT / manifest_path).read_text(encoding="utf-8"))
+            self.assertEqual(manifest["archive_path"], pdf_path)
+            self.assertEqual(manifest["official_publication_number"], publication)
+            self.assertEqual(manifest["byte_length"], len(raw))
+            self.assertEqual(manifest["sha256"], digest)
+            self.assertEqual(manifest["retrieval_transport"], "http")
+            self.assertEqual(manifest["transport_security"], "unencrypted_http")
+            self.assertEqual(manifest["server_authentication"], "not_authenticated_by_tls")
+            self.assertTrue(manifest["user_supplied_copy"]["byte_identical"])
+            self.assertIn("does not authenticate the server by TLS", manifest["provenance_note"])
+        chain_sources = self.chain["source_artifacts"]["prior_amendment_user_supplied_pdfs"]
+        self.assertTrue(chain_sources["law_26_zo_2022"]["pdf_binary_committed_to_repository"])
+        self.assertTrue(chain_sources["law_83_zo_2023"]["pdf_binary_committed_to_repository"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -402,7 +402,17 @@
       "mhtml_source_block_index": 714,
       "confirmed_duplicate_date_phrase_removed": true,
       "unresolved_second_replacement_source_phrase_found": false,
-      "note": "The first one-year retention replacement is reconciled in the structured Article 48(5) text with the original MHTML block preserved. The second replacement wording is not found in the parsed MHTML and is not reconstructed."
+      "note": "The first one-year retention replacement is reconciled in the structured Article 48(5) text with the original MHTML block preserved. The duplicate occurrence of the first replacement phrase in the raw MHTML block was removed from the structured text. The third replacement («пять лет» → «не менее пяти лет») is present in the structured text. The second replacement target «хранится не менее одного года» and its replacement wording are absent from both the raw MHTML block and the structured text; it is not reconstructed.",
+      "second_replacement": {
+        "source_pdf_page": 4,
+        "old_text": "хранится не менее одного года",
+        "new_text": "хранится не менее одного года со дня опубликования итогов голосования и результатов референдума",
+        "old_text_found_in_mhtml_source_text": false,
+        "new_text_found_in_mhtml_source_text": false,
+        "old_text_found_in_structured_text": false,
+        "new_text_found_in_structured_text": false,
+        "disposition": "unresolved_not_reconstructed"
+      }
     },
     "prior_amendment_application_audit": {
       "path": "data/tver_referendum_pre_75_zo_amendment_application_audit.json",
@@ -423,10 +433,13 @@
       "subitem": "в",
       "target_article": "44",
       "target_part": "17",
-      "exact_instruction": "в части 17 статьи 44 слова «членам участковой комиссии референдума с правом совещательного голоса» исключить;",
+      "exact_instruction": "в части 17 статьи 44 слова «членах участковой комиссии референдума с правом совещательного голоса» исключить;",
       "mhtml_residual_form": "членах участковой комиссии референдума с правом совещательного голоса",
       "mhtml_damaged_context": "сведения о, проводивших голосование вне помещения для голосования",
-      "resolution": "The case form and surrounding text do not match the scanned deletion instruction. Preserve the source text and mark the operation as a source conflict; do not mechanically delete or rewrite without an authenticated consolidated source."
+      "resolution": "The page 4 scan says to delete the exact phrase «членах участковой комиссии референдума с правом совещательного голоса», and the MHTML still contains that same phrase. The conflict is not a case-form mismatch: the deletion is absent from the snapshot. The surrounding fragment «сведения о, проводивших голосование вне помещения для голосования» is damaged. Preserve the source text and do not reconstruct a consolidated sentence without an authenticated base text.",
+      "instruction_target_phrase": "членах участковой комиссии референдума с правом совещательного голоса",
+      "mhtml_contains_instruction_target": true,
+      "conflict_kind": "deletion_instruction_not_reflected_in_mhtml_snapshot"
     }
   },
   "coverage_policy": {

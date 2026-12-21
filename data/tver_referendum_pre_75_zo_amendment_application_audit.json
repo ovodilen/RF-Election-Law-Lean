@@ -470,12 +470,12 @@
               "article": "8",
               "provision_id": "article-8/paragraph-1",
               "contains": [
-                "пунктов 8 и 11 статьи 10¹"
+                "пунктами 8 и 11 статьи 10¹"
               ],
               "not_contains": [],
               "source_contains": [],
               "source_not_contains": [
-                "пунктов 8 и 11 статьи 10¹"
+                "пунктами 8 и 11 статьи 10¹"
               ]
             },
             {
@@ -483,7 +483,7 @@
               "provision_id": "article-7/paragraph-1",
               "contains": [],
               "not_contains": [
-                "пункты 8 и 11 статьи 10¹"
+                "пунктами 8 и 11 статьи 10¹"
               ],
               "source_contains": [
                 "пунктами 8 и 11 статьи 101 Федерального закона"

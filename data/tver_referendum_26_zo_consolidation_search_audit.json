@@ -62,7 +62,7 @@
       "source_id": "tverlib-consultant-2017-copy",
       "source_kind": "regional_library_hosted_consultant_plus_pdf",
       "url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/1/04_1.pdf",
-      "observed_on": "2026-12-21",
+      "observed_on": "2026-12-22",
       "observations": {
         "document_provider_label": "Документ предоставлен КонсультантПлюс",
         "parent_act_identified": true,
@@ -75,7 +75,29 @@
           "2017-07-18"
         ]
       },
-      "assessment": "This is a retrievable full-text copy, but its own revision header ends in 2017. It is not a current consolidated edition."
+      "assessment": "This is a retrievable full-text copy, but its own revision header ends in 2017. Page-level comparison corroborates the missing dash in the MHTML-derived Article 1 definition and confirms the instrumental form in Article 40(9); the copy remains secondary and is not a current consolidated edition.",
+      "page_specific_corroboration": [
+        {
+          "provision_id": "article-1/body-1",
+          "pdf_page_index_zero_based": 0,
+          "excerpt": "Федеральным законом \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\" (далее - Федеральный закон)",
+          "observation": "The page-1 copy includes the hyphen in «(далее - Федеральный закон)». The federal-law title is enclosed in ASCII quotation marks in this copy, while Law No. 75-ZO item 1 quotes the title with Russian angle quotation marks.",
+          "comparison_with_mhtml": "The MHTML-derived text has the same words and ASCII quotation marks but omits the hyphen after «далее».",
+          "comparison_with_law_75_zo_item_1": "The amendment's quoted old phrase includes the hyphen and uses Russian angle quotation marks.",
+          "assessment": "Partial secondary corroboration that the missing hyphen may be an MHTML export/transcription defect; not an authenticated current base text and not an exact punctuation match.",
+          "source_mismatch_status": "retained"
+        },
+        {
+          "provision_id": "article-40/paragraph-9",
+          "pdf_page_index_zero_based": 54,
+          "excerpt": "Федеральным законом, иными федеральными законами",
+          "observation": "The Article 40(9) text on the viewed page uses the instrumental case «Федеральным законом» immediately before «иными федеральными законами».",
+          "comparison_with_mhtml": "The MHTML-derived Article 40(9) uses the same instrumental form.",
+          "comparison_with_law_75_zo_item_32g": "Subclause 32(г) quotes the genitive form «Федерального закона» as the replacement target.",
+          "assessment": "Secondary corroboration that the grammatical mismatch is already present in the amendment instruction or its transcription, rather than a mismatch introduced by the MHTML base text.",
+          "source_mismatch_status": "retained"
+        }
+      ]
     },
     {
       "source_id": "zsto-committee-explanatory-note-2026",

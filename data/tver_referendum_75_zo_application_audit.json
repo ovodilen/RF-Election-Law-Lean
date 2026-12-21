@@ -1,0 +1,1621 @@
+{
+  "schema_version": 1,
+  "audit_id": "tver-referendum-law-75-zo-provision-mapping-audit-2026",
+  "amendment": {
+    "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "publication_number": "6900202612100005",
+    "effective_on": "2026-12-10",
+    "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+    "archived_pdf_path": "sources/tver/2026-75-ZO.pdf",
+    "archived_pdf_sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+    "archived_pdf_transport": "http",
+    "archived_pdf_tls_authenticated": false
+  },
+  "base_act": {
+    "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+    "act_id": "tver-referendum-law-26-zo-2007",
+    "snapshot_path": "sources/user-provided/2026-12-11/tver-referendum-law-26-zo-2007.mht",
+    "snapshot_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+    "snapshot_amendment_notes_through": "2023-12-25",
+    "snapshot_origin": "origin_not_embedded_in_upload",
+    "snapshot_authenticated": false,
+    "consolidated_current_text_proven": false
+  },
+  "audit_scope": {
+    "type": "provision_locator_mapping",
+    "purpose": "Map each of the 43 Law No. 75-ZO instructions to existing article-provision records or an insertion anchor in the historical Articles 1–55 packages.",
+    "not_an_application": true,
+    "not_a_current_law_conclusion": true,
+    "rule": "The 2026 operations have not been applied to the historical MHTML-derived Lean article quotations. The status below records this repository state, not the current legal validity of each quoted provision.",
+    "coverage_stage": "locator_pending"
+  },
+  "counts": {
+    "operations": 43,
+    "provision_locators_mapped": 43,
+    "target_provision_links": 125,
+    "insertion_anchor_links": 5,
+    "reference_replacement_links": 98,
+    "not_applied_to_pre_75_zo_snapshot": 43
+  },
+  "operations": [
+    {
+      "item": 1,
+      "article_label": "1",
+      "source_pages": [
+        1
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-1/body-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "Референдум Тверской области (далее - референдум) назначается и проводится в соот"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 2,
+      "article_label": "2",
+      "source_pages": [
+        1,
+        2
+      ],
+      "actions": [
+        "replaceText",
+        "repeal",
+        "insertText",
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-2/paragraph-2/definition-16",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "комиссия референдума, организующая референдум (организующая референдум комиссия "
+        },
+        {
+          "provision_id": "article-2/paragraph-2/definition-17",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "комплекс для электронного голосования - техническое средство, предназначенное дл"
+        },
+        {
+          "provision_id": "article-2/paragraph-2/definition-20",
+          "roles": [
+            "repeal"
+          ],
+          "source_excerpt_prefix": "право на участие в референдуме - конституционное право граждан Российской Федера"
+        },
+        {
+          "provision_id": "article-2/paragraph-2/definition-21",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "референдум Тверской области - референдум, проводимый в соответствии с Конституци"
+        },
+        {
+          "provision_id": "article-2/paragraph-2/definition-23",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "электронное голосование - голосование без использования бюллетеня, изготовленног"
+        },
+        {
+          "provision_id": "article-2/paragraph-2/definition-24",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "дистанционное электронное голосование - голосование без использования бюллетеня,"
+        }
+      ],
+      "insertion_anchors": [
+        {
+          "provision_id": "article-2/paragraph-2",
+          "source_excerpt_prefix": "2. Для целей настоящего закона применяются следующие термины и понятия:"
+        }
+      ],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 3,
+      "article_label": "4",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-4/paragraph-1-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1-1. Правом голосовать на референдуме обладает также гражданин Российской Федера"
+        },
+        {
+          "provision_id": "article-4/paragraph-5",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "5. В случае принятия комиссией референдума решений, предусмотренных частью 1 или"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 4,
+      "article_label": "7",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-7/paragraph-2",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "2. Вопросы, подлежащие обязательному вынесению на референдум, могут быть определ"
+        },
+        {
+          "provision_id": "article-7/paragraph-7",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "7. Установление иных ограничений для вопросов, выносимых на референдум, кроме ук"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 5,
+      "article_label": "8",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-8/paragraph-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1. Референдум не назначается и не проводится в условиях военного или чрезвычайно"
+        },
+        {
+          "provision_id": "article-8/paragraph-4",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "4. Установление иных обстоятельств, исключающих назначение и проведение референд"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 6,
+      "article_label": "9",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-9/paragraph-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1. Инициатива проведения референдума принадлежит гражданам Российской Федерации,"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 7,
+      "article_label": "11",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-11/paragraph-4/subitem-а",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "а) в случае соответствия указанных ходатайства и документов требованиям Федераль"
+        },
+        {
+          "provision_id": "article-11/paragraph-5",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "5. Законодательное Собрание Тверской области обязано проверить соответствие вопр"
+        },
+        {
+          "provision_id": "article-11/paragraph-7",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "7. Если Законодательное Собрание Тверской области признает, что вопрос, выносимы"
+        },
+        {
+          "provision_id": "article-11/paragraph-9",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "9. Если Законодательное Собрание Тверской области признает, что выносимый на реф"
+        },
+        {
+          "provision_id": "article-11/paragraph-11",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "11. Основанием отказа инициативной группы по проведению референдума в регистраци"
+        },
+        {
+          "provision_id": "article-11/paragraph-12",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "12. В случае возникновения спора о компетенции в связи с выдвижением инициативы "
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 8,
+      "article_label": "12",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-12/paragraph-2",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "2. Количество подписей, которое необходимо собрать в поддержку инициативы провед"
+        },
+        {
+          "provision_id": "article-12/paragraph-4/block-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "в поддержку инициативы проведения референдума изготавливаются за счет средств фо"
+        },
+        {
+          "provision_id": "article-12/paragraph-4/block-3",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "На основании формы подписного листа, установленной Федеральным законом, организу"
+        },
+        {
+          "provision_id": "article-12/paragraph-7",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "7. Участник референдума ставит в подписном листе свою подпись и дату ее внесения"
+        },
+        {
+          "provision_id": "article-12/paragraph-8",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "8. Каждый подписной лист должен быть заверен подписью лица, осуществлявшего сбор"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 9,
+      "article_label": "13",
+      "source_pages": [
+        2
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-13/paragraph-10/subitem-в",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "в) подписи участников референдума, указавших в подписном листе сведения, не соот"
+        },
+        {
+          "provision_id": "article-13/paragraph-10/subitem-г",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "г) подписи участников референдума без указания каких-либо из сведений, требуемых"
+        },
+        {
+          "provision_id": "article-13/paragraph-10/subitem-е",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "е) подписи участников референдума с исправлениями в датах их внесения в подписно"
+        },
+        {
+          "provision_id": "article-13/paragraph-10/subitem-и",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "и) все подписи участников референдума в подписном листе, форма которого не соотв"
+        },
+        {
+          "provision_id": "article-13/paragraph-10/subitem-к",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "к) подписи участников референдума, собранные с нарушением требований, предусмотр"
+        },
+        {
+          "provision_id": "article-13/paragraph-10/subitem-л",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "л) подписи участников референдума, если сведения о них внесены в подписной лист "
+        },
+        {
+          "provision_id": "article-13/paragraph-10/subitem-м",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "м) все подписи участников референдума в подписном листе, который заверен осущест"
+        },
+        {
+          "provision_id": "article-13/paragraph-11",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "11. При обнаружении в подписном листе заполненной строки (заполненных строк), не"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 10,
+      "article_label": "14",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-14/paragraph-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1. Назначение и проведение референдума обязательно, если соблюдены порядок и сро"
+        },
+        {
+          "provision_id": "article-14/paragraph-7/subitem-б",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "б) наличие среди подписей участников референдума, представленных для назначения "
+        },
+        {
+          "provision_id": "article-14/paragraph-7/subitem-ж",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "ж) установленный решением суда факт несоблюдения инициативной группой по проведе"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 11,
+      "article_label": "14¹",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-14-1/body-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "При введении режима повышенной готовности или чрезвычайной ситуации в соответств"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 12,
+      "article_label": "15",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-15/paragraph-3",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "3. Под использованием преимуществ должностного или служебного положения лицами, "
+        },
+        {
+          "provision_id": "article-15/paragraph-4",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "4. После регистрации инициативной группы по проведению референдума, но не поздне"
+        },
+        {
+          "provision_id": "article-15/paragraph-7",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "7. Положения Федерального закона, настоящего закона, регулирующие деятельность и"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 13,
+      "article_label": "16",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-16/body-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "Регистрация (учет) участников референдума осуществляется в соответствии с порядк"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 14,
+      "article_label": "17",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference",
+        "replaceText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-17/paragraph-3",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "3. Основанием для включения гражданина Российской Федерации в список участников "
+        },
+        {
+          "provision_id": "article-17/paragraph-5",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "5. Сведения об участниках референдума формирует и уточняет глава местной админис"
+        },
+        {
+          "provision_id": "article-17/paragraph-12.1/block-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "В случае составления, уточнения и использования списка участников референдума в "
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 15,
+      "article_label": "19",
+      "source_pages": [
+        3
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-19/body-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "Проведение голосования и подсчет голосов участников референдума осуществляется н"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 16,
+      "article_label": "20",
+      "source_pages": [
+        4
+      ],
+      "actions": [
+        "replaceReference",
+        "insertText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-20/paragraph-3",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "3. Порядок и сроки формирования (расформирования), статус, полномочия и порядок "
+        },
+        {
+          "provision_id": "article-20/paragraph-8",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "8. Статус членов комиссий референдума определяется Федеральным законом, Избирате"
+        },
+        {
+          "provision_id": "article-20/paragraph-9",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "9. В соответствии с пунктом 20 статьи 20 Федерального закона в целях обеспечения"
+        }
+      ],
+      "insertion_anchors": [
+        {
+          "provision_id": "article-20/paragraph-9",
+          "source_excerpt_prefix": "9. В соответствии с пунктом 20 статьи 20 Федерального закона в целях обеспечения"
+        }
+      ],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 17,
+      "article_label": "22",
+      "source_pages": [
+        4,
+        5
+      ],
+      "actions": [
+        "replaceText",
+        "removeText",
+        "repeal",
+        "insertText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-22/paragraph-2-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "2-1. Официальный сайт избирательной комиссии Тверской области в информационно-те"
+        },
+        {
+          "provision_id": "article-22/paragraph-3",
+          "roles": [
+            "text_removal"
+          ],
+          "source_excerpt_prefix": "3. С момента начала работы участковой комиссии референдума в день голосования и "
+        },
+        {
+          "provision_id": "article-22/paragraph-4",
+          "roles": [
+            "reference_replacement",
+            "text_insertion"
+          ],
+          "source_excerpt_prefix": "4. При проведении референдума наблюдателя может назначить инициативная группа по"
+        },
+        {
+          "provision_id": "article-22/paragraph-6",
+          "roles": [
+            "text_removal"
+          ],
+          "source_excerpt_prefix": "6. Наблюдатели, иностранные (международные) наблюдатели вправе присутствовать в "
+        },
+        {
+          "provision_id": "article-22/paragraph-7-1",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "7-1. Инициативная группа по проведению референдума, общественное объединение, на"
+        },
+        {
+          "provision_id": "article-22/paragraph-9/subitem-и",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "и) обжаловать в порядке, установленном статьей 75 Федерального закона, действия "
+        },
+        {
+          "provision_id": "article-22/paragraph-11-2",
+          "roles": [
+            "text_replacement"
+          ],
+          "source_excerpt_prefix": "11-2. Для осуществления полномочий, указанных в частях 1-1, 3, 11-1 настоящей ст"
+        },
+        {
+          "provision_id": "article-22/paragraph-13",
+          "roles": [
+            "repeal"
+          ],
+          "source_excerpt_prefix": "13. Иностранные (международные) наблюдатели получают разрешение на въезд в Росси"
+        },
+        {
+          "provision_id": "article-22/paragraph-14",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "14. Фото- и (или) видеосъемка должна осуществляться лицами, имеющими в соответст"
+        },
+        {
+          "provision_id": "article-22/paragraph-15",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "15. Осуществление фото- и (или) видеосъемки в помещениях для голосования, находя"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 18,
+      "article_label": "24",
+      "source_pages": [
+        5
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-24/paragraph-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1. Информирование участников референдума осуществляют органы государственной вла"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 19,
+      "article_label": "25",
+      "source_pages": [
+        5
+      ],
+      "actions": [
+        "replaceText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-25/paragraph-3",
+          "roles": [
+            "text_replacement"
+          ],
+          "source_excerpt_prefix": "3. В соответствии с федеральным законодательством в течение пяти дней до дня гол"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 20,
+      "article_label": "26",
+      "source_pages": [
+        5,
+        6
+      ],
+      "actions": [
+        "replaceReference",
+        "replaceText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-26/paragraph-2",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "2. Понятия государственных, муниципальных и негосударственных организаций телера"
+        },
+        {
+          "provision_id": "article-26/paragraph-4",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "4. Избирательная комиссия Тверской области в соответствии с пунктами 7, 8 статьи"
+        },
+        {
+          "provision_id": "article-26/paragraph-6",
+          "roles": [
+            "reference_replacement",
+            "text_replacement"
+          ],
+          "source_excerpt_prefix": "6. При проведении референдума Тверской области соответствующий орган исполнитель"
+        },
+        {
+          "provision_id": "article-26/paragraph-7",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "7. При проведении референдума Тверской области орган местного самоуправления не "
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 21,
+      "article_label": "27",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceText",
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-27/paragraph-5",
+          "roles": [
+            "text_replacement"
+          ],
+          "source_excerpt_prefix": "5. Запрещается привлекать к агитации по вопросам референдума лиц, не достигших н"
+        },
+        {
+          "provision_id": "article-27/paragraph-6/subitem-е",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "е) иностранным гражданам, за исключением случая, предусмотренного пунктом 10 ста"
+        },
+        {
+          "provision_id": "article-27/paragraph-6/subitem-и",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "и) лицам, в отношении которых решением суда в период проводимой кампании референ"
+        },
+        {
+          "provision_id": "article-27/paragraph-8",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "8. Использование в агитационных материалах высказываний физического лица по вопр"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 22,
+      "article_label": "28",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-28/paragraph-4",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "4. Агитационные печатные материалы (листовки, плакаты и другие материалы), ранее"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 23,
+      "article_label": "29",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-29/paragraph-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1. Региональные государственные и муниципальные организации телерадиовещания и р"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 24,
+      "article_label": "30",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-30/paragraph-11",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "11. Избирательная комиссия Тверской области с участием представителей соответств"
+        },
+        {
+          "provision_id": "article-30/paragraph-13",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "13. Дата и время выхода в эфир платных агитационных материалов определяется жере"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 25,
+      "article_label": "31",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-31/paragraph-4",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "4. После завершения регистрации инициативной группы по проведению референдума и "
+        },
+        {
+          "provision_id": "article-31/paragraph-8",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "8. Дата опубликования платных агитационных материалов определяется жеребьевкой, "
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 26,
+      "article_label": "32",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-32/paragraph-7/block-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "Порядок предоставления зданий или помещений, находящихся в расположении воинской"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 27,
+      "article_label": "34",
+      "source_pages": [
+        6
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-34/body-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "Ограничения при проведении агитации по вопросам референдума установлены статьей "
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 28,
+      "article_label": "35",
+      "source_pages": [
+        7
+      ],
+      "actions": [
+        "replaceText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-35/paragraph-5",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "5. Порядок открытия и ведения счетов, учета, отчетности и перечисления денежных "
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 29,
+      "article_label": "37",
+      "source_pages": [
+        7,
+        8
+      ],
+      "actions": [
+        "replaceText",
+        "repeal",
+        "insertText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-37/paragraph-4/subitem-б",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "б) иностранным гражданам, за исключением случая, предусмотренного пунктом 10 ста"
+        },
+        {
+          "provision_id": "article-37/paragraph-4/subitem-о",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "о) юридическим лицам, зарегистрированным менее чем за один год до дня начала кам"
+        },
+        {
+          "provision_id": "article-37/paragraph-9",
+          "roles": [
+            "numeric_replacement"
+          ],
+          "source_excerpt_prefix": "9. Предельная сумма всех расходов из средств фонда референдума инициативной груп"
+        },
+        {
+          "provision_id": "article-37/paragraph-9/block-1",
+          "roles": [
+            "repeal"
+          ],
+          "source_excerpt_prefix": "Ежегодно предельная сумма всех расходов из средств фонда референдума индексирует"
+        },
+        {
+          "provision_id": "article-37/paragraph-10",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "10. Все денежные средства, образующие фонд референдума, перечисляются на специал"
+        },
+        {
+          "provision_id": "article-37/paragraph-11",
+          "roles": [
+            "text_insertion"
+          ],
+          "source_excerpt_prefix": "11. При проведении референдума порядок открытия, ведения и закрытия указанных сч"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 30,
+      "article_label": "38",
+      "source_pages": [
+        8
+      ],
+      "actions": [
+        "replaceText",
+        "removeText",
+        "insertText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-38/paragraph-8",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "8. Избирательная комиссия Тверской области периодически, но не реже чем один раз"
+        },
+        {
+          "provision_id": "article-38/paragraph-9/block-1",
+          "roles": [
+            "text_replacement"
+          ],
+          "source_excerpt_prefix": "Инициативная группа по проведению референдума, иная группа участников референдум"
+        },
+        {
+          "provision_id": "article-38/paragraph-10",
+          "roles": [
+            "text_removal"
+          ],
+          "source_excerpt_prefix": "10. После дня голосования инициативная группа по проведению референдума, иная гр"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 31,
+      "article_label": "39",
+      "source_pages": [
+        8
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-39/body-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "Контроль за целевым расходованием денежных средств, выделенных комиссиям на подг"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 32,
+      "article_label": "40",
+      "source_pages": [
+        8,
+        9
+      ],
+      "actions": [
+        "replaceReference",
+        "insertText",
+        "replaceText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-40/paragraph-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1. Помещение для голосования безвозмездно предоставляется в распоряжение участко"
+        },
+        {
+          "provision_id": "article-40/paragraph-2",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "2. В помещении для голосования должен быть зал, в котором размещаются кабины или"
+        },
+        {
+          "provision_id": "article-40/paragraph-7",
+          "roles": [
+            "reference_replacement",
+            "text_insertion"
+          ],
+          "source_excerpt_prefix": "7. В помещении для голосования размещаются стационарные ящики для голосования, и"
+        },
+        {
+          "provision_id": "article-40/paragraph-9",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "9. При оборудовании помещения для голосования должны обеспечиваться предусмотрен"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 33,
+      "article_label": "41",
+      "source_pages": [
+        9,
+        10
+      ],
+      "actions": [
+        "replaceText",
+        "insertText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-41/paragraph-10",
+          "roles": [
+            "reference_replacement",
+            "text_replacement"
+          ],
+          "source_excerpt_prefix": "10. Передача бюллетеней территориальным комиссиям осуществляется в срок, установ"
+        },
+        {
+          "provision_id": "article-41/paragraph-14",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "14. В день голосования (последний день голосования на референдуме) после окончан"
+        }
+      ],
+      "insertion_anchors": [
+        {
+          "provision_id": "article-41/paragraph-14",
+          "source_excerpt_prefix": "14. В день голосования (последний день голосования на референдуме) после окончан"
+        }
+      ],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 34,
+      "article_label": "42",
+      "source_pages": [
+        10,
+        11
+      ],
+      "actions": [
+        "replaceText",
+        "insertText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-42/paragraph-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1. Голосование на референдуме проводится с восьми до двадцати часов по московско"
+        },
+        {
+          "provision_id": "article-42/paragraph-3",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "3. В день голосования непосредственно перед наступлением времени голосования пре"
+        },
+        {
+          "provision_id": "article-42/paragraph-9",
+          "roles": [
+            "text_insertion"
+          ],
+          "source_excerpt_prefix": "9. Если участник референдума считает, что при заполнении бюллетеня допустил ошиб"
+        },
+        {
+          "provision_id": "article-42/paragraph-11",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "11. Заполненные бюллетени опускаются участниками референдума в опечатанные (опло"
+        },
+        {
+          "provision_id": "article-42/paragraph-11-2",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "11-2. При проведении голосования, подсчете голосов участников референдума и сост"
+        },
+        {
+          "provision_id": "article-42/paragraph-11-3",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "11-3. При проведении референдума по решению избирательной комиссии Тверской обла"
+        },
+        {
+          "provision_id": "article-42/paragraph-12",
+          "roles": [
+            "text_insertion"
+          ],
+          "source_excerpt_prefix": "12. Член участковой комиссии референдума немедленно отстраняется от участия в ее"
+        }
+      ],
+      "insertion_anchors": [
+        {
+          "provision_id": "article-42/paragraph-11-3",
+          "source_excerpt_prefix": "11-3. При проведении референдума по решению избирательной комиссии Тверской обла"
+        }
+      ],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 35,
+      "article_label": "42.1",
+      "source_pages": [
+        11
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-42.1/paragraph-3",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "3. Использование дополнительных возможностей реализации права на участие в рефер"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 36,
+      "article_label": "44",
+      "source_pages": [
+        11
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-44/paragraph-2",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "2. Голосование вне помещения для голосования проводится, за исключением случаев,"
+        },
+        {
+          "provision_id": "article-44/paragraph-8",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "8. Участковая комиссия референдума должна располагать необходимым количеством пе"
+        },
+        {
+          "provision_id": "article-44/paragraph-8-1/subitem-в",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "в) на территории участка референдума в соответствии с пунктом 10 статьи 16 Федер"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 37,
+      "article_label": "45",
+      "source_pages": [
+        11
+      ],
+      "actions": [
+        "insertText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-45/paragraph-1-1",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "1-1. Протокол об итогах голосования может быть составлен в электронном виде. (До"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 38,
+      "article_label": "46",
+      "source_pages": [
+        11,
+        12
+      ],
+      "actions": [
+        "replaceText",
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-46/paragraph-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1. Подсчет голосов участников референдума осуществляется открыто и гласно с огла"
+        },
+        {
+          "provision_id": "article-46/paragraph-3",
+          "roles": [
+            "text_rewrite"
+          ],
+          "source_excerpt_prefix": "3. После окончания времени голосования члены участковой комиссии референдума с п"
+        },
+        {
+          "provision_id": "article-46/paragraph-6/block-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "После этого со списком участников референдума вправе ознакомиться наблюдатели, и"
+        },
+        {
+          "provision_id": "article-46/paragraph-9",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "9. При непосредственном подсчете голосов участников референдума вправе присутств"
+        },
+        {
+          "provision_id": "article-46/paragraph-16",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "16. Недействительные бюллетени подсчитываются и суммируются отдельно. Недействит"
+        },
+        {
+          "provision_id": "article-46/paragraph-21",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "21. После ознакомления наблюдателей с рассортированными бюллетенями проводится п"
+        },
+        {
+          "provision_id": "article-46/paragraph-22",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "22. После завершения подсчета, рассортированные бюллетени упаковываются в отдель"
+        },
+        {
+          "provision_id": "article-46/paragraph-22-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "22-1. Порядок подсчета голосов участников референдума при использовании техничес"
+        },
+        {
+          "provision_id": "article-46/paragraph-27",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "27. По требованию члена участковой комиссии референдума, лиц, указанных в пункте"
+        },
+        {
+          "provision_id": "article-46/paragraph-29",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "29. Второй экземпляр протокола об итогах голосования предоставляется для ознаком"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 39,
+      "article_label": "47",
+      "source_pages": [
+        12,
+        13
+      ],
+      "actions": [
+        "insertText",
+        "replaceText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-47/paragraph-2/block-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "Прием протоколов участковых комиссий референдума, суммирование данных этих прото"
+        },
+        {
+          "provision_id": "article-47/paragraph-3",
+          "roles": [
+            "reference_replacement",
+            "text_insertion"
+          ],
+          "source_excerpt_prefix": "3. По данным протоколов участковых комиссий референдума территориальная комиссия"
+        },
+        {
+          "provision_id": "article-47/paragraph-5",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "5. К первому экземпляру протокола территориальной комиссии приобщаются особые мн"
+        },
+        {
+          "provision_id": "article-47/paragraph-6",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "6. Второй экземпляр протокола об итогах голосования вместе со вторым экземпляром"
+        },
+        {
+          "provision_id": "article-47/paragraph-7",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "7. Второй экземпляр протокола об итогах голосования вместе со вторым экземпляром"
+        },
+        {
+          "provision_id": "article-47/paragraph-9",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "9. При выявлении ошибок, несоответствий в протоколах об итогах голосования и (ил"
+        }
+      ],
+      "insertion_anchors": [
+        {
+          "provision_id": "article-47/paragraph-3",
+          "source_excerpt_prefix": "3. По данным протоколов участковых комиссий референдума территориальная комиссия"
+        }
+      ],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 40,
+      "article_label": "50",
+      "source_pages": [
+        13
+      ],
+      "actions": [
+        "removeText"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-50/paragraph-1",
+          "roles": [
+            "text_removal"
+          ],
+          "source_excerpt_prefix": "1. Комиссия референдума предоставляет для ознакомления итоги голосования по кажд"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 41,
+      "article_label": "51",
+      "source_pages": [
+        13
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-51/paragraph-6",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "6. Отмена судом решения, принятого на референдуме, может быть произведена по осн"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 42,
+      "article_label": "53",
+      "source_pages": [
+        14
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-53/paragraph-1",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "1. Решения и действия (бездействие) органов государственной власти, органов мест"
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    },
+    {
+      "item": 43,
+      "article_label": "54",
+      "source_pages": [
+        14
+      ],
+      "actions": [
+        "replaceReference"
+      ],
+      "target_provisions": [
+        {
+          "provision_id": "article-54/body-1/subitem-д",
+          "roles": [
+            "reference_replacement"
+          ],
+          "source_excerpt_prefix": "д) наличия иных оснований, установленных Федеральным законом, иным законом."
+        }
+      ],
+      "insertion_anchors": [],
+      "application_status": "not_applied_to_pre_75_zo_snapshot",
+      "mapping_status": "provision_locators_verified"
+    }
+  ]
+}

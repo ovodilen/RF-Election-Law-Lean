@@ -26,10 +26,10 @@ class TverReferendum75ZOArticles11To20ApplicationTests(unittest.TestCase):
             for row in article["provisions"]
         }
         cls.source_operations = {
-            row["item"]: row for row in cls.ledger["operations"] if 7 <= row["item"] <= 15
+            row["item"]: row for row in cls.ledger["operations"] if 7 <= row["item"] <= 16
         }
         cls.mapped_operations = {
-            row["item"]: row for row in cls.mapping["operations"] if 7 <= row["item"] <= 15
+            row["item"]: row for row in cls.mapping["operations"] if 7 <= row["item"] <= 16
         }
 
     def test_batch_scope_provenance_and_coverage_limits(self):

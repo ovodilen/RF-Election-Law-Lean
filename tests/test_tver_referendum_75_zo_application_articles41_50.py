@@ -88,7 +88,12 @@ class TverReferendum75ZOArticles41To50ApplicationTests(unittest.TestCase):
             for form in set(forms):
                 n = forms.count(form)
                 self.assertEqual(before.count(form), n)
-                self.assertEqual(after.count(form + title), n)
+                inserted = sum(
+                    edit.get("text", "").count(form + title)
+                    for edit in revision.get("edits", [])
+                    if edit["kind"] in ("insert_before", "insert_after", "append_sentence")
+                )
+                self.assertEqual(after.count(form + title), n + inserted)
             self.assertEqual(revision["reference_occurrence_count"], len(forms))
 
     def test_article41_part10_deadline_and_new_third_sentence(self):

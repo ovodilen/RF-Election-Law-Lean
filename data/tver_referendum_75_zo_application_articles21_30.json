@@ -263,7 +263,6 @@
       "operation_item": 17,
       "article_label": "22",
       "provision_id": "article-22/paragraph-4/block-1",
-      "parent_locator_id": "article-22/paragraph-4",
       "source_pages": [
         4,
         5
@@ -304,7 +303,8 @@
           "text": ", лица, включенные в реестр иностранных агентов, лица, сведения о которых включены в единый реестр сведений о лицах, причастных к деятельности экстремистской или террористической организации"
         }
       ],
-      "note": "Both inserted phrases modify the list of persons who cannot be appointed observers in the second paragraph (child block 1) of Article 22 part 4. The child locator is linked to the mapped part-4 locator."
+      "note": "Both inserted phrases modify the list of persons who cannot be appointed observers in the second paragraph (child block 1) of Article 22 part 4. The child locator is linked to the mapped part-4 locator.",
+      "locator_parent_id": "article-22/paragraph-4"
     },
     {
       "operation_item": 17,

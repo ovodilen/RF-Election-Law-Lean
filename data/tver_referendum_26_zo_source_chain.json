@@ -454,7 +454,9 @@
     "Obtain or authenticate a primary full-text copy of Law No. 75-ZO and verify all 43 numbered operations against it; the current impact map remains secondary-transcription navigation evidence.",
     "Apply 2026 amendment operations only after each operation has been verified against the authenticated primary copy and its effective-date rule.",
     "Locate or obtain a primary source that resolves the second Article 48(5) replacement in Law No. 26-ZO item 11: «хранится не менее одного года» → «хранится не менее одного года со дня опубликования итогов голосования и результатов референдума». Neither phrase appears in the MHTML source block or structured Article 48(5); do not reconstruct it.",
-    "Resolve the Law No. 26-ZO Article 1 item 8(c) / Article 44(17) conflict: the page 4 scan says to delete «членах участковой комиссии референдума с правом совещательного голоса», while the MHTML still contains that exact deletion target and the damaged surrounding fragment «сведения о, проводивших голосование вне помещения для голосования»."
+    "Resolve the Law No. 26-ZO Article 1 item 8(c) / Article 44(17) conflict: the page 4 scan says to delete «членах участковой комиссии референдума с правом совещательного голоса», while the MHTML still contains that exact deletion target and the damaged surrounding fragment «сведения о, проводивших голосование вне помещения для голосования».",
+    "Retrieve and inspect the actual issue «Тверских ведомостей» № 17 (13–19.04.2007), rather than relying on GARANT bibliographic metadata or archive date-range coverage. RSL catalogue record 01004553643 and the Integrum 1997–2008 regional archive are candidate routes, but the exact issue copy has not been retrieved.",
+    "Retrieve and inspect the official part of «Тверских ведомостей» № 23 (05.06.2015), containing the publication of Law No. 40-ZO. The RSL 2015 official-part range № 1/2–52 and Integrum 2004–2024 regional-press archive are candidate routes, but the exact issue copy has not been retrieved."
   ],
   "consolidation_search_audit": {
     "path": "data/tver_referendum_26_zo_consolidation_search_audit.json",
@@ -482,6 +484,18 @@
       32
     ],
     "assessment": "The 2017 secondary copy clarifies the two textual discrepancies but does not authenticate a current consolidated parent-law text; both source_mismatch holds remain.",
+    "coverage_stage_changed": false
+  },
+  "archive_access_routes": {
+    "audit_path": "data/tver_referendum_26_zo_consolidation_search_audit.json",
+    "checked_on": "2026-12-22",
+    "route_count": 2,
+    "target_documents": [
+      "Тверские ведомости, № 17, 13–19.04.2007",
+      "Тверские ведомости, официальная часть к № 23, 05.06.2015"
+    ],
+    "actual_primary_issue_documents_retrieved": false,
+    "source_mismatches_resolved": false,
     "coverage_stage_changed": false
   }
 }

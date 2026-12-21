@@ -8,12 +8,15 @@
     "exact_amendment_text_required_for_operation_ledger": true,
     "official_legislative_report_is_explanatory_evidence_not_normative_text": true,
     "topic_summaries_are_not_article_level_operations": true,
-    "amendment_operations_extracted": false,
+    "amendment_operations_extracted": true,
     "consolidated_parent_law_reconstructed": false,
     "coverage_stage": "locator_pending",
     "repository_git_history_checked": true,
     "repository_history_contains_full_amendment_text": false,
-    "next_source_route": "Obtain full text from the official publication portal or another authoritative legal publication; do not treat metadata-only Git history or explanatory reports as amendment text."
+    "next_source_route": "Capture and authenticate the consolidated parent Law No. 26-ZO, then apply the verified intermediate amendment layers without replacing historical quotations.",
+    "verbatim_amendment_text_transcribed": true,
+    "source_pdf_binaries_archived_in_repository": false,
+    "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json"
   },
   "amendments": [
     {
@@ -61,9 +64,23 @@
       ],
       "exact_text_status": {
         "full_primary_amendment_text_archived": false,
-        "article_level_operations_extracted": false,
-        "full_text_source_limitation": "The repository record is a metadata card. The official publication locator and Garant metadata identify the act, but the complete normative body has not yet been archived and independently verified.",
-        "next_required_step": "Acquire and fingerprint the full official publication text, then enumerate its numbered operations and target articles."
+        "verbatim_amendment_text_transcribed": true,
+        "article_level_operations_extracted": true,
+        "source_pdf_binary_archived_in_repository": false,
+        "source_pdf_name": "6900202207130015.pdf",
+        "source_pdf_sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+        "source_pdf_byte_length": 277730,
+        "source_pdf_page_count": 5,
+        "manually_reviewed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "source_provenance_limitation": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json",
+        "remaining_step": "Acquire and authenticate the consolidated parent Law No. 26-ZO before applying these operations to historical article texts."
       },
       "repository_history": {
         "repository_path": "zakony-2022/26-zo.md",
@@ -77,6 +94,22 @@
         },
         "historical_full_text_version_found": false,
         "content_at_only_commit_verified": true
+      },
+      "verbatim_source": {
+        "source_kind": "user_supplied_scanned_publication_copy",
+        "provenance_note": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "pdf_name": "6900202207130015.pdf",
+        "byte_length": 277730,
+        "sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+        "page_count": 5,
+        "manually_reviewed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pdf_binary_committed_to_repository": false
       }
     },
     {
@@ -123,9 +156,21 @@
       ],
       "exact_text_status": {
         "full_primary_amendment_text_archived": false,
-        "article_level_operations_extracted": false,
-        "full_text_source_limitation": "The repository record is a metadata card. The official publication locator and Garant metadata identify the act, but the complete normative body has not yet been archived and independently verified.",
-        "next_required_step": "Acquire and fingerprint the full official publication text, then enumerate its numbered operations and target articles."
+        "verbatim_amendment_text_transcribed": true,
+        "article_level_operations_extracted": true,
+        "source_pdf_binary_archived_in_repository": false,
+        "source_pdf_name": "6900202312260001.pdf",
+        "source_pdf_sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+        "source_pdf_byte_length": 273679,
+        "source_pdf_page_count": 3,
+        "manually_reviewed_pages": [
+          1,
+          2,
+          3
+        ],
+        "source_provenance_limitation": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json",
+        "remaining_step": "Acquire and authenticate the consolidated parent Law No. 26-ZO before applying these operations to historical article texts."
       },
       "repository_history": {
         "repository_path": "zakony-2023/83-zo.md",
@@ -139,6 +184,20 @@
         },
         "historical_full_text_version_found": false,
         "content_at_only_commit_verified": true
+      },
+      "verbatim_source": {
+        "source_kind": "user_supplied_scanned_publication_copy",
+        "provenance_note": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "pdf_name": "6900202312260001.pdf",
+        "byte_length": 273679,
+        "sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+        "page_count": 3,
+        "manually_reviewed_pages": [
+          1,
+          2,
+          3
+        ],
+        "pdf_binary_committed_to_repository": false
       }
     }
   ],

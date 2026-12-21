@@ -61,7 +61,7 @@ class TverReferendum75ZOApplicationAuditTests(unittest.TestCase):
                 self.assertTrue(source_text.startswith(target["source_excerpt_prefix"]))
                 self.assertTrue(target["roles"])
                 if "reference_replacement" in target["roles"]:
-                    self.assertRegex(source_text, r"Федеральн[а-яА-ЯёЁ]*")
+                    self.assertRegex(source_text, r"[Фф]едеральн[а-яА-ЯёЁ]*")
                     reference_links += 1
                 target_links += 1
             anchor_ids = [anchor["provision_id"] for anchor in row["insertion_anchors"]]

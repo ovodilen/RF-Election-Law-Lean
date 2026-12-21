@@ -169,7 +169,7 @@
     "page_operation_map_role": "Page-navigation index derived from each operation's source_pages field. It does not transcribe the operative wording.",
     "operation_text_status": "structured summaries and action classifications; not verbatim amendment instructions",
     "operation_count": 43,
-    "page_map_covers_all_operations": false
+    "page_map_covers_all_operations": true
   },
   "evidence_policy": {
     "operation_classification": "manual page-image review of the 14-page publication copy",

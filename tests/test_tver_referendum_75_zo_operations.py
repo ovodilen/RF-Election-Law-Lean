@@ -114,7 +114,8 @@ class TverReferendum75ZOOperationTests(unittest.TestCase):
         self.assertEqual(review["reviewed_pages"], list(range(1, 15)))
         self.assertEqual(review["page_operation_map"], expected)
         mapped = [item for page in review["page_operation_map"] for item in page["operation_items"]]
-        self.assertEqual(sorted(mapped), list(range(1, 44)))
+        self.assertEqual(sorted(set(mapped)), list(range(1, 44)))
+        self.assertGreater(len(mapped), len(set(mapped)))
         self.assertTrue(review["page_map_covers_all_operations"])
         self.assertIn("not verbatim", review["operation_text_status"])
 

@@ -41,7 +41,7 @@ jobs:
       - run: python tools/export_tver_code_articles101_110_rules.py
       - run: python tools/export_tver_code_article111_appendices_rules.py
       - run: python tools/export_tver_referendum_articles1_10_rules.py
-      - run: python -m unittest tests.test_tver_referendum_75_zo_operations tests.test_tver_referendum_75_zo_impact -v
+      - run: python -m unittest tests.test_tver_referendum_75_zo_operations tests.test_tver_referendum_75_zo_impact tests.test_tver_referendum_75_zo_effective_date_audit -v
       - run: python -m unittest tests.test_tver_referendum_pre_75_zo_amendment_sources -v
       - run: python tools/export_tver_referendum_articles11_20_rules.py
       - run: python -m unittest tests.test_tver_referendum_articles11_20_rules -v

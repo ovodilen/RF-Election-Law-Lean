@@ -20,8 +20,10 @@
   "effective_from": "2026-12-10",
   "parent_act_id": "tver-referendum-law-26-zo-2007",
   "page_count": 14,
-  "delayed_application": "По статье 2 части 2 положения статей 10 и 11 базового закона в части открытия специальных счетов фонда референдума без личного присутствия применяются к правоотношениям по референдумам, назначенным после 01.01.2028.",
+  "delayed_application": "По статье 2 части 2 положения частей 10 и 11 статьи 37 Закона Тверской области от 12.04.2007 № 26-ЗО в части дистанционного открытия специальных счетов референдума применяются к правоотношениям по референдумам, назначенным после 01.01.2028.",
   "provenance_note": "Downloaded from the official publication portal over HTTP; the PDF bytes match the copy supplied for this project and the metadata API record. HTTP transport does not authenticate the server by TLS.",
   "coverage_effect": "none; an amendment PDF does not constitute a consolidated base-act text",
-  "archived_at_utc": "2026-12-11T11:02:41+00:00"
+  "archived_at_utc": "2026-12-11T11:02:41+00:00",
+  "effective_date_audit_path": "data/tver_referendum_75_zo_effective_date_audit.json",
+  "effective_date_audit_status": "derived_from_article_2_1_and_publication_date_with_source_identity_limit"
 }

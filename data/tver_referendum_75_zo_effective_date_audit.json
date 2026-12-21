@@ -51,5 +51,21 @@
     "Визуально просмотренная 14-страничная копия и архивный sources/tver/2026-75-ZO.pdf не сопоставлены побайтно.",
     "Архивный PDF был получен по HTTP без TLS-аутентификации; его SHA-256 закрепляет байты в репозитории, но не удостоверяет сервер или происхождение.",
     "Дата 10.12.2026 остаётся выводом из текста статьи 2, части 1, и метаданных официальной публикации; поле каталога ZSTO на 07.12.2026 сохранено в аудите как противоречащее сведение, а не переписано."
-  ]
+  ],
+  "secondary_legal_database_crosscheck": {
+    "name": "ГАРАНТ",
+    "url": "https://base.garant.ru/16310426/",
+    "observed_on": "2026-12-21",
+    "is_official_publisher": false,
+    "evidence_role": "secondary_parent_act_amendment_history_index",
+    "amendment_history_records_effective_on": "2026-12-10",
+    "records_transition_base_act_article": "37",
+    "records_transition_base_act_parts": [
+      "10",
+      "11"
+    ],
+    "assessment": "Дополнительная сверка карточки родительского акта в коммерческой справочной системе; подтверждает дату и локатор переходного положения как вторичный источник, но не заменяет официальный источник публикации.",
+    "body_revision_header_lists_only_through": "2017-07-18",
+    "not_evidence_of_current_consolidated_parent_text": true
+  }
 }

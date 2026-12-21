@@ -66,6 +66,15 @@ class TverReferendum75ZOEffectiveDateAuditTests(unittest.TestCase):
         self.assertTrue(all(m["records_publication_date"] == "2026-12-10" for m in mirrors))
         self.assertTrue(all(m["records_publication_number"] == "6900202612100005" for m in mirrors))
         self.assertTrue(all(m["is_official_publisher"] is False for m in mirrors))
+    def test_garant_catalog_is_only_a_secondary_crosscheck(self):
+        source = self.audit["secondary_legal_database_crosscheck"]
+        self.assertEqual(source["name"], "ГАРАНТ")
+        self.assertFalse(source["is_official_publisher"])
+        self.assertEqual(source["amendment_history_records_effective_on"], "2026-12-10")
+        self.assertEqual(source["records_transition_base_act_article"], "37")
+        self.assertEqual(source["records_transition_base_act_parts"], ["10", "11"])
+        self.assertEqual(source["body_revision_header_lists_only_through"], "2017-07-18")
+        self.assertTrue(source["not_evidence_of_current_consolidated_parent_text"])
 
 
 if __name__ == "__main__":

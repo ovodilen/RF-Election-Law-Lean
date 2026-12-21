@@ -46,7 +46,7 @@ class TverReferendum75ZOArticles11To20ApplicationTests(unittest.TestCase):
         self.assertFalse(self.batch["base_snapshot"]["consolidated_current_edition_proven"])
         self.assertEqual(self.batch["amendment_source"]["viewed_copy_byte_identity_to_archived_pdf"], "not_verified")
 
-    def test_nine_source_operations_are_verbatim_and_ordered(self):
+    def test_ten_source_operations_are_verbatim_and_ordered(self):
         self.assertEqual([row["item"] for row in self.batch["operations"]], list(range(7, 17)))
         for row in self.batch["operations"]:
             source = self.source_operations[row["item"]]

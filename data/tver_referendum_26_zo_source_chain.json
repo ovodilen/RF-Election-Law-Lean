@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "act": {
     "act_id": "tver-referendum-law-26-zo-2007",
     "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
@@ -445,7 +445,7 @@
   "coverage_policy": {
     "current_stage": "locator_pending",
     "stage_change_in_this_package": false,
-    "reason": "The pre-2026 user-supplied MHTML lists amendments through Law No. 83-ZO of 25.12.2023, and both 2022/2023 amendment scans have been fully transcribed. Search on 21.12.2026 found a current GARANT amendment-history index including Law No. 75-ZO and the 10.12.2026 effective date, but the accessible parent-act body header still lists revisions only through 18.07.2017; the regional-library full-text PDF is likewise a 2017 edition. These secondary indexes and individual amendment publications do not authenticate a full consolidated parent text. Law No. 75-ZO still requires source-identity verification and provision-by-provision primary reconciliation. The historical module quotations are not automatically rewritten as current law.",
+    "reason": "The pre-2026 user-supplied MHTML lists amendments through Law No. 83-ZO of 25.12.2023, and both 2022/2023 amendment scans have been fully transcribed. Search on 21.12.2026 found a current GARANT amendment-history index including Law No. 75-ZO and the 10.12.2026 effective date, but the accessible parent-act body header still lists revisions only through 18.07.2017; the regional-library full-text PDF is likewise a 2017 edition. These secondary indexes and individual amendment publications do not authenticate a full consolidated parent text. Law No. 75-ZO still requires source-identity verification and provision-by-provision primary reconciliation. The historical module quotations are not automatically rewritten as current law. A page-specific review of the regional-library/ConsultantPlus copy on 22.12.2026 corroborates the Article 1 missing-dash concern and confirms the Article 40(9) instrumental form, but this 2017 secondary copy is not a current authenticated parent-law source; both 2026 operation holds remain.",
     "scope_change_in_this_package": false
   },
   "open_evidence_gaps": [
@@ -458,7 +458,7 @@
   ],
   "consolidation_search_audit": {
     "path": "data/tver_referendum_26_zo_consolidation_search_audit.json",
-    "checked_on": "2026-12-21",
+    "checked_on": "2026-12-22",
     "result": "parent_act_secondary_card_found_but_consolidated_current_body_not_proven",
     "stage_change": false
   },
@@ -470,6 +470,18 @@
     "confirmed_draft_only_article48_item": 40,
     "confirmed_transition_reference_wording_change": true,
     "comparison_scope": "article_target_inventory_and_two_visual_textual_differences_not_full_lexical_diff",
+    "coverage_stage_changed": false
+  },
+  "external_corroboration_audit": {
+    "path": "data/tver_referendum_26_zo_external_corroboration_audit.json",
+    "checked_on": "2026-12-22",
+    "source_id": "tverlib-consultant-2017-copy",
+    "finding_count": 2,
+    "operation_items": [
+      1,
+      32
+    ],
+    "assessment": "The 2017 secondary copy clarifies the two textual discrepancies but does not authenticate a current consolidated parent-law text; both source_mismatch holds remain.",
     "coverage_stage_changed": false
   }
 }

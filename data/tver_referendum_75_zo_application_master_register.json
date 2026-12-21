@@ -328,7 +328,14 @@
       "required_source_phrase": "Федеральным законом «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» (далее - Федеральный закон)",
       "observed_difference": "The MHTML-derived text uses ASCII quotation marks around the federal-law title and has «(далее Федеральный закон)» without the dash required by the amendment's quoted target.",
       "disposition": "Do not normalize or infer the replacement; preserve the historical text and hold this operation pending source reconciliation.",
-      "effect": "Operation 1 is held in full; the historical Article 1 text remains unchanged."
+      "effect": "Operation 1 is held in full; the historical Article 1 text remains unchanged.",
+      "secondary_corroboration": {
+        "source_id": "tverlib-consultant-2017-copy",
+        "audit_path": "data/tver_referendum_26_zo_external_corroboration_audit.json",
+        "pdf_page_index_zero_based": 0,
+        "result": "dash_present_in_secondary_copy_but_quote_style_differs",
+        "held_status_retained": true
+      }
     },
     {
       "operation_item": 32,
@@ -342,7 +349,14 @@
       "required_source_phrase": "Федерального закона",
       "observed_source_phrase": "Федеральным законом",
       "disposition": "held_without_reconstruction",
-      "effect": "Only subclause 32(г) is held. The other subclauses of operation 32 were applied."
+      "effect": "Only subclause 32(г) is held. The other subclauses of operation 32 were applied.",
+      "secondary_corroboration": {
+        "source_id": "tverlib-consultant-2017-copy",
+        "audit_path": "data/tver_referendum_26_zo_external_corroboration_audit.json",
+        "pdf_page_index_zero_based": 54,
+        "result": "secondary_copy_matches_MHTML_instrumental_case_not_amendment_genitive",
+        "held_status_retained": true
+      }
     }
   ],
   "operations": [

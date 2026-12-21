@@ -49,6 +49,22 @@ class TverReferendum26ZOConsolidationSearchAuditTests(unittest.TestCase):
         self.assertEqual(source["observations"]["body_revision_header_lists_only_through"], "2017-07-18")
         self.assertIn("not a current consolidated edition", source["assessment"])
 
+    def test_tverlib_page_level_corroboration_does_not_promote_current_coverage(self):
+        source = next(row for row in self.audit["sources"]
+                      if row["source_id"] == "tverlib-consultant-2017-copy")
+        pages = source["page_specific_corroboration"]
+        article1 = next(row for row in pages if row["provision_id"] == "article-1/body-1")
+        article40 = next(row for row in pages if row["provision_id"] == "article-40/paragraph-9")
+        self.assertEqual(article1["pdf_page_index_zero_based"], 0)
+        self.assertIn("(далее - Федеральный закон)", article1["excerpt"])
+        self.assertEqual(article1["source_mismatch_status"], "retained")
+        self.assertEqual(article40["pdf_page_index_zero_based"], 54)
+        self.assertIn("Федеральным законом", article40["excerpt"])
+        self.assertEqual(article40["source_mismatch_status"], "retained")
+        self.assertEqual(source["observations"]["body_revision_header_lists_only_through"], "2017-07-18")
+        self.assertFalse(self.audit["conclusion"]["current_consolidated_text_proven"])
+        self.assertEqual(self.audit["conclusion"]["coverage_stage"], "locator_pending")
+
     def test_zsto_committee_note_is_explanatory_not_normative(self):
         source = next(row for row in self.audit["sources"]
                       if row["source_id"] == "zsto-committee-explanatory-note-2026")

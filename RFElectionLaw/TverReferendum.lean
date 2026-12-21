@@ -10,3 +10,4 @@ import RFElectionLaw.TverReferendum.PriorAmendmentEvidence
 import RFElectionLaw.TverReferendum.PriorAmendmentOperations
 import RFElectionLaw.TverReferendum.PriorAmendmentApplicationAudit
 import RFElectionLaw.TverReferendum.Amendment75ZOApplicationAudit
+import RFElectionLaw.TverReferendum.Amendment75ZOArticles1_10

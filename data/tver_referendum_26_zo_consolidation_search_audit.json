@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "parent_act": {
     "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
     "official_current_text_proven": false,
@@ -148,6 +148,102 @@
         "contains_individual_75_zo_amendment_text": true
       },
       "assessment": "This page transcribes the individual amendment law and links to its publication copy. It does not provide the full consolidated parent act."
+    },
+    {
+      "source_id": "rsl-tver-vedomosti-serial-catalogue",
+      "source_kind": "national_library_serial_catalogue",
+      "name": "Российская государственная библиотека",
+      "url": "https://search.rsl.ru/ru/record/01004553643",
+      "observed_on": "2026-12-22",
+      "is_official_publisher": false,
+      "observations": {
+        "serial_title": "Тверские ведомости : еженедельная общественно-политическая газета",
+        "rsl_record_id": "01004553643",
+        "holdings_code": "OG О 4-г/75",
+        "record_arrived_in_rsl_catalogue_on": "2006-11-11",
+        "catalogue_page_states_full_document_open_access_in_rsl_viewer": true,
+        "fragment_copy_order_link_present": true,
+        "fragment_copy_order_note": "The catalogue offers «Заказать копию фрагмента». It states that non-RSL readers must register for a reader card to order documents.",
+        "year_2007_visible_composition": [
+          "Приложение «Литературная Тверь», № 1 (16 февраля)",
+          "Приложение «Литературная Тверь», № 2 (18 мая)",
+          "Приложение «Литературная Тверь», № 3 (17 августа)"
+        ],
+        "year_2007_main_issue_17_separately_identified_in_visible_composition": false,
+        "year_2015_official_part_issue_range": "№ 1/2 (13 января) — № 52 (23/29 декабря)",
+        "year_2015_official_part_issue_23_inside_catalogued_range": true,
+        "actual_issue_2007_17_retrieved": false,
+        "actual_issue_2015_23_retrieved": false,
+        "exact_target_issue_viewer_object_confirmed": false
+      },
+      "assessment": "The RSL catalogue confirms holdings under code OG О 4-г/75 and a serial-level free viewer/fragment-copy route. The visible composition does not separately identify the main 2007 issue No. 17; it lists only the 2007 «Литературная Тверь» supplements. The 2015 official-part range includes No. 23. Neither target issue has been opened or retrieved in this audit."
+    },
+    {
+      "source_id": "integrum-tver-vedomosti-archive-index",
+      "source_kind": "media_archive_coverage_index",
+      "name": "Каталог периодики Integrum",
+      "url": "https://pr-cbs.ru/documents/20126/198741/%D0%9F%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%D0%B8%D0%BA%D0%B0+%D0%98%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D1%83%D0%BC.pdf/ed186e2a-a599-d6af-e182-598214896808?t=1724228503805#page=137",
+      "observed_on": "2026-12-22",
+      "is_official_publisher": false,
+      "observations": {
+        "publication_title": "Тверские ведомости",
+        "regional_media_archive_window": [
+          "1997-05-09",
+          "2008-12-11"
+        ],
+        "regional_press_archive_window": [
+          "2004-11-05",
+          "2024-02-21"
+        ],
+        "pdf_version_window": [
+          "2013-01-10",
+          "2024-02-21"
+        ],
+        "issue_2007_no_17_date_range": "2007-04-13/2007-04-19",
+        "issue_2007_no_17_inside_regional_media_archive_window": true,
+        "issue_2015_no_23_date": "2015-06-05",
+        "issue_2015_no_23_inside_regional_press_archive_window": true,
+        "exact_issue_records_confirmed": false,
+        "exact_issue_documents_retrieved": false,
+        "individual_document_route": "https://www.integrumworld.com/products?lang=ru",
+        "individual_document_purchase_without_subscription_advertised": true,
+        "specific_document_availability_pricing_and_delivery_confirmed": false
+      },
+      "assessment": "The archive index confirms time coverage spanning the candidate 2007 and 2015 issues. Integrum advertises original page PDFs/full-issue PDFs for many publications and an individual-document purchase route without a subscription, subject to availability, pricing and delivery confirmation. This is an access route only; it does not prove that either exact issue is present or has been retrieved."
+    },
+    {
+      "source_id": "garant-law26-original-publication-metadata",
+      "source_kind": "secondary_legal_bibliographic_metadata",
+      "name": "ГАРАНТ — карточка Закона Тверской области № 26-ЗО",
+      "url": "https://base.garant.ru/16394612/",
+      "observed_on": "2026-12-22",
+      "is_official_publisher": false,
+      "observations": {
+        "parent_act_citation": "Закон Тверской области от 12.04.2007 № 26-ЗО",
+        "original_publication_newspaper": "Тверские ведомости",
+        "original_publication_issue": "№ 17",
+        "original_publication_period": "13–19 апреля 2007 года",
+        "bibliographic_metadata_only": true,
+        "scan_of_original_issue_retrieved": false
+      },
+      "assessment": "Secondary bibliographic metadata identifying the candidate original newspaper issue. It does not contain or authenticate the original issue image."
+    },
+    {
+      "source_id": "garant-law40-zo-publication-metadata",
+      "source_kind": "secondary_legal_bibliographic_metadata",
+      "name": "ГАРАНТ — карточка Закона Тверской области № 40-ЗО",
+      "url": "https://base.garant.ru/16320940/",
+      "observed_on": "2026-12-22",
+      "is_official_publisher": false,
+      "observations": {
+        "amendment_citation": "Закон Тверской области от 02.06.2015 № 40-ЗО",
+        "official_internet_publication_date": "2015-06-03",
+        "newspaper_publication": "Тверские ведомости",
+        "newspaper_issue": "№ 23",
+        "newspaper_publication_date": "2015-06-05",
+        "law_text_or_scan_retrieved": false
+      },
+      "assessment": "Secondary publication metadata points to Tver Vedomosti No. 23 of 5 June 2015 as an original publication route for Law No. 40-ZO. The actual primary newspaper pages have not been obtained."
     }
   ],
   "conclusion": {
@@ -159,5 +255,47 @@
       "A complete consolidated text of Law No. 26-ZO from an official regional legal source, with an explicit revision date that includes Laws No. 26-ZO (2022), No. 83-ZO (2023), and No. 75-ZO (2026).",
       "A source identity or authenticity check sufficient to preserve the retrieved full text as an authenticated project source."
     ]
+  },
+  "archive_access_routes": {
+    "checked_on": "2026-12-22",
+    "actual_primary_issue_documents_retrieved": false,
+    "routes": [
+      {
+        "route_id": "original-parent-law-publication-2007",
+        "target_document": "Тверские ведомости, № 17, 13–19.04.2007",
+        "purpose": "Obtain the original publication of Law No. 26-ZO and verify Article 1 definition punctuation against operation 1.",
+        "candidate_locators": [
+          "garant-law26-original-publication-metadata",
+          "rsl-tver-vedomosti-serial-catalogue",
+          "integrum-tver-vedomosti-archive-index"
+        ],
+        "access_route": "RSL serial record 01004553643 (serial-level viewer and fragment-copy route) or Integrum regional-media archive 09.05.1997–11.12.2008.",
+        "target_issue_separately_confirmed": false,
+        "actual_document_retrieved": false,
+        "next_action": "Search/open the exact issue in the RSL viewer or request the relevant newspaper fragment; alternatively ask Integrum to confirm and supply issue No. 17."
+      },
+      {
+        "route_id": "law-40-zo-original-publication-2015",
+        "target_document": "Тверские ведомости, официальная часть к № 23, 05.06.2015",
+        "purpose": "Retrieve the primary publication of Law No. 40-ZO and verify the wording inserted into Article 40(9), relevant to operation 32(г).",
+        "candidate_locators": [
+          "garant-law40-zo-publication-metadata",
+          "rsl-tver-vedomosti-serial-catalogue",
+          "integrum-tver-vedomosti-archive-index"
+        ],
+        "access_route": "RSL catalogue's 2015 official-part range № 1/2–52 includes № 23; Integrum regional-press archive 05.11.2004–21.02.2024 covers the issue date.",
+        "target_issue_separately_confirmed": true,
+        "actual_document_retrieved": false,
+        "next_action": "Retrieve the official part of issue No. 23 and compare exact Article 40(9) wording with Law No. 75-ZO subclause 32(г)."
+      }
+    ],
+    "conclusion": {
+      "archive_period_coverage_confirmed": true,
+      "exact_target_issue_documents_retrieved": false,
+      "source_mismatches_resolved": false,
+      "current_consolidated_parent_act_proven": false,
+      "coverage_stage_changed": false,
+      "coverage_stage": "locator_pending"
+    }
   }
 }

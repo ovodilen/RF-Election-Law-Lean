@@ -445,7 +445,7 @@
   "coverage_policy": {
     "current_stage": "locator_pending",
     "stage_change_in_this_package": false,
-    "reason": "The pre-2026 user-supplied MHTML lists amendments through Law No. 83-ZO of 25.12.2023, and both 2022/2023 amendment scans have been fully transcribed. This does not authenticate the MHTML retrieval or establish a fully consolidated current text: the 2026 Law No. 75-ZO still requires complete primary-source reconciliation, the viewed copy's byte identity to the archived PDF is unverified, and the historical module quotations are not automatically rewritten as current law.",
+    "reason": "The pre-2026 user-supplied MHTML lists amendments through Law No. 83-ZO of 25.12.2023, and both 2022/2023 amendment scans have been fully transcribed. Search on 21.12.2026 found a current GARANT amendment-history index including Law No. 75-ZO and the 10.12.2026 effective date, but the accessible parent-act body header still lists revisions only through 18.07.2017; the regional-library full-text PDF is likewise a 2017 edition. These secondary indexes and individual amendment publications do not authenticate a full consolidated parent text. Law No. 75-ZO still requires source-identity verification and provision-by-provision primary reconciliation. The historical module quotations are not automatically rewritten as current law.",
     "scope_change_in_this_package": false
   },
   "open_evidence_gaps": [
@@ -453,7 +453,13 @@
     "Verify byte identity between the manually reviewed 14-page Law No. 75-ZO publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",
     "Obtain or authenticate a primary full-text copy of Law No. 75-ZO and verify all 43 numbered operations against it; the current impact map remains secondary-transcription navigation evidence.",
     "Apply 2026 amendment operations only after each operation has been verified against the authenticated primary copy and its effective-date rule.",
-    "Locate or obtain a primary source that contains the second Article 48(5) one-year retention replacement from Law No. 26-ZO item 11: the MHTML source does not contain the phrase “хранится не менее одного года” or its prescribed replacement.",
-    "Resolve the Law No. 26-ZO Article 1 item 8(c) / Article 44(17) conflict: scan says to remove «членам участковой комиссии референдума с правом совещательного голоса», while the MHTML snapshot contains «членах ...» and a malformed surrounding fragment."
-  ]
+    "Locate or obtain a primary source that resolves the second Article 48(5) replacement in Law No. 26-ZO item 11: «хранится не менее одного года» → «хранится не менее одного года со дня опубликования итогов голосования и результатов референдума». Neither phrase appears in the MHTML source block or structured Article 48(5); do not reconstruct it.",
+    "Resolve the Law No. 26-ZO Article 1 item 8(c) / Article 44(17) conflict: the page 4 scan says to delete «членах участковой комиссии референдума с правом совещательного голоса», while the MHTML still contains that exact deletion target and the damaged surrounding fragment «сведения о, проводивших голосование вне помещения для голосования»."
+  ],
+  "consolidation_search_audit": {
+    "path": "data/tver_referendum_26_zo_consolidation_search_audit.json",
+    "checked_on": "2026-12-21",
+    "result": "parent_act_secondary_card_found_but_consolidated_current_body_not_proven",
+    "stage_change": false
+  }
 }

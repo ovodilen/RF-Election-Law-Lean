@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-21",
+  "parent_act": {
+    "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+    "official_current_text_proven": false,
+    "current_consolidated_text_archived": false,
+    "coverage_stage": "locator_pending"
+  },
+  "sources": [
+    {
+      "source_id": "garant-parent-act-card",
+      "source_kind": "commercial_legal_reference_database",
+      "name": "ГАРАНТ",
+      "url": "https://base.garant.ru/16310426/",
+      "observed_on": "2026-12-21",
+      "is_official_publisher": false,
+      "observations": {
+        "page_identifies_parent_act": true,
+        "body_revision_header_lists_only_through": "2017-07-18",
+        "body_revision_header_dates": [
+          "2011-10-06",
+          "2013-06-10",
+          "2014-11-07",
+          "2015-06-02",
+          "2017-07-18"
+        ],
+        "amendment_history_includes": [
+          {
+            "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+            "effective_on": "2026-12-10",
+            "transition_base_act_article": "37",
+            "transition_base_act_parts": [
+              "10",
+              "11"
+            ],
+            "transition_application_after": "2028-01-01"
+          },
+          {
+            "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+            "effective_on": "2023-12-26"
+          },
+          {
+            "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+            "effective_on": "2022-07-13"
+          },
+          {
+            "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
+            "effective_on": "2021-06-28"
+          },
+          {
+            "citation": "Закон Тверской области от 06.11.2019 № 65-ЗО",
+            "effective_on": "2019-11-08"
+          }
+        ],
+        "body_revision_header_and_amendment_history_disagree": true,
+        "linked_article_text_retrieval_status": "not_retrieved_by_this_audit"
+      },
+      "assessment": "The GARANT parent-act card is a useful secondary amendment-history index and corroborates the 75-ZO effective date and transition locator. The accessible body revision header still names only changes through 18.07.2017. The page therefore does not prove that the available body is the fully consolidated current text."
+    },
+    {
+      "source_id": "tverlib-consultant-2017-copy",
+      "source_kind": "regional_library_hosted_consultant_plus_pdf",
+      "url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/1/04_1.pdf",
+      "observed_on": "2026-12-21",
+      "observations": {
+        "document_provider_label": "Документ предоставлен КонсультантПлюс",
+        "parent_act_identified": true,
+        "body_revision_header_lists_only_through": "2017-07-18",
+        "revision_header_dates": [
+          "2011-10-06",
+          "2013-06-10",
+          "2014-11-07",
+          "2015-06-02",
+          "2017-07-18"
+        ]
+      },
+      "assessment": "This is a retrievable full-text copy, but its own revision header ends in 2017. It is not a current consolidated edition."
+    },
+    {
+      "source_id": "zsto-committee-explanatory-note-2026",
+      "source_kind": "official_legislative_body_explanatory_news",
+      "url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-",
+      "observed_on": "2026-12-21",
+      "page_published_on": "2026-11-25",
+      "describes_committee_meeting_on": "2026-11-24",
+      "observations": {
+        "bill_topic": "Проект закона Тверской области «О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+        "initiating_body": "Избирательная комиссия Тверской области",
+        "federal_laws_cited": [
+          "Федеральный закон от 15.05.2024 № 99-ФЗ",
+          "Федеральный закон от 08.08.2024 № 232-ФЗ",
+          "Федеральный закон от 23.05.2025 № 115-ФЗ",
+          "Федеральный закон от 02.05.2026 № 130-ФЗ"
+        ],
+        "committee_recommended_adoption_in_two_readings": true
+      },
+      "assessment": "This official legislative-body news item is explanatory history of the 2026 bill. It is not the final normative text and does not consolidate the parent act."
+    },
+    {
+      "source_id": "ipbd-75-zo-publication-record",
+      "source_kind": "secondary_publication_metadata_record",
+      "name": "IPBD.RU",
+      "url": "https://ipbd.ru/doc/6900202612100005/",
+      "observed_on": "2026-12-21",
+      "is_official_publisher": false,
+      "observations": {
+        "publication_number": "6900202612100005",
+        "publication_date": "2026-12-10",
+        "page_count": 14,
+        "identifies_parent_amendment_act": true
+      },
+      "assessment": "This is a publication record for the individual amendment law No. 75-ZO, not a consolidated text of Law No. 26-ZO."
+    },
+    {
+      "source_id": "infocodex-75-zo-amendment-page",
+      "source_kind": "secondary_ocr_transcription_of_individual_amendment",
+      "name": "ИнфоКодекс",
+      "url": "https://infocodex.ru/region/act.php?id=7670892",
+      "observed_on": "2026-12-21",
+      "is_official_publisher": false,
+      "observations": {
+        "publication_number": "6900202612100005",
+        "publication_date": "2026-12-10",
+        "amendment_status_displayed": "действует",
+        "contains_individual_75_zo_amendment_text": true
+      },
+      "assessment": "This page transcribes the individual amendment law and links to its publication copy. It does not provide the full consolidated parent act."
+    }
+  ],
+  "conclusion": {
+    "current_consolidated_text_proven": false,
+    "stage_change": false,
+    "coverage_stage": "locator_pending",
+    "reason": "A current secondary amendment-history index has been found, but the only accessible parent-act body located in this search carries a revision header ending on 18.07.2017. Other located files are individual amendment acts, publication records, explanatory material, or the pre-2018 copy. None proves a complete consolidated text of Law No. 26-ZO through Law No. 75-ZO.",
+    "required_next_evidence": [
+      "A complete consolidated text of Law No. 26-ZO from an official regional legal source, with an explicit revision date that includes Laws No. 26-ZO (2022), No. 83-ZO (2023), and No. 75-ZO (2026).",
+      "A source identity or authenticity check sufficient to preserve the retrieved full text as an authenticated project source."
+    ]
+  }
+}

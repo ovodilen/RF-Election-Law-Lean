@@ -19,7 +19,7 @@
       "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202207130015",
       "source": {
         "source_kind": "user_supplied_scanned_publication_copy",
-        "provenance_note": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "pdf_name": "6900202207130015.pdf",
         "byte_length": 277730,
         "sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
@@ -31,7 +31,12 @@
           4,
           5
         ],
-        "pdf_binary_committed_to_repository": false
+        "pdf_binary_committed_to_repository": true,
+        "archive_path": "sources/tver/2022-26-ZO.pdf",
+        "manifest_path": "sources/tver/2022-26-ZO.manifest.json",
+        "archive_retrieval_transport": "http",
+        "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202207130015",
+        "byte_identity_with_user_supplied_copy_confirmed": true
       },
       "article_2_entry_into_force": "Настоящий закон вступает в силу со дня его официального опубликования.",
       "operation_count": 11,
@@ -177,7 +182,7 @@
       "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202312260001",
       "source": {
         "source_kind": "user_supplied_scanned_publication_copy",
-        "provenance_note": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "pdf_name": "6900202312260001.pdf",
         "byte_length": 273679,
         "sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
@@ -187,7 +192,12 @@
           2,
           3
         ],
-        "pdf_binary_committed_to_repository": false
+        "pdf_binary_committed_to_repository": true,
+        "archive_path": "sources/tver/2023-83-ZO.pdf",
+        "manifest_path": "sources/tver/2023-83-ZO.manifest.json",
+        "archive_retrieval_transport": "http",
+        "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
+        "byte_identity_with_user_supplied_copy_confirmed": true
       },
       "article_2_entry_into_force": "Настоящий закон вступает в силу со дня его официального опубликования.",
       "operation_count": 10,

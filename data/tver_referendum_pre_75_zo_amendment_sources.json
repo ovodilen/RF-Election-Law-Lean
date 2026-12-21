@@ -15,7 +15,7 @@
     "repository_history_contains_full_amendment_text": false,
     "next_source_route": "Capture and authenticate the consolidated parent Law No. 26-ZO, then apply the verified intermediate amendment layers without replacing historical quotations.",
     "verbatim_amendment_text_transcribed": true,
-    "source_pdf_binaries_archived_in_repository": false,
+    "source_pdf_binaries_archived_in_repository": true,
     "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json"
   },
   "amendments": [
@@ -66,7 +66,7 @@
         "full_primary_amendment_text_archived": false,
         "verbatim_amendment_text_transcribed": true,
         "article_level_operations_extracted": true,
-        "source_pdf_binary_archived_in_repository": false,
+        "source_pdf_binary_archived_in_repository": true,
         "source_pdf_name": "6900202207130015.pdf",
         "source_pdf_sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
         "source_pdf_byte_length": 277730,
@@ -78,9 +78,11 @@
           4,
           5
         ],
-        "source_provenance_limitation": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "source_provenance_limitation": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json",
-        "remaining_step": "Acquire and authenticate the consolidated parent Law No. 26-ZO before applying these operations to historical article texts."
+        "remaining_step": "Acquire and authenticate the consolidated parent Law No. 26-ZO before applying these operations to historical article texts.",
+        "source_pdf_archive_path": "sources/tver/2022-26-ZO.pdf",
+        "source_pdf_manifest_path": "sources/tver/2022-26-ZO.manifest.json"
       },
       "repository_history": {
         "repository_path": "zakony-2022/26-zo.md",
@@ -97,7 +99,7 @@
       },
       "verbatim_source": {
         "source_kind": "user_supplied_scanned_publication_copy",
-        "provenance_note": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "pdf_name": "6900202207130015.pdf",
         "byte_length": 277730,
         "sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
@@ -109,7 +111,12 @@
           4,
           5
         ],
-        "pdf_binary_committed_to_repository": false
+        "pdf_binary_committed_to_repository": true,
+        "archive_path": "sources/tver/2022-26-ZO.pdf",
+        "manifest_path": "sources/tver/2022-26-ZO.manifest.json",
+        "archive_retrieval_transport": "http",
+        "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202207130015",
+        "byte_identity_with_user_supplied_copy_confirmed": true
       }
     },
     {
@@ -158,7 +165,7 @@
         "full_primary_amendment_text_archived": false,
         "verbatim_amendment_text_transcribed": true,
         "article_level_operations_extracted": true,
-        "source_pdf_binary_archived_in_repository": false,
+        "source_pdf_binary_archived_in_repository": true,
         "source_pdf_name": "6900202312260001.pdf",
         "source_pdf_sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
         "source_pdf_byte_length": 273679,
@@ -168,9 +175,11 @@
           2,
           3
         ],
-        "source_provenance_limitation": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "source_provenance_limitation": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json",
-        "remaining_step": "Acquire and authenticate the consolidated parent Law No. 26-ZO before applying these operations to historical article texts."
+        "remaining_step": "Acquire and authenticate the consolidated parent Law No. 26-ZO before applying these operations to historical article texts.",
+        "source_pdf_archive_path": "sources/tver/2023-83-ZO.pdf",
+        "source_pdf_manifest_path": "sources/tver/2023-83-ZO.manifest.json"
       },
       "repository_history": {
         "repository_path": "zakony-2023/83-zo.md",
@@ -187,7 +196,7 @@
       },
       "verbatim_source": {
         "source_kind": "user_supplied_scanned_publication_copy",
-        "provenance_note": "PDF скан предоставлен пользователем; байтовая идентичность копии с бинарным файлом, независимо скачанным с официального портала, и криптографическая подпись не проверялись.",
+        "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "pdf_name": "6900202312260001.pdf",
         "byte_length": 273679,
         "sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
@@ -197,7 +206,12 @@
           2,
           3
         ],
-        "pdf_binary_committed_to_repository": false
+        "pdf_binary_committed_to_repository": true,
+        "archive_path": "sources/tver/2023-83-ZO.pdf",
+        "manifest_path": "sources/tver/2023-83-ZO.manifest.json",
+        "archive_retrieval_transport": "http",
+        "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
+        "byte_identity_with_user_supplied_copy_confirmed": true
       }
     }
   ],

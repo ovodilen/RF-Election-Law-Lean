@@ -26,7 +26,7 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
             for row in article["provisions"]
         }
         cls.source_operations = {
-            row["item"]: row for row in cls.ledger["operations"] if 25 <= row["item"] <= 30
+            row["item"]: row for row in cls.ledger["operations"] if 25 <= row["item"] <= 32
         }
         cls.mapped_operations = {
             row["item"]: row for row in cls.mapping["operations"] if 25 <= row["item"] <= 30
@@ -35,7 +35,9 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
     def test_batch_scope_provenance_and_coverage_limits(self):
         scope = self.batch["scope"]
         self.assertEqual(scope["articles"], [str(n) for n in range(31, 41)])
-        self.assertEqual(scope["applied_instruction_items"], list(range(25, 31)))
+        self.assertEqual(scope["applied_instruction_items"], list(range(25, 32)))
+        self.assertEqual(scope["partially_applied_instruction_items"], [32])
+        self.assertEqual(scope["held_subclauses"][0]["provision_id"], "article-40/paragraph-9")
         self.assertEqual(scope["held_instruction_items"], [])
         self.assertTrue(scope["derived_layer_only"])
         self.assertFalse(scope["historical_package_modified"])
@@ -47,16 +49,16 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
         self.assertEqual(self.batch["amendment_source"]["viewed_copy_byte_identity_to_archived_pdf"], "not_verified")
 
     def test_six_source_operations_are_verbatim_and_ordered(self):
-        self.assertEqual([row["item"] for row in self.batch["operations"]], list(range(25, 31)))
+        self.assertEqual([row["item"] for row in self.batch["operations"]], list(range(25, 33)))
         for row in self.batch["operations"]:
             source = self.source_operations[row["item"]]
             self.assertEqual(row["verbatim_instruction"], source["verbatim_instruction"])
             self.assertEqual(row["source_pages"], source["source_pages"])
             self.assertEqual(row["transcription_status"], "manually_transcribed_from_viewed_page_images")
-            self.assertEqual(row["application_status"], "applied_to_derived_revision_layer")
+            self.assertEqual(row["application_status"], "partially_applied_source_mismatch" if row["item"] == 32 else "applied_to_derived_revision_layer")
 
     def test_every_revision_is_linked_to_the_exact_mapped_provision(self):
-        self.assertEqual(len(self.batch["revisions"]), 14)
+        self.assertEqual(len(self.batch["revisions"]), 19)
         for revision in self.batch["revisions"]:
             mapping = self.mapped_operations[revision["operation_item"]]
             target = next(
@@ -117,23 +119,60 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
         self.assertIn("Кредитная организация обязана", before)
         self.assertNotIn("Кредитная организация обязана", after)
 
+    def test_article39_reference_is_updated(self):
+        row = next(r for r in self.batch["revisions"] if r["provision_id"] == "article-39/body-1")
+        self.assertIn("статье 60 Федерального закона от 12.06.2002 № 67-ФЗ", row["after_text"])
+        self.assertEqual(row["reference_occurrence_count"], 1)
+
+    def test_article40_reference_replacements_in_parts1_2_and7(self):
+        by_id = {r["provision_id"]: r for r in self.batch["revisions"]}
+        for provision_id, form in (
+            ("article-40/paragraph-1", "Федеральным законом"),
+            ("article-40/paragraph-2", "Федерального закона"),
+            ("article-40/paragraph-7", "Федерального закона"),
+        ):
+            row = by_id[provision_id]
+            self.assertIn(form + " от 12.06.2002 № 67-ФЗ", row["after_text"])
+            self.assertEqual(row["reference_occurrence_count"], 1)
+
+    def test_article40_part7_adds_both_voting_technology_sentences(self):
+        row = next(r for r in self.batch["revisions"] if r["provision_id"] == "article-40/paragraph-7")
+        self.assertIn("В качестве стационарных ящиков могут использоваться также технические средства подсчета голосов", row["after_text"])
+        self.assertIn("в том числе программно-технические комплексы обработки бюллетеней.", row["after_text"])
+        self.assertIn("При проведении электронного голосования используются комплексы для электронного голосования.", row["after_text"])
+        self.assertEqual(row["insertion_sentence_count"], 2)
+        self.assertEqual(row["reference_occurrence_count"], 1)
+        self.assertEqual(row["status"], "replaced_text")
+
+    def test_article40_part9_is_held_due_to_grammatical_source_mismatch(self):
+        row = next(r for r in self.batch["revisions"] if r["provision_id"] == "article-40/paragraph-9")
+        self.assertEqual(row["status"], "source_mismatch")
+        self.assertIsNone(row["after_text"])
+        self.assertEqual(row["required_source_phrase"], "Федерального закона")
+        self.assertEqual(row["observed_source_phrase"], "Федеральным законом")
+        self.assertNotIn("Федерального закона", row["before_text"])
+        self.assertIn("Федеральным законом", row["before_text"])
+
     def test_counts_and_lean_registry_match(self):
         self.assertEqual(self.batch["counts"], {
-            "selected_operations": 6,
-            "applied_operations": 6,
+            "selected_operations": 8,
+            "applied_operations": 7,
+            "partially_applied_operations": 1,
             "held_operations": 0,
-            "revision_records": 14,
-            "reference_occurrences_replaced": 5,
+            "revision_records": 19,
+            "reference_occurrences_replaced": 9,
             "removed_sentences": 1,
-            "inserted_sentences": 1,
+            "inserted_sentences": 3,
             "repealed_provisions": 1,
             "full_text_rewrites": 4,
-            "partial_text_replacements": 2,
-            "reference_revision_records": 5,
-            "replaced_text_records": 6,
+            "partial_text_replacements": 3,
+            "reference_revision_records": 8,
+            "replaced_text_records": 7,
             "inserted_text_records": 1,
             "removed_text_records": 1,
             "repealed_records": 1,
+            "source_mismatch_records": 1,
+            "combined_reference_and_insertion_records": 1,
         })
         for theorem in (
             "tverReferendum75ZOArticles31_40_revision_count",
@@ -141,6 +180,8 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
             "tverReferendum75ZOArticles31_40_inserted_sentence_count",
             "tverReferendum75ZOArticles31_40_removed_sentence_count",
             "tverReferendum75ZOArticles31_40_repealed_provision_count",
+            "tverReferendum75ZOArticles31_40_source_mismatch_count",
+            "tverReferendum75ZOArticles31_40_partially_applied_operations",
             "tverReferendum75ZOArticles31_40_applied_operations",
             "tverReferendum75ZOArticles31_40_not_authenticated",
             "tverReferendum75ZOArticles31_40_not_current_proven",

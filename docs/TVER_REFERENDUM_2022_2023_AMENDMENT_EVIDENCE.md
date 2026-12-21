@@ -55,4 +55,5 @@
 ```sh
 python -m unittest tests.test_tver_referendum_pre_75_zo_amendment_sources -v
 lake build
+python tools/export_tver_referendum_articles41_50_rules.py --check
 ```

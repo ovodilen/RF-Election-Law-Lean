@@ -185,7 +185,7 @@ def build_metadata(blocks: list[str], manifest: dict) -> dict:
         "edition": {
             "status": "not_verified_as_current_2026-12-19",
             "source_snapshot_note": (
-                "The user-supplied MHTML includes amendment notes through at least Law No. 44-ZO of 25.06.2021. "
+                "The user-supplied MHTML amendment-note header lists Law No. 83-ZO of 25.12.2023 as the latest listed amendment. "
                 "It predates the separately archived Law No. 75-ZO of 07.12.2026 and is not a consolidated 2026 edition."
             ),
             "latest_known_amendment_id": "tver-referendum-amendment-75-zo-2026",
@@ -226,7 +226,7 @@ def render_lean(data: dict) -> str:
         f"Source bytes: {SOURCE_LENGTH}; SHA-256: {SOURCE_SHA}.",
         "The source is a user-provided MHTML export with no embedded retrieval origin or TLS-authenticated capture evidence.",
         "The source snapshot predates the separately archived 2026 amendment No. 75-ZO; this module does not claim to represent the consolidated 2026 edition.",
-        "The secondary transcription lists no Articles 31–40 among those affected by the 2026 amendment; this is not proof that their wording is unchanged.",
+        "The secondary transcription identifies Articles 31, 32, 34, 35 and 37–40 as affected by Law No. 75-ZO; that impact is tracked separately and is not merged into these historical quotations.",
         "The Chapter VII heading between Articles 34 and 35 is retained separately from legal provisions.",
         "Standalone amendment notes in Articles 35, 37 and 39 are preserved as editorial records, not active Norms.",
         "NormKind and actor annotations are provisional lexical classifications; Lean checks inventory integrity, not legal interpretation or currentness.",

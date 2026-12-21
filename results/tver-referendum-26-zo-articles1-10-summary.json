@@ -256,5 +256,21 @@
   },
   "legal_interpretation_proven": false,
   "current_edition_proven": false,
-  "coverage_effect": "none; coverage remains locator_pending"
+  "coverage_effect": "none; coverage remains locator_pending",
+  "amendment_reconciliation": {
+    "law_83_zo_article_1_item_1": {
+      "amendment_citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+      "official_publication_number": "6900202312260001",
+      "source_pdf_kind": "user_supplied_scanned_publication_copy",
+      "source_pdf_sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+      "source_pdf_page": 1,
+      "article_1_item": 1,
+      "verbatim_instruction": "1) часть 1 статьи 8 дополнить словами «, за исключением случаев, предусмотренных пунктами 8 и 11 статьи 10¹ Федерального закона»;",
+      "target_article": "8",
+      "target_part": "1",
+      "mhtml_source_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+      "mhtml_observed_location": "article-7/paragraph-1",
+      "resolution": "The scanned Law No. 83-ZO instruction explicitly targets Article 8(1). The MHTML places the inserted words and its 83-ZO editorial marker under Article 7(1); the exporter removes that misplaced insertion from Article 7(1) and appends the exact words to Article 8(1)."
+    }
+  }
 }

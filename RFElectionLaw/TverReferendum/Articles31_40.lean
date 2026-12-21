@@ -8,7 +8,7 @@ Provisional provision-level formalization of Articles 31–40 of Tver Oblast Law
 Source bytes: 398264; SHA-256: d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90.
 The source is a user-provided MHTML export with no embedded retrieval origin or TLS-authenticated capture evidence.
 The source snapshot predates the separately archived 2026 amendment No. 75-ZO; this module does not claim to represent the consolidated 2026 edition.
-The secondary transcription lists no Articles 31–40 among those affected by the 2026 amendment; this is not proof that their wording is unchanged.
+The secondary transcription identifies Articles 31, 32, 34, 35 and 37–40 as affected by Law No. 75-ZO; that impact is tracked separately and is not merged into these historical quotations.
 The Chapter VII heading between Articles 34 and 35 is retained separately from legal provisions.
 Standalone amendment notes in Articles 35, 37 and 39 are preserved as editorial records, not active Norms.
 NormKind and actor annotations are provisional lexical classifications; Lean checks inventory integrity, not legal interpretation or currentness.

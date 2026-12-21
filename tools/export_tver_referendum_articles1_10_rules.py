@@ -338,8 +338,64 @@ def parse_articles(blocks: list[str], html_text: str) -> list[dict]:
     return articles
 
 
+def reconcile_2023_law83_article8_item1(articles: list[dict]) -> dict:
+    """Reconcile the MHTML's misplaced 83-ZO insertion to the primary instruction.
+
+    The scanned Law No. 83-ZO page 1 explicitly targets Article 8(1), while the
+    user-supplied MHTML places the inserted words and its revision marker in
+    Article 7(1). Keep both original MHTML strings for audit; do not modify the
+    source file itself.
+    """
+    article7 = next(article for article in articles if article["article_label"] == "7")
+    article8 = next(article for article in articles if article["article_label"] == "8")
+    provision7 = next(p for p in article7["provisions"] if p["provision_id"] == "article-7/paragraph-1")
+    provision8 = next(p for p in article8["provisions"] if p["provision_id"] == "article-8/paragraph-1")
+
+    misplaced_words = "за исключением случаев, предусмотренных пунктами 8 и 11 статьи 101 Федерального закона"
+    target_words = "за исключением случаев, предусмотренных пунктами 8 и 11 статьи 10¹ Федерального закона"
+    if misplaced_words not in provision7["text"] or "25.12.2023 г. № 83-ЗО" not in provision7["text"]:
+        raise ValueError("MHTML Article 7(1) no longer contains the expected 83-ZO placement conflict")
+    if target_words in provision8["text"]:
+        raise ValueError("Law No. 83-ZO item 1 appears to have already been applied to Article 8(1)")
+
+    source_article7_text = provision7["text"]
+    source_article8_text = provision8["text"]
+    corrected_article7_text, removed = re.subn(
+        r"\s*,\s*за исключением случаев,\s*предусмотренных пунктами 8 и 11 статьи 101 Федерального закона\s*\.\s*\(В редакции Закона Тверской области от 25\.12\.2023 г\. № 83-ЗО\)\s*$",
+        ".",
+        source_article7_text,
+    )
+    if removed != 1 or not source_article8_text.rstrip().endswith("."):
+        raise ValueError("Could not reconcile the MHTML placement against the numbered 83-ZO instruction")
+
+    provision7["source_text"] = source_article7_text
+    provision8["source_text"] = source_article8_text
+    provision7["text"] = corrected_article7_text
+    provision8["text"] = source_article8_text.rstrip()[:-1] + ", " + target_words + "."
+
+    return {
+        "amendment_citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+        "official_publication_number": "6900202312260001",
+        "source_pdf_kind": "user_supplied_scanned_publication_copy",
+        "source_pdf_sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+        "source_pdf_page": 1,
+        "article_1_item": 1,
+        "verbatim_instruction": "1) часть 1 статьи 8 дополнить словами «, за исключением случаев, предусмотренных пунктами 8 и 11 статьи 10¹ Федерального закона»;",
+        "target_article": "8",
+        "target_part": "1",
+        "mhtml_source_sha256": SOURCE_SHA,
+        "mhtml_observed_location": "article-7/paragraph-1",
+        "mhtml_observed_text": source_article7_text,
+        "mhtml_article_8_original_text": source_article8_text,
+        "resolved_article_7_text": provision7["text"],
+        "resolved_article_8_text": provision8["text"],
+        "resolution": "The scanned Law No. 83-ZO instruction explicitly targets Article 8(1). The MHTML places the inserted words and its 83-ZO editorial marker under Article 7(1); this exporter removes that misplaced insertion from Article 7(1) and appends the exact words to Article 8(1). Original MHTML texts are retained in source_text and the source file is not modified.",
+    }
+
+
 def build_metadata(blocks: list[str], manifest: dict, html_text: str) -> dict:
     articles = parse_articles(blocks, html_text)
+    amendment_reconciliation = reconcile_2023_law83_article8_item1(articles)
     provisions = [p for article in articles for p in article["provisions"]]
     return {
         "schema_version": 1,
@@ -364,7 +420,7 @@ def build_metadata(blocks: list[str], manifest: dict, html_text: str) -> dict:
         "edition": {
             "status": "not_verified_as_current_2026-12-16",
             "source_snapshot_note": (
-                "The MHTML includes amendment notes through at least Law No. 44-ZO of 25.06.2021. "
+                "The MHTML amendment-note header lists Law No. 83-ZO of 25.12.2023 as the latest listed amendment. "
                 "It predates the separately archived Law No. 75-ZO of 07.12.2026 and is not a consolidated 2026 edition."
             ),
             "latest_known_amendment_id": "tver-referendum-amendment-75-zo-2026",
@@ -394,6 +450,7 @@ def build_metadata(blocks: list[str], manifest: dict, html_text: str) -> dict:
             "structural_heading_count": sum(len(a["structural_headings"]) for a in articles),
         },
         "articles": articles,
+        "amendment_reconciliation": {"law_83_zo_article_1_item_1": amendment_reconciliation},
         "legal_interpretation_proven": False,
         "current_edition_proven": False,
     }
@@ -411,6 +468,7 @@ def render_lean(data: dict) -> str:
         "Provisional provision-level formalization of Articles 1–10 of Tver Oblast Law No. 26-ZO of 12 April 2007.",
         f"Source bytes: {SOURCE_LENGTH}; SHA-256: {SOURCE_SHA}.",
         "The source is a user-provided MHTML export with no embedded retrieval origin or TLS-authenticated capture evidence.",
+        "Law No. 83-ZO item 1 is reconciled to its explicit target, Article 8(1): the MHTML places the insertion under Article 7(1); both original MHTML strings are preserved in metadata.",
         "The source snapshot predates the separately archived 2026 amendment No. 75-ZO; this module does not claim to represent the consolidated 2026 edition.",
         "The 2026 amendment's impact on earlier articles is tracked separately and is not silently merged into these quotations.",
         "NormKind and actor annotations are provisional lexical classifications; Lean checks inventory integrity, not legal interpretation or currentness.",
@@ -556,6 +614,7 @@ def render(data: dict) -> dict[str, str]:
         "formalization_status": data["formalization_status"],
         "source": data["source"],
         "edition": data["edition"],
+        "amendment_reconciliation": data["amendment_reconciliation"],
         "amendment_context": data["amendment_context"],
         "counts": data["counts"],
         "legal_interpretation_proven": False,

@@ -69,11 +69,28 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         self.assertIn("priorAmendmentSourcePdfsUnarchived_true", self.evidence_lean)
         self.assertEqual(self.evidence_lean.count("verbatimOperationTextTranscribed := true"), 2)
 
+    def test_2026_amendment_article_impact_notes_are_not_false_negatives(self):
+        expected = {
+            "RFElectionLaw/TverReferendum/Articles21_30.lean": "identifies Articles 22 and 24–30 as affected",
+            "RFElectionLaw/TverReferendum/Articles31_40.lean": "identifies Articles 31, 32, 34, 35 and 37–40 as affected",
+            "RFElectionLaw/TverReferendum/Articles41_50.lean": "identifies Articles 41, 42, 42.1, 44–47 and 50 as affected",
+        }
+        for relative, phrase in expected.items():
+            content = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn(phrase, content)
+            self.assertNotIn("secondary transcription lists no Articles", content)
+
     def test_parent_law_is_not_misrepresented_as_current_consolidated_text(self):
         self.assertEqual(self.chain["coverage_policy"]["current_stage"], "locator_pending")
         self.assertNotEqual(self.chain["act"]["current_consolidated_text_capture_status"], "archived")
         self.assertEqual(self.chain["scope_history"]["prior_amendment_operation_count"], 21)
         self.assertIn("Archive the original user-supplied PDF binaries", self.chain["open_evidence_gaps"][0])
+        self.assertEqual(self.chain["scope_history"]["act_snapshot_contains_amendment_notes_through"], "2023-12-25")
+        self.assertEqual(len(self.chain["scope_history"]["prior_amendment_layers_identified_in_75_zo_preamble"]), 2)
+        reconciliation = self.chain["scope_history"]["law_83_zo_item_1_mhtml_placement_reconciliation"]
+        self.assertEqual(reconciliation["mhtml_observed_article"], "7")
+        self.assertEqual(reconciliation["legal_target_article"], "8")
+        self.assertEqual(reconciliation["source_pdf_page"], 1)
 
 
 if __name__ == "__main__":

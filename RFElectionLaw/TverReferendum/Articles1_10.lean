@@ -7,7 +7,7 @@ open RFElectionLaw.LegalNorm
 Provisional provision-level formalization of Articles 1–10 of Tver Oblast Law No. 26-ZO of 12 April 2007.
 Source bytes: 398264; SHA-256: d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90.
 The source is a user-provided MHTML export with no embedded retrieval origin or TLS-authenticated capture evidence.
-The page-1 scan of Law No. 83-ZO explicitly targets Article 8(1); the MHTML had placed the insertion under Article 7(1), so the quotation is reconciled against the scanned instruction.
+Law No. 83-ZO item 1 is reconciled to its explicit target, Article 8(1): the MHTML places the insertion under Article 7(1); both original MHTML strings are preserved in metadata.
 The source snapshot predates the separately archived 2026 amendment No. 75-ZO; this module does not claim to represent the consolidated 2026 edition.
 The 2026 amendment's impact on earlier articles is tracked separately and is not silently merged into these quotations.
 NormKind and actor annotations are provisional lexical classifications; Lean checks inventory integrity, not legal interpretation or currentness.

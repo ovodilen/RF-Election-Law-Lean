@@ -20,7 +20,7 @@
   },
   "edition": {
     "status": "not_verified_as_current_2026-12-16",
-    "source_snapshot_note": "The user-supplied MHTML amendment-note header lists Law No. 83-ZO of 25.12.2023 as the latest listed amendment. It predates the separately archived Law No. 75-ZO of 07.12.2026 and is not a consolidated 2026 edition.",
+    "source_snapshot_note": "The MHTML amendment-note header lists Law No. 83-ZO of 25.12.2023 as the latest listed amendment. It predates the separately archived Law No. 75-ZO of 07.12.2026 and is not a consolidated 2026 edition.",
     "latest_known_amendment_id": "tver-referendum-amendment-75-zo-2026"
   },
   "amendment_context": {
@@ -1246,8 +1246,6 @@
       "editorial_notes": []
     }
   ],
-  "legal_interpretation_proven": false,
-  "current_edition_proven": false,
   "amendment_reconciliation": {
     "law_83_zo_article_1_item_1": {
       "amendment_citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
@@ -1267,5 +1265,7 @@
       "resolved_article_8_text": "1. Референдум не назначается и не проводится в условиях военного или чрезвычайного положения, введенного на территории Российской Федерации либо территории Тверской области или на части этой территории, а также в течение трех месяцев после отмены военного или чрезвычайного положения, за исключением случаев, предусмотренных пунктами 8 и 11 статьи 10¹ Федерального закона.",
       "resolution": "The scanned Law No. 83-ZO instruction explicitly targets Article 8(1). The MHTML places the inserted words and its 83-ZO editorial marker under Article 7(1); this exporter removes that misplaced insertion from Article 7(1) and appends the exact words to Article 8(1). Original MHTML texts are retained in source_text and the source file is not modified."
     }
-  }
+  },
+  "legal_interpretation_proven": false,
+  "current_edition_proven": false
 }

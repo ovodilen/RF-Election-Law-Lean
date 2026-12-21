@@ -300,6 +300,20 @@
       "legal_target_article": "8",
       "legal_target_part": "1",
       "resolution": "Use the explicit target in the scanned amendment instruction. Remove the insertion and 83-ZO marker from Article 7(1) in the structured export, append the prescribed wording to Article 8(1), and retain the original MHTML wording in source_text and audit metadata."
+    },
+    "law_26_zo_article_48_item_11_mhtml_reconciliation": {
+      "amendment_citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+      "official_publication_number": "6900202207130015",
+      "source_pdf_sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+      "source_pdf_page": 4,
+      "article_1_item": 11,
+      "target_article": "48",
+      "target_part": "5",
+      "mhtml_source_sha256": "d45821274c72c524c86e27597afa5f79c996fca248ef8c0f4121ad0551688b90",
+      "mhtml_source_block_index": 714,
+      "confirmed_duplicate_date_phrase_removed": true,
+      "unresolved_second_replacement_source_phrase_found": false,
+      "note": "The first one-year retention replacement is reconciled in the structured Article 48(5) text with the original MHTML block preserved. The second replacement wording is not found in the parsed MHTML and is not reconstructed."
     }
   },
   "coverage_policy": {
@@ -313,6 +327,7 @@
     "Capture an authenticated official copy or another authoritative HTTPS rendition of the full consolidated Law No. 26-ZO, including all amendments effective after 25.12.2023.",
     "Verify byte identity between the manually reviewed 14-page Law No. 75-ZO publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",
     "Obtain or authenticate a primary full-text copy of Law No. 75-ZO and verify all 43 numbered operations against it; the current impact map remains secondary-transcription navigation evidence.",
-    "Apply 2026 amendment operations only after each operation has been verified against the authenticated primary copy and its effective-date rule."
+    "Apply 2026 amendment operations only after each operation has been verified against the authenticated primary copy and its effective-date rule.",
+    "Locate or obtain a primary source that contains the second Article 48(5) one-year retention replacement from Law No. 26-ZO item 11: the MHTML source does not contain the phrase “хранится не менее одного года” or its prescribed replacement."
   ]
 }

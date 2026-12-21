@@ -126,6 +126,28 @@ class TverReferendumArticles41To50Tests(unittest.TestCase):
             for x in self.status
         ))
 
+    def test_law26_zo_item11_article48_retention_reconciliation(self):
+        article48 = next(a for a in self.data["articles"] if a["article_label"] == "48")
+        provision = next(p for p in article48["provisions"] if p["provision_id"] == "article-48/paragraph-5")
+        date_phrase = "со дня опубликования официальных результатов референдума"
+        self.assertEqual(provision["text"].count(date_phrase), 1)
+        self.assertEqual(provision["source_text"].count(date_phrase), 2)
+        self.assertIn("не менее пяти лет", provision["text"])
+        self.assertIn("13.07.2022 г. № 26-ЗО", provision["text"])
+        audit = self.data["amendment_reconciliation"]["law_26_zo_article_1_item_11"]
+        self.assertEqual(audit["source_pdf_sha256"], "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0")
+        self.assertEqual(audit["source_pdf_page"], 4)
+        self.assertEqual(audit["article_1_item"], 11)
+        self.assertEqual(audit["target_article"], "48")
+        self.assertEqual(audit["target_part"], "5")
+        self.assertEqual(audit["mhtml_source_block_index"], provision["source_block_index"])
+        self.assertEqual(audit["resolved_text"], provision["text"])
+        unresolved = audit["unresolved_replacement"]
+        self.assertFalse(unresolved["source_phrase_found_in_mhtml"])
+        self.assertEqual(unresolved["source_phrase_source_block_indices"], [])
+        self.assertIn("all parsed paragraph and heading text blocks", unresolved["search_scope"])
+        self.assertIn("not reconstructed", unresolved["resolution"])
+
     def test_amendment_and_currentness_are_not_overclaimed(self):
         context = self.data["amendment_context"]
         self.assertEqual(

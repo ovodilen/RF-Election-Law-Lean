@@ -146,6 +146,7 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
                 self.assertIn(row, self.application_lean)
                 total += 1
         self.assertEqual(total, 21)
+        self.assertIn("в части 17 слова «членах участковой комиссии референдума с правом совещательного голоса» исключить;", self.lean)
 
     def test_application_evidence_matches_article_package_text(self):
         for amendment in self.application_audit["amendments"]:
@@ -165,18 +166,46 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
                     for phrase in evidence.get("source_not_contains", []):
                         self.assertNotIn(phrase, provision.get("source_text", ""))
 
-    def test_article44_part17_source_conflict_is_preserved(self):
+    def test_article44_part17_source_conflict_matches_scanned_deletion(self):
         text = self.article_provisions["44"]["article-44/paragraph-17"]["text"]
+        phrase = "членах участковой комиссии референдума с правом совещательного голоса"
         self.assertIn("сведения о, проводивших голосование вне помещения для голосования", text)
-        self.assertIn("членах участковой комиссии референдума с правом совещательного голоса", text)
-        self.assertNotIn("членам участковой комиссии референдума с правом совещательного голоса", text)
+        self.assertIn(phrase, text)
+
+        amendment = next(
+            row for row in self.operations["amendments"]
+            if row["official_publication_number"] == "6900202207130015"
+        )
+        instruction = next(row for row in amendment["operations"] if row["item"] == 8)["verbatim_instruction"]
+        self.assertIn(
+            "а) в части 6 слова «членам участковой комиссии референдума с правом совещательного голоса» исключить;",
+            instruction,
+        )
+        self.assertIn(
+            "в) в части 17 слова «членах участковой комиссии референдума с правом совещательного голоса» исключить;",
+            instruction,
+        )
+        conflict = self.chain["scope_history"]["law_26_zo_article_44_item_8c_mhtml_conflict"]
+        self.assertEqual(conflict["instruction_target_phrase"], phrase)
+        self.assertTrue(conflict["mhtml_contains_instruction_target"])
+        self.assertEqual(conflict["conflict_kind"], "deletion_instruction_not_reflected_in_mhtml_snapshot")
+        self.assertIn("членах участковой комиссии референдума с правом совещательного голоса", conflict["exact_instruction"])
 
     def test_article48_partial_reconciliation_is_preserved(self):
         provision = self.article_provisions["48"]["article-48/paragraph-5"]
         phrase = "со дня опубликования официальных результатов референдума"
         self.assertEqual(provision["text"].count(phrase), 1)
         self.assertEqual(provision["source_text"].count(phrase), 2)
-        self.assertFalse(self.chain["scope_history"]["law_26_zo_article_48_item_11_mhtml_reconciliation"]["unresolved_second_replacement_source_phrase_found"])
+
+        conflict = self.chain["scope_history"]["law_26_zo_article_48_item_11_mhtml_reconciliation"]
+        second = conflict["second_replacement"]
+        self.assertFalse(second["old_text_found_in_mhtml_source_text"])
+        self.assertFalse(second["new_text_found_in_mhtml_source_text"])
+        self.assertFalse(second["old_text_found_in_structured_text"])
+        self.assertFalse(second["new_text_found_in_structured_text"])
+        self.assertEqual(second["disposition"], "unresolved_not_reconstructed")
+        self.assertNotIn(second["old_text"], provision["source_text"])
+        self.assertNotIn(second["new_text"], provision["source_text"])
 
 
     def test_archived_amendment_pdfs_match_the_recorded_scans_and_manifests(self):

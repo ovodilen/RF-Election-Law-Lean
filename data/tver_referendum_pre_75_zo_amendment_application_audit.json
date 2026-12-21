@@ -289,13 +289,20 @@
                 "сведения о, проводивших голосование вне помещения для голосования",
                 "членах участковой комиссии референдума с правом совещательного голоса"
               ],
-              "not_contains": [
-                "членам участковой комиссии референдума с правом совещательного голоса"
-              ],
+              "not_contains": [],
               "source_contains": [],
               "source_not_contains": []
             }
-          ]
+          ],
+          "source_conflict": {
+            "source_pdf_page": 4,
+            "subitem": "в",
+            "instruction": "в части 17 слова «членах участковой комиссии референдума с правом совещательного голоса» исключить;",
+            "deletion_target": "членах участковой комиссии референдума с правом совещательного голоса",
+            "mhtml_still_contains_deletion_target": true,
+            "mhtml_damaged_context": "сведения о, проводивших голосование вне помещения для голосования",
+            "assessment": "The scanned instruction and MHTML residue use the same case form. The MHTML still contains the exact phrase that the amendment orders deleted, and the surrounding clause is damaged; preserve the historical source text and do not infer a corrected consolidated wording."
+          }
         },
         {
           "item": 9,
@@ -450,7 +457,20 @@
               "source_contains": [],
               "source_not_contains": []
             }
-          ]
+          ],
+          "source_conflict": {
+            "source_pdf_page": 4,
+            "target_provision": "article-48/paragraph-5",
+            "replacement_instruction": {
+              "old_text": "хранится не менее одного года",
+              "new_text": "хранится не менее одного года со дня опубликования итогов голосования и результатов референдума"
+            },
+            "old_text_found_in_mhtml_source_text": false,
+            "new_text_found_in_mhtml_source_text": false,
+            "old_text_found_in_structured_text": false,
+            "new_text_found_in_structured_text": false,
+            "assessment": "The first and third replacements from item 11 are reflected in the structured snapshot, but the second replacement target and its replacement text are absent from both the raw MHTML block and structured Article 48(5). Do not reconstruct the missing clause."
+          }
         }
       ]
     },

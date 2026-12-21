@@ -338,6 +338,19 @@ jobs:
             data/tver_referendum_pre_75_zo_amendment_sources.json
             docs/TVER_REFERENDUM_2022_2023_AMENDMENT_EVIDENCE.md
 
+      - name: Commit generated Tver referendum Articles 1–10 outputs
+        if: github.event_name == 'push' && github.ref_type == 'branch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RFElectionLaw/TverReferendum/Articles1_10.lean data/tver_referendum_articles1_10_metadata.json results/tver-referendum-26-zo-articles1-10-rules.jsonl results/tver-referendum-26-zo-articles1-10-rules.csv results/tver-referendum-26-zo-articles1-10-structural-headings.jsonl results/tver-referendum-26-zo-articles1-10-amendment-impact.jsonl results/tver-referendum-26-zo-articles1-10-summary.json
+          if git diff --cached --quiet; then
+            echo "Generated outputs are already committed."
+            exit 0
+          fi
+          git commit -m "Generate Tver referendum Articles 1–10 outputs"
+          git push
+
       - name: Commit generated Tver referendum Articles 11–20 outputs
         if: github.event_name == 'push' && github.ref_type == 'branch'
         run: |

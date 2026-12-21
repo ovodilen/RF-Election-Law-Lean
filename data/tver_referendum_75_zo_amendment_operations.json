@@ -48,7 +48,10 @@
     "exact_quoted_legal_text": false,
     "byte_identity_to_repository_archive": "not_verified",
     "secondary_ocr_role": "cross-check and navigation only; not a verbatim citation source",
-    "base_law_consolidation_claimed": false
+    "base_law_consolidation_claimed": false,
+    "exact_transition_clause_quoted_from_viewed_copy": true,
+    "transition_quote_source_page": 14,
+    "transition_quote_byte_identity_to_repository_archive": "not_verified"
   },
   "transition": {
     "base_act_article": "37",
@@ -60,7 +63,15 @@
     "rule": "Parts 10 and 11 of Article 37, concerning remote opening of special referendum-fund accounts, apply to legal relations connected with referendums appointed after 2028-01-01.",
     "source": "Article 2, part 2 of Law No. 75-ZO",
     "exact_primary_wording_status": "visually_reviewed_on_separate_publication_copy_byte_identity_to_archived_pdf_not_verified",
-    "page_image_reviewed": true
+    "page_image_reviewed": true,
+    "reviewed_copy_transcription": {
+      "source_page": 14,
+      "viewed_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+      "transcription_method": "manual transcription from the page-14 image of the viewed publication copy",
+      "verbatim_text": "Положения частей 10 и 11 статьи 37 закона Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области» (в редакции настоящего закона) в части открытия специальных счетов референдума без личного присутствия (дистанционно) применяются к правоотношениям, возникшим в связи с проведением референдумов, назначенных после 1 января 2028 года.",
+      "byte_identity_to_archived_repository_pdf": "not_verified",
+      "limitation": "The viewed publication copy has not been byte-compared with sources/tver/2026-75-ZO.pdf; this transcription is grounded in the viewed page image only."
+    }
   },
   "operation_count": 43,
   "article_label_count": 43,

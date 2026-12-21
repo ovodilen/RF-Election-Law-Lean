@@ -109,6 +109,33 @@ class TverReferendum75ZOOperationTests(unittest.TestCase):
         self.assertEqual(transition["application_after"], "2028-01-01")
         self.assertIn("after 2028-01-01", transition["rule"])
 
+
+    def test_transition_clause_is_transcribed_from_page_14_with_archive_limitation(self):
+        transition = self.ledger["transition"]
+        transcription = transition["reviewed_copy_transcription"]
+        expected = "Положения частей 10 и 11 статьи 37 закона Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области» (в редакции настоящего закона) в части открытия специальных счетов референдума без личного присутствия (дистанционно) применяются к правоотношениям, возникшим в связи с проведением референдумов, назначенных после 1 января 2028 года."
+        self.assertEqual(transcription["source_page"], 14)
+        self.assertEqual(transcription["viewed_copy_url"], "https://infocodex.ru/pdfpub/6900202612100005.pdf")
+        self.assertEqual(transcription["verbatim_text"], expected)
+        self.assertEqual(
+            transcription["byte_identity_to_archived_repository_pdf"],
+            "not_verified",
+        )
+        self.assertTrue(
+            self.ledger["evidence_policy"]["exact_transition_clause_quoted_from_viewed_copy"]
+        )
+        self.assertFalse(self.ledger["evidence_policy"]["exact_quoted_legal_text"])
+        self.assertIn(json.dumps(expected, ensure_ascii=False), self.lean)
+        self.assertIn("amendment75ZOTransitionArchivedPdfIdentity_false", self.lean)
+        self.assertEqual(
+            self.impact["transition"]["reviewed_copy_transcription"],
+            transcription,
+        )
+        self.assertEqual(
+            self.impact["primary_pdf_visual_review"]["reviewed_transition_clause"]["page"],
+            14,
+        )
+
     def test_ledger_keeps_base_law_currentness_unproven(self):
         status = self.impact["project_status"]
         self.assertTrue(status["amendment_operations_merged_into_lean"])

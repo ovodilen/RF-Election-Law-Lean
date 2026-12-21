@@ -8,7 +8,8 @@ namespace RFElectionLaw.TverReferendum
   Classifications and page references were made by manually reviewing pages 1–14
   of https://infocodex.ru/pdfpub/6900202612100005.pdf.
   The viewed copy was not byte-compared with sources/tver/2026-75-ZO.pdf.
-  This module stores operation descriptions, not verbatim amendment quotations.
+  This module stores operation descriptions and one manually transcribed transition
+  clause from page 14; the quotation is not asserted byte-identical to the archived PDF.
   It does not apply the operations to historical MHTML-derived base-law modules.
   The supplied base-law snapshot predates amendment layers identified in the
   preamble to Law No. 75-ZO, including amendments from 2022 and 2023.
@@ -111,5 +112,42 @@ theorem amendment75ZOActionCount_exact :
 theorem amendment75ZOAllSourcePagesValid_true :
     amendment75ZOAllSourcePagesValid = true := by
   decide
+
+
+structure Amendment75ZOTransition where
+  baseArticle : String
+  baseParts : List String
+  applicationAfter : String
+  sourcePage : Nat
+  viewedCopyUrl : String
+  verbatimText : String
+  byteIdentityToArchivedPdf : Bool
+  deriving Repr
+
+def amendment75ZOTransition : Amendment75ZOTransition := {
+  baseArticle := "37"
+  baseParts := ["10", "11"]
+  applicationAfter := "2028-01-01"
+  sourcePage := 14
+  viewedCopyUrl := "https://infocodex.ru/pdfpub/6900202612100005.pdf"
+  verbatimText := "Положения частей 10 и 11 статьи 37 закона Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области» (в редакции настоящего закона) в части открытия специальных счетов референдума без личного присутствия (дистанционно) применяются к правоотношениям, возникшим в связи с проведением референдумов, назначенных после 1 января 2028 года."
+  byteIdentityToArchivedPdf := false
+}
+
+theorem amendment75ZOTransitionParts_exact :
+    amendment75ZOTransition.baseParts = ["10", "11"] := by
+  rfl
+
+theorem amendment75ZOTransitionPage_exact :
+    amendment75ZOTransition.sourcePage = 14 := by
+  rfl
+
+theorem amendment75ZOTransitionText_exact :
+    amendment75ZOTransition.verbatimText = "Положения частей 10 и 11 статьи 37 закона Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области» (в редакции настоящего закона) в части открытия специальных счетов референдума без личного присутствия (дистанционно) применяются к правоотношениям, возникшим в связи с проведением референдумов, назначенных после 1 января 2028 года." := by
+  rfl
+
+theorem amendment75ZOTransitionArchivedPdfIdentity_false :
+    amendment75ZOTransition.byteIdentityToArchivedPdf = false := by
+  rfl
 
 end RFElectionLaw.TverReferendum

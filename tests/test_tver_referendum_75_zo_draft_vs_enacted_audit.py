@@ -54,7 +54,7 @@ class TverReferendum75ZODraftVsEnactedAuditTests(unittest.TestCase):
         final_operation = self.ledger["operations"][38]["verbatim_instruction"]
         self.assertIn("дополнить частью 3¹", final_operation)
         self.assertIn("сводная таблица и протокол об итогах голосования", final_operation)
-        self.assertIn("иным локатором и субъектом", self.audit["comparison"]["omitted_draft_item"]["consequence"])
+        self.assertIn("not identical in its stated decision-maker and target provision", self.audit["comparison"]["omitted_draft_item"]["consequence"])
 
     def test_transition_clause_changes_from_punkty_to_chasti(self):
         draft = self.audit["draft"]["transition_clause"]["wording"]

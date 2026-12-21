@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "act": {
+    "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "official_publication_number": "6900202612100005",
+    "adopted_on": "2026-12-07"
+  },
+  "entry_into_force_rule": {
+    "provision": "Статья 2, часть 1",
+    "text": "Настоящий закон вступает в силу со дня его официального опубликования.",
+    "visual_review_source": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+    "page": 14,
+    "corroborating_transcription_source": "https://zakonbaza.com/zakon-tverskaya-oblast-2026-12-07-75-zo/",
+    "transcription_source_note": "Вторичная текстовая страница указывает, что текст получен по данным publication.pravo.gov.ru, и предупреждает о возможных ошибках распознавания."
+  },
+  "official_publication": {
+    "date": "2026-12-10",
+    "portal_record_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+    "independent_metadata_mirrors": [
+      {
+        "name": "IPBD.RU",
+        "url": "https://ipbd.ru/doc/6900202612100005/",
+        "records_publication_number": "6900202612100005",
+        "records_publication_date": "2026-12-10",
+        "is_official_publisher": false
+      },
+      {
+        "name": "ИнфоКодекс",
+        "url": "https://infocodex.ru/region/act.php?id=7670892",
+        "records_publication_number": "6900202612100005",
+        "records_publication_date": "2026-12-10",
+        "is_official_publisher": false
+      }
+    ]
+  },
+  "catalog_metadata_conflict": {
+    "catalog_owner": "Законодательное Собрание Тверской области",
+    "catalog_url": "https://zsto.ru/activity/legislation/145611/?special_version=N",
+    "catalog_adopted_on": "2026-12-07",
+    "catalog_effective_on": "2026-12-07",
+    "discrepancy": "Каталог указывает одну и ту же дату для принятия и вступления в силу; это поле не согласуется с правилом статьи 2, части 1, применённым к дате официального опубликования."
+  },
+  "determination": {
+    "effective_from": "2026-12-10",
+    "derivation": "Статья 2, часть 1 связывает вступление в силу с официальным опубликованием; дата публикации № 6900202612100005 в двух независимых информационных зеркалах указана как 10.12.2026.",
+    "status": "derived_from_statutory_rule_and_publication_metadata_with_source_identity_limit"
+  },
+  "provenance_limits": [
+    "Прямой HTTPS-адрес записи на publication.pravo.gov.ru не удалось открыть при этой проверке; дата публикации сверена по двум независимым информационным зеркалам, а официальный URL сохранён как локатор.",
+    "Визуально просмотренная 14-страничная копия и архивный sources/tver/2026-75-ZO.pdf не сопоставлены побайтно.",
+    "Архивный PDF был получен по HTTP без TLS-аутентификации; его SHA-256 закрепляет байты в репозитории, но не удостоверяет сервер или происхождение.",
+    "Дата 10.12.2026 остаётся выводом из текста статьи 2, части 1, и метаданных официальной публикации; поле каталога ZSTO на 07.12.2026 сохранено в аудите как противоречащее сведение, а не переписано."
+  ]
+}

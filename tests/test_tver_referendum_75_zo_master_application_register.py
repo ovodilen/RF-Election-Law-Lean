@@ -114,6 +114,17 @@ class TverReferendum75ZOMasterApplicationRegisterTests(unittest.TestCase):
         self.assertEqual(mismatches[1]["required_source_phrase"], "Федерального закона")
         self.assertEqual(mismatches[1]["observed_source_phrase"], "Федеральным законом")
 
+    def test_external_corroboration_is_recorded_without_clearing_source_mismatch(self):
+        mismatches = self.master["unresolved_source_mismatches"]
+        self.assertEqual([row["operation_item"] for row in mismatches], [1, 32])
+        for row in mismatches:
+            self.assertTrue(row["secondary_corroboration"]["held_status_retained"])
+            self.assertEqual(
+                row["secondary_corroboration"]["audit_path"],
+                "data/tver_referendum_26_zo_external_corroboration_audit.json",
+            )
+        self.assertEqual(self.master["scope"]["repository_coverage_stage"], "locator_pending")
+
     def test_batch_summary_matches_six_application_packages(self):
         self.assertEqual(len(self.master["batches"]), 6)
         for summary, batch in zip(self.master["batches"], self.batches):

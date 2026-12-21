@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-21",
+  "parent_act": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+  "draft": {
+    "title": "Проект закона Тверской области «О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+    "source_url": "https://www.zsto.ru/upload/iblock/aa8/378r7xm5iywbfo1y94w7yearajjol2yb.pdf",
+    "source_host": "Законодательное Собрание Тверской области",
+    "source_status": "official_assembly_hosted_draft_not_enacted",
+    "visible_draft_marker": "Проект",
+    "page_count": 21,
+    "numbered_instruction_count": 44,
+    "article_targets": [
+      "1",
+      "2",
+      "4",
+      "7",
+      "8",
+      "9",
+      "11",
+      "12",
+      "13",
+      "14",
+      "14¹",
+      "15",
+      "16",
+      "17",
+      "19",
+      "20",
+      "22",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "34",
+      "35",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "42.1",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "50",
+      "51",
+      "53",
+      "54"
+    ],
+    "article48_proposal": {
+      "draft_item": 40,
+      "target_article": "48",
+      "target_part": "7",
+      "instruction": "40) статью 48 дополнить частью 7 следующего содержания: «7. По решению избирательной комиссии Тверской области, сводная таблица и протокол об итогах голосования могут быть составлены в электронном виде.»;",
+      "printed_page": 20,
+      "evidence_url": "https://www.zsto.ru/upload/iblock/aa8/378r7xm5iywbfo1y94w7yearajjol2yb.pdf"
+    },
+    "transition_clause": {
+      "printed_page": 20,
+      "wording": "Положения пунктов 10 и 11 статьи 37 закона Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области» (в редакции настоящего закона) в части открытия специальных счетов референдума без личного присутствия (дистанционно) применяются к правоотношениям, возникшим в связи с проведением референдумов, назначенных после 1 января 2028 года."
+    },
+    "binary_archived_in_repository": false,
+    "archive_note": "В этом аудите сохранён официальный URL и визуально сверенный текст соответствующих страниц; байтовая копия проекта в репозитории не создана."
+  },
+  "enacted": {
+    "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+    "official_publication_number": "6900202612100005",
+    "official_publication_date": "2026-12-10",
+    "official_record_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
+    "reviewed_publication_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+    "reviewed_publication_copy_page_count": 14,
+    "numbered_instruction_count": 43,
+    "article_targets": [
+      {
+        "item": 1,
+        "article_label": "1"
+      },
+      {
+        "item": 2,
+        "article_label": "2"
+      },
+      {
+        "item": 3,
+        "article_label": "4"
+      },
+      {
+        "item": 4,
+        "article_label": "7"
+      },
+      {
+        "item": 5,
+        "article_label": "8"
+      },
+      {
+        "item": 6,
+        "article_label": "9"
+      },
+      {
+        "item": 7,
+        "article_label": "11"
+      },
+      {
+        "item": 8,
+        "article_label": "12"
+      },
+      {
+        "item": 9,
+        "article_label": "13"
+      },
+      {
+        "item": 10,
+        "article_label": "14"
+      },
+      {
+        "item": 11,
+        "article_label": "14¹"
+      },
+      {
+        "item": 12,
+        "article_label": "15"
+      },
+      {
+        "item": 13,
+        "article_label": "16"
+      },
+      {
+        "item": 14,
+        "article_label": "17"
+      },
+      {
+        "item": 15,
+        "article_label": "19"
+      },
+      {
+        "item": 16,
+        "article_label": "20"
+      },
+      {
+        "item": 17,
+        "article_label": "22"
+      },
+      {
+        "item": 18,
+        "article_label": "24"
+      },
+      {
+        "item": 19,
+        "article_label": "25"
+      },
+      {
+        "item": 20,
+        "article_label": "26"
+      },
+      {
+        "item": 21,
+        "article_label": "27"
+      },
+      {
+        "item": 22,
+        "article_label": "28"
+      },
+      {
+        "item": 23,
+        "article_label": "29"
+      },
+      {
+        "item": 24,
+        "article_label": "30"
+      },
+      {
+        "item": 25,
+        "article_label": "31"
+      },
+      {
+        "item": 26,
+        "article_label": "32"
+      },
+      {
+        "item": 27,
+        "article_label": "34"
+      },
+      {
+        "item": 28,
+        "article_label": "35"
+      },
+      {
+        "item": 29,
+        "article_label": "37"
+      },
+      {
+        "item": 30,
+        "article_label": "38"
+      },
+      {
+        "item": 31,
+        "article_label": "39"
+      },
+      {
+        "item": 32,
+        "article_label": "40"
+      },
+      {
+        "item": 33,
+        "article_label": "41"
+      },
+      {
+        "item": 34,
+        "article_label": "42"
+      },
+      {
+        "item": 35,
+        "article_label": "42.1"
+      },
+      {
+        "item": 36,
+        "article_label": "44"
+      },
+      {
+        "item": 37,
+        "article_label": "45"
+      },
+      {
+        "item": 38,
+        "article_label": "46"
+      },
+      {
+        "item": 39,
+        "article_label": "47"
+      },
+      {
+        "item": 40,
+        "article_label": "50"
+      },
+      {
+        "item": 41,
+        "article_label": "51"
+      },
+      {
+        "item": 42,
+        "article_label": "53"
+      },
+      {
+        "item": 43,
+        "article_label": "54"
+      }
+    ],
+    "transition_clause": {
+      "printed_page": 14,
+      "wording": "Положения частей 10 и 11 статьи 37 закона Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области» (в редакции настоящего закона) в части открытия специальных счетов референдума без личного присутствия (дистанционно) применяются к правоотношениям, возникшим в связи с проведением референдумов, назначенных после 1 января 2028 года."
+    },
+    "article47_part_3_1": {
+      "enacted_item": 39,
+      "provision": "Часть 3¹ статьи 47",
+      "verbatim_excerpt": "По решению комиссии, организующей референдум, в порядке, установленном Центральной избирательной комиссией Российской Федерации, сводная таблица и протокол об итогах голосования могут быть составлены в электронном виде.",
+      "present": true
+    },
+    "article48_amended_by_75_zo": false,
+    "final_binary_byte_identity_to_reviewed_copy": "not_verified",
+    "archived_binary_path": "sources/tver/2026-75-ZO.pdf",
+    "archived_binary_retrieval_transport": "http_without_tls_authentication"
+  },
+  "comparison": {
+    "scope": "numbered-item article-target inventory and two visually verified textual differences; not a full lexical diff of every instruction",
+    "draft_item_count": 44,
+    "enacted_item_count": 43,
+    "target_sequence_alignment_after_draft_item_40_exclusion": [
+      {
+        "draft_item": 1,
+        "enacted_item": 1,
+        "article_label": "1",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 2,
+        "enacted_item": 2,
+        "article_label": "2",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 3,
+        "enacted_item": 3,
+        "article_label": "4",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 4,
+        "enacted_item": 4,
+        "article_label": "7",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 5,
+        "enacted_item": 5,
+        "article_label": "8",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 6,
+        "enacted_item": 6,
+        "article_label": "9",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 7,
+        "enacted_item": 7,
+        "article_label": "11",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 8,
+        "enacted_item": 8,
+        "article_label": "12",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 9,
+        "enacted_item": 9,
+        "article_label": "13",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 10,
+        "enacted_item": 10,
+        "article_label": "14",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 11,
+        "enacted_item": 11,
+        "article_label": "14¹",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 12,
+        "enacted_item": 12,
+        "article_label": "15",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 13,
+        "enacted_item": 13,
+        "article_label": "16",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 14,
+        "enacted_item": 14,
+        "article_label": "17",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 15,
+        "enacted_item": 15,
+        "article_label": "19",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 16,
+        "enacted_item": 16,
+        "article_label": "20",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 17,
+        "enacted_item": 17,
+        "article_label": "22",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 18,
+        "enacted_item": 18,
+        "article_label": "24",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 19,
+        "enacted_item": 19,
+        "article_label": "25",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 20,
+        "enacted_item": 20,
+        "article_label": "26",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 21,
+        "enacted_item": 21,
+        "article_label": "27",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 22,
+        "enacted_item": 22,
+        "article_label": "28",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 23,
+        "enacted_item": 23,
+        "article_label": "29",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 24,
+        "enacted_item": 24,
+        "article_label": "30",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 25,
+        "enacted_item": 25,
+        "article_label": "31",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 26,
+        "enacted_item": 26,
+        "article_label": "32",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 27,
+        "enacted_item": 27,
+        "article_label": "34",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 28,
+        "enacted_item": 28,
+        "article_label": "35",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 29,
+        "enacted_item": 29,
+        "article_label": "37",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 30,
+        "enacted_item": 30,
+        "article_label": "38",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 31,
+        "enacted_item": 31,
+        "article_label": "39",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 32,
+        "enacted_item": 32,
+        "article_label": "40",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 33,
+        "enacted_item": 33,
+        "article_label": "41",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 34,
+        "enacted_item": 34,
+        "article_label": "42",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 35,
+        "enacted_item": 35,
+        "article_label": "42.1",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 36,
+        "enacted_item": 36,
+        "article_label": "44",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 37,
+        "enacted_item": 37,
+        "article_label": "45",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 38,
+        "enacted_item": 38,
+        "article_label": "46",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 39,
+        "enacted_item": 39,
+        "article_label": "47",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 41,
+        "enacted_item": 40,
+        "article_label": "50",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 42,
+        "enacted_item": 41,
+        "article_label": "51",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 43,
+        "enacted_item": 42,
+        "article_label": "53",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      },
+      {
+        "draft_item": 44,
+        "enacted_item": 43,
+        "article_label": "54",
+        "alignment": "same_article_target_after_draft_item_40_exclusion"
+      }
+    ],
+    "aligned_item_count": 43,
+    "omitted_draft_item": {
+      "draft_item": 40,
+      "target_article": "48",
+      "change": "add_part_7",
+      "disposition": "not_present_in_enacted_75_ZO_instruction_ledger",
+      "consequence": "The draft proposed a new Article 48(7) allowing the Tver Oblast Election Commission to decide that the summary table and voting-results protocol may be prepared electronically. The enacted operation list has no Article 48 change. The enacted Article 47(3¹) provision remains and covers electronic summary tables and protocols by decision of the commission organizing the referendum; it is not identical in its stated decision-maker and target provision."
+    },
+    "transition_wording_change": {
+      "draft": "пунктов 10 и 11 статьи 37",
+      "enacted": "частей 10 и 11 статьи 37",
+      "disposition": "draft_structure_wording_changed_in_enacted_text",
+      "effect": "The final text explicitly refers to parts 10 and 11 of Article 37, not numbered items/points. The 2028 deferred-application locator in the repository follows the enacted wording."
+    },
+    "remaining_items_text_identity": "not_asserted_by_this_target-inventory audit",
+    "current_consolidated_parent_text_proven": false,
+    "coverage_stage_change": false,
+    "coverage_stage": "locator_pending"
+  },
+  "evidence_limits": [
+    "The draft PDF is hosted on the official ZSTO website and visually begins with the word «Проект»; it is not itself an enacted law.",
+    "The final Article 2(2) wording was visually reviewed in the 14-page publication copy hosted by Infocodex; that copy has not been proven byte-identical to the archived PDF in Git.",
+    "The audit aligns the numbered article-target sequence and records two exact textual differences; it does not claim that every remaining phrase in all 43 operations is textually identical between draft and enacted version.",
+    "The draft PDF binary is not archived in the repository; the official URL and reviewed page references are recorded."
+  ]
+}

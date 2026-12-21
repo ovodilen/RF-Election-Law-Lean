@@ -8,8 +8,9 @@ Tver Oblast Law No. 75-ZO of 7 December 2026.
 
 Operations 41–43 update one Federal Law No. 67-FZ reference in each of
 Article 51(6), Article 53(1), and Article 54 subitem «д». The original
-article and appendix package is not edited. Appendix 1 remains active and
-Appendix 2 remains repealed as recorded by the historical base snapshot.
+article and appendix package is not edited. Appendix 1 is marked repealed by
+Tver Oblast Law No. 77-ZO of 7 November 2014; Appendix 2 is active or has no
+repeal marker in the historical base snapshot.
 
 This is not a consolidated current-law module: the MHTML source origin is
 unauthenticated, and the 75-ZO PDF archive was retrieved over HTTP without

@@ -461,5 +461,15 @@
     "checked_on": "2026-12-21",
     "result": "parent_act_secondary_card_found_but_consolidated_current_body_not_proven",
     "stage_change": false
+  },
+  "draft_vs_enacted_75_zo_audit": {
+    "path": "data/tver_referendum_75_zo_draft_vs_enacted_audit.json",
+    "checked_on": "2026-12-21",
+    "draft_item_count": 44,
+    "enacted_item_count": 43,
+    "confirmed_draft_only_article48_item": 40,
+    "confirmed_transition_reference_wording_change": true,
+    "comparison_scope": "article_target_inventory_and_two_visual_textual_differences_not_full_lexical_diff",
+    "coverage_stage_changed": false
   }
 }

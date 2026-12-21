@@ -224,7 +224,12 @@
         "Article 2 part 1: the law enters into force on the day of its official publication.",
         "Article 2 part 2: the delayed application provision concerns Parts 10 and 11 of Article 37 of Law No. 26-ZO."
       ],
-      "limitation": "The viewed publication copy was not byte-compared with the HTTP-retrieved PDF archived in the repository; the review confirms wording in the viewed copy, not byte identity of the two artifacts."
+      "limitation": "The viewed publication copy was not byte-compared with the HTTP-retrieved PDF archived in the repository; the review confirms wording in the viewed copy, not byte identity of the two artifacts.",
+      "reviewed_transition_clause": {
+        "page": 14,
+        "transcription_status": "manually_transcribed_from_viewed_copy_page_image",
+        "byte_identity_to_archived_repository_pdf": "not_verified"
+      }
     },
     "effective_date": "2026-12-10",
     "reconciliation_status": "The 43 amendment operations are recorded in a separate Lean ledger after page-image review. They are not applied to historical base-law quotations; byte identity of the viewed copy to the archived PDF is not verified.",

@@ -29,7 +29,7 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
             row["item"]: row for row in cls.ledger["operations"] if 25 <= row["item"] <= 32
         }
         cls.mapped_operations = {
-            row["item"]: row for row in cls.mapping["operations"] if 25 <= row["item"] <= 30
+            row["item"]: row for row in cls.mapping["operations"] if 25 <= row["item"] <= 32
         }
 
     def test_batch_scope_provenance_and_coverage_limits(self):
@@ -48,7 +48,7 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
         self.assertFalse(self.batch["base_snapshot"]["consolidated_current_edition_proven"])
         self.assertEqual(self.batch["amendment_source"]["viewed_copy_byte_identity_to_archived_pdf"], "not_verified")
 
-    def test_six_source_operations_are_verbatim_and_ordered(self):
+    def test_eight_source_operations_are_verbatim_and_ordered(self):
         self.assertEqual([row["item"] for row in self.batch["operations"]], list(range(25, 33)))
         for row in self.batch["operations"]:
             source = self.source_operations[row["item"]]
@@ -69,7 +69,7 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
             self.assertEqual(revision["locator_roles"], target["roles"])
             self.assertEqual(revision["before_text"], base["text"])
             self.assertEqual(revision["source_pages"], mapping["source_pages"])
-            if revision["status"] == "repealed":
+            if revision["status"] in ("repealed", "source_mismatch"):
                 self.assertIsNone(revision["after_text"])
             else:
                 self.assertNotEqual(revision["before_text"], revision["after_text"])
@@ -121,7 +121,7 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
 
     def test_article39_reference_is_updated(self):
         row = next(r for r in self.batch["revisions"] if r["provision_id"] == "article-39/body-1")
-        self.assertIn("статье 60 Федерального закона от 12.06.2002 № 67-ФЗ", row["after_text"])
+        self.assertIn("статьей 60 Федерального закона от 12.06.2002 № 67-ФЗ", row["after_text"])
         self.assertEqual(row["reference_occurrence_count"], 1)
 
     def test_article40_reference_replacements_in_parts1_2_and7(self):
@@ -173,6 +173,7 @@ class TverReferendum75ZOArticles31To40ApplicationTests(unittest.TestCase):
             "repealed_records": 1,
             "source_mismatch_records": 1,
             "combined_reference_and_insertion_records": 1,
+            "provisions_revised": 19,
         })
         for theorem in (
             "tverReferendum75ZOArticles31_40_revision_count",

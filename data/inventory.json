@@ -180,6 +180,14 @@
         "note": "Текст и реквизиты Избирательного кодекса подтверждены по загруженному пользователем экспорту официального портала; перечень редакций заканчивается Законом Тверской области от 09.11.2026 № 58-ЗО. Фактический URL экспорта и ограничения HTTP зафиксированы в data/source_intake.json. Сам исходный экспорт пока не включён в репозиторий.",
         "user_confirmed_export_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=117032849&page=all",
         "export_transport_security": "unencrypted_http"
+      },
+      "permitted_reference_locator": {
+        "provider": "garant.ru",
+        "url": "https://base.garant.ru/16303420/",
+        "source_role": "base_act_text_and_amendment_history",
+        "status": "reference_found",
+        "amendment_history_as_of": "2026-11-10",
+        "note": "ГАРАНТ размещает текст Избирательного кодекса Тверской области и историю поправок, включая изменения № 58-ЗО от 09.11.2026. Использовать текст и редакционный заголовок именно в пределах указанной на странице редакции; каждую последующую поправку сохранять отдельно."
       }
     },
     {
@@ -246,7 +254,10 @@
       "publication_date": "2026-11-10",
       "url": "https://publication.pravo.gov.ru/document/6900202611100014",
       "role": "latest_known_amendment",
-      "text_status": "metadata_only_in_lexifina_tver_catalogue"
+      "text_status": "permitted_reference_text_available_not_archived",
+      "permitted_reference_url": "https://base.garant.ru/415251283/",
+      "permitted_reference_provider": "garant.ru",
+      "discovery_note": "Full individual amendment text is available on GARANT. The official publication remains publication number 6900202611100014 at pravo.gov.ru. This GARANT text has not yet been archived or applied to the project's Electoral Code article modules."
     },
     {
       "id": "tver-code-amendment-34-zo-2026",
@@ -322,7 +333,9 @@
       "publication_date": "2018-05-11",
       "url": "https://publication.pravo.gov.ru/Document/View/6900201805110003",
       "role": "amendment_source",
-      "text_status": "metadata_only_in_lexifina_tver_catalogue"
+      "text_status": "permitted_reference_text_available_not_archived",
+      "permitted_reference_url": "https://base.garant.ru/47471288/",
+      "permitted_reference_provider": "garant.ru"
     },
     {
       "id": "tver-referendum-amendment-75-zo-2026",

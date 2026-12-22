@@ -35,12 +35,12 @@ class TverReferendumPermittedSourceTests(unittest.TestCase):
 
     def test_all_amendment_reference_pages_are_garant(self):
         pages = self.source_chain["permitted_reference_sources"]["amendment_pages"]
-        self.assertEqual(len(pages), 5)
+        self.assertEqual(len(pages), 10)
         for page in pages:
             self.assertTrue(page["url"].startswith("https://base.garant.ru/"))
         self.assertEqual(
             self.source_chain["permitted_reference_sources"]["status"],
-            "approved_references_identified_not_yet_reconciled",
+            "all_ten_amendment_history_entries_identified_on_garant_not_yet_reconciled",
         )
 
     def test_reference_locator_does_not_upgrade_official_locator_or_coverage(self):

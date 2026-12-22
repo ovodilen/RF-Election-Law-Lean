@@ -8,7 +8,7 @@ INVENTORY_PATH = ROOT / "data" / "inventory.json"
 COVERAGE_PATH = ROOT / "data" / "coverage.json"
 TVER_AUDIT_PATH = ROOT / "data" / "tver_referendum_26_zo_consolidation_search_audit.json"
 SOURCE_CHAIN_PATH = ROOT / "data" / "tver_referendum_26_zo_source_chain.json"
-130_AUDIT_PATH = ROOT / "data" / "fz67_130fz_amendment_impact_audit.json"
+FEDERAL_130_AUDIT_PATH = ROOT / "data" / "fz67_130fz_amendment_impact_audit.json"
 
 
 class LegalSourcePolicyTests(unittest.TestCase):
@@ -18,7 +18,7 @@ class LegalSourcePolicyTests(unittest.TestCase):
         self.coverage = json.loads(COVERAGE_PATH.read_text(encoding="utf-8"))
         self.tver_audit = json.loads(TVER_AUDIT_PATH.read_text(encoding="utf-8"))
         self.source_chain = json.loads(SOURCE_CHAIN_PATH.read_text(encoding="utf-8"))
-        self.federal_audit = json.loads(AUDIT_130_AUDIT_PATH.read_text(encoding="utf-8"))
+        self.federal_audit = json.loads(FEDERAL_130_AUDIT_PATH.read_text(encoding="utf-8"))
 
     def _assert_approved_url(self, url):
         self.assertTrue(

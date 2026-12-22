@@ -33,7 +33,7 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         cls.coverage = json.loads(COVERAGE_PATH.read_text(encoding="utf-8"))
 
     def test_all_current_parent_and_amendment_sources_are_from_garant(self):
-        self.assertEqual(len(self.audit["sources"]), 7)
+        self.assertEqual(len(self.audit["sources"]), 11)
         for source in self.audit["sources"]:
             self.assertEqual(source["provider"], "garant.ru")
             self.assertEqual(urlparse(source["url"]).hostname, "base.garant.ru")
@@ -51,7 +51,7 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         )
         self.assertTrue(observations["body_revision_header_and_amendment_history_disagree"])
         amendments = observations["amendment_history_includes"]
-        self.assertEqual(len(amendments), 5)
+        self.assertEqual(len(amendments), 10)
         self.assertEqual(amendments[-1]["citation"], "Закон Тверской области от 07.12.2026 № 75-ЗО")
         self.assertEqual(amendments[-1]["garant_url"], "https://base.garant.ru/415443089/")
 

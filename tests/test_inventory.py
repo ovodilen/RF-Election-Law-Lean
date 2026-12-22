@@ -226,7 +226,7 @@ class CurrentLawInventoryTests(unittest.TestCase):
         )
         self.assertEqual(record["text_status"], "not_archived")
 
-    def test_tver_code_58zo_text_is_available_from_garant_but_not_archived(self):
+    def test_tver_code_58zo_article_excerpt_is_recorded_without_claiming_full_text(self):
         record = next(
             item for item in self.data["revision_publications"]
             if item["id"] == "tver-code-amendment-58-zo-2026"
@@ -234,7 +234,8 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(record["publication_number"], "6900202611100014")
         self.assertEqual(record["permitted_reference_provider"], "garant.ru")
         self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/415251283/")
-        self.assertEqual(record["text_status"], "permitted_reference_text_available_not_archived")
+        self.assertEqual(record["text_status"], "permitted_reference_excerpt_retrieved_not_archived")
+        self.assertEqual(record["permitted_reference_retrieval_status"], "GARANT article 1 search excerpt retrieved; full article page not retrieved")
         coverage = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))
         code = next(item for item in coverage["acts"] if item["act_id"] == "tver-code-20-zo-2003")
         self.assertEqual(code["stage"], "locator_recorded")
@@ -260,13 +261,15 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(revision["permitted_reference_url"], "https://base.garant.ru/415443089/")
         self.assertFalse(revision["legacy_archive"]["tls_authenticated"])
 
-    def test_tver_code_19zo_text_is_available_from_garant(self):
+    def test_tver_code_19zo_garant_locator_is_not_mislabeled_as_retrieved_text(self):
         record = next(
             item for item in self.data["revision_publications"]
             if item["id"] == "tver-code-amendment-19-zo-2018"
         )
         self.assertEqual(record["permitted_reference_provider"], "garant.ru")
         self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/47471288/")
+        self.assertEqual(record["text_status"], "permitted_reference_locator_found_text_not_retrieved")
+        self.assertEqual(record["permitted_reference_retrieval_status"], "not_retrieved_by_web_or_fetch_tool")
 
     def test_legacy_committee_audit_is_quarantined_from_current_evidence(self):
         audit = json.loads(

@@ -167,7 +167,7 @@ class CurrentLawInventoryTests(unittest.TestCase):
         ]
         self.assertEqual(set(pending), {"tver-referendum-law-26-zo-2007"})
 
-    def test_tver_2018_local_referendum_locator_comes_from_lexifina_metadata(self):
+    def test_tver_2018_local_referendum_locator_matches_official_publication(self):
         locator = self.acts["tver-local-referendum-law-70-zo-2018"]["official_portal_locator"]
         self.assertEqual(locator["status"], "direct_locator")
         self.assertEqual(locator["publication_number"], "6900201812110004")
@@ -226,16 +226,26 @@ class CurrentLawInventoryTests(unittest.TestCase):
         )
         self.assertEqual(record["text_status"], "not_archived")
 
-    def test_tver_58zo_is_catalogue_metadata_not_archived_text(self):
+    def test_tver_code_58zo_text_is_available_from_garant_but_not_archived(self):
         record = next(
             item for item in self.data["revision_publications"]
             if item["id"] == "tver-code-amendment-58-zo-2026"
         )
         self.assertEqual(record["publication_number"], "6900202611100014")
-        self.assertEqual(record["text_status"], "metadata_only_in_lexifina_tver_catalogue")
+        self.assertEqual(record["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/415251283/")
+        self.assertEqual(record["text_status"], "permitted_reference_text_available_not_archived")
         coverage = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))
         code = next(item for item in coverage["acts"] if item["act_id"] == "tver-code-20-zo-2003")
         self.assertEqual(code["stage"], "locator_recorded")
+
+    def test_tver_code_19zo_text_is_available_from_garant(self):
+        record = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "tver-code-amendment-19-zo-2018"
+        )
+        self.assertEqual(record["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/47471288/")
 
     def test_tver_26zo_committee_record_is_not_treated_as_normative_text(self):
         audit = json.loads(

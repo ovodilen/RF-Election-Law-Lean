@@ -9,6 +9,7 @@ COVERAGE_PATH = ROOT / "data" / "coverage.json"
 TVER_AUDIT_PATH = ROOT / "data" / "tver_referendum_26_zo_consolidation_search_audit.json"
 SOURCE_CHAIN_PATH = ROOT / "data" / "tver_referendum_26_zo_source_chain.json"
 FEDERAL_130_AUDIT_PATH = ROOT / "data" / "fz67_130fz_amendment_impact_audit.json"
+ELECTORAL_CODE_AUDIT_PATH = ROOT / "data" / "tver_electoral_code_20_zo_source_audit.json"
 
 
 class LegalSourcePolicyTests(unittest.TestCase):
@@ -19,6 +20,7 @@ class LegalSourcePolicyTests(unittest.TestCase):
         self.tver_audit = json.loads(TVER_AUDIT_PATH.read_text(encoding="utf-8"))
         self.source_chain = json.loads(SOURCE_CHAIN_PATH.read_text(encoding="utf-8"))
         self.federal_audit = json.loads(FEDERAL_130_AUDIT_PATH.read_text(encoding="utf-8"))
+        self.electoral_code_audit = json.loads(ELECTORAL_CODE_AUDIT_PATH.read_text(encoding="utf-8"))
 
     def _assert_approved_url(self, url):
         self.assertTrue(
@@ -67,6 +69,19 @@ class LegalSourcePolicyTests(unittest.TestCase):
             [section["article"] for section in consultant["reviewed_sections"]],
             [2, 5, 6],
         )
+
+    def test_electoral_code_amendment_references_are_from_garant(self):
+        for source in self.electoral_code_audit["sources"]:
+            self._assert_approved_url(source["url"])
+            self.assertEqual(source["provider"], "garant.ru")
+        self.assertFalse(self.electoral_code_audit["conclusion"]["current_consolidated_code_proven"])
+        self.assertFalse(self.electoral_code_audit["conclusion"]["coverage_stage_changed"])
+        code = next(
+            item for item in self.inventory["acts"]
+            if item["id"] == "tver-code-20-zo-2003"
+        )
+        self.assertEqual(code["permitted_reference_locator"]["provider"], "garant.ru")
+        self.assertEqual(code["permitted_reference_locator"]["url"], "https://base.garant.ru/16303420/")
 
     def test_permitted_garant_reference_does_not_upgrade_26zo_coverage(self):
         act = next(

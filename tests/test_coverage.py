@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from legal_sources import is_permitted_legal_source_url
 from validate_coverage import is_official_portal_url, validate
 
 
@@ -60,6 +61,20 @@ class CoverageTests(unittest.TestCase):
             ],
         }
         return record
+
+    def test_archived_text_source_url_uses_only_approved_providers(self):
+        for url in (
+            "https://publication.pravo.gov.ru/document/0001202605020015",
+            "https://www.consultant.ru/document/cons_doc_LAW_533418/",
+            "https://base.garant.ru/16310426/",
+        ):
+            self.assertTrue(is_permitted_legal_source_url(url), url)
+        for url in (
+            "https://www.gb-dnr.ru/normative-base/detail/2763",
+            "https://www.zsto.ru/",
+            "https://projects.tverlib.ru/",
+        ):
+            self.assertFalse(is_permitted_legal_source_url(url), url)
 
     def test_proofs_checked_requires_auditable_ci_and_theorem_evidence(self):
         with tempfile.TemporaryDirectory() as temporary:

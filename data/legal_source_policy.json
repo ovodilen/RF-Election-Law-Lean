@@ -66,11 +66,17 @@
   ],
   "legacy_policy": {
     "action": "exclude_from_normative_evidence",
-    "explanation": "Ранее созданные audit-файлы могут содержать ссылки на сторонние сайты и каталоги. Они сохраняются только как история предыдущего исследования; на них нельзя ссылываться при транскрибировании, проверке поправок, архивировании текста или повышении coverage.",
+    "explanation": "Ранее созданные audit-файлы, пользовательские загрузки и производные модули могут содержать сведения, полученные до введения этого правила, либо ссылки на сторонние домены. Они сохраняются только для истории и анализа происхождения прежних изменений; до повторной сверки по pravo.gov.ru, consultant.ru или garant.ru на них нельзя ссылаться при транскрибировании, проверке поправок, подтверждении текущей редакции, архивировании или повышении coverage.",
     "affected_paths": [
       "data/tver_referendum_26_zo_legislative_activity_audit.json",
       "data/tver_referendum_26_zo_external_corroboration_audit.json",
-      "data/tver_referendum_26_zo_consolidation_search_audit.json"
+      "data/tver_referendum_26_zo_source_chain.json (legacy upload and HTTP provenance sections only)",
+      "data/tver_referendum_75_zo_amendment_operations.json",
+      "data/tver_referendum_75_zo_draft_vs_enacted_audit.json",
+      "RFElectionLaw/TverReferendum/Amendment75ZO.lean",
+      "data/tver_referendum_pre_75_zo_amendment_sources.json",
+      "data/tver_referendum_pre_75_zo_amendment_operations.json",
+      "data/tver_referendum_pre_75_zo_amendment_application_audit.json"
     ]
   },
   "source_classification": {

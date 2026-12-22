@@ -277,6 +277,8 @@ class CurrentLawInventoryTests(unittest.TestCase):
         act = self.acts["tver-code-20-zo-2003"]
         self.assertEqual(act["permitted_reference_locator"]["provider"], "garant.ru")
         self.assertEqual(act["permitted_reference_locator"]["url"], "https://base.garant.ru/16303420/")
+        self.assertEqual(act["permitted_reference_locator"]["body_revision_as_of"], "2017-05-26")
+        self.assertEqual(act["permitted_reference_locator"]["amendment_history_as_of"], "2026-06-16")
         self.assertEqual(
             act["permitted_reference_locator"]["status"],
             "reference_found_current_body_not_consolidated",
@@ -286,6 +288,12 @@ class CurrentLawInventoryTests(unittest.TestCase):
             .read_text(encoding="utf-8")
         )
         self.assertEqual(audit["conclusion"]["later_amendment_58zo_text_found"], True)
+        self.assertEqual(audit["conclusion"]["later_amendment_58zo_targets"], [32, 34])
+        self.assertEqual(audit["sources"][0]["observations"]["body_change_list_includes_through"], "2017-05-26")
+        latest = next(item for item in audit["sources"] if item["source_id"] == "garant-electoral-code-amendment-58zo-2026")
+        self.assertEqual(latest["article_1_url"], "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/")
+        self.assertEqual(latest["target_articles"], [32, 34])
+        self.assertEqual(latest["operation_count"] if "operation_count" in latest else len(latest["operations"]), 2)
         self.assertEqual(audit["conclusion"]["current_consolidated_code_proven"], False)
         self.assertEqual(audit["conclusion"]["coverage_stage"], "locator_recorded")
 

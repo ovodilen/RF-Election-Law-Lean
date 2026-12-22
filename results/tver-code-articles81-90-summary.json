@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "act_id": "tver-code-20-zo-2003",
+  "package": "articles-81-90",
+  "as_of": "2026-12-14",
+  "source_sha256": "0cbeeeae572704f1bd363eb0e69d3d43a851b180f84e8fb8169c966239217747",
+  "source_path": "sources/user-provided/2026-12-11/tver-code-20-zo-2003.mht",
+  "formalization_status": "provisional_formalization_from_user_supplied_http_copy",
+  "coverage_stage": "locator_recorded",
+  "article_count": 8,
+  "source_block_count": 40,
+  "provision_count": 36,
+  "active": 33,
+  "repealed": 3,
+  "excluded": 0,
+  "article_status_count": 3,
+  "editorial_note_count": 6,
+  "status_reference_count": 1,
+  "structural_heading_count": 0,
+  "norm_count": 33,
+  "rule_classification": "provisional_lexical_normkind_annotations",
+  "legal_interpretation_proven": "no",
+  "articles": [
+    {
+      "article_label": "82",
+      "article_title": "(Утратила силу - Закон Тверской области от 06.07.2010 г. N 53-ЗО)",
+      "source_block_count": 0,
+      "provision_count": 1,
+      "active": 0,
+      "repealed": 1,
+      "editorial_note_count": 0,
+      "status_reference_count": 0
+    },
+    {
+      "article_label": "83",
+      "article_title": "Назначение выборов депутатов Законодательного Собрания Тверской области",
+      "source_block_count": 5,
+      "provision_count": 3,
+      "active": 3,
+      "repealed": 0,
+      "editorial_note_count": 2,
+      "status_reference_count": 0
+    },
+    {
+      "article_label": "84",
+      "article_title": "Система избирательных комиссий по выборам депутатов Законодательного Собрания Тверской области",
+      "source_block_count": 6,
+      "provision_count": 5,
+      "active": 5,
+      "repealed": 0,
+      "editorial_note_count": 1,
+      "status_reference_count": 0
+    },
+    {
+      "article_label": "85",
+      "article_title": "Выборы депутатов Законодательного Собрания Тверской области",
+      "source_block_count": 5,
+      "provision_count": 4,
+      "active": 4,
+      "repealed": 0,
+      "editorial_note_count": 1,
+      "status_reference_count": 0
+    },
+    {
+      "article_label": "86",
+      "article_title": "Выдвижение кандидатов (списка кандидатов) в депутаты Законодательного Собрания Тверской области (В редакции Закона Тверской области от 28.05.2009 г. N 38-ЗО)",
+      "source_block_count": 3,
+      "provision_count": 3,
+      "active": 3,
+      "repealed": 0,
+      "editorial_note_count": 0,
+      "status_reference_count": 0
+    },
+    {
+      "article_label": "87",
+      "article_title": "(Утратила силу - Закон Тверской области от 06.07.2010 г. N 53-ЗО)",
+      "source_block_count": 0,
+      "provision_count": 1,
+      "active": 0,
+      "repealed": 1,
+      "editorial_note_count": 0,
+      "status_reference_count": 0
+    },
+    {
+      "article_label": "87-1",
+      "article_title": "Распределение депутатских мандатов внутри областного списка кандидатов",
+      "source_block_count": 20,
+      "provision_count": 18,
+      "active": 18,
+      "repealed": 0,
+      "editorial_note_count": 2,
+      "status_reference_count": 0
+    },
+    {
+      "article_label": "87-2",
+      "article_title": "(Утратила силу - Закон Тверской области от 12.05.2022 г. № 20-ЗО)",
+      "source_block_count": 1,
+      "provision_count": 1,
+      "active": 0,
+      "repealed": 1,
+      "editorial_note_count": 0,
+      "status_reference_count": 1
+    }
+  ],
+  "scope": {
+    "requested_range": "81–90",
+    "actual_article_labels": [
+      "82",
+      "83",
+      "84",
+      "85",
+      "86",
+      "87",
+      "87-1",
+      "87-2"
+    ],
+    "labels_without_article_heading": [
+      "81",
+      "88",
+      "89",
+      "90"
+    ],
+    "explicitly_excluded_range": "88–97",
+    "scope_note": "The archived consolidated source has no current heading for Article 81. Articles 82, 87 and 87-2 are repealed by the text. Article 87-1 is the inserted active article. The source explicitly says Articles 88–97 are excluded. The package does not synthesize missing articles."
+  },
+  "official_amendment_references": [
+    {
+      "citation": "Закон Тверской области от 05.04.2021 № 15-ЗО",
+      "publication_url": "https://publication.pravo.gov.ru/document/6900202104060010",
+      "publication_number": "6900202104060010",
+      "published_on": "2021-04-06",
+      "entry_into_force": "2021-04-06",
+      "affected_articles_in_this_package": [
+        "87-1"
+      ],
+      "affected_provisions": [
+        "article-87-1/paragraph-2/subitem-3"
+      ],
+      "official_binary_archived": false,
+      "verification_note": "The consolidated source marks the tie-break provision as amended by Law No. 15-ZO; the official publication locator is recorded, but its binary is not in this package."
+    },
+    {
+      "citation": "Закон Тверской области от 12.05.2022 № 20-ЗО",
+      "publication_url": "https://publication.pravo.gov.ru/document/6900202205130006",
+      "publication_number": "6900202205130006",
+      "published_on": "2022-05-13",
+      "entry_into_force": "2022-05-13",
+      "affected_articles_in_this_package": [
+        "87-1",
+        "87-2"
+      ],
+      "affected_provisions": [
+        "article-87-1/paragraph-4-2",
+        "article-87-1/paragraph-6",
+        "article-87-2/article-status"
+      ],
+      "official_binary_archived": false,
+      "verification_note": "The source identifies Article 87-1 paragraph 4-2 as revised and Article 87-2 as repealed by Law No. 20-ZO."
+    },
+    {
+      "citation": "Закон Тверской области от 20.02.2026 № 1-ЗО",
+      "publication_url": null,
+      "publication_number": null,
+      "published_on": "2026-02-20",
+      "entry_into_force": "2026-02-20",
+      "affected_articles_in_this_package": [],
+      "affected_articles_outside_package": [
+        "22"
+      ],
+      "official_binary_archived": false,
+      "secondary_context_url": "https://www.garant.ru/hotlaw/tver/2018938/",
+      "verification_note": "This law repeals a territorial commission entry in Article 22; it does not amend Articles 81–90."
+    },
+    {
+      "citation": "Закон Тверской области от 29.05.2026 № 30-ЗО",
+      "publication_url": "https://publication.pravo.gov.ru/document/6900202606010010",
+      "publication_number": "6900202606010010",
+      "published_on": "2026-06-01",
+      "entry_into_force": "2026-06-01",
+      "affected_articles_in_this_package": [],
+      "affected_articles_outside_package": [
+        "4",
+        "13",
+        "16",
+        "17",
+        "23",
+        "26",
+        "30",
+        "32",
+        "34",
+        "39",
+        "45",
+        "47",
+        "51",
+        "54",
+        "60",
+        "61",
+        "63",
+        "64",
+        "65"
+      ],
+      "official_binary_archived": false,
+      "secondary_context_url": "https://base.garant.ru/414314104/",
+      "verification_note": "The law changes other code articles and transition provisions; no direct amendment of the included Article 81–90 labels was found."
+    },
+    {
+      "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
+      "publication_url": "https://publication.pravo.gov.ru/document/6900202606160002",
+      "publication_number": "6900202606160002",
+      "published_on": "2026-06-16",
+      "entry_into_force": "2026-06-16",
+      "affected_articles_in_this_package": [],
+      "affected_articles_outside_package": [
+        "32",
+        "34",
+        "36"
+      ],
+      "official_binary_archived": false,
+      "verification_note": "The law affects Articles 32, 34 and 36; no direct amendment of this package."
+    },
+    {
+      "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО",
+      "publication_url": "https://publication.pravo.gov.ru/document/6900202611100014",
+      "publication_number": "6900202611100014",
+      "published_on": "2026-11-10",
+      "entry_into_force": "2026-11-10",
+      "affected_articles_in_this_package": [],
+      "affected_articles_outside_package": [
+        "32",
+        "34",
+        "36"
+      ],
+      "official_binary_archived": false,
+      "verification_note": "The law affects Articles 32, 34 and 36; no direct amendment of this package."
+    }
+  ],
+  "boundary_headings": [
+    {
+      "source_block_index": 2036,
+      "boundary_kind": "preceding_section_heading",
+      "text": "РАЗДЕЛ 4. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ДЕПУТАТОВ ЗАКОНОДАТЕЛЬНОГО СОБРАНИЯ ТВЕРСКОЙ ОБЛАСТИ"
+    },
+    {
+      "source_block_index": 2085,
+      "boundary_kind": "next_section_heading",
+      "text": "РАЗДЕЛ 5. ОСОБЕННОСТИ ПРОВЕДЕНИЯ ВЫБОРОВ ДЕПУТАТОВ ПРЕДСТАВИТЕЛЬНЫХ ОРГАНОВ МУНИЦИПАЛЬНЫХ ОБРАЗОВАНИЙ, ВЫБОРНЫХ ДОЛЖНОСТНЫХ ЛИЦ МЕСТНОГО САМОУПРАВЛЕНИЯ (В редакции Закона Тверской области от 12.05.2022 г. № 20-ЗО)"
+    }
+  ],
+  "explicit_exclusion": {
+    "target_range": "88–97",
+    "status": "excluded",
+    "source_text": "Статьи 88 - 97. (Исключены - Закон Тверской области от 10.10.2006 г. N 99-ЗО)"
+  }
+}

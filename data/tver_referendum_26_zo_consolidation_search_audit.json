@@ -164,7 +164,8 @@
           "official_publication_date": "2022-07-13",
           "newspaper": "Тверские ведомости",
           "newspaper_issue": "№ 28",
-          "newspaper_date_range": "20–26.07.2022"
+          "newspaper_date_range": "20–26.07.2022",
+          "full_article_text_retrieved": false
         },
         "full_article_text_retrieved": false
       }
@@ -196,7 +197,8 @@
           "official_publication_date": "2023-12-26",
           "newspaper": "Тверские ведомости",
           "newspaper_issue": "№ 50",
-          "newspaper_date_range": "27–31.12.2023"
+          "newspaper_date_range": "27–31.12.2023",
+          "full_article_text_retrieved": false
         },
         "full_article_text_retrieved": false
       }

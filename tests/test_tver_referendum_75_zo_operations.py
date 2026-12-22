@@ -26,7 +26,7 @@ class TverReferendum75ZOLegacyOperationsTests(unittest.TestCase):
             chain["latest_amendment"]["legacy_transcription_provenance"]["status"],
             "excluded_from_new_normative_evidence",
         )
-        self.assertFalse(chain["latest_amendment"]["primary_operation_ledger"]["operations_applied_to_historical_base_act_modules"])
+        self.assertFalse(chain["latest_amendment"]["legacy_transcription_provenance"]["operation_ledger"]["operations_applied_to_historical_base_act_modules"])
 
 
 if __name__ == "__main__":

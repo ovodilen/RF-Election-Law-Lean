@@ -249,6 +249,7 @@ class CurrentLawInventoryTests(unittest.TestCase):
             "legislative_activity_not_normative_act",
         )
         self.assertIn("not the promulgated law text", audit["sources"][0]["legal_status_limit"])
+        self.assertEqual(audit["source_policy_status"], "legacy_excluded_from_new_normative_evidence")
         regional = self.acts["tver-referendum-law-26-zo-2007"]
         self.assertEqual(
             regional["official_portal_locator"]["status"],

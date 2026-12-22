@@ -78,15 +78,36 @@
         "The amendment instruction quotes genitive «Федерального закона».",
         "The MHTML-derived and secondary 2017 copy both contain instrumental «Федеральным законом»."
       ],
-      "assessment": "The page-55 copy corroborates the MHTML grammatical form. This points to a likely case mismatch in subclause 32(г), not a mismatch introduced by the MHTML export. The source remains secondary and pre-2018.",
+      "assessment": "The Tverlib page-55 copy and the independent LawMix transcription of the 2015 Law No. 40-ZO insertion both show instrumental «Федеральным законом» in Article 40(9), matching the MHTML-derived base text. The 2026 subclause 32(г) quotes genitive «Федерального закона». This is strong secondary corroboration that the amendment's quoted old form differs from the historical provision, but the official 2015 publication copy has not been retrieved; keep the subclause held.",
       "disposition": "keep_source_mismatch_held",
       "changes_to_derived_layer": false,
-      "changes_to_coverage": false
+      "changes_to_coverage": false,
+      "additional_corroborating_sources": [
+        {
+          "source_id": "lawmix-law-40-zo-2015-full-text",
+          "url": "https://www.lawmix.ru/zakonodatelstvo/662315",
+          "evidence_kind": "secondary_legal_text_transcription",
+          "amendment_citation": "Закон Тверской области от 02.06.2015 № 40-ЗО «О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+          "exact_amendment_locator": "Article 1(4)",
+          "exact_inserted_phrase": "предусмотренных Федеральным законом, иными федеральными законами",
+          "exact_inserted_text": "9. При оборудовании помещения для голосования должны обеспечиваться предусмотренные законодательством Российской Федерации условия для беспрепятственного доступа к данному помещению участников референдума, являющихся инвалидами, и голосования в нем. При проведении голосования осуществляется оказание помощи таким лицам в целях реализации ими права на участие в референдуме с соблюдением требований, предусмотренных Федеральным законом, иными федеральными законами.",
+          "corroborates_observed_source_phrase": "Федеральным законом",
+          "bibliographic_cross_reference": {
+            "source_id": "garant-law40-zo-publication-metadata",
+            "url": "https://base.garant.ru/16320940/",
+            "official_internet_publication_date": "2015-06-03",
+            "newspaper_issue": "Тверские ведомости № 23",
+            "newspaper_publication_date": "2015-06-05"
+          },
+          "evidence_limit": "Secondary transcription and secondary bibliographic metadata; neither the official portal PDF nor the original newspaper issue has been retrieved.",
+          "disposition": "support_historical_base_phrase_do_not_clear_source_mismatch"
+        }
+      ]
     }
   ],
   "conclusion": {
     "operation_1": "The external copy supports the presence of the dash but differs in quotation style; keep the exact-source mismatch held.",
-    "operation_32_subclause_g": "The external copy confirms «Федеральным законом» in Article 40(9), matching the MHTML, while the amendment instruction quotes «Федерального закона»; keep the subclause held.",
+    "operation_32_subclause_g": "The Tverlib 2017 copy and LawMix's secondary transcription of 2015 Law No. 40-ZO both confirm «Федеральным законом» in Article 40(9), while 2026 operation 32(г) quotes «Федерального закона». Keep the subclause held pending the official 2015 publication copy.",
     "source_gap_resolved": false,
     "current_consolidated_text_proven": false,
     "coverage_stage": "locator_pending",

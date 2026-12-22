@@ -3,16 +3,18 @@ import RFElectionLaw.LegalNorm
 namespace RFElectionLaw.TverReferendum
 
 /-
-  Structured history of the 43 numbered operations in Tver Oblast Law No. 75-ZO
-  of 7 December 2026 amending Law No. 26-ZO on the Tver Oblast referendum.
-  Classifications and page references were made by manually reviewing pages 1–14
-  of https://infocodex.ru/pdfpub/6900202612100005.pdf.
-  The viewed copy was not byte-compared with sources/tver/2026-75-ZO.pdf.
-  This module stores operation descriptions and one manually transcribed transition
-  clause from page 14; the quotation is not asserted byte-identical to the archived PDF.
-  It does not apply the operations to historical MHTML-derived base-law modules.
-  The supplied base-law snapshot predates amendment layers identified in the
-  preamble to Law No. 75-ZO, including amendments from 2022 and 2023.
+  LEGACY ARCHIVAL MODULE — NOT CURRENT NORMATIVE EVIDENCE.
+
+  This 43-operation ledger was created before the approved-source policy and is
+  excluded from current legal-text verification. It must not be used to establish
+  the wording or legal effect of Law No. 75-ZO until every operation has been
+  revalidated against the permitted GARANT text at https://base.garant.ru/415443089/
+  (and, where available, the official publication at pravo.gov.ru).
+
+  The module is retained to preserve the history of earlier project work. Its
+  operation strings, page references and transition wording are not treated as
+  authenticated transcriptions. It does not apply the operations to historical
+  base-law modules or establish a consolidated current edition.
 -/
 
 inductive Amendment75ZOAction where

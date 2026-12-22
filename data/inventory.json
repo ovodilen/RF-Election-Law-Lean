@@ -214,7 +214,17 @@
         "publication_date": "2026-12-10",
         "url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
         "effective_from": "2026-12-10",
-        "text_status": "official_portal_http_pdf_archived"
+        "text_status": "permitted_reference_locator_found_not_archived",
+        "permitted_reference_provider": "garant.ru",
+        "permitted_reference_url": "https://base.garant.ru/415443089/",
+        "legacy_archive": {
+          "path": "sources/tver/2026-75-ZO.pdf",
+          "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+          "byte_length": 1893383,
+          "retrieval_transport": "http",
+          "tls_authenticated": false,
+          "source_policy_status": "legacy_http_copy_excluded_from_current_normative_evidence"
+        }
       },
       "permitted_reference_locator": {
         "provider": "garant.ru",
@@ -355,13 +365,23 @@
       "url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
       "role": "latest_known_amendment",
       "effective_from": "2026-12-10",
-      "text_status": "official_portal_http_pdf_archived",
+      "text_status": "permitted_reference_locator_found_not_archived",
       "source_artifact": {
         "path": "sources/tver/2026-75-ZO.pdf",
         "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
         "byte_length": 1893383
       },
-      "delayed_application": "По статье 2 части 2 положения статей 10 и 11 базового закона в части открытия специальных счетов фонда референдума без личного присутствия применяются к правоотношениям по референдумам, назначенным после 01.01.2028."
+      "delayed_application": "По статье 2 части 2 положения статей 10 и 11 базового закона в части открытия специальных счетов фонда референдума без личного присутствия применяются к правоотношениям по референдумам, назначенным после 01.01.2028.",
+      "permitted_reference_provider": "garant.ru",
+      "permitted_reference_url": "https://base.garant.ru/415443089/",
+      "legacy_archive": {
+        "path": "sources/tver/2026-75-ZO.pdf",
+        "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+        "byte_length": 1893383,
+        "retrieval_transport": "http",
+        "tls_authenticated": false,
+        "source_policy_status": "legacy_http_copy_excluded_from_current_normative_evidence"
+      }
     }
   ]
 }

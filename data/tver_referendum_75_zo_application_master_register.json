@@ -326,7 +326,7 @@
         1
       ],
       "required_source_phrase": "Федеральным законом «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» (далее - Федеральный закон)",
-      "observed_difference": "The MHTML-derived text uses ASCII quotation marks around the federal-law title and has «(далее Федеральный закон)» without the dash required by the amendment's quoted target.",
+      "observed_difference": "The MHTML-derived text omits the dash that is visibly present in the 2017 Tverlib/ConsultantPlus copy; that copy uses straight double quotation marks around the Federal Law title. The discrepancy is consistent with lossy MHTML text extraction, but the secondary 2017 copy does not authenticate the current parent-law text.",
       "disposition": "Do not normalize or infer the replacement; preserve the historical text and hold this operation pending source reconciliation.",
       "effect": "Operation 1 is held in full; the historical Article 1 text remains unchanged.",
       "secondary_corroboration": {
@@ -335,6 +335,15 @@
         "pdf_page_index_zero_based": 0,
         "result": "dash_present_in_secondary_copy_but_quote_style_differs",
         "held_status_retained": true
+      },
+      "secondary_source_corroboration": {
+        "source_id": "tverlib-consultant-2017-copy",
+        "source_url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/1/04_1.pdf",
+        "pdf_page_number": 1,
+        "visually_observed_quote": "Федеральным законом \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\" (далее - Федеральный закон)",
+        "finding": "The historical page image includes the dash omitted by the MHTML-derived text; it uses straight double quotes around the title.",
+        "evidentiary_limit": "Secondary copy; revision header ends on 18.07.2017. This does not authenticate the current parent-law text.",
+        "disposition_effect": "Operation remains held pending authoritative source verification."
       }
     },
     {
@@ -356,6 +365,16 @@
         "pdf_page_index_zero_based": 54,
         "result": "secondary_copy_matches_MHTML_instrumental_case_not_amendment_genitive",
         "held_status_retained": true
+      },
+      "secondary_source_corroboration": {
+        "source_id": "tverlib-consultant-2017-copy",
+        "source_url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/1/04_1.pdf",
+        "pdf_page_number": 55,
+        "visually_observed_quote": "... с соблюдением требований, предусмотренных Федеральным законом, иными федеральными законами.",
+        "observed_source_phrase": "Федеральным законом",
+        "finding": "The historical page image confirms the instrumental form «Федеральным законом» in Article 40 part 9.",
+        "evidentiary_limit": "Secondary copy; revision header ends on 18.07.2017. It corroborates the base text but does not authenticate the current parent-law text.",
+        "disposition_effect": "Subclause 32(г) remains unapplied because the 2026 amendment quotes «Федерального закона»."
       }
     }
   ],

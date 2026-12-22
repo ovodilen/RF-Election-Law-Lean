@@ -311,7 +311,19 @@
       "publication_number": "6900202207130015",
       "publication_date": "2022-07-13",
       "url": "https://publication.pravo.gov.ru/document/6900202207130015",
-      "role": "amendment_source"
+      "role": "amendment_source",
+      "permitted_reference_provider": "garant.ru",
+      "permitted_reference_url": "https://base.garant.ru/404989323/",
+      "text_status": "permitted_reference_metadata_retrieved_text_not_retrieved",
+      "permitted_reference_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 amendment text not retrieved",
+      "metadata_review": {
+        "url": "https://base.garant.ru/404989323/",
+        "title": "Закон Тверской области от 13 июля 2022 г. N 26-ЗО",
+        "adopted_on": "2022-06-30",
+        "effective_on": "2022-07-13",
+        "publication_number": "6900202207130015",
+        "publication_date": "2022-07-13"
+      }
     },
     {
       "id": "tver-referendum-amendment-83-zo-2023",
@@ -320,7 +332,19 @@
       "publication_number": "6900202312260001",
       "publication_date": "2023-12-26",
       "url": "https://publication.pravo.gov.ru/document/6900202312260001",
-      "role": "latest_known_amendment"
+      "role": "latest_known_amendment",
+      "permitted_reference_provider": "garant.ru",
+      "permitted_reference_url": "https://base.garant.ru/408284405/",
+      "text_status": "permitted_reference_metadata_retrieved_text_not_retrieved",
+      "permitted_reference_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 amendment text not retrieved",
+      "metadata_review": {
+        "url": "https://base.garant.ru/408284405/",
+        "title": "Закон Тверской области от 25 декабря 2023 г. N 83-ЗО",
+        "adopted_on": "2023-12-21",
+        "effective_on": "2023-12-26",
+        "publication_number": "6900202312260001",
+        "publication_date": "2023-12-26"
+      }
     },
     {
       "id": "federal-33fz-amendment-85fz-2026",

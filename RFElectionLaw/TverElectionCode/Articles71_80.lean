@@ -1279,13 +1279,13 @@ def tverArticle75_8Coverage : ArticleCoverage := {
 theorem tverArticle75_8Coverage_complete : tverArticle75_8Coverage.complete = true := by decide
 theorem tverArticle75_8Coverage_valid : tverArticle75_8Coverage.valid = true := by decide
 
-structure HistoricalStatusReference where
+structure Articles71_80HistoricalStatusReference where
   targetId : String
   status : ProvisionStatus
   quote : String
   deriving Repr
 
-def tverCodeArticles71_80StatusReferences : List HistoricalStatusReference :=
+def tverCodeArticles71_80StatusReferences : List Articles71_80HistoricalStatusReference :=
   [
   ]
 

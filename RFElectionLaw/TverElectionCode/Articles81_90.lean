@@ -400,13 +400,13 @@ def tverArticle87_2Coverage : ArticleCoverage := {
 theorem tverArticle87_2Coverage_complete : tverArticle87_2Coverage.complete = true := by decide
 theorem tverArticle87_2Coverage_valid : tverArticle87_2Coverage.valid = true := by decide
 
-structure HistoricalStatusReference where
+structure Articles81_90HistoricalStatusReference where
   targetId : String
   status : ProvisionStatus
   quote : String
   deriving Repr
 
-def tverCodeArticles81_90StatusReferences : List HistoricalStatusReference :=
+def tverCodeArticles81_90StatusReferences : List Articles81_90HistoricalStatusReference :=
   [
     { targetId := "articles-88-97", status := .excluded, quote := "Статьи 88 - 97. (Исключены -Закон Тверской области от 10.10.2006 г. N 99-ЗО)" }
   ]

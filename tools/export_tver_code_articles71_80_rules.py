@@ -480,9 +480,9 @@ def render_lean(data: dict) -> str:
 
     refs = [r for a in data["articles"] for r in a["status_references"]]
     heads = [{"article_label":a["article_label"], **h} for a in data["articles"] for h in a["structural_headings"]]
-    lines += ["structure HistoricalStatusReference where", "  targetId : String", "  status : ProvisionStatus",
+    lines += ["structure Articles71_80HistoricalStatusReference where", "  targetId : String", "  status : ProvisionStatus",
               "  quote : String", "  deriving Repr", "",
-              "def tverCodeArticles71_80StatusReferences : List HistoricalStatusReference :=", "  ["]
+              "def tverCodeArticles71_80StatusReferences : List Articles71_80HistoricalStatusReference :=", "  ["]
     for i, r in enumerate(refs):
         comma = "," if i + 1 < len(refs) else ""
         lines.append(f"    {{ targetId := {jstr(r['target_id'])}, status := .{r['status']}, quote := {jstr(r['quote'])} }}{comma}")

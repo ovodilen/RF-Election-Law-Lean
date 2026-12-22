@@ -214,7 +214,7 @@ def render_lean(d):
             lines.append(f"    {{ id := {lean_string(p['provision_id'])}, status := .{p['status']}, rules := {rs} }}{comma}")
         lines += ['  ]','}', '',f'theorem {cov}_complete : {cov}.complete = true := by decide',f'theorem {cov}_valid : {cov}.valid = true := by decide','']
     refs=[r for a in d['articles'] for r in a['status_references']]
-    lines += ['structure HistoricalStatusReference where','  targetId : String','  status : ProvisionStatus','  quote : String','  deriving Repr','','def tverCodeArticles81_90StatusReferences : List HistoricalStatusReference :=','  [']
+    lines += ['structure Articles81_90HistoricalStatusReference where','  targetId : String','  status : ProvisionStatus','  quote : String','  deriving Repr','','def tverCodeArticles81_90StatusReferences : List Articles81_90HistoricalStatusReference :=','  [']
     for i,r in enumerate(refs):
         comma=',' if i+1<len(refs) else ''
         lines.append(f"    {{ targetId := {lean_string(r['target_id'])}, status := .{r['status']}, quote := {lean_string(r['quote'])} }}{comma}")

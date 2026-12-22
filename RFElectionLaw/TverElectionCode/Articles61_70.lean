@@ -2177,13 +2177,13 @@ def tverArticle70Coverage : ArticleCoverage := {
 theorem tverArticle70Coverage_complete : tverArticle70Coverage.complete = true := by decide
 theorem tverArticle70Coverage_valid : tverArticle70Coverage.valid = true := by decide
 
-structure HistoricalStatusReference where
+structure Articles61_70HistoricalStatusReference where
   targetId : String
   status : ProvisionStatus
   quote : String
   deriving Repr
 
-def tverCodeArticles61_70StatusReferences : List HistoricalStatusReference :=
+def tverCodeArticles61_70StatusReferences : List Articles61_70HistoricalStatusReference :=
   [
     { targetId := "article-63/paragraph-2/unnumbered-18", status := .repealed, quote := "(Абзацы 18-24 утратили силу - Закон Тверской области от 11.05.2018 № 19-ЗО)" },
     { targetId := "article-63/paragraph-2/unnumbered-19", status := .repealed, quote := "(Абзацы 18-24 утратили силу - Закон Тверской области от 11.05.2018 № 19-ЗО)" },

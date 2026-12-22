@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-22",
+  "act_id": "tver-referendum-law-26-zo-2007",
+  "act_citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+  "evidence_role": "official_legislative_activity_audit_not_normative_text",
+  "sources": [
+    {
+      "source_id": "zsto-committee-2026-11-25",
+      "source_type": "official_regional_legislative_body_committee_record",
+      "title": "24.11.2026 состоялось четвертое заседание постоянного комитета Законодательного Собрания Тверской области по государственному устройству и местному самоуправлению",
+      "published_on": "2026-11-25",
+      "meeting_date": "2026-11-24",
+      "url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/",
+      "relevant_page_lines": [
+        131,
+        142
+      ],
+      "finding": "The official committee record discusses a bill to amend Tver Oblast Law No. 26-ZO, identifies the Electoral Commission of Tver Oblast as its sponsor, describes the intended updates, and records the committee recommendation to adopt the bill in two readings.",
+      "referenced_federal_amendments": [
+        {
+          "citation": "Федеральный закон от 15.05.2024 № 99-ФЗ",
+          "role_in_committee_record": "listed as a reason the regional referendum law required alignment"
+        },
+        {
+          "citation": "Федеральный закон от 08.08.2024 № 232-ФЗ",
+          "role_in_committee_record": "listed as a reason the regional referendum law required alignment"
+        },
+        {
+          "citation": "Федеральный закон от 23.05.2025 № 115-ФЗ",
+          "role_in_committee_record": "listed as a reason the regional referendum law required alignment"
+        },
+        {
+          "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
+          "publication_number": "0001202605020015",
+          "official_publication_url": "https://publication.pravo.gov.ru/document/0001202605020015",
+          "role_in_committee_record": "listed as a reason the regional referendum law required alignment"
+        }
+      ],
+      "proposed_subjects": [
+        "use of the state registration system for compiling referendum participant lists",
+        "procedure for reviewing applications",
+        "additional restrictions for appointment as referendum observers",
+        "publication of referendum-fund financial information on the regional election commission website",
+        "electronic preparation of summary tables and referendum result protocols",
+        "electronic voting at polling stations while preserving paper-ballot voting"
+      ],
+      "legal_status_limit": "This is a committee record about a draft bill, not the promulgated law text. It does not establish that each described proposal was enacted verbatim and is not an official publication locator for Law No. 26-ZO."
+    }
+  ],
+  "findings": [
+    {
+      "id": "law-26-zo-remains-an-active-subject-of-regional-legislative-work",
+      "status": "corroborated",
+      "basis": "The official committee record expressly identifies the 2007 Law No. 26-ZO by date, number and title and discusses a bill to amend it.",
+      "limitation": "This does not resolve the exact official publication locator for the original 2007 law."
+    },
+    {
+      "id": "federal-law-130-fz-is-relevant-to-the-regional-amendment-history",
+      "status": "corroborated",
+      "basis": "The official committee record lists Law No. 130-FZ among federal changes motivating updates to the regional referendum law; its official publication number and URL are recorded separately in data/inventory.json.",
+      "limitation": "The official PDF text of Law No. 130-FZ has not yet been archived in this repository."
+    }
+  ],
+  "explicit_non_claims": [
+    "The committee draft is not represented as a promulgated law.",
+    "No exact locator is inferred for the original 2007 Law No. 26-ZO.",
+    "No stage in data/coverage.json is raised by this audit.",
+    "No provision of the draft is mechanically applied to historical article quotations."
+  ],
+  "follow_up": "Compare the committee draft against the full official text of the later promulgated amendment publication(s), then reconcile each operation against an authenticated primary publication copy."
+}

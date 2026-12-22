@@ -10,7 +10,8 @@
     "published_on": "2026-05-02",
     "entered_into_force_on": "2026-05-02",
     "official_binary_archive_status": "not_archived",
-    "primary_text_review_status": "not_reconciled_against_official_publication_binary"
+    "primary_text_review_status": "reviewed_against_consultant_and_garant_texts; official_publication_binary_not_archived",
+    "reviewed_on": "2026-12-22"
   },
   "target_act": {
     "act_id": "fz-67-2002",
@@ -40,82 +41,82 @@
   "sources": [
     {
       "source_id": "official-publication-metadata-130fz",
-      "source_kind": "official_publication_locator_record_referenced_by_secondary_catalogues",
+      "source_kind": "official_publication_record",
+      "provider": "pravo.gov.ru",
       "url": "https://publication.pravo.gov.ru/document/0001202605020015",
       "publication_number": "0001202605020015",
-      "evidentiary_role": "official-publication-identity_and_metadata",
+      "published_on": "2026-05-02",
+      "evidentiary_role": "official_publication_identity_and_metadata",
       "retrieved_binary": false,
       "sha256": null,
       "limitations": [
-        "The official publication portal page and binary could not be retrieved in this review session.",
-        "The official URL and publication number identify the publication record but do not constitute an archived copy of its bytes."
+        "The portal URL and publication number identify the official publication.",
+        "The official publication binary has not yet been archived in this repository."
       ]
     },
     {
-      "source_id": "gb-dnr-secondary-full-text-130fz",
-      "source_kind": "secondary_legal_text_transcription",
-      "name": "Информационный портал «Главбух ДНР»",
-      "url": "https://www.gb-dnr.ru/normative-base/detail/2763",
+      "source_id": "consultant-130fz-full-text",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "consultant.ru",
+      "url": "https://www.consultant.ru/document/cons_doc_LAW_533418/",
       "observed_on": "2026-12-22",
-      "displayed_publication_metadata": {
+      "document_metadata": {
         "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
         "official_publication_number": "0001202605020015",
         "published_on": "2026-05-02"
       },
-      "reviewed_text_sections": {
-        "federal_67fz_amendment_article": "Article 2",
-        "amendment_operations_from": 1,
-        "amendment_operations_through": 15,
-        "text_line_range": [
-          76,
-          167
-        ],
-        "effective_date_and_transition_line_range": [
-          259,
-          264
-        ]
-      },
-      "source_publisher_label": "Информационный портал «Главбух ДНР»",
-      "provider_details_displayed_on_page": "ИП Туровец А.В., ИНН 614018407693",
-      "authenticated_official_copy": false,
-      "evidentiary_role": "secondary_navigation_and_impact_mapping_only",
+      "reviewed_sections": [
+        {
+          "article": 2,
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_533418/b004fed0b70d0f223e4a81f8ad6cd92af90a7e3b/",
+          "scope": "All 15 numbered amendment items to Federal Law No. 67-FZ",
+          "reviewed_line_range": [
+            7,
+            99
+          ],
+          "finding": "The page contains the complete sequence of Article 2 items 1–15. The target articles are 17, 20, 27, 30, 35, 48, 50, 54, 58, 59, 63, 64, 67, 68 and 69."
+        },
+        {
+          "article": 5,
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_533418/5bdc78bf7e3015a0ea0c0ea5bef708a6c79e2f0a/",
+          "scope": "Amendment to the transition rule in Article 6 of Federal Law No. 115-FZ",
+          "finding": "The revised part 5 expressly delays application of the remote-opening rules in points 11 and 12 of Article 58 of 67-FZ to elections and referenda appointed after 01.01.2028."
+        },
+        {
+          "article": 6,
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_533418/46b4b351a6eb6bf3c553d41eb663011c2cb38810/",
+          "scope": "Entry-into-force and general transition provisions",
+          "reviewed_line_range": [
+            7,
+            24
+          ],
+          "finding": "Article 6(1) sets entry into force on official publication; Article 6(2) applies the enumerated amendments to elections/referenda appointed after that date."
+        }
+      ],
+      "authenticated_official_binary": false,
+      "evidentiary_role": "approved_text_reference_used_for_the_15_item_impact_map",
       "limitations": [
-        "This is not publication.pravo.gov.ru and is not the official publisher.",
-        "The transcription has not been byte-compared with the official publication binary.",
-        "It is not used as official_text_artifact and cannot justify text_archived or a later coverage stage."
+        "This is a ConsultantPlus legal-text reference, not the archived bytes of the official publication.",
+        "The exact official binary has not been SHA-256 compared with this text.",
+        "The text may be used for transcription and legal-text analysis under the project source policy, with its provider provenance preserved."
       ]
     },
     {
-      "source_id": "zsto-committee-corroboration-130fz",
-      "source_kind": "official_regional_legislative_activity_record",
-      "url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/",
-      "published_on": "2026-11-25",
-      "meeting_date": "2026-11-24",
-      "evidentiary_role": "corroborates_relevance_to_tver_referendum_law_26_zo_not_federal_amendment_text",
-      "finding": "The official committee record lists Federal Law No. 130-FZ among federal amendments that prompted the Tver Oblast Election Commission's draft bill to update regional Law No. 26-ZO.",
-      "limitations": [
-        "The committee record is explanatory legislative history, not the text of Federal Law No. 130-FZ.",
-        "The committee record does not verify each numbered operation in Article 2."
-      ]
-    },
-    {
-      "source_id": "garant-130fz-bibliographic-card",
-      "source_kind": "secondary_legal_bibliographic_metadata",
-      "name": "ГАРАНТ",
+      "source_id": "garant-130fz-full-text-crosscheck",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
       "url": "https://base.garant.ru/414157223/",
+      "article_2_url": "https://base.garant.ru/414157223/741609f9002bd54a24e5c49cb5af953b/",
       "observed_on": "2026-12-22",
-      "observations": {
+      "document_metadata": {
         "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
         "official_publication_number": "0001202605020015",
-        "official_publication_date": "2026-05-02",
-        "russian_newspaper_publication": "Российская газета, 04.05.2026, № 94",
-        "collection_of_laws_publication": "Собрание законодательства Российской Федерации, 04.05.2026, № 18, ст. 2299"
+        "published_on": "2026-05-02"
       },
-      "evidentiary_role": "secondary_bibliographic_cross_check",
-      "official_publisher": false,
+      "evidentiary_role": "independent_permitted_text_and_bibliographic_crosscheck",
       "limitations": [
-        "This is not an official publication page or an archived primary binary.",
-        "The record corroborates bibliographic data only."
+        "This is a GARANT legal-text reference, not the official publication binary.",
+        "The project has not archived the page text or byte-compared it with the official publication file."
       ]
     }
   ],
@@ -316,11 +317,11 @@
     "stage_change": false
   },
   "non_claims": [
-    "This audit is a secondary-source navigation map, not an official transcription of Law No. 130-FZ.",
-    "The 15 operations have not been compared byte-for-byte or phrase-for-phrase against the official publication PDF.",
+    "The legal text and all 15 Article 2 operations have been reviewed using the approved ConsultantPlus text; GARANT provides an independent approved reference.",
+    "This audit is not an archived copy of the official publication binary and has no SHA-256 for that binary.",
     "No Article 2 operation is applied to the project's Article 17, 20, 27, 30, 35, 48, 50, 54, 58, 59, 63, 64, 67, 68 or 69 historical text modules.",
     "No coverage stage is raised by this audit.",
     "The later Federal Law No. 261-FZ remains the latest known amendment to 67-FZ in the current inventory."
   ],
-  "next_primary_evidence": "Retrieve the official publication binary for publication No. 0001202605020015 over an authenticated channel, archive its exact bytes and SHA-256, then reconcile each of the 15 Article 2 operations and its effective-date rule against that primary copy before applying any change."
+  "next_primary_evidence": "If archival of the official publication itself is required, retrieve the binary at publication number 0001202605020015 from pravo.gov.ru and compare it with the reviewed ConsultantPlus and GARANT text. Until then preserve the two approved reference URLs and the not_archived status."
 }

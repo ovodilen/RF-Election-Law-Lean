@@ -11,7 +11,11 @@ It tracks 41 fully applied operations, one partially applied operation
 (operation 32, subclause «г»), and one held operation (operation 1).
 No historical article snapshot is rewritten, and no consolidated current
 edition is claimed. The two unresolved source-form mismatches are preserved
-as explicit holds rather than normalized by inference.
+as explicit holds rather than normalized by inference. Both were visually checked
+against the Tver Oblast Library's ConsultantPlus copy (PDF pages 1 and 55):
+page 1 shows a dash omitted by the MHTML export, while page 55 confirms the
+instrumental phrase «Федеральным законом» in Article 40 part 9. This is secondary
+2017 evidence only and does not authenticate the current consolidated act.
 
 The base MHTML source is unauthenticated; the archived 75-ZO PDF was retrieved
 over HTTP without TLS authentication.
@@ -107,6 +111,8 @@ def tverReferendum75ZOMasterReferenceOccurrenceCount : Nat :=
 
 def tverReferendum75ZOMasterSourceMismatchCount : Nat := 2
 
+def tverReferendum75ZOMasterSecondarySourcePageCheckCount : Nat := 2
+
 def tverReferendum75ZOMasterBaseSnapshotAuthenticated : Bool := false
 def tverReferendum75ZOMasterCurrentEditionProven : Bool := false
 
@@ -130,6 +136,9 @@ theorem tverReferendum75ZOMaster_revision_record_count :
 
 theorem tverReferendum75ZOMaster_reference_occurrence_count :
     tverReferendum75ZOMasterReferenceOccurrenceCount = 109 := by decide
+
+theorem tverReferendum75ZOMaster_secondary_source_page_check_count :
+    tverReferendum75ZOMasterSecondarySourcePageCheckCount = 2 := by rfl
 
 theorem tverReferendum75ZOMaster_source_mismatch_count :
     tverReferendum75ZOMasterSourceMismatchCount = 2 := by rfl

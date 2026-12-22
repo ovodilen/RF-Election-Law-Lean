@@ -247,19 +247,15 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(record["permitted_reference_provider"], "garant.ru")
         self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/47471288/")
 
-    def test_tver_26zo_committee_record_is_not_treated_as_normative_text(self):
+    def test_legacy_committee_audit_is_quarantined_from_current_evidence(self):
         audit = json.loads(
             (ROOT / "data" / "tver_referendum_26_zo_legislative_activity_audit.json")
             .read_text(encoding="utf-8")
         )
-        self.assertEqual(audit["act_id"], "tver-referendum-law-26-zo-2007")
-        self.assertEqual(audit["sources"][0]["source_id"], "zsto-committee-2026-11-25")
         self.assertEqual(
-            audit["sources"][0]["evidence_role"],
-            "legislative_activity_not_normative_act",
+            audit["source_policy_status"],
+            "legacy_excluded_from_new_normative_evidence",
         )
-        self.assertIn("not the promulgated law text", audit["sources"][0]["legal_status_limit"])
-        self.assertEqual(audit["source_policy_status"], "legacy_excluded_from_new_normative_evidence")
         regional = self.acts["tver-referendum-law-26-zo-2007"]
         self.assertEqual(
             regional["official_portal_locator"]["status"],

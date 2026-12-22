@@ -327,17 +327,9 @@ theorem article15Paragraph7_accepts_postponement_within_statutory_window
     (hPurpose :
       facts.purpose = .coincideWithAppointedElection ∨
         facts.purpose = .coincideWithAnotherAppointedReferendum) :
-    article15Paragraph7MayPostpone facts = true := by  rcases hLevel with hSubject | hLocal
-  · rcases hPurpose with hElection | hReferendum
-    · simp [article15Paragraph7MayPostpone, hSubject, hInstrument,
-        hAuthorized, hNotice, hLater, hLimit, hElection]
-    · simp [article15Paragraph7MayPostpone, hSubject, hInstrument,
-        hAuthorized, hNotice, hLater, hLimit, hReferendum]
-  · rcases hPurpose with hElection | hReferendum
-    · simp [article15Paragraph7MayPostpone, hLocal, hInstrument,
-        hAuthorized, hNotice, hLater, hLimit, hElection]
-    · simp [article15Paragraph7MayPostpone, hLocal, hInstrument,
-        hAuthorized, hNotice, hLater, hLimit, hReferendum]
+    article15Paragraph7MayPostpone facts = true := by  rcases hLevel with hSubject | hLocal <;>
+    rcases hPurpose with hElection | hReferendum <;>
+    simp_all [article15Paragraph7MayPostpone]
 
 /-- Decisions whose publication is regulated by paragraph 8. -/
 inductive Article15DecisionKind where

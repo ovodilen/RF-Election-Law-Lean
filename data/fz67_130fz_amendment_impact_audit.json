@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "audit_id": "federal-67fz-amendment-130fz-impact-audit",
+  "as_of": "2026-12-22",
+  "amendment": {
+    "act_id": "federal-67fz-amendment-130fz-2026",
+    "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ «О внесении изменений в отдельные законодательные акты Российской Федерации»",
+    "publication_number": "0001202605020015",
+    "official_publication_url": "https://publication.pravo.gov.ru/document/0001202605020015",
+    "published_on": "2026-05-02",
+    "entered_into_force_on": "2026-05-02",
+    "official_binary_archive_status": "not_archived",
+    "primary_text_review_status": "not_reconciled_against_official_publication_binary"
+  },
+  "target_act": {
+    "act_id": "fz-67-2002",
+    "citation": "Федеральный закон от 12.06.2002 № 67-ФЗ",
+    "law_130fz_article": "Article 2",
+    "numbered_amendment_operations": 15,
+    "affected_articles": [
+      17,
+      20,
+      27,
+      30,
+      35,
+      48,
+      50,
+      54,
+      58,
+      59,
+      63,
+      64,
+      67,
+      68,
+      69
+    ],
+    "operations_applied_to_project_text": false,
+    "coverage_stage_changed": false
+  },
+  "sources": [
+    {
+      "source_id": "official-publication-metadata-130fz",
+      "source_kind": "official_publication_locator_record_referenced_by_secondary_catalogues",
+      "url": "https://publication.pravo.gov.ru/document/0001202605020015",
+      "publication_number": "0001202605020015",
+      "evidentiary_role": "official-publication-identity_and_metadata",
+      "retrieved_binary": false,
+      "sha256": null,
+      "limitations": [
+        "The official publication portal page and binary could not be retrieved in this review session.",
+        "The official URL and publication number identify the publication record but do not constitute an archived copy of its bytes."
+      ]
+    },
+    {
+      "source_id": "gb-dnr-secondary-full-text-130fz",
+      "source_kind": "secondary_legal_text_transcription",
+      "name": "Информационный портал «Главбух ДНР»",
+      "url": "https://www.gb-dnr.ru/normative-base/detail/2763",
+      "observed_on": "2026-12-22",
+      "displayed_publication_metadata": {
+        "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
+        "official_publication_number": "0001202605020015",
+        "published_on": "2026-05-02"
+      },
+      "reviewed_text_sections": {
+        "federal_67fz_amendment_article": "Article 2",
+        "amendment_operations_from": 1,
+        "amendment_operations_through": 15,
+        "text_line_range": [
+          76,
+          167
+        ],
+        "effective_date_and_transition_line_range": [
+          259,
+          264
+        ]
+      },
+      "source_publisher_label": "Информационный портал «Главбух ДНР»",
+      "provider_details_displayed_on_page": "ИП Туровец А.В., ИНН 614018407693",
+      "authenticated_official_copy": false,
+      "evidentiary_role": "secondary_navigation_and_impact_mapping_only",
+      "limitations": [
+        "This is not publication.pravo.gov.ru and is not the official publisher.",
+        "The transcription has not been byte-compared with the official publication binary.",
+        "It is not used as official_text_artifact and cannot justify text_archived or a later coverage stage."
+      ]
+    },
+    {
+      "source_id": "zsto-committee-corroboration-130fz",
+      "source_kind": "official_regional_legislative_activity_record",
+      "url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/",
+      "published_on": "2026-11-25",
+      "meeting_date": "2026-11-24",
+      "evidentiary_role": "corroborates_relevance_to_tver_referendum_law_26_zo_not_federal_amendment_text",
+      "finding": "The official committee record lists Federal Law No. 130-FZ among federal amendments that prompted the Tver Oblast Election Commission's draft bill to update regional Law No. 26-ZO.",
+      "limitations": [
+        "The committee record is explanatory legislative history, not the text of Federal Law No. 130-FZ.",
+        "The committee record does not verify each numbered operation in Article 2."
+      ]
+    },
+    {
+      "source_id": "garant-130fz-bibliographic-card",
+      "source_kind": "secondary_legal_bibliographic_metadata",
+      "name": "ГАРАНТ",
+      "url": "https://base.garant.ru/414157223/",
+      "observed_on": "2026-12-22",
+      "observations": {
+        "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
+        "official_publication_number": "0001202605020015",
+        "official_publication_date": "2026-05-02",
+        "russian_newspaper_publication": "Российская газета, 04.05.2026, № 94",
+        "collection_of_laws_publication": "Собрание законодательства Российской Федерации, 04.05.2026, № 18, ст. 2299"
+      },
+      "evidentiary_role": "secondary_bibliographic_cross_check",
+      "official_publisher": false,
+      "limitations": [
+        "This is not an official publication page or an archived primary binary.",
+        "The record corroborates bibliographic data only."
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "item": 1,
+      "target_article": 17,
+      "target_parts": [
+        "6"
+      ],
+      "operation": "replace",
+      "summary": "Replace the local-administration formulation for forming and updating voter/referendum participant lists with formation using the state registration/accounting system."
+    },
+    {
+      "item": 2,
+      "target_article": 20,
+      "target_parts": [
+        "9",
+        "20.1"
+      ],
+      "operation": "repeal_and_insert",
+      "summary": "Repeal point 9 and add point 20.1 governing CEC access to personal data from ESIA to compare and update records in GAS «Выборы»."
+    },
+    {
+      "item": 3,
+      "target_article": 27,
+      "target_parts": [
+        "1"
+      ],
+      "operation": "supplement",
+      "summary": "Clarify that precinct commissions may also combine powers for preparing and conducting elections and referenda at different levels within a territory."
+    },
+    {
+      "item": 4,
+      "target_article": 30,
+      "target_parts": [
+        "7.1"
+      ],
+      "operation": "replace",
+      "summary": "Adjust the rule about documents on election/referendum associations by removing «или» and naming the CEC as the receiving commission."
+    },
+    {
+      "item": 5,
+      "target_article": 35,
+      "target_parts": [
+        "10",
+        "14",
+        "14.1",
+        "14.2",
+        "14.5"
+      ],
+      "operation": "multiple_replacements",
+      "summary": "Update names and registration evidence for electoral associations, including use of the Unified State Register of Legal Entities and the documents to be submitted."
+    },
+    {
+      "item": 6,
+      "target_article": 48,
+      "target_parts": [
+        "6",
+        "9.1",
+        "9.1-1",
+        "9.2",
+        "9.2-1",
+        "9.2-2",
+        "10"
+      ],
+      "operation": "replace_and_insert",
+      "summary": "Rewrite restrictions and conditions for using images and voices in campaign materials, consent and supporting documents, labelling when an affiliated person is used, and publication of party election programmes."
+    },
+    {
+      "item": 7,
+      "target_article": 50,
+      "target_parts": [
+        "11.1"
+      ],
+      "operation": "supplement",
+      "summary": "Extend the campaign-material reporting rule to cover reproduction of a person's voice in addition to images."
+    },
+    {
+      "item": 8,
+      "target_article": 54,
+      "target_parts": [
+        "5",
+        "6"
+      ],
+      "operation": "replace_cross_references",
+      "summary": "Update the cross-references governing the documents submitted with campaign materials to include new image/voice consent and labelling clauses."
+    },
+    {
+      "item": 9,
+      "target_article": 58,
+      "target_parts": [
+        "11",
+        "12"
+      ],
+      "operation": "supplement_and_replace",
+      "summary": "Add a condition to remote opening without personal presence and redistribute the authority to set account-opening, maintenance and closure procedures among the CEC, regional election commissions and the relevant authorities."
+    },
+    {
+      "item": 10,
+      "target_article": 59,
+      "target_parts": [
+        "8",
+        "9.1"
+      ],
+      "operation": "replace",
+      "summary": "Set the publication rules and deadlines for information on election/referendum fund receipts and expenditures and copies of financial reports."
+    },
+    {
+      "item": 11,
+      "target_article": 63,
+      "target_parts": [
+        "13"
+      ],
+      "operation": "replace_deadline_wording",
+      "summary": "Adjust the wording of the deadline relative to the day (or first day) of voting."
+    },
+    {
+      "item": 12,
+      "target_article": 64,
+      "target_parts": [
+        "15"
+      ],
+      "operation": "supplement_scope",
+      "summary": "Limit the relevant voting-related provision by the electoral district or referendum district in which the voter or participant has active voting rights."
+    },
+    {
+      "item": 13,
+      "target_article": 67,
+      "target_parts": [
+        "1.1"
+      ],
+      "operation": "replace",
+      "summary": "Provide for a precinct commission protocol on voting results to be drawn up electronically by decision of the organising commission under CEC procedure."
+    },
+    {
+      "item": 14,
+      "target_article": 68,
+      "target_parts": [
+        "32",
+        "35"
+      ],
+      "operation": "remove_references",
+      "summary": "Remove references to electronic-voting complexes from the specified vote-counting rules."
+    },
+    {
+      "item": 15,
+      "target_article": 69,
+      "target_parts": [
+        "3",
+        "3.1"
+      ],
+      "operation": "supplement_and_insert",
+      "summary": "Require printed, certified copies of electronic protocols and allow summary tables and voting-results protocols to be drawn up electronically by decision of the organising commission."
+    }
+  ],
+  "effective_date_rules": {
+    "article_6_part_1": {
+      "effective_on": "2026-05-02",
+      "summary": "The amendment law enters into force on the date of its official publication."
+    },
+    "article_6_part_2": {
+      "applies_to_provisions_from_67fz_articles": [
+        17,
+        20,
+        27,
+        30,
+        35,
+        48,
+        50,
+        54,
+        58,
+        59,
+        63,
+        64,
+        67,
+        68,
+        69
+      ],
+      "rule": "The amended provisions apply to legal relationships connected with elections or referenda appointed after the law's entry into force.",
+      "summary": "The transition rule must be checked together with the event-specific provisions before applying any amended wording to a concrete campaign."
+    },
+    "article_5_part_2": {
+      "delayed_target": "67-FZ Article 58 points 11 and 12",
+      "application_after": "2028-01-01",
+      "rule": "The rules about remote opening of special election and referendum fund accounts without personal presence apply to legal relationships connected with elections or referenda appointed after 1 January 2028.",
+      "summary": "The 2028 transition specifically affects the Article 58 points 11 and 12 remote-account-opening provisions; it must not be conflated with the general entry-into-force rule."
+    }
+  },
+  "project_disposition": {
+    "inventory_revision_record": "data/inventory.json#federal-67fz-amendment-130fz-2026",
+    "revision_record_text_status": "not_archived",
+    "latest_known_67fz_amendment_remains": "Федеральный закон от 26.07.2026 № 261-ФЗ",
+    "coverage_stage_of_67fz": "locator_recorded",
+    "operations_applied_to_article_modules": false,
+    "official_pdf_archived": false,
+    "official_pdf_sha256": null,
+    "stage_change": false
+  },
+  "non_claims": [
+    "This audit is a secondary-source navigation map, not an official transcription of Law No. 130-FZ.",
+    "The 15 operations have not been compared byte-for-byte or phrase-for-phrase against the official publication PDF.",
+    "No Article 2 operation is applied to the project's Article 17, 20, 27, 30, 35, 48, 50, 54, 58, 59, 63, 64, 67, 68 or 69 historical text modules.",
+    "No coverage stage is raised by this audit.",
+    "The later Federal Law No. 261-FZ remains the latest known amendment to 67-FZ in the current inventory."
+  ],
+  "next_primary_evidence": "Retrieve the official publication binary for publication No. 0001202605020015 over an authenticated channel, archive its exact bytes and SHA-256, then reconcile each of the 15 Article 2 operations and its effective-date rule against that primary copy before applying any change."
+}

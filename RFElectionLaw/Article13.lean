@@ -173,9 +173,14 @@ theorem article13Paragraph3_requires_official_publication_and_current_period
     (hEstablished : facts.periodEstablishedByInstrument = true)
     (hWithinLimit : facts.periodDoesNotExceedTwoYears = true) :
     article13Paragraph3BarsRepeatedQuestion facts = true := by
-  cases h : facts.level <;>
-    simp [article13Paragraph3BarsRepeatedQuestion, h, hLevel, hAuthority,
-      hApplicable, hSame, hEstablished, hPublished, hCurrent, hWithinLimit]
+  cases h : facts.level with
+  | federal => exact (hLevel h).elim
+  | subject =>
+      simp [article13Paragraph3BarsRepeatedQuestion, h, hAuthority,
+        hApplicable, hSame, hEstablished, hPublished, hCurrent, hWithinLimit]
+  | «local» =>
+      simp [article13Paragraph3BarsRepeatedQuestion, h, hAuthority,
+        hApplicable, hSame, hEstablished, hPublished, hCurrent, hWithinLimit]
 
 /-- The only statutory grounds or refusal circumstances represented by
 Article 13(1)-(3). Paragraph 2 is discretionary refusal, not an automatic bar. -/

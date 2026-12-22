@@ -45,7 +45,8 @@
         "electronic preparation of summary tables and referendum result protocols",
         "electronic voting at polling stations while preserving paper-ballot voting"
       ],
-      "legal_status_limit": "This is a committee record about a draft bill, not the promulgated law text. It does not establish that each described proposal was enacted verbatim and is not an official publication locator for Law No. 26-ZO."
+      "legal_status_limit": "This is a committee record about a draft bill, not the promulgated law text. It does not establish that each described proposal was enacted verbatim and is not an official publication locator for Law No. 26-ZO.",
+      "evidence_role": "legislative_activity_not_normative_act"
     }
   ],
   "findings": [

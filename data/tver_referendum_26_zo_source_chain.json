@@ -490,48 +490,59 @@
     "amendment_pages": [
       {
         "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-        "url": "https://base.garant.ru/415443089/"
+        "url": "https://base.garant.ru/415443089/",
+        "content_retrieval_status": "act_page_summary_retrieved_article_1_text_not_retrieved",
+        "review_path": "data/tver_referendum_75_zo_garant_review.json"
       },
       {
         "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
-        "url": "https://base.garant.ru/408284405/"
+        "url": "https://base.garant.ru/408284405/",
+        "content_retrieval_status": "locator_found_full_text_not_retrieved_by_web_or_fetch_tool"
       },
       {
         "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
-        "url": "https://base.garant.ru/404989323/"
+        "url": "https://base.garant.ru/404989323/",
+        "content_retrieval_status": "locator_found_full_text_not_retrieved_by_web_or_fetch_tool"
       },
       {
         "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
-        "url": "https://base.garant.ru/401399641/"
+        "url": "https://base.garant.ru/401399641/",
+        "content_retrieval_status": "locator_found_full_text_not_retrieved_by_web_or_fetch_tool"
       },
       {
         "citation": "Закон Тверской области от 06.11.2019 № 65-ЗО",
-        "url": "https://base.garant.ru/72973404/"
+        "url": "https://base.garant.ru/72973404/",
+        "content_retrieval_status": "locator_found_full_text_not_retrieved_by_web_or_fetch_tool"
       },
       {
         "citation": "Закон Тверской области от 18.07.2017 № 43-ЗО",
-        "url": "https://base.garant.ru/47461756/"
+        "url": "https://base.garant.ru/47461756/",
+        "content_retrieval_status": "locator_found_full_text_not_retrieved_by_web_or_fetch_tool"
       },
       {
         "citation": "Закон Тверской области от 02.06.2015 № 40-ЗО",
-        "url": "https://base.garant.ru/16320940/"
+        "url": "https://base.garant.ru/16320940/",
+        "content_retrieval_status": "locator_found_full_text_not_retrieved_by_web_or_fetch_tool"
       },
       {
         "citation": "Закон Тверской области от 07.11.2014 № 77-ЗО",
-        "url": "https://base.garant.ru/16320777/"
+        "url": "https://base.garant.ru/16320777/",
+        "content_retrieval_status": "locator_found_full_text_not_retrieved_by_web_or_fetch_tool"
       },
       {
         "citation": "Закон Тверской области от 10.06.2013 № 34-ЗО",
-        "url": "https://base.garant.ru/16320534/"
+        "url": "https://base.garant.ru/16320534/",
+        "content_retrieval_status": "locator_found_full_text_not_retrieved_by_web_or_fetch_tool"
       },
       {
         "citation": "Закон Тверской области от 06.10.2011 № 59-ЗО",
-        "url": "https://base.garant.ru/16327869/"
+        "url": "https://base.garant.ru/16327869/",
+        "content_retrieval_status": "locator_found_full_text_not_retrieved_by_web_or_fetch_tool"
       }
     ],
     "parent_body_revision_as_of": "2017-07-18",
     "amendment_register_as_of": "2026-12-10",
-    "status": "all_ten_amendment_history_entries_identified_on_garant_not_yet_reconciled",
+    "status": "ten_GARANT_history_links_identified; individual_amendment_texts_not_retrieved_or_reconciled",
     "parent_publication_metadata": {
       "issue": "Тверские ведомости № 17",
       "publication_period": "13–19.04.2007",

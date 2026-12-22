@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from legal_sources import is_permitted_legal_source_url, legal_source_provider
 from validate_inventory import valid_portal_url, validate
 INVENTORY = ROOT / "data" / "inventory.json"
 VALIDATOR = ROOT / "tools" / "validate_inventory.py"
@@ -171,6 +172,37 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(locator["status"], "direct_locator")
         self.assertEqual(locator["publication_number"], "6900201812110004")
         self.assertEqual(locator["url"], "https://publication.pravo.gov.ru/Document/View/6900201812110004")
+
+    def test_permitted_reference_sources_are_limited_to_three_providers(self):
+        for url in (
+            "https://publication.pravo.gov.ru/document/0001202605020015",
+            "https://www.consultant.ru/document/cons_doc_LAW_533418/",
+            "https://storage.consultant.ru/site20/202605/02/130-fz.pdf",
+            "https://base.garant.ru/16310426/",
+            "https://www.garant.ru/",
+        ):
+            self.assertTrue(is_permitted_legal_source_url(url), url)
+        for url in (
+            "https://www.gb-dnr.ru/normative-base/detail/2763",
+            "https://www.zsto.ru/activity/legislation/",
+            "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/1/04_1.pdf",
+            "https://www.lawmix.ru/zakonodatelstvo/662315",
+            "https://search.rsl.ru/ru/record/01004553643",
+        ):
+            self.assertFalse(is_permitted_legal_source_url(url), url)
+
+    def test_tver_26zo_reference_locator_is_garant_not_official_publication(self):
+        act = self.acts["tver-referendum-law-26-zo-2007"]
+        reference = act["permitted_reference_locator"]
+        self.assertEqual(reference["provider"], "garant.ru")
+        self.assertEqual(reference["url"], "https://base.garant.ru/16310426/")
+        self.assertEqual(legal_source_provider(reference["url"]), "garant.ru")
+        self.assertEqual(reference["status"], "reference_found_current_body_not_consolidated")
+        self.assertEqual(reference["body_revision_as_of"], "2017-07-18")
+        self.assertEqual(
+            act["official_portal_locator"]["status"],
+            "exact_document_locator_pending",
+        )
 
     def test_inventory_snapshot_is_refreshed(self):
         self.assertEqual(self.data["inventory_as_of"], "2026-12-22")

@@ -2,21 +2,28 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lean:
-    name: Lean build
+    name: Lean source preparation
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python tools/export_fkz5_articles11_20_rules.py
       - run: python tools/export_fkz5_articles21_30_rules.py
       - run: python tools/export_fkz5_articles31_40_rules.py
       - run: python tools/export_fkz5_articles41_50_rules.py
@@ -81,9 +88,26 @@ jobs:
       - run: python tools/export_tver_local_referendum_articles61_64_rules.py --check
       - run: python tools/export_articles35_37_rules.py
       - run: python tools/export_article38_rules.py
-      - uses: leanprover/lean-action@v1
+      - run: python tools/check_lean_module_coverage.py
+      - name: Configure Lean toolchain without building
+        uses: leanprover/lean-action@v1
         with:
-          build: true
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - name: Test and report the balanced shard plan
+        run: |
+          python -m unittest tests.test_lean_build_shard -v
+          python tools/build_lean_shard.py --shards 16 --plan
+      - name: Archive generated Lean source tree
+        run: tar -czf lean-generated-sources.tar.gz -C . RFElectionLaw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-generated-sources
+          path: lean-generated-sources.tar.gz
+          if-no-files-found: error
 
       - name: Commit generated Federal 67-FZ Articles 35 and 38 outputs
         if: github.event_name == 'push' && github.ref_type == 'branch'
@@ -607,6 +631,80 @@ jobs:
             results/tver-local-referendum-70-zo-articles1-10-article-status.jsonl
             results/tver-local-referendum-70-zo-articles1-10-amendment-impact.jsonl
             results/tver-local-referendum-70-zo-articles1-10-summary.json
+
+
+  lean-shards:
+    name: Lean module shard ${{ matrix.shard }}
+    needs: lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-generated-sources
+          path: .
+      - run: tar -xzf lean-generated-sources.tar.gz -C .
+      - name: Build assigned Lean modules
+        run: python tools/build_lean_shard.py --shards 16 --shard ${{ matrix.shard }}
+      - name: Archive Lake build outputs
+        run: tar -czf lean-build-shard-${{ matrix.shard }}.tar.gz -C .lake build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-build-shard-${{ matrix.shard }}
+          path: lean-build-shard-${{ matrix.shard }}.tar.gz
+          if-no-files-found: error
+
+  lean-root:
+    name: Lean root build
+    needs: [lean, lean-shards]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-generated-sources
+          path: .
+      - run: tar -xzf lean-generated-sources.tar.gz -C .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lean-build-shard-*
+          path: lean-shards
+          merge-multiple: true
+      - name: Restore compiled leaf modules
+        run: |
+          mkdir -p .lake
+          for archive in lean-shards/lean-build-shard-*.tar.gz; do
+            tar -xzf "$archive" -C .lake
+          done
+      - name: Build the root library from all shard outputs
+        run: lake build RFElectionLaw
 
   inventory:
     name: Inventory validation

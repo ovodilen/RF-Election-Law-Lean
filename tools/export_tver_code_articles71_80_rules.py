@@ -480,9 +480,9 @@ def render_lean(data: dict) -> str:
 
     refs = [r for a in data["articles"] for r in a["status_references"]]
     heads = [{"article_label":a["article_label"], **h} for a in data["articles"] for h in a["structural_headings"]]
-    lines += ["structure HistoricalStatusReference where", "  targetId : String", "  status : ProvisionStatus",
+    lines += ["structure Articles71_80HistoricalStatusReference where", "  targetId : String", "  status : ProvisionStatus",
               "  quote : String", "  deriving Repr", "",
-              "def tverCodeArticles71_80StatusReferences : List HistoricalStatusReference :=", "  ["]
+              "def tverCodeArticles71_80StatusReferences : List Articles71_80HistoricalStatusReference :=", "  ["]
     for i, r in enumerate(refs):
         comma = "," if i + 1 < len(refs) else ""
         lines.append(f"    {{ targetId := {jstr(r['target_id'])}, status := .{r['status']}, quote := {jstr(r['quote'])} }}{comma}")
@@ -494,8 +494,8 @@ def render_lean(data: dict) -> str:
         comma = "," if i + 1 < len(data["repealed_sections"]) else ""
         lines.append(f"    {{ sectionLabel := {jstr(section['section_label'])}, title := {jstr(section['section_title'])}, status := .{section['status']}, sourceBlock := {section['source_block_index']}, quote := {jstr(section['quote'])} }}{comma}")
     lines += ["  ]", "", f"theorem tverCodeArticles71_80SectionStatusCount : tverCodeArticles71_80SectionStatuses.length = {counts['repealed_section_count']} := by decide", "",
-              "structure TverStructuralHeading where", "  articleLabel : String", "  sourceBlock : Nat", "  text : String",
-              "  deriving Repr", "", "def tverCodeArticles71_80StructuralHeadings : List TverStructuralHeading :=", "  ["]
+              "structure TverCodeArticles71_80StructuralHeading where", "  articleLabel : String", "  sourceBlock : Nat", "  text : String",
+              "  deriving Repr", "", "def tverCodeArticles71_80StructuralHeadings : List TverCodeArticles71_80StructuralHeading :=", "  ["]
     for i, h in enumerate(heads):
         comma = "," if i + 1 < len(heads) else ""
         lines.append(f"    {{ articleLabel := {jstr(h['article_label'])}, sourceBlock := {h['source_block']}, text := {jstr(h['text'])} }}{comma}")

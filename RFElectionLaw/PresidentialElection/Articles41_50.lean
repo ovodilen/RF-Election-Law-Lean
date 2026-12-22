@@ -647,7 +647,7 @@ def article48MediaListsSubmissionDeadlineDays : Nat := 10
 def article48FederalMediaListSubmissionDeadlineDays : Nat := 5
 def article48RegionalMediaListSubmissionDeadlineDays : Nat := 5
 def article48MunicipalMediaListSubmissionDeadlineDays : Nat := 5
-theorem article48_media_status_thresholds_and_deadlines : (article48StateMediaBudgetLookbackYears, article48SubjectsDistributionThresholdNumerator, article48SubjectsDistributionThresholdDenominator, article48NationalMediaListsPublicationDeadlineDays, article48MediaListsSubmissionDeadlineDays, article48FederalMediaListSubmissionDeadlineDays, article48RegionalMediaListSubmissionDeadlineDays, article48MunicipalMediaListSubmissionDeadlineDays) = (1, 1, 2, 15, 10, 5, 5, 5) := by decide
+theorem article48_media_status_thresholds_and_deadlines : (article48StateMediaBudgetLookbackYears, article48SubjectsDistributionThresholdNumerator, article48SubjectsDistributionThresholdDenominator, article48NationalMediaListsPublicationDeadlineDays, article48MediaListsSubmissionDeadlineDays, article48FederalMediaListSubmissionDeadlineDays, article48RegionalMediaListSubmissionDeadlineDays, article48MunicipalMediaListSubmissionDeadlineDays) = (1, 1, 2, 15, 10, 5, 5, 5) := by rfl
 
 def article48Coverage : ArticleCoverage := {
   articleNumber := 48,

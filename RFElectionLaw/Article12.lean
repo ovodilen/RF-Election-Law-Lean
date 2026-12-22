@@ -99,10 +99,10 @@ not already be regulated by the Constitution or a federal law.
 None means the paragraph does not assess this referendum level. -/
 def article12Paragraph2Assessment
     (question : Article12QuestionFacts) : Option Bool :=
-  if question.level == .subject then
+  if question.level = .subject then
     some (
-      (question.competence == .subjectExclusive ||
-        question.competence == .jointFederationAndSubjects) &&
+      decide (question.competence = .subjectExclusive ∨
+        question.competence = .jointFederationAndSubjects) &&
       !question.regulatedByConstitutionOrFederalLaw
     )
   else
@@ -141,8 +141,8 @@ theorem article12Paragraph2_rejects_already_regulated_question
 referendum. None means the paragraph does not assess this referendum level. -/
 def article12Paragraph3Assessment
     (question : Article12QuestionFacts) : Option Bool :=
-  if question.level == .local then
-    some (question.competence == .localSignificance)
+  if question.level = .local then
+    some (decide (question.competence = .localSignificance))
   else
     none
 

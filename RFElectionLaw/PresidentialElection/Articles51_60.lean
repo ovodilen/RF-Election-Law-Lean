@@ -493,7 +493,7 @@ def article52CandidateJointEventWithdrawalNoticeDeadlineDays : Nat := 5
 def article52CandidateAirtimePaymentDeadlineDaysBeforeBroadcast : Nat := 2
 def article52BankTransferMaximumWorkingDays : Nat := 3
 def article52BroadcastCampaignRecordingRetentionMonthsAfterResults : Nat := 12
-theorem article52_numeric_constants : (article52NationalStateBroadcasterMinimumDailyAirtimeMinutes, article52RegionalStateBroadcasterMinimumDailyAirtimeMinutes, article52LowBroadcastDailyTimeThresholdMinutes, article52LowBroadcastAirtimeShareNumerator, article52LowBroadcastAirtimeShareDenominator, article52PartyAirtimeShareNumerator, article52PartyAirtimeShareDenominator, article52CandidateJointAirtimeShareNumerator, article52CandidateJointAirtimeShareDenominator, article52RepeatVoteJointAirtimeShareNumerator, article52RepeatVoteJointAirtimeShareDenominator, article52RemainingAirtimeDistributionDeadlineDaysBeforeVote, article52CandidateJointEventWithdrawalNoticeDeadlineDays, article52CandidateAirtimePaymentDeadlineDaysBeforeBroadcast, article52BankTransferMaximumWorkingDays, article52BroadcastCampaignRecordingRetentionMonthsAfterResults) = (60, 30, 120, 1, 4, 1, 3, 1, 2, 2, 3, 30, 5, 2, 3, 12) := by decide
+theorem article52_numeric_constants : (article52NationalStateBroadcasterMinimumDailyAirtimeMinutes, article52RegionalStateBroadcasterMinimumDailyAirtimeMinutes, article52LowBroadcastDailyTimeThresholdMinutes, article52LowBroadcastAirtimeShareNumerator, article52LowBroadcastAirtimeShareDenominator, article52PartyAirtimeShareNumerator, article52PartyAirtimeShareDenominator, article52CandidateJointAirtimeShareNumerator, article52CandidateJointAirtimeShareDenominator, article52RepeatVoteJointAirtimeShareNumerator, article52RepeatVoteJointAirtimeShareDenominator, article52RemainingAirtimeDistributionDeadlineDaysBeforeVote, article52CandidateJointEventWithdrawalNoticeDeadlineDays, article52CandidateAirtimePaymentDeadlineDaysBeforeBroadcast, article52BankTransferMaximumWorkingDays, article52BroadcastCampaignRecordingRetentionMonthsAfterResults) = (60, 30, 120, 1, 4, 1, 3, 1, 2, 2, 3, 30, 5, 2, 3, 12) := by rfl
 
 def article52Coverage : ArticleCoverage := {
   articleNumber := 52,
@@ -664,7 +664,7 @@ def article53PrintAreaWithdrawalNoticeDeadlineDaysBeforePublication : Nat := 5
 def article53PrintAreaPaymentDeadlineDaysBeforePublication : Nat := 2
 def article53RepeatVotePrintAreaPaymentDeadlineDaysBeforePublication : Nat := 1
 def article53BankTransferMaximumWorkingDays : Nat := 3
-theorem article53_numeric_constants : (article53NationalStatePrintMediaMinimumWeeklyAreaPercent, article53CandidatePrintAreaShareNumerator, article53CandidatePrintAreaShareDenominator, article53PartyPrintAreaShareNumerator, article53PartyPrintAreaShareDenominator, article53PrintLotteryDeadlineDaysBeforeVote, article53PrintAreaWithdrawalNoticeDeadlineDaysBeforePublication, article53PrintAreaPaymentDeadlineDaysBeforePublication, article53RepeatVotePrintAreaPaymentDeadlineDaysBeforePublication, article53BankTransferMaximumWorkingDays) = (5, 1, 2, 1, 2, 30, 5, 2, 1, 3) := by decide
+theorem article53_numeric_constants : (article53NationalStatePrintMediaMinimumWeeklyAreaPercent, article53CandidatePrintAreaShareNumerator, article53CandidatePrintAreaShareDenominator, article53PartyPrintAreaShareNumerator, article53PartyPrintAreaShareDenominator, article53PrintLotteryDeadlineDaysBeforeVote, article53PrintAreaWithdrawalNoticeDeadlineDaysBeforePublication, article53PrintAreaPaymentDeadlineDaysBeforePublication, article53RepeatVotePrintAreaPaymentDeadlineDaysBeforePublication, article53BankTransferMaximumWorkingDays) = (5, 1, 2, 1, 2, 30, 5, 2, 1, 3) := by rfl
 
 def article53Coverage : ArticleCoverage := {
   articleNumber := 53,
@@ -1228,7 +1228,7 @@ def article58CandidateFundSpendingCapRubles : Nat := 400000000
 def article58RepeatVoteCandidateFundSpendingCapRubles : Nat := 500000000
 def article58AdditionalNominationSpendingMultiplierNumerator : Nat := 3
 def article58AdditionalNominationSpendingMultiplierDenominator : Nat := 2
-theorem article58_numeric_constants : (article58CandidateOwnFundsMaximumPercent, article58SelfNominatedCandidateOwnFundsMaximumPercent, article58NominatingPartyFundsMaximumPercent, article58IndividualDonationMaximumPercentTenths, article58LegalEntityDonationMaximumPercent, article58CandidateFundSpendingCapRubles, article58RepeatVoteCandidateFundSpendingCapRubles, article58AdditionalNominationSpendingMultiplierNumerator, article58AdditionalNominationSpendingMultiplierDenominator) = (10, 15, 50, 15, 7, 400000000, 500000000, 3, 2) := by decide
+theorem article58_numeric_constants : (article58CandidateOwnFundsMaximumPercent, article58SelfNominatedCandidateOwnFundsMaximumPercent, article58NominatingPartyFundsMaximumPercent, article58IndividualDonationMaximumPercentTenths, article58LegalEntityDonationMaximumPercent, article58CandidateFundSpendingCapRubles, article58RepeatVoteCandidateFundSpendingCapRubles, article58AdditionalNominationSpendingMultiplierNumerator, article58AdditionalNominationSpendingMultiplierDenominator) = (10, 15, 50, 15, 7, 400000000, 500000000, 3, 2) := by rfl
 
 def article58Coverage : ArticleCoverage := {
   articleNumber := 58,

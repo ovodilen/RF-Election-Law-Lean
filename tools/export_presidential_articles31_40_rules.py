@@ -286,7 +286,7 @@ PROOFS = {
 "def article36PartyNominationMaximumSignaturesAbroad : Nat := 2500",
 "def article36PartySubjectDistributionThresholdNumerator : Nat := 1",
 "def article36PartySubjectDistributionThresholdDenominator : Nat := 3",
-"theorem article36_signature_support_thresholds : (article36SelfNominationMinimumSignatures, article36SelfNominationMaximumSignaturesPerSubject, article36SelfNominationMaximumSignaturesAbroad, article36PartyNominationMinimumSignatures, article36PartyNominationMaximumSignaturesPerSubject, article36PartyNominationMaximumSignaturesAbroad, article36PartySubjectDistributionThresholdNumerator, article36PartySubjectDistributionThresholdDenominator) = (300000, 7500, 7500, 100000, 2500, 2500, 1, 3) := by decide"],
+"theorem article36_signature_support_thresholds : (article36SelfNominationMinimumSignatures, article36SelfNominationMaximumSignaturesPerSubject, article36SelfNominationMaximumSignaturesAbroad, article36PartyNominationMinimumSignatures, article36PartyNominationMaximumSignaturesPerSubject, article36PartyNominationMaximumSignaturesAbroad, article36PartySubjectDistributionThresholdNumerator, article36PartySubjectDistributionThresholdDenominator) = (300000, 7500, 7500, 100000, 2500, 2500, 1, 3) := by rfl"],
 "37":["def article37SignatureSubmissionExcessMaximumPercent : Nat := 5","theorem article37_signature_submission_excess_limit : article37SignatureSubmissionExcessMaximumPercent = 5 := by decide"],
 "38":[
 "def article38InitialSignatureVerificationMinimumPercent : Nat := 20",
@@ -307,7 +307,7 @@ PROOFS = {
 "def article39AdditionalNominationPostponementMaximumDays : Nat := 60",
 "def article39CandidateCriminalRecordReportDeadlineHourMoscow : Nat := 18",
 "def article39MinimumCandidateCountThreshold : Nat := 2",
-"theorem article39_candidate_registration_deadlines_and_thresholds : (article39RegistrationDecisionDeadlineDays, article39RefusalDecisionCopyDeadlineHours, article39AppealReviewDeadlineDays, article39RegisteredCandidateMediaNoticeDeadlineHours, article39CandidateInformationDisplayDeadlineDaysBeforeVote, article39MinimumRegisteredCandidateThresholdReviewDaysBeforeVote, article39AdditionalNominationPostponementMaximumDays, article39CandidateCriminalRecordReportDeadlineHourMoscow, article39MinimumCandidateCountThreshold) = (10, 24, 5, 48, 15, 35, 60, 18, 2) := by decide"],
+"theorem article39_candidate_registration_deadlines_and_thresholds : (article39RegistrationDecisionDeadlineDays, article39RefusalDecisionCopyDeadlineHours, article39AppealReviewDeadlineDays, article39RegisteredCandidateMediaNoticeDeadlineHours, article39CandidateInformationDisplayDeadlineDaysBeforeVote, article39MinimumRegisteredCandidateThresholdReviewDaysBeforeVote, article39AdditionalNominationPostponementMaximumDays, article39CandidateCriminalRecordReportDeadlineHourMoscow, article39MinimumCandidateCountThreshold) = (10, 24, 5, 48, 15, 35, 60, 18, 2) := by rfl"],
 }
 def render_lean(data: dict) -> str:
     lines=["import RFElectionLaw.LegalNorm","","namespace RFElectionLaw.PresidentialElection","open RFElectionLaw.LegalNorm","",

@@ -163,7 +163,7 @@ def dumaExtremistLeadershipLookbackYears : Nat := 3
 def dumaExtremistParticipantLookbackYears : Nat := 1
 def dumaPostLiquidationLeadershipRestrictionYears : Nat := 5
 def dumaPostLiquidationParticipantRestrictionYears : Nat := 3
-theorem duma_article4_numeric_thresholds : (dumaActiveSuffrageMinimumAge, dumaPassiveSuffrageMinimumAge, dumaResidenceRegistrationLeadMonths, dumaHeavyCrimeRestrictionYears, dumaEspeciallyHeavyCrimeRestrictionYears, dumaExtremistCrimeRestrictionYears, dumaExtremistLeadershipLookbackYears, dumaExtremistParticipantLookbackYears, dumaPostLiquidationLeadershipRestrictionYears, dumaPostLiquidationParticipantRestrictionYears) = (18, 21, 3, 10, 15, 5, 3, 1, 5, 3) := by decide
+theorem duma_article4_numeric_thresholds : (dumaActiveSuffrageMinimumAge, dumaPassiveSuffrageMinimumAge, dumaResidenceRegistrationLeadMonths, dumaHeavyCrimeRestrictionYears, dumaEspeciallyHeavyCrimeRestrictionYears, dumaExtremistCrimeRestrictionYears, dumaExtremistLeadershipLookbackYears, dumaExtremistParticipantLookbackYears, dumaPostLiquidationLeadershipRestrictionYears, dumaPostLiquidationParticipantRestrictionYears) = (18, 21, 3, 10, 15, 5, 3, 1, 5, 3) := by rfl
 
 def dumaArticle4Coverage : ArticleCoverage := {
   articleNumber := 4,

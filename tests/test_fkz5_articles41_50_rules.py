@@ -76,6 +76,11 @@ class FKZ5Articles41To50Tests(unittest.TestCase):
         self.assertEqual(len(declarations),len(set(declarations)))
         self.assertEqual(len(ids),len(set(ids)))
         self.assertTrue(all("Subitem" in name for name in declarations))
+        self.assertEqual(
+            declarations[0],
+            "fkz5Article48NormP9Item15_u00B9Subitem_u0430",
+        )
+        self.assertTrue(all(name.isascii() for name in declarations))
 
     def test_source_text_for_48_subparagraph_15_1_is_not_flattened_into_its_parent(self):
         units = self.data["articles"]["48"]["units"]

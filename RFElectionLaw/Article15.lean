@@ -37,7 +37,7 @@ theorem article15Paragraph1_mandates_appointment_when_both_conditions_hold
 /-- Paragraph 2: a decision by a public authority on the substance of a
 referendum-eligible question does not by itself exclude holding a referendum. -/
 def article15Paragraph2MeritsDecisionBarsReferendum
-    (_ publicAuthorityMadeMeritsDecision : Bool) : Bool :=
+    (_ : Bool) : Bool :=
   false
 
 theorem article15Paragraph2_prior_merits_decision_is_not_a_bar
@@ -327,12 +327,9 @@ theorem article15Paragraph7_accepts_postponement_within_statutory_window
     (hPurpose :
       facts.purpose = .coincideWithAppointedElection ∨
         facts.purpose = .coincideWithAnotherAppointedReferendum) :
-    article15Paragraph7MayPostpone facts = true := by
-  rcases hLevel with hSubject | hLocal
-  · simp [article15Paragraph7MayPostpone, hSubject, hInstrument,
-      hAuthorized, hNotice, hLater, hLimit, hPurpose]
-  · simp [article15Paragraph7MayPostpone, hLocal, hInstrument,
-      hAuthorized, hNotice, hLater, hLimit, hPurpose]
+    article15Paragraph7MayPostpone facts = true := by  rcases hLevel with hSubject | hLocal <;>
+    rcases hPurpose with hElection | hReferendum <;>
+    simp_all [article15Paragraph7MayPostpone]
 
 /-- Decisions whose publication is regulated by paragraph 8. -/
 inductive Article15DecisionKind where

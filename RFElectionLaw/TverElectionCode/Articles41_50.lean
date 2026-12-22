@@ -1295,25 +1295,25 @@ def tverArticle50Coverage : ArticleCoverage := {
 theorem tverArticle50Coverage_complete : tverArticle50Coverage.complete = true := by decide
 theorem tverArticle50Coverage_valid : tverArticle50Coverage.valid = true := by decide
 
-structure HistoricalStatusReference where
+structure Articles41_50HistoricalStatusReference where
   targetId : String
   status : ProvisionStatus
   quote : String
   deriving Repr
 
-def tverCodeArticles41_50StatusReferences : List HistoricalStatusReference :=
+def tverCodeArticles41_50StatusReferences : List Articles41_50HistoricalStatusReference :=
   [
   ]
 
 theorem tverCodeArticles41_50StatusReferenceCount : tverCodeArticles41_50StatusReferences.length = 0 := by decide
 
-structure TverStructuralHeading where
+structure TverCodeArticles41_50StructuralHeading where
   articleLabel : String
   sourceBlock : Nat
   text : String
   deriving Repr
 
-def tverCodeArticles41_50StructuralHeadings : List TverStructuralHeading :=
+def tverCodeArticles41_50StructuralHeadings : List TverCodeArticles41_50StructuralHeading :=
   [
   ]
 

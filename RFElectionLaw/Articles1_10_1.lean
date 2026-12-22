@@ -1055,7 +1055,7 @@ def article10CommissionDecisionPublicationDeadlineDays : Nat := 7
 def article10TemporaryCommissionFormationDeadlineDays : Nat := 10
 def article10TemporaryCommissionMaximumMembers : Nat := 15
 theorem article10_appointment_windows : (article10FederalAppointmentEarliestDays, article10FederalAppointmentLatestDays, article10SubjectAppointmentEarliestDays, article10SubjectAppointmentLatestDays, article10LocalAppointmentEarliestDays, article10LocalAppointmentLatestDays) = (110, 90, 100, 90, 90, 80) := by decide
-theorem article10_fallback_and_publication_limits : (article10EarlyElectionMaximumDelayMonths, article10NewMunicipalityElectionMaximumDelayYears, article10AppointmentDecisionPublicationDeadlineDays, article10FallbackSubjectAppointmentLatestDays, article10FallbackLocalAppointmentLatestDays, article10CommissionDecisionPublicationDeadlineDays, article10TemporaryCommissionFormationDeadlineDays, article10TemporaryCommissionMaximumMembers) = (6, 1, 5, 80, 70, 7, 10, 15) := by decide
+theorem article10_fallback_and_publication_limits : (article10EarlyElectionMaximumDelayMonths, article10NewMunicipalityElectionMaximumDelayYears, article10AppointmentDecisionPublicationDeadlineDays, article10FallbackSubjectAppointmentLatestDays, article10FallbackLocalAppointmentLatestDays, article10CommissionDecisionPublicationDeadlineDays, article10TemporaryCommissionFormationDeadlineDays, article10TemporaryCommissionMaximumMembers) = (6, 1, 5, 80, 70, 7, 10, 15) := by rfl
 
 def article10Coverage : ArticleCoverage := {
   articleNumber := 10,

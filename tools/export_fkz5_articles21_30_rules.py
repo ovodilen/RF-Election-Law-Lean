@@ -94,14 +94,34 @@ def split_article_30_powers(units: list[dict], actor: str) -> list[dict]:
     return [parent, *children]
 
 
+def lean_identifier_fragment(value: str) -> str:
+    """Encode non-ASCII and punctuation in legal numbering as stable ASCII fragments."""
+    return "".join(
+        char if char.isascii() and (char.isalnum() or char == "_")
+        else f"_u{ord(char):04X}"
+        for char in value
+    )
+
+
 def declaration(article: str, unit: dict) -> str:
+    article_id = lean_identifier_fragment(article)
     if unit["node_type"] == "article_body":
-        return f"fkz5Article{article}NormBody"
+        return f"fkz5Article{article_id}NormBody"
     if unit["node_type"] == "list_item":
         parent = unit["parent_provision_id"]
-        parent_number = parent.rsplit("paragraph-", 1)[1] if "/paragraph-" in parent else "Body"
-        return f"fkz5Article{article}Norm{ 'P' + parent_number if parent_number != 'Body' else 'Body'}Item{unit['part']}"
-    return f"fkz5Article{article}NormP{unit['part']}"
+        part_id = lean_identifier_fragment(unit["part"])
+        if "/item-" in parent and "/paragraph-" in parent:
+            paragraph, parent_item = parent.rsplit("/item-", 1)
+            parent_number = paragraph.rsplit("paragraph-", 1)[1]
+            return (
+                f"fkz5Article{article_id}NormP{lean_identifier_fragment(parent_number)}"
+                f"Item{lean_identifier_fragment(parent_item)}Subitem{part_id}"
+            )
+        if "/paragraph-" in parent:
+            parent_number = parent.rsplit("paragraph-", 1)[1]
+            return f"fkz5Article{article_id}NormP{lean_identifier_fragment(parent_number)}Item{part_id}"
+        return f"fkz5Article{article_id}NormBodyItem{part_id}"
+    return f"fkz5Article{article_id}NormP{lean_identifier_fragment(unit['part'])}"
 
 
 def rule_id(article: str, unit: dict) -> str:

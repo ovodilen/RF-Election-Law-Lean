@@ -178,7 +178,7 @@ theorem article13Paragraph3_requires_official_publication_and_current_period
   | subject =>
       simp [article13Paragraph3BarsRepeatedQuestion, h, hAuthority,
         hApplicable, hSame, hEstablished, hPublished, hCurrent, hWithinLimit]
-  | local =>
+  | «local» =>
       simp [article13Paragraph3BarsRepeatedQuestion, h, hAuthority,
         hApplicable, hSame, hEstablished, hPublished, hCurrent, hWithinLimit]
 

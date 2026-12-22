@@ -68,36 +68,36 @@ def article11SharedSourceCategories : List Article11SourceCategory :=
 theorem article11_shared_source_categories_are_in_both_lists :
     article11SharedSourceCategories.all
       (fun source =>
-        source ∈ article11Paragraph1ElectionSourceCategories &&
-        source ∈ article11Paragraph2ReferendumSourceCategories) = true := by
+        article11Paragraph1ElectionSourceCategories.contains source &&
+        article11Paragraph2ReferendumSourceCategories.contains source) = true := by
   decide
 
 theorem article11Paragraph1_includes_all_election_source_categories :
-    .constitutionOfRussianFederation ∈ article11Paragraph1ElectionSourceCategories ∧
-    .federalLaw67 ∈ article11Paragraph1ElectionSourceCategories ∧
-    .otherFederalLaws ∈ article11Paragraph1ElectionSourceCategories ∧
-    .constitutionOrCharterOfSubject ∈ article11Paragraph1ElectionSourceCategories ∧
-    .lawsOfSubjects ∈ article11Paragraph1ElectionSourceCategories ∧
-    .otherElectionRegulations ∈ article11Paragraph1ElectionSourceCategories := by
+    article11Paragraph1ElectionSourceCategories.contains .constitutionOfRussianFederation = true ∧
+    article11Paragraph1ElectionSourceCategories.contains .federalLaw67 = true ∧
+    article11Paragraph1ElectionSourceCategories.contains .otherFederalLaws = true ∧
+    article11Paragraph1ElectionSourceCategories.contains .constitutionOrCharterOfSubject = true ∧
+    article11Paragraph1ElectionSourceCategories.contains .lawsOfSubjects = true ∧
+    article11Paragraph1ElectionSourceCategories.contains .otherElectionRegulations = true := by
   decide
 
 theorem article11Paragraph2_includes_all_referendum_source_categories :
-    .constitutionOfRussianFederation ∈ article11Paragraph2ReferendumSourceCategories ∧
-    .federalConstitutionalLawOnFederalReferendum ∈ article11Paragraph2ReferendumSourceCategories ∧
-    .federalLaw67 ∈ article11Paragraph2ReferendumSourceCategories ∧
-    .otherFederalLaws ∈ article11Paragraph2ReferendumSourceCategories ∧
-    .constitutionOrCharterOfSubject ∈ article11Paragraph2ReferendumSourceCategories ∧
-    .lawsOfSubjects ∈ article11Paragraph2ReferendumSourceCategories ∧
-    .otherReferendumRegulations ∈ article11Paragraph2ReferendumSourceCategories := by
+    article11Paragraph2ReferendumSourceCategories.contains .constitutionOfRussianFederation = true ∧
+    article11Paragraph2ReferendumSourceCategories.contains .federalConstitutionalLawOnFederalReferendum = true ∧
+    article11Paragraph2ReferendumSourceCategories.contains .federalLaw67 = true ∧
+    article11Paragraph2ReferendumSourceCategories.contains .otherFederalLaws = true ∧
+    article11Paragraph2ReferendumSourceCategories.contains .constitutionOrCharterOfSubject = true ∧
+    article11Paragraph2ReferendumSourceCategories.contains .lawsOfSubjects = true ∧
+    article11Paragraph2ReferendumSourceCategories.contains .otherReferendumRegulations = true := by
   decide
 
 theorem article11Paragraph1_excludes_referendum_specific_categories :
-    .federalConstitutionalLawOnFederalReferendum ∉ article11Paragraph1ElectionSourceCategories ∧
-    .otherReferendumRegulations ∉ article11Paragraph1ElectionSourceCategories := by
+    article11Paragraph1ElectionSourceCategories.contains .federalConstitutionalLawOnFederalReferendum = false ∧
+    article11Paragraph1ElectionSourceCategories.contains .otherReferendumRegulations = false := by
   decide
 
 theorem article11Paragraph2_excludes_election_specific_regulations :
-    .otherElectionRegulations ∉ article11Paragraph2ReferendumSourceCategories := by
+    article11Paragraph2ReferendumSourceCategories.contains .otherElectionRegulations = false := by
   decide
 
 theorem article11Paragraph1_has_six_source_categories :

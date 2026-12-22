@@ -2177,13 +2177,13 @@ def tverArticle70Coverage : ArticleCoverage := {
 theorem tverArticle70Coverage_complete : tverArticle70Coverage.complete = true := by decide
 theorem tverArticle70Coverage_valid : tverArticle70Coverage.valid = true := by decide
 
-structure HistoricalStatusReference where
+structure Articles61_70HistoricalStatusReference where
   targetId : String
   status : ProvisionStatus
   quote : String
   deriving Repr
 
-def tverCodeArticles61_70StatusReferences : List HistoricalStatusReference :=
+def tverCodeArticles61_70StatusReferences : List Articles61_70HistoricalStatusReference :=
   [
     { targetId := "article-63/paragraph-2/unnumbered-18", status := .repealed, quote := "(Абзацы 18-24 утратили силу - Закон Тверской области от 11.05.2018 № 19-ЗО)" },
     { targetId := "article-63/paragraph-2/unnumbered-19", status := .repealed, quote := "(Абзацы 18-24 утратили силу - Закон Тверской области от 11.05.2018 № 19-ЗО)" },
@@ -2206,13 +2206,13 @@ def tverCodeArticles61_70StatusReferences : List HistoricalStatusReference :=
 
 theorem tverCodeArticles61_70StatusReferenceCount : tverCodeArticles61_70StatusReferences.length = 17 := by decide
 
-structure TverStructuralHeading where
+structure TverCodeArticles61_70StructuralHeading where
   articleLabel : String
   sourceBlock : Nat
   text : String
   deriving Repr
 
-def tverCodeArticles61_70StructuralHeadings : List TverStructuralHeading :=
+def tverCodeArticles61_70StructuralHeadings : List TverCodeArticles61_70StructuralHeading :=
   [
     { articleLabel := "70", sourceBlock := 8, text := "ГЛАВА VIII. ОБЖАЛОВАНИЕ НАРУШЕНИЙ ИЗБИРАТЕЛЬНЫХ ПРАВ ГРАЖДАН РОССИЙСКОЙ ФЕДЕРАЦИИ" }
   ]

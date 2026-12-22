@@ -223,7 +223,7 @@ structure Article16Paragraph5Facts where
 def article16Paragraph5ReportComplies
     (facts : Article16Paragraph5Facts) : Bool :=
   !facts.events.isEmpty &&
-    facts.recipient != .none &&
+    decide (facts.recipient ≠ .none) &&
     facts.submittedAtLeastOncePerMonth &&
     article16Paragraph5PersonalDataComplete facts.personalData
 

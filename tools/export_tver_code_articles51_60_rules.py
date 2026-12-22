@@ -341,14 +341,14 @@ def render_lean(data: dict) -> str:
 
     refs = [r for a in data["articles"] for r in a["status_references"]]
     heads = [{"article_label":a["article_label"],**h} for a in data["articles"] for h in a["structural_headings"]]
-    lines += ["structure HistoricalStatusReference where","  targetId : String","  status : ProvisionStatus",
-              "  quote : String","  deriving Repr","","def tverCodeArticles51_60StatusReferences : List HistoricalStatusReference :=","  ["]
+    lines += ["structure Articles51_60HistoricalStatusReference where","  targetId : String","  status : ProvisionStatus",
+              "  quote : String","  deriving Repr","","def tverCodeArticles51_60StatusReferences : List Articles51_60HistoricalStatusReference :=","  ["]
     for i,r in enumerate(refs):
         comma = "," if i+1 < len(refs) else ""
         lines.append(f"    {{ targetId := {jstr(r['target_id'])}, status := .{r['status']}, quote := {jstr(r['quote'])} }}{comma}")
     lines += ["  ]","","theorem tverCodeArticles51_60StatusReferenceCount : tverCodeArticles51_60StatusReferences.length = 5 := by decide","",
-              "structure TverStructuralHeading where","  articleLabel : String","  sourceBlock : Nat","  text : String",
-              "  deriving Repr","","def tverCodeArticles51_60StructuralHeadings : List TverStructuralHeading :=","  ["]
+              "structure TverCodeArticles51_60StructuralHeading where","  articleLabel : String","  sourceBlock : Nat","  text : String",
+              "  deriving Repr","","def tverCodeArticles51_60StructuralHeadings : List TverCodeArticles51_60StructuralHeading :=","  ["]
     for i,h in enumerate(heads):
         comma = "," if i+1 < len(heads) else ""
         lines.append(f"    {{ articleLabel := {jstr(h['article_label'])}, sourceBlock := {h['source_block']}, text := {jstr(h['text'])} }}{comma}")

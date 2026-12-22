@@ -828,7 +828,7 @@ def article25ForeignPollingStationNoticeRegularDeadlineDays : Nat := 40
 def article25ForeignPollingStationNoticeExceptionalDeadlineDays : Nat := 3
 def article25PollingStationListPublicationDeadlineDays : Nat := 45
 def article25SpecialPollingStationPublicationDeadlineDaysAfterFormation : Nat := 2
-theorem article25_polling_station_deadlines : (article25PollingStationListClarificationDeadlineDays, article25FallbackFormationDeadlineDays, article25SpecialPollingStationRegularDeadlineDays, article25SpecialPollingStationExceptionalDeadlineDays, article25ForeignPollingStationRegularDeadlineDays, article25ForeignPollingStationExceptionalDeadlineDays, article25ForeignPollingStationNoticeRegularDeadlineDays, article25ForeignPollingStationNoticeExceptionalDeadlineDays, article25PollingStationListPublicationDeadlineDays, article25SpecialPollingStationPublicationDeadlineDaysAfterFormation) = (10, 12, 60, 3, 50, 5, 40, 3, 45, 2) := by decide
+theorem article25_polling_station_deadlines : (article25PollingStationListClarificationDeadlineDays, article25FallbackFormationDeadlineDays, article25SpecialPollingStationRegularDeadlineDays, article25SpecialPollingStationExceptionalDeadlineDays, article25ForeignPollingStationRegularDeadlineDays, article25ForeignPollingStationExceptionalDeadlineDays, article25ForeignPollingStationNoticeRegularDeadlineDays, article25ForeignPollingStationNoticeExceptionalDeadlineDays, article25PollingStationListPublicationDeadlineDays, article25SpecialPollingStationPublicationDeadlineDaysAfterFormation) = (10, 12, 60, 3, 50, 5, 40, 3, 45, 2) := by rfl
 
 def article25Coverage : ArticleCoverage := {
   articleNumber := 25,

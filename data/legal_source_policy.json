@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-22",
+  "approved_providers": [
+    {
+      "provider": "pravo.gov.ru",
+      "hosts": [
+        "pravo.gov.ru",
+        "publication.pravo.gov.ru"
+      ],
+      "role": "official_publication",
+      "use_for": [
+        "official_publication_locator",
+        "publication_number",
+        "official_publication_copy",
+        "official_binary_archive"
+      ],
+      "priority": 1,
+      "status": "primary"
+    },
+    {
+      "provider": "consultant.ru",
+      "hosts": [
+        "consultant.ru",
+        "www.consultant.ru",
+        "storage.consultant.ru"
+      ],
+      "role": "permitted_legal_text_reference",
+      "use_for": [
+        "full_text_transcription",
+        "article_text",
+        "amendment_operation_text",
+        "revision_history",
+        "transition_provisions"
+      ],
+      "priority": 2,
+      "status": "approved_reference"
+    },
+    {
+      "provider": "garant.ru",
+      "hosts": [
+        "base.garant.ru",
+        "www.garant.ru"
+      ],
+      "role": "permitted_legal_text_reference",
+      "use_for": [
+        "full_text_transcription",
+        "article_text",
+        "amendment_operation_text",
+        "revision_history",
+        "transition_provisions",
+        "bibliographic_metadata"
+      ],
+      "priority": 2,
+      "status": "approved_reference"
+    }
+  ],
+  "rules": [
+    "Нормативные тексты, редакции, тексты поправок и сведения об их опубликовании для дальнейшей работы берутся только с pravo.gov.ru, consultant.ru или garant.ru.",
+    "pravo.gov.ru является источником официальной публикации. Если доступна официальная публикация, сохраняются её точный URL, номер публикации, дата и исходные байты.",
+    "consultant.ru и garant.ru разрешены как источники полного текста, статей, текста операций поправок, редакционных заголовков и истории изменений.",
+    "Копия с consultant.ru или garant.ru должна быть обозначена как текст из соответствующей правовой системы, а не как байты официального опубликования. Сохраняются URL, дата получения, заявленная редакция и SHA-256 локального файла.",
+    "Если заголовок текста указывает редакцию раньше, чем последняя поправка в истории документа, такой текст нельзя называть действующей сводной редакцией. Последующие поправки требуется отдельно открыть на разрешённом источнике и сверить постатейно.",
+    "Номер и URL официальной публикации, если они приведены в ConsultantPlus или ГАРАНТ, можно записать как библиографические сведения; для архивирования официального файла предпочтителен pravo.gov.ru.",
+    "Источники на других доменах не используются для получения или подтверждения нормативного текста, поправок, редакций или переходных положений."
+  ],
+  "legacy_policy": {
+    "action": "exclude_from_normative_evidence",
+    "explanation": "Ранее созданные audit-файлы могут содержать ссылки на сторонние сайты и каталоги. Они сохраняются только как история предыдущего исследования; на них нельзя ссылываться при транскрибировании, проверке поправок, архивировании текста или повышении coverage.",
+    "affected_paths": [
+      "data/tver_referendum_26_zo_legislative_activity_audit.json",
+      "data/tver_referendum_26_zo_external_corroboration_audit.json",
+      "data/tver_referendum_26_zo_consolidation_search_audit.json"
+    ]
+  },
+  "source_classification": {
+    "official_publication": "Точный опубликованный документ, размещённый на pravo.gov.ru.",
+    "permitted_reference_text": "Текст или история редакций, опубликованные в ConsultantPlus либо ГАРАНТ; не тождественен официальному бинарному файлу.",
+    "unverified_or_stale": "Текстовая копия, для которой редакционный заголовок, история изменений или исходные байты не подтверждают нужную редакцию."
+  }
+}

@@ -224,7 +224,9 @@
           "retrieval_transport": "http",
           "tls_authenticated": false,
           "source_policy_status": "legacy_http_copy_excluded_from_current_normative_evidence"
-        }
+        },
+        "garant_review_path": "data/tver_referendum_75_zo_garant_review.json",
+        "garant_review_status": "act_identity_effective_date_and_transition_summary_verified; Article 1 operations not retrieved"
       },
       "permitted_reference_locator": {
         "provider": "garant.ru",
@@ -381,7 +383,9 @@
         "retrieval_transport": "http",
         "tls_authenticated": false,
         "source_policy_status": "legacy_http_copy_excluded_from_current_normative_evidence"
-      }
+      },
+      "garant_review_path": "data/tver_referendum_75_zo_garant_review.json",
+      "garant_review_status": "act_identity_effective_date_and_transition_summary_verified; Article 1 operations not retrieved"
     }
   ]
 }

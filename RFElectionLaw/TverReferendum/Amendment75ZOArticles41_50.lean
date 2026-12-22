@@ -1,3 +1,11 @@
+/-!
+LEGACY ARCHIVAL MODULE — NOT CURRENT NORMATIVE EVIDENCE.
+
+Retained to preserve pre-policy work only. The contents must not be used as
+validated wording, amendment application, or a current consolidated edition
+until revalidated from pravo.gov.ru, consultant.ru or garant.ru.
+-/
+
 import RFElectionLaw.TverReferendum.Articles41_50
 
 namespace RFElectionLaw.TverReferendum

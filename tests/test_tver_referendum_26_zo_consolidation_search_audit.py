@@ -83,7 +83,7 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         )
         for amendment in chain["amendment_pages"]:
             self.assertEqual(urlparse(amendment["url"]).hostname, "base.garant.ru")
-        self.assertEqual(chain["status"], "ten_GARANT_history_links_identified; individual_amendment_texts_not_retrieved_or_reconciled")
+        self.assertEqual(chain["status"], "ten_GARANT_history_links_identified; indexed metadata for the 2022 and 2023 cards and the 75-ZO act page reviewed; no complete amendment Article 1 text archived")
 
     def test_individual_amendment_links_are_not_claimed_as_retrieved_text(self):
         for source in self.audit["sources"][1:]:
@@ -93,11 +93,38 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
                     source["content_retrieval_status"],
                     "act_page_retrieved_article_1_page_not_retrieved",
                 )
+            elif source["source_id"] in {
+                "garant-amendment-26zo-2022",
+                "garant-amendment-83zo-2023",
+            }:
+                self.assertEqual(
+                    source["content_retrieval_status"],
+                    "GARANT indexed document header retrieved; amendment Article 1 text not retrieved",
+                )
+                self.assertFalse(source["observations"]["garant_indexed_metadata"]["full_article_text_retrieved"])
             else:
                 self.assertEqual(
                     source["content_retrieval_status"],
-                    "locator_identified_full_text_not_retrieved_in_this_review",
+                    "locator identified; full amendment text not retrieved",
                 )
+
+    def test_2022_and_2023_garant_search_results_are_metadata_only(self):
+        for source_id, publication_number, effective_on in (
+            ("garant-amendment-26zo-2022", "6900202207130015", "2022-07-13"),
+            ("garant-amendment-83zo-2023", "6900202312260001", "2023-12-26"),
+        ):
+            source = next(
+                item for item in self.audit["sources"]
+                if item["source_id"] == source_id
+            )
+            metadata = source["observations"]["garant_indexed_metadata"]
+            self.assertEqual(metadata["official_publication_number"], publication_number)
+            self.assertEqual(metadata["effective_on"], effective_on)
+            self.assertFalse(metadata["full_article_text_retrieved"])
+            self.assertEqual(
+                source["content_retrieval_status"],
+                "GARANT indexed document header retrieved; amendment Article 1 text not retrieved",
+            )
 
     def test_garant_reference_does_not_promote_current_consolidated_coverage(self):
         parent = self.audit["parent_act"]

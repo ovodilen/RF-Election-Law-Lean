@@ -286,7 +286,7 @@ PROOFS = {
 "def article36PartyNominationMaximumSignaturesAbroad : Nat := 2500",
 "def article36PartySubjectDistributionThresholdNumerator : Nat := 1",
 "def article36PartySubjectDistributionThresholdDenominator : Nat := 3",
-"theorem article36_signature_support_thresholds : (article36SelfNominationMinimumSignatures, article36SelfNominationMaximumSignaturesPerSubject, article36SelfNominationMaximumSignaturesAbroad, article36PartyNominationMinimumSignatures, article36PartyNominationMaximumSignaturesPerSubject, article36PartyNominationMaximumSignaturesAbroad, article36PartySubjectDistributionThresholdNumerator, article36PartySubjectDistributionThresholdDenominator) = (300000, 7500, 7500, 100000, 2500, 2500, 1, 3) := by decide"],
+"theorem article36_signature_support_thresholds : (article36SelfNominationMinimumSignatures, article36SelfNominationMaximumSignaturesPerSubject, article36SelfNominationMaximumSignaturesAbroad, article36PartyNominationMinimumSignatures, article36PartyNominationMaximumSignaturesPerSubject, article36PartyNominationMaximumSignaturesAbroad, article36PartySubjectDistributionThresholdNumerator, article36PartySubjectDistributionThresholdDenominator) = (300000, 7500, 7500, 100000, 2500, 2500, 1, 3) := by rfl"],
 "37":["def article37SignatureSubmissionExcessMaximumPercent : Nat := 5","theorem article37_signature_submission_excess_limit : article37SignatureSubmissionExcessMaximumPercent = 5 := by decide"],
 "38":[
 "def article38InitialSignatureVerificationMinimumPercent : Nat := 20",

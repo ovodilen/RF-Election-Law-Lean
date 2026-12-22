@@ -108,6 +108,24 @@ class TverReferendum26ZOConsolidationSearchAuditTests(unittest.TestCase):
         self.assertEqual(source["observations"]["newspaper_publication_date"], "2015-06-05")
         self.assertFalse(source["observations"]["law_text_or_scan_retrieved"])
 
+
+    def test_lawmix_2015_law40_text_corroborates_article40_part9_phrase(self):
+        source = next(row for row in self.audit["sources"]
+                      if row["source_id"] == "lawmix-law-40-zo-2015-full-text")
+        observations = source["observations"]
+        self.assertFalse(source["is_official_publisher"])
+        self.assertEqual(observations["publication_metadata_cross_reference"]["official_internet_publication_date"], "2015-06-03")
+        self.assertEqual(observations["publication_metadata_cross_reference"]["newspaper_issue"], "№ 23")
+        self.assertEqual(observations["publication_metadata_cross_reference"]["newspaper_publication_date"], "2015-06-05")
+        self.assertIn("Федеральным законом, иными федеральными законами", observations["inserted_article_40_part_9"])
+        self.assertFalse(observations["official_publication_pdf_retrieved"])
+        self.assertFalse(observations["primary_newspaper_issue_retrieved"])
+        finding = next(row for row in self.audit["findings"] if row["related_operation_item"] == 32)
+        self.assertEqual(finding["disposition"], "keep_source_mismatch_held")
+        self.assertEqual(finding["additional_corroborating_sources"][0]["source_id"], source["source_id"])
+        self.assertFalse(self.audit["conclusion"]["source_gap_resolved"])
+        self.assertEqual(self.audit["conclusion"]["coverage_stage"], "locator_pending")
+
     def test_zsto_committee_note_is_explanatory_not_normative(self):
         source = next(row for row in self.audit["sources"]
                       if row["source_id"] == "zsto-committee-explanatory-note-2026")

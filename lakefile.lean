@@ -7,4 +7,4 @@ package «rf-election-law-lean» where
 @[default_target]
 lean_lib RFElectionLaw where
   roots := #[`RFElectionLaw]
-  moreLeanArgs := #["-DmaxRecDepth=100000"]
+  moreLeanArgs := #["-DmaxRecDepth=100000", "-DmaxHeartbeats=1000000"]

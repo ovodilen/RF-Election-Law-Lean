@@ -32,19 +32,9 @@
         ],
         "amendment_history_includes": [
           {
-            "citation": "Закон Тверской области от 06.11.2019 № 65-ЗО",
-            "garant_url": "https://base.garant.ru/72973404/",
-            "effective_on": "2019-11-08"
-          },
-          {
-            "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
-            "garant_url": "https://base.garant.ru/401399641/",
-            "effective_on": "2021-06-28"
-          },
-          {
-            "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
-            "garant_url": "https://base.garant.ru/404989323/",
-            "effective_on": "2022-07-13"
+            "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+            "garant_url": "https://base.garant.ru/415443089/",
+            "effective_on": "2026-12-10"
           },
           {
             "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
@@ -52,13 +42,62 @@
             "effective_on": "2023-12-26"
           },
           {
-            "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-            "garant_url": "https://base.garant.ru/415443089/",
-            "effective_on": "2026-12-10"
+            "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+            "garant_url": "https://base.garant.ru/404989323/",
+            "effective_on": "2022-07-13"
+          },
+          {
+            "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
+            "garant_url": "https://base.garant.ru/401399641/",
+            "effective_on": "2021-06-28"
+          },
+          {
+            "citation": "Закон Тверской области от 06.11.2019 № 65-ЗО",
+            "garant_url": "https://base.garant.ru/72973404/",
+            "effective_on": "2019-11-08"
+          },
+          {
+            "citation": "Закон Тверской области от 18.07.2017 № 43-ЗО",
+            "garant_url": "https://base.garant.ru/47461756/",
+            "effective_on": "official_publication_day"
+          },
+          {
+            "citation": "Закон Тверской области от 02.06.2015 № 40-ЗО",
+            "garant_url": "https://base.garant.ru/16320940/",
+            "effective_on": [
+              "2016-01-01",
+              "ten_days_after_official_publication"
+            ],
+            "history_rows": 2
+          },
+          {
+            "citation": "Закон Тверской области от 07.11.2014 № 77-ЗО",
+            "garant_url": "https://base.garant.ru/16320777/",
+            "effective_on": [
+              "2015-01-01",
+              "ten_days_after_official_publication"
+            ],
+            "history_rows": 2
+          },
+          {
+            "citation": "Закон Тверской области от 10.06.2013 № 34-ЗО",
+            "garant_url": "https://base.garant.ru/16320534/",
+            "effective_on": "ten_days_after_official_publication"
+          },
+          {
+            "citation": "Закон Тверской области от 06.10.2011 № 59-ЗО",
+            "garant_url": "https://base.garant.ru/16327869/",
+            "effective_on": "ten_days_after_official_publication"
           }
         ],
         "body_revision_header_and_amendment_history_disagree": true,
-        "original_publication_metadata": "Тверские ведомости, 13–19.04.2007, № 17",
+        "original_publication_metadata": {
+          "publication": "Тверские ведомости",
+          "issue": "№ 17",
+          "date_range": "13–19.04.2007",
+          "confirmation": "GARANT page explicitly states the text was published in issue № 17 of 13–19 April 2007",
+          "retrieval": "https://base.garant.ru/16310426/"
+        },
         "linked_current_document_access": "GARANT page presents a link to the current document for authenticated/system users; the public body itself remains marked through 18.07.2017."
       },
       "assessment": "This is the permitted reference for the base act and its amendment history. The page visibly includes the text body and the current chain of amendments through Law No. 75-ZO, but the public body revision heading ends on 18.07.2017. Do not treat the public body as a complete consolidated current edition."
@@ -152,7 +191,7 @@
     },
     {
       "source_id": "garant-amendment-40zo-2015",
-      "source_kind": "permitted_legal_text_reference_and_bibliographic_metadata",
+      "source_kind": "permitted_legal_text_reference",
       "provider": "garant.ru",
       "url": "https://base.garant.ru/16320940/",
       "observed_on": "2026-12-22",
@@ -163,25 +202,82 @@
         "newspaper_issue": "Тверские ведомости № 23",
         "newspaper_date": "2015-06-05"
       },
-      "evidentiary_role": "approved_reference_for_the_2015_insertion_relevant_to_article_40_part_9",
-      "text_reconciliation_status": "do not clear the 2026 operation hold until the text of the 2015 amendment is obtained and compared on GARANT or ConsultantPlus"
+      "effective_on": [
+        "2016-01-01",
+        "ten_days_after_official_publication"
+      ],
+      "history_rows": 2,
+      "evidentiary_role": "approved reference for two separately timed amendment entries",
+      "text_reconciliation_status": "not yet transcribed into the project"
+    },
+    {
+      "source_id": "garant-amendment-43zo-2017",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/47461756/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 18.07.2017 № 43-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "effective_on": "official_publication_day",
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_reconciliation_status": "not yet transcribed into the project"
+    },
+    {
+      "source_id": "garant-amendment-77zo-2014",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/16320777/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 07.11.2014 № 77-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "effective_on": [
+        "2015-01-01",
+        "ten_days_after_official_publication"
+      ],
+      "history_rows": 2,
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_reconciliation_status": "not yet transcribed into the project"
+    },
+    {
+      "source_id": "garant-amendment-34zo-2013",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/16320534/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 10.06.2013 № 34-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "effective_on": "ten_days_after_official_publication",
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_reconciliation_status": "not yet transcribed into the project"
+    },
+    {
+      "source_id": "garant-amendment-59zo-2011",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/16327869/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 06.10.2011 № 59-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "effective_on": "ten_days_after_official_publication",
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_reconciliation_status": "not yet transcribed into the project"
     }
   ],
   "conclusion": {
     "permitted_source_reference_found": true,
     "permitted_source_provider": "garant.ru",
     "permitted_source_url": "https://base.garant.ru/16310426/",
-    "amendment_chain_records_found": 5,
+    "amendment_chain_records_found": 10,
     "current_consolidated_text_proven": false,
     "current_consolidated_text_archived": false,
     "reason": "GARANT exposes the body text only in the revision header through 18.07.2017, while its amendment list includes amendments through Law No. 75-ZO published 10.12.2026. Individual amendment pages for 2019, 2021, 2022, 2023 and 2026 are now identified on GARANT. These must be transcribed and applied in order before a current consolidated text can be claimed.",
     "stage_change": false,
     "coverage_stage": "locator_pending",
     "next_steps": [
-      "Fetch/transcribe each listed GARANT amendment page using the exact current page text and preserve provider, URL, retrieval date and SHA-256.",
-      "Compare the 2019, 2021, 2022, 2023 and 2026 amendment operations against the historical article text in the project.",
-      "Resolve existing source mismatches by reference to the permitted ConsultantPlus/GARANT versions only.",
-      "Do not promote the coverage stage until the complete current wording is reconstructed from permitted sources and its source hashes are linked."
+      "Transcribe the exact GARANT texts for all ten amendments in the order shown by the parent-act history, preserving each amendment's source URL, exact provision target and its own entry-into-force rule.",
+      "For the two amendments with multiple history rows (Law No. 40-ZO of 2015 and No. 77-ZO of 2014), preserve both distinct effective-date rows; do not collapse them to one date.",
+      "Compare the reconstructed current wording against the GARANT parent text and its public revision header.",
+      "Do not promote the coverage stage until the complete current wording is reconstructed, saved with provider URL/date/revision/SHA-256 and checked against all ten amendments."
     ]
   },
   "permitted_source_chain": {

@@ -244,13 +244,42 @@
         "law_text_or_scan_retrieved": false
       },
       "assessment": "Secondary publication metadata points to Tver Vedomosti No. 23 of 5 June 2015 as an original publication route for Law No. 40-ZO. The actual primary newspaper pages have not been obtained."
+    },
+    {
+      "source_id": "lawmix-law-40-zo-2015-full-text",
+      "source_kind": "secondary_legal_text_transcription",
+      "name": "LawMix — текст Закона Тверской области № 40-ЗО",
+      "url": "https://www.lawmix.ru/zakonodatelstvo/662315",
+      "observed_on": "2026-12-22",
+      "is_official_publisher": false,
+      "observations": {
+        "amendment_citation": "Закон Тверской области от 02.06.2015 № 40-ЗО «О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+        "adoption_date": "2015-05-28",
+        "signed_date": "2015-06-02",
+        "article_1_item_4": "Статью 40 дополнить частью 9 следующего содержания",
+        "inserted_article_40_part_9": "9. При оборудовании помещения для голосования должны обеспечиваться предусмотренные законодательством Российской Федерации условия для беспрепятственного доступа к данному помещению участников референдума, являющихся инвалидами, и голосования в нем. При проведении голосования осуществляется оказание помощи таким лицам в целях реализации ими права на участие в референдуме с соблюдением требований, предусмотренных Федеральным законом, иными федеральными законами.",
+        "exact_phrase_in_question": "предусмотренных Федеральным законом, иными федеральными законами",
+        "source_page_has_complete_law_text": true,
+        "publication_metadata_cross_reference": {
+          "source": "ГАРАНТ — карточка Закона Тверской области № 40-ЗО",
+          "url": "https://base.garant.ru/16320940/",
+          "official_internet_publication_date": "2015-06-03",
+          "newspaper": "Тверские ведомости",
+          "newspaper_issue": "№ 23",
+          "newspaper_publication_date": "2015-06-05",
+          "exception_for_entry_into_force": "Пункт 4 статьи 1 вступает в силу с 2016-01-01"
+        },
+        "official_publication_pdf_retrieved": false,
+        "primary_newspaper_issue_retrieved": false
+      },
+      "assessment": "The LawMix secondary transcription reproduces Article 1 item 4 of Law No. 40-ZO and the exact inserted Article 40 part 9 phrase with instrumental «Федеральным законом». GARANT secondary bibliographic metadata identifies the official Internet publication date (03.06.2015) and Tver Vedomosti No. 23 (05.06.2015), but the primary PDF/newspaper issue has not been retrieved. This corroborates the historical wording but does not authenticate the 2015 publication or current consolidated parent-law text."
     }
   ],
   "conclusion": {
     "current_consolidated_text_proven": false,
     "stage_change": false,
     "coverage_stage": "locator_pending",
-    "reason": "A current secondary amendment-history index has been found, but the only accessible parent-act body located in this search carries a revision header ending on 18.07.2017. Other located files are individual amendment acts, publication records, explanatory material, or the pre-2018 copy. None proves a complete consolidated text of Law No. 26-ZO through Law No. 75-ZO.",
+    "reason": "A current secondary amendment-history index has been found, but the only accessible parent-act body located in this search carries a revision header ending on 18.07.2017. Other located files are individual amendment acts, publication records, explanatory material, or the pre-2018 copy. None proves a complete consolidated text of Law No. 26-ZO through Law No. 75-ZO. A secondary LawMix transcription of Law No. 40-ZO confirms the original wording of Article 40(9), but the official 2015 portal PDF and the original newspaper issue No. 23 have not been obtained; this does not authenticate a current consolidated parent text.",
     "required_next_evidence": [
       "A complete consolidated text of Law No. 26-ZO from an official regional legal source, with an explicit revision date that includes Laws No. 26-ZO (2022), No. 83-ZO (2023), and No. 75-ZO (2026).",
       "A source identity or authenticity check sufficient to preserve the retrieved full text as an authenticated project source."

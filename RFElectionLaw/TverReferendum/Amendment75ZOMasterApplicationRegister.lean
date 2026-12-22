@@ -11,7 +11,7 @@ It tracks 41 fully applied operations, one partially applied operation
 (operation 32, subclause «г»), and one held operation (operation 1).
 No historical article snapshot is rewritten, and no consolidated current
 edition is claimed. The two unresolved source-form mismatches are preserved
-as explicit holds rather than normalized by inference.
+as explicit holds rather than normalized by inference. For operation 32(г), a second independent secondary text (LawMix transcription of the 2015 Law No. 40-ZO) also reproduces the instrumental phrase «Федеральным законом» introduced into Article 40(9); this is not the official 2015 publication copy.
 
 The base MHTML source is unauthenticated; the archived 75-ZO PDF was retrieved
 over HTTP without TLS authentication.
@@ -107,6 +107,8 @@ def tverReferendum75ZOMasterReferenceOccurrenceCount : Nat :=
 
 def tverReferendum75ZOMasterSourceMismatchCount : Nat := 2
 
+def tverReferendum75ZOMasterOperation32SecondaryCorroboratingSourceCount : Nat := 2
+
 def tverReferendum75ZOMasterBaseSnapshotAuthenticated : Bool := false
 def tverReferendum75ZOMasterCurrentEditionProven : Bool := false
 
@@ -130,6 +132,9 @@ theorem tverReferendum75ZOMaster_revision_record_count :
 
 theorem tverReferendum75ZOMaster_reference_occurrence_count :
     tverReferendum75ZOMasterReferenceOccurrenceCount = 109 := by decide
+
+theorem tverReferendum75ZOMaster_operation32_secondary_corroborating_source_count :
+    tverReferendum75ZOMasterOperation32SecondaryCorroboratingSourceCount = 2 := by rfl
 
 theorem tverReferendum75ZOMaster_source_mismatch_count :
     tverReferendum75ZOMasterSourceMismatchCount = 2 := by rfl

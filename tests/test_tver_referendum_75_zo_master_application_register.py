@@ -125,6 +125,22 @@ class TverReferendum75ZOMasterApplicationRegisterTests(unittest.TestCase):
             )
         self.assertEqual(self.master["scope"]["repository_coverage_stage"], "locator_pending")
 
+
+    def test_operation32_lawmix_text_confirms_base_form_but_keeps_subclause_held(self):
+        row = next(
+            mismatch for mismatch in self.master["unresolved_source_mismatches"]
+            if mismatch["operation_item"] == 32
+        )
+        source = row["additional_secondary_corroboration"]
+        self.assertEqual(source["source_id"], "lawmix-law-40-zo-2015-full-text")
+        self.assertIn("Федеральным законом, иными федеральными законами", source["inserted_phrase"])
+        self.assertFalse(source["official_pdf_retrieved"])
+        self.assertFalse(source["original_newspaper_issue_retrieved"])
+        self.assertTrue(source["held_status_retained"])
+        operation = next(row for row in self.master["operations"] if row["item"] == 32)
+        self.assertEqual(operation["application_status"], "partially_applied_source_mismatch")
+        self.assertEqual(self.master["scope"]["repository_coverage_stage"], "locator_pending")
+
     def test_batch_summary_matches_six_application_packages(self):
         self.assertEqual(len(self.master["batches"]), 6)
         for summary, batch in zip(self.master["batches"], self.batches):
@@ -160,6 +176,7 @@ class TverReferendum75ZOMasterApplicationRegisterTests(unittest.TestCase):
             "tverReferendum75ZOMaster_revision_record_count",
             "tverReferendum75ZOMaster_reference_occurrence_count",
             "tverReferendum75ZOMaster_source_mismatch_count",
+            "tverReferendum75ZOMaster_operation32_secondary_corroborating_source_count",
             "tverReferendum75ZOMaster_not_authenticated",
             "tverReferendum75ZOMaster_not_current_proven",
         ):

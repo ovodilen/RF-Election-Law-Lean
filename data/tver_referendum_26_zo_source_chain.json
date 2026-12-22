@@ -497,5 +497,17 @@
     "actual_primary_issue_documents_retrieved": false,
     "source_mismatches_resolved": false,
     "coverage_stage_changed": false
+  },
+  "additional_law40_zo_corroboration": {
+    "source_id": "lawmix-law-40-zo-2015-full-text",
+    "url": "https://www.lawmix.ru/zakonodatelstvo/662315",
+    "exact_inserted_phrase": "предусмотренных Федеральным законом, иными федеральными законами",
+    "citation": "Закон Тверской области от 02.06.2015 № 40-ЗО, статья 1, пункт 4",
+    "publication_metadata_source": "https://base.garant.ru/16320940/",
+    "official_internet_publication_date": "2015-06-03",
+    "newspaper_issue": "Тверские ведомости № 23",
+    "newspaper_publication_date": "2015-06-05",
+    "primary_copy_status": "not_retrieved",
+    "effect": "Adds independent secondary corroboration for the historical base phrase in Article 40(9); does not clear operation 32(г) or change coverage_stage."
   }
 }

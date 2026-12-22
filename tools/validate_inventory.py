@@ -56,6 +56,7 @@ def validate(data: dict) -> list[str]:
         "id", "jurisdiction", "instrument_type", "citation", "title",
         "adopted_on", "current_status", "scope", "official_portal_locator"
     )
+    direct_locator_urls: dict[str, str] = {}
     for index, act in enumerate(acts):
         prefix = f"acts[{index}]"
         for field in required:
@@ -71,6 +72,16 @@ def validate(data: dict) -> list[str]:
             "latest_amendment_locator"
         }:
             errors.append(f"{prefix} locator status is invalid")
+
+        if locator.get("status") == "direct_locator":
+            locator_url = locator.get("url")
+            previous_act = direct_locator_urls.get(locator_url)
+            if previous_act is not None:
+                errors.append(
+                    f"{prefix} duplicates the direct official locator already used by {previous_act}"
+                )
+            elif isinstance(locator_url, str):
+                direct_locator_urls[locator_url] = act.get("id", prefix)
 
         latest = act.get("latest_known_official_amendment")
         if latest is not None:

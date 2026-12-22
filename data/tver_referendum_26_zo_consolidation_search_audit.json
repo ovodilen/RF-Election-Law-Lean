@@ -100,7 +100,9 @@
         },
         "linked_current_document_access": "GARANT page presents a link to the current document for authenticated/system users; the public body itself remains marked through 18.07.2017."
       },
-      "assessment": "This is the permitted reference for the base act and its amendment history. The page visibly includes the text body and the current chain of amendments through Law No. 75-ZO, but the public body revision heading ends on 18.07.2017. Do not treat the public body as a complete consolidated current edition."
+      "assessment": "This is the permitted reference for the base act and its amendment history. The page visibly includes the text body and the current chain of amendments through Law No. 75-ZO, but the public body revision heading ends on 18.07.2017. Do not treat the public body as a complete consolidated current edition.",
+      "content_retrieval_status": "parent_page_retrieved_public_body_revision_through_2017-07-18",
+      "permitted_evidence_role": "parent_act_historical_body_and_amendment_history_metadata"
     },
     {
       "source_id": "garant-amendment-65zo-2019",
@@ -114,8 +116,9 @@
         "official_publication_date": "2019-11-08",
         "effective_on": "2019-11-08"
       },
-      "evidentiary_role": "approved_text_reference_for_individual_amendment",
-      "text_reconciliation_status": "not_yet_transcribed_into_project_from_this_GARANT_page"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-amendment-44zo-2021",
@@ -130,8 +133,9 @@
         "effective_on": "2021-06-28",
         "publication_number": "6900202106280008"
       },
-      "evidentiary_role": "approved_text_reference_for_individual_amendment",
-      "text_reconciliation_status": "not_yet_transcribed_into_project_from_this_GARANT_page"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-amendment-26zo-2022",
@@ -146,8 +150,9 @@
         "effective_on": "2022-07-13",
         "publication_number": "6900202207130015"
       },
-      "evidentiary_role": "approved_text_reference_for_individual_amendment",
-      "text_reconciliation_status": "full amendment text is available on GARANT; item-level comparison against derived project text remains to be completed"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-amendment-83zo-2023",
@@ -162,8 +167,9 @@
         "effective_on": "2023-12-26",
         "publication_number": "6900202312260001"
       },
-      "evidentiary_role": "approved_text_reference_for_individual_amendment",
-      "text_reconciliation_status": "full amendment text is available on GARANT; item-level comparison against derived project text remains to be completed"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-amendment-75zo-2026",
@@ -186,8 +192,11 @@
         ],
         "application_after": "2028-01-01"
       },
-      "evidentiary_role": "approved_text_reference_for_latest_individual_amendment",
-      "text_reconciliation_status": "full GARANT document link recorded; project 43-item transcription must be revalidated against this permitted source before use"
+      "evidentiary_role": "permitted_GARANT_act_page_summary_and_locator_for_article_1",
+      "text_reconciliation_status": "Act identity, effective date and transition summary were reviewed on the GARANT act page; Article 1 numbered operations were not retrieved.",
+      "content_retrieval_status": "act_page_retrieved_article_1_page_not_retrieved",
+      "article_1_url": "https://base.garant.ru/415443089/1cafb24d049dcd1e7707a22d98e9858f/",
+      "article_1_retrieval_status": "not_retrieved_by_web_or_fetch_tool"
     },
     {
       "source_id": "garant-amendment-40zo-2015",
@@ -207,8 +216,9 @@
         "ten_days_after_official_publication"
       ],
       "history_rows": 2,
-      "evidentiary_role": "approved reference for two separately timed amendment entries",
-      "text_reconciliation_status": "not yet transcribed into the project"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-amendment-43zo-2017",
@@ -219,8 +229,9 @@
       "citation": "Закон Тверской области от 18.07.2017 № 43-ЗО",
       "parent_act_id": "tver-referendum-law-26-zo-2007",
       "effective_on": "official_publication_day",
-      "evidentiary_role": "approved full-text reference for the individual amendment",
-      "text_reconciliation_status": "not yet transcribed into the project"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-amendment-77zo-2014",
@@ -235,8 +246,9 @@
         "ten_days_after_official_publication"
       ],
       "history_rows": 2,
-      "evidentiary_role": "approved full-text reference for the individual amendment",
-      "text_reconciliation_status": "not yet transcribed into the project"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-amendment-34zo-2013",
@@ -247,8 +259,9 @@
       "citation": "Закон Тверской области от 10.06.2013 № 34-ЗО",
       "parent_act_id": "tver-referendum-law-26-zo-2007",
       "effective_on": "ten_days_after_official_publication",
-      "evidentiary_role": "approved full-text reference for the individual amendment",
-      "text_reconciliation_status": "not yet transcribed into the project"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-amendment-59zo-2011",
@@ -259,8 +272,9 @@
       "citation": "Закон Тверской области от 06.10.2011 № 59-ЗО",
       "parent_act_id": "tver-referendum-law-26-zo-2007",
       "effective_on": "ten_days_after_official_publication",
-      "evidentiary_role": "approved full-text reference for the individual amendment",
-      "text_reconciliation_status": "not yet transcribed into the project"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     }
   ],
   "conclusion": {
@@ -274,10 +288,10 @@
     "stage_change": false,
     "coverage_stage": "locator_pending",
     "next_steps": [
-      "Transcribe the exact GARANT texts for all ten amendments in the order shown by the parent-act history, preserving each amendment's source URL, exact provision target and its own entry-into-force rule.",
-      "For the two amendments with multiple history rows (Law No. 40-ZO of 2015 and No. 77-ZO of 2014), preserve both distinct effective-date rows; do not collapse them to one date.",
-      "Compare the reconstructed current wording against the GARANT parent text and its public revision header.",
-      "Do not promote the coverage stage until the complete current wording is reconstructed, saved with provider URL/date/revision/SHA-256 and checked against all ten amendments."
+      "Retrieve the full body of each individual amendment from its GARANT card or from the corresponding official publication at pravo.gov.ru; the parent-page amendment-history link alone is bibliographic evidence, not the amendment wording.",
+      "Preserve the exact text, target provisions and effective-date rules for each amendment separately. The two effective-date entries for Laws No. 40-ZO (2015) and No. 77-ZO (2014) must remain separate.",
+      "For Law No. 75-ZO, retrieve Article 1 from the GARANT page linked at https://base.garant.ru/415443089/1cafb24d049dcd1e7707a22d98e9858f/; until then the old 43-item OCR ledger stays excluded.",
+      "Do not promote the coverage stage or apply amendment operations until the corresponding full text has actually been retrieved from a permitted provider."
     ]
   },
   "permitted_source_chain": {

@@ -76,7 +76,9 @@
       "RFElectionLaw/TverReferendum/Amendment75ZO.lean",
       "data/tver_referendum_pre_75_zo_amendment_sources.json",
       "data/tver_referendum_pre_75_zo_amendment_operations.json",
-      "data/tver_referendum_pre_75_zo_amendment_application_audit.json"
+      "data/tver_referendum_pre_75_zo_amendment_application_audit.json",
+      "data/tver_referendum_75_zo_amendment_impact.json",
+      "data/tver_referendum_75_zo_effective_date_audit.json"
     ]
   },
   "source_classification": {

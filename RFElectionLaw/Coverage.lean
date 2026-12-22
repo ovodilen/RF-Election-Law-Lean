@@ -23,11 +23,11 @@ def currentCoverage : List CoverageRecord :=
   [
     { actId := "fz-67-2002", stage := .locatorRecorded },
     { actId := "fz-19-2003", stage := .locatorRecorded },
-    { actId := "fz-20-2014-gd", stage := .textArchived },
+    { actId := "fz-20-2014-gd", stage := .locatorRecorded },
     { actId := "fkz-5-2004-referendum", stage := .locatorRecorded },
     { actId := "fz-20-2003-gas-vybory", stage := .locatorRecorded },
-    { actId := "fz-414-2021", stage := .textArchived },
-    { actId := "fz-33-2025", stage := .textArchived },
+    { actId := "fz-414-2021", stage := .locatorRecorded },
+    { actId := "fz-33-2025", stage := .locatorRecorded },
     { actId := "tver-code-20-zo-2003", stage := .locatorRecorded },
     { actId := "tver-referendum-law-26-zo-2007", stage := .locatorPending },
     { actId := "tver-local-referendum-law-70-zo-2018", stage := .locatorRecorded }

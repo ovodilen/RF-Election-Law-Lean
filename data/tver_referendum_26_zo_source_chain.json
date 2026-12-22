@@ -483,5 +483,45 @@
     ],
     "assessment": "The 2017 secondary copy clarifies the two textual discrepancies but does not authenticate a current consolidated parent-law text; both source_mismatch holds remain.",
     "coverage_stage_changed": false
+  },
+  "secondary_source_page_corroboration": {
+    "source_id": "tverlib-consultant-2017-copy",
+    "source_url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/1/04_1.pdf",
+    "document_provider_label": "Документ предоставлен КонсультантПлюс",
+    "total_pdf_pages": 84,
+    "revision_header_lists_only_through": "2017-07-18",
+    "checks": [
+      {
+        "operation_item": 1,
+        "article_label": "1",
+        "provision_id": "article-1/body-1",
+        "pdf_page_number": 1,
+        "pdf_zero_based_page_index": 0,
+        "expected_old_phrase_from_amendment": "Федеральным законом «Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации» (далее - Федеральный закон)",
+        "visually_observed_quote": "Федеральным законом \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\" (далее - Федеральный закон)",
+        "result": "The 2017 PDF copy visibly includes the dash before «Федеральный закон»; the MHTML-derived text omits that dash. The copy uses straight double quotation marks around the Federal Law title.",
+        "disposition": "The secondary page corroborates a lossy MHTML text extraction, but does not authenticate the current parent-law text. Keep operation 1 held pending an authoritative source.",
+        "evidence_role": "secondary_historical_copy_only"
+      },
+      {
+        "operation_item": 32,
+        "subclause": "г",
+        "article_label": "40",
+        "provision_id": "article-40/paragraph-9",
+        "pdf_page_number": 55,
+        "pdf_zero_based_page_index": 54,
+        "required_old_phrase_from_amendment": "Федерального закона",
+        "visually_observed_quote": "... с соблюдением требований, предусмотренных Федеральным законом, иными федеральными законами.",
+        "observed_old_phrase": "Федеральным законом",
+        "result": "The 2017 PDF copy confirms that Article 40 part 9 uses the instrumental form «Федеральным законом» in the relevant sentence.",
+        "disposition": "The historical base wording is corroborated, while the 2026 amendment's quoted target uses a different grammatical case. Keep subclause 32(г) unapplied; do not rewrite the case.",
+        "evidence_role": "secondary_historical_copy_only"
+      }
+    ],
+    "effect_on_operation_status": {
+      "operation_1": "held_source_mismatch",
+      "operation_32_subclause_g": "partially_applied_source_mismatch"
+    },
+    "effect_on_coverage": "none; secondary 2017 text is not an authenticated current consolidated edition"
   }
 }

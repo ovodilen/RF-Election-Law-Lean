@@ -289,44 +289,23 @@
       "10",
       "11"
     ],
-    "primary_visual_review": {
-      "method": "manual_page_image_review",
-      "reviewed_pages": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14
-      ],
-      "viewed_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
-      "archived_repository_pdf_path": "sources/tver/2026-75-ZO.pdf",
-      "byte_identity_to_archived_pdf": "not_verified",
-      "findings": [
-        "Article 2 part 1: the law enters into force on the day of its official publication.",
-        "Article 2 part 2: the delayed application provision concerns Parts 10 and 11 of Article 37 of Law No. 26-ZO."
-      ],
-      "limitation": "The viewed publication copy was not byte-compared with the HTTP-retrieved PDF archived in the repository; the review confirms wording in the viewed copy, not byte identity of the two artifacts."
-    },
     "primary_operation_ledger": {
       "json_path": "data/tver_referendum_75_zo_amendment_operations.json",
       "lean_path": "RFElectionLaw/TverReferendum/Amendment75ZO.lean",
       "operation_count": 43,
       "article_label_count": 43,
       "action_count": 63,
+      "status": "legacy_derived_layer_requires_revalidation_from_garant",
       "operations_applied_to_historical_base_act_modules": false
     },
     "transition_application_after": "2028-01-01",
     "source_policy_status": "approved_provider_reference_identified; legacy Infocodex transcription excluded",
-    "archive_qualification": "Legacy PDF bytes exist in the repository but were retrieved over HTTP without TLS authentication; they are not treated as an authenticated official artifact for new transcription."
+    "archive_qualification": "Legacy PDF bytes exist in the repository but were retrieved over HTTP without TLS authentication; they are not treated as an authenticated official artifact for new transcription.",
+    "legacy_transcription_provenance": {
+      "status": "excluded_from_new_normative_evidence",
+      "previous_provider_label": "Infocodex",
+      "note": "The earlier 43-operation ledger was created from a source outside the approved provider list. It must be revalidated from the GARANT page at transcription_source before any operation is relied upon."
+    }
   },
   "scope_history": {
     "act_snapshot_contains_amendment_notes_through": "2023-12-25",

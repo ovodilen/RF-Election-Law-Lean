@@ -38,7 +38,9 @@
       "official_source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=0&nd=102171479",
       "edition_or_effective_date": "2026-05-02",
       "temporal_status": "current_consolidated",
-      "note": "Полный консолидированный текст; для актов до 2018 года upstream сообщает, что хранится текущая редакция, а не полная история редакций."
+      "note": "Полный консолидированный текст; для актов до 2018 года upstream сообщает, что хранится текущая редакция, а не полная история редакций.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "federal-2001-95fz",
@@ -53,7 +55,9 @@
       "upstream_file_url": "https://github.com/lexifina/russia-law/blob/main/федеральные-законы/2001/95-ФЗ/text.md",
       "edition_or_effective_date": "2026-12-10",
       "temporal_status": "current_consolidated_supporting",
-      "note": "Вспомогательный консолидированный закон о политических партиях; в основной inventory проекта не входит."
+      "note": "Вспомогательный консолидированный закон о политических партиях; в основной inventory проекта не входит.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "federal-2021-414fz-art22",
@@ -69,7 +73,9 @@
       "official_source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=1&nd=602663034&intelsearch=",
       "edition_or_effective_date": "2021-12-21",
       "temporal_status": "no_later_article_specific_commit_found",
-      "note": "В истории файла найден только исходный commit акта; перед формализацией сверить статью с официальным порталом."
+      "note": "В истории файла найден только исходный commit акта; перед формализацией сверить статью с официальным порталом.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "federal-2021-414fz-art23",
@@ -85,7 +91,9 @@
       "official_source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&link_id=1&nd=602663034&intelsearch=",
       "edition_or_effective_date": "2021-12-21",
       "temporal_status": "no_later_article_specific_commit_found",
-      "note": "В истории файла найден только исходный commit акта; перед формализацией сверить статью с официальным порталом."
+      "note": "В истории файла найден только исходный commit акта; перед формализацией сверить статью с официальным порталом.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "federal-2025-33fz-art44",
@@ -101,7 +109,9 @@
       "official_source_url": "https://publication.pravo.gov.ru/document/0001202503200023",
       "edition_or_effective_date": "2025-06-19",
       "temporal_status": "no_later_article_specific_commit_found",
-      "note": "Статья 44 о муниципальных выборах; в upstream Git history найден commit при принятии акта, более поздних изменений этого файла не найдено."
+      "note": "Статья 44 о муниципальных выборах; в upstream Git history найден commit при принятии акта, более поздних изменений этого файла не найдено.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "federal-2025-33fz-art91-current",
@@ -117,7 +127,9 @@
       "official_source_url": "https://publication.pravo.gov.ru/document/0001202503200023",
       "edition_or_effective_date": "2025-06-19",
       "temporal_status": "in_force_on_2026-12-11",
-      "note": "Часть 1 содержит срок до 01.01.2027; поправка, меняющая его на 01.01.2028, сохранена отдельно."
+      "note": "Часть 1 содержит срок до 01.01.2027; поправка, меняющая его на 01.01.2028, сохранена отдельно.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "federal-2025-33fz-art94-current",
@@ -133,7 +145,9 @@
       "official_source_url": "https://publication.pravo.gov.ru/document/0001202503200023",
       "edition_or_effective_date": "2025-06-19",
       "temporal_status": "in_force_on_2026-12-11",
-      "note": "Часть 2 содержит дату 01.01.2027; будущая редакция с 01.01.2028 сохранена отдельно."
+      "note": "Часть 2 содержит дату 01.01.2027; будущая редакция с 01.01.2028 сохранена отдельно.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "federal-2025-33fz-art91-future",
@@ -149,7 +163,9 @@
       "official_source_url": "https://publication.pravo.gov.ru/document/0001202604090023",
       "edition_or_effective_date": "2028-01-01",
       "temporal_status": "effective_from_2028-01-01",
-      "note": "Будущая редакция по Федеральному закону от 09.04.2026 № 85-ФЗ; не применяется на дату 2026-12-11."
+      "note": "Будущая редакция по Федеральному закону от 09.04.2026 № 85-ФЗ; не применяется на дату 2026-12-11.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "federal-2025-33fz-art94-future",
@@ -165,7 +181,9 @@
       "official_source_url": "https://publication.pravo.gov.ru/document/0001202604090023",
       "edition_or_effective_date": "2028-01-01",
       "temporal_status": "effective_from_2028-01-01",
-      "note": "Будущая редакция по Федеральному закону от 09.04.2026 № 85-ФЗ; не применяется на дату 2026-12-11."
+      "note": "Будущая редакция по Федеральному закону от 09.04.2026 № 85-ФЗ; не применяется на дату 2026-12-11.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "tver-2018-70zo-metadata",
@@ -180,7 +198,9 @@
       "upstream_file_url": "https://github.com/lexifina/russia-tver-law/blob/main/zakony-2018/70-zo.md",
       "official_source_url": "http://publication.pravo.gov.ru/Document/View/6900201812110004",
       "temporal_status": "metadata_only_not_a_legal_text",
-      "note": "Каталоговая карточка закона № 70-ЗО; текст закона в репозитории отсутствует."
+      "note": "Каталоговая карточка закона № 70-ЗО; текст закона в репозитории отсутствует.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     },
     {
       "id": "tver-2018-19zo-amendment-metadata",
@@ -195,7 +215,9 @@
       "upstream_file_url": "https://github.com/lexifina/russia-tver-law/blob/main/zakony-2018/19-zo.md",
       "official_source_url": "http://publication.pravo.gov.ru/Document/View/6900201805110003",
       "temporal_status": "metadata_only_not_a_legal_text",
-      "note": "Каталоговая карточка закона о внесении поправок в Избирательный кодекс; текст поправки в репозитории отсутствует."
+      "note": "Каталоговая карточка закона о внесении поправок в Избирательный кодекс; текст поправки в репозитории отсутствует.",
+      "source_policy_status": "legacy_upstream_copy_not_approved_legal_source",
+      "source_policy_note": "Imported from a third-party Git repository before the approved-source policy; do not use as normative text or evidence of current legal effect until revalidated from pravo.gov.ru, consultant.ru or garant.ru."
     }
   ],
   "missing_primary_texts": [
@@ -233,5 +255,7 @@
     "For Federal Law No. 414-FZ, the selected Article 22 and 23 files have only the enactment commit in the inspected upstream file history. This is a Git-history observation, not an independent legal conclusion.",
     "For Federal Law No. 33-FZ, the text effective on 2026-12-11 for Articles 91 and 94 is separate from the future amendment by Federal Law No. 85-FZ effective 2028-01-01.",
     "The Tver repository is used only for catalogue metadata, never as the legal text of a regional act."
-  ]
+  ],
+  "source_policy_status": "legacy_archive_not_approved_for_normative_text",
+  "source_policy_note": "Все тексты и карточки этого манифеста были импортированы из внешних Git-репозиториев и сохраняются только как исторические материалы для воспроизводимости прежней работы. Они не являются разрешёнными источниками нормативного текста и не подтверждают действующую редакцию. До использования в нормативной сверке каждый документ требуется заново получить с pravo.gov.ru, consultant.ru или garant.ru, указать URL, дату получения и редакцию, сохранить точные байты и SHA-256. Ссылка official_source_url в записи является только локатором/библиографическим указателем и не доказывает, что архивный файл был получен с этого URL."
 }

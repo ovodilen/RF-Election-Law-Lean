@@ -7,6 +7,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
+from legal_sources import is_permitted_legal_source_url, legal_source_provider
+
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "data" / "inventory.json"
 ALLOWED_HOSTS = {"pravo.gov.ru", "publication.pravo.gov.ru"}
@@ -82,6 +84,20 @@ def validate(data: dict) -> list[str]:
                 )
             elif isinstance(locator_url, str):
                 direct_locator_urls[locator_url] = act.get("id", prefix)
+
+        reference = act.get("permitted_reference_locator")
+        if reference is not None:
+            reference_url = reference.get("url", "")
+            if not is_permitted_legal_source_url(reference_url):
+                errors.append(f"{prefix}.permitted_reference_locator URL must use pravo.gov.ru, consultant.ru or garant.ru")
+            expected_provider = legal_source_provider(reference_url)
+            if reference.get("provider") != expected_provider:
+                errors.append(f"{prefix}.permitted_reference_locator provider must match its URL host")
+            if reference.get("status") not in {
+                "reference_found",
+                "reference_found_current_body_not_consolidated",
+            }:
+                errors.append(f"{prefix}.permitted_reference_locator status is invalid")
 
         latest = act.get("latest_known_official_amendment")
         if latest is not None:

@@ -1,20 +1,25 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "as_of": "2026-12-22",
   "parent_act": {
     "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
+    "permitted_reference_provider": "garant.ru",
+    "permitted_reference_url": "https://base.garant.ru/16310426/",
     "official_current_text_proven": false,
     "current_consolidated_text_archived": false,
+    "public_body_revision_as_of": "2017-07-18",
+    "amendment_history_as_of": "2026-12-10",
+    "official_portal_locator_status": "exact_locator_pending",
     "coverage_stage": "locator_pending"
   },
   "sources": [
     {
-      "source_id": "garant-parent-act-card",
-      "source_kind": "commercial_legal_reference_database",
-      "name": "ГАРАНТ",
+      "source_id": "garant-parent-act-current-index",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
       "url": "https://base.garant.ru/16310426/",
-      "observed_on": "2026-12-21",
-      "is_official_publisher": false,
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 12.04.2007 № 26-ЗО «О референдуме Тверской области»",
       "observations": {
         "page_identifies_parent_act": true,
         "body_revision_header_lists_only_through": "2017-07-18",
@@ -28,343 +33,263 @@
         "amendment_history_includes": [
           {
             "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-            "effective_on": "2026-12-10",
-            "transition_base_act_article": "37",
-            "transition_base_act_parts": [
-              "10",
-              "11"
-            ],
-            "transition_application_after": "2028-01-01"
+            "garant_url": "https://base.garant.ru/415443089/",
+            "effective_on": "2026-12-10"
           },
           {
             "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+            "garant_url": "https://base.garant.ru/408284405/",
             "effective_on": "2023-12-26"
           },
           {
             "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+            "garant_url": "https://base.garant.ru/404989323/",
             "effective_on": "2022-07-13"
           },
           {
             "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
+            "garant_url": "https://base.garant.ru/401399641/",
             "effective_on": "2021-06-28"
           },
           {
             "citation": "Закон Тверской области от 06.11.2019 № 65-ЗО",
+            "garant_url": "https://base.garant.ru/72973404/",
             "effective_on": "2019-11-08"
+          },
+          {
+            "citation": "Закон Тверской области от 18.07.2017 № 43-ЗО",
+            "garant_url": "https://base.garant.ru/47461756/",
+            "effective_on": "official_publication_day"
+          },
+          {
+            "citation": "Закон Тверской области от 02.06.2015 № 40-ЗО",
+            "garant_url": "https://base.garant.ru/16320940/",
+            "effective_on": [
+              "2016-01-01",
+              "ten_days_after_official_publication"
+            ],
+            "history_rows": 2
+          },
+          {
+            "citation": "Закон Тверской области от 07.11.2014 № 77-ЗО",
+            "garant_url": "https://base.garant.ru/16320777/",
+            "effective_on": [
+              "2015-01-01",
+              "ten_days_after_official_publication"
+            ],
+            "history_rows": 2
+          },
+          {
+            "citation": "Закон Тверской области от 10.06.2013 № 34-ЗО",
+            "garant_url": "https://base.garant.ru/16320534/",
+            "effective_on": "ten_days_after_official_publication"
+          },
+          {
+            "citation": "Закон Тверской области от 06.10.2011 № 59-ЗО",
+            "garant_url": "https://base.garant.ru/16327869/",
+            "effective_on": "ten_days_after_official_publication"
           }
         ],
         "body_revision_header_and_amendment_history_disagree": true,
-        "linked_article_text_retrieval_status": "not_retrieved_by_this_audit"
-      },
-      "assessment": "The GARANT parent-act card is a useful secondary amendment-history index and corroborates the 75-ZO effective date and transition locator. The accessible body revision header still names only changes through 18.07.2017. The page therefore does not prove that the available body is the fully consolidated current text."
-    },
-    {
-      "source_id": "tverlib-consultant-2017-copy",
-      "source_kind": "regional_library_hosted_consultant_plus_pdf",
-      "url": "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/1/04_1.pdf",
-      "observed_on": "2026-12-22",
-      "observations": {
-        "document_provider_label": "Документ предоставлен КонсультантПлюс",
-        "parent_act_identified": true,
-        "body_revision_header_lists_only_through": "2017-07-18",
-        "revision_header_dates": [
-          "2011-10-06",
-          "2013-06-10",
-          "2014-11-07",
-          "2015-06-02",
-          "2017-07-18"
-        ]
-      },
-      "assessment": "This is a retrievable full-text copy, but its own revision header ends in 2017. Page-level comparison corroborates the missing dash in the MHTML-derived Article 1 definition and confirms the instrumental form in Article 40(9); the copy remains secondary and is not a current consolidated edition.",
-      "page_specific_corroboration": [
-        {
-          "provision_id": "article-1/body-1",
-          "pdf_page_index_zero_based": 0,
-          "excerpt": "Федеральным законом \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\" (далее - Федеральный закон)",
-          "observation": "The page-1 copy includes the hyphen in «(далее - Федеральный закон)». The federal-law title is enclosed in ASCII quotation marks in this copy, while Law No. 75-ZO item 1 quotes the title with Russian angle quotation marks.",
-          "comparison_with_mhtml": "The MHTML-derived text has the same words and ASCII quotation marks but omits the hyphen after «далее».",
-          "comparison_with_law_75_zo_item_1": "The amendment's quoted old phrase includes the hyphen and uses Russian angle quotation marks.",
-          "assessment": "Partial secondary corroboration that the missing hyphen may be an MHTML export/transcription defect; not an authenticated current base text and not an exact punctuation match.",
-          "source_mismatch_status": "retained"
+        "original_publication_metadata": {
+          "publication": "Тверские ведомости",
+          "issue": "№ 17",
+          "date_range": "13–19.04.2007",
+          "confirmation": "GARANT page explicitly states the text was published in issue № 17 of 13–19 April 2007",
+          "retrieval": "https://base.garant.ru/16310426/"
         },
-        {
-          "provision_id": "article-40/paragraph-9",
-          "pdf_page_index_zero_based": 54,
-          "excerpt": "Федеральным законом, иными федеральными законами",
-          "observation": "The Article 40(9) text on the viewed page uses the instrumental case «Федеральным законом» immediately before «иными федеральными законами».",
-          "comparison_with_mhtml": "The MHTML-derived Article 40(9) uses the same instrumental form.",
-          "comparison_with_law_75_zo_item_32g": "Subclause 32(г) quotes the genitive form «Федерального закона» as the replacement target.",
-          "assessment": "Secondary corroboration that the grammatical mismatch is already present in the amendment instruction or its transcription, rather than a mismatch introduced by the MHTML base text.",
-          "source_mismatch_status": "retained"
-        }
-      ]
-    },
-    {
-      "source_id": "zsto-committee-explanatory-note-2026",
-      "source_kind": "official_legislative_body_explanatory_news",
-      "url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-",
-      "observed_on": "2026-12-21",
-      "page_published_on": "2026-11-25",
-      "describes_committee_meeting_on": "2026-11-24",
-      "observations": {
-        "bill_topic": "Проект закона Тверской области «О внесении изменений в закон Тверской области «О референдуме Тверской области»",
-        "initiating_body": "Избирательная комиссия Тверской области",
-        "federal_laws_cited": [
-          "Федеральный закон от 15.05.2024 № 99-ФЗ",
-          "Федеральный закон от 08.08.2024 № 232-ФЗ",
-          "Федеральный закон от 23.05.2025 № 115-ФЗ",
-          "Федеральный закон от 02.05.2026 № 130-ФЗ"
-        ],
-        "committee_recommended_adoption_in_two_readings": true
+        "linked_current_document_access": "GARANT page presents a link to the current document for authenticated/system users; the public body itself remains marked through 18.07.2017."
       },
-      "assessment": "This official legislative-body news item is explanatory history of the 2026 bill. It is not the final normative text and does not consolidate the parent act."
+      "assessment": "This is the permitted reference for the base act and its amendment history. The page visibly includes the text body and the current chain of amendments through Law No. 75-ZO, but the public body revision heading ends on 18.07.2017. Do not treat the public body as a complete consolidated current edition."
     },
     {
-      "source_id": "ipbd-75-zo-publication-record",
-      "source_kind": "secondary_publication_metadata_record",
-      "name": "IPBD.RU",
-      "url": "https://ipbd.ru/doc/6900202612100005/",
-      "observed_on": "2026-12-21",
-      "is_official_publisher": false,
-      "observations": {
-        "publication_number": "6900202612100005",
-        "publication_date": "2026-12-10",
-        "page_count": 14,
-        "identifies_parent_amendment_act": true
-      },
-      "assessment": "This is a publication record for the individual amendment law No. 75-ZO, not a consolidated text of Law No. 26-ZO."
-    },
-    {
-      "source_id": "infocodex-75-zo-amendment-page",
-      "source_kind": "secondary_ocr_transcription_of_individual_amendment",
-      "name": "ИнфоКодекс",
-      "url": "https://infocodex.ru/region/act.php?id=7670892",
-      "observed_on": "2026-12-21",
-      "is_official_publisher": false,
-      "observations": {
-        "publication_number": "6900202612100005",
-        "publication_date": "2026-12-10",
-        "amendment_status_displayed": "действует",
-        "contains_individual_75_zo_amendment_text": true
-      },
-      "assessment": "This page transcribes the individual amendment law and links to its publication copy. It does not provide the full consolidated parent act."
-    },
-    {
-      "source_id": "rsl-tver-vedomosti-serial-catalogue",
-      "source_kind": "national_library_serial_catalogue",
-      "name": "Российская государственная библиотека",
-      "url": "https://search.rsl.ru/ru/record/01004553643",
+      "source_id": "garant-amendment-65zo-2019",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/72973404/",
       "observed_on": "2026-12-22",
-      "is_official_publisher": false,
-      "observations": {
-        "serial_title": "Тверские ведомости : еженедельная общественно-политическая газета",
-        "rsl_record_id": "01004553643",
-        "holdings_code": "OG О 4-г/75",
-        "record_arrived_in_rsl_catalogue_on": "2006-11-11",
-        "catalogue_page_states_full_document_open_access_in_rsl_viewer": true,
-        "fragment_copy_order_link_present": true,
-        "fragment_copy_order_note": "The catalogue offers «Заказать копию фрагмента». It states that non-RSL readers must register for a reader card to order documents.",
-        "year_2007_visible_composition": [
-          "Приложение «Литературная Тверь», № 1 (16 февраля)",
-          "Приложение «Литературная Тверь», № 2 (18 мая)",
-          "Приложение «Литературная Тверь», № 3 (17 августа)"
-        ],
-        "year_2007_main_issue_17_separately_identified_in_visible_composition": false,
-        "year_2015_official_part_issue_range": "№ 1/2 (13 января) — № 52 (23/29 декабря)",
-        "year_2015_official_part_issue_23_inside_catalogued_range": true,
-        "actual_issue_2007_17_retrieved": false,
-        "actual_issue_2015_23_retrieved": false,
-        "exact_target_issue_viewer_object_confirmed": false,
-        "catalogue_source_kind": "Russian State Library official national library serial catalogue",
-        "catalogue_identifies_publishers": [
-          "Законодательное Собрание Тверской области",
-          "Правительство Тверской области"
-        ],
-        "fragment_order_url": "https://search.rsl.ru/ru/fragment-eorder/rsl01004553643",
-        "fragment_order_service_status": "paid",
-        "fragment_order_limit": "Only a short fragment can be supplied remotely; the complete original may be consulted free of charge in an RSL reading room.",
-        "non_reader_access_route": "Register for an RSL reader card, then order documents through the personal account and visit the RSL reading room.",
-        "original_2007_issue_17_confirmed_by_rsl_catalogue": false,
-        "primary_access_possible_in_reading_room": true
+      "citation": "Закон Тверской области от 06.11.2019 № 65-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "publication_metadata": {
+        "official_publication_date": "2019-11-08",
+        "effective_on": "2019-11-08"
       },
-      "assessment": "The RSL catalogue confirms institutional holdings of the newspaper under code OG О 4-г/75 and identifies the Legislative Assembly and regional Government as its publishers. It does not separately identify the 2007 main issue No. 17 in the visible issue composition. The remote fragment-copy service is paid and limited to a short fragment; the complete original can be consulted free of charge in an RSL reading room after obtaining a reader card. Neither the target issue nor any pages of Law No. 26-ZO have been retrieved."
+      "evidentiary_role": "approved_text_reference_for_individual_amendment",
+      "text_reconciliation_status": "not_yet_transcribed_into_project_from_this_GARANT_page"
     },
     {
-      "source_id": "integrum-tver-vedomosti-archive-index",
-      "source_kind": "media_archive_coverage_index",
-      "name": "Каталог периодики Integrum",
-      "url": "https://pr-cbs.ru/documents/20126/198741/%D0%9F%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%D0%B8%D0%BA%D0%B0+%D0%98%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D1%83%D0%BC.pdf/ed186e2a-a599-d6af-e182-598214896808?t=1724228503805#page=137",
+      "source_id": "garant-amendment-44zo-2021",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/401399641/",
       "observed_on": "2026-12-22",
-      "is_official_publisher": false,
-      "observations": {
-        "publication_title": "Тверские ведомости",
-        "regional_media_archive_window": [
-          "1997-05-09",
-          "2008-12-11"
-        ],
-        "regional_press_archive_window": [
-          "2004-11-05",
-          "2024-02-21"
-        ],
-        "pdf_version_window": [
-          "2013-01-10",
-          "2024-02-21"
-        ],
-        "issue_2007_no_17_date_range": "2007-04-13/2007-04-19",
-        "issue_2007_no_17_inside_regional_media_archive_window": true,
-        "issue_2015_no_23_date": "2015-06-05",
-        "issue_2015_no_23_inside_regional_press_archive_window": true,
-        "exact_issue_records_confirmed": false,
-        "exact_issue_documents_retrieved": false,
-        "individual_document_route": "https://www.integrumworld.com/products?lang=ru",
-        "individual_document_purchase_without_subscription_advertised": true,
-        "specific_document_availability_pricing_and_delivery_confirmed": false
+      "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "publication_metadata": {
+        "official_publication_date": "2021-06-28",
+        "effective_on": "2021-06-28",
+        "publication_number": "6900202106280008"
       },
-      "assessment": "The archive index confirms time coverage spanning the candidate 2007 and 2015 issues. Integrum advertises original page PDFs/full-issue PDFs for many publications and an individual-document purchase route without a subscription, subject to availability, pricing and delivery confirmation. This is an access route only; it does not prove that either exact issue is present or has been retrieved."
+      "evidentiary_role": "approved_text_reference_for_individual_amendment",
+      "text_reconciliation_status": "not_yet_transcribed_into_project_from_this_GARANT_page"
     },
     {
-      "source_id": "garant-law26-original-publication-metadata",
-      "source_kind": "secondary_legal_bibliographic_metadata",
-      "name": "ГАРАНТ — карточка Закона Тверской области № 26-ЗО",
-      "url": "https://base.garant.ru/16394612/",
+      "source_id": "garant-amendment-26zo-2022",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/404989323/",
       "observed_on": "2026-12-22",
-      "is_official_publisher": false,
-      "observations": {
-        "parent_act_citation": "Закон Тверской области от 12.04.2007 № 26-ЗО",
-        "original_publication_newspaper": "Тверские ведомости",
-        "original_publication_issue": "№ 17",
-        "original_publication_period": "13–19 апреля 2007 года",
-        "bibliographic_metadata_only": true,
-        "scan_of_original_issue_retrieved": false
+      "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО «О внесении изменений в закон Тверской области «О референдуме Тверской области»",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "publication_metadata": {
+        "official_publication_date": "2022-07-13",
+        "effective_on": "2022-07-13",
+        "publication_number": "6900202207130015"
       },
-      "assessment": "Secondary bibliographic metadata identifying the candidate original newspaper issue. It does not contain or authenticate the original issue image."
+      "evidentiary_role": "approved_text_reference_for_individual_amendment",
+      "text_reconciliation_status": "full amendment text is available on GARANT; item-level comparison against derived project text remains to be completed"
     },
     {
-      "source_id": "garant-law40-zo-publication-metadata",
-      "source_kind": "secondary_legal_bibliographic_metadata",
-      "name": "ГАРАНТ — карточка Закона Тверской области № 40-ЗО",
+      "source_id": "garant-amendment-83zo-2023",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/408284405/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "publication_metadata": {
+        "official_publication_date": "2023-12-26",
+        "effective_on": "2023-12-26",
+        "publication_number": "6900202312260001"
+      },
+      "evidentiary_role": "approved_text_reference_for_individual_amendment",
+      "text_reconciliation_status": "full amendment text is available on GARANT; item-level comparison against derived project text remains to be completed"
+    },
+    {
+      "source_id": "garant-amendment-75zo-2026",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/415443089/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "publication_metadata": {
+        "official_publication_date": "2026-12-10",
+        "effective_on": "2026-12-10",
+        "publication_number": "6900202612100005"
+      },
+      "transition": {
+        "base_act_article": "37",
+        "base_act_parts": [
+          "10",
+          "11"
+        ],
+        "application_after": "2028-01-01"
+      },
+      "evidentiary_role": "approved_text_reference_for_latest_individual_amendment",
+      "text_reconciliation_status": "full GARANT document link recorded; project 43-item transcription must be revalidated against this permitted source before use"
+    },
+    {
+      "source_id": "garant-amendment-40zo-2015",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
       "url": "https://base.garant.ru/16320940/",
       "observed_on": "2026-12-22",
-      "is_official_publisher": false,
-      "observations": {
-        "amendment_citation": "Закон Тверской области от 02.06.2015 № 40-ЗО",
+      "citation": "Закон Тверской области от 02.06.2015 № 40-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "publication_metadata": {
         "official_internet_publication_date": "2015-06-03",
-        "newspaper_publication": "Тверские ведомости",
-        "newspaper_issue": "№ 23",
-        "newspaper_publication_date": "2015-06-05",
-        "law_text_or_scan_retrieved": false
+        "newspaper_issue": "Тверские ведомости № 23",
+        "newspaper_date": "2015-06-05"
       },
-      "assessment": "Secondary publication metadata points to Tver Vedomosti No. 23 of 5 June 2015 as an original publication route for Law No. 40-ZO. The actual primary newspaper pages have not been obtained."
+      "effective_on": [
+        "2016-01-01",
+        "ten_days_after_official_publication"
+      ],
+      "history_rows": 2,
+      "evidentiary_role": "approved reference for two separately timed amendment entries",
+      "text_reconciliation_status": "not yet transcribed into the project"
     },
     {
-      "source_id": "lawmix-law-40-zo-2015-full-text",
-      "source_kind": "secondary_legal_text_transcription",
-      "name": "LawMix — текст Закона Тверской области № 40-ЗО",
-      "url": "https://www.lawmix.ru/zakonodatelstvo/662315",
+      "source_id": "garant-amendment-43zo-2017",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/47461756/",
       "observed_on": "2026-12-22",
-      "is_official_publisher": false,
-      "observations": {
-        "amendment_citation": "Закон Тверской области от 02.06.2015 № 40-ЗО «О внесении изменений в закон Тверской области «О референдуме Тверской области»",
-        "adoption_date": "2015-05-28",
-        "signed_date": "2015-06-02",
-        "article_1_item_4": "Статью 40 дополнить частью 9 следующего содержания",
-        "inserted_article_40_part_9": "9. При оборудовании помещения для голосования должны обеспечиваться предусмотренные законодательством Российской Федерации условия для беспрепятственного доступа к данному помещению участников референдума, являющихся инвалидами, и голосования в нем. При проведении голосования осуществляется оказание помощи таким лицам в целях реализации ими права на участие в референдуме с соблюдением требований, предусмотренных Федеральным законом, иными федеральными законами.",
-        "exact_phrase_in_question": "предусмотренных Федеральным законом, иными федеральными законами",
-        "source_page_has_complete_law_text": true,
-        "publication_metadata_cross_reference": {
-          "source": "ГАРАНТ — карточка Закона Тверской области № 40-ЗО",
-          "url": "https://base.garant.ru/16320940/",
-          "official_internet_publication_date": "2015-06-03",
-          "newspaper": "Тверские ведомости",
-          "newspaper_issue": "№ 23",
-          "newspaper_publication_date": "2015-06-05",
-          "exception_for_entry_into_force": "Пункт 4 статьи 1 вступает в силу с 2016-01-01"
-        },
-        "official_publication_pdf_retrieved": false,
-        "primary_newspaper_issue_retrieved": false
-      },
-      "assessment": "The LawMix secondary transcription reproduces Article 1 item 4 of Law No. 40-ZO and the exact inserted Article 40 part 9 phrase with instrumental «Федеральным законом». GARANT secondary bibliographic metadata identifies the official Internet publication date (03.06.2015) and Tver Vedomosti No. 23 (05.06.2015), but the primary PDF/newspaper issue has not been retrieved. This corroborates the historical wording but does not authenticate the 2015 publication or current consolidated parent-law text."
+      "citation": "Закон Тверской области от 18.07.2017 № 43-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "effective_on": "official_publication_day",
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_reconciliation_status": "not yet transcribed into the project"
     },
     {
-      "source_id": "zsto-official-legislation-search-interface",
-      "source_kind": "official_regional_legislative_body_document_search_interface",
-      "name": "Законодательное Собрание Тверской области — раздел «Законодательство»",
-      "url": "https://www.zsto.ru/activity/legislation/",
+      "source_id": "garant-amendment-77zo-2014",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/16320777/",
       "observed_on": "2026-12-22",
-      "is_official_legislative_body_website": true,
-      "observations": {
-        "search_fields_visible": [
-          "название НПА",
-          "дата принятия НПА",
-          "номер НПА",
-          "вид",
-          "созыв",
-          "заседание"
-        ],
-        "default_visible_results": "The visible listing is limited to recent 2026 regional laws.",
-        "exact_2007_law_26_zo_entry_retrieved": false,
-        "search_form_submitted": false,
-        "direct_document_url_for_2007_law_established": false
-      },
-      "assessment": "This is an official Legislative Assembly discovery interface and offers fields suitable for searching the 2007 act by title, date and number. The page inspected in this audit showed a recent 2026 listing; the search form was not submitted and no exact 2007 document entry or direct text URL was established. This is a discovery route only, not a document locator."
+      "citation": "Закон Тверской области от 07.11.2014 № 77-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "effective_on": [
+        "2015-01-01",
+        "ten_days_after_official_publication"
+      ],
+      "history_rows": 2,
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_reconciliation_status": "not yet transcribed into the project"
+    },
+    {
+      "source_id": "garant-amendment-34zo-2013",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/16320534/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 10.06.2013 № 34-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "effective_on": "ten_days_after_official_publication",
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_reconciliation_status": "not yet transcribed into the project"
+    },
+    {
+      "source_id": "garant-amendment-59zo-2011",
+      "source_kind": "permitted_legal_text_reference",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/16327869/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 06.10.2011 № 59-ЗО",
+      "parent_act_id": "tver-referendum-law-26-zo-2007",
+      "effective_on": "ten_days_after_official_publication",
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_reconciliation_status": "not yet transcribed into the project"
     }
   ],
   "conclusion": {
+    "permitted_source_reference_found": true,
+    "permitted_source_provider": "garant.ru",
+    "permitted_source_url": "https://base.garant.ru/16310426/",
+    "amendment_chain_records_found": 10,
     "current_consolidated_text_proven": false,
+    "current_consolidated_text_archived": false,
+    "reason": "GARANT exposes the body text only in the revision header through 18.07.2017, while its amendment list includes amendments through Law No. 75-ZO published 10.12.2026. Individual amendment pages for 2019, 2021, 2022, 2023 and 2026 are now identified on GARANT. These must be transcribed and applied in order before a current consolidated text can be claimed.",
     "stage_change": false,
     "coverage_stage": "locator_pending",
-    "reason": "A current secondary amendment-history index has been found, but the only accessible parent-act body located in this search carries a revision header ending on 18.07.2017. Other located files are individual amendment acts, publication records, explanatory material, or the pre-2018 copy. None proves a complete consolidated text of Law No. 26-ZO through Law No. 75-ZO. A secondary LawMix transcription of Law No. 40-ZO confirms the original wording of Article 40(9), but the official 2015 portal PDF and the original newspaper issue No. 23 have not been obtained; this does not authenticate a current consolidated parent text.",
-    "required_next_evidence": [
-      "A complete consolidated text of Law No. 26-ZO from an official regional legal source, with an explicit revision date that includes Laws No. 26-ZO (2022), No. 83-ZO (2023), and No. 75-ZO (2026).",
-      "A source identity or authenticity check sufficient to preserve the retrieved full text as an authenticated project source."
+    "next_steps": [
+      "Transcribe the exact GARANT texts for all ten amendments in the order shown by the parent-act history, preserving each amendment's source URL, exact provision target and its own entry-into-force rule.",
+      "For the two amendments with multiple history rows (Law No. 40-ZO of 2015 and No. 77-ZO of 2014), preserve both distinct effective-date rows; do not collapse them to one date.",
+      "Compare the reconstructed current wording against the GARANT parent text and its public revision header.",
+      "Do not promote the coverage stage until the complete current wording is reconstructed, saved with provider URL/date/revision/SHA-256 and checked against all ten amendments."
     ]
   },
-  "archive_access_routes": {
-    "checked_on": "2026-12-22",
-    "actual_primary_issue_documents_retrieved": false,
-    "routes": [
-      {
-        "route_id": "original-parent-law-publication-2007",
-        "target_document": "Тверские ведомости, № 17, 13–19.04.2007",
-        "purpose": "Obtain the original publication of Law No. 26-ZO and verify Article 1 definition punctuation against operation 1.",
-        "candidate_locators": [
-          "garant-law26-original-publication-metadata",
-          "rsl-tver-vedomosti-serial-catalogue",
-          "integrum-tver-vedomosti-archive-index",
-          "zsto-official-legislation-search-interface"
-        ],
-        "access_route": "Search the official Legislative Assembly document database by title/date/number; if it does not expose the original publication copy, use RSL serial record 01004553643 / holdings code OG О 4-г/75. RSL allows the full original to be read free in its reading room after reader-card registration; remote fragment orders are paid and limited to a short fragment. Integrum is an alternative archive enquiry route.",
-        "target_issue_separately_confirmed": false,
-        "actual_document_retrieved": false,
-        "next_action": "Search the exact 12.04.2007 No. 26-ZO entry in the official ZSTO legislation database. In parallel, obtain the full 13–19.04.2007 issue No. 17 from RSL in its reading room or ask Integrum to confirm and supply that exact issue.",
-        "rsl_reader_card_required_for_full_reading_room_access": true,
-        "rsl_remote_fragment_order_paid": true,
-        "rsl_remote_fragment_order_full_copy_available": false
-      },
-      {
-        "route_id": "law-40-zo-original-publication-2015",
-        "target_document": "Тверские ведомости, официальная часть к № 23, 05.06.2015",
-        "purpose": "Retrieve the primary publication of Law No. 40-ZO and verify the wording inserted into Article 40(9), relevant to operation 32(г).",
-        "candidate_locators": [
-          "garant-law40-zo-publication-metadata",
-          "rsl-tver-vedomosti-serial-catalogue",
-          "integrum-tver-vedomosti-archive-index"
-        ],
-        "access_route": "RSL catalogue's 2015 official-part range № 1/2–52 includes № 23; Integrum regional-press archive 05.11.2004–21.02.2024 covers the issue date.",
-        "target_issue_separately_confirmed": true,
-        "actual_document_retrieved": false,
-        "next_action": "Retrieve the official part of issue No. 23 and compare exact Article 40(9) wording with Law No. 75-ZO subclause 32(г)."
-      }
+  "permitted_source_chain": {
+    "provider": "garant.ru",
+    "base_act_url": "https://base.garant.ru/16310426/",
+    "amendment_urls": [
+      "https://base.garant.ru/72973404/",
+      "https://base.garant.ru/401399641/",
+      "https://base.garant.ru/404989323/",
+      "https://base.garant.ru/408284405/",
+      "https://base.garant.ru/415443089/"
     ],
-    "conclusion": {
-      "archive_period_coverage_confirmed": true,
-      "exact_target_issue_documents_retrieved": false,
-      "source_mismatches_resolved": false,
-      "current_consolidated_parent_act_proven": false,
-      "coverage_stage_changed": false,
-      "coverage_stage": "locator_pending",
-      "primary_full_text_access_route_identified": true,
-      "primary_full_text_retrieval_completed": false
-    }
+    "status": "references_identified_not_yet_reconciled"
   }
 }

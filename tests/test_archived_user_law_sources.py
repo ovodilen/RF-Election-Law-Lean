@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from archive_tver_amendment_pdf import PDF, source_text_status
+from archive_tver_amendment_pdf import PDF
 from verify_archived_user_law_sources import verify_existing_archive
 
 
@@ -25,18 +25,34 @@ class ArchivedUserLawSourceTests(unittest.TestCase):
         self.assertEqual(manifest["transport_security"], "unencrypted_http")
         self.assertEqual(manifest["server_authentication"], "not_authenticated_by_tls")
 
-    def test_inventory_text_status_matches_the_actual_transport(self):
+    def test_inventory_separates_garant_reference_from_legacy_http_archive(self):
         inventory = json.loads((ROOT / "data/inventory.json").read_text(encoding="utf-8"))
         amendment = next(
             item for item in inventory["revision_publications"]
             if item["id"] == PDF["act_id"]
         )
-        self.assertEqual(amendment["text_status"], source_text_status("http"))
         self.assertEqual(
-            inventory["acts"][[item["id"] for item in inventory["acts"]].index(PDF["parent_act_id"])]
-            ["latest_known_official_amendment"]["text_status"],
-            source_text_status("http"),
+            amendment["text_status"],
+            "permitted_reference_locator_found_not_archived",
         )
+        self.assertEqual(amendment["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(amendment["permitted_reference_url"], "https://base.garant.ru/415443089/")
+        self.assertEqual(amendment["legacy_archive"]["retrieval_transport"], "http")
+        self.assertFalse(amendment["legacy_archive"]["tls_authenticated"])
+
+        parent = next(
+            item for item in inventory["acts"]
+            if item["id"] == PDF["parent_act_id"]
+        )
+        latest = parent["latest_known_official_amendment"]
+        self.assertEqual(
+            latest["text_status"],
+            "permitted_reference_locator_found_not_archived",
+        )
+        self.assertEqual(latest["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(latest["permitted_reference_url"], "https://base.garant.ru/415443089/")
+        self.assertEqual(latest["legacy_archive"]["retrieval_transport"], "http")
+        self.assertFalse(latest["legacy_archive"]["tls_authenticated"])
 
 
 if __name__ == "__main__":

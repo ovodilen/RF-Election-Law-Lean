@@ -3,161 +3,121 @@ from __future__ import annotations
 import json
 import unittest
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT_PATH = ROOT / "data/tver_referendum_26_zo_consolidation_search_audit.json"
 EXTERNAL_AUDIT_PATH = ROOT / "data/tver_referendum_26_zo_external_corroboration_audit.json"
 CHAIN_PATH = ROOT / "data/tver_referendum_26_zo_source_chain.json"
+INVENTORY_PATH = ROOT / "data/inventory.json"
 COVERAGE_PATH = ROOT / "data/coverage.json"
 
+APPROVED_HOSTS = {
+    "pravo.gov.ru",
+    "publication.pravo.gov.ru",
+    "consultant.ru",
+    "www.consultant.ru",
+    "storage.consultant.ru",
+    "base.garant.ru",
+    "www.garant.ru",
+}
 
-class TverReferendum26ZOConsolidationSearchAuditTests(unittest.TestCase):
+
+class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.audit = json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
         cls.external_audit = json.loads(EXTERNAL_AUDIT_PATH.read_text(encoding="utf-8"))
         cls.chain = json.loads(CHAIN_PATH.read_text(encoding="utf-8"))
+        cls.inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
         cls.coverage = json.loads(COVERAGE_PATH.read_text(encoding="utf-8"))
 
-    def test_search_does_not_promote_a_catalog_card_to_current_consolidated_text(self):
-        self.assertFalse(self.audit["parent_act"]["official_current_text_proven"])
-        self.assertFalse(self.audit["parent_act"]["current_consolidated_text_archived"])
-        self.assertEqual(self.audit["parent_act"]["coverage_stage"], "locator_pending")
-        self.assertEqual(self.audit["conclusion"]["coverage_stage"], "locator_pending")
-        self.assertFalse(self.audit["conclusion"]["current_consolidated_text_proven"])
-        act = next(row for row in self.coverage["acts"]
-                   if row["act_id"] == "tver-referendum-law-26-zo-2007")
-        self.assertEqual(act["stage"], "locator_pending")
-        self.assertEqual(self.chain["coverage_policy"]["current_stage"], "locator_pending")
-        self.assertFalse(self.chain["coverage_policy"]["stage_change_in_this_package"])
-
-    def test_garant_history_is_currenter_than_its_accessible_body_header(self):
-        source = next(row for row in self.audit["sources"]
-                      if row["source_id"] == "garant-parent-act-card")
-        observations = source["observations"]
-        self.assertFalse(source["is_official_publisher"])
-        self.assertEqual(observations["body_revision_header_lists_only_through"], "2017-07-18")
-        self.assertTrue(observations["body_revision_header_and_amendment_history_disagree"])
-        amendment = observations["amendment_history_includes"][0]
-        self.assertIn("75-ЗО", amendment["citation"])
-        self.assertEqual(amendment["effective_on"], "2026-12-10")
-        self.assertEqual(amendment["transition_base_act_article"], "37")
-        self.assertEqual(amendment["transition_base_act_parts"], ["10", "11"])
-        self.assertIn("secondary", source["assessment"])
-
-    def test_regional_library_copy_is_not_a_current_edition(self):
-        source = next(row for row in self.audit["sources"]
-                      if row["source_id"] == "tverlib-consultant-2017-copy")
-        self.assertEqual(source["observations"]["body_revision_header_lists_only_through"], "2017-07-18")
-        self.assertIn("not a current consolidated edition", source["assessment"])
-
-    def test_tverlib_page_level_corroboration_does_not_promote_current_coverage(self):
-        source = next(row for row in self.audit["sources"]
-                      if row["source_id"] == "tverlib-consultant-2017-copy")
-        pages = source["page_specific_corroboration"]
-        article1 = next(row for row in pages if row["provision_id"] == "article-1/body-1")
-        article40 = next(row for row in pages if row["provision_id"] == "article-40/paragraph-9")
-        self.assertEqual(article1["pdf_page_index_zero_based"], 0)
-        self.assertIn("(далее - Федеральный закон)", article1["excerpt"])
-        self.assertEqual(article1["source_mismatch_status"], "retained")
-        self.assertEqual(article40["pdf_page_index_zero_based"], 54)
-        self.assertIn("Федеральным законом", article40["excerpt"])
-        self.assertEqual(article40["source_mismatch_status"], "retained")
-        self.assertEqual(source["observations"]["body_revision_header_lists_only_through"], "2017-07-18")
-        self.assertFalse(self.audit["conclusion"]["current_consolidated_text_proven"])
-        self.assertEqual(self.audit["conclusion"]["coverage_stage"], "locator_pending")
-
-    def test_archive_access_routes_are_not_misrepresented_as_retrieved_primary_issues(self):
-        routes = self.audit["archive_access_routes"]
-        self.assertFalse(routes["actual_primary_issue_documents_retrieved"])
-        self.assertFalse(routes["conclusion"]["source_mismatches_resolved"])
-        self.assertFalse(routes["conclusion"]["current_consolidated_parent_act_proven"])
-        self.assertEqual(routes["conclusion"]["coverage_stage"], "locator_pending")
-        parent = next(row for row in routes["routes"]
-                      if row["route_id"] == "original-parent-law-publication-2007")
-        amendment = next(row for row in routes["routes"]
-                         if row["route_id"] == "law-40-zo-original-publication-2015")
-        self.assertEqual(parent["target_document"], "Тверские ведомости, № 17, 13–19.04.2007")
-        self.assertFalse(parent["target_issue_separately_confirmed"])
-        self.assertFalse(parent["actual_document_retrieved"])
-        self.assertEqual(amendment["target_document"], "Тверские ведомости, официальная часть к № 23, 05.06.2015")
-        self.assertTrue(amendment["target_issue_separately_confirmed"])
-        self.assertFalse(amendment["actual_document_retrieved"])
-
-    def test_rsl_and_integrum_source_records_preserve_access_limitations(self):
-        rsl = next(row for row in self.audit["sources"]
-                   if row["source_id"] == "rsl-tver-vedomosti-serial-catalogue")
-        self.assertEqual(rsl["observations"]["rsl_record_id"], "01004553643")
-        self.assertEqual(rsl["observations"]["holdings_code"], "OG О 4-г/75")
-        self.assertTrue(rsl["observations"]["fragment_copy_order_link_present"])
-        self.assertFalse(rsl["observations"]["year_2007_main_issue_17_separately_identified_in_visible_composition"])
-        self.assertTrue(rsl["observations"]["year_2015_official_part_issue_23_inside_catalogued_range"])
-        self.assertFalse(rsl["observations"]["actual_issue_2007_17_retrieved"])
-        integrum = next(row for row in self.audit["sources"]
-                        if row["source_id"] == "integrum-tver-vedomosti-archive-index")
-        self.assertEqual(integrum["observations"]["regional_media_archive_window"],
-                         ["1997-05-09", "2008-12-11"])
-        self.assertEqual(integrum["observations"]["regional_press_archive_window"],
-                         ["2004-11-05", "2024-02-21"])
-        self.assertFalse(integrum["observations"]["exact_issue_documents_retrieved"])
-        self.assertFalse(integrum["observations"]["specific_document_availability_pricing_and_delivery_confirmed"])
-
-    def test_law40_publication_route_is_secondary_metadata_only(self):
-        source = next(row for row in self.audit["sources"]
-                      if row["source_id"] == "garant-law40-zo-publication-metadata")
-        self.assertFalse(source["is_official_publisher"])
-        self.assertEqual(source["observations"]["newspaper_issue"], "№ 23")
-        self.assertEqual(source["observations"]["newspaper_publication_date"], "2015-06-05")
-        self.assertFalse(source["observations"]["law_text_or_scan_retrieved"])
-
-
-    def test_lawmix_2015_law40_text_corroborates_article40_part9_phrase(self):
-        source = next(row for row in self.audit["sources"]
-                      if row["source_id"] == "lawmix-law-40-zo-2015-full-text")
-        observations = source["observations"]
-        self.assertFalse(source["is_official_publisher"])
-        self.assertEqual(observations["publication_metadata_cross_reference"]["official_internet_publication_date"], "2015-06-03")
-        self.assertEqual(observations["publication_metadata_cross_reference"]["newspaper_issue"], "№ 23")
-        self.assertEqual(observations["publication_metadata_cross_reference"]["newspaper_publication_date"], "2015-06-05")
-        self.assertIn("Федеральным законом, иными федеральными законами", observations["inserted_article_40_part_9"])
-        self.assertFalse(observations["official_publication_pdf_retrieved"])
-        self.assertFalse(observations["primary_newspaper_issue_retrieved"])
-        finding = next(
-            row for row in self.external_audit["findings"]
-            if row["related_operation_item"] == 32
-        )
-        self.assertEqual(finding["disposition"], "keep_source_mismatch_held")
-        self.assertEqual(finding["additional_corroborating_sources"][0]["source_id"], source["source_id"])
-        self.assertFalse(self.external_audit["conclusion"]["source_gap_resolved"])
-        self.assertEqual(self.audit["conclusion"]["coverage_stage"], "locator_pending")
-
-    def test_zsto_committee_note_is_explanatory_not_normative(self):
-        source = next(row for row in self.audit["sources"]
-                      if row["source_id"] == "zsto-committee-explanatory-note-2026")
-        self.assertEqual(source["observations"]["federal_laws_cited"], [
-            "Федеральный закон от 15.05.2024 № 99-ФЗ",
-            "Федеральный закон от 08.08.2024 № 232-ФЗ",
-            "Федеральный закон от 23.05.2025 № 115-ФЗ",
-            "Федеральный закон от 02.05.2026 № 130-ФЗ",
-        ])
-        self.assertTrue(source["observations"]["committee_recommended_adoption_in_two_readings"])
-        self.assertIn("not the final normative text", source["assessment"])
-
-    def test_preexisting_conflict_gap_uses_correct_scanned_grammatical_form(self):
-        gaps = self.chain["open_evidence_gaps"]
-        article44_gap = next(row for row in gaps if "Article 44(17)" in row)
-        self.assertIn("«членах участковой комиссии референдума с правом совещательного голоса»", article44_gap)
-        self.assertNotIn("«членам участковой комиссии референдума с правом совещательного голоса»", article44_gap)
-        article48_gap = next(row for row in gaps if "Article 48(5)" in row)
-        self.assertIn("«хранится не менее одного года»", article48_gap)
-        self.assertIn("«хранится не менее одного года со дня опубликования итогов голосования и результатов референдума»", article48_gap)
-
-    def test_source_chain_points_to_the_detailed_audit(self):
+    def test_all_current_parent_and_amendment_sources_are_from_garant(self):
+        self.assertEqual(len(self.audit["sources"]), 11)
+        for source in self.audit["sources"]:
+            self.assertEqual(source["provider"], "garant.ru")
+            self.assertEqual(urlparse(source["url"]).hostname, "base.garant.ru")
         self.assertEqual(
-            self.chain["consolidation_search_audit"]["path"],
-            "data/tver_referendum_26_zo_consolidation_search_audit.json",
+            self.audit["sources"][0]["url"],
+            "https://base.garant.ru/16310426/",
         )
-        self.assertEqual(self.chain["consolidation_search_audit"]["stage_change"], False)
+
+    def test_original_publication_metadata_is_confirmed_by_garant(self):
+        metadata = self.audit["sources"][0]["observations"]["original_publication_metadata"]
+        self.assertEqual(metadata["publication"], "Тверские ведомости")
+        self.assertEqual(metadata["issue"], "№ 17")
+        self.assertEqual(metadata["date_range"], "13–19.04.2007")
+        self.assertEqual(metadata["retrieval"], "https://base.garant.ru/16310426/")
+
+    def test_parent_body_revision_is_not_confused_with_latest_amendment_history(self):
+        source = self.audit["sources"][0]
+        observations = source["observations"]
+        self.assertEqual(
+            observations["body_revision_header_lists_only_through"],
+            "2017-07-18",
+        )
+        self.assertTrue(observations["body_revision_header_and_amendment_history_disagree"])
+        amendments = observations["amendment_history_includes"]
+        self.assertEqual(len(amendments), 10)
+        self.assertEqual(amendments[0]["citation"], "Закон Тверской области от 07.12.2026 № 75-ЗО")
+        self.assertEqual(amendments[0]["garant_url"], "https://base.garant.ru/415443089/")
+
+    def test_individual_amendment_pages_are_recorded_in_the_source_chain(self):
+        chain = self.chain["permitted_reference_sources"]
+        self.assertEqual(chain["provider"], "garant.ru")
+        self.assertEqual(chain["parent_act_url"], "https://base.garant.ru/16310426/")
+        self.assertEqual(
+            [item["citation"] for item in chain["amendment_pages"]],
+            [
+                "Закон Тверской области от 07.12.2026 № 75-ЗО",
+                "Закон Тверской области от 25.12.2023 № 83-ЗО",
+                "Закон Тверской области от 13.07.2022 № 26-ЗО",
+                "Закон Тверской области от 25.06.2021 № 44-ЗО",
+                "Закон Тверской области от 06.11.2019 № 65-ЗО",
+                "Закон Тверской области от 18.07.2017 № 43-ЗО",
+                "Закон Тверской области от 02.06.2015 № 40-ЗО",
+                "Закон Тверской области от 07.11.2014 № 77-ЗО",
+                "Закон Тверской области от 10.06.2013 № 34-ЗО",
+                "Закон Тверской области от 06.10.2011 № 59-ЗО",
+            ],
+        )
+        for amendment in chain["amendment_pages"]:
+            self.assertEqual(urlparse(amendment["url"]).hostname, "base.garant.ru")
+        self.assertEqual(chain["status"], "all_ten_amendment_history_entries_identified_on_garant_not_yet_reconciled")
+
+    def test_garant_reference_does_not_promote_current_consolidated_coverage(self):
+        parent = self.audit["parent_act"]
+        conclusion = self.audit["conclusion"]
+        self.assertFalse(parent["official_current_text_proven"])
+        self.assertFalse(parent["current_consolidated_text_archived"])
+        self.assertFalse(conclusion["current_consolidated_text_proven"])
+        self.assertEqual(conclusion["coverage_stage"], "locator_pending")
+
+        act = next(
+            row for row in self.inventory["acts"]
+            if row["id"] == "tver-referendum-law-26-zo-2007"
+        )
+        self.assertEqual(act["permitted_reference_locator"]["provider"], "garant.ru")
+        self.assertEqual(
+            act["official_portal_locator"]["status"],
+            "exact_document_locator_pending",
+        )
+        coverage = next(
+            row for row in self.coverage["acts"]
+            if row["act_id"] == "tver-referendum-law-26-zo-2007"
+        )
+        self.assertEqual(coverage["stage"], "locator_pending")
+        self.assertIsNone(coverage["official_text_artifact"])
+        self.assertEqual(self.chain["coverage_policy"]["current_stage"], "locator_pending")
+
+    def test_previous_offsite_audits_are_quarantined_not_used_as_current_evidence(self):
+        self.assertEqual(
+            self.external_audit["source_policy_status"],
+            "legacy_excluded_from_new_normative_evidence",
+        )
+        self.assertNotIn("external_corroboration_audit", self.chain)
+        self.assertNotIn("official_legislative_activity_audit", self.chain)
+        self.assertNotIn("archive_access_routes", self.chain)
 
 
 if __name__ == "__main__":

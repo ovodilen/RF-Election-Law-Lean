@@ -2,9 +2,9 @@
   "schema_version": 3,
   "inventory_as_of": "2026-12-22",
   "scope": "current_electoral_laws_only",
-  "source_policy": "Primary legal sources remain the Official Internet Portal of Legal Information (pravo.gov.ru / publication.pravo.gov.ru). Verbatim copies from lexifina/russia-law are accepted only as reproducible mirrors of official portal texts: preserve the upstream Git commit and blob SHA-1 and retain the official portal locator. The lexifina/russia-tver-law catalogue is metadata only and must never be treated as a legal text. Git hashes establish byte identity, not legal authority or current legal effect.",
+  "source_policy": "Normative texts, individual amendments, revision history and publication metadata must be obtained only from pravo.gov.ru, consultant.ru or garant.ru. pravo.gov.ru remains the official publication locator; ConsultantPlus and GARANT are approved legal-text references. Preserve provider, URL, retrieval date, stated revision and SHA-256. Do not use any other domain as evidence for legal text or amendment application.",
   "inventory_is_complete": false,
-  "completeness_note": "Реестр намеренно не объявляется полным. Часть федеральных текстов и региональных актов найдена в Lexifina; при этом основной 67-ФЗ, закон о выборах Президента, ФКЗ о референдуме РФ, закон о ГАС «Выборы», Избирательный кодекс Тверской области 2003 года и закон о референдуме Тверской области 2007 года отсутствуют в проверенных репозиториях либо их текст там не хранится. Для тверских актов каталог Lexifina содержит только метаданные публикаций с 2014 года.",
+  "completeness_note": "Реестр намеренно не объявляется полным. Для части актов необходимо завершить получение и сверку текстов на разрешённых источниках pravo.gov.ru, consultant.ru или garant.ru. Тексты, история редакций и поправки должны быть проверены по соответствующим карточкам этих систем; пользовательские файлы и прежние внешние копии не заменяют такую проверку.",
   "portal_hosts": [
     "pravo.gov.ru",
     "publication.pravo.gov.ru"
@@ -180,6 +180,15 @@
         "note": "Текст и реквизиты Избирательного кодекса подтверждены по загруженному пользователем экспорту официального портала; перечень редакций заканчивается Законом Тверской области от 09.11.2026 № 58-ЗО. Фактический URL экспорта и ограничения HTTP зафиксированы в data/source_intake.json. Сам исходный экспорт пока не включён в репозиторий.",
         "user_confirmed_export_url": "http://pravo.gov.ru/proxy/ips/?savertf=&nd=117032849&page=all",
         "export_transport_security": "unencrypted_http"
+      },
+      "permitted_reference_locator": {
+        "provider": "garant.ru",
+        "url": "https://base.garant.ru/16303420/",
+        "source_role": "base_act_text_and_amendment_history",
+        "status": "reference_found_current_body_not_consolidated",
+        "body_revision_as_of": "2017-05-26",
+        "amendment_history_as_of": "2026-06-16",
+        "note": "Публичное тело текста на ГАРАНТ имеет заголовок редакции по 26.05.2017; список поправок на этой странице доходит до Закона № 34-ЗО от 16.06.2026. Более поздний Закон № 58-ЗО от 09.11.2026 отдельно размещён на ГАРАНТ и вносит изменения в статьи 32 и 34; он ещё не применён к тексту кодекса в проекте."
       }
     },
     {
@@ -205,7 +214,26 @@
         "publication_date": "2026-12-10",
         "url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
         "effective_from": "2026-12-10",
-        "text_status": "official_portal_http_pdf_archived"
+        "text_status": "permitted_reference_locator_found_not_archived",
+        "permitted_reference_provider": "garant.ru",
+        "permitted_reference_url": "https://base.garant.ru/415443089/",
+        "legacy_archive": {
+          "path": "sources/tver/2026-75-ZO.pdf",
+          "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+          "byte_length": 1893383,
+          "retrieval_transport": "http",
+          "tls_authenticated": false,
+          "source_policy_status": "legacy_http_copy_excluded_from_current_normative_evidence"
+        }
+      },
+      "permitted_reference_locator": {
+        "provider": "garant.ru",
+        "url": "https://base.garant.ru/16310426/",
+        "source_role": "base_act_text_and_amendment_history",
+        "status": "reference_found_current_body_not_consolidated",
+        "body_revision_as_of": "2017-07-18",
+        "amendment_history_as_of": "2026-12-10",
+        "note": "ГАРАНТ публикует текст закона и перечень поправок вплоть до Закона Тверской области от 07.12.2026 № 75-ЗО. Однако заголовок доступного тела указывает редакцию только по 18.07.2017; это источник базового текста и истории изменений, но не сводная редакция на 22.12.2026."
       }
     },
     {
@@ -224,7 +252,7 @@
         "publication_number": "6900201812110004",
         "publication_date": "2018-12-11",
         "status": "direct_locator",
-        "note": "Точный номер официальной публикации и ссылка подтверждены каталоговой записью lexifina/russia-tver-law; репозиторий хранит только метаданные, не текст закона."
+        "note": "Точная публикационная карточка указана на pravo.gov.ru. Текст закона ещё не архивирован в рамках текущей проверки."
       }
     }
   ],
@@ -237,7 +265,17 @@
       "publication_date": "2026-11-10",
       "url": "https://publication.pravo.gov.ru/document/6900202611100014",
       "role": "latest_known_amendment",
-      "text_status": "metadata_only_in_lexifina_tver_catalogue"
+      "text_status": "permitted_reference_text_available_not_archived",
+      "permitted_reference_url": "https://base.garant.ru/415251283/",
+      "permitted_reference_provider": "garant.ru",
+      "discovery_note": "Full individual amendment text is available on GARANT. The official publication remains publication number 6900202611100014 at pravo.gov.ru. This GARANT text has not yet been archived or applied to the project's Electoral Code article modules.",
+      "permitted_reference_article1_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+      "target_articles": [
+        32,
+        34
+      ],
+      "operation_count": 2,
+      "observed_effective_on": "2026-11-10"
     },
     {
       "id": "tver-code-amendment-34-zo-2026",
@@ -313,7 +351,9 @@
       "publication_date": "2018-05-11",
       "url": "https://publication.pravo.gov.ru/Document/View/6900201805110003",
       "role": "amendment_source",
-      "text_status": "metadata_only_in_lexifina_tver_catalogue"
+      "text_status": "permitted_reference_text_available_not_archived",
+      "permitted_reference_url": "https://base.garant.ru/47471288/",
+      "permitted_reference_provider": "garant.ru"
     },
     {
       "id": "tver-referendum-amendment-75-zo-2026",
@@ -325,13 +365,23 @@
       "url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
       "role": "latest_known_amendment",
       "effective_from": "2026-12-10",
-      "text_status": "official_portal_http_pdf_archived",
+      "text_status": "permitted_reference_locator_found_not_archived",
       "source_artifact": {
         "path": "sources/tver/2026-75-ZO.pdf",
         "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
         "byte_length": 1893383
       },
-      "delayed_application": "По статье 2 части 2 положения статей 10 и 11 базового закона в части открытия специальных счетов фонда референдума без личного присутствия применяются к правоотношениям по референдумам, назначенным после 01.01.2028."
+      "delayed_application": "По статье 2 части 2 положения статей 10 и 11 базового закона в части открытия специальных счетов фонда референдума без личного присутствия применяются к правоотношениям по референдумам, назначенным после 01.01.2028.",
+      "permitted_reference_provider": "garant.ru",
+      "permitted_reference_url": "https://base.garant.ru/415443089/",
+      "legacy_archive": {
+        "path": "sources/tver/2026-75-ZO.pdf",
+        "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+        "byte_length": 1893383,
+        "retrieval_transport": "http",
+        "tls_authenticated": false,
+        "source_policy_status": "legacy_http_copy_excluded_from_current_normative_evidence"
+      }
     }
   ]
 }

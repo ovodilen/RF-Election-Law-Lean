@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-22",
+  "act": {
+    "id": "tver-code-20-zo-2003",
+    "citation": "Избирательный кодекс Тверской области от 07.04.2003 № 20-ЗО",
+    "official_portal_locator": "https://publication.pravo.gov.ru/",
+    "locator_status": "official_portal_search_recorded_exact_revision_locator_not_revalidated_in_this_audit",
+    "coverage_stage": "locator_recorded"
+  },
+  "sources": [
+    {
+      "source_id": "garant-electoral-code-parent",
+      "provider": "garant.ru",
+      "source_kind": "permitted_legal_text_reference",
+      "url": "https://base.garant.ru/16303420/",
+      "observed_on": "2026-12-22",
+      "citation": "Избирательный кодекс Тверской области от 07.04.2003 № 20-ЗО",
+      "observations": {
+        "public_body_text_available": true,
+        "body_change_list_includes_through": "2017-05-26",
+        "latest_changes_listed_on_parent_page": [
+          {
+            "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
+            "url": "https://base.garant.ru/414391649/"
+          },
+          {
+            "citation": "Закон Тверской области от 29.05.2026 № 30-ЗО"
+          },
+          {
+            "citation": "Закон Тверской области от 20.02.2026 № 1-ЗО"
+          },
+          {
+            "citation": "Закон Тверской области от 01.07.2025 № 39-ЗО"
+          },
+          {
+            "citation": "Закон Тверской области от 21.12.2024 № 54-ЗО",
+            "url": "https://base.garant.ru/411163419/"
+          },
+          {
+            "citation": "Закон Тверской области от 27.05.2024 № 11-ЗО"
+          },
+          {
+            "citation": "Закон Тверской области от 25.12.2023 № 82-ЗО"
+          },
+          {
+            "citation": "Закон Тверской области от 11.07.2023 № 31-ЗО"
+          },
+          {
+            "citation": "Закон Тверской области от 12.04.2023 № 11-ЗО"
+          }
+        ],
+        "later_amendment_58zo_2026_not_in_body_change_list": true,
+        "later_amendment_58zo_2026_not_in_body": true,
+        "amendment_history_as_shown_on_parent_page": [
+          {
+            "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
+            "effective_on": "2026-06-16",
+            "url": "https://base.garant.ru/414391649/"
+          },
+          {
+            "citation": "Закон Тверской области от 29.05.2026 № 30-ЗО",
+            "effective_on": "2026-06-01"
+          },
+          {
+            "citation": "Закон Тверской области от 20.02.2026 № 1-ЗО",
+            "effective_on": "2026-02-20"
+          },
+          {
+            "citation": "Закон Тверской области от 01.07.2025 № 39-ЗО",
+            "effective_on": "2025-07-02"
+          },
+          {
+            "citation": "Закон Тверской области от 21.12.2024 № 54-ЗО",
+            "effective_on": "2024-12-21",
+            "url": "https://base.garant.ru/411163419/"
+          },
+          {
+            "citation": "Закон Тверской области от 27.05.2024 № 11-ЗО",
+            "effective_on": "2024-05-28"
+          },
+          {
+            "citation": "Закон Тверской области от 25.12.2023 № 82-ЗО",
+            "effective_on": "2023-12-26"
+          },
+          {
+            "citation": "Закон Тверской области от 11.07.2023 № 31-ЗО",
+            "effective_on": "2023-07-11"
+          },
+          {
+            "citation": "Закон Тверской области от 12.04.2023 № 11-ЗО",
+            "effective_on": "2023-04-13"
+          },
+          {
+            "citation": "Закон Тверской области от 23.12.2022 № 91-ЗО",
+            "effective_on": "2022-12-24"
+          },
+          {
+            "citation": "Закон Тверской области от 12.05.2022 № 20-ЗО",
+            "effective_on": "2022-05-13"
+          },
+          {
+            "citation": "Закон Тверской области от 28.05.2021 № 35-ЗО",
+            "effective_on": "2021-05-31"
+          },
+          {
+            "citation": "Закон Тверской области от 05.04.2021 № 15-ЗО",
+            "effective_on": "2021-04-06"
+          },
+          {
+            "citation": "Закон Тверской области от 02.06.2020 № 36-ЗО",
+            "effective_on": "2020-06-03",
+            "special_effective_provision": "item 4 effective 2020-09-14"
+          },
+          {
+            "citation": "Закон Тверской области от 06.11.2019 № 64-ЗО",
+            "effective_on": "2019-11-08"
+          },
+          {
+            "citation": "Закон Тверской области от 05.06.2019 № 28-ЗО",
+            "effective_on": "2019-06-06"
+          },
+          {
+            "citation": "Закон Тверской области от 09.11.2018 № 48-ЗО",
+            "effective_on": "2018-11-22"
+          },
+          {
+            "citation": "Закон Тверской области от 11.05.2018 № 19-ЗО",
+            "effective_on": "2018-05-11"
+          },
+          {
+            "citation": "Закон Тверской области от 26.05.2017 № 34-ЗО",
+            "effective_on": "official_publication_day"
+          },
+          {
+            "citation": "Закон Тверской области от 17.04.2017 № 21-ЗО",
+            "effective_on": [
+              "2017-06-28",
+              "ten_days_after_official_publication"
+            ],
+            "history_rows": 2
+          }
+        ]
+      },
+      "assessment": "GARANT provides the base Code text and its amendment history. The visible amendment list reaches 16.06.2026. The later Law No. 58-ZO of 09.11.2026 is separately available from GARANT and must be applied before describing the Code as current on 22.12.2026."
+    },
+    {
+      "source_id": "garant-electoral-code-amendment-19zo-2018",
+      "provider": "garant.ru",
+      "source_kind": "permitted_legal_text_reference",
+      "url": "https://base.garant.ru/47471288/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 11.05.2018 № 19-ЗО",
+      "official_publication_number": "6900201805110003",
+      "effective_on": "2018-05-11",
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_status": "identified_not_archived_not_reconciled_against_code_modules"
+    },
+    {
+      "source_id": "garant-electoral-code-amendment-54zo-2024",
+      "provider": "garant.ru",
+      "source_kind": "permitted_legal_text_reference",
+      "url": "https://base.garant.ru/411163419/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 21.12.2024 № 54-ЗО",
+      "official_publication_number": "6900202412210005",
+      "effective_on": "2024-12-21",
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_status": "identified_not_archived_not_reconciled_against_code_modules"
+    },
+    {
+      "source_id": "garant-electoral-code-amendment-34zo-2026",
+      "provider": "garant.ru",
+      "source_kind": "permitted_legal_text_reference",
+      "url": "https://base.garant.ru/414391649/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
+      "official_publication_number": "6900202606160002",
+      "effective_on": "2026-06-16",
+      "evidentiary_role": "approved full-text reference for the individual amendment",
+      "text_status": "identified_not_archived_not_reconciled_against_code_modules"
+    },
+    {
+      "source_id": "garant-electoral-code-amendment-58zo-2026",
+      "provider": "garant.ru",
+      "source_kind": "permitted_legal_text_reference",
+      "url": "https://base.garant.ru/415251283/",
+      "observed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО",
+      "official_publication_number": "6900202611100014",
+      "effective_on": "2026-11-10",
+      "target_articles": [
+        32,
+        34
+      ],
+      "observations": {
+        "law_signed_on": "2026-11-09",
+        "published_on": "2026-11-10",
+        "entry_into_force": "2026-11-10",
+        "published_in": "Официальный интернет-портал правовой информации, 10.11.2026, № 6900202611100014; Тверские ведомости, 11–17.11.2026, № 44"
+      },
+      "evidentiary_role": "approved full-text reference for the latest amendment",
+      "text_status": "identified_not_archived_not_reconciled_against_code_modules",
+      "article_1_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+      "operations": [
+        {
+          "item": 1,
+          "target_article": 32,
+          "change": "add_point_7_1",
+          "summary": "Дополнен пунктом 7-1 порядок повторного рассмотрения вопроса о заверении списка кандидатов после отмены отказа в заверении."
+        },
+        {
+          "item": 2,
+          "target_article": 34,
+          "change": "add_point_7",
+          "summary": "Дополнено правило применения положения, предусмотренного пунктом 14²-1 статьи 35 Федерального закона № 67-ФЗ."
+        }
+      ]
+    }
+  ],
+  "conclusion": {
+    "approved_base_act_reference_found": true,
+    "approved_reference_provider": "garant.ru",
+    "parent_text_change_list_as_of": "2026-06-16",
+    "later_amendment_58zo_text_found": true,
+    "current_consolidated_code_proven": false,
+    "reason": "The publicly displayed body text on the GARANT parent page is marked only through 26.05.2017, although its amendment-history list extends to Law No. 34-ZO of 16.06.2026. Law No. 58-ZO of 09.11.2026 is a later individual amendment, whose full Article 1 is separately available from GARANT and adds provisions to Articles 32 and 34. It has not yet been transcribed into the project or applied to the derived Code article modules.",
+    "coverage_stage_changed": false,
+    "coverage_stage": "locator_recorded",
+    "next_steps": [
+      "Transcribe and apply the 2026 Law No. 58-ZO two operations from the GARANT Article 1 text, preserving exact wording and the effective date.",
+      "Reconstruct the current Code text from the GARANT parent text and all amendments after the 2017 body revision header, preserving all individual effective-date and transition clauses.",
+      "At minimum reconcile the current parent history entries through Law No. 34-ZO (16.06.2026) and later Law No. 58-ZO (09.11.2026) before claiming a current edition.",
+      "Do not promote the coverage stage until the complete current wording is reconstructed from approved provider texts and source hashes are linked."
+    ],
+    "target_current_edition_as_of": "2026-12-22",
+    "parent_text_revision_as_of": "2017-05-26",
+    "parent_page_amendment_history_through": "2026-06-16",
+    "later_amendment_58zo_targets": [
+      32,
+      34
+    ]
+  }
+}

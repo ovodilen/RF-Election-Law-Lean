@@ -19,7 +19,9 @@
       "html_payload_byte_length": 393592,
       "html_payload_sha256": "1844ee3b2b0b4ac1931c40effa98744f37de307970a3e75e3bcf57a4b90365fa",
       "reported_provenance": "origin_not_embedded_in_upload",
-      "evidence_role": "research_input_only_not_an_official_capture"
+      "evidence_role": "research_input_only_not_an_official_capture",
+      "source_policy_status": "legacy_input_excluded_from_new_normative_transcription",
+      "note": "This upload is retained for historical traceability only. New text and amendment reconciliation must use pravo.gov.ru, consultant.ru or garant.ru."
     },
     "latest_amendment_pdf": {
       "path": "sources/tver/2026-75-ZO.pdf",
@@ -33,7 +35,7 @@
       "retrieval_transport": "http",
       "transport_security": "unencrypted_http",
       "server_authentication": "not_authenticated_by_tls",
-      "evidence_role": "official_publication_copy_downloaded_over_http_not_tls_authenticated",
+      "evidence_role": "legacy_http_bytes_only_not_authenticated_official_text",
       "transition": {
         "base_act_article": "37",
         "base_act_parts": [
@@ -42,21 +44,8 @@
         ],
         "application_after": "2028-01-01",
         "clause": "Article 2(2) of Law No. 75-ZO"
-      }
-    },
-    "prior_amendment_explanatory_reports": {
-      "report_2022": {
-        "url": "https://www.zsto.ru/upload/iblock/671/h5chud38ladjt4ooep0x142u5v8n3zqv.pdf",
-        "authority": "Законодательное Собрание Тверской области",
-        "printed_page_reviewed": 16,
-        "evidence_role": "official_explanatory_report_not_normative_act"
       },
-      "report_2023": {
-        "url": "https://www.zsto.ru/upload/iblock/698/j230h6z0xz2lhl5rjkzprswz0m2ia7gi.pdf",
-        "authority": "Законодательное Собрание Тверской области",
-        "printed_page_reviewed": 28,
-        "evidence_role": "official_explanatory_report_not_normative_act"
-      }
+      "source_policy_status": "legacy_http_archive_not_eligible_as_current_text_evidence_until_retrieved_or_revalidated_via_https_on_an_approved_provider"
     },
     "prior_amendment_user_supplied_pdfs": {
       "law_26_zo_2022": {
@@ -99,7 +88,8 @@
         "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
         "byte_identity_with_user_supplied_copy_confirmed": true
       },
-      "evidence_role": "The user-supplied scans are the transcription basis. Both publication PDFs are now archived in Git at the paths recorded below, and each archived file matches its supplied scan by SHA-256. Retrieval from the official publication portal used HTTP without TLS server authentication; the bytes are preserved, but transport identity and document signatures are not independently authenticated."
+      "evidence_role": "legacy_user_supplied_scans_retained_for_audit_not_used_as_current_normative_text_source",
+      "source_policy_status": "excluded_from_new_normative_transcription_until_revalidated_against_consultant_or_garant"
     },
     "prior_amendment_pdf_archive": {
       "law_26_zo_2022": {
@@ -133,7 +123,8 @@
         },
         "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "coverage_effect": "none; an amendment publication does not constitute a consolidated parent-act text",
-        "archived_at_utc": "2026-12-21T17:01:43+00:00"
+        "archived_at_utc": "2026-12-21T17:01:43+00:00",
+        "source_policy_status": "legacy_http_copy_not_current_allowed_source_artifact"
       },
       "law_83_zo_2023": {
         "schema_version": 1,
@@ -166,7 +157,8 @@
         },
         "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "coverage_effect": "none; an amendment publication does not constitute a consolidated parent-act text",
-        "archived_at_utc": "2026-12-21T17:01:43+00:00"
+        "archived_at_utc": "2026-12-21T17:01:43+00:00",
+        "source_policy_status": "legacy_http_copy_not_current_allowed_source_artifact"
       },
       "evidence_role": "Byte-preserved copies of both amendment publications. Each archive file matches the manually reviewed user-supplied scan by SHA-256; retrieval used HTTP without TLS server authentication."
     }
@@ -179,190 +171,163 @@
     "published_on": "2026-12-10",
     "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
     "effective_date_evidence": {
-      "repository_manifest_publication_date": "2026-12-10",
-      "official_publication_record_date": "2026-12-10",
-      "legislative_assembly_website_displayed_effective_date": "2026-12-07",
-      "primary_article_2_part_1_as_visually_reviewed": "The law enters into force on the day of its official publication.",
-      "resolved_effective_date": "2026-12-10",
-      "reconciliation_status": "resolved_by_visual_review_of_publication_copy_and_official_publication_record",
-      "viewed_copy_byte_identity_to_archived_repository_pdf": "not_verified"
+      "provider": "garant.ru",
+      "source_url": "https://base.garant.ru/16310426/",
+      "parent_act_history_entry": {
+        "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+        "effective_on": "2026-12-10"
+      },
+      "effective_from": "2026-12-10",
+      "evidentiary_role": "date shown in the GARANT parent-act amendment history",
+      "note": "Не выводится из прежней визуальной копии с постороннего домена. Точный текст статьи 2 Закона № 75-ЗО требуется повторно сверить по отдельной карточке ГАРАНТ."
     },
-    "amended_articles_visible_in_secondary_transcription": [
-      1,
-      2,
-      4,
-      7,
-      8,
-      9,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      19,
-      20,
-      22,
-      24,
-      25,
-      26,
-      27,
-      28,
-      29,
-      30,
-      31,
-      32,
-      34,
-      35,
-      37,
-      38,
-      39,
-      40,
-      41,
-      42,
-      44,
-      45,
-      46,
-      47,
-      50,
-      51,
-      53,
-      54
-    ],
-    "transition_reference_articles": [
-      37
-    ],
-    "transitional_rule": {
-      "source": "Article 2, part 2 of Law No. 75-ZO (archived official-publication PDF manifest and secondary OCR transcription)",
-      "subject": "Remote opening of special referendum-fund accounts without personal presence",
-      "base_act_provisions": "Parts 10 and 11 of Article 37 of Law No. 26-ZO, in the wording of Law No. 75-ZO",
-      "application_start": "For legal relations connected with referendums appointed after 2028-01-01",
-      "exact_primary_wording_status": "not independently reconciled against a TLS-authenticated primary copy"
-    },
-    "transcription_source": "https://infocodex.ru/region/act.php?id=7670892",
-    "transcription_evidence_class": "secondary_ocr_transcription",
-    "reconciliation_status": "43 numbered amendment operations are recorded in a separate Lean ledger after page-image review; they are not applied to historical base-law quotations. Byte identity between the viewed publication copy and archived PDF is not verified.",
-    "official_binary_archived": true,
+    "transcription_source": "https://base.garant.ru/415443089/",
+    "transcription_evidence_class": "permitted_reference_locator_only",
+    "reconciliation_status": "not_started_against_garant_text",
+    "official_binary_archived": false,
     "tls_authenticated": false,
-    "amended_article_labels_visible_in_secondary_transcription": [
-      "1",
-      "2",
-      "4",
-      "7",
-      "8",
-      "9",
-      "11",
-      "12",
-      "13",
-      "14",
-      "14¹",
-      "15",
-      "16",
-      "17",
-      "19",
-      "20",
-      "22",
-      "24",
-      "25",
-      "26",
-      "27",
-      "28",
-      "29",
-      "30",
-      "31",
-      "32",
-      "34",
-      "35",
-      "37",
-      "38",
-      "39",
-      "40",
-      "41",
-      "42",
-      "42.1",
-      "44",
-      "45",
-      "46",
-      "47",
-      "50",
-      "51",
-      "53",
-      "54"
-    ],
-    "change_item_count": 43,
-    "article_label_count": 43,
-    "distinct_article_number_count": 41,
-    "transition_reference_parts": [
-      "10",
-      "11"
-    ],
-    "primary_visual_review": {
-      "method": "manual_page_image_review",
-      "reviewed_pages": [
+    "source_policy_status": "permitted_reference_locator_found; legacy_http_copy_and_infocodex_transcription_excluded",
+    "archive_qualification": "Legacy PDF bytes remain at sources/tver/2026-75-ZO.pdf, but the file was retrieved over HTTP without TLS. It is not treated as an authenticated official artifact or as the current normative text source.",
+    "legacy_transcription_provenance": {
+      "status": "excluded_from_new_normative_evidence",
+      "previous_provider_label": "Infocodex",
+      "old_page_image_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
+      "old_ocr_url": "https://infocodex.ru/region/act.php?id=7670892",
+      "old_transcription_status": "all 43 numbered instructions were represented in a legacy ledger, but neither viewed copy identity nor source was established under the approved-source policy",
+      "amended_articles_visible_in_secondary_transcription": [
         1,
         2,
-        3,
         4,
-        5,
-        6,
         7,
         8,
         9,
-        10,
         11,
         12,
         13,
-        14
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        34,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        47,
+        50,
+        51,
+        53,
+        54
       ],
-      "viewed_copy_url": "https://infocodex.ru/pdfpub/6900202612100005.pdf",
-      "archived_repository_pdf_path": "sources/tver/2026-75-ZO.pdf",
-      "byte_identity_to_archived_pdf": "not_verified",
-      "findings": [
-        "Article 2 part 1: the law enters into force on the day of its official publication.",
-        "Article 2 part 2: the delayed application provision concerns Parts 10 and 11 of Article 37 of Law No. 26-ZO."
+      "amended_article_labels_visible_in_secondary_transcription": [
+        "1",
+        "2",
+        "4",
+        "7",
+        "8",
+        "9",
+        "11",
+        "12",
+        "13",
+        "14",
+        "14¹",
+        "15",
+        "16",
+        "17",
+        "19",
+        "20",
+        "22",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "34",
+        "35",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "42.1",
+        "44",
+        "45",
+        "46",
+        "47",
+        "50",
+        "51",
+        "53",
+        "54"
       ],
-      "limitation": "The viewed publication copy was not byte-compared with the HTTP-retrieved PDF archived in the repository; the review confirms wording in the viewed copy, not byte identity of the two artifacts."
+      "transition_reference_articles": [
+        37
+      ],
+      "transition_reference_parts": [
+        "10",
+        "11"
+      ],
+      "transitional_rule": {
+        "source": "Article 2, part 2 of Law No. 75-ZO (archived official-publication PDF manifest and secondary OCR transcription)",
+        "subject": "Remote opening of special referendum-fund accounts without personal presence",
+        "base_act_provisions": "Parts 10 and 11 of Article 37 of Law No. 26-ZO, in the wording of Law No. 75-ZO",
+        "application_start": "For legal relations connected with referendums appointed after 2028-01-01",
+        "exact_primary_wording_status": "not independently reconciled against a TLS-authenticated primary copy"
+      },
+      "transition_application_after": "2028-01-01",
+      "operation_ledger": {
+        "json_path": "data/tver_referendum_75_zo_amendment_operations.json",
+        "lean_path": "RFElectionLaw/TverReferendum/Amendment75ZO.lean",
+        "operation_count": 43,
+        "article_label_count": 43,
+        "distinct_article_number_count": 41,
+        "action_count": 63,
+        "operations_applied_to_historical_base_act_modules": false
+      },
+      "note": "This old page-image/OCR-derived information is retained only to document previous work. Do not rely on the article list, operations, transition text or date derivation until each item has been checked against the exact GARANT text and, where possible, the official publication from pravo.gov.ru."
     },
-    "primary_operation_ledger": {
-      "json_path": "data/tver_referendum_75_zo_amendment_operations.json",
-      "lean_path": "RFElectionLaw/TverReferendum/Amendment75ZO.lean",
-      "operation_count": 43,
-      "article_label_count": 43,
-      "action_count": 63,
-      "operations_applied_to_historical_base_act_modules": false
-    },
-    "transition_application_after": "2028-01-01"
+    "permitted_reference_provider": "garant.ru",
+    "permitted_reference_url": "https://base.garant.ru/415443089/",
+    "legacy_http_copy_archived_in_repository": true,
+    "legacy_http_archive": {
+      "path": "sources/tver/2026-75-ZO.pdf",
+      "manifest_path": "sources/tver/2026-75-ZO.manifest.json",
+      "byte_length": 1893383,
+      "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
+      "retrieval_transport": "http",
+      "tls_authenticated": false,
+      "status": "archival_bytes_only_not_approved_evidence"
+    }
   },
   "scope_history": {
     "act_snapshot_contains_amendment_notes_through": "2023-12-25",
     "later_amendment_not_integrated": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-    "notes": "The user-supplied MHTML amendment-note header lists amendments through Law No. 83-ZO of 25.12.2023. The derived article packages therefore already contain the source snapshot's pre-2026 wording; the separately transcribed 2022 and 2023 amendment ledger records the 21 numbered instructions for audit and is not mechanically applied again to those quotations. Review of the Law No. 83-ZO scan found a placement conflict: item 1 explicitly targets Article 8(1), while the MHTML places the inserted words and its 83-ZO revision marker under Article 7(1). The Articles 1–10 exporter now reconciles that mismatch to the scanned instruction and preserves both original MHTML strings in metadata. The MHTML remains a user-supplied export without authenticated retrieval origin. Law No. 75-ZO (2026) remains separately tracked and has not been fully reconciled against an authenticated primary copy. No current consolidated-edition claim is made.",
+    "notes": "The article packages were originally derived from a user-supplied MHTML export whose origin is not embedded in the upload. That file is preserved only as historical input and is excluded from new normative transcription under data/legal_source_policy.json. The 2022 and 2023 amendment PDFs were also supplied by the user and archived after HTTP retrieval; their past byte hashes remain in audit metadata, but all new wording and amendment reconciliation must be rechecked against the permitted ConsultantPlus/GARANT pages. The 2026 Law No. 75-ZO operation ledger remains a legacy transcription and must be revalidated item by item against the GARANT document before it can be used as evidence. No current consolidated-edition claim is made.",
     "chapter_heading_note": "The Chapter II heading is encoded in a PRE element, which the shared BlockTextParser intentionally excludes. The package stores this heading with an HTML source offset rather than inventing a normal block index.",
     "prior_amendment_evidence_inventory": "data/tver_referendum_pre_75_zo_amendment_sources.json",
-    "prior_amendment_evidence_status": "Both 2022 and 2023 amendment scans were manually reviewed; all 21 numbered instructions are transcribed, and both publication PDFs are archived in Git with byte lengths, SHA-256 values, manifests, and an explicit HTTP provenance limitation.",
-    "repository_git_history_audit": {
-      "repository": "lexifina/russia-tver-law",
-      "checked_on": "2026-12-21",
-      "method": "path-specific GitHub commits API and content retrieval at each reported commit",
-      "result": "one commit per amendment catalog file; each sole version is a metadata card and the commit message explicitly says facts only, no law text",
-      "files": [
-        {
-          "path": "zakony-2022/26-zo.md",
-          "commit": "f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
-          "commit_url": "https://github.com/lexifina/russia-tver-law/commit/f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
-          "observed_commit_count": 1,
-          "historical_full_text_version_found": false
-        },
-        {
-          "path": "zakony-2023/83-zo.md",
-          "commit": "c40b5de0582afe4c0291da939f339995c2c7d7e0",
-          "commit_url": "https://github.com/lexifina/russia-tver-law/commit/c40b5de0582afe4c0291da939f339995c2c7d7e0",
-          "observed_commit_count": 1,
-          "historical_full_text_version_found": false
-        }
-      ]
-    },
+    "prior_amendment_evidence_status": "legacy_user_supplied_scans retained only for traceability; new transcription must be revalidated from ConsultantPlus or GARANT",
     "prior_amendment_operations_ledger": "data/tver_referendum_pre_75_zo_amendment_operations.json",
     "prior_amendment_operation_count": 21,
     "prior_amendment_layers_identified_in_75_zo_preamble": [
@@ -440,23 +405,23 @@
       "instruction_target_phrase": "членах участковой комиссии референдума с правом совещательного голоса",
       "mhtml_contains_instruction_target": true,
       "conflict_kind": "deletion_instruction_not_reflected_in_mhtml_snapshot"
-    }
+    },
+    "source_policy_status": "legacy_repository_and_user_upload_provenance_is_not_used_for_new_normative_text"
   },
   "coverage_policy": {
     "current_stage": "locator_pending",
     "stage_change_in_this_package": false,
-    "reason": "The pre-2026 user-supplied MHTML lists amendments through Law No. 83-ZO of 25.12.2023, and both 2022/2023 amendment scans have been fully transcribed. Search on 21.12.2026 found a current GARANT amendment-history index including Law No. 75-ZO and the 10.12.2026 effective date, but the accessible parent-act body header still lists revisions only through 18.07.2017; the regional-library full-text PDF is likewise a 2017 edition. These secondary indexes and individual amendment publications do not authenticate a full consolidated parent text. Law No. 75-ZO still requires source-identity verification and provision-by-provision primary reconciliation. The historical module quotations are not automatically rewritten as current law. A page-specific review of the regional-library/ConsultantPlus copy on 22.12.2026 corroborates the Article 1 missing-dash concern and confirms the Article 40(9) instrumental form, but this 2017 secondary copy is not a current authenticated parent-law source; both 2026 operation holds remain. An additional official regional legislative-body record dated 25.11.2026 documents committee consideration of a draft to amend Law No. 26-ZO and names Federal Law No. 130-FZ among the motivating federal amendments. It is stored as data/tver_referendum_26_zo_legislative_activity_audit.json with an explicit non-normative evidence role; it does not resolve the original-law locator or authenticate a consolidated current text.",
-    "scope_change_in_this_package": false
+    "reason": "На 22.12.2026 разрешённая страница ГАРАНТ для базового закона https://base.garant.ru/16310426/ была повторно просмотрена. Она содержит тело текста с редакционным заголовком только по 18.07.2017, полную историю десяти поправок 2011–2026 годов с датами вступления в силу и библиографическую запись исходной публикации в «Тверских ведомостях» № 17 за 13–19.04.2007. Для каждой поправки выявлена отдельная карточка ГАРАНТ. Это достаточная цепочка разрешённых ссылок для восстановления текста, но не уже готовая действующая сводная редакция. Поправки ещё требуется постатейно транскрибировать и применить в хронологическом порядке; у № 40-ЗО (2015) и № 77-ЗО (2014) ГАРАНТ показывает по две строки с разными правилами вступления в силу. Поэтому coverage remains locator_pending.",
+    "scope_change_in_this_package": false,
+    "source_policy": "new normative transcription and amendment review use only pravo.gov.ru, consultant.ru or garant.ru"
   },
   "open_evidence_gaps": [
-    "Capture an authenticated official copy or another authoritative HTTPS rendition of the full consolidated Law No. 26-ZO, including all amendments effective after 25.12.2023.",
-    "Verify byte identity between the manually reviewed 14-page Law No. 75-ZO publication copy and sources/tver/2026-75-ZO.pdf; the archived file was retrieved over HTTP without TLS authentication.",
-    "Obtain or authenticate a primary full-text copy of Law No. 75-ZO and verify all 43 numbered operations against it; the current impact map remains secondary-transcription navigation evidence.",
-    "Apply 2026 amendment operations only after each operation has been verified against the authenticated primary copy and its effective-date rule.",
-    "Locate or obtain a primary source that resolves the second Article 48(5) replacement in Law No. 26-ZO item 11: «хранится не менее одного года» → «хранится не менее одного года со дня опубликования итогов голосования и результатов референдума». Neither phrase appears in the MHTML source block or structured Article 48(5); do not reconstruct it.",
-    "Resolve the Law No. 26-ZO Article 1 item 8(c) / Article 44(17) conflict: the page 4 scan says to delete «членах участковой комиссии референдума с правом совещательного голоса», while the MHTML still contains that exact deletion target and the damaged surrounding fragment «сведения о, проводивших голосование вне помещения для голосования».",
-    "Retrieve and inspect the official part of «Тверских ведомостей» № 23 (05.06.2015), containing the publication of Law No. 40-ZO. The RSL 2015 official-part range № 1/2–52 and Integrum 2004–2024 regional-press archive are candidate routes, but the exact issue copy has not been retrieved.",
-    "Obtain the original issue «Тверских ведомостей» № 17 (13–19.04.2007). The official Legislative Assembly search interface offers title/date/number fields but has not yet returned an exact document entry; the RSL catalogue confirms newspaper holdings (OG О 4-г/75), but the main 2007 issue № 17 is not separately listed in its visible composition. RSL states that the complete original can be consulted free in its reading room after reader-card registration; remote fragment orders are paid and limited to a short fragment. The exact issue has not been retrieved."
+    "Obtain or reconstruct the complete current wording of Law No. 26-ZO using the GARANT parent-act text and the individual amendment documents dated 2019, 2021, 2022, 2023 and 2026. The public parent-act body itself is marked only through 18.07.2017.",
+    "Transcribe and apply each individual amendment from its GARANT page; preserve exact wording, the target provision, and the effective-date rule.",
+    "Revalidate the legacy 2022 and 2023 application ledgers against the GARANT pages; do not rely on the uploaded scan transcriptions as the new source of legal text.",
+    "Revalidate all 43 items in the legacy Law No. 75-ZO ledger against https://base.garant.ru/415443089/ before using it as current amendment evidence.",
+    "Resolve the legacy Article 48(5) and Article 44(17) source mismatches by comparing the corresponding base text and amendment operations on ConsultantPlus or GARANT; do not reconstruct missing wording.",
+    "Do not change coverage until the complete current wording has been recovered from approved sources, saved with provider URL/date/revision/SHA-256, and checked against every amendment."
   ],
   "consolidation_search_audit": {
     "path": "data/tver_referendum_26_zo_consolidation_search_audit.json",
@@ -464,86 +429,77 @@
     "result": "parent_act_secondary_card_found_but_consolidated_current_body_not_proven",
     "stage_change": false
   },
-  "draft_vs_enacted_75_zo_audit": {
-    "path": "data/tver_referendum_75_zo_draft_vs_enacted_audit.json",
-    "checked_on": "2026-12-21",
-    "draft_item_count": 44,
-    "enacted_item_count": 43,
-    "confirmed_draft_only_article48_item": 40,
-    "confirmed_transition_reference_wording_change": true,
-    "comparison_scope": "article_target_inventory_and_two_visual_textual_differences_not_full_lexical_diff",
-    "coverage_stage_changed": false
-  },
-  "external_corroboration_audit": {
-    "path": "data/tver_referendum_26_zo_external_corroboration_audit.json",
-    "checked_on": "2026-12-22",
-    "source_id": "tverlib-consultant-2017-copy",
-    "finding_count": 2,
-    "operation_items": [
-      1,
-      32
-    ],
-    "assessment": "The 2017 secondary copy clarifies the two textual discrepancies but does not authenticate a current consolidated parent-law text; both source_mismatch holds remain.",
-    "coverage_stage_changed": false
-  },
-  "archive_access_routes": {
-    "audit_path": "data/tver_referendum_26_zo_consolidation_search_audit.json",
-    "checked_on": "2026-12-22",
-    "route_count": 2,
-    "target_documents": [
-      "Тверские ведомости, № 17, 13–19.04.2007",
-      "Тверские ведомости, официальная часть к № 23, 05.06.2015"
-    ],
-    "actual_primary_issue_documents_retrieved": false,
-    "source_mismatches_resolved": false,
-    "coverage_stage_changed": false
-  },
-  "additional_law40_zo_corroboration": {
-    "source_id": "lawmix-law-40-zo-2015-full-text",
-    "url": "https://www.lawmix.ru/zakonodatelstvo/662315",
-    "exact_inserted_phrase": "предусмотренных Федеральным законом, иными федеральными законами",
-    "citation": "Закон Тверской области от 02.06.2015 № 40-ЗО, статья 1, пункт 4",
-    "publication_metadata_source": "https://base.garant.ru/16320940/",
-    "official_internet_publication_date": "2015-06-03",
-    "newspaper_issue": "Тверские ведомости № 23",
-    "newspaper_publication_date": "2015-06-05",
-    "primary_copy_status": "not_retrieved",
-    "effect": "Adds independent secondary corroboration for the historical base phrase in Article 40(9); does not clear operation 32(г) or change coverage_stage."
-  },
-  "official_legislative_activity_audit": {
-    "path": "data/tver_referendum_26_zo_legislative_activity_audit.json",
-    "checked_on": "2026-12-22",
-    "source_id": "zsto-committee-2026-11-25",
-    "source_url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/",
-    "evidence_role": "official_legislative_activity_audit_not_normative_text",
-    "finding": "The official committee record discusses a bill sponsored by the Tver Oblast Election Commission to amend Law No. 26-ZO, identifies Federal Law No. 130-FZ among the federal changes motivating alignment, and recommends the bill for adoption in two readings.",
-    "locator_status_changed": false,
-    "coverage_stage_changed": false
-  },
   "related_amendment_audits": [
     {
       "path": "data/fz67_130fz_amendment_impact_audit.json",
       "checked_on": "2026-12-22",
-      "source_id": "gb-dnr-secondary-full-text-130fz",
-      "relation": "Federal Law No. 130-FZ is one of the federal amendments cited by the Tver Oblast Legislative Assembly committee record as prompting alignment of Law No. 26-ZO.",
-      "evidence_role": "secondary_impact_navigation_only",
+      "source_id": "consultant-130fz-full-text",
+      "relation": "Federal Law No. 130-FZ is named in the current regional-law amendment analysis; the full relevant Article 2 text is now referenced from ConsultantPlus.",
+      "evidence_role": "approved_text_reference_navigation",
       "official_binary_archived": false,
       "parent_act_26_zo_amendment_status": "not_applied",
       "coverage_stage_changed": false
     }
   ],
-  "primary_publication_retrieval_route": {
-    "checked_on": "2026-12-22",
-    "audit_path": "data/tver_referendum_26_zo_consolidation_search_audit.json",
-    "official_zsto_search_url": "https://www.zsto.ru/activity/legislation/",
-    "official_zsto_search_status": "interface_found_search_not_submitted_exact_entry_not_retrieved",
-    "rsl_catalogue_url": "https://search.rsl.ru/ru/record/01004553643",
-    "rsl_holding_code": "OG О 4-г/75",
-    "rsl_issue_target": "Тверские ведомости, № 17, 13–19.04.2007",
-    "rsl_full_original_access": "free_consultation_in_RSL_reading_room_after_reader_card_registration",
-    "rsl_remote_fragment_service": "paid_short_fragment_only",
-    "exact_primary_issue_retrieved": false,
-    "official_locator_status_changed": false,
-    "coverage_stage_changed": false
+  "prior_amendment_application_audit": {
+    "path": "data/tver_referendum_pre_75_zo_amendment_application_audit.json",
+    "source_policy_status": "legacy_derived_audit_not_current_normative_evidence",
+    "current_consolidated_edition_proven": false
+  },
+  "prior_amendment_operations_ledger": "data/tver_referendum_pre_75_zo_amendment_operations.json",
+  "prior_amendment_operation_count": 21,
+  "permitted_reference_sources": {
+    "provider": "garant.ru",
+    "parent_act_url": "https://base.garant.ru/16310426/",
+    "amendment_pages": [
+      {
+        "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+        "url": "https://base.garant.ru/415443089/"
+      },
+      {
+        "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
+        "url": "https://base.garant.ru/408284405/"
+      },
+      {
+        "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
+        "url": "https://base.garant.ru/404989323/"
+      },
+      {
+        "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
+        "url": "https://base.garant.ru/401399641/"
+      },
+      {
+        "citation": "Закон Тверской области от 06.11.2019 № 65-ЗО",
+        "url": "https://base.garant.ru/72973404/"
+      },
+      {
+        "citation": "Закон Тверской области от 18.07.2017 № 43-ЗО",
+        "url": "https://base.garant.ru/47461756/"
+      },
+      {
+        "citation": "Закон Тверской области от 02.06.2015 № 40-ЗО",
+        "url": "https://base.garant.ru/16320940/"
+      },
+      {
+        "citation": "Закон Тверской области от 07.11.2014 № 77-ЗО",
+        "url": "https://base.garant.ru/16320777/"
+      },
+      {
+        "citation": "Закон Тверской области от 10.06.2013 № 34-ЗО",
+        "url": "https://base.garant.ru/16320534/"
+      },
+      {
+        "citation": "Закон Тверской области от 06.10.2011 № 59-ЗО",
+        "url": "https://base.garant.ru/16327869/"
+      }
+    ],
+    "parent_body_revision_as_of": "2017-07-18",
+    "amendment_register_as_of": "2026-12-10",
+    "status": "all_ten_amendment_history_entries_identified_on_garant_not_yet_reconciled",
+    "parent_publication_metadata": {
+      "issue": "Тверские ведомости № 17",
+      "publication_period": "13–19.04.2007",
+      "confirmation_url": "https://base.garant.ru/16310426/"
+    }
   }
 }

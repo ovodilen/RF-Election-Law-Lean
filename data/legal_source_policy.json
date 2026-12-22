@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-22",
+  "approved_providers": [
+    {
+      "provider": "pravo.gov.ru",
+      "hosts": [
+        "pravo.gov.ru",
+        "publication.pravo.gov.ru"
+      ],
+      "role": "official_publication",
+      "use_for": [
+        "official_publication_locator",
+        "publication_number",
+        "official_publication_copy",
+        "official_binary_archive"
+      ],
+      "priority": 1,
+      "status": "primary"
+    },
+    {
+      "provider": "consultant.ru",
+      "hosts": [
+        "consultant.ru",
+        "www.consultant.ru",
+        "storage.consultant.ru"
+      ],
+      "role": "permitted_legal_text_reference",
+      "use_for": [
+        "full_text_transcription",
+        "article_text",
+        "amendment_operation_text",
+        "revision_history",
+        "transition_provisions"
+      ],
+      "priority": 2,
+      "status": "approved_reference"
+    },
+    {
+      "provider": "garant.ru",
+      "hosts": [
+        "base.garant.ru",
+        "www.garant.ru"
+      ],
+      "role": "permitted_legal_text_reference",
+      "use_for": [
+        "full_text_transcription",
+        "article_text",
+        "amendment_operation_text",
+        "revision_history",
+        "transition_provisions",
+        "bibliographic_metadata"
+      ],
+      "priority": 2,
+      "status": "approved_reference"
+    }
+  ],
+  "rules": [
+    "Нормативные тексты, редакции, тексты поправок и сведения об их опубликовании для дальнейшей работы берутся только с pravo.gov.ru, consultant.ru или garant.ru.",
+    "pravo.gov.ru является источником официальной публикации. Если доступна официальная публикация, сохраняются её точный URL, номер публикации, дата и исходные байты.",
+    "consultant.ru и garant.ru разрешены как источники полного текста, статей, текста операций поправок, редакционных заголовков и истории изменений.",
+    "Копия с consultant.ru или garant.ru должна быть обозначена как текст из соответствующей правовой системы, а не как байты официального опубликования. Сохраняются URL, дата получения, заявленная редакция и SHA-256 локального файла.",
+    "Если заголовок текста указывает редакцию раньше, чем последняя поправка в истории документа, такой текст нельзя называть действующей сводной редакцией. Последующие поправки требуется отдельно открыть на разрешённом источнике и сверить постатейно.",
+    "Номер и URL официальной публикации, если они приведены в ConsultantPlus или ГАРАНТ, можно записать как библиографические сведения; для архивирования официального файла предпочтителен pravo.gov.ru.",
+    "Источники на других доменах не используются для получения или подтверждения нормативного текста, поправок, редакций или переходных положений."
+  ],
+  "legacy_policy": {
+    "action": "exclude_from_normative_evidence",
+    "explanation": "Ранее созданные audit-файлы, пользовательские загрузки и производные модули могут содержать сведения, полученные до введения этого правила, либо ссылки на сторонние домены. Они сохраняются только для истории и анализа происхождения прежних изменений; до повторной сверки по pravo.gov.ru, consultant.ru или garant.ru на них нельзя ссылаться при транскрибировании, проверке поправок, подтверждении текущей редакции, архивировании или повышении coverage. The complete list also includes the old Lexifina text imports and catalogue records described in data/upstream-source-manifest.json; those stored bytes are archival only and their official_source_url fields are bibliographic locators, not proof of retrieval from pravo.gov.ru.",
+    "affected_paths": [
+      "data/tver_referendum_26_zo_legislative_activity_audit.json",
+      "data/tver_referendum_26_zo_external_corroboration_audit.json",
+      "data/tver_referendum_26_zo_source_chain.json (legacy upload and HTTP provenance sections only)",
+      "data/tver_referendum_75_zo_amendment_operations.json",
+      "data/tver_referendum_75_zo_draft_vs_enacted_audit.json",
+      "RFElectionLaw/TverReferendum/Amendment75ZO.lean",
+      "data/tver_referendum_pre_75_zo_amendment_sources.json",
+      "data/tver_referendum_pre_75_zo_amendment_operations.json",
+      "data/tver_referendum_pre_75_zo_amendment_application_audit.json",
+      "data/tver_referendum_75_zo_amendment_impact.json",
+      "data/tver_referendum_75_zo_effective_date_audit.json",
+      "RFElectionLaw/TverReferendum/Amendment75ZOArticles1_10.lean",
+      "RFElectionLaw/TverReferendum/Amendment75ZOArticles11_20.lean",
+      "RFElectionLaw/TverReferendum/Amendment75ZOArticles21_30.lean",
+      "RFElectionLaw/TverReferendum/Amendment75ZOArticles31_40.lean",
+      "RFElectionLaw/TverReferendum/Amendment75ZOArticles41_50.lean",
+      "RFElectionLaw/TverReferendum/Amendment75ZOArticles51_55_Appendices1_2.lean",
+      "RFElectionLaw/TverReferendum/Amendment75ZOApplicationAudit.lean",
+      "RFElectionLaw/TverReferendum/Amendment75ZOMasterApplicationRegister.lean",
+      "RFElectionLaw/TverReferendum/PriorAmendmentOperations.lean",
+      "RFElectionLaw/TverReferendum/PriorAmendmentApplicationAudit.lean",
+      "data/upstream-source-manifest.json",
+      "docs/UPSTREAM_SOURCE_ARCHIVE.md",
+      "sources/federal/2014-20-FZ/text.md",
+      "sources/federal/2001-95-FZ/text.md",
+      "sources/federal/2021-414-FZ/article-22.md",
+      "sources/federal/2021-414-FZ/article-23.md",
+      "sources/federal/2025-33-FZ/article-44.md",
+      "sources/federal/2025-33-FZ/current-2026-12-11/article-91.md",
+      "sources/federal/2025-33-FZ/current-2026-12-11/article-94.md",
+      "sources/federal/2025-33-FZ/future-2028-01-01/article-91.md",
+      "sources/federal/2025-33-FZ/future-2028-01-01/article-94.md",
+      "sources/tver-catalogue/2018-70-ZO.md",
+      "sources/tver-catalogue/2018-19-ZO-amendment.md"
+    ]
+  },
+  "source_classification": {
+    "official_publication": "Точный опубликованный документ, размещённый на pravo.gov.ru.",
+    "permitted_reference_text": "Текст или история редакций, опубликованные в ConsultantPlus либо ГАРАНТ; не тождественен официальному бинарному файлу.",
+    "unverified_or_stale": "Текстовая копия, для которой редакционный заголовок, история изменений или исходные байты не подтверждают нужную редакцию."
+  }
+}

@@ -556,5 +556,7 @@
     "The final Article 2(2) wording was visually reviewed in the 14-page publication copy hosted by Infocodex; that copy has not been proven byte-identical to the archived PDF in Git.",
     "The audit aligns the numbered article-target sequence and records two exact textual differences; it does not claim that every remaining phrase in all 43 operations is textually identical between draft and enacted version.",
     "The draft PDF binary is not archived in the repository; the official URL and reviewed page references are recorded."
-  ]
+  ],
+  "source_policy_status": "legacy_excluded_from_current_normative_evidence",
+  "source_policy_note": "Эта запись была подготовлена до ограничения источников и использует материал, не входящий в разрешённый список. Она сохранена только как история прежней обработки и не подтверждает текст Закона № 75-ЗО, его поправки или действие во времени. Перед новым использованием всё содержание требуется повторно получить и сверить только по pravo.gov.ru, consultant.ru или garant.ru."
 }

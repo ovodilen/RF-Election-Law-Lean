@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from legal_sources import is_permitted_legal_source_url, legal_source_provider
 from validate_inventory import valid_portal_url, validate
 INVENTORY = ROOT / "data" / "inventory.json"
 VALIDATOR = ROOT / "tools" / "validate_inventory.py"
@@ -166,11 +167,42 @@ class CurrentLawInventoryTests(unittest.TestCase):
         ]
         self.assertEqual(set(pending), {"tver-referendum-law-26-zo-2007"})
 
-    def test_tver_2018_local_referendum_locator_comes_from_lexifina_metadata(self):
+    def test_tver_2018_local_referendum_locator_matches_official_publication(self):
         locator = self.acts["tver-local-referendum-law-70-zo-2018"]["official_portal_locator"]
         self.assertEqual(locator["status"], "direct_locator")
         self.assertEqual(locator["publication_number"], "6900201812110004")
         self.assertEqual(locator["url"], "https://publication.pravo.gov.ru/Document/View/6900201812110004")
+
+    def test_permitted_reference_sources_are_limited_to_three_providers(self):
+        for url in (
+            "https://publication.pravo.gov.ru/document/0001202605020015",
+            "https://www.consultant.ru/document/cons_doc_LAW_533418/",
+            "https://storage.consultant.ru/site20/202605/02/130-fz.pdf",
+            "https://base.garant.ru/16310426/",
+            "https://www.garant.ru/",
+        ):
+            self.assertTrue(is_permitted_legal_source_url(url), url)
+        for url in (
+            "https://www.gb-dnr.ru/normative-base/detail/2763",
+            "https://www.zsto.ru/activity/legislation/",
+            "https://projects.tverlib.ru/vibory/zakonodatelnaya_sistema/1/04_1.pdf",
+            "https://www.lawmix.ru/zakonodatelstvo/662315",
+            "https://search.rsl.ru/ru/record/01004553643",
+        ):
+            self.assertFalse(is_permitted_legal_source_url(url), url)
+
+    def test_tver_26zo_reference_locator_is_garant_not_official_publication(self):
+        act = self.acts["tver-referendum-law-26-zo-2007"]
+        reference = act["permitted_reference_locator"]
+        self.assertEqual(reference["provider"], "garant.ru")
+        self.assertEqual(reference["url"], "https://base.garant.ru/16310426/")
+        self.assertEqual(legal_source_provider(reference["url"]), "garant.ru")
+        self.assertEqual(reference["status"], "reference_found_current_body_not_consolidated")
+        self.assertEqual(reference["body_revision_as_of"], "2017-07-18")
+        self.assertEqual(
+            act["official_portal_locator"]["status"],
+            "exact_document_locator_pending",
+        )
 
     def test_inventory_snapshot_is_refreshed(self):
         self.assertEqual(self.data["inventory_as_of"], "2026-12-22")
@@ -194,40 +226,97 @@ class CurrentLawInventoryTests(unittest.TestCase):
         )
         self.assertEqual(record["text_status"], "not_archived")
 
-    def test_tver_58zo_is_catalogue_metadata_not_archived_text(self):
+    def test_tver_code_58zo_text_is_available_from_garant_but_not_archived(self):
         record = next(
             item for item in self.data["revision_publications"]
             if item["id"] == "tver-code-amendment-58-zo-2026"
         )
         self.assertEqual(record["publication_number"], "6900202611100014")
-        self.assertEqual(record["text_status"], "metadata_only_in_lexifina_tver_catalogue")
+        self.assertEqual(record["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/415251283/")
+        self.assertEqual(record["text_status"], "permitted_reference_text_available_not_archived")
         coverage = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))
         code = next(item for item in coverage["acts"] if item["act_id"] == "tver-code-20-zo-2003")
         self.assertEqual(code["stage"], "locator_recorded")
 
-    def test_tver_26zo_committee_record_is_not_treated_as_normative_text(self):
+    def test_tver_75zo_garant_reference_is_separate_from_legacy_http_archive(self):
+        parent = self.acts["tver-referendum-law-26-zo-2007"]
+        latest = parent["latest_known_official_amendment"]
+        self.assertEqual(latest["text_status"], "permitted_reference_locator_found_not_archived")
+        self.assertEqual(latest["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(latest["permitted_reference_url"], "https://base.garant.ru/415443089/")
+        self.assertEqual(
+            latest["legacy_archive"]["source_policy_status"],
+            "legacy_http_copy_excluded_from_current_normative_evidence",
+        )
+        self.assertFalse(latest["legacy_archive"]["tls_authenticated"])
+
+        revision = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "tver-referendum-amendment-75-zo-2026"
+        )
+        self.assertEqual(revision["text_status"], "permitted_reference_locator_found_not_archived")
+        self.assertEqual(revision["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(revision["permitted_reference_url"], "https://base.garant.ru/415443089/")
+        self.assertFalse(revision["legacy_archive"]["tls_authenticated"])
+
+    def test_tver_code_19zo_text_is_available_from_garant(self):
+        record = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "tver-code-amendment-19-zo-2018"
+        )
+        self.assertEqual(record["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/47471288/")
+
+    def test_legacy_committee_audit_is_quarantined_from_current_evidence(self):
         audit = json.loads(
             (ROOT / "data" / "tver_referendum_26_zo_legislative_activity_audit.json")
             .read_text(encoding="utf-8")
         )
-        self.assertEqual(audit["act_id"], "tver-referendum-law-26-zo-2007")
-        self.assertEqual(audit["sources"][0]["source_id"], "zsto-committee-2026-11-25")
         self.assertEqual(
-            audit["sources"][0]["evidence_role"],
-            "legislative_activity_not_normative_act",
+            audit["source_policy_status"],
+            "legacy_excluded_from_new_normative_evidence",
         )
-        self.assertIn("not the promulgated law text", audit["sources"][0]["legal_status_limit"])
         regional = self.acts["tver-referendum-law-26-zo-2007"]
         self.assertEqual(
             regional["official_portal_locator"]["status"],
             "exact_document_locator_pending",
         )
 
-    def test_tver_2018_electoral_code_amendment_metadata_is_linked(self):
-        record = next(item for item in self.data["revision_publications"] if item["id"] == "tver-code-amendment-19-zo-2018")
+    def test_tver_2018_electoral_code_amendment_has_garant_reference(self):
+        record = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "tver-code-amendment-19-zo-2018"
+        )
         self.assertEqual(record["parent_act_id"], "tver-code-20-zo-2003")
         self.assertEqual(record["publication_number"], "6900201805110003")
-        self.assertEqual(record["text_status"], "metadata_only_in_lexifina_tver_catalogue")
+        self.assertEqual(record["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/47471288/")
+        self.assertEqual(record["text_status"], "permitted_reference_text_available_not_archived")
+
+    def test_tver_electoral_code_garant_parent_and_58zo_text_are_recorded(self):
+        act = self.acts["tver-code-20-zo-2003"]
+        self.assertEqual(act["permitted_reference_locator"]["provider"], "garant.ru")
+        self.assertEqual(act["permitted_reference_locator"]["url"], "https://base.garant.ru/16303420/")
+        self.assertEqual(act["permitted_reference_locator"]["body_revision_as_of"], "2017-05-26")
+        self.assertEqual(act["permitted_reference_locator"]["amendment_history_as_of"], "2026-06-16")
+        self.assertEqual(
+            act["permitted_reference_locator"]["status"],
+            "reference_found_current_body_not_consolidated",
+        )
+        audit = json.loads(
+            (ROOT / "data" / "tver_electoral_code_20_zo_source_audit.json")
+            .read_text(encoding="utf-8")
+        )
+        self.assertEqual(audit["conclusion"]["later_amendment_58zo_text_found"], True)
+        self.assertEqual(audit["conclusion"]["later_amendment_58zo_targets"], [32, 34])
+        self.assertEqual(audit["sources"][0]["observations"]["body_change_list_includes_through"], "2017-05-26")
+        latest = next(item for item in audit["sources"] if item["source_id"] == "garant-electoral-code-amendment-58zo-2026")
+        self.assertEqual(latest["article_1_url"], "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/")
+        self.assertEqual(latest["target_articles"], [32, 34])
+        self.assertEqual(latest["operation_count"] if "operation_count" in latest else len(latest["operations"]), 2)
+        self.assertEqual(audit["conclusion"]["current_consolidated_code_proven"], False)
+        self.assertEqual(audit["conclusion"]["coverage_stage"], "locator_recorded")
 
     def test_inventory_validator_passes(self):
         result = subprocess.run(

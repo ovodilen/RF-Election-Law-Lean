@@ -511,7 +511,7 @@ PROOFS = {
     "def article53PrintAreaPaymentDeadlineDaysBeforePublication : Nat := 2",
     "def article53RepeatVotePrintAreaPaymentDeadlineDaysBeforePublication : Nat := 1",
     "def article53BankTransferMaximumWorkingDays : Nat := 3",
-    "theorem article53_numeric_constants : (article53NationalStatePrintMediaMinimumWeeklyAreaPercent, article53CandidatePrintAreaShareNumerator, article53CandidatePrintAreaShareDenominator, article53PartyPrintAreaShareNumerator, article53PartyPrintAreaShareDenominator, article53PrintLotteryDeadlineDaysBeforeVote, article53PrintAreaWithdrawalNoticeDeadlineDaysBeforePublication, article53PrintAreaPaymentDeadlineDaysBeforePublication, article53RepeatVotePrintAreaPaymentDeadlineDaysBeforePublication, article53BankTransferMaximumWorkingDays) = (5, 1, 2, 1, 2, 30, 5, 2, 1, 3) := by decide"
+    "theorem article53_numeric_constants : (article53NationalStatePrintMediaMinimumWeeklyAreaPercent, article53CandidatePrintAreaShareNumerator, article53CandidatePrintAreaShareDenominator, article53PartyPrintAreaShareNumerator, article53PartyPrintAreaShareDenominator, article53PrintLotteryDeadlineDaysBeforeVote, article53PrintAreaWithdrawalNoticeDeadlineDaysBeforePublication, article53PrintAreaPaymentDeadlineDaysBeforePublication, article53RepeatVotePrintAreaPaymentDeadlineDaysBeforePublication, article53BankTransferMaximumWorkingDays) = (5, 1, 2, 1, 2, 30, 5, 2, 1, 3) := by rfl"
   ],
   "54": [
     "def article54PremisesNoticePublicationDeadlineDays : Nat := 2",

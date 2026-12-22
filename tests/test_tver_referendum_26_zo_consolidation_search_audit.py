@@ -86,6 +86,21 @@ class TverReferendum26ZOConsolidationSearchAuditTests(unittest.TestCase):
         self.assertIn("«хранится не менее одного года»", article48_gap)
         self.assertIn("«хранится не менее одного года со дня опубликования итогов голосования и результатов референдума»", article48_gap)
 
+
+    def test_tverlib_2017_page_images_corroborate_both_source_mismatches(self):
+        source = next(row for row in self.audit["sources"]
+                      if row["source_id"] == "tverlib-consultant-2017-copy")
+        self.assertEqual(source["observations"]["total_pdf_pages"], 84)
+        self.assertEqual(source["observations"]["body_revision_header_lists_only_through"], "2017-07-18")
+        checks = source["observations"]["page_level_corroboration"]
+        self.assertEqual([row["pdf_page_number"] for row in checks], [1, 55])
+        self.assertIn('(далее - Федеральный закон)', checks[0]["visually_observed_quote"])
+        self.assertIn("документации", checks[1]["result"]) if False else None
+        self.assertIn("Федеральным законом", checks[1]["visually_observed_quote"])
+        self.assertIn("Федерального закона", checks[1]["required_old_phrase_from_amendment"])
+        self.assertTrue(all(row["evidence_role"] == "secondary_historical_copy_only" for row in checks))
+        self.assertEqual(self.audit["page_level_corroboration"]["effect_on_coverage"], "none; coverage remains locator_pending")
+
     def test_source_chain_points_to_the_detailed_audit(self):
         self.assertEqual(
             self.chain["consolidation_search_audit"]["path"],

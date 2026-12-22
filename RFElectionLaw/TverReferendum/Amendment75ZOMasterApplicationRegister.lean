@@ -116,7 +116,7 @@ theorem tverReferendum75ZOMaster_operation_count :
     tverReferendum75ZOMasterOperationCount = 43 := by decide
 
 theorem tverReferendum75ZOMaster_operation_items :
-    tverReferendum75ZOMasterOperationItems = List.range 43 |>.map (· + 1) := by decide
+    tverReferendum75ZOMasterOperationItems = (List.range 43).map (· + 1) := by rfl
 
 theorem tverReferendum75ZOMaster_fully_applied_count :
     tverReferendum75ZOMasterFullyAppliedCount = 41 := by decide

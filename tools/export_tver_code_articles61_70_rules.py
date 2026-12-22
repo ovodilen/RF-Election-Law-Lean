@@ -433,8 +433,8 @@ def render_lean(data: dict) -> str:
         comma = "," if i + 1 < len(refs) else ""
         lines.append(f"    {{ targetId := {jstr(r['target_id'])}, status := .{r['status']}, quote := {jstr(r['quote'])} }}{comma}")
     lines += ["  ]", "", f"theorem tverCodeArticles61_70StatusReferenceCount : tverCodeArticles61_70StatusReferences.length = {counts['status_reference_count']} := by decide", "",
-              "structure TverStructuralHeading where", "  articleLabel : String", "  sourceBlock : Nat", "  text : String",
-              "  deriving Repr", "", "def tverCodeArticles61_70StructuralHeadings : List TverStructuralHeading :=", "  ["]
+              "structure TverCodeArticles61_70StructuralHeading where", "  articleLabel : String", "  sourceBlock : Nat", "  text : String",
+              "  deriving Repr", "", "def tverCodeArticles61_70StructuralHeadings : List TverCodeArticles61_70StructuralHeading :=", "  ["]
     for i, h in enumerate(heads):
         comma = "," if i + 1 < len(heads) else ""
         lines.append(f"    {{ articleLabel := {jstr(h['article_label'])}, sourceBlock := {h['source_block']}, text := {jstr(h['text'])} }}{comma}")

@@ -413,13 +413,13 @@ def tverCodeArticles81_90StatusReferences : List Articles81_90HistoricalStatusRe
 
 theorem tverCodeArticles81_90StatusReferenceCount : tverCodeArticles81_90StatusReferences.length = 1 := by decide
 
-structure TverStructuralHeading where
+structure TverCodeArticles81_90StructuralHeading where
   articleLabel : String
   sourceBlock : Nat
   text : String
   deriving Repr
 
-def tverCodeArticles81_90StructuralHeadings : List TverStructuralHeading :=
+def tverCodeArticles81_90StructuralHeadings : List TverCodeArticles81_90StructuralHeading :=
   [
   ]
 

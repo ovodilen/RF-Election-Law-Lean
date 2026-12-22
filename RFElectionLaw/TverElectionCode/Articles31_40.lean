@@ -2589,13 +2589,13 @@ def tverCodeArticles31_40StatusReferences : List Articles31_40HistoricalStatusRe
 
 theorem tverCodeArticles31_40StatusReferenceCount : tverCodeArticles31_40StatusReferences.length = 4 := by decide
 
-structure TverStructuralHeading where
+structure TverCodeArticles31_40StructuralHeading where
   articleLabel : String
   sourceBlock : Nat
   text : String
   deriving Repr
 
-def tverCodeArticles31_40StructuralHeadings : List TverStructuralHeading :=
+def tverCodeArticles31_40StructuralHeadings : List TverCodeArticles31_40StructuralHeading :=
   [
     { articleLabel := "36", sourceBlock := 78, text := "ГЛАВА IV. СТАТУС КАНДИДАТОВ" },
     { articleLabel := "40", sourceBlock := 10, text := "ГЛАВА V. ИНФОРМАЦИОННОЕ ОБЕСПЕЧЕНИЕ ВЫБОРОВ" }

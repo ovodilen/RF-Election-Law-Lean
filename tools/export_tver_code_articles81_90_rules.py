@@ -220,7 +220,7 @@ def render_lean(d):
         lines.append(f"    {{ targetId := {lean_string(r['target_id'])}, status := .{r['status']}, quote := {lean_string(r['quote'])} }}{comma}")
     lines += ['  ]','',f"theorem tverCodeArticles81_90StatusReferenceCount : tverCodeArticles81_90StatusReferences.length = {len(refs)} := by decide",'']
     heads=[{'article_label':a['article_label'],**h} for a in d['articles'] for h in a['structural_headings']]
-    lines += ['structure TverStructuralHeading where','  articleLabel : String','  sourceBlock : Nat','  text : String','  deriving Repr','','def tverCodeArticles81_90StructuralHeadings : List TverStructuralHeading :=','  [']
+    lines += ['structure TverCodeArticles81_90StructuralHeading where','  articleLabel : String','  sourceBlock : Nat','  text : String','  deriving Repr','','def tverCodeArticles81_90StructuralHeadings : List TverCodeArticles81_90StructuralHeading :=','  [']
     for i,h in enumerate(heads):
         comma=',' if i+1<len(heads) else ''
         lines.append(f"    {{ articleLabel := {lean_string(h['article_label'])}, sourceBlock := {h['source_block']}, text := {lean_string(h['text'])} }}{comma}")

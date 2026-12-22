@@ -1863,13 +1863,13 @@ def tverCodeArticles51_60StatusReferences : List Articles51_60HistoricalStatusRe
 
 theorem tverCodeArticles51_60StatusReferenceCount : tverCodeArticles51_60StatusReferences.length = 5 := by decide
 
-structure TverStructuralHeading where
+structure TverCodeArticles51_60StructuralHeading where
   articleLabel : String
   sourceBlock : Nat
   text : String
   deriving Repr
 
-def tverCodeArticles51_60StructuralHeadings : List TverStructuralHeading :=
+def tverCodeArticles51_60StructuralHeadings : List TverCodeArticles51_60StructuralHeading :=
   [
     { articleLabel := "52", sourceBlock := 20, text := "ГЛАВА VI. ФИНАНСИРОВАНИЕ ВЫБОРОВ" },
     { articleLabel := "57", sourceBlock := 16, text := "Глава VII. ПОРЯДОК ОРГАНИЗАЦИИ И ОСУЩЕСТВЛЕНИЯ ГОЛОСОВАНИЯ, УСТАНОВЛЕНИЯ ИТОГОВ ГОЛОСОВАНИЯ, ОПРЕДЕЛЕНИЯ РЕЗУЛЬТАТОВ ВЫБОРОВ И ИХ ОПУБЛИКОВАНИЕ" }

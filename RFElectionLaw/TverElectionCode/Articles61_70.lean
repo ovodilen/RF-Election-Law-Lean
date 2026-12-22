@@ -2206,13 +2206,13 @@ def tverCodeArticles61_70StatusReferences : List Articles61_70HistoricalStatusRe
 
 theorem tverCodeArticles61_70StatusReferenceCount : tverCodeArticles61_70StatusReferences.length = 17 := by decide
 
-structure TverStructuralHeading where
+structure TverCodeArticles61_70StructuralHeading where
   articleLabel : String
   sourceBlock : Nat
   text : String
   deriving Repr
 
-def tverCodeArticles61_70StructuralHeadings : List TverStructuralHeading :=
+def tverCodeArticles61_70StructuralHeadings : List TverCodeArticles61_70StructuralHeading :=
   [
     { articleLabel := "70", sourceBlock := 8, text := "ГЛАВА VIII. ОБЖАЛОВАНИЕ НАРУШЕНИЙ ИЗБИРАТЕЛЬНЫХ ПРАВ ГРАЖДАН РОССИЙСКОЙ ФЕДЕРАЦИИ" }
   ]

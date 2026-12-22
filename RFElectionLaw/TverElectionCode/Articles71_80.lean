@@ -1306,13 +1306,13 @@ def tverCodeArticles71_80SectionStatuses : List TverSectionStatus :=
 
 theorem tverCodeArticles71_80SectionStatusCount : tverCodeArticles71_80SectionStatuses.length = 1 := by decide
 
-structure TverStructuralHeading where
+structure TverCodeArticles71_80StructuralHeading where
   articleLabel : String
   sourceBlock : Nat
   text : String
   deriving Repr
 
-def tverCodeArticles71_80StructuralHeadings : List TverStructuralHeading :=
+def tverCodeArticles71_80StructuralHeadings : List TverCodeArticles71_80StructuralHeading :=
   [
   ]
 

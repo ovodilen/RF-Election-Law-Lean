@@ -1307,13 +1307,13 @@ def tverCodeArticles41_50StatusReferences : List Articles41_50HistoricalStatusRe
 
 theorem tverCodeArticles41_50StatusReferenceCount : tverCodeArticles41_50StatusReferences.length = 0 := by decide
 
-structure TverStructuralHeading where
+structure TverCodeArticles41_50StructuralHeading where
   articleLabel : String
   sourceBlock : Nat
   text : String
   deriving Repr
 
-def tverCodeArticles41_50StructuralHeadings : List TverStructuralHeading :=
+def tverCodeArticles41_50StructuralHeadings : List TverCodeArticles41_50StructuralHeading :=
   [
   ]
 

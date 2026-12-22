@@ -494,8 +494,8 @@ def render_lean(data: dict) -> str:
         comma = "," if i + 1 < len(data["repealed_sections"]) else ""
         lines.append(f"    {{ sectionLabel := {jstr(section['section_label'])}, title := {jstr(section['section_title'])}, status := .{section['status']}, sourceBlock := {section['source_block_index']}, quote := {jstr(section['quote'])} }}{comma}")
     lines += ["  ]", "", f"theorem tverCodeArticles71_80SectionStatusCount : tverCodeArticles71_80SectionStatuses.length = {counts['repealed_section_count']} := by decide", "",
-              "structure TverStructuralHeading where", "  articleLabel : String", "  sourceBlock : Nat", "  text : String",
-              "  deriving Repr", "", "def tverCodeArticles71_80StructuralHeadings : List TverStructuralHeading :=", "  ["]
+              "structure TverCodeArticles71_80StructuralHeading where", "  articleLabel : String", "  sourceBlock : Nat", "  text : String",
+              "  deriving Repr", "", "def tverCodeArticles71_80StructuralHeadings : List TverCodeArticles71_80StructuralHeading :=", "  ["]
     for i, h in enumerate(heads):
         comma = "," if i + 1 < len(heads) else ""
         lines.append(f"    {{ articleLabel := {jstr(h['article_label'])}, sourceBlock := {h['source_block']}, text := {jstr(h['text'])} }}{comma}")

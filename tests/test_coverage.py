@@ -26,8 +26,8 @@ class CoverageTests(unittest.TestCase):
         (root / "parsed").mkdir()
         (root / "RFElectionLaw").mkdir()
         source = b"official source bytes for proof evidence test"
-        structure = b'{"article": 1}\\n'
-        module = "import RFElectionLaw.LegalNorm\\n\\ntheorem example_proof : True := by trivial\\n"
+        structure = b'{"article": 1}\n'
+        module = "import RFElectionLaw.LegalNorm\n\ntheorem example_proof : True := by trivial\n"
         (root / "sources" / "law.mht").write_bytes(source)
         (root / "parsed" / "law.json").write_bytes(structure)
         (root / "RFElectionLaw" / "Example.lean").write_text(module, encoding="utf-8")

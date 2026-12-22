@@ -29,7 +29,7 @@ class TverReferendumPermittedSourceTests(unittest.TestCase):
         )
         self.assertTrue(source["observations"]["body_revision_header_and_amendment_history_disagree"])
         self.assertEqual(
-            source["observations"]["amendment_history_includes"][-1]["citation"],
+            source["observations"]["amendment_history_includes"][0]["citation"],
             "Закон Тверской области от 07.12.2026 № 75-ЗО",
         )
 

@@ -54,12 +54,12 @@ theorem coverageCount_locatorPending_is_1 :
     coverageCount .locatorPending = 1 := by
   decide
 
-theorem coverageCount_locatorRecorded_is_6 :
-    coverageCount .locatorRecorded = 6 := by
+theorem coverageCount_locatorRecorded_is_9 :
+    coverageCount .locatorRecorded = 9 := by
   decide
 
-theorem coverageCount_textArchived_is_3 :
-    coverageCount .textArchived = 3 := by
+theorem coverageCount_textArchived_is_0 :
+    coverageCount .textArchived = 0 := by
   decide
 
 theorem coverageCount_structureParsed_is_0 :

@@ -188,7 +188,7 @@
         "status": "reference_found_current_body_not_consolidated",
         "body_revision_as_of": "2017-05-26",
         "amendment_history_as_of": "2026-06-16",
-        "note": "Публичное тело текста на ГАРАНТ имеет заголовок редакции по 26.05.2017; список поправок на этой странице доходит до Закона № 34-ЗО от 16.06.2026. Более поздний Закон № 58-ЗО от 09.11.2026 отдельно размещён на ГАРАНТ и вносит изменения в статьи 32 и 34; он ещё не применён к тексту кодекса в проекте."
+        "note": "Публичное тело текста на ГАРАНТ имеет заголовок редакции по 26.05.2017; список поправок на этой странице доходит до Закона № 34-ЗО от 16.06.2026. Ссылки на последующие поправки, включая № 58-ЗО от 09.11.2026, записаны как разрешённые локаторы; полные тексты отдельных поправок не получены в этой проверке, кроме отдельного поискового фрагмента по двум пунктам статьи 1 № 58-ЗО. Поправки ещё не применены к тексту кодекса."
       }
     },
     {
@@ -267,7 +267,7 @@
       "publication_date": "2026-11-10",
       "url": "https://publication.pravo.gov.ru/document/6900202611100014",
       "role": "latest_known_amendment",
-      "text_status": "permitted_reference_text_available_not_archived",
+      "text_status": "permitted_reference_excerpt_retrieved_not_archived",
       "permitted_reference_url": "https://base.garant.ru/415251283/",
       "permitted_reference_provider": "garant.ru",
       "discovery_note": "Full individual amendment text is available on GARANT. The official publication remains publication number 6900202611100014 at pravo.gov.ru. This GARANT text has not yet been archived or applied to the project's Electoral Code article modules.",
@@ -277,7 +277,9 @@
         34
       ],
       "operation_count": 2,
-      "observed_effective_on": "2026-11-10"
+      "observed_effective_on": "2026-11-10",
+      "permitted_reference_retrieval_status": "GARANT article 1 search excerpt retrieved; full article page not retrieved",
+      "text_note": "The two affected article targets are described from a GARANT article-page excerpt only. Do not treat the summaries as verbatim full text or apply them to the Lean modules until the full Article 1 page is retrieved and compared."
     },
     {
       "id": "tver-code-amendment-34-zo-2026",
@@ -286,7 +288,9 @@
       "publication_number": "6900202606160002",
       "publication_date": "2026-06-16",
       "url": "https://publication.pravo.gov.ru/document/6900202606160002",
-      "role": "amendment_source"
+      "role": "amendment_source",
+      "text_status": "permitted_reference_locator_found_text_not_retrieved",
+      "permitted_reference_retrieval_status": "not_retrieved_by_web_or_fetch_tool"
     },
     {
       "id": "tver-code-amendment-54-zo-2024",
@@ -295,7 +299,9 @@
       "publication_number": "6900202412210005",
       "publication_date": "2024-12-21",
       "url": "https://publication.pravo.gov.ru/document/6900202412210005",
-      "role": "amendment_source"
+      "role": "amendment_source",
+      "text_status": "permitted_reference_locator_found_text_not_retrieved",
+      "permitted_reference_retrieval_status": "not_retrieved_by_web_or_fetch_tool"
     },
     {
       "id": "tver-referendum-amendment-26-zo-2022",
@@ -353,9 +359,10 @@
       "publication_date": "2018-05-11",
       "url": "https://publication.pravo.gov.ru/Document/View/6900201805110003",
       "role": "amendment_source",
-      "text_status": "permitted_reference_text_available_not_archived",
+      "text_status": "permitted_reference_locator_found_text_not_retrieved",
       "permitted_reference_url": "https://base.garant.ru/47471288/",
-      "permitted_reference_provider": "garant.ru"
+      "permitted_reference_provider": "garant.ru",
+      "permitted_reference_retrieval_status": "not_retrieved_by_web_or_fetch_tool"
     },
     {
       "id": "tver-referendum-amendment-75-zo-2026",

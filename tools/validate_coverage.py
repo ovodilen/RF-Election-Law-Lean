@@ -11,6 +11,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+from legal_sources import is_permitted_legal_source_url
+
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY_PATH = ROOT / "data" / "inventory.json"
 COVERAGE_PATH = ROOT / "data" / "coverage.json"
@@ -254,8 +256,8 @@ def validate(
                 for field in ("source_url", "captured_on", "edition_as_of"):
                     if not official_text.get(field):
                         errors.append(f"{prefix}.official_text_artifact missing {field}")
-                if not is_official_portal_url(official_text.get("source_url", "")):
-                    errors.append(f"{prefix}.official_text_artifact source_url must use an official portal")
+                if not is_permitted_legal_source_url(official_text.get("source_url", "")):
+                    errors.append(f"{prefix}.official_text_artifact source_url must use pravo.gov.ru, consultant.ru or garant.ru")
                 paths = [entry.get("path", "") for entry in official_text.get("files", [])]
                 if not paths:
                     paths = [official_text.get("path", "")]

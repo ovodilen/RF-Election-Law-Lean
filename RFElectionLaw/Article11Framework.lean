@@ -68,8 +68,8 @@ def article11SharedSourceCategories : List Article11SourceCategory :=
 theorem article11_shared_source_categories_are_in_both_lists :
     article11SharedSourceCategories.all
       (fun source =>
-        source ∈ article11Paragraph1ElectionSourceCategories &&
-        source ∈ article11Paragraph2ReferendumSourceCategories) = true := by
+        article11Paragraph1ElectionSourceCategories.contains source &&
+        article11Paragraph2ReferendumSourceCategories.contains source) = true := by
   decide
 
 theorem article11Paragraph1_includes_all_election_source_categories :

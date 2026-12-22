@@ -206,6 +206,15 @@
         "url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
         "effective_from": "2026-12-10",
         "text_status": "official_portal_http_pdf_archived"
+      },
+      "permitted_reference_locator": {
+        "provider": "garant.ru",
+        "url": "https://base.garant.ru/16310426/",
+        "source_role": "base_act_text_and_amendment_history",
+        "status": "reference_found_current_body_not_consolidated",
+        "body_revision_as_of": "2017-07-18",
+        "amendment_history_as_of": "2026-12-10",
+        "note": "ГАРАНТ публикует текст закона и перечень поправок вплоть до Закона Тверской области от 07.12.2026 № 75-ЗО. Однако заголовок доступного тела указывает редакцию только по 18.07.2017; это источник базового текста и истории изменений, но не сводная редакция на 22.12.2026."
       }
     },
     {

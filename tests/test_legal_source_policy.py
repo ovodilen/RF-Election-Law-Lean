@@ -10,6 +10,7 @@ TVER_AUDIT_PATH = ROOT / "data" / "tver_referendum_26_zo_consolidation_search_au
 SOURCE_CHAIN_PATH = ROOT / "data" / "tver_referendum_26_zo_source_chain.json"
 FEDERAL_130_AUDIT_PATH = ROOT / "data" / "fz67_130fz_amendment_impact_audit.json"
 ELECTORAL_CODE_AUDIT_PATH = ROOT / "data" / "tver_electoral_code_20_zo_source_audit.json"
+UPSTREAM_MANIFEST_PATH = ROOT / "data" / "upstream-source-manifest.json"
 
 
 class LegalSourcePolicyTests(unittest.TestCase):
@@ -21,6 +22,7 @@ class LegalSourcePolicyTests(unittest.TestCase):
         self.source_chain = json.loads(SOURCE_CHAIN_PATH.read_text(encoding="utf-8"))
         self.federal_audit = json.loads(FEDERAL_130_AUDIT_PATH.read_text(encoding="utf-8"))
         self.electoral_code_audit = json.loads(ELECTORAL_CODE_AUDIT_PATH.read_text(encoding="utf-8"))
+        self.upstream_manifest = json.loads(UPSTREAM_MANIFEST_PATH.read_text(encoding="utf-8"))
 
     def _assert_approved_url(self, url):
         self.assertTrue(
@@ -134,6 +136,26 @@ class LegalSourcePolicyTests(unittest.TestCase):
             self.tver_audit["conclusion"]["current_consolidated_text_proven"],
             False,
         )
+
+    def test_legacy_upstream_git_copies_do_not_count_as_normative_text(self):
+        self.assertEqual(
+            self.upstream_manifest["source_policy_status"],
+            "legacy_archive_not_approved_for_normative_text",
+        )
+        self.assertTrue(self.upstream_manifest["source_policy_note"])
+        self.assertTrue(all(
+            item["source_policy_status"] == "legacy_upstream_copy_not_approved_legal_source"
+            for item in self.upstream_manifest["files"]
+        ))
+        for act_id in ("fz-20-2014-gd", "fz-414-2021", "fz-33-2025"):
+            record = next(
+                item for item in self.coverage["acts"]
+                if item["act_id"] == act_id
+            )
+            self.assertEqual(record["stage"], "locator_recorded")
+            self.assertIsNone(record["official_text_artifact"])
+            self.assertIsNone(record["structure_artifact"])
+            self.assertIsNone(record["lean_module"])
 
     def test_legacy_external_audits_are_not_linked_as_current_source_evidence(self):
         self.assertNotIn("external_corroboration_audit", self.source_chain)

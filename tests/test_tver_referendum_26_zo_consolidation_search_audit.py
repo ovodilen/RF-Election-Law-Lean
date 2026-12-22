@@ -83,7 +83,7 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         )
         for amendment in chain["amendment_pages"]:
             self.assertEqual(urlparse(amendment["url"]).hostname, "base.garant.ru")
-        self.assertEqual(chain["status"], "ten_GARANT_history_links_identified; indexed metadata for the 2022 and 2023 cards and the 75-ZO act page reviewed; no complete amendment Article 1 text archived")
+        self.assertEqual(chain["status"], "ten GARANT history links identified; indexed metadata for the 2022 and 2023 cards and the 75-ZO act page reviewed; no complete amendment Article 1 text archived")
 
     def test_individual_amendment_links_are_not_claimed_as_retrieved_text(self):
         for source in self.audit["sources"][1:]:
@@ -105,7 +105,7 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
             else:
                 self.assertEqual(
                     source["content_retrieval_status"],
-                    "locator identified; full amendment text not retrieved",
+                    "locator_identified_full_text_not_retrieved_in_this_review",
                 )
 
     def test_2022_and_2023_garant_search_results_are_metadata_only(self):

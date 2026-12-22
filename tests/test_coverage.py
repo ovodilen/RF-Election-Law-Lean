@@ -85,6 +85,11 @@ class CoverageTests(unittest.TestCase):
             self.assertTrue(any("workflow_conclusion must be success" in error for error in errors))
             self.assertTrue(any("is not declared as a theorem" in error for error in errors))
 
+    def test_coverage_snapshot_date_matches_inventory(self):
+        self.assertEqual(self.coverage["as_of"], "2026-12-22")
+        inventory = json.loads((ROOT / "data" / "inventory.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.coverage["as_of"], inventory["inventory_as_of"])
+
     def test_coverage_matches_all_current_laws(self):
         self.assertEqual(
             {record["act_id"] for record in self.coverage["acts"]},

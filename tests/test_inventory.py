@@ -172,6 +172,57 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(locator["publication_number"], "6900201812110004")
         self.assertEqual(locator["url"], "https://publication.pravo.gov.ru/Document/View/6900201812110004")
 
+    def test_inventory_snapshot_is_refreshed(self):
+        self.assertEqual(self.data["inventory_as_of"], "2026-12-22")
+
+    def test_67fz_130fz_is_recorded_without_displacing_latest_261fz(self):
+        act = self.acts["fz-67-2002"]
+        self.assertEqual(
+            act["latest_known_official_amendment"]["citation"],
+            "Федеральный закон от 26.07.2026 № 261-ФЗ",
+        )
+        record = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "federal-67fz-amendment-130fz-2026"
+        )
+        self.assertEqual(record["parent_act_id"], "fz-67-2002")
+        self.assertEqual(record["citation"], "Федеральный закон от 02.05.2026 № 130-ФЗ")
+        self.assertEqual(record["publication_number"], "0001202605020015")
+        self.assertEqual(
+            record["url"],
+            "https://publication.pravo.gov.ru/document/0001202605020015",
+        )
+        self.assertEqual(record["text_status"], "not_archived")
+
+    def test_tver_58zo_is_catalogue_metadata_not_archived_text(self):
+        record = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "tver-code-amendment-58-zo-2026"
+        )
+        self.assertEqual(record["publication_number"], "6900202611100014")
+        self.assertEqual(record["text_status"], "metadata_only_in_lexifina_tver_catalogue")
+        coverage = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))
+        code = next(item for item in coverage["acts"] if item["act_id"] == "tver-code-20-zo-2003")
+        self.assertEqual(code["stage"], "locator_recorded")
+
+    def test_tver_26zo_committee_record_is_not_treated_as_normative_text(self):
+        audit = json.loads(
+            (ROOT / "data" / "tver_referendum_26_zo_legislative_activity_audit.json")
+            .read_text(encoding="utf-8")
+        )
+        self.assertEqual(audit["act_id"], "tver-referendum-law-26-zo-2007")
+        self.assertEqual(audit["sources"][0]["source_id"], "zsto-committee-2026-11-25")
+        self.assertEqual(
+            audit["sources"][0]["evidence_role"],
+            "legislative_activity_not_normative_act",
+        )
+        self.assertIn("not the promulgated law text", audit["sources"][0]["legal_status_limit"])
+        regional = self.acts["tver-referendum-law-26-zo-2007"]
+        self.assertEqual(
+            regional["official_portal_locator"]["status"],
+            "exact_document_locator_pending",
+        )
+
     def test_tver_2018_electoral_code_amendment_metadata_is_linked(self):
         record = next(item for item in self.data["revision_publications"] if item["id"] == "tver-code-amendment-19-zo-2018")
         self.assertEqual(record["parent_act_id"], "tver-code-20-zo-2003")

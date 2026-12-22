@@ -445,7 +445,7 @@
   "coverage_policy": {
     "current_stage": "locator_pending",
     "stage_change_in_this_package": false,
-    "reason": "The pre-2026 user-supplied MHTML lists amendments through Law No. 83-ZO of 25.12.2023, and both 2022/2023 amendment scans have been fully transcribed. Search on 21.12.2026 found a current GARANT amendment-history index including Law No. 75-ZO and the 10.12.2026 effective date, but the accessible parent-act body header still lists revisions only through 18.07.2017; the regional-library full-text PDF is likewise a 2017 edition. These secondary indexes and individual amendment publications do not authenticate a full consolidated parent text. Law No. 75-ZO still requires source-identity verification and provision-by-provision primary reconciliation. The historical module quotations are not automatically rewritten as current law. A page-specific review of the regional-library/ConsultantPlus copy on 22.12.2026 corroborates the Article 1 missing-dash concern and confirms the Article 40(9) instrumental form, but this 2017 secondary copy is not a current authenticated parent-law source; both 2026 operation holds remain.",
+    "reason": "The pre-2026 user-supplied MHTML lists amendments through Law No. 83-ZO of 25.12.2023, and both 2022/2023 amendment scans have been fully transcribed. Search on 21.12.2026 found a current GARANT amendment-history index including Law No. 75-ZO and the 10.12.2026 effective date, but the accessible parent-act body header still lists revisions only through 18.07.2017; the regional-library full-text PDF is likewise a 2017 edition. These secondary indexes and individual amendment publications do not authenticate a full consolidated parent text. Law No. 75-ZO still requires source-identity verification and provision-by-provision primary reconciliation. The historical module quotations are not automatically rewritten as current law. A page-specific review of the regional-library/ConsultantPlus copy on 22.12.2026 corroborates the Article 1 missing-dash concern and confirms the Article 40(9) instrumental form, but this 2017 secondary copy is not a current authenticated parent-law source; both 2026 operation holds remain. An additional official regional legislative-body record dated 25.11.2026 documents committee consideration of a draft to amend Law No. 26-ZO and names Federal Law No. 130-FZ among the motivating federal amendments. It is stored as data/tver_referendum_26_zo_legislative_activity_audit.json with an explicit non-normative evidence role; it does not resolve the original-law locator or authenticate a consolidated current text.",
     "scope_change_in_this_package": false
   },
   "open_evidence_gaps": [
@@ -509,5 +509,15 @@
     "newspaper_publication_date": "2015-06-05",
     "primary_copy_status": "not_retrieved",
     "effect": "Adds independent secondary corroboration for the historical base phrase in Article 40(9); does not clear operation 32(г) or change coverage_stage."
+  },
+  "official_legislative_activity_audit": {
+    "path": "data/tver_referendum_26_zo_legislative_activity_audit.json",
+    "checked_on": "2026-12-22",
+    "source_id": "zsto-committee-2026-11-25",
+    "source_url": "https://www.zsto.ru/press-center/news/komitety/24-11-2026-sostoyalos-chetvertoe-zasedanie-postoyannogo-komiteta-zakonodatelnogo-sobraniya-tverskoy-oblasti-po-gosudarstvennomu-ustroystvu-i-mestnomu-samoupravleniyu-/",
+    "evidence_role": "official_legislative_activity_audit_not_normative_text",
+    "finding": "The official committee record discusses a bill sponsored by the Tver Oblast Election Commission to amend Law No. 26-ZO, identifies Federal Law No. 130-FZ among the federal changes motivating alignment, and recommends the bill for adoption in two readings.",
+    "locator_status_changed": false,
+    "coverage_stage_changed": false
   }
 }

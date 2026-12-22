@@ -41,7 +41,7 @@ class Federal130FZImpactAuditTests(unittest.TestCase):
             [17, 20, 27, 30, 35, 48, 50, 54, 58, 59, 63, 64, 67, 68, 69],
         )
         self.assertEqual(articles, target["affected_articles"])
-        self.assertEqual([item["item"] for item in operations], [str(i) for i in range(1, 16)])
+        self.assertEqual([item["item"] for item in operations], list(range(1, 16)))
 
     def test_secondary_transcription_is_not_misclassified_as_primary_text(self):
         source = next(
@@ -52,7 +52,7 @@ class Federal130FZImpactAuditTests(unittest.TestCase):
         self.assertIs(source["authenticated_official_copy"], False)
         self.assertFalse(source["limitations"] == [])
         self.assertEqual(self.audit["amendment"]["official_binary_archive_status"], "not_archived")
-        self.assertIsNone(self.audit["amendment"]["sha256"] if "sha256" in self.audit["amendment"] else None)
+        self.assertIs(self.audit["project_disposition"]["official_pdf_archived"], False)
 
     def test_transition_rules_distinguish_general_and_2028_effective_dates(self):
         effective = self.audit["effective_date_rules"]

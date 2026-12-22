@@ -2,9 +2,9 @@
   "schema_version": 3,
   "inventory_as_of": "2026-12-22",
   "scope": "current_electoral_laws_only",
-  "source_policy": "Primary legal sources remain the Official Internet Portal of Legal Information (pravo.gov.ru / publication.pravo.gov.ru). Verbatim copies from lexifina/russia-law are accepted only as reproducible mirrors of official portal texts: preserve the upstream Git commit and blob SHA-1 and retain the official portal locator. The lexifina/russia-tver-law catalogue is metadata only and must never be treated as a legal text. Git hashes establish byte identity, not legal authority or current legal effect.",
+  "source_policy": "Normative texts, individual amendments, revision history and publication metadata must be obtained only from pravo.gov.ru, consultant.ru or garant.ru. pravo.gov.ru remains the official publication locator; ConsultantPlus and GARANT are approved legal-text references. Preserve provider, URL, retrieval date, stated revision and SHA-256. Do not use any other domain as evidence for legal text or amendment application.",
   "inventory_is_complete": false,
-  "completeness_note": "Реестр намеренно не объявляется полным. Часть федеральных текстов и региональных актов найдена в Lexifina; при этом основной 67-ФЗ, закон о выборах Президента, ФКЗ о референдуме РФ, закон о ГАС «Выборы», Избирательный кодекс Тверской области 2003 года и закон о референдуме Тверской области 2007 года отсутствуют в проверенных репозиториях либо их текст там не хранится. Для тверских актов каталог Lexifina содержит только метаданные публикаций с 2014 года.",
+  "completeness_note": "Реестр намеренно не объявляется полным. Для части актов необходимо завершить получение и сверку текстов на разрешённых источниках pravo.gov.ru, consultant.ru или garant.ru. Тексты, история редакций и поправки должны быть проверены по соответствующим карточкам этих систем; пользовательские файлы и прежние внешние копии не заменяют такую проверку.",
   "portal_hosts": [
     "pravo.gov.ru",
     "publication.pravo.gov.ru"
@@ -242,7 +242,7 @@
         "publication_number": "6900201812110004",
         "publication_date": "2018-12-11",
         "status": "direct_locator",
-        "note": "Точный номер официальной публикации и ссылка подтверждены каталоговой записью lexifina/russia-tver-law; репозиторий хранит только метаданные, не текст закона."
+        "note": "Точная публикационная карточка указана на pravo.gov.ru. Текст закона ещё не архивирован в рамках текущей проверки."
       }
     }
   ],

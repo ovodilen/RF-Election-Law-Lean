@@ -150,9 +150,24 @@
         "effective_on": "2022-07-13",
         "publication_number": "6900202207130015"
       },
-      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
-      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
-      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
+      "evidentiary_role": "permitted_GARANT_document_metadata_only_not_amendment_operation_text",
+      "text_reconciliation_status": "Search-indexed GARANT card provides act identity, adoption/signature/effective dates and publication metadata. The Article 1 operative amendment text was not returned in the retrieved snippet and the full page could not be opened.",
+      "content_retrieval_status": "GARANT indexed document header retrieved; amendment Article 1 text not retrieved",
+      "observations": {
+        "garant_indexed_metadata": {
+          "url": "https://base.garant.ru/404989323/",
+          "title": "Закон Тверской области от 13 июля 2022 г. N 26-ЗО",
+          "adopted_on": "2022-06-30",
+          "signed_on": "2022-07-13",
+          "effective_on": "2022-07-13",
+          "official_publication_number": "6900202207130015",
+          "official_publication_date": "2022-07-13",
+          "newspaper": "Тверские ведомости",
+          "newspaper_issue": "№ 28",
+          "newspaper_date_range": "20–26.07.2022"
+        },
+        "full_article_text_retrieved": false
+      }
     },
     {
       "source_id": "garant-amendment-83zo-2023",
@@ -167,9 +182,24 @@
         "effective_on": "2023-12-26",
         "publication_number": "6900202312260001"
       },
-      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
-      "text_reconciliation_status": "The GARANT parent page identifies the amendment and effective date and links to this card; the full amendment text could not be retrieved in this review session.",
-      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
+      "evidentiary_role": "permitted_GARANT_document_metadata_only_not_amendment_operation_text",
+      "text_reconciliation_status": "Search-indexed GARANT card provides act identity, adoption/signature/effective dates and publication metadata. The Article 1 operative amendment text was not returned in the retrieved snippet and the full page could not be opened.",
+      "content_retrieval_status": "GARANT indexed document header retrieved; amendment Article 1 text not retrieved",
+      "observations": {
+        "garant_indexed_metadata": {
+          "url": "https://base.garant.ru/408284405/",
+          "title": "Закон Тверской области от 25 декабря 2023 г. N 83-ЗО",
+          "adopted_on": "2023-12-21",
+          "signed_on": "2023-12-25",
+          "effective_on": "2023-12-26",
+          "official_publication_number": "6900202312260001",
+          "official_publication_date": "2023-12-26",
+          "newspaper": "Тверские ведомости",
+          "newspaper_issue": "№ 50",
+          "newspaper_date_range": "27–31.12.2023"
+        },
+        "full_article_text_retrieved": false
+      }
     },
     {
       "source_id": "garant-amendment-75zo-2026",
@@ -288,7 +318,7 @@
     "stage_change": false,
     "coverage_stage": "locator_pending",
     "next_steps": [
-      "Retrieve the full body of each individual amendment from its GARANT card or from the corresponding official publication at pravo.gov.ru; the parent-page amendment-history link alone is bibliographic evidence, not the amendment wording.",
+      "For the 2022 and 2023 amendments, retrieve the complete Article 1 text from the respective GARANT card or the official publication PDF; the indexed header is metadata evidence only.",
       "Preserve the exact text, target provisions and effective-date rules for each amendment separately. The two effective-date entries for Laws No. 40-ZO (2015) and No. 77-ZO (2014) must remain separate.",
       "For Law No. 75-ZO, retrieve Article 1 from the GARANT page linked at https://base.garant.ru/415443089/1cafb24d049dcd1e7707a22d98e9858f/; until then the old 43-item OCR ledger stays excluded.",
       "Do not promote the coverage stage or apply amendment operations until the corresponding full text has actually been retrieved from a permitted provider."

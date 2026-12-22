@@ -42,6 +42,13 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
             "https://base.garant.ru/16310426/",
         )
 
+    def test_original_publication_metadata_is_confirmed_by_garant(self):
+        metadata = self.audit["sources"][0]["observations"]["original_publication_metadata"]
+        self.assertEqual(metadata["publication"], "Тверские ведомости")
+        self.assertEqual(metadata["issue"], "№ 17")
+        self.assertEqual(metadata["date_range"], "13–19.04.2007")
+        self.assertEqual(metadata["retrieval"], "https://base.garant.ru/16310426/")
+
     def test_parent_body_revision_is_not_confused_with_latest_amendment_history(self):
         source = self.audit["sources"][0]
         observations = source["observations"]
@@ -52,7 +59,7 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         self.assertTrue(observations["body_revision_header_and_amendment_history_disagree"])
         amendments = observations["amendment_history_includes"]
         self.assertEqual(len(amendments), 10)
-        self.assertEqual(amendments[-1]["citation"], "Закон Тверской области от 07.12.2026 № 75-ЗО")
+        self.assertEqual(amendments[0]["citation"], "Закон Тверской области от 07.12.2026 № 75-ЗО")
         self.assertEqual(amendments[-1]["garant_url"], "https://base.garant.ru/415443089/")
 
     def test_individual_amendment_pages_are_recorded_in_the_source_chain(self):

@@ -60,7 +60,7 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         amendments = observations["amendment_history_includes"]
         self.assertEqual(len(amendments), 10)
         self.assertEqual(amendments[0]["citation"], "Закон Тверской области от 07.12.2026 № 75-ЗО")
-        self.assertEqual(amendments[-1]["garant_url"], "https://base.garant.ru/415443089/")
+        self.assertEqual(amendments[0]["garant_url"], "https://base.garant.ru/415443089/")
 
     def test_individual_amendment_pages_are_recorded_in_the_source_chain(self):
         chain = self.chain["permitted_reference_sources"]
@@ -69,11 +69,16 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         self.assertEqual(
             [item["citation"] for item in chain["amendment_pages"]],
             [
-                "Закон Тверской области от 06.11.2019 № 65-ЗО",
-                "Закон Тверской области от 25.06.2021 № 44-ЗО",
-                "Закон Тверской области от 13.07.2022 № 26-ЗО",
-                "Закон Тверской области от 25.12.2023 № 83-ЗО",
                 "Закон Тверской области от 07.12.2026 № 75-ЗО",
+                "Закон Тверской области от 25.12.2023 № 83-ЗО",
+                "Закон Тверской области от 13.07.2022 № 26-ЗО",
+                "Закон Тверской области от 25.06.2021 № 44-ЗО",
+                "Закон Тверской области от 06.11.2019 № 65-ЗО",
+                "Закон Тверской области от 18.07.2017 № 43-ЗО",
+                "Закон Тверской области от 02.06.2015 № 40-ЗО",
+                "Закон Тверской области от 07.11.2014 № 77-ЗО",
+                "Закон Тверской области от 10.06.2013 № 34-ЗО",
+                "Закон Тверской области от 06.10.2011 № 59-ЗО",
             ],
         )
         for amendment in chain["amendment_pages"]:

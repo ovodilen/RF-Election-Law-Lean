@@ -231,7 +231,7 @@
     "parent_text_change_list_as_of": "2026-06-16",
     "later_amendment_58zo_text_found": true,
     "current_consolidated_code_proven": false,
-    "reason": "The publicly displayed body text on the GARANT parent page is marked only through 26.05.2017, although its amendment-history list extends to Law No. 34-ZO of 16.06.2026. Law No. 58-ZO of 09.11.2026 is a later individual amendment, whose full Article 1 is separately available from GARANT and adds provisions to Articles 32 and 34. It has not yet been transcribed into the project or applied to the derived Code article modules.",
+    "reason": "GARANT's public parent page exposes the body text with a revision header ending on 26.05.2017 and an amendment-history list through Law No. 34-ZO of 16.06.2026. Individual reference links for Laws No. 19-ZO, 54-ZO and 34-ZO were identified but their full texts were not retrieved in this review. A GARANT search excerpt for the separate Law No. 58-ZO of 09.11.2026 provides summaries of two Article 1 operations targeting Articles 32 and 34; the full Article 1 page was not retrieved, so neither operation is treated as verbatim or applied to Lean modules.",
     "coverage_stage_changed": false,
     "coverage_stage": "locator_recorded",
     "next_steps": [
@@ -246,6 +246,8 @@
     "later_amendment_58zo_targets": [
       32,
       34
-    ]
+    ],
+    "later_amendment_58zo_excerpt_retrieved": true,
+    "later_amendment_58zo_full_article1_retrieved": false
   }
 }

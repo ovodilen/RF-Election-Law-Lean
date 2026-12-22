@@ -16,6 +16,75 @@ class CoverageTests(unittest.TestCase):
         self.inventory = json.loads((ROOT / "data" / "inventory.json").read_text(encoding="utf-8"))
         self.coverage = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))
 
+    def proofs_checked_fixture(self, root):
+        for other in self.coverage["acts"][1:]:
+            if other["stage"] == "text_archived":
+                other["stage"] = "locator_recorded"
+                other["official_text_artifact"] = None
+
+        (root / "sources").mkdir()
+        (root / "parsed").mkdir()
+        (root / "RFElectionLaw").mkdir()
+        source = b"official source bytes for proof evidence test"
+        structure = b'{"article": 1}\\n'
+        module = "import RFElectionLaw.LegalNorm\\n\\ntheorem example_proof : True := by trivial\\n"
+        (root / "sources" / "law.mht").write_bytes(source)
+        (root / "parsed" / "law.json").write_bytes(structure)
+        (root / "RFElectionLaw" / "Example.lean").write_text(module, encoding="utf-8")
+
+        record = self.coverage["acts"][0]
+        record["stage"] = "proofs_checked"
+        source_sha = hashlib.sha256(source).hexdigest()
+        record["official_text_artifact"] = {
+            "path": "sources/law.mht",
+            "sha256": source_sha,
+            "source_url": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
+            "captured_on": "2026-12-22",
+            "edition_as_of": "2026-07-26",
+        }
+        record["structure_artifact"] = {
+            "path": "parsed/law.json",
+            "sha256": hashlib.sha256(structure).hexdigest(),
+            "source_sha256": source_sha,
+        }
+        record["lean_module"] = "RFElectionLaw/Example.lean"
+        record["proof_evidence"] = {
+            "checked_commit": "a" * 40,
+            "checked_at": "2026-12-22",
+            "workflow_run_id": 123456,
+            "workflow_url": "https://github.com/ovodilen/RF-Election-Law-Lean/actions/runs/123456",
+            "workflow_conclusion": "success",
+            "lean_target": "RFElectionLaw",
+            "theorems": [
+                {"module": "RFElectionLaw/Example.lean", "name": "example_proof"}
+            ],
+        }
+        return record
+
+    def test_proofs_checked_requires_auditable_ci_and_theorem_evidence(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.proofs_checked_fixture(root)
+            self.assertEqual(validate(self.inventory, self.coverage, root=root), [])
+
+    def test_proofs_checked_rejects_missing_evidence(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self.proofs_checked_fixture(root)
+            record.pop("proof_evidence")
+            errors = validate(self.inventory, self.coverage, root=root)
+            self.assertTrue(any("must provide proof_evidence" in error for error in errors))
+
+    def test_proofs_checked_rejects_failed_run_and_unknown_theorem(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            record = self.proofs_checked_fixture(root)
+            record["proof_evidence"]["workflow_conclusion"] = "failure"
+            record["proof_evidence"]["theorems"][0]["name"] = "missing_theorem"
+            errors = validate(self.inventory, self.coverage, root=root)
+            self.assertTrue(any("workflow_conclusion must be success" in error for error in errors))
+            self.assertTrue(any("is not declared as a theorem" in error for error in errors))
+
     def test_coverage_matches_all_current_laws(self):
         self.assertEqual(
             {record["act_id"] for record in self.coverage["acts"]},

@@ -1228,7 +1228,7 @@ def article58CandidateFundSpendingCapRubles : Nat := 400000000
 def article58RepeatVoteCandidateFundSpendingCapRubles : Nat := 500000000
 def article58AdditionalNominationSpendingMultiplierNumerator : Nat := 3
 def article58AdditionalNominationSpendingMultiplierDenominator : Nat := 2
-theorem article58_numeric_constants : (article58CandidateOwnFundsMaximumPercent, article58SelfNominatedCandidateOwnFundsMaximumPercent, article58NominatingPartyFundsMaximumPercent, article58IndividualDonationMaximumPercentTenths, article58LegalEntityDonationMaximumPercent, article58CandidateFundSpendingCapRubles, article58RepeatVoteCandidateFundSpendingCapRubles, article58AdditionalNominationSpendingMultiplierNumerator, article58AdditionalNominationSpendingMultiplierDenominator) = (10, 15, 50, 15, 7, 400000000, 500000000, 3, 2) := by decide
+theorem article58_numeric_constants : (article58CandidateOwnFundsMaximumPercent, article58SelfNominatedCandidateOwnFundsMaximumPercent, article58NominatingPartyFundsMaximumPercent, article58IndividualDonationMaximumPercentTenths, article58LegalEntityDonationMaximumPercent, article58CandidateFundSpendingCapRubles, article58RepeatVoteCandidateFundSpendingCapRubles, article58AdditionalNominationSpendingMultiplierNumerator, article58AdditionalNominationSpendingMultiplierDenominator) = (10, 15, 50, 15, 7, 400000000, 500000000, 3, 2) := by rfl
 
 def article58Coverage : ArticleCoverage := {
   articleNumber := 58,

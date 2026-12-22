@@ -1407,7 +1407,7 @@ def article39MinimumRegisteredCandidateThresholdReviewDaysBeforeVote : Nat := 35
 def article39AdditionalNominationPostponementMaximumDays : Nat := 60
 def article39CandidateCriminalRecordReportDeadlineHourMoscow : Nat := 18
 def article39MinimumCandidateCountThreshold : Nat := 2
-theorem article39_candidate_registration_deadlines_and_thresholds : (article39RegistrationDecisionDeadlineDays, article39RefusalDecisionCopyDeadlineHours, article39AppealReviewDeadlineDays, article39RegisteredCandidateMediaNoticeDeadlineHours, article39CandidateInformationDisplayDeadlineDaysBeforeVote, article39MinimumRegisteredCandidateThresholdReviewDaysBeforeVote, article39AdditionalNominationPostponementMaximumDays, article39CandidateCriminalRecordReportDeadlineHourMoscow, article39MinimumCandidateCountThreshold) = (10, 24, 5, 48, 15, 35, 60, 18, 2) := by decide
+theorem article39_candidate_registration_deadlines_and_thresholds : (article39RegistrationDecisionDeadlineDays, article39RefusalDecisionCopyDeadlineHours, article39AppealReviewDeadlineDays, article39RegisteredCandidateMediaNoticeDeadlineHours, article39CandidateInformationDisplayDeadlineDaysBeforeVote, article39MinimumRegisteredCandidateThresholdReviewDaysBeforeVote, article39AdditionalNominationPostponementMaximumDays, article39CandidateCriminalRecordReportDeadlineHourMoscow, article39MinimumCandidateCountThreshold) = (10, 24, 5, 48, 15, 35, 60, 18, 2) := by rfl
 
 def article39Coverage : ArticleCoverage := {
   articleNumber := 39,

@@ -74,7 +74,7 @@ def campaignScopeMatches
     (scope : CampaignScope)
     (event : ElectoralProcessEvent) : Bool :=
   match event.campaignScope? with
-  | some eventScope => scope == eventScope
+  | some eventScope => decide (scope = eventScope)
   | none => false
 
 /--

@@ -163,12 +163,21 @@ class LegalSourcePolicyTests(unittest.TestCase):
         self.assertNotIn("archive_access_routes", self.source_chain)
         self.assertEqual(
             self.source_chain["latest_amendment"]["transcription_evidence_class"],
-            "permitted_legal_text_reference",
+            "permitted_reference_locator_only",
         )
         self.assertEqual(
             self.source_chain["latest_amendment"]["legacy_transcription_provenance"]["status"],
             "excluded_from_new_normative_evidence",
         )
+        latest = self.source_chain["latest_amendment"]
+        self.assertFalse(latest["official_binary_archived"])
+        self.assertTrue(latest["legacy_http_copy_archived_in_repository"])
+        self.assertEqual(
+            latest["legacy_transcription_provenance"]["status"],
+            "excluded_from_new_normative_evidence",
+        )
+        self.assertNotIn("transitional_rule", latest)
+        self.assertNotIn("amended_articles_visible_in_secondary_transcription", latest)
 
 
 if __name__ == "__main__":

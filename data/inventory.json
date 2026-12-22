@@ -186,9 +186,9 @@
         "url": "https://base.garant.ru/16303420/",
         "source_role": "base_act_text_and_amendment_history",
         "status": "reference_found_current_body_not_consolidated",
-        "body_revision_as_of": "2026-06-16",
-        "amendment_history_as_of": "2026-11-10",
-        "note": "ГАРАНТ публикует текст Избирательного кодекса и историю редакций. В доступной записи последний явно датированный текстовый срез — 16.06.2026; отдельная поправка № 58-ЗО от 09.11.2026 доступна на ГАРАНТ, но её действие ещё требуется применить к тексту кодекса."
+        "body_revision_as_of": "2017-05-26",
+        "amendment_history_as_of": "2026-06-16",
+        "note": "Публичное тело текста на ГАРАНТ имеет заголовок редакции по 26.05.2017; список поправок на этой странице доходит до Закона № 34-ЗО от 16.06.2026. Более поздний Закон № 58-ЗО от 09.11.2026 отдельно размещён на ГАРАНТ и вносит изменения в статьи 32 и 34; он ещё не применён к тексту кодекса в проекте."
       }
     },
     {
@@ -258,7 +258,14 @@
       "text_status": "permitted_reference_text_available_not_archived",
       "permitted_reference_url": "https://base.garant.ru/415251283/",
       "permitted_reference_provider": "garant.ru",
-      "discovery_note": "Full individual amendment text is available on GARANT. The official publication remains publication number 6900202611100014 at pravo.gov.ru. This GARANT text has not yet been archived or applied to the project's Electoral Code article modules."
+      "discovery_note": "Full individual amendment text is available on GARANT. The official publication remains publication number 6900202611100014 at pravo.gov.ru. This GARANT text has not yet been archived or applied to the project's Electoral Code article modules.",
+      "permitted_reference_article1_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+      "target_articles": [
+        32,
+        34
+      ],
+      "operation_count": 2,
+      "observed_effective_on": "2026-11-10"
     },
     {
       "id": "tver-code-amendment-34-zo-2026",

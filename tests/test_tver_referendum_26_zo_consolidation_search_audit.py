@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT_PATH = ROOT / "data/tver_referendum_26_zo_consolidation_search_audit.json"
+EXTERNAL_AUDIT_PATH = ROOT / "data/tver_referendum_26_zo_external_corroboration_audit.json"
 CHAIN_PATH = ROOT / "data/tver_referendum_26_zo_source_chain.json"
 COVERAGE_PATH = ROOT / "data/coverage.json"
 
@@ -14,6 +15,7 @@ class TverReferendum26ZOConsolidationSearchAuditTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.audit = json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
+        cls.external_audit = json.loads(EXTERNAL_AUDIT_PATH.read_text(encoding="utf-8"))
         cls.chain = json.loads(CHAIN_PATH.read_text(encoding="utf-8"))
         cls.coverage = json.loads(COVERAGE_PATH.read_text(encoding="utf-8"))
 
@@ -120,10 +122,13 @@ class TverReferendum26ZOConsolidationSearchAuditTests(unittest.TestCase):
         self.assertIn("Федеральным законом, иными федеральными законами", observations["inserted_article_40_part_9"])
         self.assertFalse(observations["official_publication_pdf_retrieved"])
         self.assertFalse(observations["primary_newspaper_issue_retrieved"])
-        finding = next(row for row in self.audit["findings"] if row["related_operation_item"] == 32)
+        finding = next(
+            row for row in self.external_audit["findings"]
+            if row["related_operation_item"] == 32
+        )
         self.assertEqual(finding["disposition"], "keep_source_mismatch_held")
         self.assertEqual(finding["additional_corroborating_sources"][0]["source_id"], source["source_id"])
-        self.assertFalse(self.audit["conclusion"]["source_gap_resolved"])
+        self.assertFalse(self.external_audit["conclusion"]["source_gap_resolved"])
         self.assertEqual(self.audit["conclusion"]["coverage_stage"], "locator_pending")
 
     def test_zsto_committee_note_is_explanatory_not_normative(self):

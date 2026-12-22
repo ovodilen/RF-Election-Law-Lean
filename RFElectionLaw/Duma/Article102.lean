@@ -54,6 +54,7 @@ def dumaArticle102DissolutionFallbackPeriodDays : Nat := 10
 def dumaArticle102SeventhConvocationElectionYear : Nat := 2016
 def dumaArticle102FirstSessionMaximumDelayDays : Nat := 30
 theorem duma_article102_transitional_values : (dumaArticle102SchemeSubmissionDeadlineYear, dumaArticle102SchemeSubmissionDeadlineMonth, dumaArticle102SchemeSubmissionDeadlineDay, dumaArticle102SchemePublicationDeadlineYear, dumaArticle102SchemePublicationDeadlineMonth, dumaArticle102SchemePublicationDeadlineDay, dumaArticle102FallbackApprovalPeriodMonths, dumaArticle102DissolutionFallbackPeriodDays, dumaArticle102SeventhConvocationElectionYear, dumaArticle102FirstSessionMaximumDelayDays) = (2015, 9, 5, 2015, 12, 5, 1, 10, 2016, 30) := by rfl
+
 def dumaArticle102Coverage : ArticleCoverage := {
   articleNumber := 102,
   expectedProvisionIds := ["article-102/paragraph-1", "article-102/paragraph-2", "article-102/paragraph-3", "article-102/paragraph-4"],

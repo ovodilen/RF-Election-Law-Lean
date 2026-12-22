@@ -3,11 +3,13 @@
 
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY_PATH = ROOT / "data" / "inventory.json"
@@ -97,7 +99,112 @@ def artifact_errors(artifact: dict, prefix: str, root: Path) -> list[str]:
             errors.append(f"{item_prefix} must provide sha256 or git_blob_sha1")
     return errors
 
-def validate(inventory: dict, coverage: dict, root: Path = ROOT) -> list[str]:
+def proof_evidence_errors(
+    evidence: dict,
+    prefix: str,
+    root: Path,
+    *,
+    verify_remote: bool = False,
+) -> list[str]:
+    """Validate the auditable evidence required before claiming proofs_checked."""
+    errors: list[str] = []
+    commit = evidence.get("checked_commit")
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        errors.append(f"{prefix}.checked_commit must be a full lowercase Git commit SHA")
+
+    if not is_iso_date(evidence.get("checked_at")):
+        errors.append(f"{prefix}.checked_at must be an ISO date")
+
+    run_id = evidence.get("workflow_run_id")
+    if isinstance(run_id, bool) or not isinstance(run_id, int) or run_id <= 0:
+        errors.append(f"{prefix}.workflow_run_id must be a positive integer")
+        run_id = None
+
+    expected_url = (
+        f"https://github.com/ovodilen/RF-Election-Law-Lean/actions/runs/{run_id}"
+        if run_id is not None else None
+    )
+    if evidence.get("workflow_url") != expected_url:
+        errors.append(f"{prefix}.workflow_url must identify the matching repository Actions run")
+    if evidence.get("workflow_conclusion") != "success":
+        errors.append(f"{prefix}.workflow_conclusion must be success")
+    if evidence.get("lean_target") != "RFElectionLaw":
+        errors.append(f"{prefix}.lean_target must be RFElectionLaw")
+
+    theorems = evidence.get("theorems")
+    if not isinstance(theorems, list) or not theorems:
+        errors.append(f"{prefix}.theorems must be a non-empty list")
+        theorems = []
+
+    seen: set[tuple[str, str]] = set()
+    for index, theorem in enumerate(theorems):
+        item_prefix = f"{prefix}.theorems[{index}]"
+        if not isinstance(theorem, dict):
+            errors.append(f"{item_prefix} must be an object")
+            continue
+        module = theorem.get("module")
+        name = theorem.get("name")
+        if not isinstance(module, str) or not module:
+            errors.append(f"{item_prefix}.module is required")
+            continue
+        relative = Path(module)
+        if relative.is_absolute() or ".." in relative.parts or relative.suffix != ".lean":
+            errors.append(f"{item_prefix}.module must be a repository-relative .lean path")
+            continue
+        module_path = (root / relative).resolve()
+        try:
+            module_path.relative_to(root.resolve())
+        except ValueError:
+            errors.append(f"{item_prefix}.module escapes the repository")
+            continue
+        if not module_path.is_file():
+            errors.append(f"{item_prefix}.module does not exist: {module}")
+            continue
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", name):
+            errors.append(f"{item_prefix}.name must be a Lean declaration name")
+            continue
+        key = (module, name)
+        if key in seen:
+            errors.append(f"{item_prefix} duplicates a theorem reference")
+            continue
+        seen.add(key)
+        source = module_path.read_text(encoding="utf-8")
+        declaration = re.compile(rf"(?m)^\s*theorem\s+{re.escape(name)}(?:\s|$)")
+        if not declaration.search(source):
+            errors.append(f"{item_prefix}.name is not declared as a theorem in {module}")
+
+    if verify_remote and run_id is not None and isinstance(commit, str):
+        token = os.environ.get("GITHUB_TOKEN")
+        if not token:
+            errors.append(f"{prefix} cannot verify the Actions run without GITHUB_TOKEN")
+        else:
+            api_url = (
+                "https://api.github.com/repos/ovodilen/RF-Election-Law-Lean/"
+                f"actions/runs/{run_id}"
+            )
+            request = Request(api_url, headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {token}",
+                "X-GitHub-Api-Version": "2022-11-28",
+            })
+            try:
+                with urlopen(request, timeout=20) as response:
+                    run = json.loads(response.read().decode("utf-8"))
+                if run.get("head_sha") != commit:
+                    errors.append(f"{prefix}.checked_commit does not match the Actions run head SHA")
+                if run.get("status") != "completed" or run.get("conclusion") != "success":
+                    errors.append(f"{prefix} must reference a completed successful Actions run")
+                if run.get("html_url") != expected_url:
+                    errors.append(f"{prefix}.workflow_url does not match the retrieved Actions run")
+            except Exception as error:
+                errors.append(f"{prefix} Actions run verification failed: {error}")
+
+    return errors
+
+
+def validate(
+    inventory: dict, coverage: dict, root: Path = ROOT, *, verify_remote: bool = False
+) -> list[str]:
     errors: list[str] = []
     if coverage.get("schema_version") != 1:
         errors.append("coverage schema_version must be 1")
@@ -194,6 +301,20 @@ def validate(inventory: dict, coverage: dict, root: Path = ROOT) -> list[str]:
         elif lean_module is not None:
             errors.append(f"{prefix} cannot attach lean_module before norms_formalized")
 
+        proof_evidence = record.get("proof_evidence")
+        if stage == "proofs_checked":
+            if not isinstance(proof_evidence, dict):
+                errors.append(f"{prefix} must provide proof_evidence at stage proofs_checked")
+            else:
+                errors.extend(proof_evidence_errors(
+                    proof_evidence,
+                    f"{prefix}.proof_evidence",
+                    root,
+                    verify_remote=verify_remote,
+                ))
+        elif proof_evidence is not None:
+            errors.append(f"{prefix} cannot attach proof_evidence before proofs_checked")
+
     return errors
 
 
@@ -205,7 +326,7 @@ def main() -> int:
         print(f"coverage load failed: {error}", file=sys.stderr)
         return 2
 
-    errors = validate(inventory, coverage)
+    errors = validate(inventory, coverage, verify_remote=bool(os.environ.get("GITHUB_TOKEN")))
     if errors:
         print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
         return 1

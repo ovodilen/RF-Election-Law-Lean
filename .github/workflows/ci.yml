@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -23,6 +24,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate canonical JSON registers and proof evidence
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python tools/generate_lean_registers.py --check
+          python tools/validate_inventory.py
+          python tools/validate_coverage.py
+          python -m unittest tests.test_inventory tests.test_coverage -v
       - run: python tools/export_fkz5_articles11_20_rules.py
       - run: python tools/export_fkz5_articles21_30_rules.py
       - run: python tools/export_fkz5_articles31_40_rules.py

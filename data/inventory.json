@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "inventory_as_of": "2026-12-11",
+  "inventory_as_of": "2026-12-22",
   "scope": "current_electoral_laws_only",
   "source_policy": "Primary legal sources remain the Official Internet Portal of Legal Information (pravo.gov.ru / publication.pravo.gov.ru). Verbatim copies from lexifina/russia-law are accepted only as reproducible mirrors of official portal texts: preserve the upstream Git commit and blob SHA-1 and retain the official portal locator. The lexifina/russia-tver-law catalogue is metadata only and must never be treated as a legal text. Git hashes establish byte identity, not legal authority or current legal effect.",
   "inventory_is_complete": false,
@@ -236,7 +236,8 @@
       "publication_number": "6900202611100014",
       "publication_date": "2026-11-10",
       "url": "https://publication.pravo.gov.ru/document/6900202611100014",
-      "role": "latest_known_amendment"
+      "role": "latest_known_amendment",
+      "text_status": "metadata_only_in_lexifina_tver_catalogue"
     },
     {
       "id": "tver-code-amendment-34-zo-2026",
@@ -282,6 +283,17 @@
       "publication_date": "2026-04-09",
       "url": "https://publication.pravo.gov.ru/document/0001202604090023",
       "role": "transition_provision_amendment"
+    },
+    {
+      "id": "federal-67fz-amendment-130fz-2026",
+      "parent_act_id": "fz-67-2002",
+      "citation": "Федеральный закон от 02.05.2026 № 130-ФЗ",
+      "publication_number": "0001202605020015",
+      "publication_date": "2026-05-02",
+      "url": "https://publication.pravo.gov.ru/document/0001202605020015",
+      "role": "amendment_source",
+      "text_status": "not_archived",
+      "discovery_note": "The Legislative Assembly of Tver Oblast identified this federal amendment as one of the changes requiring corresponding updates to Tver Oblast Law No. 26-ZO. This establishes relevance to 67-FZ but does not replace primary-text review."
     },
     {
       "id": "federal-67fz-amendment-261fz-2026",

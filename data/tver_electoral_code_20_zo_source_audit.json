@@ -142,7 +142,9 @@
           }
         ]
       },
-      "assessment": "GARANT provides the base Code text and its amendment history. The visible amendment list reaches 16.06.2026. The later Law No. 58-ZO of 09.11.2026 is separately available from GARANT and must be applied before describing the Code as current on 22.12.2026."
+      "assessment": "GARANT provides the base Code text and its amendment history. The visible amendment list reaches 16.06.2026. The later Law No. 58-ZO of 09.11.2026 is separately available from GARANT and must be applied before describing the Code as current on 22.12.2026.",
+      "content_retrieval_status": "parent_page_retrieved_public_body_revision_through_2017-05-26",
+      "evidentiary_role": "historical_parent_code_body_and_amendment_history_metadata"
     },
     {
       "source_id": "garant-electoral-code-amendment-19zo-2018",
@@ -153,8 +155,9 @@
       "citation": "Закон Тверской области от 11.05.2018 № 19-ЗО",
       "official_publication_number": "6900201805110003",
       "effective_on": "2018-05-11",
-      "evidentiary_role": "approved full-text reference for the individual amendment",
-      "text_status": "identified_not_archived_not_reconciled_against_code_modules"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_status": "not_retrieved",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-electoral-code-amendment-54zo-2024",
@@ -165,8 +168,9 @@
       "citation": "Закон Тверской области от 21.12.2024 № 54-ЗО",
       "official_publication_number": "6900202412210005",
       "effective_on": "2024-12-21",
-      "evidentiary_role": "approved full-text reference for the individual amendment",
-      "text_status": "identified_not_archived_not_reconciled_against_code_modules"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_status": "not_retrieved",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-electoral-code-amendment-34zo-2026",
@@ -177,8 +181,9 @@
       "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
       "official_publication_number": "6900202606160002",
       "effective_on": "2026-06-16",
-      "evidentiary_role": "approved full-text reference for the individual amendment",
-      "text_status": "identified_not_archived_not_reconciled_against_code_modules"
+      "evidentiary_role": "permitted_reference_locator_for_individual_amendment",
+      "text_status": "not_retrieved",
+      "content_retrieval_status": "locator_identified_full_text_not_retrieved_in_this_review"
     },
     {
       "source_id": "garant-electoral-code-amendment-58zo-2026",
@@ -199,8 +204,8 @@
         "entry_into_force": "2026-11-10",
         "published_in": "Официальный интернет-портал правовой информации, 10.11.2026, № 6900202611100014; Тверские ведомости, 11–17.11.2026, № 44"
       },
-      "evidentiary_role": "approved full-text reference for the latest amendment",
-      "text_status": "identified_not_archived_not_reconciled_against_code_modules",
+      "evidentiary_role": "permitted_GARANT_article_excerpt_with_two_operation_targets",
+      "text_status": "permitted_reference_excerpt_retrieved_not_archived",
       "article_1_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
       "operations": [
         {
@@ -215,7 +220,9 @@
           "change": "add_point_7",
           "summary": "Дополнено правило применения положения, предусмотренного пунктом 14²-1 статьи 35 Федерального закона № 67-ФЗ."
         }
-      ]
+      ],
+      "content_retrieval_status": "GARANT_search_excerpt_retrieved_article_1_full_page_not_retrieved",
+      "operations_status": "two operation summaries extracted from article page excerpt; exact full article text not archived"
     }
   ],
   "conclusion": {
@@ -228,10 +235,10 @@
     "coverage_stage_changed": false,
     "coverage_stage": "locator_recorded",
     "next_steps": [
-      "Transcribe and apply the 2026 Law No. 58-ZO two operations from the GARANT Article 1 text, preserving exact wording and the effective date.",
-      "Reconstruct the current Code text from the GARANT parent text and all amendments after the 2017 body revision header, preserving all individual effective-date and transition clauses.",
-      "At minimum reconcile the current parent history entries through Law No. 34-ZO (16.06.2026) and later Law No. 58-ZO (09.11.2026) before claiming a current edition.",
-      "Do not promote the coverage stage until the complete current wording is reconstructed from approved provider texts and source hashes are linked."
+      "Retrieve full text of Laws No. 19-ZO (2018), No. 54-ZO (2024), No. 34-ZO (2026) and No. 58-ZO (2026) from their GARANT cards or official pravo.gov.ru publication files.",
+      "For Law No. 58-ZO, verify both operations verbatim from the full Article 1 page before changing Articles 32 and 34 in the source modules; the current two-operation descriptions are only a search-excerpt summary.",
+      "Reconstruct the current Code text from the historical GARANT parent body and all subsequent amendments, preserving individual effective-date clauses.",
+      "Do not promote coverage until the full current wording has been recovered from permitted provider texts and source hashes are linked."
     ],
     "target_current_edition_as_of": "2026-12-22",
     "parent_text_revision_as_of": "2017-05-26",

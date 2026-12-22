@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from validate_inventory import valid_portal_url
+from validate_inventory import valid_portal_url, validate
 INVENTORY = ROOT / "data" / "inventory.json"
 VALIDATOR = ROOT / "tools" / "validate_inventory.py"
 
@@ -112,10 +112,38 @@ class CurrentLawInventoryTests(unittest.TestCase):
             "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507",
         )
         self.assertIn(
-            'officialPortalUrl := "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507"',
+            'officialPortalUrl := some "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102076507"',
             lean_inventory,
         )
         self.assertNotIn("nd=102074279", lean_inventory)
+
+    def test_lean_registers_are_generated_from_canonical_json(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "generate_lean_registers.py"), "--check"],
+            cwd=ROOT, capture_output=True, text=True, check=False
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_pending_tver_regional_referendum_has_no_exact_lean_url(self):
+        lean_inventory = (ROOT / "RFElectionLaw" / "Inventory.lean").read_text(
+            encoding="utf-8"
+        )
+        start = lean_inventory.index("def tverRegionalReferendum")
+        end = lean_inventory.index("def tverLocalReferendum")
+        regional_record = lean_inventory[start:end]
+        self.assertIn("officialPortalUrl := none", regional_record)
+        self.assertIn("locatorStatus := .exactDocumentLocatorPending", regional_record)
+        self.assertNotIn("6900201812110004", regional_record)
+
+    def test_duplicate_direct_official_locators_are_rejected(self):
+        data = json.loads(json.dumps(self.data))
+        acts = {act["id"]: act for act in data["acts"]}
+        regional = acts["tver-referendum-law-26-zo-2007"]["official_portal_locator"]
+        local = acts["tver-local-referendum-law-70-zo-2018"]["official_portal_locator"]
+        regional["status"] = "direct_locator"
+        regional["url"] = local["url"]
+        errors = validate(data)
+        self.assertTrue(any("duplicates the direct official locator" in error for error in errors))
 
     def test_exact_official_locators_are_recorded(self):
         for act_id in (

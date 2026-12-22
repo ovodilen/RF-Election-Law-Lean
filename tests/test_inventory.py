@@ -266,11 +266,32 @@ class CurrentLawInventoryTests(unittest.TestCase):
             "exact_document_locator_pending",
         )
 
-    def test_tver_2018_electoral_code_amendment_metadata_is_linked(self):
-        record = next(item for item in self.data["revision_publications"] if item["id"] == "tver-code-amendment-19-zo-2018")
+    def test_tver_2018_electoral_code_amendment_has_garant_reference(self):
+        record = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "tver-code-amendment-19-zo-2018"
+        )
         self.assertEqual(record["parent_act_id"], "tver-code-20-zo-2003")
         self.assertEqual(record["publication_number"], "6900201805110003")
-        self.assertEqual(record["text_status"], "metadata_only_in_lexifina_tver_catalogue")
+        self.assertEqual(record["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/47471288/")
+        self.assertEqual(record["text_status"], "permitted_reference_text_available_not_archived")
+
+    def test_tver_electoral_code_garant_parent_and_58zo_text_are_recorded(self):
+        act = self.acts["tver-code-20-zo-2003"]
+        self.assertEqual(act["permitted_reference_locator"]["provider"], "garant.ru")
+        self.assertEqual(act["permitted_reference_locator"]["url"], "https://base.garant.ru/16303420/")
+        self.assertEqual(
+            act["permitted_reference_locator"]["status"],
+            "reference_found_current_body_not_consolidated",
+        )
+        audit = json.loads(
+            (ROOT / "data" / "tver_electoral_code_20_zo_source_audit.json")
+            .read_text(encoding="utf-8")
+        )
+        self.assertEqual(audit["conclusion"]["later_amendment_58zo_text_found"], True)
+        self.assertEqual(audit["conclusion"]["current_consolidated_code_proven"], False)
+        self.assertEqual(audit["conclusion"]["coverage_stage"], "locator_recorded")
 
     def test_inventory_validator_passes(self):
         result = subprocess.run(

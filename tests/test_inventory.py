@@ -239,6 +239,27 @@ class CurrentLawInventoryTests(unittest.TestCase):
         code = next(item for item in coverage["acts"] if item["act_id"] == "tver-code-20-zo-2003")
         self.assertEqual(code["stage"], "locator_recorded")
 
+    def test_tver_75zo_garant_reference_is_separate_from_legacy_http_archive(self):
+        parent = self.acts["tver-referendum-law-26-zo-2007"]
+        latest = parent["latest_known_official_amendment"]
+        self.assertEqual(latest["text_status"], "permitted_reference_locator_found_not_archived")
+        self.assertEqual(latest["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(latest["permitted_reference_url"], "https://base.garant.ru/415443089/")
+        self.assertEqual(
+            latest["legacy_archive"]["source_policy_status"],
+            "legacy_http_copy_excluded_from_current_normative_evidence",
+        )
+        self.assertFalse(latest["legacy_archive"]["tls_authenticated"])
+
+        revision = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "tver-referendum-amendment-75-zo-2026"
+        )
+        self.assertEqual(revision["text_status"], "permitted_reference_locator_found_not_archived")
+        self.assertEqual(revision["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(revision["permitted_reference_url"], "https://base.garant.ru/415443089/")
+        self.assertFalse(revision["legacy_archive"]["tls_authenticated"])
+
     def test_tver_code_19zo_text_is_available_from_garant(self):
         record = next(
             item for item in self.data["revision_publications"]

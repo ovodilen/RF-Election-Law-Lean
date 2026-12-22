@@ -295,7 +295,8 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(record["publication_number"], "6900201805110003")
         self.assertEqual(record["permitted_reference_provider"], "garant.ru")
         self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/47471288/")
-        self.assertEqual(record["text_status"], "permitted_reference_text_available_not_archived")
+        self.assertEqual(record["text_status"], "permitted_reference_locator_found_text_not_retrieved")
+        self.assertEqual(record["permitted_reference_retrieval_status"], "not_retrieved_by_web_or_fetch_tool")
 
     def test_tver_electoral_code_garant_parent_and_58zo_text_are_recorded(self):
         act = self.acts["tver-code-20-zo-2003"]

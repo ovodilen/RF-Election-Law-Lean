@@ -204,7 +204,7 @@
         "entry_into_force": "2026-11-10",
         "published_in": "Официальный интернет-портал правовой информации, 10.11.2026, № 6900202611100014; Тверские ведомости, 11–17.11.2026, № 44"
       },
-      "evidentiary_role": "permitted_GARANT_article_excerpt_with_two_operation_targets",
+      "evidentiary_role": "permitted_GARANT_partial_search_excerpt_for_Article_1",
       "text_status": "permitted_reference_excerpt_retrieved_not_archived",
       "article_1_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
       "operations": [
@@ -212,17 +212,22 @@
           "item": 1,
           "target_article": 32,
           "change": "add_point_7_1",
-          "summary": "Дополнен пунктом 7-1 порядок повторного рассмотрения вопроса о заверении списка кандидатов после отмены отказа в заверении."
+          "summary": "If a refusal to certify a candidate list is annulled by the higher election commission or a court, the organizing election commission must reconsider certification no later than one day after the relevant decision.",
+          "excerpt_status": "semantic content visible in GARANT indexed excerpt",
+          "exact_wording_archived": false
         },
         {
           "item": 2,
           "target_article": 34,
           "change": "add_point_7",
-          "summary": "Дополнено правило применения положения, предусмотренного пунктом 14²-1 статьи 35 Федерального закона № 67-ФЗ."
+          "summary": "Adds a rule linked to the case under point 14²-1 of Article 35 of Federal Law No. 67-FZ.",
+          "excerpt_status": "only heading and opening reference visible; operative wording truncated",
+          "exact_wording_archived": false
         }
       ],
-      "content_retrieval_status": "GARANT_search_excerpt_retrieved_article_1_full_page_not_retrieved",
-      "operations_status": "two operation summaries extracted from article page excerpt; exact full article text not archived"
+      "content_retrieval_status": "partial_GARANT_search_excerpt_retrieved_full_Article_1_page_not_retrieved",
+      "operations_status": "Article 32 point 7-1 semantic content is visible in the search excerpt; Article 34 point 7 heading and Federal Law 67-FZ reference are visible but its operative wording is truncated. Neither operation has been transcribed verbatim or applied.",
+      "article_1_excerpt_audit_path": "data/tver_code_58zo_article1_excerpt_audit.json"
     }
   ],
   "conclusion": {
@@ -231,12 +236,12 @@
     "parent_text_change_list_as_of": "2026-06-16",
     "later_amendment_58zo_text_found": true,
     "current_consolidated_code_proven": false,
-    "reason": "GARANT's public parent page exposes the body text with a revision header ending on 26.05.2017 and an amendment-history list through Law No. 34-ZO of 16.06.2026. Individual reference links for Laws No. 19-ZO, 54-ZO and 34-ZO were identified but their full texts were not retrieved in this review. A GARANT search excerpt for the separate Law No. 58-ZO of 09.11.2026 provides summaries of two Article 1 operations targeting Articles 32 and 34; the full Article 1 page was not retrieved, so neither operation is treated as verbatim or applied to Lean modules.",
+    "reason": "GARANT's public parent page exposes the Code body only in the revision header through 26.05.2017 and an amendment-history list through Law No. 34-ZO of 16.06.2026. Individual reference links for Laws No. 19-ZO, 54-ZO and 34-ZO were identified but their full texts were not retrieved in this review. A partial indexed excerpt for Law No. 58-ZO provides the semantic content of the Article 32 addition and only the heading/opening of the Article 34 addition. The full Article 1 page was not retrieved, so neither operation is treated as verbatim or applied to Lean modules.",
     "coverage_stage_changed": false,
     "coverage_stage": "locator_recorded",
     "next_steps": [
       "Retrieve full text of Laws No. 19-ZO (2018), No. 54-ZO (2024), No. 34-ZO (2026) and No. 58-ZO (2026) from their GARANT cards or official pravo.gov.ru publication files.",
-      "For Law No. 58-ZO, verify both operations verbatim from the full Article 1 page before changing Articles 32 and 34 in the source modules; the current two-operation descriptions are only a search-excerpt summary.",
+      "For Law No. 58-ZO, retrieve the complete Article 1 page or official PDF, compare the complete Article 34 point 7 text with the stored partial excerpt, and transcribe both operations verbatim before changing Articles 32 and 34.",
       "Reconstruct the current Code text from the historical GARANT parent body and all subsequent amendments, preserving individual effective-date clauses.",
       "Do not promote coverage until the full current wording has been recovered from permitted provider texts and source hashes are linked."
     ],
@@ -248,6 +253,8 @@
       34
     ],
     "later_amendment_58zo_excerpt_retrieved": true,
-    "later_amendment_58zo_full_article1_retrieved": false
+    "later_amendment_58zo_full_article1_retrieved": false,
+    "later_amendment_58zo_excerpt_path": "data/tver_code_58zo_article1_excerpt_audit.json",
+    "later_amendment_58zo_excerpt_status": "partial_article1_excerpt_not_complete_text"
   }
 }

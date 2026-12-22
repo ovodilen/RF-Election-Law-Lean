@@ -66,7 +66,7 @@
   ],
   "legacy_policy": {
     "action": "exclude_from_normative_evidence",
-    "explanation": "Ранее созданные audit-файлы, пользовательские загрузки и производные модули могут содержать сведения, полученные до введения этого правила, либо ссылки на сторонние домены. Они сохраняются только для истории и анализа происхождения прежних изменений; до повторной сверки по pravo.gov.ru, consultant.ru или garant.ru на них нельзя ссылаться при транскрибировании, проверке поправок, подтверждении текущей редакции, архивировании или повышении coverage. The complete list also includes the old Lexifina text imports and catalogue records described in data/upstream-source-manifest.json; those stored bytes are archival only and their official_source_url fields are bibliographic locators, not proof of retrieval from pravo.gov.ru.",
+    "explanation": "Ранее созданные audit-файлы, пользовательские загрузки и производные модули могут содержать сведения, полученные до введения этого правила, либо ссылки на сторонние домены. Они сохраняются только для истории и анализа происхождения прежних изменений; до повторной сверки по pravo.gov.ru, consultant.ru или garant.ru на них нельзя ссылаться при транскрибировании, проверке поправок, подтверждении текущей редакции, архивировании или повышении coverage. The complete list also includes the old Lexifina text imports and catalogue records described in data/upstream-source-manifest.json; those stored bytes are archival only and their official_source_url fields are bibliographic locators, not proof of retrieval from pravo.gov.ru. The separate GARANT review of Law No. 75-ZO is not a legacy source; it records only the details available on the permitted GARANT act page. The Article 1 page remains inaccessible, so the former 43-operation ledger remains quarantined.",
     "affected_paths": [
       "data/tver_referendum_26_zo_legislative_activity_audit.json",
       "data/tver_referendum_26_zo_external_corroboration_audit.json",
@@ -108,5 +108,8 @@
     "official_publication": "Точный опубликованный документ, размещённый на pravo.gov.ru.",
     "permitted_reference_text": "Текст или история редакций, опубликованные в ConsultantPlus либо ГАРАНТ; не тождественен официальному бинарному файлу.",
     "unverified_or_stale": "Текстовая копия, для которой редакционный заголовок, история изменений или исходные байты не подтверждают нужную редакцию."
-  }
+  },
+  "permitted_source_reviews": [
+    "data/tver_referendum_75_zo_garant_review.json"
+  ]
 }

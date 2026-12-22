@@ -172,14 +172,10 @@
     "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202612100005",
     "effective_date_evidence": {
       "provider": "garant.ru",
-      "source_url": "https://base.garant.ru/16310426/",
-      "parent_act_history_entry": {
-        "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-        "effective_on": "2026-12-10"
-      },
+      "source_url": "https://base.garant.ru/415443089/",
       "effective_from": "2026-12-10",
-      "evidentiary_role": "date shown in the GARANT parent-act amendment history",
-      "note": "Не выводится из прежней визуальной копии с постороннего домена. Точный текст статьи 2 Закона № 75-ЗО требуется повторно сверить по отдельной карточке ГАРАНТ."
+      "evidence_class": "direct_GARANT_act_page_statement",
+      "note": "The separate act page says it enters into force on 10 December 2026. The prior 43-operation OCR ledger is not used to derive this date."
     },
     "transcription_source": "https://base.garant.ru/415443089/",
     "transcription_evidence_class": "permitted_reference_locator_only",
@@ -319,6 +315,46 @@
       "retrieval_transport": "http",
       "tls_authenticated": false,
       "status": "archival_bytes_only_not_approved_evidence"
+    },
+    "garant_review_path": "data/tver_referendum_75_zo_garant_review.json",
+    "garant_review_status": "act_identity_effective_date_and_transition_summary_verified_from_garant; article_1_operations_not_retrieved",
+    "garant_review": {
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/415443089/",
+      "reviewed_on": "2026-12-22",
+      "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
+      "adopted_on": "2026-12-07",
+      "legislative_assembly_passed_on": "2026-11-27",
+      "effective_from": "2026-12-10",
+      "official_publication_number": "6900202612100005",
+      "official_publication_date": "2026-12-10",
+      "transition_summary": {
+        "base_act_article": "37",
+        "base_act_parts": [
+          "10",
+          "11"
+        ],
+        "subject": "Remote opening of special referendum-fund accounts without personal presence",
+        "applies_to_referenda_appointed_after": "2028-01-01",
+        "evidence_class": "garant_page_summary"
+      },
+      "article_1_operations_status": "not_retrieved",
+      "article_1_url": "https://base.garant.ru/415443089/1cafb24d049dcd1e7707a22d98e9858f/",
+      "operations_applied": false,
+      "note": "The GARANT act page itself verifies the act identity, effective date and transition summary. The linked Article 1 page could not be retrieved in this review; the old 43-operation OCR ledger remains excluded."
+    },
+    "transition_summary": {
+      "provider": "garant.ru",
+      "source_url": "https://base.garant.ru/415443089/",
+      "base_act_article": "37",
+      "base_act_parts": [
+        "10",
+        "11"
+      ],
+      "subject": "Remote opening of special referendum-fund accounts without personal presence",
+      "applies_to_referenda_appointed_after": "2028-01-01",
+      "evidence_class": "GARANT_page_summary_not_primary_pdf_transcription",
+      "exact_official_pdf_wording_verified": false
     }
   },
   "scope_history": {

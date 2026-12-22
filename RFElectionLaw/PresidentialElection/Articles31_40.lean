@@ -803,8 +803,7 @@ def article36PartyNominationMaximumSignaturesPerSubject : Nat := 2500
 def article36PartyNominationMaximumSignaturesAbroad : Nat := 2500
 def article36PartySubjectDistributionThresholdNumerator : Nat := 1
 def article36PartySubjectDistributionThresholdDenominator : Nat := 3
-theorem article36_signature_support_thresholds : (article36SelfNominationMinimumSignatures, article36SelfNominationMaximumSignaturesPerSubject, article36SelfNominationMaximumSignaturesAbroad, article36PartyNominationMinimumSignatures, article36PartyNominationMaximumSignaturesPerSubject, article36PartyNominationMaximumSignaturesAbroad, article36PartySubjectDistributionThresholdNumerator, article36PartySubjectDistributionThresholdDenominator) = (300000, 7500, 7500, 100000, 2500, 2500, 1, 3) := by decide
-
+theorem article36_signature_support_thresholds : (article36SelfNominationMinimumSignatures, article36SelfNominationMaximumSignaturesPerSubject, article36SelfNominationMaximumSignaturesAbroad, article36PartyNominationMinimumSignatures, article36PartyNominationMaximumSignaturesPerSubject, article36PartyNominationMaximumSignaturesAbroad, article36PartySubjectDistributionThresholdNumerator, article36PartySubjectDistributionThresholdDenominator) = (300000, 7500, 7500, 100000, 2500, 2500, 1, 3)  := by rfl
 def article36Coverage : ArticleCoverage := {
   articleNumber := 36,
   expectedProvisionIds := ["article-36/paragraph-1", "article-36/paragraph-2", "article-36/paragraph-3", "article-36/paragraph-4", "article-36/paragraph-4¹", "article-36/paragraph-5", "article-36/paragraph-6", "article-36/paragraph-7", "article-36/paragraph-8", "article-36/paragraph-8¹", "article-36/paragraph-9", "article-36/paragraph-10", "article-36/paragraph-11", "article-36/paragraph-12", "article-36/paragraph-13", "article-36/paragraph-14"],

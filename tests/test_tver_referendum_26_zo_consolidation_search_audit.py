@@ -83,7 +83,7 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         )
         for amendment in chain["amendment_pages"]:
             self.assertEqual(urlparse(amendment["url"]).hostname, "base.garant.ru")
-        self.assertEqual(chain["status"], "approved_references_identified_not_yet_reconciled")
+        self.assertEqual(chain["status"], "all_ten_amendment_history_entries_identified_on_garant_not_yet_reconciled")
 
     def test_garant_reference_does_not_promote_current_consolidated_coverage(self):
         parent = self.audit["parent_act"]

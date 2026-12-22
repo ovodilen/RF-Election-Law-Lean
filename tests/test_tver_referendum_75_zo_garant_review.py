@@ -45,7 +45,7 @@ class TverReferendum75ZOGarantReviewTests(unittest.TestCase):
         self.assertEqual(article_1["retrieval_status"], "not_retrieved_by_review_tool")
         self.assertIsNone(article_1["operation_count"])
         self.assertFalse(article_1["operations_transcribed"])
-        self.assertFalse(self.audit["reconciliation_status"]["base_act_articles_updated"])
+        self.assertEqual(self.audit["reconciliation_status"]["base_act_articles_updated"], "none")
         self.assertEqual(
             self.audit["reconciliation_status"]["prior_43_item_ledger"],
             "excluded_from_new_normative_evidence",

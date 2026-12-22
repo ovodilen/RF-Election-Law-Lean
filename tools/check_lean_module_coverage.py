@@ -16,17 +16,33 @@ def module_name(path: Path) -> str:
 
 def imports(path: Path) -> list[str]:
     result = []
+    comment_depth = 0
     for line in path.read_text(encoding="utf-8").splitlines():
-        stripped = line.strip()
+        visible = []
+        index = 0
+        while index < len(line):
+            if line.startswith("/-", index):
+                comment_depth += 1
+                index += 2
+            elif line.startswith("-/", index) and comment_depth:
+                comment_depth -= 1
+                index += 2
+            elif comment_depth:
+                index += 1
+            elif line.startswith("--", index):
+                break
+            else:
+                visible.append(line[index])
+                index += 1
+        stripped = "".join(visible).strip()
         if not stripped.startswith("import "):
             continue
-        declaration = stripped.removeprefix("import ").split("--", 1)[0]
+        declaration = stripped.removeprefix("import ")
         result.extend(
             name for name in declaration.split()
             if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", name)
         )
     return result
-
 
 def main() -> int:
     source_files = [ROOT / "RFElectionLaw.lean", *sorted((ROOT / MODULE_PREFIX).rglob("*.lean"))]

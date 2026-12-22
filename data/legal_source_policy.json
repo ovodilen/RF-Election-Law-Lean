@@ -101,14 +101,15 @@
       "sources/federal/2025-33-FZ/future-2028-01-01/article-91.md",
       "sources/federal/2025-33-FZ/future-2028-01-01/article-94.md",
       "sources/tver-catalogue/2018-70-ZO.md",
-      "sources/tver-catalogue/2018-19-ZO-amendment.md",
-      "data/tver_referendum_75_zo_garant_review.json",
-      "tests/test_tver_referendum_75_zo_garant_review.py"
+      "sources/tver-catalogue/2018-19-ZO-amendment.md"
     ]
   },
   "source_classification": {
     "official_publication": "Точный опубликованный документ, размещённый на pravo.gov.ru.",
     "permitted_reference_text": "Текст или история редакций, опубликованные в ConsultantPlus либо ГАРАНТ; не тождественен официальному бинарному файлу.",
     "unverified_or_stale": "Текстовая копия, для которой редакционный заголовок, история изменений или исходные байты не подтверждают нужную редакцию."
-  }
+  },
+  "permitted_source_reviews": [
+    "data/tver_referendum_75_zo_garant_review.json"
+  ]
 }

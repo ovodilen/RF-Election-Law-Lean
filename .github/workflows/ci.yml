@@ -17,6 +17,7 @@ jobs:
   lean:
     name: Lean build
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -88,7 +89,9 @@ jobs:
       - run: python tools/export_articles35_37_rules.py
       - run: python tools/export_article38_rules.py
       - run: python tools/check_lean_module_coverage.py
-      - uses: leanprover/lean-action@v1
+      - name: Build complete Lean library
+        uses: leanprover/lean-action@v1
+        timeout-minutes: 30
         with:
           build: true
 

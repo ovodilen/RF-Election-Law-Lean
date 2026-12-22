@@ -131,6 +131,12 @@ def validate(data: dict) -> list[str]:
             errors.append(f"{prefix} URL must use the official portal")
         if not valid_iso_date(revision.get("publication_date")):
             errors.append(f"{prefix} publication_date must be an ISO date")
+        reference_url = revision.get("permitted_reference_url")
+        if reference_url is not None:
+            if not is_permitted_legal_source_url(reference_url):
+                errors.append(f"{prefix}.permitted_reference_url must use an approved legal source")
+            if revision.get("permitted_reference_provider") != legal_source_provider(reference_url):
+                errors.append(f"{prefix}.permitted_reference_provider must match its URL host")
         number = revision.get("publication_number", "")
         if not isinstance(number, str) or not number.isdigit():
             errors.append(f"{prefix} publication_number must contain only digits")

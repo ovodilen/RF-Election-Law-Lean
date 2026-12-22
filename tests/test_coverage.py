@@ -62,6 +62,23 @@ class CoverageTests(unittest.TestCase):
         }
         return record
 
+    def test_consultant_and_garant_archives_require_provider_and_source_class(self):
+        for provider, url in (
+            ("consultant.ru", "https://www.consultant.ru/document/cons_doc_LAW_533418/"),
+            ("garant.ru", "https://base.garant.ru/16310426/"),
+        ):
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                record = self.proofs_checked_fixture(root)
+                record["official_text_artifact"]["source_url"] = url
+                record["official_text_artifact"]["source_provider"] = provider
+                record["official_text_artifact"]["source_class"] = "permitted_reference_text"
+                self.assertEqual(validate(self.inventory, self.coverage, root=root), [])
+
+                record["official_text_artifact"].pop("source_provider")
+                errors = validate(self.inventory, self.coverage, root=root)
+                self.assertTrue(any("source_provider must match" in error for error in errors))
+
     def test_archived_text_source_url_uses_only_approved_providers(self):
         for url in (
             "https://publication.pravo.gov.ru/document/0001202605020015",

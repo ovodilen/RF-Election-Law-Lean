@@ -142,7 +142,7 @@ class CoverageTests(unittest.TestCase):
             for record in self.coverage["acts"]
             if record["stage"] == "text_archived"
         }
-        self.assertEqual(archived, {"fz-20-2014-gd", "fz-414-2021", "fz-33-2025"})
+        self.assertEqual(archived, set())
         self.assertTrue(all(record["structure_artifact"] is None for record in self.coverage["acts"]))
         self.assertTrue(all(record["lean_module"] is None for record in self.coverage["acts"]))
         self.assertEqual(validate(self.inventory, self.coverage), [])

@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from legal_sources import is_permitted_legal_source_url
+from legal_sources import is_permitted_legal_source_url, legal_source_provider
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY_PATH = ROOT / "data" / "inventory.json"
@@ -258,6 +258,18 @@ def validate(
                         errors.append(f"{prefix}.official_text_artifact missing {field}")
                 if not is_permitted_legal_source_url(official_text.get("source_url", "")):
                     errors.append(f"{prefix}.official_text_artifact source_url must use pravo.gov.ru, consultant.ru or garant.ru")
+                provider = legal_source_provider(official_text.get("source_url", ""))
+                source_provider = official_text.get("source_provider")
+                source_class = official_text.get("source_class")
+                if provider in {"consultant.ru", "garant.ru"}:
+                    if source_provider != provider:
+                        errors.append(f"{prefix}.official_text_artifact source_provider must match {provider}")
+                    if source_class != "permitted_reference_text":
+                        errors.append(f"{prefix}.official_text_artifact source_class must be permitted_reference_text")
+                elif source_provider is not None and source_provider != provider:
+                    errors.append(f"{prefix}.official_text_artifact source_provider must match its URL host")
+                elif source_class is not None and source_class != "official_publication":
+                    errors.append(f"{prefix}.official_text_artifact source_class for pravo.gov.ru must be official_publication")
                 paths = [entry.get("path", "") for entry in official_text.get("files", [])]
                 if not paths:
                     paths = [official_text.get("path", "")]

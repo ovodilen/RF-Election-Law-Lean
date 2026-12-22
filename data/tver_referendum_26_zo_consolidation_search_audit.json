@@ -174,9 +174,20 @@
         "year_2015_official_part_issue_23_inside_catalogued_range": true,
         "actual_issue_2007_17_retrieved": false,
         "actual_issue_2015_23_retrieved": false,
-        "exact_target_issue_viewer_object_confirmed": false
+        "exact_target_issue_viewer_object_confirmed": false,
+        "catalogue_source_kind": "Russian State Library official national library serial catalogue",
+        "catalogue_identifies_publishers": [
+          "Законодательное Собрание Тверской области",
+          "Правительство Тверской области"
+        ],
+        "fragment_order_url": "https://search.rsl.ru/ru/fragment-eorder/rsl01004553643",
+        "fragment_order_service_status": "paid",
+        "fragment_order_limit": "Only a short fragment can be supplied remotely; the complete original may be consulted free of charge in an RSL reading room.",
+        "non_reader_access_route": "Register for an RSL reader card, then order documents through the personal account and visit the RSL reading room.",
+        "original_2007_issue_17_confirmed_by_rsl_catalogue": false,
+        "primary_access_possible_in_reading_room": true
       },
-      "assessment": "The RSL catalogue confirms holdings under code OG О 4-г/75 and a serial-level free viewer/fragment-copy route. The visible composition does not separately identify the main 2007 issue No. 17; it lists only the 2007 «Литературная Тверь» supplements. The 2015 official-part range includes No. 23. Neither target issue has been opened or retrieved in this audit."
+      "assessment": "The RSL catalogue confirms institutional holdings of the newspaper under code OG О 4-г/75 and identifies the Legislative Assembly and regional Government as its publishers. It does not separately identify the 2007 main issue No. 17 in the visible issue composition. The remote fragment-copy service is paid and limited to a short fragment; the complete original can be consulted free of charge in an RSL reading room after obtaining a reader card. Neither the target issue nor any pages of Law No. 26-ZO have been retrieved."
     },
     {
       "source_id": "integrum-tver-vedomosti-archive-index",
@@ -273,6 +284,29 @@
         "primary_newspaper_issue_retrieved": false
       },
       "assessment": "The LawMix secondary transcription reproduces Article 1 item 4 of Law No. 40-ZO and the exact inserted Article 40 part 9 phrase with instrumental «Федеральным законом». GARANT secondary bibliographic metadata identifies the official Internet publication date (03.06.2015) and Tver Vedomosti No. 23 (05.06.2015), but the primary PDF/newspaper issue has not been retrieved. This corroborates the historical wording but does not authenticate the 2015 publication or current consolidated parent-law text."
+    },
+    {
+      "source_id": "zsto-official-legislation-search-interface",
+      "source_kind": "official_regional_legislative_body_document_search_interface",
+      "name": "Законодательное Собрание Тверской области — раздел «Законодательство»",
+      "url": "https://www.zsto.ru/activity/legislation/",
+      "observed_on": "2026-12-22",
+      "is_official_legislative_body_website": true,
+      "observations": {
+        "search_fields_visible": [
+          "название НПА",
+          "дата принятия НПА",
+          "номер НПА",
+          "вид",
+          "созыв",
+          "заседание"
+        ],
+        "default_visible_results": "The visible listing is limited to recent 2026 regional laws.",
+        "exact_2007_law_26_zo_entry_retrieved": false,
+        "search_form_submitted": false,
+        "direct_document_url_for_2007_law_established": false
+      },
+      "assessment": "This is an official Legislative Assembly discovery interface and offers fields suitable for searching the 2007 act by title, date and number. The page inspected in this audit showed a recent 2026 listing; the search form was not submitted and no exact 2007 document entry or direct text URL was established. This is a discovery route only, not a document locator."
     }
   ],
   "conclusion": {
@@ -296,12 +330,16 @@
         "candidate_locators": [
           "garant-law26-original-publication-metadata",
           "rsl-tver-vedomosti-serial-catalogue",
-          "integrum-tver-vedomosti-archive-index"
+          "integrum-tver-vedomosti-archive-index",
+          "zsto-official-legislation-search-interface"
         ],
-        "access_route": "RSL serial record 01004553643 (serial-level viewer and fragment-copy route) or Integrum regional-media archive 09.05.1997–11.12.2008.",
+        "access_route": "Search the official Legislative Assembly document database by title/date/number; if it does not expose the original publication copy, use RSL serial record 01004553643 / holdings code OG О 4-г/75. RSL allows the full original to be read free in its reading room after reader-card registration; remote fragment orders are paid and limited to a short fragment. Integrum is an alternative archive enquiry route.",
         "target_issue_separately_confirmed": false,
         "actual_document_retrieved": false,
-        "next_action": "Search/open the exact issue in the RSL viewer or request the relevant newspaper fragment; alternatively ask Integrum to confirm and supply issue No. 17."
+        "next_action": "Search the exact 12.04.2007 No. 26-ZO entry in the official ZSTO legislation database. In parallel, obtain the full 13–19.04.2007 issue No. 17 from RSL in its reading room or ask Integrum to confirm and supply that exact issue.",
+        "rsl_reader_card_required_for_full_reading_room_access": true,
+        "rsl_remote_fragment_order_paid": true,
+        "rsl_remote_fragment_order_full_copy_available": false
       },
       {
         "route_id": "law-40-zo-original-publication-2015",
@@ -324,7 +362,9 @@
       "source_mismatches_resolved": false,
       "current_consolidated_parent_act_proven": false,
       "coverage_stage_changed": false,
-      "coverage_stage": "locator_pending"
+      "coverage_stage": "locator_pending",
+      "primary_full_text_access_route_identified": true,
+      "primary_full_text_retrieval_completed": false
     }
   }
 }

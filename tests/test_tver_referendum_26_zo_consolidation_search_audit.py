@@ -83,7 +83,21 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         )
         for amendment in chain["amendment_pages"]:
             self.assertEqual(urlparse(amendment["url"]).hostname, "base.garant.ru")
-        self.assertEqual(chain["status"], "all_ten_amendment_history_entries_identified_on_garant_not_yet_reconciled")
+        self.assertEqual(chain["status"], "ten_GARANT_history_links_identified; individual_amendment_texts_not_retrieved_or_reconciled")
+
+    def test_individual_amendment_links_are_not_claimed_as_retrieved_text(self):
+        for source in self.audit["sources"][1:]:
+            self.assertEqual(source["provider"], "garant.ru")
+            if source["source_id"] == "garant-amendment-75zo-2026":
+                self.assertEqual(
+                    source["content_retrieval_status"],
+                    "act_page_retrieved_article_1_page_not_retrieved",
+                )
+            else:
+                self.assertEqual(
+                    source["content_retrieval_status"],
+                    "locator_identified_full_text_not_retrieved_in_this_review",
+                )
 
     def test_garant_reference_does_not_promote_current_consolidated_coverage(self):
         parent = self.audit["parent_act"]

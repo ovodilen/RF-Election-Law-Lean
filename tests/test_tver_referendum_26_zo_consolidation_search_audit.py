@@ -95,9 +95,9 @@ class TverReferendum26ZOConsolidationSearchAuditTests(unittest.TestCase):
         checks = source["observations"]["page_level_corroboration"]
         self.assertEqual([row["pdf_page_number"] for row in checks], [1, 55])
         self.assertIn('(далее - Федеральный закон)', checks[0]["visually_observed_quote"])
-        self.assertIn("документации", checks[1]["result"]) if False else None
-        self.assertIn("Федеральным законом", checks[1]["visually_observed_quote"])
-        self.assertIn("Федерального закона", checks[1]["required_old_phrase_from_amendment"])
+        self.assertIn("Федеральным законом, иными федеральными законами", checks[1]["visually_observed_quote"])
+        self.assertEqual(checks[1]["observed_old_phrase"], "Федеральным законом")
+        self.assertEqual(checks[1]["required_old_phrase_from_amendment"], "Федерального закона")
         self.assertTrue(all(row["evidence_role"] == "secondary_historical_copy_only" for row in checks))
         self.assertEqual(self.audit["page_level_corroboration"]["effect_on_coverage"], "none; coverage remains locator_pending")
 

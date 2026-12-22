@@ -519,5 +519,17 @@
     "finding": "The official committee record discusses a bill sponsored by the Tver Oblast Election Commission to amend Law No. 26-ZO, identifies Federal Law No. 130-FZ among the federal changes motivating alignment, and recommends the bill for adoption in two readings.",
     "locator_status_changed": false,
     "coverage_stage_changed": false
-  }
+  },
+  "related_amendment_audits": [
+    {
+      "path": "data/fz67_130fz_amendment_impact_audit.json",
+      "checked_on": "2026-12-22",
+      "source_id": "gb-dnr-secondary-full-text-130fz",
+      "relation": "Federal Law No. 130-FZ is one of the federal amendments cited by the Tver Oblast Legislative Assembly committee record as prompting alignment of Law No. 26-ZO.",
+      "evidence_role": "secondary_impact_navigation_only",
+      "official_binary_archived": false,
+      "parent_act_26_zo_amendment_status": "not_applied",
+      "coverage_stage_changed": false
+    }
+  ]
 }

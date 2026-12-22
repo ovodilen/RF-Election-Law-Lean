@@ -455,8 +455,8 @@
     "Apply 2026 amendment operations only after each operation has been verified against the authenticated primary copy and its effective-date rule.",
     "Locate or obtain a primary source that resolves the second Article 48(5) replacement in Law No. 26-ZO item 11: «хранится не менее одного года» → «хранится не менее одного года со дня опубликования итогов голосования и результатов референдума». Neither phrase appears in the MHTML source block or structured Article 48(5); do not reconstruct it.",
     "Resolve the Law No. 26-ZO Article 1 item 8(c) / Article 44(17) conflict: the page 4 scan says to delete «членах участковой комиссии референдума с правом совещательного голоса», while the MHTML still contains that exact deletion target and the damaged surrounding fragment «сведения о, проводивших голосование вне помещения для голосования».",
-    "Retrieve and inspect the actual issue «Тверских ведомостей» № 17 (13–19.04.2007), rather than relying on GARANT bibliographic metadata or archive date-range coverage. RSL catalogue record 01004553643 and the Integrum 1997–2008 regional archive are candidate routes, but the exact issue copy has not been retrieved.",
-    "Retrieve and inspect the official part of «Тверских ведомостей» № 23 (05.06.2015), containing the publication of Law No. 40-ZO. The RSL 2015 official-part range № 1/2–52 and Integrum 2004–2024 regional-press archive are candidate routes, but the exact issue copy has not been retrieved."
+    "Retrieve and inspect the official part of «Тверских ведомостей» № 23 (05.06.2015), containing the publication of Law No. 40-ZO. The RSL 2015 official-part range № 1/2–52 and Integrum 2004–2024 regional-press archive are candidate routes, but the exact issue copy has not been retrieved.",
+    "Obtain the original issue «Тверских ведомостей» № 17 (13–19.04.2007). The official Legislative Assembly search interface offers title/date/number fields but has not yet returned an exact document entry; the RSL catalogue confirms newspaper holdings (OG О 4-г/75), but the main 2007 issue № 17 is not separately listed in its visible composition. RSL states that the complete original can be consulted free in its reading room after reader-card registration; remote fragment orders are paid and limited to a short fragment. The exact issue has not been retrieved."
   ],
   "consolidation_search_audit": {
     "path": "data/tver_referendum_26_zo_consolidation_search_audit.json",
@@ -531,5 +531,19 @@
       "parent_act_26_zo_amendment_status": "not_applied",
       "coverage_stage_changed": false
     }
-  ]
+  ],
+  "primary_publication_retrieval_route": {
+    "checked_on": "2026-12-22",
+    "audit_path": "data/tver_referendum_26_zo_consolidation_search_audit.json",
+    "official_zsto_search_url": "https://www.zsto.ru/activity/legislation/",
+    "official_zsto_search_status": "interface_found_search_not_submitted_exact_entry_not_retrieved",
+    "rsl_catalogue_url": "https://search.rsl.ru/ru/record/01004553643",
+    "rsl_holding_code": "OG О 4-г/75",
+    "rsl_issue_target": "Тверские ведомости, № 17, 13–19.04.2007",
+    "rsl_full_original_access": "free_consultation_in_RSL_reading_room_after_reader_card_registration",
+    "rsl_remote_fragment_service": "paid_short_fragment_only",
+    "exact_primary_issue_retrieved": false,
+    "official_locator_status_changed": false,
+    "coverage_stage_changed": false
+  }
 }

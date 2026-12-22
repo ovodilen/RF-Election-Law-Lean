@@ -83,6 +83,7 @@ jobs:
       - run: python tools/export_tver_local_referendum_articles61_64_rules.py --check
       - run: python tools/export_articles35_37_rules.py
       - run: python tools/export_article38_rules.py
+      - run: python tools/check_lean_module_coverage.py
       - uses: leanprover/lean-action@v1
         with:
           build: true

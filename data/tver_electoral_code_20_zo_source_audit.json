@@ -116,7 +116,6 @@
     "approved_reference_provider": "garant.ru",
     "parent_text_change_list_as_of": "2026-06-16",
     "later_amendment_58zo_text_found": true,
-    "current_consolidated_code_as_of": "2026-12-22",
     "current_consolidated_code_proven": false,
     "reason": "The parent Code page shows a text/change list through 16.06.2026, while the later 09.11.2026 Law No. 58-ZO is available as an individual GARANT document and changes Articles 34 and 36. It has not yet been applied or reconciled against the project's derived Code articles.",
     "coverage_stage_changed": false,
@@ -127,6 +126,7 @@
       "Compare and apply the 58-ZO operations to Code Articles 34 and 36, preserving the prior text as a historical version.",
       "Check each amendment's entry-into-force rule before updating article-level current text.",
       "Do not promote coverage until the complete current wording is reconstructed from approved provider texts and source hashes are linked."
-    ]
+    ],
+    "target_current_edition_as_of": "2026-12-22"
   }
 }

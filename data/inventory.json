@@ -188,7 +188,7 @@
         "status": "reference_found_current_body_not_consolidated",
         "body_revision_as_of": "2017-05-26",
         "amendment_history_as_of": "2026-06-16",
-        "note": "Публичное тело текста на ГАРАНТ имеет заголовок редакции по 26.05.2017; список поправок на этой странице доходит до Закона № 34-ЗО от 16.06.2026. Более поздний Закон № 58-ЗО от 09.11.2026 отдельно размещён на ГАРАНТ и вносит изменения в статьи 32 и 34; он ещё не применён к тексту кодекса в проекте."
+        "note": "Публичное тело текста на ГАРАНТ имеет заголовок редакции по 26.05.2017; список поправок на этой странице доходит до Закона № 34-ЗО от 16.06.2026. Ссылки на последующие поправки, включая № 58-ЗО от 09.11.2026, записаны как разрешённые локаторы; полные тексты отдельных поправок не получены в этой проверке, кроме отдельного поискового фрагмента по двум пунктам статьи 1 № 58-ЗО. Поправки ещё не применены к тексту кодекса."
       }
     },
     {
@@ -267,17 +267,20 @@
       "publication_date": "2026-11-10",
       "url": "https://publication.pravo.gov.ru/document/6900202611100014",
       "role": "latest_known_amendment",
-      "text_status": "permitted_reference_text_available_not_archived",
+      "text_status": "permitted_reference_excerpt_retrieved_not_archived",
       "permitted_reference_url": "https://base.garant.ru/415251283/",
       "permitted_reference_provider": "garant.ru",
-      "discovery_note": "Full individual amendment text is available on GARANT. The official publication remains publication number 6900202611100014 at pravo.gov.ru. This GARANT text has not yet been archived or applied to the project's Electoral Code article modules.",
+      "discovery_note": "The GARANT Article 1 search excerpt identifies changes to Articles 32 and 34. Only the Article 32 addition is visible semantically; the Article 34 addition is truncated. The official publication remains publication number 6900202611100014 at pravo.gov.ru. This partial excerpt is not a full-text artifact and has not been applied to the project's Electoral Code article modules.",
       "permitted_reference_article1_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
       "target_articles": [
         32,
         34
       ],
       "operation_count": 2,
-      "observed_effective_on": "2026-11-10"
+      "observed_effective_on": "2026-11-10",
+      "permitted_reference_retrieval_status": "partial GARANT Article 1 search excerpt retrieved; full article page not retrieved",
+      "text_note": "GARANT search excerpt provides the semantic content of the Article 32 point 7-1 addition and only the heading/opening of the Article 34 point 7 addition. Full Article 1 is not archived; neither operation is treated as verbatim or applied to Code modules.",
+      "permitted_reference_excerpt_audit_path": "data/tver_code_58zo_article1_excerpt_audit.json"
     },
     {
       "id": "tver-code-amendment-34-zo-2026",
@@ -286,7 +289,9 @@
       "publication_number": "6900202606160002",
       "publication_date": "2026-06-16",
       "url": "https://publication.pravo.gov.ru/document/6900202606160002",
-      "role": "amendment_source"
+      "role": "amendment_source",
+      "text_status": "permitted_reference_locator_found_text_not_retrieved",
+      "permitted_reference_retrieval_status": "not_retrieved_by_web_or_fetch_tool"
     },
     {
       "id": "tver-code-amendment-54-zo-2024",
@@ -295,7 +300,9 @@
       "publication_number": "6900202412210005",
       "publication_date": "2024-12-21",
       "url": "https://publication.pravo.gov.ru/document/6900202412210005",
-      "role": "amendment_source"
+      "role": "amendment_source",
+      "text_status": "permitted_reference_locator_found_text_not_retrieved",
+      "permitted_reference_retrieval_status": "not_retrieved_by_web_or_fetch_tool"
     },
     {
       "id": "tver-referendum-amendment-26-zo-2022",
@@ -304,7 +311,19 @@
       "publication_number": "6900202207130015",
       "publication_date": "2022-07-13",
       "url": "https://publication.pravo.gov.ru/document/6900202207130015",
-      "role": "amendment_source"
+      "role": "amendment_source",
+      "permitted_reference_provider": "garant.ru",
+      "permitted_reference_url": "https://base.garant.ru/404989323/",
+      "text_status": "permitted_reference_metadata_retrieved_text_not_retrieved",
+      "permitted_reference_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 amendment text not retrieved",
+      "metadata_review": {
+        "url": "https://base.garant.ru/404989323/",
+        "title": "Закон Тверской области от 13 июля 2022 г. N 26-ЗО",
+        "adopted_on": "2022-06-30",
+        "effective_on": "2022-07-13",
+        "publication_number": "6900202207130015",
+        "publication_date": "2022-07-13"
+      }
     },
     {
       "id": "tver-referendum-amendment-83-zo-2023",
@@ -313,7 +332,19 @@
       "publication_number": "6900202312260001",
       "publication_date": "2023-12-26",
       "url": "https://publication.pravo.gov.ru/document/6900202312260001",
-      "role": "latest_known_amendment"
+      "role": "latest_known_amendment",
+      "permitted_reference_provider": "garant.ru",
+      "permitted_reference_url": "https://base.garant.ru/408284405/",
+      "text_status": "permitted_reference_metadata_retrieved_text_not_retrieved",
+      "permitted_reference_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 amendment text not retrieved",
+      "metadata_review": {
+        "url": "https://base.garant.ru/408284405/",
+        "title": "Закон Тверской области от 25 декабря 2023 г. N 83-ЗО",
+        "adopted_on": "2023-12-21",
+        "effective_on": "2023-12-26",
+        "publication_number": "6900202312260001",
+        "publication_date": "2023-12-26"
+      }
     },
     {
       "id": "federal-33fz-amendment-85fz-2026",
@@ -353,9 +384,10 @@
       "publication_date": "2018-05-11",
       "url": "https://publication.pravo.gov.ru/Document/View/6900201805110003",
       "role": "amendment_source",
-      "text_status": "permitted_reference_text_available_not_archived",
+      "text_status": "permitted_reference_locator_found_text_not_retrieved",
       "permitted_reference_url": "https://base.garant.ru/47471288/",
-      "permitted_reference_provider": "garant.ru"
+      "permitted_reference_provider": "garant.ru",
+      "permitted_reference_retrieval_status": "not_retrieved_by_web_or_fetch_tool"
     },
     {
       "id": "tver-referendum-amendment-75-zo-2026",

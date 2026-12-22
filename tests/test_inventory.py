@@ -226,7 +226,7 @@ class CurrentLawInventoryTests(unittest.TestCase):
         )
         self.assertEqual(record["text_status"], "not_archived")
 
-    def test_tver_code_58zo_text_is_available_from_garant_but_not_archived(self):
+    def test_tver_code_58zo_article_excerpt_is_recorded_without_claiming_full_text(self):
         record = next(
             item for item in self.data["revision_publications"]
             if item["id"] == "tver-code-amendment-58-zo-2026"
@@ -234,10 +234,67 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(record["publication_number"], "6900202611100014")
         self.assertEqual(record["permitted_reference_provider"], "garant.ru")
         self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/415251283/")
-        self.assertEqual(record["text_status"], "permitted_reference_text_available_not_archived")
+        self.assertEqual(record["text_status"], "permitted_reference_excerpt_retrieved_not_archived")
+        self.assertEqual(record["permitted_reference_retrieval_status"], "partial GARANT Article 1 search excerpt retrieved; full article page not retrieved")
+        self.assertEqual(
+            record["permitted_reference_excerpt_audit_path"],
+            "data/tver_code_58zo_article1_excerpt_audit.json",
+        )
         coverage = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))
         code = next(item for item in coverage["acts"] if item["act_id"] == "tver-code-20-zo-2003")
         self.assertEqual(code["stage"], "locator_recorded")
+
+    def test_tver_58zo_excerpt_audit_does_not_claim_complete_wording_or_apply_operations(self):
+        audit = json.loads(
+            (ROOT / "data" / "tver_code_58zo_article1_excerpt_audit.json")
+            .read_text(encoding="utf-8")
+        )
+        self.assertEqual(audit["provider"], "garant.ru")
+        self.assertEqual(
+            audit["retrieval_status"],
+            "partial_article1_excerpt_retrieved_full_page_not_retrieved",
+        )
+        self.assertEqual(audit["legal_review"]["two_target_articles_confirmed"], [32, 34])
+        self.assertTrue(audit["legal_review"]["item_1_semantic_summary_available"])
+        self.assertTrue(audit["legal_review"]["item_2_semantic_summary_partial"])
+        self.assertFalse(audit["legal_review"]["exact_wording_archived"])
+        self.assertFalse(audit["legal_review"]["operations_applied_to_code_modules"])
+        self.assertFalse(audit["legal_review"]["current_code_consolidation_proven"])
+        self.assertEqual(audit["operations"][0]["target_article"], 32)
+        self.assertEqual(audit["operations"][1]["target_article"], 34)
+        self.assertFalse(audit["operations"][0]["exact_wording_archived"])
+        self.assertFalse(audit["operations"][1]["exact_wording_archived"])
+
+    def test_tver_referendum_2022_and_2023_garant_cards_are_metadata_only(self):
+        expected = {
+            "tver-referendum-amendment-26-zo-2022": (
+                "https://base.garant.ru/404989323/",
+                "6900202207130015",
+                "2022-07-13",
+            ),
+            "tver-referendum-amendment-83-zo-2023": (
+                "https://base.garant.ru/408284405/",
+                "6900202312260001",
+                "2023-12-26",
+            ),
+        }
+        for act_id, (url, publication_number, effective_on) in expected.items():
+            record = next(
+                item for item in self.data["revision_publications"]
+                if item["id"] == act_id
+            )
+            self.assertEqual(record["permitted_reference_provider"], "garant.ru")
+            self.assertEqual(record["permitted_reference_url"], url)
+            self.assertEqual(
+                record["text_status"],
+                "permitted_reference_metadata_retrieved_text_not_retrieved",
+            )
+            self.assertEqual(
+                record["permitted_reference_retrieval_status"],
+                "GARANT indexed card metadata retrieved; Article 1 amendment text not retrieved",
+            )
+            self.assertEqual(record["metadata_review"]["publication_number"], publication_number)
+            self.assertEqual(record["metadata_review"]["effective_on"], effective_on)
 
     def test_tver_75zo_garant_reference_is_separate_from_legacy_http_archive(self):
         parent = self.acts["tver-referendum-law-26-zo-2007"]
@@ -260,13 +317,15 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(revision["permitted_reference_url"], "https://base.garant.ru/415443089/")
         self.assertFalse(revision["legacy_archive"]["tls_authenticated"])
 
-    def test_tver_code_19zo_text_is_available_from_garant(self):
+    def test_tver_code_19zo_garant_locator_is_not_mislabeled_as_retrieved_text(self):
         record = next(
             item for item in self.data["revision_publications"]
             if item["id"] == "tver-code-amendment-19-zo-2018"
         )
         self.assertEqual(record["permitted_reference_provider"], "garant.ru")
         self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/47471288/")
+        self.assertEqual(record["text_status"], "permitted_reference_locator_found_text_not_retrieved")
+        self.assertEqual(record["permitted_reference_retrieval_status"], "not_retrieved_by_web_or_fetch_tool")
 
     def test_legacy_committee_audit_is_quarantined_from_current_evidence(self):
         audit = json.loads(
@@ -292,7 +351,8 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(record["publication_number"], "6900201805110003")
         self.assertEqual(record["permitted_reference_provider"], "garant.ru")
         self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/47471288/")
-        self.assertEqual(record["text_status"], "permitted_reference_text_available_not_archived")
+        self.assertEqual(record["text_status"], "permitted_reference_locator_found_text_not_retrieved")
+        self.assertEqual(record["permitted_reference_retrieval_status"], "not_retrieved_by_web_or_fetch_tool")
 
     def test_tver_electoral_code_garant_parent_and_58zo_text_are_recorded(self):
         act = self.acts["tver-code-20-zo-2003"]

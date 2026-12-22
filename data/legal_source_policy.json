@@ -110,6 +110,7 @@
     "unverified_or_stale": "Текстовая копия, для которой редакционный заголовок, история изменений или исходные байты не подтверждают нужную редакцию."
   },
   "permitted_source_reviews": [
-    "data/tver_referendum_75_zo_garant_review.json"
+    "data/tver_referendum_75_zo_garant_review.json",
+    "data/tver_code_58zo_article1_excerpt_audit.json"
   ]
 }

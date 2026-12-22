@@ -40,7 +40,7 @@ class TverReferendumPermittedSourceTests(unittest.TestCase):
             self.assertTrue(page["url"].startswith("https://base.garant.ru/"))
         self.assertEqual(
             self.source_chain["permitted_reference_sources"]["status"],
-            "all_ten_amendment_history_entries_identified_on_garant_not_yet_reconciled",
+            "ten GARANT history links identified; indexed metadata for the 2022 and 2023 cards and the 75-ZO act page reviewed; no complete amendment Article 1 text archived",
         )
 
     def test_reference_locator_does_not_upgrade_official_locator_or_coverage(self):

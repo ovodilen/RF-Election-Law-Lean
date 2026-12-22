@@ -490,48 +490,73 @@
     "amendment_pages": [
       {
         "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО",
-        "url": "https://base.garant.ru/415443089/"
+        "url": "https://base.garant.ru/415443089/",
+        "content_retrieval_status": "GARANT act page retrieved; Article 1 page not retrieved",
+        "review_path": "data/tver_referendum_75_zo_garant_review.json"
       },
       {
         "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
-        "url": "https://base.garant.ru/408284405/"
+        "url": "https://base.garant.ru/408284405/",
+        "content_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 text not retrieved",
+        "metadata_review": {
+          "adopted_on": "2023-12-21",
+          "signed_on": "2023-12-25",
+          "effective_on": "2023-12-26",
+          "official_publication_number": "6900202312260001",
+          "official_publication_date": "2023-12-26"
+        }
       },
       {
         "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
-        "url": "https://base.garant.ru/404989323/"
+        "url": "https://base.garant.ru/404989323/",
+        "content_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 text not retrieved",
+        "metadata_review": {
+          "adopted_on": "2022-06-30",
+          "signed_on": "2022-07-13",
+          "effective_on": "2022-07-13",
+          "official_publication_number": "6900202207130015",
+          "official_publication_date": "2022-07-13"
+        }
       },
       {
         "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
-        "url": "https://base.garant.ru/401399641/"
+        "url": "https://base.garant.ru/401399641/",
+        "content_retrieval_status": "locator identified; full amendment text not retrieved"
       },
       {
         "citation": "Закон Тверской области от 06.11.2019 № 65-ЗО",
-        "url": "https://base.garant.ru/72973404/"
+        "url": "https://base.garant.ru/72973404/",
+        "content_retrieval_status": "locator identified; full amendment text not retrieved"
       },
       {
         "citation": "Закон Тверской области от 18.07.2017 № 43-ЗО",
-        "url": "https://base.garant.ru/47461756/"
+        "url": "https://base.garant.ru/47461756/",
+        "content_retrieval_status": "locator identified; full amendment text not retrieved"
       },
       {
         "citation": "Закон Тверской области от 02.06.2015 № 40-ЗО",
-        "url": "https://base.garant.ru/16320940/"
+        "url": "https://base.garant.ru/16320940/",
+        "content_retrieval_status": "locator identified; full amendment text not retrieved"
       },
       {
         "citation": "Закон Тверской области от 07.11.2014 № 77-ЗО",
-        "url": "https://base.garant.ru/16320777/"
+        "url": "https://base.garant.ru/16320777/",
+        "content_retrieval_status": "locator identified; full amendment text not retrieved"
       },
       {
         "citation": "Закон Тверской области от 10.06.2013 № 34-ЗО",
-        "url": "https://base.garant.ru/16320534/"
+        "url": "https://base.garant.ru/16320534/",
+        "content_retrieval_status": "locator identified; full amendment text not retrieved"
       },
       {
         "citation": "Закон Тверской области от 06.10.2011 № 59-ЗО",
-        "url": "https://base.garant.ru/16327869/"
+        "url": "https://base.garant.ru/16327869/",
+        "content_retrieval_status": "locator identified; full amendment text not retrieved"
       }
     ],
     "parent_body_revision_as_of": "2017-07-18",
     "amendment_register_as_of": "2026-12-10",
-    "status": "all_ten_amendment_history_entries_identified_on_garant_not_yet_reconciled",
+    "status": "ten GARANT history links identified; indexed metadata for the 2022 and 2023 cards and the 75-ZO act page reviewed; no complete amendment Article 1 text archived",
     "parent_publication_metadata": {
       "issue": "Тверские ведомости № 17",
       "publication_period": "13–19.04.2007",

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-22",
+  "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО «О внесении изменений в Избирательный кодекс Тверской области»",
+  "parent_act_id": "tver-code-20-zo-2003",
+  "provider": "garant.ru",
+  "source_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+  "retrieval_method": "GARANT indexed search excerpt",
+  "retrieval_status": "partial_article1_excerpt_retrieved_full_page_not_retrieved",
+  "full_article1_archived": false,
+  "effective_on": "2026-11-10",
+  "official_publication_number": "6900202611100014",
+  "operations": [
+    {
+      "item": 1,
+      "target_article": 32,
+      "target_change": "add_point_7_1",
+      "excerpt_status": "operative provision is visible in the GARANT search excerpt",
+      "summary": "Добавляется пункт 7-1. Если решение организующей выборы комиссии об отказе в заверении списка кандидатов (включая список по одномандатным или многомандатным округам) отменено вышестоящей избирательной комиссией в порядке пунктов 6 и 7 статьи 75 Федерального закона № 67-ФЗ и пунктов 6 и 7 статьи 71 Кодекса либо судом, организующая выборы комиссия обязана повторно рассмотреть вопрос о заверении не позднее одного дня после вступления в силу соответствующего судебного решения или принятия предусмотренного законом решения комиссии.",
+      "exact_wording_archived": false,
+      "source_scope": "GARANT search excerpt for Article 1 of Law No. 58-ZO"
+    },
+    {
+      "item": 2,
+      "target_article": 34,
+      "target_change": "add_point_7",
+      "excerpt_status": "only the amendment heading and beginning of the new point are visible; the operative provision is truncated",
+      "summary": "Пункт 7 статьи 34 связывается со случаем, предусмотренным пунктом 14²-1 статьи 35 Федерального закона № 67-ФЗ. Полное правило, включая последствия для комиссии и срок/порядок представления документов, по доступному фрагменту не восстанавливается.",
+      "exact_wording_archived": false,
+      "source_scope": "GARANT search excerpt for Article 1 of Law No. 58-ZO"
+    }
+  ],
+  "legal_review": {
+    "two_target_articles_confirmed": [
+      32,
+      34
+    ],
+    "item_1_semantic_summary_available": true,
+    "item_2_semantic_summary_partial": true,
+    "full_article1_text_retrieved": false,
+    "exact_wording_archived": false,
+    "operations_applied_to_code_modules": false,
+    "current_code_consolidation_proven": false,
+    "coverage_stage_change": false,
+    "reason": "The GARANT search index exposes the full semantic content of the Article 32 addition and only the beginning of the Article 34 addition. The full Article 1 page could not be opened. The excerpt is useful for source discovery and issue tracking, but is not a complete amendment text artifact and is insufficient for a verified current-code update."
+  },
+  "next_steps": [
+    "Retrieve the complete Article 1 page or official publication PDF from pravo.gov.ru.",
+    "Compare the complete Article 34 point 7 wording with this partial summary.",
+    "Only after the entire Article 1 is recovered, transcribe both operations and update the Code article modules with exact source and effective-date provenance."
+  ]
+}

@@ -125,6 +125,28 @@ class TverReferendum75ZOMasterApplicationRegisterTests(unittest.TestCase):
             )
         self.assertEqual(self.master["scope"]["repository_coverage_stage"], "locator_pending")
 
+
+    def test_source_mismatch_rows_include_secondary_page_checks_without_promoting_status(self):
+        rows = self.master["operations"]
+        self.assertEqual(
+            next(row for row in rows if row["item"] == 1)["application_status"],
+            "held_source_mismatch",
+        )
+        self.assertEqual(
+            next(row for row in rows if row["item"] == 32)["application_status"],
+            "partially_applied_source_mismatch",
+        )
+        mismatches = self.master["unresolved_source_mismatches"]
+        self.assertEqual(mismatches[0]["secondary_source_corroboration"]["pdf_page_number"], 1)
+        self.assertIn("(далее - Федеральный закон)", mismatches[0]["secondary_source_corroboration"]["visually_observed_quote"])
+        self.assertEqual(mismatches[1]["secondary_source_corroboration"]["pdf_page_number"], 55)
+        self.assertEqual(
+            mismatches[1]["secondary_source_corroboration"]["observed_source_phrase"],
+            "Федеральным законом",
+        )
+        for mismatch in mismatches:
+            self.assertIn("does not authenticate", mismatch["secondary_source_corroboration"]["evidentiary_limit"])
+
     def test_batch_summary_matches_six_application_packages(self):
         self.assertEqual(len(self.master["batches"]), 6)
         for summary, batch in zip(self.master["batches"], self.batches):
@@ -160,6 +182,7 @@ class TverReferendum75ZOMasterApplicationRegisterTests(unittest.TestCase):
             "tverReferendum75ZOMaster_revision_record_count",
             "tverReferendum75ZOMaster_reference_occurrence_count",
             "tverReferendum75ZOMaster_source_mismatch_count",
+            "tverReferendum75ZOMaster_secondary_source_page_check_count",
             "tverReferendum75ZOMaster_not_authenticated",
             "tverReferendum75ZOMaster_not_current_proven",
         ):

@@ -69,5 +69,7 @@
     "No stage in data/coverage.json is raised by this audit.",
     "No provision of the draft is mechanically applied to historical article quotations."
   ],
-  "follow_up": "Compare the committee draft against the full official text of the later promulgated amendment publication(s), then reconcile each operation against an authenticated primary publication copy."
+  "follow_up": "Compare the committee draft against the full official text of the later promulgated amendment publication(s), then reconcile each operation against an authenticated primary publication copy.",
+  "source_policy_status": "legacy_excluded_from_new_normative_evidence",
+  "source_policy_note": "Сохранено только для истории предыдущего исследования. Не использовать при транскрибировании нормативного текста, сверке поправок, подтверждении текущей редакции или повышении coverage. Для дальнейшей работы использовать только pravo.gov.ru, consultant.ru или garant.ru."
 }

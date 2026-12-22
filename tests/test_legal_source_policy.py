@@ -83,6 +83,34 @@ class LegalSourcePolicyTests(unittest.TestCase):
         self.assertEqual(code["permitted_reference_locator"]["provider"], "garant.ru")
         self.assertEqual(code["permitted_reference_locator"]["url"], "https://base.garant.ru/16303420/")
 
+    def test_electoral_code_sources_are_only_garant_and_not_claimed_current(self):
+        for source in self.electoral_code_audit["sources"]:
+            self._assert_approved_url(source["url"])
+            self.assertEqual(source["provider"], "garant.ru")
+        self.assertIs(
+            self.electoral_code_audit["conclusion"]["current_consolidated_code_proven"],
+            False,
+        )
+        self.assertIs(
+            self.electoral_code_audit["conclusion"]["coverage_stage_changed"],
+            False,
+        )
+
+        code = next(
+            item for item in self.inventory["acts"]
+            if item["id"] == "tver-code-20-zo-2003"
+        )
+        self.assertEqual(
+            code["permitted_reference_locator"]["url"],
+            "https://base.garant.ru/16303420/",
+        )
+        latest = next(
+            item for item in self.inventory["revision_publications"]
+            if item["id"] == "tver-code-amendment-58-zo-2026"
+        )
+        self.assertEqual(latest["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(latest["permitted_reference_url"], "https://base.garant.ru/415251283/")
+
     def test_permitted_garant_reference_does_not_upgrade_26zo_coverage(self):
         act = next(
             item for item in self.inventory["acts"]

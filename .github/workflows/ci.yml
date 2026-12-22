@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python tools/export_fkz5_articles11_20_rules.py
       - run: python tools/export_fkz5_articles21_30_rules.py
       - run: python tools/export_fkz5_articles31_40_rules.py
       - run: python tools/export_fkz5_articles41_50_rules.py

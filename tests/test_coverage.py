@@ -153,7 +153,7 @@ class CoverageTests(unittest.TestCase):
         self.assertFalse(is_official_portal_url("https://publication.pravo.gov.ru:bad/document/0001202607260020"))
         self.assertFalse(is_official_portal_url("http://publication.pravo.gov.ru/document/0001202607260020"))
 
-    def test_archived_text_requires_a_real_hash_and_official_source(self):
+    def test_archived_text_requires_a_real_hash_and_approved_source(self):
         record = self.coverage["acts"][0]
         record["stage"] = "text_archived"
         record["official_text_artifact"] = {
@@ -164,7 +164,7 @@ class CoverageTests(unittest.TestCase):
             "edition_as_of": "2026-12-10",
         }
         errors = validate(self.inventory, self.coverage)
-        self.assertTrue(any("source_url must use an official portal" in error for error in errors))
+        self.assertTrue(any("source_url must use pravo.gov.ru, consultant.ru or garant.ru" in error for error in errors))
         self.assertTrue(any("path does not exist" in error for error in errors))
 
     def test_structure_preview_cannot_be_claimed_as_archived_legal_text(self):

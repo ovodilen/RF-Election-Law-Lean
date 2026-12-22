@@ -1,0 +1,110 @@
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+POLICY_PATH = ROOT / "data" / "legal_source_policy.json"
+INVENTORY_PATH = ROOT / "data" / "inventory.json"
+COVERAGE_PATH = ROOT / "data" / "coverage.json"
+TVER_AUDIT_PATH = ROOT / "data" / "tver_referendum_26_zo_consolidation_search_audit.json"
+SOURCE_CHAIN_PATH = ROOT / "data" / "tver_referendum_26_zo_source_chain.json"
+130_AUDIT_PATH = ROOT / "data" / "fz67_130fz_amendment_impact_audit.json"
+
+
+class LegalSourcePolicyTests(unittest.TestCase):
+    def setUp(self):
+        self.policy = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
+        self.inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
+        self.coverage = json.loads(COVERAGE_PATH.read_text(encoding="utf-8"))
+        self.tver_audit = json.loads(TVER_AUDIT_PATH.read_text(encoding="utf-8"))
+        self.source_chain = json.loads(SOURCE_CHAIN_PATH.read_text(encoding="utf-8"))
+        self.federal_audit = json.loads(AUDIT_130_AUDIT_PATH.read_text(encoding="utf-8"))
+
+    def _assert_approved_url(self, url):
+        self.assertTrue(
+            any(url.startswith(prefix) for prefix in (
+                "https://pravo.gov.ru/",
+                "https://publication.pravo.gov.ru/",
+                "https://consultant.ru/",
+                "https://www.consultant.ru/",
+                "https://storage.consultant.ru/",
+                "https://base.garant.ru/",
+                "https://www.garant.ru/",
+            )),
+            url,
+        )
+
+    def test_policy_defines_exactly_the_three_approved_providers(self):
+        providers = {item["provider"] for item in self.policy["approved_providers"]}
+        self.assertEqual(providers, {"pravo.gov.ru", "consultant.ru", "garant.ru"})
+
+    def test_tver_26zo_sources_are_only_from_approved_providers(self):
+        self.assertTrue(self.tver_audit["sources"])
+        for source in self.tver_audit["sources"]:
+            self._assert_approved_url(source["url"])
+            self.assertIn(source["provider"], {"pravo.gov.ru", "consultant.ru", "garant.ru"})
+
+        chain = self.source_chain["permitted_reference_sources"]
+        self.assertEqual(chain["provider"], "garant.ru")
+        self._assert_approved_url(chain["parent_act_url"])
+        for amendment in chain["amendment_pages"]:
+            self._assert_approved_url(amendment["url"])
+
+    def test_130fz_impact_audit_uses_only_approved_sources(self):
+        for source in self.federal_audit["sources"]:
+            self._assert_approved_url(source["url"])
+            self.assertIn(source["provider"], {"pravo.gov.ru", "consultant.ru", "garant.ru"})
+        consultant = next(
+            item for item in self.federal_audit["sources"]
+            if item["source_id"] == "consultant-130fz-full-text"
+        )
+        self.assertEqual(consultant["provider"], "consultant.ru")
+        self.assertEqual(
+            len(consultant["reviewed_sections"]),
+            3,
+        )
+        self.assertEqual(
+            [section["article"] for section in consultant["reviewed_sections"]],
+            [2, 5, 6],
+        )
+
+    def test_permitted_garant_reference_does_not_upgrade_26zo_coverage(self):
+        act = next(
+            item for item in self.inventory["acts"]
+            if item["id"] == "tver-referendum-law-26-zo-2007"
+        )
+        self.assertEqual(
+            act["official_portal_locator"]["status"],
+            "exact_document_locator_pending",
+        )
+        self.assertEqual(
+            act["permitted_reference_locator"]["status"],
+            "reference_found_current_body_not_consolidated",
+        )
+        record = next(
+            item for item in self.coverage["acts"]
+            if item["act_id"] == "tver-referendum-law-26-zo-2007"
+        )
+        self.assertEqual(record["stage"], "locator_pending")
+        self.assertIsNone(record["official_text_artifact"])
+        self.assertIs(
+            self.tver_audit["conclusion"]["current_consolidated_text_proven"],
+            False,
+        )
+
+    def test_legacy_external_audits_are_not_linked_as_current_source_evidence(self):
+        self.assertNotIn("external_corroboration_audit", self.source_chain)
+        self.assertNotIn("official_legislative_activity_audit", self.source_chain)
+        self.assertNotIn("archive_access_routes", self.source_chain)
+        self.assertEqual(
+            self.source_chain["latest_amendment"]["transcription_evidence_class"],
+            "permitted_legal_text_reference",
+        )
+        self.assertEqual(
+            self.source_chain["latest_amendment"]["legacy_transcription_provenance"]["status"],
+            "excluded_from_new_normative_evidence",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

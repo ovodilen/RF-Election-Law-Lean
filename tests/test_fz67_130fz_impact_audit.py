@@ -43,14 +43,21 @@ class Federal130FZImpactAuditTests(unittest.TestCase):
         self.assertEqual(articles, target["affected_articles"])
         self.assertEqual([item["item"] for item in operations], list(range(1, 16)))
 
-    def test_secondary_transcription_is_not_misclassified_as_primary_text(self):
-        source = next(
+    def test_approved_consultant_and_garant_texts_are_not_mislabeled_as_official_binary(self):
+        consultant = next(
             item for item in self.audit["sources"]
-            if item["source_id"] == "gb-dnr-secondary-full-text-130fz"
+            if item["source_id"] == "consultant-130fz-full-text"
         )
-        self.assertEqual(source["source_kind"], "secondary_legal_text_transcription")
-        self.assertIs(source["authenticated_official_copy"], False)
-        self.assertFalse(source["limitations"] == [])
+        garant = next(
+            item for item in self.audit["sources"]
+            if item["source_id"] == "garant-130fz-full-text-crosscheck"
+        )
+        self.assertEqual(consultant["provider"], "consultant.ru")
+        self.assertEqual(consultant["source_kind"], "permitted_legal_text_reference")
+        self.assertIs(consultant["authenticated_official_binary"], False)
+        self.assertTrue(consultant["limitations"])
+        self.assertEqual(garant["provider"], "garant.ru")
+        self.assertEqual(garant["source_kind"], "permitted_legal_text_reference")
         self.assertEqual(self.audit["amendment"]["official_binary_archive_status"], "not_archived")
         self.assertIs(self.audit["project_disposition"]["official_pdf_archived"], False)
 

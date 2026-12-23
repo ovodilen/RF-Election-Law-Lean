@@ -84,26 +84,26 @@ before voting; immediate handling for voting day and the following day;
 ten-day final decision where additional verification is needed; immediate
 notice and opportunity to explain for the named campaign participants. -/
 
-inductive ComplaintReceiptTime where
+inductive CommissionReceiptTime where
   | beforeVoting (daysUntilVoting : Nat)
   | votingDay
   | dayAfterVoting
-  | otherDuringCampaign
+  | ordinaryPeriod
   deriving BEq, DecidableEq, Repr
 
 def complaintReplyDeadlineMet
-    (receiptTime : ComplaintReceiptTime) (daysElapsed : Nat) : Bool :=
+    (receiptTime : CommissionReceiptTime) (daysElapsed : Nat) : Bool :=
   match receiptTime with
   | .beforeVoting daysUntilVoting =>
       decide (daysElapsed ≤ 5 ∧ daysElapsed + 1 ≤ daysUntilVoting)
   | .votingDay | .dayAfterVoting => decide (daysElapsed = 0)
-  | .otherDuringCampaign => decide (daysElapsed ≤ 5)
+  | .ordinaryPeriod => decide (daysElapsed ≤ 5)
 
 structure Paragraph4Case where
   commissionWithinCompetence : Option Bool
   campaignOngoing : Option Bool
   complaintAllegesViolationOfLaw : Option Bool
-  receiptTime : ComplaintReceiptTime
+  receiptTime : CommissionReceiptTime
   investigationPerformed : Option Bool
   writtenReplySent : Option Bool
   daysElapsedBeforeWrittenReply : Nat
@@ -175,7 +175,7 @@ theorem article20_p4_additional_check_decision_limit_is_ten_days :
       { commissionWithinCompetence := some true
         campaignOngoing := some true
         complaintAllegesViolationOfLaw := some true
-        receiptTime := .otherDuringCampaign
+        receiptTime := .ordinaryPeriod
         investigationPerformed := some true
         writtenReplySent := some true
         daysElapsedBeforeWrittenReply := 5
@@ -189,7 +189,7 @@ theorem article20_p4_additional_check_decision_limit_is_ten_days :
       { commissionWithinCompetence := some true
         campaignOngoing := some true
         complaintAllegesViolationOfLaw := some true
-        receiptTime := .otherDuringCampaign
+        receiptTime := .ordinaryPeriod
         investigationPerformed := some true
         writtenReplySent := some true
         daysElapsedBeforeWrittenReply := 5
@@ -206,7 +206,7 @@ theorem article20_p4_candidate_complaint_requires_notice_and_explanation_opportu
       { commissionWithinCompetence := some true
         campaignOngoing := some true
         complaintAllegesViolationOfLaw := some true
-        receiptTime := .otherDuringCampaign
+        receiptTime := .ordinaryPeriod
         investigationPerformed := some true
         writtenReplySent := some true
         daysElapsedBeforeWrittenReply := 1
@@ -261,7 +261,7 @@ def article20Paragraph5CommissionMaySubmit
 structure Paragraph5AgencyCase where
   representationReceived : Option Bool
   recipientIsLawEnforcementOrExecutiveBody : Option Bool
-  receiptTime : ComplaintReceiptTime
+  receiptTime : CommissionReceiptTime
   additionalVerificationRequired : Option Bool
   measuresTaken : Option Bool
   daysElapsedBeforeMeasures : Nat
@@ -439,6 +439,7 @@ structure Paragraph7Case where
   commission : CommissionType
   process : FederalProcess
   competenceSetBy67FZ : Option Bool
+  otherFederalLawApplies : Bool
   competenceSetByOtherFederalLaw : Option Bool
   deriving Repr
 
@@ -448,7 +449,8 @@ def article20Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
   else
     allRequired
       [ caseData.competenceSetBy67FZ
-      , caseData.competenceSetByOtherFederalLaw
+      , if caseData.otherFederalLawApplies
+        then caseData.competenceSetByOtherFederalLaw else some true
       ]
 
 /-! Paragraph 8: competence of subject, district, territorial and precinct
@@ -759,6 +761,7 @@ inductive FundingCommissionType where
 
 structure Paragraph14Case where
   commission : FundingCommissionType
+  federalElectionOrReferendumWork : Bool
   federalBudgetAppropriationExists : Option Bool
   subjectBudgetAppropriationExists : Option Bool
   cecDeterminedFederalTransferProcedureAndAmount : Option Bool
@@ -772,9 +775,15 @@ def article20Paragraph14Assessment (caseData : Paragraph14Case) : Assessment :=
   | .subjectCommission =>
       allRequired
         [ caseData.subjectBudgetAppropriationExists
-        , caseData.federalBudgetAppropriationExists
-        , caseData.cecDeterminedFederalTransferProcedureAndAmount
-        , caseData.federalTransferWithinFederalAppropriations
+        , if caseData.federalElectionOrReferendumWork then
+            assessmentAsRequiredFact
+              (allRequired
+                [ caseData.federalBudgetAppropriationExists
+                , caseData.cecDeterminedFederalTransferProcedureAndAmount
+                , caseData.federalTransferWithinFederalAppropriations
+                ])
+          else
+            some true
         ]
   | .permanentTerritorialCommissionLegalEntity =>
       assessmentOf caseData.subjectBudgetAppropriationExists
@@ -783,15 +792,29 @@ def article20Paragraph14Assessment (caseData : Paragraph14Case) : Assessment :=
 theorem article20_p14_subject_commission_needs_both_budget_routes :
     article20Paragraph14Assessment
       { commission := .subjectCommission
+        federalElectionOrReferendumWork := true
         federalBudgetAppropriationExists := some true
         subjectBudgetAppropriationExists := some false
         cecDeterminedFederalTransferProcedureAndAmount := some true
         federalTransferWithinFederalAppropriations := some true } = .violated := by
   rfl
 
+
+theorem article20_p14_subject_only_work_does_not_require_federal_transfer :
+    article20Paragraph14Assessment
+      { commission := .subjectCommission
+        federalElectionOrReferendumWork := false
+        federalBudgetAppropriationExists := none
+        subjectBudgetAppropriationExists := some true
+        cecDeterminedFederalTransferProcedureAndAmount := none
+        federalTransferWithinFederalAppropriations := none } = .satisfied := by
+  rfl
+
+
 theorem article20_p14_permanent_tik_funding_is_from_subject_budget :
     article20Paragraph14Assessment
       { commission := .permanentTerritorialCommissionLegalEntity
+        federalElectionOrReferendumWork := false
         federalBudgetAppropriationExists := none
         subjectBudgetAppropriationExists := some true
         cecDeterminedFederalTransferProcedureAndAmount := none
@@ -834,14 +857,14 @@ def article20Paragraph15Assessment (caseData : Paragraph15Case) : Assessment :=
 
 /-- The paragraph 16 wording changed by Federal Law No. 184-FZ follows the
 separate transition note for elections appointed after 29 May 2023. -/
-def article20Paragraph16Transition
+def article20CurrentEdition184Transition
     (event : Article20Event) (appointmentDate : CivilDate) : TransitionResult :=
   article20Amendment184Transition event appointmentDate
 
-theorem article20_p16_184_transition_is_election_specific :
-    article20Paragraph16Transition .election
+theorem article20_p184_transition_is_election_specific :
+    article20CurrentEdition184Transition .election
       { year := 2023, month := 5, day := 30 } = .currentWordingApplies ∧
-    article20Paragraph16Transition .referendum
+    article20CurrentEdition184Transition .referendum
       { year := 2023, month := 5, day := 30 } =
         .noteDoesNotSpecifyReferendum := by
   decide
@@ -1199,7 +1222,7 @@ structure Paragraph19Case where
   materialsAreNecessaryForCommissionPowers : Option Bool
   necessaryInformationAndMaterialsProvided : Option Bool
   replySent : Option Bool
-  receiptTime : ComplaintReceiptTime
+  receiptTime : CommissionReceiptTime
   daysElapsedBeforeReply : Nat
   informationProvidedFreeOfCharge : Option Bool
   deriving Repr
@@ -1232,7 +1255,7 @@ theorem article20_p19_information_is_free :
         materialsAreNecessaryForCommissionPowers := some true
         necessaryInformationAndMaterialsProvided := some true
         replySent := some true
-        receiptTime := .otherDuringCampaign
+        receiptTime := .ordinaryPeriod
         daysElapsedBeforeReply := 5
         informationProvidedFreeOfCharge := some false } = .violated := by
   rfl
@@ -1563,7 +1586,7 @@ theorem article20_p19_no_request_means_no_reply_deadline :
         materialsAreNecessaryForCommissionPowers := some true
         necessaryInformationAndMaterialsProvided := some false
         replySent := some false
-        receiptTime := .otherDuringCampaign
+        receiptTime := .ordinaryPeriod
         daysElapsedBeforeReply := 100
         informationProvidedFreeOfCharge := some false } =
       .notApplicable := by

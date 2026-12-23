@@ -285,6 +285,27 @@ def article30AppointerAssessment (facts : Article30AppointerFacts) : Assessment 
   | _, _ => .violated
 
 
+
+theorem article30_subject_contests_require_both_electoral_and_referendum_rights :
+    article30ObserverEligibilityAssessment .regionalElection
+      { russianCitizen := some true
+        federalActiveElectoralRight := some false
+        subjectActiveElectoralRight := some true
+        subjectRightToParticipateInReferendum := some false
+        electedPublicOfficial := some false
+        senator := some false
+        deputy := some false
+        headOfSubject := some false
+        headOfLocalAdministration := some false
+        directSubordinateOfListedOfficial := some false
+        judge := some false
+        prosecutor := some false
+        decisiveVoteCommissionMember := some false
+        powersSuspendedUnderArticle29Paragraph7 := none
+        foreignAgentRegisterEntry := some false
+        extremistOrTerroristRegisterEntry := some false } = .violated := by
+  rfl
+
 theorem article30_federal_referendum_has_no_extra_article30_active_right_test :
     article30ObserverEligibilityAssessment .federalReferendum
       { russianCitizen := some false
@@ -647,7 +668,7 @@ theorem article30_p8_federal_exception_can_satisfy_list_condition :
 
 /-! Paragraph 9: rights are held by the observer; the record evaluates whether
 the commission preserved access to each statutory mode of observation. An
-observer is not required to exercise every right. -/
+observer is not required to exercise every right; the right to address the chair with proposals and remarks is separately represented. -/
 
 structure Article30ConditionalRightCase where
   rightApplies : Option Bool
@@ -668,6 +689,7 @@ structure Article30ObserverRightsCase where
   outOfPremisesVotingPresence : Article30ConditionalRightCase
   countingAndProtocolObservation : Article30ConditionalRightCase
   protocolAndCertifiedCopyAccess : Article30ConditionalRightCase
+  chairCommunicationRight : Article30ConditionalRightCase
   badge : Article30ConditionalRightCase
   complaint : Article30ConditionalRightCase
   recountPresence : Article30ConditionalRightCase
@@ -683,6 +705,7 @@ def article30ObserverRightsAssessment
     , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.outOfPremisesVotingPresence)
     , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.countingAndProtocolObservation)
     , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.protocolAndCertifiedCopyAccess)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.chairCommunicationRight)
     , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.badge)
     , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.complaint)
     , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.recountPresence)

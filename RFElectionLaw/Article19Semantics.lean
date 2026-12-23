@@ -454,6 +454,24 @@ theorem article19_p23_federal_campaign_prohibits_triggered_decision :
   rfl
 
 
+theorem article19_p23_requires_the_selected_21c_ground :
+    article19Paragraph2_3Assessment
+      { ground := .subparagraphC
+        groundFacts := { municipalBoundaryChangedOrTransformedOrAbolished := some false
+          registeredElectorsOnPrecinct := 1000
+          electorsBeforeReduction := 1000
+          electorsAfterReduction := 1000
+          purposeIsToIncreaseElectorsOnPrecinct := some false
+          newHousingPutIntoService := some false
+          votingPremisesNeedReplacement := some false }
+        withinNamedMunicipalTerritory := some true
+        numberOfPrecinctsIncreased := some true
+        subjectElectionCommissionApproval := none
+        cecApprovalAfterSubjectCommission := none
+        federalGovernmentElectionCampaign := some false } = .notApplicable := by
+  rfl
+
+
 /-! Paragraph 2.4: an above-3,000 precinct is permitted only in a federal
 city, subject administrative centre, or urban district with more than
 500,000 electors, after subject-commission then CEC approval and with

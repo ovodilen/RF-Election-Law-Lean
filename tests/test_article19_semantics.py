@@ -62,6 +62,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19Paragraph6UnitFormationAssessment",
             "article19Paragraph6Assessment",
             "article19Paragraph7Assessment",
+            "article19TransitionAssessment",
         )
         for declaration in declarations:
             with self.subTest(declaration=declaration):
@@ -90,6 +91,9 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p5_exceptional_route_requires_three_days_and_agreement",
             "article19_p51_out_of_subject_precinct_requires_active_right",
             "article19_p7_deadline_is_exactly_forty_days",
+            "article19_transition_cutoff_is_strict",
+            "article19_transition_rejects_invalid_calendar_date",
+            "article19_transition_note_does_not_infer_referendum_rule",
         )
         for theorem in theorems:
             with self.subTest(theorem=theorem):

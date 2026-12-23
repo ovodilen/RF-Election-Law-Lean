@@ -386,6 +386,7 @@ inductive Paragraph23Ground where
 
 structure Paragraph23Case where
   ground : Paragraph23Ground
+  groundEstablished : Option Bool
   withinNamedMunicipalTerritory : Option Bool
   numberOfPrecinctsIncreased : Option Bool
   subjectElectionCommissionApproval : Option Bool
@@ -397,8 +398,9 @@ def paragraph23Trigger (caseData : Paragraph23Case) : Option Bool :=
   match caseData.ground with
   | .other => some false
   | .subparagraphC | .subparagraphD | .subparagraphE =>
-      andFact caseData.withinNamedMunicipalTerritory
-        caseData.numberOfPrecinctsIncreased
+      andFact caseData.groundEstablished
+        (andFact caseData.withinNamedMunicipalTerritory
+          caseData.numberOfPrecinctsIncreased)
 
 def article19Paragraph2_3Assessment (caseData : Paragraph23Case) : Assessment :=
   match paragraph23Trigger caseData with
@@ -414,6 +416,7 @@ def article19Paragraph2_3Assessment (caseData : Paragraph23Case) : Assessment :=
 theorem article19_p23_other_ground_does_not_trigger_approvals :
     article19Paragraph2_3Assessment
       { ground := .other
+        groundEstablished := none
         withinNamedMunicipalTerritory := some true
         numberOfPrecinctsIncreased := some true
         subjectElectionCommissionApproval := none
@@ -424,6 +427,7 @@ theorem article19_p23_other_ground_does_not_trigger_approvals :
 theorem article19_p23_federal_campaign_prohibits_triggered_decision :
     article19Paragraph2_3Assessment
       { ground := .subparagraphD
+        groundEstablished := some true
         withinNamedMunicipalTerritory := some true
         numberOfPrecinctsIncreased := some true
         subjectElectionCommissionApproval := some true

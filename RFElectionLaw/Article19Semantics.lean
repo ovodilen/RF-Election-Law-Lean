@@ -517,6 +517,7 @@ inductive Paragraph24Location where
 
 structure Paragraph24Case where
   location : Paragraph24Location
+  territory : FormationTerritory
   electorsInUrbanDistrict : Nat
   eligibleParticipantsOnPrecinct : Nat
   subjectElectionCommissionApproval : Option Bool
@@ -525,11 +526,15 @@ structure Paragraph24Case where
   deriving Repr
 
 def paragraph24LocationQualified (caseData : Paragraph24Case) : Bool :=
-  match caseData.location with
-  | .federalCity => true
-  | .subjectAdministrativeCentre => true
-  | .urbanDistrict => decide (500000 < caseData.electorsInUrbanDistrict)
-  | .other => false
+  match caseData.location, caseData.territory with
+  | .federalCity, .intracityFederalCity => true
+  | .subjectAdministrativeCentre, .municipalDistrict
+  | .subjectAdministrativeCentre, .municipalOkrug
+  | .subjectAdministrativeCentre, .urbanOkrug
+  | .subjectAdministrativeCentre, .intracityFederalCity => true
+  | .urbanDistrict, .urbanOkrug =>
+      decide (500000 < caseData.electorsInUrbanDistrict)
+  | _, _ => false
 
 def article19Paragraph2_4Assessment (caseData : Paragraph24Case) : Assessment :=
   if caseData.eligibleParticipantsOnPrecinct ≤ 3000 then
@@ -542,9 +547,23 @@ def article19Paragraph2_4Assessment (caseData : Paragraph24Case) : Assessment :=
       , caseData.maximumConvenienceEnsured
       ]
 
+
+theorem article19_p24_location_must_match_formation_territory :
+    paragraph24LocationQualified
+      { location := .federalCity
+        territory := .urbanOkrug
+        electorsInUrbanDistrict := 600000
+        eligibleParticipantsOnPrecinct := 3501
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = false := by
+  rfl
+
+
 theorem article19_p24_urban_district_threshold_is_strict :
     paragraph24LocationQualified
       { location := .urbanDistrict
+        territory := .urbanOkrug
         electorsInUrbanDistrict := 500000
         eligibleParticipantsOnPrecinct := 3500
         subjectElectionCommissionApproval := some true
@@ -552,6 +571,7 @@ theorem article19_p24_urban_district_threshold_is_strict :
         maximumConvenienceEnsured := some true } = false ∧
     paragraph24LocationQualified
       { location := .urbanDistrict
+        territory := .urbanOkrug
         electorsInUrbanDistrict := 500001
         eligibleParticipantsOnPrecinct := 3500
         subjectElectionCommissionApproval := some true
@@ -569,6 +589,8 @@ def article19Paragraph2AssessmentWithParagraph24
   if formation.registeredEligibleParticipantsOnPrecinct ≤ 3000 then
     article19Paragraph2Assessment
       { formation with paragraph24AboveLimitException := .notApplicable }
+  else if formation.territory != exceptionCase.territory then
+    .unresolved
   else if formation.registeredEligibleParticipantsOnPrecinct !=
       exceptionCase.eligibleParticipantsOnPrecinct then
     .unresolved
@@ -590,6 +612,7 @@ theorem article19_p2_p24_exception_is_bound_to_the_same_precinct_population :
         precinctBoundaryCrossesElectoralDistrict := some false
         boundaryViolationCorrected := none }
       { location := .federalCity
+        territory := .intracityFederalCity
         electorsInUrbanDistrict := 0
         eligibleParticipantsOnPrecinct := 3002
         subjectElectionCommissionApproval := some true

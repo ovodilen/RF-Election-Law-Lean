@@ -91,7 +91,7 @@ class Article22SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article22Semantics.lean")
         self.assertIn("| .p3_2 => []", source)
         self.assertIn("activeSemanticProvisionInventory", source)
-        self.assertIn('"status := .repealed"', self.read("RFElectionLaw/Article22.lean"))
+        self.assertIn("status := .repealed", self.read("RFElectionLaw/Article22.lean"))
 
     def test_source_and_transition_authentication_limits_are_explicit(self):
         source = self.read("RFElectionLaw/Article22Semantics.lean")

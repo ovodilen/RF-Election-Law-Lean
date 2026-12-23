@@ -23,6 +23,13 @@ namespace RFElectionLaw.Article22Semantics
 open RFElectionLaw.LegalNorm
 open RFElectionLaw.Article19Semantics
 
+/-- A conditional requirement remains inactive only on a known false trigger. -/
+def requiredWhen (trigger requirement : Option Bool) : Option Bool :=
+  match trigger with
+  | some false => some true
+  | some true => requirement
+  | none => none
+
 /-- Stable semantic address for each separately numbered structural node. -/
 inductive Article22Provision where
   | p1 | p2 | p3 | p3_1 | p3_2 | p3_3 | p4 | p5 | p6 | p6_1 | p6_2 | p7 | p8 | p9

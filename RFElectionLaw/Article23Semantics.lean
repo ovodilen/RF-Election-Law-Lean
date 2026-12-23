@@ -25,7 +25,7 @@ def requiredWhen (trigger requirement : Option Bool) : Option Bool :=
   | none => none
 
 inductive Article23Provision where
-  | p1 | p11 | p2 | p3 | p4 | p5 | p6 | p7 | p7a | p7b | p8 | p9 | p91
+  | p1 | p1_1 | p2 | p3 | p4 | p5 | p6 | p7 | p7a | p7b | p8 | p9 | p91
   | p10 | p10a | p10b | p10v | p10g | p10d | p10d1 | p10e | p10e1
   | p10zh | p10z | p10i | p10k | p10l | p10l1 | p10l2 | p10m
   | p101 | p11 | p111 | p12
@@ -33,7 +33,7 @@ inductive Article23Provision where
 
 def provisionId : Article23Provision → String
   | .p1 => "article-23/paragraph-1"
-  | .p11 => "article-23/paragraph-1.1"
+  | .p1_1 => "article-23/paragraph-1.1"
   | .p2 => "article-23/paragraph-2"
   | .p3 => "article-23/paragraph-3"
   | .p4 => "article-23/paragraph-4"
@@ -68,7 +68,7 @@ def provisionId : Article23Provision → String
   | .p12 => "article-23/paragraph-12"
 
 def semanticProvisionInventory : List Article23Provision :=
-  [.p1, .p11, .p2, .p3, .p4, .p5, .p6, .p7, .p7a, .p7b, .p8, .p9, .p91,
+  [.p1, .p1_1, .p2, .p3, .p4, .p5, .p6, .p7, .p7a, .p7b, .p8, .p9, .p91,
    .p10, .p10a, .p10b, .p10v, .p10g, .p10d, .p10d1, .p10e, .p10e1,
    .p10zh, .p10z, .p10i, .p10k, .p10l, .p10l1, .p10l2, .p10m,
    .p101, .p11, .p111, .p12]
@@ -652,7 +652,7 @@ def article23TransitionAssessment (date : CivilDate) : Article23TransitionResult
 
 def provisionForces : Article23Provision → List PrescriptionForce
   | .p1 | .p2 | .p4 => [.ground, .procedure]
-  | .p11 => [.permission, .delegation, .procedure]
+  | .p1_1 => [.permission, .delegation, .procedure]
   | .p3 => [.procedure, .exception]
   | .p5 | .p6 | .p7 | .p7a | .p7b => [.duty, .procedure]
   | .p8 => [.exception]
@@ -667,7 +667,7 @@ def provisionForces : Article23Provision → List PrescriptionForce
 
 def provisionQuoteAnchor : Article23Provision → String
   | .p1 => "являются государственными органами субъектов Российской Федерации"
-  | .p11 => "по решению ... согласованному с Центральной избирательной комиссией"
+  | .p1_1 => "по решению ... согласованному с Центральной избирательной комиссией"
   | .p2 => "действуют на постоянной основе и являются юридическими лицами"
   | .p3 => "составляет пять лет"
   | .p4 => "не может быть менее 10 и более 14"

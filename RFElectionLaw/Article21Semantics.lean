@@ -621,13 +621,13 @@ duties. -/
 
 def provisionForces : Article21Provision → List PrescriptionForce
   | .p1 => [.duty, .delegation]
-  | .p2 => [.effect]
-  | .p3 => [.effect, .exception]
+  | .p2 => [.ground]
+  | .p3 => [.procedure, .exception]
   | .p4 => [.procedure, .duty]
   | .p5 => [.duty]
-  | .p6 => [.duty, .responsibility]
-  | .p7 => [.procedure, .qualification]
-  | .p8 => [.effect, .delegation]
+  | .p6 => [.duty]
+  | .p7 => [.procedure, .ground]
+  | .p8 => [.ground, .delegation]
   | .p9 => [.power]
   | .p9a => [.power]
   | .p9b => [.power, .duty, .procedure]
@@ -645,9 +645,9 @@ def provisionForces : Article21Provision → List PrescriptionForce
   | .p11 => [.power, .procedure]
   | .p12 => [.duty]
   | .p12_1 => [.duty, .power]
-  | .p13 => [.permission, .power, .effect]
+  | .p13 => [.permission, .power, .duty]
   | .p14 => [.permission, .power]
-  | .p15 => [.effect]
+  | .p15 => [.ground]
 
 def provisionQuoteAnchor : Article21Provision → String
   | .p1 => "является федеральным государственным органом"

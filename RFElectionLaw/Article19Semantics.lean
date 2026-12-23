@@ -974,6 +974,7 @@ inductive PrescriptionForce where
   | power
   | procedure
   | delegation
+  | exception
   deriving BEq, DecidableEq, Repr
 
 def provisionForces : Article19Provision → List PrescriptionForce

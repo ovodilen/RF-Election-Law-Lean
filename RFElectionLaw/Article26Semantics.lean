@@ -254,26 +254,75 @@ def article26Paragraph7vAssessment (caseData : Paragraph7vCase) : Assessment :=
   else
     .notApplicable
 
-/-! Paragraph 8: multiple TIKs may be formed within one administrative-
-territorial unit only where the number of voters is large; the subject
-commission decides after CEC agreement. -/
+/-! Paragraph 8: four distinct formation routes are kept separate:
+multiple TIKs in a populous administrative unit; TIKs directing ship/polar
+station precinct commissions; TIKs directing overseas precinct commissions;
+and special TIKs for remote electronic voting. -/
 
 structure Paragraph8Case where
   multipleTiksFormedInOneAdministrativeUnit : Bool
   numberOfVotersLarge : Option Bool
   decisionMadeBySubjectCommission : Option Bool
-  centralCommissionAgreementObtained : Option Bool
+  centralCommissionAgreementForMultipleTiks : Option Bool
+  tikForShipOrPolarPrecinctsFormed : Bool
+  shipOrPolarPrecinctsExist : Option Bool
+  formedBySubjectCommissionForShipOrPolarPrecincts : Option Bool
+  tikForOverseasPrecinctsFormed : Bool
+  overseasPrecinctsExist : Option Bool
+  overseasFormationAllowedByFederalLaw : Option Bool
+  formedByCecForOverseasPrecincts : Option Bool
+  specialTikForRemoteElectronicVotingFormed : Bool
+  remoteVotingTikFormedByCec : Option Bool
+  remoteVotingTikFormedBySubjectCommission : Option Bool
+  cecAgreementForSubjectCommissionRemoteVotingTik : Option Bool
   deriving Repr
 
-def article26Paragraph8Assessment (caseData : Paragraph8Case) : Assessment :=
+def article26Paragraph8MultipleTikAssessment (caseData : Paragraph8Case) : Assessment :=
   if !caseData.multipleTiksFormedInOneAdministrativeUnit then
     .notApplicable
   else
     allRequired
       [ caseData.numberOfVotersLarge
       , caseData.decisionMadeBySubjectCommission
-      , caseData.centralCommissionAgreementObtained
+      , caseData.centralCommissionAgreementForMultipleTiks
       ]
+
+def article26Paragraph8ShipAndPolarAssessment (caseData : Paragraph8Case) : Assessment :=
+  if !caseData.tikForShipOrPolarPrecinctsFormed then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.shipOrPolarPrecinctsExist
+      , caseData.formedBySubjectCommissionForShipOrPolarPrecincts
+      ]
+
+def article26Paragraph8OverseasAssessment (caseData : Paragraph8Case) : Assessment :=
+  if !caseData.tikForOverseasPrecinctsFormed then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.overseasPrecinctsExist
+      , caseData.overseasFormationAllowedByFederalLaw
+      , caseData.formedByCecForOverseasPrecincts
+      ]
+
+def article26Paragraph8RemoteVotingAssessment (caseData : Paragraph8Case) : Assessment :=
+  if !caseData.specialTikForRemoteElectronicVotingFormed then
+    .notApplicable
+  else
+    allRequired
+      [ orFact caseData.remoteVotingTikFormedByCec
+          (andFact caseData.remoteVotingTikFormedBySubjectCommission
+            caseData.cecAgreementForSubjectCommissionRemoteVotingTik)
+      ]
+
+def article26Paragraph8Assessment (caseData : Paragraph8Case) : Assessment :=
+  allRequired
+    [ assessmentAsRequiredFact (article26Paragraph8MultipleTikAssessment caseData)
+    , assessmentAsRequiredFact (article26Paragraph8ShipAndPolarAssessment caseData)
+    , assessmentAsRequiredFact (article26Paragraph8OverseasAssessment caseData)
+    , assessmentAsRequiredFact (article26Paragraph8RemoteVotingAssessment caseData)
+    ]
 
 /-! Paragraph 8.1: CEC forms the separate TIK for a federal territory. Its
 hierarchical status depends on the type of election/referendum being held. -/

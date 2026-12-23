@@ -201,7 +201,7 @@ def article32FormerSubjectHeadDismissalDisqualification
 structure Article32FormerSubjectHeadEarlyTerminationCase where
   formerHighestSubjectOfficialResignedOrReceivedLegislativeNoConfidence : Bool
   electionAppointedInConnectionWithThatTermination : Option Bool
-  servedAsHighestSubjectOfficialAtLeastOneYear : Option Bool
+  yearsServedAsHighestSubjectOfficial : Option Nat
   presidentialConsentToNomination : Option Bool
   electionAppointedUnder414FZArticle28Part1Clause2 : Option Bool
   deriving Repr
@@ -243,13 +243,13 @@ theorem article32_exception_to_subject_head_bar_is_cumulative :
     article32FormerSubjectHeadEarlyTerminationAssessment
       { formerHighestSubjectOfficialResignedOrReceivedLegislativeNoConfidence := true
         electionAppointedInConnectionWithThatTermination := some true
-        servedAsHighestSubjectOfficialAtLeastOneYear := some true
+        yearsServedAsHighestSubjectOfficial := some 1
         presidentialConsentToNomination := some true
         electionAppointedUnder414FZArticle28Part1Clause2 := some true } = .satisfied ∧
     article32FormerSubjectHeadEarlyTerminationAssessment
       { formerHighestSubjectOfficialResignedOrReceivedLegislativeNoConfidence := true
         electionAppointedInConnectionWithThatTermination := some true
-        servedAsHighestSubjectOfficialAtLeastOneYear := some false
+        yearsServedAsHighestSubjectOfficial := some 0
         presidentialConsentToNomination := some true
         electionAppointedUnder414FZArticle28Part1Clause2 := some true } = .violated := by
   decide
@@ -421,7 +421,7 @@ theorem article32_candidate_without_passive_right_cannot_be_nominated :
         formerSubjectHeadEarlyTermination :=
           { formerHighestSubjectOfficialResignedOrReceivedLegislativeNoConfidence := false
             electionAppointedInConnectionWithThatTermination := none
-            servedAsHighestSubjectOfficialAtLeastOneYear := none
+            yearsServedAsHighestSubjectOfficial := none
             presidentialConsentToNomination := none
             electionAppointedUnder414FZArticle28Part1Clause2 := none }
         formerMunicipalHead :=

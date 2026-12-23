@@ -50,6 +50,7 @@ def priorAmendment2022PDFName : String := "6900202207130015.pdf"
 def priorAmendment2022PDFSha256 : String := "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0"
 def priorAmendment2022PDFPageCount : Nat := 5
 def priorAmendment2022OfficialPublicationNumber : String := "6900202207130015"
+def priorAmendment2022OfficialPublicationUrl : String := "https://publication.pravo.gov.ru/Document/View/6900202207130015"
 def priorAmendment2022EntryIntoForceText : String := "Настоящий закон вступает в силу со дня его официального опубликования."
 def priorAmendment2022SourceProvider : String := "pravo.gov.ru"
 def priorAmendment2022SourceClass : String := "official_publication_unverified_transport"
@@ -75,6 +76,7 @@ def priorAmendment2023PDFName : String := "6900202312260001.pdf"
 def priorAmendment2023PDFSha256 : String := "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3"
 def priorAmendment2023PDFPageCount : Nat := 3
 def priorAmendment2023OfficialPublicationNumber : String := "6900202312260001"
+def priorAmendment2023OfficialPublicationUrl : String := "https://publication.pravo.gov.ru/Document/View/6900202312260001"
 def priorAmendment2023EntryIntoForceText : String := "Настоящий закон вступает в силу со дня его официального опубликования."
 def priorAmendment2023SourceProvider : String := "pravo.gov.ru"
 def priorAmendment2023SourceClass : String := "official_publication_unverified_transport"
@@ -139,6 +141,13 @@ theorem priorAmendment2023SourceFingerprint_exact :
 theorem priorAmendmentSourceProviders_exact :
     priorAmendment2022SourceProvider = "pravo.gov.ru" ∧
     priorAmendment2023SourceProvider = "pravo.gov.ru" := by
+  decide
+
+theorem priorAmendmentOfficialPublicationUrls_exact :
+    priorAmendment2022OfficialPublicationUrl =
+      "https://publication.pravo.gov.ru/Document/View/6900202207130015" ∧
+    priorAmendment2023OfficialPublicationUrl =
+      "https://publication.pravo.gov.ru/Document/View/6900202312260001" := by
   decide
 
 theorem priorAmendmentSourceClass_exact :

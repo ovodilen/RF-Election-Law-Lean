@@ -836,14 +836,6 @@ structure Paragraph6UnitFormationCase where
   deriving Repr
 
 
-def article19Paragraph6Assessment
-    (voting : Paragraph6VotingCase)
-    (formation : Paragraph6UnitFormationCase) : Assessment :=
-  allRequired
-    [ assessmentAsRequiredFact (article19Paragraph6VotingAssessment voting)
-    , assessmentAsRequiredFact (article19Paragraph6UnitFormationAssessment formation)
-    ]
-
 def article19Paragraph6UnitFormationAssessment
     (caseData : Paragraph6UnitFormationCase) : Assessment :=
   if !caseData.unitPrecinctFormationAttempted then
@@ -855,6 +847,14 @@ def article19Paragraph6UnitFormationAssessment
       , caseData.statutoryProcedureFollowed
       , caseData.statutoryTimeLimitObserved
       ]
+
+def article19Paragraph6Assessment
+    (voting : Paragraph6VotingCase)
+    (formation : Paragraph6UnitFormationCase) : Assessment :=
+  allRequired
+    [ assessmentAsRequiredFact (article19Paragraph6VotingAssessment voting)
+    , assessmentAsRequiredFact (article19Paragraph6UnitFormationAssessment formation)
+    ]
 
 theorem article19_p6_military_personnel_vote_at_common_precincts :
     article19Paragraph6VotingAssessment

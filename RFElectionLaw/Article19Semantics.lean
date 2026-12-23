@@ -421,3 +421,316 @@ theorem article19_p23_federal_campaign_prohibits_triggered_decision :
         cecApprovalAfterSubjectCommission := some true
         federalGovernmentElectionCampaign := some true } = .violated := by
   rfl
+
+
+/-! Paragraph 2.4: an above-3,000 precinct is permitted only in a federal
+city, subject administrative centre, or urban district with more than
+500,000 electors, after subject-commission then CEC approval and with
+maximum convenience ensured. -/
+
+inductive Paragraph24Location where
+  | federalCity
+  | subjectAdministrativeCentre
+  | urbanDistrict
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph24Case where
+  location : Paragraph24Location
+  electorsInUrbanDistrict : Nat
+  electorsOnPrecinct : Nat
+  subjectElectionCommissionApproval : Option Bool
+  cecApprovalAfterSubjectCommission : Option Bool
+  maximumConvenienceEnsured : Option Bool
+  deriving Repr
+
+def paragraph24LocationQualified (caseData : Paragraph24Case) : Bool :=
+  match caseData.location with
+  | .federalCity => true
+  | .subjectAdministrativeCentre => true
+  | .urbanDistrict => 500000 < caseData.electorsInUrbanDistrict
+  | .other => false
+
+def article19Paragraph2_4Assessment (caseData : Paragraph24Case) : Assessment :=
+  if caseData.electorsOnPrecinct ≤ 3000 then
+    .notApplicable
+  else
+    allRequired
+      [ some (paragraph24LocationQualified caseData)
+      , caseData.subjectElectionCommissionApproval
+      , caseData.cecApprovalAfterSubjectCommission
+      , caseData.maximumConvenienceEnsured
+      ]
+
+theorem article19_p24_urban_district_threshold_is_strict :
+    paragraph24LocationQualified
+      { location := .urbanDistrict
+        electorsInUrbanDistrict := 500000
+        electorsOnPrecinct := 3500
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = false ∧
+    paragraph24LocationQualified
+      { location := .urbanDistrict
+        electorsInUrbanDistrict := 500001
+        electorsOnPrecinct := 3500
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = true := by
+  decide
+
+/-! Paragraph 3: overseas precincts for Russian citizens are formed by heads
+of diplomatic representations or consular institutions within the federal
+law period. The 3,000-person ceiling may be disapplied, but that exception
+is an explicit fact and is not presumed. -/
+
+inductive OverseasFormationAuthority where
+  | diplomaticMissionHead
+  | consularInstitutionHead
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph3Case where
+  outsideRussianFederation : Bool
+  personsAreRussianCitizens : Option Bool
+  authority : OverseasFormationAuthority
+  authorityActsInCountryOfStay : Option Bool
+  formedWithinFederalLawPeriod : Option Bool
+  registeredElectorsOnPrecinct : Nat
+  paragraph2PopulationLimitDisapplied : Option Bool
+  deriving Repr
+
+def paragraph3AuthorityAllowed (authority : OverseasFormationAuthority) : Bool :=
+  match authority with
+  | .diplomaticMissionHead | .consularInstitutionHead => true
+  | .other => false
+
+def paragraph3PopulationAllowed (caseData : Paragraph3Case) : Option Bool :=
+  if caseData.registeredElectorsOnPrecinct ≤ 3000 then
+    some true
+  else
+    caseData.paragraph2PopulationLimitDisapplied
+
+def article19Paragraph3Assessment (caseData : Paragraph3Case) : Assessment :=
+  if !caseData.outsideRussianFederation then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.personsAreRussianCitizens
+      , some (paragraph3AuthorityAllowed caseData.authority)
+      , caseData.authorityActsInCountryOfStay
+      , caseData.formedWithinFederalLawPeriod
+      , paragraph3PopulationAllowed caseData
+      ]
+
+theorem article19_p3_above_limit_exception_is_not_automatic :
+    paragraph3PopulationAllowed
+      { outsideRussianFederation := true
+        personsAreRussianCitizens := some true
+        authority := .diplomaticMissionHead
+        authorityActsInCountryOfStay := some true
+        formedWithinFederalLawPeriod := some true
+        registeredElectorsOnPrecinct := 4000
+        paragraph2PopulationLimitDisapplied := none } = none := by
+  rfl
+
+/-! Paragraph 4: precinct boundaries must not cross electoral-district borders. -/
+
+def article19Paragraph4Assessment (crossesElectoralDistrict : Option Bool) : Assessment :=
+  assessmentOf (negateFact crossesElectoralDistrict)
+
+theorem article19_p4_prohibits_crossing_district_boundaries :
+    article19Paragraph4Assessment (some true) = .violated ∧
+    article19Paragraph4Assessment (some false) = .satisfied := by
+  decide
+
+/-! Paragraph 5: special sites, formation authority and timing, district
+assignment, higher-commission formation with the required site consent, and
+the separate detention-facility route for specified voting procedures. -/
+
+inductive SpecialPrecinctSite where
+  | hospital
+  | sanatorium
+  | restHome
+  | railwayStation
+  | airport
+  | detentionFacility
+  | otherTemporaryStay
+  | hardToReachOrRemoteArea
+  | shipAtSeaOnVotingDay
+  | polarStation
+  | other
+  deriving BEq, DecidableEq, Repr
+
+def specialPrecinctSiteListed (site : SpecialPrecinctSite) : Bool :=
+  match site with
+  | .hospital | .sanatorium | .restHome | .railwayStation | .airport
+  | .detentionFacility | .otherTemporaryStay | .hardToReachOrRemoteArea
+  | .shipAtSeaOnVotingDay | .polarStation => true
+  | .other => false
+
+structure Paragraph5Case where
+  site : SpecialPrecinctSite
+  formationByCommissionProvidedByLaw : Option Bool
+  daysBeforeVoting : Nat
+  exceptionalCase : Option Bool
+  higherCommissionAgreement : Option Bool
+  districtAssignedByLocationOrShipRegistration : Option Bool
+  subjectOrLocalElectionOrReferendum : Bool
+  usesSubjectLawAlternativeDistrictProcedure : Bool
+  subjectLawEstablishesAlternativeDistrictProcedure : Option Bool
+  deriving Repr
+
+def paragraph5TimingAssessment (caseData : Paragraph5Case) : Assessment :=
+  match caseData.exceptionalCase with
+  | some true =>
+      allRequired
+        [ some (3 ≤ caseData.daysBeforeVoting)
+        , caseData.higherCommissionAgreement
+        ]
+  | some false =>
+      if 30 ≤ caseData.daysBeforeVoting then .satisfied else .violated
+  | none =>
+      if 30 ≤ caseData.daysBeforeVoting then .satisfied else .unresolved
+
+def article19Paragraph5FormationAssessment (caseData : Paragraph5Case) : Assessment :=
+  allRequired
+    [ some (specialPrecinctSiteListed caseData.site)
+    , caseData.formationByCommissionProvidedByLaw
+    , assessmentAsRequiredFact (paragraph5TimingAssessment caseData)
+    ]
+
+def article19Paragraph5DistrictAssignmentAssessment (caseData : Paragraph5Case) : Assessment :=
+  if caseData.usesSubjectLawAlternativeDistrictProcedure then
+    if caseData.subjectOrLocalElectionOrReferendum then
+      assessmentOf caseData.subjectLawEstablishesAlternativeDistrictProcedure
+    else
+      .violated
+  else
+    assessmentOf caseData.districtAssignedByLocationOrShipRegistration
+
+inductive HigherCommissionSiteConsent where
+  | remoteFacilityManager
+  | shipCaptainOrShipowner
+  | polarStationHead
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph5HigherCommissionCase where
+  site : SpecialPrecinctSite
+  formedByHigherCommission : Bool
+  consent : HigherCommissionSiteConsent
+  consentObtained : Option Bool
+  deriving Repr
+
+def article19Paragraph5HigherCommissionAssessment
+    (caseData : Paragraph5HigherCommissionCase) : Assessment :=
+  if !caseData.formedByHigherCommission then
+    .notApplicable
+  else
+    match caseData.site, caseData.consent with
+    | .hardToReachOrRemoteArea, .remoteFacilityManager => assessmentOf caseData.consentObtained
+    | .shipAtSeaOnVotingDay, .shipCaptainOrShipowner => assessmentOf caseData.consentObtained
+    | .polarStation, .polarStationHead => assessmentOf caseData.consentObtained
+    | .hardToReachOrRemoteArea, _ => .violated
+    | .shipAtSeaOnVotingDay, _ => .violated
+    | .polarStation, _ => .violated
+    | _, _ => .notApplicable
+
+inductive DetentionVotingGround where
+  | article64Paragraph17
+  | article66Paragraph19
+  | article65Paragraph17
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph5DetentionCase where
+  site : SpecialPrecinctSite
+  formedBySubjectElectionCommission : Bool
+  statutoryVotingGround : Option DetentionVotingGround
+  deriving Repr
+
+def article19Paragraph5DetentionAssessment
+    (caseData : Paragraph5DetentionCase) : Assessment :=
+  if caseData.site != .detentionFacility ||
+      !caseData.formedBySubjectElectionCommission then
+    .notApplicable
+  else
+    match caseData.statutoryVotingGround with
+    | some .article64Paragraph17
+    | some .article66Paragraph19
+    | some .article65Paragraph17 => .satisfied
+    | some .other => .violated
+    | none => .unresolved
+
+def article19Paragraph5Assessment
+    (formation : Paragraph5Case)
+    (higherCommission : Paragraph5HigherCommissionCase)
+    (detention : Paragraph5DetentionCase) : Assessment :=
+  allRequired
+    [ assessmentAsRequiredFact (article19Paragraph5FormationAssessment formation)
+    , assessmentAsRequiredFact (article19Paragraph5DistrictAssignmentAssessment formation)
+    , assessmentAsRequiredFact (article19Paragraph5HigherCommissionAssessment higherCommission)
+    , assessmentAsRequiredFact (article19Paragraph5DetentionAssessment detention)
+    ]
+
+theorem article19_p5_normal_route_requires_thirty_days :
+    paragraph5TimingAssessment
+      { site := .hospital
+        formationByCommissionProvidedByLaw := some true
+        daysBeforeVoting := 30
+        exceptionalCase := some false
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied ∧
+    paragraph5TimingAssessment
+      { site := .hospital
+        formationByCommissionProvidedByLaw := some true
+        daysBeforeVoting := 29
+        exceptionalCase := some false
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
+  decide
+
+theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
+    paragraph5TimingAssessment
+      { site := .shipAtSeaOnVotingDay
+        formationByCommissionProvidedByLaw := some true
+        daysBeforeVoting := 3
+        exceptionalCase := some true
+        higherCommissionAgreement := some true
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied ∧
+    paragraph5TimingAssessment
+      { site := .shipAtSeaOnVotingDay
+        formationByCommissionProvidedByLaw := some true
+        daysBeforeVoting := 2
+        exceptionalCase := some true
+        higherCommissionAgreement := some true
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
+  decide
+
+theorem article19_p5_matching_site_consent_is_required :
+    article19Paragraph5HigherCommissionAssessment
+      { site := .shipAtSeaOnVotingDay
+        formedByHigherCommission := true
+        consent := .shipCaptainOrShipowner
+        consentObtained := some false } = .violated := by
+  rfl
+
+theorem article19_p5_detention_route_is_limited_to_enumerated_voting_procedures :
+    article19Paragraph5DetentionAssessment
+      { site := .detentionFacility
+        formedBySubjectElectionCommission := true
+        statutoryVotingGround := some .other } = .violated := by
+  rfl

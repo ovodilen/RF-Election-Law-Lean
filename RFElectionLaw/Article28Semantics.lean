@@ -22,6 +22,13 @@ namespace RFElectionLaw.Article28Semantics
 open RFElectionLaw.LegalNorm
 open RFElectionLaw.Article19Semantics
 
+/-- Preserve conditional duties without treating an unknown trigger as false. -/
+def requiredWhen (trigger requirement : Option Bool) : Option Bool :=
+  match trigger with
+  | some false => some true
+  | some true => requirement
+  | none => none
+
 inductive Article28Provision where
   | p1 | p2 | p3 | p4 | p5 | p5_1 | p6 | p7 | p8 | p9
   | p10 | p11 | p12 | p13 | p14 | p15 | p16 | p17 | p18 | p19
@@ -605,7 +612,6 @@ theorem article28_p13_majority_is_from_established_membership :
       { decisionKind := .financialSupportForElectionOrReferendum
         yesVotes := 8
         establishedDecisiveVoteMembers := 14
-        dismissesOfficerPreviouslyElectedByCommission := false
         officerDismissalBasedOnPersonalStatement := false
         secretBallotUsedForOfficerDismissal := none
         newOfficersElectedUnderParagraph4Or8 := none } = .satisfied := by

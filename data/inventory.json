@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "inventory_as_of": "2026-12-22",
+  "inventory_as_of": "2026-12-23",
   "scope": "current_electoral_laws_only",
   "source_policy": "Normative texts, individual amendments, revision history and publication metadata must be obtained only from pravo.gov.ru, consultant.ru or garant.ru. pravo.gov.ru remains the official publication locator; ConsultantPlus and GARANT are approved legal-text references. Preserve provider, URL, retrieval date, stated revision and SHA-256. Do not use any other domain as evidence for legal text or amendment application.",
   "inventory_is_complete": false,
@@ -418,6 +418,28 @@
       },
       "garant_review_path": "data/tver_referendum_75_zo_garant_review.json",
       "garant_review_status": "act_identity_effective_date_and_transition_summary_verified; Article 1 operations not retrieved"
+    },
+    {
+      "id": "tver-code-amendment-39-zo-2025",
+      "parent_act_id": "tver-code-20-zo-2003",
+      "citation": "Закон Тверской области от 01.07.2025 № 39-ЗО",
+      "publication_number": "6900202507020003",
+      "publication_date": "2025-07-02",
+      "url": "https://publication.pravo.gov.ru/document/6900202507020003",
+      "role": "amendment_source",
+      "permitted_reference_provider": "garant.ru",
+      "permitted_reference_url": "https://base.garant.ru/412272442/",
+      "permitted_reference_article1_url": "https://base.garant.ru/412272442/1cafb24d049dcd1e7707a22d98e9858f/",
+      "text_status": "permitted_reference_excerpt_retrieved_not_archived",
+      "permitted_reference_retrieval_status": "GARANT act page and indexed Article 1 excerpt retrieved; full Article 1 not archived",
+      "permitted_reference_excerpt_audit_path": "data/tver_code_2025_2026_recent_amendments_audit.json",
+      "target_articles": [
+        17,
+        24.1,
+        54,
+        61
+      ],
+      "effective_on": "2025-07-02"
     }
   ]
 }

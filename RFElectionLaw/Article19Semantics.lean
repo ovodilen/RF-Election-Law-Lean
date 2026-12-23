@@ -492,6 +492,11 @@ theorem article19_p23_requires_the_selected_21c_ground :
   rfl
 
 
+
+theorem article19_p23_outside_territory_does_not_trigger_sequential_approvals :
+    paragraph23TerritoryQualified .outsideNamedTerritories = false := by
+  rfl
+
 /-! Paragraph 2.4: an above-3,000 precinct is permitted only in a federal
 city, subject administrative centre, or urban district with more than
 500,000 electors, after subject-commission then CEC approval and with
@@ -1077,6 +1082,43 @@ def article19Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
     , paragraph7SpecialInformationProcedure caseData
     ]
 
+
+theorem article19_p7_respects_federal_city_publication_authority_transfer :
+    paragraph7AuthorityAllowed
+      { place := .intracityFederalCity
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := some true
+        electionToSettlementLocalGovernment := false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := none
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := 40
+        paragraph3Or5SpecialPrecinctsPresent := false
+        legalProcedureForCommunicatingSpecialInformationExists := none } = some false ∧
+    paragraph7AuthorityAllowed
+      { place := .intracityFederalCity
+        authority := .headOfFederalCityTerritorialExecutive
+        subjectLawAuthorizesFederalCityExecutive := some true
+        electionToSettlementLocalGovernment := false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := none
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := 40
+        paragraph3Or5SpecialPrecinctsPresent := false
+        legalProcedureForCommunicatingSpecialInformationExists := none } = some true := by
+  decide
+
+
 theorem article19_p7_deadline_is_exactly_forty_days :
     (40 ≤ 40) ∧ ¬ (40 ≤ 39) := by
   decide
@@ -1126,8 +1168,8 @@ def provisionForces : Article19Provision → List PrescriptionForce
   | .p24 => [.permission, .procedure]
   | .p3 => [.power, .duty, .exception]
   | .p4 => [.prohibition]
-  | .p5 => [.permission, .procedure, .delegation]
-  | .p51 => [.permission, .power, .delegation]
+  | .p5 => [.permission, .duty, .procedure, .delegation]
+  | .p51 => [.permission, .power, .duty, .procedure, .delegation]
   | .p6 => [.duty, .permission, .power]
   | .p7 => [.duty, .delegation]
 

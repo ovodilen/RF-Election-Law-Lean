@@ -1,0 +1,65 @@
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SemanticKernelTests(unittest.TestCase):
+    def read(self, relative_path):
+        return (ROOT / relative_path).read_text(encoding="utf-8")
+
+    def test_kernel_is_part_of_the_default_lean_root(self):
+        root = self.read("RFElectionLaw.lean")
+        for module in (
+            "RFElectionLaw.Semantics.Core",
+            "RFElectionLaw.Semantics.Deontic",
+            "RFElectionLaw.Article12Semantics",
+            "RFElectionLaw.Article29Semantics",
+        ):
+            with self.subTest(module=module):
+                self.assertIn(f"import {module}", root)
+
+    def test_article29_semantics_quotes_the_exact_existing_subparagraph(self):
+        quote = "граждане Российской Федерации, не достигшие возраста 18 лет;"
+        source = self.read("RFElectionLaw/Article29.lean")
+        semantic = self.read("RFElectionLaw/Article29Semantics.lean")
+        self.assertIn(quote, source)
+        self.assertIn(quote, semantic)
+        self.assertIn("article29NormP1_v", source)
+
+    def test_article12_aggregation_keeps_delegation_and_separate_paragraph_four(self):
+        semantic = self.read("RFElectionLaw/Article12Semantics.lean")
+        self.assertIn("delegatedToFederalConstitutionalLaw", semantic)
+        self.assertIn("mandatoryQuestionAuthorityAllowed", semantic)
+        self.assertIn("(5, some (article12Paragraph5Allows question))", semantic)
+        self.assertIn("(7, some (article12Paragraph7Allows question))", semantic)
+
+    def test_kernel_exposes_executable_gap_conflict_and_sample_liveness_checks(self):
+        core = self.read("RFElectionLaw/Semantics/Core.lean")
+        for declaration in (
+            "def evaluate",
+            "def uncoveredCases",
+            "def deadRuleIdsOn",
+            "def complete",
+            "def consistent",
+            "def determinate",
+        ):
+            with self.subTest(declaration=declaration):
+                self.assertIn(declaration, core)
+
+    def test_new_lean_modules_do_not_use_placeholders(self):
+        paths = (
+            "RFElectionLaw/Semantics/Core.lean",
+            "RFElectionLaw/Semantics/Deontic.lean",
+            "RFElectionLaw/Article12Semantics.lean",
+            "RFElectionLaw/Article29Semantics.lean",
+        )
+        for path in paths:
+            with self.subTest(path=path):
+                source = self.read(path)
+                self.assertNotIn("sorry", source)
+                self.assertNotIn("axiom ", source)
+
+
+if __name__ == "__main__":
+    unittest.main()

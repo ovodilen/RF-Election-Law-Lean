@@ -120,7 +120,7 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
             self.lean,
         )
         self.assertIn("priorAmendmentOfficialPublicationUrls_exact", self.lean)
-        self.assertIn("priorAmendmentOfficialPublicationUrls_exact", self.evidence_lean)
+        self.assertIn("priorAmendmentEvidenceOfficialPublicationUrls_exact", self.evidence_lean)
         self.assertIn("priorAmendmentTransportCaveat_exact", self.evidence_lean)
 
     def test_2026_amendment_article_impact_notes_are_not_false_negatives(self):

@@ -395,7 +395,7 @@ by Federal Law No. 99-FZ apply to elections and referenda appointed after
 def appointedAfterMay15_2024 (date : CivilDate) : Bool :=
   decide (2024 < date.year ∨
     (date.year == 2024 ∧
-      (5 < date.month ∨ (date.month == 5 ∧ 15 < date.day))))
+      (5 < date.month ∨ (date.month = 5 ∧ 15 < date.day))))
 
 inductive Article22TransitionResult where
   | currentWordingApplies
@@ -413,7 +413,7 @@ historical structural node. -/
 
 def provisionForces : Article22Provision → List PrescriptionForce
   | .p1 | .p2 => [.procedure, .ground]
-  | .p3 => [.right, .procedure]
+  | .p3 => [.permission, .procedure]
   | .p31 => [.duty, .procedure]
   | .p32 => [.exception]
   | .p33 => [.permission, .procedure, .prohibition]

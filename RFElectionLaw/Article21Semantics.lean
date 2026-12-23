@@ -830,7 +830,7 @@ theorem article21_p10_is_not_triggered_by_unrelated_complaint :
       { complaintReceived := true
         concernsSubjectCommissionOrItsOfficial := some false
         eventIsSubjectElectionSubjectReferendumLocalElectionOrLocalReferendum := some true
-        violatesElectoralOrReferendumRight := some true
+        complaintAllegesViolationOfElectoralOrReferendumRight := some true
         article75Paragraph7ProcedureFollowed := none
         complaintConsidered := none } = .notApplicable := by
   rfl
@@ -840,7 +840,7 @@ theorem article21_p10_requires_article75_paragraph7_procedure :
       { complaintReceived := true
         concernsSubjectCommissionOrItsOfficial := some true
         eventIsSubjectElectionSubjectReferendumLocalElectionOrLocalReferendum := some true
-        violatesElectoralOrReferendumRight := some true
+        complaintAllegesViolationOfElectoralOrReferendumRight := some true
         article75Paragraph7ProcedureFollowed := some false
         complaintConsidered := some true } = .violated := by
   rfl
@@ -854,6 +854,30 @@ theorem article21_p10_1_is_permission_not_a_duty_to_file :
         illegalElectionOrReferendumInformationDistributed := none
         addressedToFederalSupervisoryAuthority := none } = .notApplicable := by
   rfl
+
+theorem article21_p10_1_illegal_materials_and_information_are_alternatives :
+    article21Paragraph10_1Assessment
+      { referralFiled := true
+        federalElectionOrRussianFederationReferendum := some true
+        informationTelecommunicationNetworkIncludingInternet := some true
+        illegalCampaignMaterialsMadeOrDistributed := some true
+        illegalElectionOrReferendumInformationDistributed := some false
+        addressedToFederalSupervisoryAuthority := some true } = .satisfied ∧
+    article21Paragraph10_1Assessment
+      { referralFiled := true
+        federalElectionOrRussianFederationReferendum := some true
+        informationTelecommunicationNetworkIncludingInternet := some true
+        illegalCampaignMaterialsMadeOrDistributed := some false
+        illegalElectionOrReferendumInformationDistributed := some true
+        addressedToFederalSupervisoryAuthority := some true } = .satisfied ∧
+    article21Paragraph10_1Assessment
+      { referralFiled := true
+        federalElectionOrRussianFederationReferendum := some true
+        informationTelecommunicationNetworkIncludingInternet := some true
+        illegalCampaignMaterialsMadeOrDistributed := some false
+        illegalElectionOrReferendumInformationDistributed := some false
+        addressedToFederalSupervisoryAuthority := some true } = .violated := by
+  decide
 
 theorem article21_p11_wage_powers_require_appropriations :
     article21Paragraph11Assessment

@@ -386,7 +386,7 @@ inductive Paragraph23Ground where
 
 structure Paragraph23Case where
   ground : Paragraph23Ground
-  groundEstablished : Option Bool
+  groundFacts : Paragraph21GroundFacts
   withinNamedMunicipalTerritory : Option Bool
   numberOfPrecinctsIncreased : Option Bool
   subjectElectionCommissionApproval : Option Bool
@@ -394,13 +394,19 @@ structure Paragraph23Case where
   federalGovernmentElectionCampaign : Option Bool
   deriving Repr
 
-def paragraph23Trigger (caseData : Paragraph23Case) : Option Bool :=
+def paragraph23GroundEstablished (caseData : Paragraph23Case) : Option Bool :=
   match caseData.ground with
+  | .subparagraphC =>
+      some (paragraph21cGround caseData.groundFacts.electorsBeforeReduction
+        caseData.groundFacts.electorsAfterReduction)
+  | .subparagraphD => caseData.groundFacts.purposeIsToIncreaseElectorsOnPrecinct
+  | .subparagraphE => paragraph21eGround caseData.groundFacts
   | .other => some false
-  | .subparagraphC | .subparagraphD | .subparagraphE =>
-      andFact caseData.groundEstablished
-        (andFact caseData.withinNamedMunicipalTerritory
-          caseData.numberOfPrecinctsIncreased)
+
+def paragraph23Trigger (caseData : Paragraph23Case) : Option Bool :=
+  andFact (paragraph23GroundEstablished caseData)
+    (andFact caseData.withinNamedMunicipalTerritory
+      caseData.numberOfPrecinctsIncreased)
 
 def article19Paragraph2_3Assessment (caseData : Paragraph23Case) : Assessment :=
   match paragraph23Trigger caseData with
@@ -416,7 +422,13 @@ def article19Paragraph2_3Assessment (caseData : Paragraph23Case) : Assessment :=
 theorem article19_p23_other_ground_does_not_trigger_approvals :
     article19Paragraph2_3Assessment
       { ground := .other
-        groundEstablished := none
+        groundFacts := { municipalBoundaryChangedOrTransformedOrAbolished := some false
+          registeredElectorsOnPrecinct := 1000
+          electorsBeforeReduction := 1000
+          electorsAfterReduction := 1000
+          purposeIsToIncreaseElectorsOnPrecinct := some false
+          newHousingPutIntoService := some false
+          votingPremisesNeedReplacement := some false }
         withinNamedMunicipalTerritory := some true
         numberOfPrecinctsIncreased := some true
         subjectElectionCommissionApproval := none
@@ -427,7 +439,13 @@ theorem article19_p23_other_ground_does_not_trigger_approvals :
 theorem article19_p23_federal_campaign_prohibits_triggered_decision :
     article19Paragraph2_3Assessment
       { ground := .subparagraphD
-        groundEstablished := some true
+        groundFacts := { municipalBoundaryChangedOrTransformedOrAbolished := some false
+          registeredElectorsOnPrecinct := 1000
+          electorsBeforeReduction := 1000
+          electorsAfterReduction := 1000
+          purposeIsToIncreaseElectorsOnPrecinct := some true
+          newHousingPutIntoService := some false
+          votingPremisesNeedReplacement := some false }
         withinNamedMunicipalTerritory := some true
         numberOfPrecinctsIncreased := some true
         subjectElectionCommissionApproval := some true

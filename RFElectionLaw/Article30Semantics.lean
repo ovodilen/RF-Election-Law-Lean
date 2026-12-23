@@ -187,7 +187,7 @@ def article30ObserverEligibilityAssessment (contest : Article30Contest)
   let disqualification := article30ObserverDisqualificationAssessment facts
   match contest with
   | .federalReferendum =>
-      allRequired [facts.russianCitizen, assessmentAsRequiredFact disqualification]
+      disqualification
   | _ =>
       allRequired
         ([facts.russianCitizen] ++ article30RelevantActiveRights contest facts ++
@@ -314,9 +314,9 @@ theorem article30_subject_contests_require_both_electoral_and_referendum_rights 
         extremistOrTerroristRegisterEntry := some false } = .violated := by
   rfl
 
-theorem article30_federal_referendum_has_no_extra_article30_active_right_test :
+theorem article30_federal_referendum_has_no_paragraph4_franchise_test :
     article30ObserverEligibilityAssessment .federalReferendum
-      { russianCitizen := some true
+      { russianCitizen := some false
         federalActiveElectoralRight := some false
         subjectActiveElectoralRight := some false
         subjectRightToParticipateInReferendum := some false

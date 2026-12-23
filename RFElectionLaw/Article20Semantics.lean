@@ -1499,4 +1499,66 @@ theorem article20_p1_exact_commission_inventory_is_enforced :
         .violated := by
   decide
 
+
+theorem article20_p16_no_assistance_need_is_not_a_breach :
+    article20Paragraph16Assessment
+      { provider := .stateAuthority
+        commission := .subject
+        assistanceNeededForCommissionPowers := some false
+        kind := .premises
+        assistanceProvided := some false
+        providedFreeOfCharge := some false
+        commissionPaysForPremisesUseOrUtilities := some true
+        documentationStoredUntilLawfulTransferOrDestruction := none } =
+      .notApplicable := by
+  rfl
+
+theorem article20_p162_assistance_duty_depends_on_concluded_agreement :
+    article20Paragraph16_2Assessment
+      { bodyIsRegionalSocialProtectionExecutive := some true
+        agreementConcluded := some false
+        assistsCommissions := some false
+        assistsCitizensWithDisabilities := some false
+        assistanceAccountsForPersistentFunctionalDisorders := some false } =
+      .notApplicable := by
+  rfl
+
+theorem article20_p19_no_request_means_no_reply_deadline :
+    article20Paragraph19Assessment
+      { addressee := .stateBody
+        requestMadeByCommission := some false
+        materialsAreNecessaryForCommissionPowers := some true
+        necessaryInformationAndMaterialsProvided := some false
+        replySent := some false
+        receiptTime := .otherDuringCampaign
+        daysElapsedBeforeReply := 100
+        informationProvidedFreeOfCharge := some false } =
+      .notApplicable := by
+  rfl
+
+theorem article20_p51_warning_to_unlisted_recipient_is_outside_power :
+    article20Paragraph5_1Assessment
+      { commissionWithinCompetence := some true
+        actualViolationOfThisFederalLaw := some true
+        recipient := .other
+        commissionElectsToIssueWarning := true
+        warningIssued := some true
+        disclosureMethod := .massMedia
+        votersOrParticipantsInformed := some true } = .violated := by
+  rfl
+
+theorem article20_p201_requires_a_passport_or_replacement_document :
+    article20Paragraph20_1Assessment
+      { event := .election
+        appointmentDate := { year := 2026, month := 5, day := 3 }
+        esiaOperatorProvidesData := some true
+        recipientIsCentralElectionCommission := some true
+        agreementBetweenOperatorAndCecExists := some true
+        agreementSetsProcedureAndComposition := some true
+        passportOrReplacementDocumentAvailable := some false
+        dataUsedToCompareWithGasVyboryAndUpdateIt := some true
+        personHasPatronymic := false
+        fieldsProvided := article20Paragraph20_1RequiredFields false } = .violated := by
+  rfl
+
 end RFElectionLaw.Article20Semantics

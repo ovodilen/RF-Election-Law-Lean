@@ -31,7 +31,8 @@
         {
           "target": "article-24-1",
           "status": "partial_indexed_excerpt_visible",
-          "summary": "Введена статья 24.1 о порядке рассмотрения обращений избирательными комиссиями. GARANT index excerpt exposes parts 1–2 and 5, 7–9; parts 3, 4 and 6 are not present in the retrieved fragment. Do not treat it as a complete Article 24.1 transcript."
+          "summary": "Введена статья 24.1 о порядке рассмотрения обращений избирательными комиссиями. GARANT index excerpt exposes parts 1–2 and 5, 7–9; parts 3, 4 and 6 are not present in the retrieved fragment. Do not treat it as a complete Article 24.1 transcript.",
+          "full_text_archived": false
         },
         {
           "target": "article-54/points-13-and-15",

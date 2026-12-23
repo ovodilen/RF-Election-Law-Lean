@@ -60,6 +60,15 @@ private def conflictPairs {Case Outcome : Type}
           none
       conflicts ++ conflictPairs clashes case rest
 
+/-- A law whose clash relation is always false has no conflicting pairs. -/
+@[simp] theorem conflictPairs_false {Case Outcome : Type}
+    (case : Case) (rules : List (Rule Case Outcome)) :
+    conflictPairs (fun _ _ => false) case rules = [] := by
+  induction rules with
+  | nil => rfl
+  | cons first rest ih =>
+      simp [conflictPairs, ih]
+
 namespace Law
 
 /-- Evaluate all rules whose coverage predicate holds for the supplied case. -/

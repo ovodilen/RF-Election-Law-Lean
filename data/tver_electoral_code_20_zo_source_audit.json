@@ -351,11 +351,12 @@
     "parent_text_change_list_as_of": "2026-06-16",
     "later_amendment_58zo_text_found": true,
     "current_consolidated_code_proven": false,
-    "reason": "GARANT's public parent page exposes the Code body only in the revision header through 26.05.2017 and an amendment-history list through Law No. 34-ZO of 16.06.2026. Individual reference links for Laws No. 19-ZO, 54-ZO and 34-ZO were identified but their full texts were not retrieved in this review. A partial indexed excerpt for Law No. 58-ZO provides the semantic content of the Article 32 addition and only the heading/opening of the Article 34 addition. The full Article 1 page was not retrieved, so neither operation is treated as verbatim or applied to Lean modules.",
+    "reason": "GARANT's public parent page exposes the Code body only in the revision header through 26.05.2017 and an amendment-history list through Law No. 34-ZO of 16.06.2026. Individual reference links for Laws No. 19-ZO, 54-ZO and 34-ZO were identified but their full texts were not retrieved in this review. A partial indexed excerpt for Law No. 58-ZO provides the semantic content of the Article 32 addition and only the heading/opening of the Article 34 addition. The full Article 1 page was not retrieved, so neither operation is treated as verbatim or applied to Lean modules. A direct ConsultantPlus document locator for a Code record marked as revised on 09.11.2026 was extracted from the ConsultantPlus regional index (RLAW436, document 137256), but the direct document page could not be opened or downloaded in this review. The locator is recorded separately; it does not prove that the full consolidated text has been retrieved or archived.",
     "coverage_stage_changed": false,
     "coverage_stage": "locator_recorded",
     "next_steps": [
-      "Retrieve full permitted Article 1 text for Laws No. 34-ZO of 16.06.2026 and No. 54-ZO of 21.12.2024.",
+      "Open the ConsultantPlus document locator while authenticated to a permitted ConsultantPlus account and export the complete Code text, recording retrieval date, displayed revision, byte length and SHA-256.",
+      "Compare the complete ConsultantPlus text, especially its displayed 09.11.2026 revision, against the official publication chain and Laws No. 58-ZO and No. 34-ZO before describing it as the consolidated text in repository evidence.",
       "Retrieve the complete Article 1 of Law No. 39-ZO and compare the indexed fragments against the full text before applying any operation.",
       "Retrieve the official publication or complete permitted text of Law No. 1-ZO; its GARANT hotlaw entry currently supplies only metadata and an editorial summary.",
       "Verify the complete Article 2 of Law No. 30-ZO and its publication metadata, preserving the special post-01.01.2028 rule for electoral-association accounts.",
@@ -382,7 +383,12 @@
       "law_34_zo_2026": "GARANT_act_metadata_only",
       "law_54_zo_2024": "GARANT_act_metadata_only",
       "law_58_zo_2026": "partial_GARANT_article1_excerpt_recorded_not_archived"
-    }
+    },
+    "consultantplus_consolidated_code_locator_found": true,
+    "consultantplus_displayed_edition_as_of": "2026-11-09",
+    "consultantplus_document_database": "RLAW436",
+    "consultantplus_document_number": "137256",
+    "consultantplus_document_bytes_retrieved": false
   },
   "recent_amendment_audit_path": "data/tver_code_2025_2026_recent_amendments_audit.json",
   "history_preamble_reconciliation": {
@@ -423,5 +429,23 @@
     ],
     "exact_normative_text_imported": false,
     "coverage_stage_changed": false
-  }
+  },
+  "supplementary_permitted_sources": [
+    {
+      "source_id": "consultantplus-tver-election-code-current-consolidated-locator",
+      "provider": "consultant.ru",
+      "source_class": "permitted_reference_text_locator",
+      "source_url": "https://www.consultant.ru/regbase/cgi/online.cgi?req=doc%3Bbase%3DRLAW436%3Bn%3D137256",
+      "index_source_url": "https://www.consultant.ru/law/review/reg/rlawc/rlawc4362026-10-13.html",
+      "observed_on": "2026-12-23",
+      "displayed_title": "Избирательный кодекс Тверской области от 07.04.2003 N 20-ЗО (ред. от 09.11.2026)",
+      "displayed_edition_as_of": "2026-11-09",
+      "document_database": "RLAW436",
+      "document_number": "137256",
+      "retrieval_status": "direct_document_page_not_accessible_in_review",
+      "exact_text_retrieved": false,
+      "byte_archive": null,
+      "note": "КонсультантПлюс index page links directly to the consolidated Code document and displays revision date 09.11.2026. The target page returned an access error in the browser and direct download attempt failed. This is a permitted reference locator, not evidence that the full document text or source bytes have been retrieved."
+    }
+  ]
 }

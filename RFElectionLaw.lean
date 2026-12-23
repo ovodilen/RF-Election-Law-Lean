@@ -15,6 +15,8 @@ import RFElectionLaw.Semantics.Soundness
 import RFElectionLaw.Semantics.SoundnessExamples
 import RFElectionLaw.Semantics.References
 import RFElectionLaw.Semantics.ReferenceExamples
+import RFElectionLaw.Semantics.Temporal
+import RFElectionLaw.Semantics.TemporalExamples
 import RFElectionLaw.Article12Semantics
 import RFElectionLaw.Article29Semantics
 import RFElectionLaw.Article13

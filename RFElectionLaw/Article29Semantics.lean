@@ -21,6 +21,8 @@ The binding interpretation in Constitutional Court Judgment No. 14-P of
 permit alone does not disqualify that citizen from a territorial commission.
 That exception does not extend to foreign citizenship or to other commission
 types.
+Judgment text:
+https://www.consultant.ru/document/cons_doc_LAW_101794/
 
 The repository's base source remains a user-supplied HTTP export without TLS
 authentication. The external cross-check does not authenticate those bytes
@@ -1624,5 +1626,45 @@ theorem article29_p18_and_p18_1_use_distinct_investigative_authorities :
     article29Paragraph18Assessment facts = .notApplicable ∧
     article29Paragraph18_1Assessment facts = .satisfied := by
   decide
+
+
+
+theorem article29_p11_fallback_requires_the_competent_authority :
+    article29Paragraph11Assessment
+      { campaignPeriod := false
+        commission := .precinct
+        daysSinceVacancy := 100
+        monthsSinceVacancy := 4
+        primaryAppointingBodyMadeAppointment := some false
+        fallbackAuthorityMadeAppointment := some true
+        fallbackAuthorityCompetentForCommission := some false
+        precinctReplacementDrawnFromReserve := some true } = .violated := by
+  decide
+
+theorem article29_p16_other_permanent_commission_has_no_unstated_comparator :
+    article29Paragraph16Assessment
+      { recipientIsCoveredFullTimeMember := true
+        comparator := .otherPermanentLegalEntityCommission
+        stateBodyTakesMaterialAndSocialSupportMeasures := some true
+        levelMeetsStatutoryComparator := none
+        payEstablishedByCompetentFederalOrRegionalAct := some true } = .satisfied ∧
+    article29Paragraph16Assessment
+      { recipientIsCoveredFullTimeMember := true
+        comparator := .territorialCommission
+        stateBodyTakesMaterialAndSocialSupportMeasures := some true
+        levelMeetsStatutoryComparator := some false
+        payEstablishedByCompetentFederalOrRegionalAct := some true } = .violated := by
+  decide
+
+theorem article29_p16_1_other_permanent_commission_guarantees_are_regional :
+    article29Paragraph16_1Assessment
+      { formerFullTimeCecOfficeHolder := false
+        cecTermEndedAndMemberNotReappointed := none
+        jobOrPensionTransitionWithinThreeMonths := none
+        monthsOfRetainedPayAndSupport := 0
+        continuousServiceGapWithinThreeMonths := none
+        otherPermanentLegalEntityCommissionMember := true
+        subjectLawEstablishesEquivalentGuarantees := some true } = .satisfied := by
+  rfl
 
 end RFElectionLaw.Article29Semantics

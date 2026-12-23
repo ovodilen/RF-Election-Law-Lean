@@ -1016,7 +1016,18 @@ theorem article26_unknown_powers_remain_unresolved :
       { multipleTiksFormedInOneAdministrativeUnit := true
         numberOfVotersLarge := none
         decisionMadeBySubjectCommission := some true
-        centralCommissionAgreementObtained := some true } = .unresolved := by
+        centralCommissionAgreementForMultipleTiks := some true
+        tikForShipOrPolarPrecinctsFormed := false
+        shipOrPolarPrecinctsExist := none
+        formedBySubjectCommissionForShipOrPolarPrecincts := none
+        tikForOverseasPrecinctsFormed := false
+        overseasPrecinctsExist := none
+        overseasFormationAllowedByFederalLaw := none
+        formedByCecForOverseasPrecincts := none
+        specialTikForRemoteElectronicVotingFormed := false
+        remoteVotingTikFormedByCec := none
+        remoteVotingTikFormedBySubjectCommission := none
+        cecAgreementForSubjectCommissionRemoteVotingTik := none } = .unresolved := by
   rfl
 
 end RFElectionLaw.Article26Semantics

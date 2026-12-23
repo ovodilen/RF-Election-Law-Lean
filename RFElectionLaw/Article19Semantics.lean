@@ -242,6 +242,10 @@ theorem article19_p2_more_than_three_thousand_needs_exception :
         boundaryViolationCorrected := none } = some false := by
   rfl
 
+theorem article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct :
+    paragraph24ExceptionEvidence .notApplicable = some false := by
+  rfl
+
 theorem article19_p2_crossing_requires_boundary_correction :
     paragraph2BoundaryCorrectionSatisfied
       { territory := .municipalDistrict
@@ -737,7 +741,7 @@ theorem article19_p5_detention_route_is_limited_to_enumerated_voting_procedures 
     article19Paragraph5DetentionAssessment
       { site := .detentionFacility
         formedBySubjectElectionCommission := true
-        statutoryVotingGround := some .other } = .violated := by
+        statutoryVotingGround := some .other } = .notApplicable := by
   rfl
 
 

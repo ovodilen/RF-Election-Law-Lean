@@ -111,6 +111,16 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         self.assertIn('priorAmendment2022SourceClass : String := "official_publication_unverified_transport"', self.lean)
         self.assertIn('priorAmendment2023SourceClass : String := "official_publication_unverified_transport"', self.lean)
         self.assertIn("priorAmendmentTransportNotAuthenticated", self.lean)
+        self.assertIn(
+            'priorAmendment2022OfficialPublicationUrl : String := "https://publication.pravo.gov.ru/Document/View/6900202207130015"',
+            self.lean,
+        )
+        self.assertIn(
+            'priorAmendment2023OfficialPublicationUrl : String := "https://publication.pravo.gov.ru/Document/View/6900202312260001"',
+            self.lean,
+        )
+        self.assertIn("priorAmendmentOfficialPublicationUrls_exact", self.lean)
+        self.assertIn("priorAmendmentOfficialPublicationUrls_exact", self.evidence_lean)
         self.assertIn("priorAmendmentEvidenceTransportCaveat_exact", self.evidence_lean)
 
     def test_2026_amendment_article_impact_notes_are_not_false_negatives(self):

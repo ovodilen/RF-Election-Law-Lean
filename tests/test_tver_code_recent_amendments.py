@@ -42,15 +42,17 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
         article_24_1 = evidence["article-24-1"]
         self.assertEqual(
             article_24_1["status"],
-            "literal_complete_inserted_article_text_visible",
+            "full_article_24_1_visible_in_garant_indexed_extract",
         )
-        self.assertTrue(article_24_1["inserted_article_complete_in_indexed_excerpt"])
+        self.assertTrue(article_24_1["full_article_visible_in_indexed_extract"])
+        self.assertEqual(article_24_1["visible_numbered_paragraphs"], 9)
         self.assertFalse(article_24_1["full_text_archived"])
-        self.assertNotIn("parts 1–2", article_24_1["summary"])
+        self.assertIn("all nine numbered paragraphs", article_24_1["summary"])
         self.assertEqual(
-            article_24_1["text"],
-            "1. Обращения, в том числе жалобы, граждан, их объединений, иных организаций и их должностных лиц рассматриваются избирательными комиссиями в соответствии с установленной законом компетенцией в порядке, установленном Федеральным законом от 12.06.2002 N 67-ФЗ \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\".",
+            article_24_1["visible_excerpt"],
+            "Обращения, в том числе жалобы, граждан, их объединений...",
         )
+        self.assertNotIn("text", article_24_1)
         self.assertEqual(
             article_24_1["source_url"],
             "https://base.garant.ru/412272442/1cafb24d049dcd1e7707a22d98e9858f/",
@@ -148,6 +150,30 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
                 ("2023-12-25", "82-ЗО"),
             ],
         )
+
+
+    def test_historical_preamble_difference_followups_are_metadata_only(self):
+        followups = self.audit["historical_preamble_followups"]
+        self.assertEqual(followups["coverage_stage_changed"], False)
+        self.assertEqual(followups["code_modules_changed"], False)
+        records = {item["act_id"]: item for item in followups["records"]}
+        law82 = records["tver-code-amendment-82-zo-2023"]
+        self.assertEqual(law82["official_publication"]["number"], "6900202312260003")
+        self.assertEqual(law82["effective_on"], "2023-12-26")
+        law91 = records["tver-code-amendment-91-zo-2022"]
+        self.assertEqual(law91["official_publication"]["number"], "6900202212240047")
+        self.assertEqual(law91["effective_on"], "2022-12-24")
+        self.assertIn("Territorial election commissions", law91["transition_summary"])
+        law64 = records["tver-code-amendment-64-zo-2019"]
+        self.assertEqual(law64["effective_on"], "2019-11-08")
+        self.assertFalse(law64["full_article_1_text_retrieved"])
+        for source_id in (
+            "tver-code-amendment-122-zo-2013",
+            "tver-code-amendment-34-zo-2012",
+        ):
+            self.assertEqual(records[source_id]["source_class"], "permitted_reference_parent_code_history_index")
+            self.assertFalse(records[source_id]["individual_act_card_retrieved"])
+            self.assertFalse(records[source_id]["full_text_retrieved"])
 
     def test_source_audit_links_recent_evidence_and_does_not_claim_current_consolidation(self):
         self.assertEqual(

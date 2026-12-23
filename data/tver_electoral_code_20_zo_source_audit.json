@@ -250,14 +250,16 @@
           "excerpt": "19. Сведения, содержащиеся в едином федеральном информационном регистре, содержащем сведения о населении Российской Федерации, в соответствии с Федеральным законом от 08.06.2020 N 168-ФЗ «О едином федеральном информационном регистре, содержащем сведения о населении Российской Федерации» предоставляются избирательным комиссиям для использования в целях осуществления ими полномочий, предусмотренных законодательством Российской Федерации о выборах."
         },
         "article_24_1": {
-          "status": "literal_complete_inserted_article_text_visible",
-          "effect": "В пункте 18 статьи 1 Закона № 39-ЗО вводится статья 24.1 с одним пунктом о рассмотрении обращений и жалоб избирательными комиссиями в пределах их компетенции в порядке, установленном Федеральным законом № 67-ФЗ.",
+          "status": "full_article_24_1_visible_in_garant_indexed_extract",
+          "effect": "В индексированной статье 1, пункт 18, ГАРАНТ видны все девять нумерованных пунктов добавляемой статьи 24.1: способы подачи и аутентификация; требования к реквизитам обращения; перенаправление по компетенции; сроки рассмотрения; основания для отсутствия ответа; запрет злоупотребления; личный приём; исключения, установленные 67-ФЗ.",
           "full_text_archived": false,
-          "text": "1. Обращения, в том числе жалобы, граждан, их объединений, иных организаций и их должностных лиц рассматриваются избирательными комиссиями в соответствии с установленной законом компетенцией в порядке, установленном Федеральным законом от 12.06.2002 N 67-ФЗ \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\".",
-          "inserted_article_complete_in_indexed_excerpt": true,
+          "visible_numbered_paragraphs": 9,
+          "full_article_visible_in_indexed_extract": true,
+          "visible_excerpt": "Обращения, в том числе жалобы, граждан, их объединений...",
           "source_url": "https://base.garant.ru/412272442/1cafb24d049dcd1e7707a22d98e9858f/",
-          "source_location": "Article 1, item 18, GARANT indexed page excerpt",
-          "note": "This is the full inserted Article 24-1 paragraph as rendered in the GARANT indexed excerpt, not a byte archive of the full Article 1 page."
+          "source_location": "Article 1, item 18, GARANT indexed extract",
+          "observed_on": "2026-12-23",
+          "note": "Indexed text displays all nine paragraphs. This is not an archive of the Article 1 page response bytes or of the complete amending Act."
         },
         "article_54_points_13_15": {
           "status": "act_summary_and_transition_visible",
@@ -446,6 +448,64 @@
       "exact_text_retrieved": false,
       "byte_archive": null,
       "note": "КонсультантПлюс index page links directly to the consolidated Code document and displays revision date 09.11.2026. The target page returned an access error in the browser and direct download attempt failed. This is a permitted reference locator, not evidence that the full document text or source bytes have been retrieved."
+    },
+    {
+      "source_id": "garant-tver-code-amendment-82-zo-2023",
+      "provider": "garant.ru",
+      "source_class": "permitted_reference_act_page_metadata",
+      "url": "https://base.garant.ru/408284407/",
+      "observed_on": "2026-12-23",
+      "citation": "Закон Тверской области от 25.12.2023 № 82-ЗО",
+      "official_publication_number": "6900202312260003",
+      "effective_on": "2023-12-26",
+      "full_article_1_retrieved": false
+    },
+    {
+      "source_id": "garant-tver-code-amendment-91-zo-2022",
+      "provider": "garant.ru",
+      "source_class": "permitted_reference_act_page_metadata_and_transition_summary",
+      "url": "https://base.garant.ru/406008293/",
+      "observed_on": "2026-12-23",
+      "citation": "Закон Тверской области от 23.12.2022 № 91-ЗО",
+      "official_publication_number": "6900202212240047",
+      "effective_on": "2022-12-24",
+      "transition_summary": "Territorial election commissions listed in Article 22 in the wording of the amending Act preserve their names until expiry of their terms.",
+      "full_article_1_retrieved": false
+    },
+    {
+      "source_id": "garant-tver-code-amendment-64-zo-2019",
+      "provider": "garant.ru",
+      "source_class": "permitted_reference_act_page_metadata",
+      "url": "https://base.garant.ru/72973402/",
+      "observed_on": "2026-12-23",
+      "citation": "Закон Тверской области от 06.11.2019 № 64-ЗО",
+      "effective_on": "2019-11-08",
+      "official_publication_date": "2019-11-08",
+      "official_publication_number": null,
+      "full_article_1_retrieved": false
+    },
+    {
+      "source_id": "garant-tver-code-history-no122-zo-2013",
+      "provider": "garant.ru",
+      "source_class": "permitted_reference_parent_code_history_index",
+      "url": "https://base.garant.ru/16394217/",
+      "observed_on": "2026-12-23",
+      "citation": "Закон Тверской области от 19.12.2013 № 122-ЗО",
+      "history_index_effective_rule": "Changes enter into force ten days after official publication.",
+      "individual_act_card_retrieved": false,
+      "full_text_retrieved": false
+    },
+    {
+      "source_id": "garant-tver-code-history-no34-zo-2012",
+      "provider": "garant.ru",
+      "source_class": "permitted_reference_parent_code_history_index",
+      "url": "https://base.garant.ru/16303420/",
+      "observed_on": "2026-12-23",
+      "citation": "Закон Тверской области от 28.05.2012 № 34-ЗО",
+      "history_index_effective_rule": "Changes enter into force ten days after official publication.",
+      "individual_act_card_retrieved": false,
+      "full_text_retrieved": false
     }
-  ]
+  ],
+  "historical_preamble_followups_path": "data/tver_code_2025_2026_recent_amendments_audit.json"
 }

@@ -30,14 +30,16 @@
         },
         {
           "target": "article-24-1",
-          "status": "literal_complete_inserted_article_text_visible",
-          "summary": "The complete inserted Article 24-1 text is visible as one paragraph in GARANT's indexed excerpt. The full Article 1 page response bytes are not archived.",
+          "status": "full_article_24_1_visible_in_garant_indexed_extract",
+          "summary": "The GARANT indexed extract for Article 1, item 18, displays the inserted Article 24-1 with all nine numbered paragraphs. They cover submission channels and authentication, required applicant details, forwarding to competent authorities, review periods, cases where no response is given, abuse of the right to appeal, personal reception, and exceptions under Federal Law No. 67-FZ. The complete Article 1 response bytes are not archived.",
           "full_text_archived": false,
-          "text": "1. Обращения, в том числе жалобы, граждан, их объединений, иных организаций и их должностных лиц рассматриваются избирательными комиссиями в соответствии с установленной законом компетенцией в порядке, установленном Федеральным законом от 12.06.2002 N 67-ФЗ \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\".",
-          "inserted_article_complete_in_indexed_excerpt": true,
           "source_url": "https://base.garant.ru/412272442/1cafb24d049dcd1e7707a22d98e9858f/",
-          "source_location": "Article 1, item 18, GARANT indexed page excerpt",
-          "note": "The inserted Article 24-1 is shown completely as one paragraph in the indexed excerpt. This does not mean the complete Article 1 amendment or a byte archive of the GARANT page is present."
+          "source_location": "Article 1, item 18, GARANT indexed extract",
+          "note": "The indexed extract displays all nine paragraphs of the inserted Article 24-1. This is not a byte archive of the full Article 1 page or of the complete amending Act.",
+          "visible_numbered_paragraphs": 9,
+          "full_article_visible_in_indexed_extract": true,
+          "visible_excerpt": "Обращения, в том числе жалобы, граждан, их объединений...",
+          "observed_on": "2026-12-23"
         },
         {
           "target": "article-54/points-13-and-15",
@@ -293,5 +295,91 @@
       "exact_normative_text": false
     }
   ],
-  "cross_check_policy": "ConsultantPlus regional review pages are recorded only as permitted editorial summaries. They corroborate act identity and summarized effects, but they are not transcribed as operative statutory wording and do not satisfy full-text archival requirements."
+  "cross_check_policy": "ConsultantPlus regional review pages are recorded only as permitted editorial summaries. They corroborate act identity and summarized effects, but they are not transcribed as operative statutory wording and do not satisfy full-text archival requirements.",
+  "historical_preamble_followups": {
+    "observed_on": "2026-12-23",
+    "scope": "Bibliographic and transition metadata found for three of the five amendments listed in the 2025 No. 39-ZO preamble but absent from the later 2026 No. 58-ZO preamble. For two remaining acts, only a GARANT parent-Code history entry was found.",
+    "records": [
+      {
+        "act_id": "tver-code-amendment-82-zo-2023",
+        "citation": "Закон Тверской области от 25.12.2023 № 82-ЗО",
+        "provider": "garant.ru",
+        "source_url": "https://base.garant.ru/408284407/",
+        "source_class": "permitted_reference_act_page_metadata",
+        "adopted_on": "2023-12-21",
+        "signed_on": "2023-12-25",
+        "effective_on": "2023-12-26",
+        "official_publication": {
+          "number": "6900202312260003",
+          "date": "2023-12-26",
+          "url": "https://publication.pravo.gov.ru/document/6900202312260003"
+        },
+        "full_article_1_text_retrieved": false,
+        "operative_effect_status": "not_reconciled"
+      },
+      {
+        "act_id": "tver-code-amendment-91-zo-2022",
+        "citation": "Закон Тверской области от 23.12.2022 № 91-ЗО",
+        "provider": "garant.ru",
+        "source_url": "https://base.garant.ru/406008293/",
+        "source_class": "permitted_reference_act_page_metadata_and_transition_summary",
+        "adopted_on": "2022-12-22",
+        "signed_on": "2022-12-23",
+        "effective_on": "2022-12-24",
+        "official_publication": {
+          "number": "6900202212240047",
+          "date": "2022-12-24",
+          "url": "https://publication.pravo.gov.ru/document/6900202212240047"
+        },
+        "transition_summary": "Territorial election commissions listed in Article 22 of the Code in the wording of this law preserve their names until expiry of their terms of office.",
+        "full_article_1_text_retrieved": false,
+        "operative_effect_status": "partially_described_transition_not_fully_reconciled"
+      },
+      {
+        "act_id": "tver-code-amendment-64-zo-2019",
+        "citation": "Закон Тверской области от 06.11.2019 № 64-ЗО",
+        "provider": "garant.ru",
+        "source_url": "https://base.garant.ru/72973402/",
+        "source_class": "permitted_reference_act_page_metadata",
+        "adopted_on": "2019-10-24",
+        "signed_on": "2019-11-06",
+        "effective_on": "2019-11-08",
+        "official_publication": {
+          "provider": "pravo.gov.ru",
+          "date": "2019-11-08",
+          "number": null,
+          "url": null
+        },
+        "full_article_1_text_retrieved": false,
+        "operative_effect_status": "not_reconciled"
+      },
+      {
+        "act_id": "tver-code-amendment-122-zo-2013",
+        "citation": "Закон Тверской области от 19.12.2013 № 122-ЗО",
+        "provider": "garant.ru",
+        "source_url": "https://base.garant.ru/16394217/",
+        "source_class": "permitted_reference_parent_code_history_index",
+        "observation": "A GARANT parent-Code historical version lists Law No. 122-ZO and states that its changes enter into force ten days after official publication.",
+        "individual_act_card_retrieved": false,
+        "official_publication_metadata": null,
+        "full_text_retrieved": false,
+        "operative_effect_status": "not_reconciled"
+      },
+      {
+        "act_id": "tver-code-amendment-34-zo-2012",
+        "citation": "Закон Тверской области от 28.05.2012 № 34-ЗО",
+        "provider": "garant.ru",
+        "source_url": "https://base.garant.ru/16303420/",
+        "source_class": "permitted_reference_parent_code_history_index",
+        "observation": "A GARANT parent-Code history lists Law No. 34-ZO and states that its changes enter into force ten days after official publication.",
+        "individual_act_card_retrieved": false,
+        "official_publication_metadata": null,
+        "full_text_retrieved": false,
+        "operative_effect_status": "not_reconciled"
+      }
+    ],
+    "conclusion": "The available permitted records confirm act identity and some publication/effective-date metadata for No. 82-ZO, No. 91-ZO and No. 64-ZO; for No. 122-ZO and No. 34-ZO they confirm only historical entries in GARANT Code-version records. None of these records contains a complete, verified operative text sufficient to resolve the legal effect of the preamble discrepancy.",
+    "coverage_stage_changed": false,
+    "code_modules_changed": false
+  }
 }

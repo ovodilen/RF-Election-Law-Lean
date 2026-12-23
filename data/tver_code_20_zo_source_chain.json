@@ -383,7 +383,7 @@
       }
     ],
     "interpretation": "An omission from the later amending-law preamble is not, by itself, evidence that the earlier amending act was repealed, never affected the Code, or is irrelevant to the Code's version history.",
-    "required_follow_up": "Retrieve each of the five individual amending Acts from an approved provider and compare their operative provisions with the Code.",
+    "required_follow_up": "Retrieve and compare the complete operative Article 1 texts of all five acts, then assess which specific Code provisions remained in force after later amendments. The metadata and parent-history entries recorded in the recent-amendment audit do not resolve operative effect.",
     "confirmed_by_permitted_garant_excerpt": {
       "observed_on": "2026-12-23",
       "provider": "garant.ru",
@@ -391,6 +391,23 @@
       "law_39_zo_preamble_contains_discrepant_items": true,
       "later_58_zo_preamble_excerpt_omits_same_items": true,
       "conclusion": "The preamble disagreement is confirmed in permitted GARANT records; operative effect and historical relevance of the five individual laws remain unverified."
+    },
+    "historical_followup_cards": {
+      "observed_on": "2026-12-23",
+      "source_provider": "garant.ru",
+      "audit_path": "data/tver_code_2025_2026_recent_amendments_audit.json",
+      "metadata_confirmed_for": [
+        "2023-12-25 № 82-ЗО",
+        "2022-12-23 № 91-ЗО",
+        "2019-11-06 № 64-ЗО"
+      ],
+      "parent_history_entries_found_for": [
+        "2013-12-19 № 122-ЗО",
+        "2012-05-28 № 34-ЗО"
+      ],
+      "full_operative_text_retrieved_for_none": true,
+      "legal_effect_reconciled": false,
+      "note": "These are act-card metadata, one transition summary and parent-Code history-index entries. None is a complete archival transcription of the five amending Acts."
     }
   },
   "2026_58_zo_amendments": {

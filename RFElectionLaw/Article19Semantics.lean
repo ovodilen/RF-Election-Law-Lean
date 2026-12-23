@@ -282,6 +282,8 @@ theorem article19_p2_federal_city_local_head_loses_competence_when_regional_law_
 
 /-- Paragraph 2.1(a)-(e): each statutory ground remains independently testable. -/
 structure Paragraph21GroundFacts where
+  precinctKey : String
+  territory : FormationTerritory
   municipalBoundaryChangedOrTransformedOrAbolished : Option Bool
   registeredEligibleParticipantsOnPrecinct : Nat
   participantsBeforeReduction : Nat
@@ -347,7 +349,9 @@ theorem article19_p21c_requires_reduction_to_exactly_fifteen_hundred :
 
 theorem article19_p21_requires_an_enumerated_ground :
     article19Paragraph2_1Assessment
-      { municipalBoundaryChangedOrTransformedOrAbolished := some false
+      { precinctKey := "article19-test-precinct"
+        territory := .municipalDistrict
+        municipalBoundaryChangedOrTransformedOrAbolished := some false
         registeredEligibleParticipantsOnPrecinct := 1000
         participantsBeforeReduction := 1000
         participantsAfterReduction := 1000
@@ -415,13 +419,17 @@ structure Paragraph23Case where
   deriving Repr
 
 def paragraph23GroundEstablished (caseData : Paragraph23Case) : Option Bool :=
-  match caseData.ground with
-  | .subparagraphC =>
-      some (paragraph21cGround caseData.groundFacts.participantsBeforeReduction
-        caseData.groundFacts.participantsAfterReduction)
-  | .subparagraphD => caseData.groundFacts.purposeIsToIncreaseElectorsOnPrecinct
-  | .subparagraphE => paragraph21eGround caseData.groundFacts
-  | .other => some false
+  if caseData.groundFacts.precinctKey.isEmpty ||
+      caseData.groundFacts.territory != caseData.territory then
+    none
+  else
+    match caseData.ground with
+    | .subparagraphC =>
+        some (paragraph21cGround caseData.groundFacts.participantsBeforeReduction
+          caseData.groundFacts.participantsAfterReduction)
+    | .subparagraphD => caseData.groundFacts.purposeIsToIncreaseElectorsOnPrecinct
+    | .subparagraphE => paragraph21eGround caseData.groundFacts
+    | .other => some false
 
 def paragraph23TerritoryQualified (territory : FormationTerritory) : Bool :=
   match territory with
@@ -448,6 +456,8 @@ theorem article19_p23_other_ground_does_not_trigger_approvals :
     article19Paragraph2_3Assessment
       { ground := .other
         groundFacts := {
+          precinctKey := "article19-test-precinct"
+          territory := .municipalDistrict
           municipalBoundaryChangedOrTransformedOrAbolished := some false
           registeredEligibleParticipantsOnPrecinct := 1000
           participantsBeforeReduction := 1000
@@ -467,6 +477,8 @@ theorem article19_p23_federal_campaign_prohibits_triggered_decision :
     article19Paragraph2_3Assessment
       { ground := .subparagraphD
         groundFacts := {
+          precinctKey := "article19-test-precinct"
+          territory := .municipalDistrict
           municipalBoundaryChangedOrTransformedOrAbolished := some false
           registeredEligibleParticipantsOnPrecinct := 1000
           participantsBeforeReduction := 1000
@@ -487,6 +499,8 @@ theorem article19_p23_requires_the_selected_21c_ground :
     article19Paragraph2_3Assessment
       { ground := .subparagraphC
         groundFacts := {
+          precinctKey := "article19-test-precinct"
+          territory := .municipalDistrict
           municipalBoundaryChangedOrTransformedOrAbolished := some false
           registeredEligibleParticipantsOnPrecinct := 1000
           participantsBeforeReduction := 1000
@@ -659,6 +673,85 @@ theorem article19_p2_p24_exception_is_bound_to_the_same_precinct_population :
         cecApprovalAfterSubjectCommission := some true
         maximumConvenienceEnsured := some true } = .unresolved := by
   rfl
+
+
+/-- In paragraph 2.1(d), the express cross-reference to 2.4 is a second
+ground alongside the purpose of increasing participants on a precinct. -/
+def assessmentAsGroundFact : Assessment → Option Bool
+  | .satisfied => some true
+  | .violated | .notApplicable => some false
+  | .unresolved => none
+
+def paragraph21dGroundWithParagraph24
+    (facts : Paragraph21GroundFacts)
+    (exceptionCase : Option Paragraph24Case) : Option Bool :=
+  match exceptionCase with
+  | none => facts.purposeIsToIncreaseElectorsOnPrecinct
+  | some p24 =>
+      if facts.precinctKey.isEmpty || p24.precinctKey.isEmpty ||
+          facts.precinctKey != p24.precinctKey ||
+          facts.territory != p24.territory ||
+          facts.registeredEligibleParticipantsOnPrecinct !=
+            p24.eligibleParticipantsOnPrecinct then
+        none
+      else
+        orFact facts.purposeIsToIncreaseElectorsOnPrecinct
+          (assessmentAsGroundFact (article19Paragraph2_4Assessment p24))
+
+def article19Paragraph2_1dAssessmentWithParagraph24
+    (facts : Paragraph21GroundFacts)
+    (exceptionCase : Option Paragraph24Case) : Assessment :=
+  assessmentOf (paragraph21dGroundWithParagraph24 facts exceptionCase)
+
+def article19Paragraph2_1AssessmentWithParagraph24
+    (facts : Paragraph21GroundFacts)
+    (exceptionCase : Option Paragraph24Case) : Assessment :=
+  anyGround
+    [ paragraph21aGround facts
+    , some (paragraph21bGround facts.registeredEligibleParticipantsOnPrecinct)
+    , some (paragraph21cGround
+        facts.participantsBeforeReduction facts.participantsAfterReduction)
+    , paragraph21dGroundWithParagraph24 facts exceptionCase
+    , paragraph21eGround facts
+    ]
+
+/-- Paragraph 2.3 can derive its 2.1(d) trigger from either the increase-purpose
+ground or the express paragraph 2.4 case. Any supplied paragraph 2.4 facts
+must identify exactly the same precinct, territory and participant count. -/
+structure Paragraph23CaseWithParagraph24 where
+  caseData : Paragraph23Case
+  exceptionCase : Option Paragraph24Case
+  deriving Repr
+
+def paragraph23GroundEstablishedWithParagraph24
+    (combined : Paragraph23CaseWithParagraph24) : Option Bool :=
+  let facts := combined.caseData.groundFacts
+  if facts.precinctKey.isEmpty || facts.territory != combined.caseData.territory then
+    none
+  else
+    match combined.caseData.ground with
+    | .subparagraphD =>
+        paragraph21dGroundWithParagraph24 facts combined.exceptionCase
+    | .subparagraphC | .subparagraphE | .other =>
+        paragraph23GroundEstablished combined.caseData
+
+def paragraph23TriggerWithParagraph24
+    (combined : Paragraph23CaseWithParagraph24) : Option Bool :=
+  andFact (paragraph23GroundEstablishedWithParagraph24 combined)
+    (andFact (some (paragraph23TerritoryQualified combined.caseData.territory))
+      combined.caseData.numberOfPrecinctsIncreased)
+
+def article19Paragraph2_3AssessmentWithParagraph24
+    (combined : Paragraph23CaseWithParagraph24) : Assessment :=
+  match paragraph23TriggerWithParagraph24 combined with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      allRequired
+        [ combined.caseData.subjectElectionCommissionApproval
+        , combined.caseData.cecApprovalAfterSubjectCommission
+        , negateFact combined.caseData.federalGovernmentElectionCampaign
+        ]
 
 /-! Paragraph 3: overseas precincts for Russian citizens are formed by heads
 of diplomatic representations or consular institutions within the federal

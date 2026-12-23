@@ -189,7 +189,25 @@
         "body_revision_as_of": "2017-05-26",
         "amendment_history_as_of": "2026-06-16",
         "note": "Публичное тело текста на ГАРАНТ имеет заголовок редакции по 26.05.2017; список поправок на этой странице доходит до Закона № 34-ЗО от 16.06.2026. Ссылки на последующие поправки, включая № 58-ЗО от 09.11.2026, записаны как разрешённые локаторы; полные тексты отдельных поправок не получены в этой проверке, кроме отдельного поискового фрагмента по двум пунктам статьи 1 № 58-ЗО. Поправки ещё не применены к тексту кодекса."
-      }
+      },
+      "additional_permitted_reference_locators": [
+        {
+          "provider": "consultant.ru",
+          "url": "https://www.consultant.ru/regbase/cgi/online.cgi?req=doc%3Bbase%3DRLAW436%3Bn%3D137256",
+          "source_role": "consolidated_electoral_code_document",
+          "source_class": "permitted_reference_text_locator",
+          "displayed_edition_as_of": "2026-11-09",
+          "displayed_title": "Избирательный кодекс Тверской области от 07.04.2003 N 20-ЗО (ред. от 09.11.2026)",
+          "index_source_url": "https://www.consultant.ru/law/review/reg/rlawc/rlawc4362026-10-13.html",
+          "index_observed_on": "2026-12-23",
+          "document_database": "RLAW436",
+          "document_number": "137256",
+          "retrieval_status": "direct_document_page_not_accessible_in_review",
+          "byte_archive": null,
+          "exact_text_retrieved": false,
+          "note": "КонсультантПлюс index page links directly to the consolidated Code document and displays revision date 09.11.2026. The target page returned an access error in the browser and direct download attempt failed. This is a permitted reference locator, not evidence that the full document text or source bytes have been retrieved."
+        }
+      ]
     },
     {
       "id": "tver-referendum-law-26-zo-2007",

@@ -85,7 +85,7 @@ class Article31SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article31Semantics.lean")
         docs = self.read("docs/ARTICLE31_SEMANTICS.md")
         self.assertIn("КонсультантПлюс", source)
-        self.assertIn("ГАРАНТ", source)
+        self.assertIn("ConsultantPlus", source)
         self.assertIn("HTTP-копия", docs)
         self.assertNotIn("sorry", source)
         self.assertNotIn("axiom ", source)

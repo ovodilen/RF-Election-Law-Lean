@@ -66,12 +66,32 @@ class TverReferendumPermittedSourceTests(unittest.TestCase):
             self.assertEqual(page["official_publication_archive_path"], archive_path)
             self.assertEqual(page["official_publication_manifest_path"], manifest_path)
             self.assertEqual(page["official_publication_sha256"], digest)
-        source = self.source_chain["source_artifacts"]["prior_amendment_user_supplied_pdfs"]
-        self.assertEqual(source["source_policy_status"], "approved_provider_retrieval_over_http_transport_unverified")
-        self.assertEqual(source["law_26_zo_2022"]["official_portal_source_provider"], "pravo.gov.ru")
-        self.assertEqual(source["law_83_zo_2023"]["official_portal_source_provider"], "pravo.gov.ru")
-        self.assertFalse(source["law_26_zo_2022"]["source_transport_authenticated"])
-        self.assertFalse(source["law_83_zo_2023"]["source_transport_authenticated"])
+        intake = self.source_chain["source_artifacts"]["prior_amendment_user_supplied_pdfs"]
+        self.assertEqual(
+            intake["source_policy_status"],
+            "user_supplied_copy_intake_only_excluded_from_normative_evidence",
+        )
+        self.assertEqual(
+            intake["law_26_zo_2022"]["source_policy_status"],
+            "user_supplied_copy_intake_only_excluded_from_normative_evidence",
+        )
+        self.assertEqual(
+            intake["law_83_zo_2023"]["source_policy_status"],
+            "user_supplied_copy_intake_only_excluded_from_normative_evidence",
+        )
+        archive = self.source_chain["source_artifacts"]["prior_amendment_pdf_archive"]
+        self.assertEqual(
+            archive["law_26_zo_2022"]["source_policy_status"],
+            "approved_provider_retrieval_over_http_transport_unverified",
+        )
+        self.assertEqual(
+            archive["law_83_zo_2023"]["source_policy_status"],
+            "approved_provider_retrieval_over_http_transport_unverified",
+        )
+        self.assertEqual(archive["law_26_zo_2022"]["source_provider"], "pravo.gov.ru")
+        self.assertEqual(archive["law_83_zo_2023"]["source_provider"], "pravo.gov.ru")
+        self.assertFalse(archive["law_26_zo_2022"]["source_transport_authenticated"])
+        self.assertFalse(archive["law_83_zo_2023"]["source_transport_authenticated"])
 
     def test_reference_locator_does_not_upgrade_official_locator_or_coverage(self):
         act = next(

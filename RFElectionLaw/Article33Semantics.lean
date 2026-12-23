@@ -600,6 +600,55 @@ def article33PersonalSubmissionAssessment
         | .homeArrest => article33HomeArrestSubmissionAssessment facts
         | .none => .violated
 
+
+theorem article33_home_arrest_attorney_may_submit_with_proven_defense_status :
+    article33PersonalSubmissionAssessment
+      { candidateIsOnCandidateList := false
+        method := .representativeAtRequestOfCandidate
+        proxyGround := .homeArrest
+        signatureAuthenticityCertifiedWhenRequired := none
+        homeArrestRepresentativeIsCriminalDefenseAdvocate := some true
+        homeArrestDefenseAuthorityDocumented := some true
+        homeArrestRepresentativeHasNotarizedPowerOfAttorney := none
+        homeArrestJudicialOrderAttached := some true
+        candidateStatementSignatureNotarized := some true
+        passportCopyRequiredByLaw := true
+        passportCopyNotarizedWhenRequired := some true
+        notarialOpportunityProvidedDespiteHomeArrestRestrictions := some true } = .satisfied := by
+  rfl
+
+theorem article33_home_arrest_other_representative_requires_notarized_power :
+    article33PersonalSubmissionAssessment
+      { candidateIsOnCandidateList := false
+        method := .representativeAtRequestOfCandidate
+        proxyGround := .homeArrest
+        signatureAuthenticityCertifiedWhenRequired := none
+        homeArrestRepresentativeIsCriminalDefenseAdvocate := some false
+        homeArrestDefenseAuthorityDocumented := some false
+        homeArrestRepresentativeHasNotarizedPowerOfAttorney := some true
+        homeArrestJudicialOrderAttached := some true
+        candidateStatementSignatureNotarized := some true
+        passportCopyRequiredByLaw := false
+        passportCopyNotarizedWhenRequired := none
+        notarialOpportunityProvidedDespiteHomeArrestRestrictions := some true } = .satisfied := by
+  rfl
+
+theorem article33_home_arrest_requires_copy_of_court_order :
+    article33PersonalSubmissionAssessment
+      { candidateIsOnCandidateList := false
+        method := .representativeAtRequestOfCandidate
+        proxyGround := .homeArrest
+        signatureAuthenticityCertifiedWhenRequired := none
+        homeArrestRepresentativeIsCriminalDefenseAdvocate := some true
+        homeArrestDefenseAuthorityDocumented := some true
+        homeArrestRepresentativeHasNotarizedPowerOfAttorney := none
+        homeArrestJudicialOrderAttached := some false
+        candidateStatementSignatureNotarized := some true
+        passportCopyRequiredByLaw := true
+        passportCopyNotarizedWhenRequired := some true
+        notarialOpportunityProvidedDespiteHomeArrestRestrictions := some true } = .violated := by
+  rfl
+
 /-! Paragraph 5.1: an individual with a disability who cannot perform the
 specified writing/signing/filling tasks may use another person's assistance.
 Powers to fill/certify the statutory documents must be notarized. -/

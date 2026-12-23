@@ -137,7 +137,7 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
         coverage = self.read("data/coverage.json")
         self.assertIn("КонсультантПлюс", docs)
         self.assertIn("ГАРАНТ", docs)
-        self.assertIn("does not advance", source)
+        self.assertIn("не меняет", docs)
         self.assertIn('"act_id": "fz-67-2002"', coverage)
         self.assertIn('"stage": "locator_recorded"', coverage)
 

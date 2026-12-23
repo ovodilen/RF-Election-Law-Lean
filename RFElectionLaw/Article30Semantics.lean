@@ -421,6 +421,7 @@ theorem article30_p2_protects_candidate_passport_and_residence_details :
       { decisionDirectlyRelatedToElectionOrReferendum := true
         decisionPublishedOrOtherwiseCommunicated := some true
         transmittedToOtherMediaAsLawRequires := some true
+        containsCandidatePersonalData := true
         candidatePassportSeriesOrNumberPublished := some false
         candidatePassportIssueDatePublished := some false
         candidatePassportIssuingAuthorityPublished := some false
@@ -429,6 +430,7 @@ theorem article30_p2_protects_candidate_passport_and_residence_details :
       { decisionDirectlyRelatedToElectionOrReferendum := true
         decisionPublishedOrOtherwiseCommunicated := some true
         transmittedToOtherMediaAsLawRequires := some true
+        containsCandidatePersonalData := true
         candidatePassportSeriesOrNumberPublished := some true
         candidatePassportIssueDatePublished := some false
         candidatePassportIssuingAuthorityPublished := some false
@@ -474,7 +476,7 @@ structure Article30ObserverDirectionCase where
   absenceOfParagraph4RestrictionsRecorded : Option Bool
   passportOrSubstitutePresented : Option Bool
   noAdditionalInformationDemanded : Option Bool
-  appointerIsCandidateProxyOrReferendumInitiativeGroup : Bool
+  appointerIsCandidateOrProxyOrReferendumInitiativeGroup : Bool
   sealWasDemandedFromAppointer : Option Bool
   deriving Repr
 
@@ -489,7 +491,7 @@ def article30ObserverDirectionAssessment
     , facts.absenceOfParagraph4RestrictionsRecorded
     , facts.passportOrSubstitutePresented
     , facts.noAdditionalInformationDemanded
-    , if facts.appointerIsCandidateProxyOrReferendumInitiativeGroup then
+    , if facts.appointerIsCandidateOrProxyOrReferendumInitiativeGroup then
         negateFact facts.sealWasDemandedFromAppointer
       else
         some true
@@ -612,6 +614,26 @@ def article30ObserverRightsAssessment
     , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.photoVideo)
     ]
 
+structure Article30ObserverRecordingCase where
+  observerHasPhotoVideoRight : Option Bool
+  recordingFromPlaceDeterminedByChair : Option Bool
+  priorNoticeToChairDeputyOrSecretary : Option Bool
+  votingSecrecyPreserved : Option Bool
+  controlOverVoterChoiceImpossible : Option Bool
+  confidentialPersonalDataProtected : Option Bool
+  deriving Repr
+
+def article30ObserverRecordingAssessment (facts : Article30ObserverRecordingCase) :
+    Assessment :=
+  allRequired
+    [ facts.observerHasPhotoVideoRight
+    , facts.recordingFromPlaceDeterminedByChair
+    , facts.priorNoticeToChairDeputyOrSecretary
+    , facts.votingSecrecyPreserved
+    , facts.controlOverVoterChoiceImpossible
+    , facts.confidentialPersonalDataProtected
+    ]
+
 /-! Paragraph 10: the eight statutory prohibitions are modeled as prohibitions
 on conduct, not as a loss of the observer's rights to be present. -/
 
@@ -692,6 +714,7 @@ def article30MediaAccreditationApplicationAssessment (daysBeforeFirstVotingDay :
 
 structure Article30MediaPollingRoomCase where
   personFallsUnderParagraph1_2 : Option Bool
+  activityOnVotingOrEarlyVotingDay : Option Bool
   accreditedUnderParagraph11_2 : Option Bool
   photoVideoNoticeGivenToCommissionOfficer : Option Bool
   deriving Repr
@@ -703,7 +726,8 @@ def article30MediaPollingRoomAssessment
   | none => .unresolved
   | some true =>
       allRequired
-        [ facts.accreditedUnderParagraph11_2
+        [ facts.activityOnVotingOrEarlyVotingDay
+        , facts.accreditedUnderParagraph11_2
         , facts.photoVideoNoticeGivenToCommissionOfficer
         ]
 

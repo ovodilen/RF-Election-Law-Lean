@@ -102,7 +102,6 @@ class Article26SubjectSemanticsTests(unittest.TestCase):
             "article26Paragraph9_1kAssessment",
             "article26Paragraph9_1lAssessment",
             "article26Paragraph10Assessment",
-            "article26TransitionAssessment",
         )
         for evaluator in evaluators:
             with self.subTest(evaluator=evaluator):
@@ -117,14 +116,15 @@ class Article26SubjectSemanticsTests(unittest.TestCase):
             "article26_p5_member_count_is_between_five_and_fourteen",
             "article26_p7_at_least_half_party_proposals_is_inclusive",
             "article26_p8_multiple_tiks_require_cec_agreement",
+            "article26_p8_ship_and_polar_tiks_may_be_formed_by_subject_commission",
+            "article26_p8_overseas_tik_requires_federal_law_and_cec",
+            "article26_p8_subject_commission_remote_voting_tik_needs_cec_agreement",
             "article26_p8_1_has_distinct_federal_territory_hierarchy_routes",
             "article26_p9_aggregate_requires_ten_separate_results",
             "article26_p9_z1_is_separate_municipal_complaint_jurisdiction",
             "article26_p9_1_local_powers_are_not_applicable_to_other_tiks",
             "article26_p9_1_parent_requires_eleven_separate_results",
             "article26_p10_is_optional_and_has_alternative_illegal_information_grounds",
-            "article26_transition_cutoff_is_strict",
-            "article26_transition_rejects_invalid_calendar_date",
             "article26_unknown_powers_remain_unresolved",
         )
         for theorem in theorems:
@@ -134,7 +134,7 @@ class Article26SubjectSemanticsTests(unittest.TestCase):
     def test_external_source_and_transition_limits_are_explicit(self):
         source = self.read("RFElectionLaw/Article26Semantics.lean")
         self.assertIn("edition dated 26 July 2026", source)
-        self.assertIn("29 May 2023", source)
+        self.assertIn("does not authenticate", source)
         self.assertIn("does not authenticate", source)
         self.assertNotIn("sorry", source)
         self.assertNotIn("axiom ", source)

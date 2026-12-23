@@ -202,7 +202,7 @@ def executeProvision
 theorem semanticForce_is_defined_for_every_non_other_kind
     (kind : NormKind) (h : kind ≠ .other) :
     (semanticForce kind).isSome = true := by
-  cases kind <;> simp [NormKind.semanticForce] at *
+  cases kind <;> simp [semanticForce] at *
 
 theorem other_kind_is_not_promoted_to_a_legal_force :
     semanticForce .other = none := rfl

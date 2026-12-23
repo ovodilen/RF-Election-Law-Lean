@@ -205,7 +205,7 @@ class CurrentLawInventoryTests(unittest.TestCase):
         )
 
     def test_inventory_snapshot_is_refreshed(self):
-        self.assertEqual(self.data["inventory_as_of"], "2026-12-22")
+        self.assertEqual(self.data["inventory_as_of"], "2026-12-23")
 
     def test_67fz_130fz_is_recorded_without_displacing_latest_261fz(self):
         act = self.acts["fz-67-2002"]

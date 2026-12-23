@@ -4,7 +4,7 @@ import RFElectionLaw.Article19Semantics
 /-!
 Clause-level executable semantics for Article 31 of Federal Law No. 67-FZ.
 
-Current-text reference: ConsultantPlus, edition dated 26 July 2026:
+Current-text reference: КонсультантПлюс (ConsultantPlus), edition dated 26 July 2026:
 https://www.consultant.ru/document/cons_doc_LAW_37119/5593c54339fb5f61f181a8d40a202fa2593207fe/
 
 Cross-check: GARANT, Article 31:

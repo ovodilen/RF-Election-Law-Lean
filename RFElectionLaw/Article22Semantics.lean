@@ -401,7 +401,7 @@ by Federal Law No. 99-FZ apply to elections and referenda appointed after
 
 def appointedAfterMay15_2024 (date : CivilDate) : Bool :=
   decide (2024 < date.year ∨
-    (date.year == 2024 ∧
+    (date.year = 2024 ∧
       (5 < date.month ∨ (date.month = 5 ∧ 15 < date.day))))
 
 inductive Article22TransitionResult where

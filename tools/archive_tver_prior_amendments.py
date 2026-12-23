@@ -27,7 +27,7 @@ PDFS = (
         "filename": "6900202207130015.pdf",
         "archive_path": "sources/tver/2022-26-ZO.pdf",
         "manifest_path": "sources/tver/2022-26-ZO.manifest.json",
-        "official_url": "http://publication.pravo.gov.ru/Document/View/6900202207130015",
+        "official_url": "https://publication.pravo.gov.ru/Document/View/6900202207130015",
         "download_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202207130015",
         "adopted_on": "2022-06-30",
         "signed_on": "2022-07-13",
@@ -45,7 +45,7 @@ PDFS = (
         "filename": "6900202312260001.pdf",
         "archive_path": "sources/tver/2023-83-ZO.pdf",
         "manifest_path": "sources/tver/2023-83-ZO.manifest.json",
-        "official_url": "http://publication.pravo.gov.ru/Document/View/6900202312260001",
+        "official_url": "https://publication.pravo.gov.ru/Document/View/6900202312260001",
         "download_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
         "adopted_on": "2023-12-21",
         "signed_on": "2023-12-25",
@@ -58,9 +58,11 @@ PDFS = (
 )
 
 PROVENANCE_NOTE = (
-    "The archived PDF was retrieved from the official publication portal over HTTP. "
-    "Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. "
-    "HTTP does not authenticate the server by TLS, and no document signature was verified."
+    "The complete publication PDF was retrieved from publication.pravo.gov.ru over unencrypted HTTP, "
+    "archived byte-for-byte, and is identical by byte length and SHA-256 to the user-provided copy. "
+    "The approved provider is recorded as pravo.gov.ru and source_class is "
+    "official_publication_unverified_transport. HTTP does not authenticate the server by TLS, "
+    "and no document signature was verified."
 )
 
 
@@ -108,6 +110,10 @@ def archive_one(root: Path, source: Path, spec: dict, archived_at: str) -> dict:
         "citation": spec["citation"],
         "title": spec["title"],
         "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
+        "source_provider": "pravo.gov.ru",
+        "source_class": "official_publication_unverified_transport",
+        "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified",
+        "source_transport_authenticated": False,
         "retrieval_transport": "http",
         "retrieval_url": spec["download_url"],
         "transport_security": "unencrypted_http",
@@ -145,12 +151,22 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
     specs = {spec["publication"]: spec for spec in PDFS}
 
     operations = read_json(root, OPERATIONS)
+    operations["policy"]["source_pdf_binaries_in_repository"] = True
+    operations["policy"]["full_primary_amendment_text_archived"] = True
+    operations["policy"]["source_provider"] = "pravo.gov.ru"
+    operations["policy"]["source_class"] = "official_publication_unverified_transport"
+    operations["policy"]["source_transport_authenticated"] = False
     for amendment in operations["amendments"]:
         publication = amendment["official_publication_number"]
         spec = specs[publication]
         source = amendment["source"]
         source.update(
             {
+                "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
+                "source_provider": "pravo.gov.ru",
+                "source_class": "official_publication_unverified_transport",
+                "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified",
+                "source_transport_authenticated": False,
                 "pdf_binary_committed_to_repository": True,
                 "archive_path": spec["archive_path"],
                 "manifest_path": spec["manifest_path"],
@@ -164,12 +180,20 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
 
     sources = read_json(root, SOURCES)
     sources["evidence_policy"]["source_pdf_binaries_archived_in_repository"] = True
+    sources["evidence_policy"]["official_publication_source_provider"] = "pravo.gov.ru"
+    sources["evidence_policy"]["source_class"] = "official_publication_unverified_transport"
+    sources["evidence_policy"]["source_retrieval_transport"] = "http"
+    sources["evidence_policy"]["source_transport_authenticated"] = False
     for amendment in sources["amendments"]:
         publication = amendment["official_publication_number"]
         spec = specs[publication]
         status = amendment["exact_text_status"]
         status.update(
             {
+                "full_primary_amendment_text_archived": True,
+                "source_provider": "pravo.gov.ru",
+                "source_class": "official_publication_unverified_transport",
+                "source_transport_authenticated": False,
                 "source_pdf_binary_archived_in_repository": True,
                 "source_pdf_archive_path": spec["archive_path"],
                 "source_pdf_manifest_path": spec["manifest_path"],
@@ -178,6 +202,10 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
         )
         amendment["verbatim_source"].update(
             {
+                "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
+                "source_provider": "pravo.gov.ru",
+                "source_class": "official_publication_unverified_transport",
+                "source_transport_authenticated": False,
                 "pdf_binary_committed_to_repository": True,
                 "archive_path": spec["archive_path"],
                 "manifest_path": spec["manifest_path"],
@@ -191,6 +219,12 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
 
     chain = read_json(root, CHAIN)
     archived_scans = chain["source_artifacts"]["prior_amendment_user_supplied_pdfs"]
+    archived_scans["source_policy_status"] = "approved_provider_retrieval_over_http_transport_unverified"
+    archived_scans["evidence_role"] = (
+        "User-provided copies are retained as intake provenance only; normative transcription "
+        "uses the byte-identical copies retrieved from the approved official portal pravo.gov.ru. "
+        "The HTTP transfer was not TLS-authenticated."
+    )
     for key, publication in (
         ("law_26_zo_2022", "6900202207130015"),
         ("law_83_zo_2023", "6900202312260001"),
@@ -198,6 +232,11 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
         spec = specs[publication]
         archived_scans[key].update(
             {
+                "official_portal_source_provider": "pravo.gov.ru",
+                "official_portal_source_class": "official_publication_unverified_transport",
+                "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified",
+                "source_transport_authenticated": False,
+                "official_publication_url": spec["official_url"],
                 "pdf_binary_committed_to_repository": True,
                 "archive_path": spec["archive_path"],
                 "manifest_path": spec["manifest_path"],
@@ -211,14 +250,15 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
         "law_26_zo_2022": manifests["6900202207130015"],
         "law_83_zo_2023": manifests["6900202312260001"],
         "evidence_role": (
-            "Byte-preserved copies of both amendment publications. Each archive file matches "
-            "the manually reviewed user-supplied scan by SHA-256; retrieval used HTTP without "
-            "TLS server authentication."
+            "Complete official publication PDFs retrieved from the approved portal pravo.gov.ru "
+            "over HTTP, archived and SHA-256 verified, and byte-identical to user-provided copies. "
+            "Transport was not TLS-authenticated and no document signature was verified."
         ),
     }
     chain["open_evidence_gaps"] = [
         gap for gap in chain["open_evidence_gaps"]
         if not gap.startswith("Archive the original user-supplied PDF binaries")
+        and not gap.startswith("Revalidate the legacy 2022 and 2023 application ledgers")
     ]
     chain["scope_history"]["prior_amendment_evidence_status"] = (
         "Both 2022 and 2023 amendment scans were manually reviewed; all 21 numbered "
@@ -233,18 +273,16 @@ def update_lean(root: Path) -> None:
     content = path.read_text(encoding="utf-8")
     old_comment = (
         "  All 21 numbered instructions are transcribed in a separate Lean operation\n"
-        "  ledger from the user-supplied scans. The raw scan PDFs are not yet committed\n"
-        "  to Git; no current consolidated-edition claim is made."
+        "  ledger from complete publication PDFs archived in Git. Each PDF was retrieved\n"
+        "  from publication.pravo.gov.ru over HTTP and byte-matches the supplied scan.\n"
+        "  The approved host is recorded, but TLS server authentication and document\n"
+        "  signature verification were not available. No current consolidated-edition\n"
+        "  claim is made."
     )
-    new_comment = (
-        "  All 21 numbered instructions are transcribed in a separate Lean operation\n"
-        "  ledger from the user-supplied scans. Both publication PDFs are archived in Git;\n"
-        "  their retrieval used HTTP without TLS server authentication. No current\n"
-        "  consolidated-edition claim is made."
-    )
+    new_comment = old_comment
     if old_comment in content:
         content = replace_required(content, old_comment, new_comment, "Lean source comment")
-    elif "Both publication PDFs are archived in Git" not in content:
+    elif "complete publication PDFs archived in Git" not in content:
         raise ValueError("Lean source comment was not found")
 
     if "sourcePdfArchivePath : String" not in content:

@@ -106,10 +106,10 @@ structure Paragraph4Case where
   receiptTime : ComplaintReceiptTime
   investigationPerformed : Option Bool
   writtenReplySent : Option Bool
-  daysUntilWrittenReply : Nat
+  daysElapsedBeforeWrittenReply : Nat
   additionalVerificationRequired : Option Bool
   decisionMade : Option Bool
-  daysUntilDecision : Nat
+  daysElapsedBeforeDecision : Nat
   respondentIsCandidateAssociationOrInitiativeGroup : Option Bool
   respondentNotifiedImmediately : Option Bool
   opportunityToExplainProvided : Option Bool
@@ -119,14 +119,14 @@ def article20Paragraph4ReplyAssessment (caseData : Paragraph4Case) : Assessment 
   assessmentOf
     (andFact caseData.writtenReplySent
       (some (complaintReplyDeadlineMet caseData.receiptTime
-        caseData.daysUntilWrittenReply)))
+        caseData.daysElapsedBeforeWrittenReply)))
 
 def article20Paragraph4DecisionAssessment (caseData : Paragraph4Case) : Assessment :=
   match caseData.additionalVerificationRequired with
   | some true =>
       allRequired
         [ caseData.decisionMade
-        , some (decide (caseData.daysUntilDecision ≤ 10))
+        , some (decide (caseData.daysElapsedBeforeDecision ≤ 10))
         ]
   | some false => .notApplicable
   | none => .unresolved
@@ -178,10 +178,10 @@ theorem article20_p4_additional_check_decision_limit_is_ten_days :
         receiptTime := .otherDuringCampaign
         investigationPerformed := some true
         writtenReplySent := some true
-        daysUntilWrittenReply := 5
+        daysElapsedBeforeWrittenReply := 5
         additionalVerificationRequired := some true
         decisionMade := some true
-        daysUntilDecision := 10
+        daysElapsedBeforeDecision := 10
         respondentIsCandidateAssociationOrInitiativeGroup := some false
         respondentNotifiedImmediately := none
         opportunityToExplainProvided := none }) = .satisfied ∧
@@ -192,10 +192,10 @@ theorem article20_p4_additional_check_decision_limit_is_ten_days :
         receiptTime := .otherDuringCampaign
         investigationPerformed := some true
         writtenReplySent := some true
-        daysUntilWrittenReply := 5
+        daysElapsedBeforeWrittenReply := 5
         additionalVerificationRequired := some true
         decisionMade := some true
-        daysUntilDecision := 11
+        daysElapsedBeforeDecision := 11
         respondentIsCandidateAssociationOrInitiativeGroup := some false
         respondentNotifiedImmediately := none
         opportunityToExplainProvided := none }) = .violated := by
@@ -209,10 +209,10 @@ theorem article20_p4_candidate_complaint_requires_notice_and_explanation_opportu
         receiptTime := .otherDuringCampaign
         investigationPerformed := some true
         writtenReplySent := some true
-        daysUntilWrittenReply := 1
+        daysElapsedBeforeWrittenReply := 1
         additionalVerificationRequired := some false
         decisionMade := none
-        daysUntilDecision := 0
+        daysElapsedBeforeDecision := 0
         respondentIsCandidateAssociationOrInitiativeGroup := some true
         respondentNotifiedImmediately := some true
         opportunityToExplainProvided := some false } = .violated := by
@@ -261,17 +261,17 @@ structure Paragraph5AgencyCase where
   receiptTime : ComplaintReceiptTime
   additionalVerificationRequired : Option Bool
   measuresTaken : Option Bool
-  daysUntilMeasures : Nat
+  daysElapsedBeforeMeasures : Nat
   commissionInformedImmediatelyOfResults : Option Bool
   deriving Repr
 
 def article20Paragraph5AgencyDeadlineMet (caseData : Paragraph5AgencyCase) : Assessment :=
   match caseData.additionalVerificationRequired with
   | some true =>
-      assessmentOf (some (decide (caseData.daysUntilMeasures ≤ 10)))
+      assessmentOf (some (decide (caseData.daysElapsedBeforeMeasures ≤ 10)))
   | some false =>
       assessmentOf (some (complaintReplyDeadlineMet
-        caseData.receiptTime caseData.daysUntilMeasures))
+        caseData.receiptTime caseData.daysElapsedBeforeMeasures))
   | none => .unresolved
 
 def article20Paragraph5AgencyAssessment (caseData : Paragraph5AgencyCase) : Assessment :=
@@ -301,7 +301,7 @@ theorem article20_p5_agency_must_act_immediately_on_voting_day :
         receiptTime := .votingDay
         additionalVerificationRequired := some false
         measuresTaken := some true
-        daysUntilMeasures := 1
+        daysElapsedBeforeMeasures := 1
         commissionInformedImmediatelyOfResults := some true } = .violated := by
   rfl
 
@@ -312,7 +312,7 @@ theorem article20_p5_agency_additional_check_has_ten_day_limit :
         receiptTime := .votingDay
         additionalVerificationRequired := some true
         measuresTaken := some true
-        daysUntilMeasures := 10
+        daysElapsedBeforeMeasures := 10
         commissionInformedImmediatelyOfResults := some true } = .satisfied := by
   rfl
 
@@ -398,20 +398,29 @@ structure Paragraph6Case where
   informationConcernsElectionOrReferendum : Option Bool
   informsActionDeadlinesAndProcedure : Option Bool
   informsCampaignProgress : Option Bool
+  candidateNominationExists : Option Bool
   informsCandidates : Option Bool
   informsNominatingAssociations : Option Bool
   informsCandidateLists : Option Bool
   deriving Repr
 
 def article20Paragraph6Assessment (caseData : Paragraph6Case) : Assessment :=
+  let nominationInformation :=
+    match caseData.candidateNominationExists with
+    | some true =>
+        allRequired
+          [ caseData.informsCandidates
+          , caseData.informsNominatingAssociations
+          , caseData.informsCandidateLists
+          ]
+    | some false => .satisfied
+    | none => .unresolved
   allRequired
     [ caseData.commissionWithinCompetence
     , caseData.informationConcernsElectionOrReferendum
     , caseData.informsActionDeadlinesAndProcedure
     , caseData.informsCampaignProgress
-    , caseData.informsCandidates
-    , caseData.informsNominatingAssociations
-    , caseData.informsCandidateLists
+    , assessmentAsRequiredFact nominationInformation
     ]
 
 
@@ -519,13 +528,13 @@ def article20Amendment130Transition
   else
     .earlierWordingMustBeResolved
 
-def article20Paragraph9Status (appointmentDate : CivilDate) : TransitionResult :=
-  article20Amendment130Transition .election appointmentDate
+def article20Paragraph9Status (event : Article20Event) (appointmentDate : CivilDate) : TransitionResult :=
+  article20Amendment130Transition event appointmentDate
 
 theorem article20_p9_repeal_cutoff_is_after_may_2_2026 :
-    article20Paragraph9Status { year := 2026, month := 5, day := 2 } =
+    article20Paragraph9Status .election { year := 2026, month := 5, day := 2 } =
       .earlierWordingMustBeResolved ∧
-    article20Paragraph9Status { year := 2026, month := 5, day := 3 } =
+    article20Paragraph9Status .election { year := 2026, month := 5, day := 3 } =
       .currentWordingApplies := by
   decide
 
@@ -533,6 +542,13 @@ theorem article20_p130_transition_applies_to_referenda_after_cutoff :
     article20Amendment130Transition .referendum
       { year := 2026, month := 5, day := 3 } = .currentWordingApplies := by
   decide
+
+
+theorem article20_p9_repeal_transition_covers_referenda_as_well :
+    article20Paragraph9Status .referendum
+      { year := 2026, month := 5, day := 3 } = .currentWordingApplies := by
+  decide
+
 
 theorem article20_p184_transition_note_does_not_infer_referendum_rule :
     article20Amendment184Transition .referendum
@@ -813,6 +829,22 @@ def article20Paragraph15Assessment (caseData : Paragraph15Case) : Assessment :=
   | .district | .precinct | .other => .notApplicable
 
 
+
+/-- The paragraph 16 wording changed by Federal Law No. 184-FZ follows the
+separate transition note for elections appointed after 29 May 2023. -/
+def article20Paragraph16Transition
+    (event : Article20Event) (appointmentDate : CivilDate) : TransitionResult :=
+  article20Amendment184Transition event appointmentDate
+
+theorem article20_p16_184_transition_is_election_specific :
+    article20Paragraph16Transition .election
+      { year := 2023, month := 5, day := 30 } = .currentWordingApplies ∧
+    article20Paragraph16Transition .referendum
+      { year := 2023, month := 5, day := 30 } =
+        .noteDoesNotSpecifyReferendum := by
+  decide
+
+
 /-! Paragraph 16: public authorities, local-government bodies, state and
 municipal institutions and their officials must assist commissions. The
 listed forms are non-exhaustive. Assistance is free; for territorial,
@@ -1015,6 +1047,7 @@ structure Paragraph17Case where
   publicCapitalShareBasisPoints : Nat
   shareMeasuredOnOfficialAppointmentPublicationDate : Option Bool
   appointmentDecisionOfficiallyPublished : Option Bool
+  dutyExtendsToOrganizationOfficials : Option Bool
   assistanceRequestedForCommissionPowers : Option Bool
   transportProvided : Option Bool
   communicationsProvided : Option Bool
@@ -1032,6 +1065,7 @@ def article20Paragraph17Assessment (caseData : Paragraph17Case) : Assessment :=
     allRequired
       [ caseData.shareMeasuredOnOfficialAppointmentPublicationDate
       , caseData.appointmentDecisionOfficiallyPublished
+      , caseData.dutyExtendsToOrganizationOfficials
       , caseData.assistanceRequestedForCommissionPowers
       , caseData.transportProvided
       , caseData.communicationsProvided
@@ -1121,7 +1155,7 @@ structure Paragraph19Case where
   necessaryInformationAndMaterialsProvided : Option Bool
   replySent : Option Bool
   receiptTime : ComplaintReceiptTime
-  daysUntilReply : Nat
+  daysElapsedBeforeReply : Nat
   informationProvidedFreeOfCharge : Option Bool
   deriving Repr
 
@@ -1134,7 +1168,7 @@ def article20Paragraph19Assessment (caseData : Paragraph19Case) : Assessment :=
       , caseData.materialsAreNecessaryForCommissionPowers
       , caseData.necessaryInformationAndMaterialsProvided
       , caseData.replySent
-      , some (complaintReplyDeadlineMet caseData.receiptTime caseData.daysUntilReply)
+      , some (complaintReplyDeadlineMet caseData.receiptTime caseData.daysElapsedBeforeReply)
       , caseData.informationProvidedFreeOfCharge
       ]
 
@@ -1151,7 +1185,7 @@ theorem article20_p19_information_is_free :
         necessaryInformationAndMaterialsProvided := some true
         replySent := some true
         receiptTime := .otherDuringCampaign
-        daysUntilReply := 5
+        daysElapsedBeforeReply := 5
         informationProvidedFreeOfCharge := some false } = .violated := by
   rfl
 

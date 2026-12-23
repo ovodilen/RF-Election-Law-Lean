@@ -200,6 +200,7 @@ theorem article30_suspended_decisive_member_is_not_disqualified_by_that_status :
         subjectActiveElectoralRight := some false
         subjectRightToParticipateInReferendum := some false
         electedPublicOfficial := some false
+        senator := some false
         deputy := some false
         headOfSubject := some false
         headOfLocalAdministration := some false
@@ -214,7 +215,11 @@ theorem article30_suspended_decisive_member_is_not_disqualified_by_that_status :
 
 theorem article30_unknown_disqualification_fact_stays_unresolved :
     article30ObserverDisqualificationAssessment
-      { electedPublicOfficial := some false
+      { russianCitizen := some true
+        federalActiveElectoralRight := some false
+        subjectActiveElectoralRight := some false
+        subjectRightToParticipateInReferendum := some false
+        electedPublicOfficial := some false
         senator := some false
         deputy := some false
         headOfSubject := some false

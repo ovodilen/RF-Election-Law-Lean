@@ -53,6 +53,11 @@ private def conflictPairs {Case Outcome : Type}
     List (Rule Case Outcome) → List (String × String)
   | [] => []
   | first :: rest =>
+      let selfConflict :=
+        if clashes (first.yields case) (first.yields case) then
+          [(first.provisionId, first.provisionId)]
+        else
+          []
       let conflicts := rest.filterMap fun other =>
         let forward := clashes (first.yields case) (other.yields case)
         let backward := clashes (other.yields case) (first.yields case)
@@ -60,7 +65,7 @@ private def conflictPairs {Case Outcome : Type}
           some (first.provisionId, other.provisionId)
         else
           none
-      conflicts ++ conflictPairs clashes case rest
+      selfConflict ++ conflicts ++ conflictPairs clashes case rest
 
 /-- A law whose clash relation is always false has no conflicting pairs. -/
 @[simp] theorem conflictPairs_false {Case Outcome : Type}

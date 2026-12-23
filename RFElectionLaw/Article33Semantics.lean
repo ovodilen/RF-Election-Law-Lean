@@ -86,6 +86,18 @@ theorem article33_99fz_transition_date_is_strict :
     article33FZ99AppliesToAppointment { year := 2024, month := 5, day := 16 } = true := by
   decide
 
+/-! Paragraph 1: the initiator must notify the competent election
+commission of a candidate/list nomination in the procedure fixed by law. -/
+
+def article33NominationNoticeAssessment
+    (commissionNotifiedInStatutoryManner : Option Bool) : Assessment :=
+  assessmentOf commissionNotifiedInStatutoryManner
+
+theorem article33_nomination_notice_is_a_separate_procedural_duty :
+    article33NominationNoticeAssessment (some true) = .satisfied ∧
+    article33NominationNoticeAssessment (some false) = .violated := by
+  decide
+
 /-! Paragraph 2: the commission is notified, and the person is treated as
 nominated (except the Article 35(14.3) route), only after receipt of a written
 consent statement and the undertaking to cease incompatible activity if
@@ -139,10 +151,11 @@ def article33CandidateStatementAssessment
       else
         some true
     , if facts.politicalPartyMembershipDisclosed then
-        facts.politicalPartyAffiliationDocumentSignedByAuthorizedPerson
-      else
-        some true
-    , if facts.numberOfOtherPublicAssociationsDisclosed = 0 then
+        allRequired
+          [ facts.politicalPartyAffiliationDocumentSignedByAuthorizedPerson
+          , some (facts.numberOfOtherPublicAssociationsDisclosed = 0)
+          ]
+      else if facts.numberOfOtherPublicAssociationsDisclosed = 0 then
         some true
       else if facts.numberOfOtherPublicAssociationsDisclosed = 1 then
         andFact facts.otherAssociationRegisteredAtLeastOneYearBeforeVoting
@@ -463,6 +476,14 @@ theorem article33_three_year_expense_threshold_is_strictly_greater :
     article33ReportableThreeYearExpense 100 100 = false ∧
     article33ReportableThreeYearExpense 99 100 = false := by
   decide
+
+/-! Paragraph 3.2: the verification procedure for information under
+paragraph 3.1 is established by Presidential decree. This delegated procedure
+is distinct from the commission's verification duty under paragraph 6. -/
+
+def article33Paragraph3_2VerificationProcedureAssessment
+    (procedureEstablishedByPresidentialDecree : Option Bool) : Assessment :=
+  assessmentOf procedureEstablishedByPresidentialDecree
 
 /-! Paragraph 3.3: for the listed election categories, a candidate subject to
 the restrictions of Federal Law No. 79-FZ must close covered foreign accounts,

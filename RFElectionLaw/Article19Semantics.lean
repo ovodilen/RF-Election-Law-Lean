@@ -518,6 +518,38 @@ theorem article19_p23_requires_the_selected_21c_ground :
 
 
 
+
+theorem article19_p23_paragraph24_case_can_establish_the_21d_ground :
+    article19Paragraph2_3AssessmentWithParagraph24
+      { caseData :=
+          { ground := .subparagraphD
+            groundFacts := {
+              precinctKey := "precinct-A"
+              territory := .intracityFederalCity
+              municipalBoundaryChangedOrTransformedOrAbolished := some false
+              registeredEligibleParticipantsOnPrecinct := 3001
+              participantsBeforeReduction := 3001
+              participantsAfterReduction := 3001
+              purposeIsToIncreaseElectorsOnPrecinct := some false
+              newHousingPutIntoService := some false
+              votingPremisesNeedReplacement := some false }
+            territory := .intracityFederalCity
+            numberOfPrecinctsIncreased := some true
+            subjectElectionCommissionApproval := some true
+            cecApprovalAfterSubjectCommission := some true
+            federalGovernmentElectionCampaign := some false }
+        exceptionCase := some
+          { precinctKey := "precinct-A"
+            location := .federalCity
+            territory := .intracityFederalCity
+            electorsInUrbanDistrict := 0
+            eligibleParticipantsOnPrecinct := 3001
+            subjectElectionCommissionApproval := some true
+            cecApprovalAfterSubjectCommission := some true
+            maximumConvenienceEnsured := some true } } = .satisfied := by
+  rfl
+
+
 theorem article19_p23_outside_territory_does_not_trigger_sequential_approvals :
     paragraph23TerritoryQualified .outsideNamedTerritories = false := by
   rfl
@@ -752,6 +784,29 @@ def article19Paragraph2_3AssessmentWithParagraph24
         , combined.caseData.cecApprovalAfterSubjectCommission
         , negateFact combined.caseData.federalGovernmentElectionCampaign
         ]
+
+
+theorem article19_p21d_includes_the_express_paragraph24_case :
+    article19Paragraph2_1dAssessmentWithParagraph24
+      { precinctKey := "precinct-A"
+        territory := .intracityFederalCity
+        municipalBoundaryChangedOrTransformedOrAbolished := some false
+        registeredEligibleParticipantsOnPrecinct := 3001
+        participantsBeforeReduction := 3001
+        participantsAfterReduction := 3001
+        purposeIsToIncreaseElectorsOnPrecinct := some false
+        newHousingPutIntoService := some false
+        votingPremisesNeedReplacement := some false }
+      (some
+        { precinctKey := "precinct-A"
+          location := .federalCity
+          territory := .intracityFederalCity
+          electorsInUrbanDistrict := 0
+          eligibleParticipantsOnPrecinct := 3001
+          subjectElectionCommissionApproval := some true
+          cecApprovalAfterSubjectCommission := some true
+          maximumConvenienceEnsured := some true }) = .satisfied := by
+  rfl
 
 /-! Paragraph 3: overseas precincts for Russian citizens are formed by heads
 of diplomatic representations or consular institutions within the federal

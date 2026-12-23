@@ -19,6 +19,7 @@ namespace RFElectionLaw.TverReferendum
 structure PriorAmendmentEvidence where
   citation : String
   publicationNumber : String
+  officialPublicationUrl : String
   effectiveOn : String
   sourceProvider : String
   sourceClass : String
@@ -37,6 +38,7 @@ structure PriorAmendmentEvidence where
 def priorAmendmentEvidence : List PriorAmendmentEvidence := [
   { citation := "Закон Тверской области от 13.07.2022 № 26-ЗО",
     publicationNumber := "6900202207130015",
+    officialPublicationUrl := "https://publication.pravo.gov.ru/Document/View/6900202207130015",
     effectiveOn := "2022-07-13",
     sourceProvider := "pravo.gov.ru",
     sourceClass := "official_publication_unverified_transport",
@@ -52,6 +54,7 @@ def priorAmendmentEvidence : List PriorAmendmentEvidence := [
     articleOperationsExtracted := true },
   { citation := "Закон Тверской области от 25.12.2023 № 83-ЗО",
     publicationNumber := "6900202312260001",
+    officialPublicationUrl := "https://publication.pravo.gov.ru/Document/View/6900202312260001",
     effectiveOn := "2023-12-26",
     sourceProvider := "pravo.gov.ru",
     sourceClass := "official_publication_unverified_transport",
@@ -88,6 +91,12 @@ theorem priorAmendmentEffectiveDates_exact :
 theorem priorAmendmentSourceProviders_exact :
     priorAmendmentEvidence.map (fun entry => entry.sourceProvider) =
       ["pravo.gov.ru", "pravo.gov.ru"] := by
+  decide
+
+theorem priorAmendmentOfficialPublicationUrls_exact :
+    priorAmendmentEvidence.map (fun entry => entry.officialPublicationUrl) =
+      ["https://publication.pravo.gov.ru/Document/View/6900202207130015",
+       "https://publication.pravo.gov.ru/Document/View/6900202312260001"] := by
   decide
 
 theorem priorAmendmentSourceClass_exact :

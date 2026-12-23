@@ -25,7 +25,7 @@ class SemanticReferenceTests(unittest.TestCase):
             "excludedTarget",
         ):
             with self.subTest(state=state):
-                self.assertIn(f"| .{state}", source)
+                self.assertIn(f"| {state}", source)
 
     def test_reference_examples_are_proved_in_lean(self):
         source = self.read("RFElectionLaw/Semantics/ReferenceExamples.lean")

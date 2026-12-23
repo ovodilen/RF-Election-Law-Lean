@@ -286,7 +286,10 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         for source in expected_sources:
             self.assertIn(source, evidence)
         self.assertIn("HTTP без TLS-аутентификации", evidence)
-        self.assertIn("побайтовое равенство предоставленным пользователем копиям", evidence)
+        self.assertIn("publication.pravo.gov.ru", evidence)
+        self.assertIn("official_publication_unverified_transport", evidence)
+        self.assertIn("transport_authenticated=false", evidence)
+        self.assertIn("совпадают с предоставленными пользователем копиями побайтно", evidence)
         self.assertNotIn("PDF-бинарники пока не включены в Git", evidence)
         self.assertNotIn("оригинальные PDF не включены в Git", evidence)
 

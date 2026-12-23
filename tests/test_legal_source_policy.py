@@ -157,6 +157,17 @@ class LegalSourcePolicyTests(unittest.TestCase):
             self.assertIsNone(record["structure_artifact"])
             self.assertIsNone(record["lean_module"])
 
+    def test_consultantplus_current_code_locator_uses_approved_host_and_is_not_text_archive(self):
+        code = next(
+            item for item in self.inventory["acts"]
+            if item["id"] == "tver-code-20-zo-2003"
+        )
+        locator = code["additional_permitted_reference_locators"][0]
+        self._assert_approved_url(locator["url"])
+        self.assertEqual(locator["provider"], "consultant.ru")
+        self.assertFalse(locator["exact_text_retrieved"])
+        self.assertIsNone(locator["byte_archive"])
+
     def test_legacy_external_audits_are_not_linked_as_current_source_evidence(self):
         self.assertNotIn("external_corroboration_audit", self.source_chain)
         self.assertNotIn("official_legislative_activity_audit", self.source_chain)

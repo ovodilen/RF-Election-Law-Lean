@@ -61,6 +61,7 @@ class Articles22To24ExecutableSemanticsTests(unittest.TestCase):
             "article22_p7_default_for_subject_commission_is_ceb",
             "article22_p8_district_and_other_deadlines_differ",
             "article22_p9_delays_new_composition_and_caps_proposal_window",
+            "article22_p9_proposal_window_must_be_contiguous_and_thirty_days",
             "article22_transition_cutoff_is_strict",
             "article22_unknown_trigger_is_unresolved",
         ):
@@ -134,6 +135,7 @@ class Articles22To24ExecutableSemanticsTests(unittest.TestCase):
             "article23_p10l2_data_is_request_driven",
             "article23_p11_unrelated_complaint_does_not_trigger_special_jurisdiction",
             "article23_p111_referral_is_optional_and_information_grounds_are_alternative",
+            "article23_p111_local_referral_requires_organizer_material",
             "article23_transition_cutoff_is_strict",
             "article23_unknown_facts_remain_unresolved",
         ):

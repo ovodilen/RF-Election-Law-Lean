@@ -559,6 +559,44 @@ theorem article19_p24_urban_district_threshold_is_strict :
         maximumConvenienceEnsured := some true } = true := by
   decide
 
+
+/-- The paragraph 2 and 2.4 route evaluates the same precinct facts together.
+A mismatched electorate count leaves the exception unresolved rather than
+allowing one precinct's approval to authorize another precinct. -/
+def article19Paragraph2AssessmentWithParagraph24
+    (formation : Paragraph2Case)
+    (exceptionCase : Paragraph24Case) : Assessment :=
+  if formation.registeredEligibleParticipantsOnPrecinct ≤ 3000 then
+    article19Paragraph2Assessment
+      { formation with paragraph24AboveLimitException := .notApplicable }
+  else if formation.registeredEligibleParticipantsOnPrecinct !=
+      exceptionCase.eligibleParticipantsOnPrecinct then
+    .unresolved
+  else
+    article19Paragraph2Assessment
+      { formation with paragraph24AboveLimitException :=
+          article19Paragraph2_4Assessment exceptionCase }
+
+theorem article19_p2_p24_exception_is_bound_to_the_same_precinct_population :
+    article19Paragraph2AssessmentWithParagraph24
+      { territory := .municipalDistrict
+        authority := .headOfLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 3001
+        paragraph24AboveLimitException := .unresolved
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some false
+        boundaryViolationCorrected := none }
+      { location := .federalCity
+        electorsInUrbanDistrict := 0
+        eligibleParticipantsOnPrecinct := 3002
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .unresolved := by
+  rfl
+
 /-! Paragraph 3: overseas precincts for Russian citizens are formed by heads
 of diplomatic representations or consular institutions within the federal
 law period. The 3,000-person ceiling may be disapplied, but that exception
@@ -749,12 +787,39 @@ def article19Paragraph5Assessment
     (formation : Paragraph5Case)
     (higherCommission : Paragraph5HigherCommissionCase)
     (detention : Paragraph5DetentionCase) : Assessment :=
-  allRequired
-    [ assessmentAsRequiredFact (article19Paragraph5FormationAssessment formation)
-    , assessmentAsRequiredFact (article19Paragraph5DistrictAssignmentAssessment formation)
-    , assessmentAsRequiredFact (article19Paragraph5HigherCommissionAssessment higherCommission)
-    , assessmentAsRequiredFact (article19Paragraph5DetentionAssessment detention)
-    ]
+  if formation.site != higherCommission.site ||
+      formation.site != detention.site then
+    .unresolved
+  else
+    allRequired
+      [ assessmentAsRequiredFact (article19Paragraph5FormationAssessment formation)
+      , assessmentAsRequiredFact (article19Paragraph5DistrictAssignmentAssessment formation)
+      , assessmentAsRequiredFact (article19Paragraph5HigherCommissionAssessment higherCommission)
+      , assessmentAsRequiredFact (article19Paragraph5DetentionAssessment detention)
+      ]
+
+
+theorem article19_p5_mismatched_site_facts_remain_unresolved :
+    article19Paragraph5Assessment
+      { site := .hospital
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := 30
+        exceptionalCase := some false
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none }
+      { site := .shipAtSeaOnVotingDay
+        formedByHigherCommission := true
+        consent := .shipCaptainOrShipowner
+        consentObtained := some true }
+      { site := .hospital
+        formedBySubjectElectionCommission := false
+        statutoryVotingGround := none } = .unresolved := by
+  rfl
+
 
 theorem article19_p5_normal_route_requires_thirty_days :
     paragraph5TimingAssessment

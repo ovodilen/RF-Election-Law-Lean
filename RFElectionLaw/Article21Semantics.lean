@@ -351,8 +351,9 @@ def article21Paragraph9eAssessment (caseData : Paragraph9eCase) : Assessment :=
         ]
   | none => .unresolved
 
-/-! Paragraph 9(ж): international cooperation is a CEC competence, not a
-free-standing duty to conduct an activity in every case. -/
+/-! Paragraph 9(ж): international cooperation is a statutory direction of CEC
+activity. The concrete-case input states whether circumstances call for
+cooperation; lack of an applicable opportunity alone is not a violation. -/
 
 structure Paragraph9zhCase where
   internationalCooperationRequiredInObservedCircumstances : Option Bool

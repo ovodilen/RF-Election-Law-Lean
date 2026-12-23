@@ -4,7 +4,7 @@ import RFElectionLaw.Article19Semantics
 /-!
 Clause-level executable semantics for Article 32 of Federal Law No. 67-FZ.
 
-Current-text reference: ConsultantPlus, edition dated 26 July 2026:
+Current-text reference: КонсультантПлюс (ConsultantPlus), edition dated 26 July 2026:
 https://www.consultant.ru/document/cons_doc_LAW_37119/ecde3bcd5ea8a34a8d26aed22a6d7b644f1b156a/
 
 Cross-check: GARANT, Article 32:

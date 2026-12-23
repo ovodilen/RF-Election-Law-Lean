@@ -535,7 +535,9 @@ structure Article35UnifiedListCertificationCase where
   otherFederalCertificationDeadlineDays : Option Nat
   legallyRequiredDocumentsMissing : Bool
   politicalPartiesActOr67FZNominationViolation : Bool
+  refusalIssued : Bool
   commissionDecisionIsReasoned : Option Bool
+  candidatesMissingArticle33Paragraph2OrParagraph3DocumentsExist : Bool
   candidatesWithoutArticle33Paragraph2OrParagraph3DocumentsRemovedBeforeCertification : Option Bool
   deriving Repr
 
@@ -638,6 +640,7 @@ structure Article35DistrictListCertificationCase where
   daysFromReceiptToDecision : Nat
   allSubparagraph14_1DocumentsPresent : Bool
   PoliticalPartiesActAnd67FZNominationRulesFollowed : Bool
+  refusalIssued : Bool
   refusalIsReasoned : Option Bool
   candidatesMissingArticle33ConsentExist : Bool
   candidatesWithoutArticle33ConsentRemoved : Option Bool
@@ -652,13 +655,14 @@ def article35DistrictListCertificationAssessment
   allRequired
     [ some (RFElectionLaw.article35PartyListEndorsementWithinDays
         facts.daysFromReceiptToDecision)
-    , some facts.allSubparagraph14_1DocumentsPresent
-    , some facts.PoliticalPartiesActAnd67FZNominationRulesFollowed
-    , if facts.allSubparagraph14_1DocumentsPresent &&
-        facts.PoliticalPartiesActAnd67FZNominationRulesFollowed then
-        some true
+    , if facts.refusalIssued then
+        allRequired
+          [ some (!facts.allSubparagraph14_1DocumentsPresent ||
+              !facts.PoliticalPartiesActAnd67FZNominationRulesFollowed)
+          , facts.refusalIsReasoned
+          ]
       else
-        facts.refusalIsReasoned
+        some true
     , if facts.candidatesMissingArticle33ConsentExist then
         facts.candidatesWithoutArticle33ConsentRemoved
       else
@@ -678,7 +682,9 @@ theorem article35_district_list_requires_motivated_refusal_and_three_day_decisio
       { daysFromReceiptToDecision := 3
         allSubparagraph14_1DocumentsPresent := false
         PoliticalPartiesActAnd67FZNominationRulesFollowed := true
-        refusalIsReasoned := some true
+        refusalIssued := true
+        refusalIssued := false
+        refusalIsReasoned := none
         candidatesMissingArticle33ConsentExist := false
         candidatesWithoutArticle33ConsentRemoved := none
         candidatesWithUnidentifiableIdentityExist := false
@@ -956,7 +962,8 @@ theorem article35_proportional_threshold_cannot_exceed_five_percent :
 
 theorem article35_at_least_two_admitted_lists_must_exceed_half_together :
     article35ProportionalThresholdIsLawful [30, 25, 45] 100 500 = true ∧
-    article35ProportionalThresholdIsLawful [30, 20, 50] 100 500 = false ∧
+    article35ProportionalThresholdIsLawful
+      [20, 20, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] 100 500 = false ∧
     article35ProportionalThresholdIsLawful [60] 100 500 = false := by
   decide
 

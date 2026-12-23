@@ -318,18 +318,22 @@ def article22Paragraph7Trigger (caseData : Paragraph7Case) : Option Bool :=
   orFact caseData.appointingAuthorityMissedStatutoryDeadline
     (orFact caseData.appointingAuthorityAbsent caseData.commissionNotFormed)
 
+def expectedFallbackAppointer (commission : CommissionKind) : Option FallbackAppointer :=
+  match commission with
+  | .subject => some .centralElectionCommission
+  | .district | .territorial | .precinct => some .higherCommission
+  | .other => none
+
 def article22Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
   match article22Paragraph7Trigger caseData with
   | some false => .notApplicable
   | none => .unresolved
   | some true =>
       let correctAppointer :=
-        match caseData.commission, caseData.fallbackAppointer with
-        | .subject, some .centralElectionCommission => some true
-        | .subject, some _ => some false
-        | .district | .territorial | .precinct, some .higherCommission => some true
-        | .district | .territorial | .precinct, some _ => some false
-        | .other, _ => none
+        match expectedFallbackAppointer caseData.commission, caseData.fallbackAppointer with
+        | some expected, some actual => some (expected == actual)
+        | none, _ => none
+        | _, none => none
       allRequired
         [ correctAppointer
         , caseData.fallbackAppointmentCompliesWithOtherStatutoryRequirements

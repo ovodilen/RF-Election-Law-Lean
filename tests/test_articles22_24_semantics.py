@@ -95,7 +95,7 @@ class Articles22To24ExecutableSemanticsTests(unittest.TestCase):
             with self.subTest(provision_id=provision_id):
                 self.assertIn(provision_id, source)
         evaluators = (
-            "article23Paragraph1Assessment", "article23Paragraph11Assessment",
+            "article23Paragraph1Assessment", "article23Paragraph1_1Assessment", "article23Paragraph11Assessment",
             "article23Paragraph2Assessment", "article23Paragraph3Assessment",
             "article23Paragraph4Assessment", "article23Paragraph5Assessment",
             "article23Paragraph6Assessment", "article23Paragraph7Assessment",

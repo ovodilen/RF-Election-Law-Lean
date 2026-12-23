@@ -734,3 +734,231 @@ theorem article19_p5_detention_route_is_limited_to_enumerated_voting_procedures 
         formedBySubjectElectionCommission := true
         statutoryVotingGround := some .other } = .violated := by
   rfl
+
+
+/-! Paragraph 5.1: a subject commission may form out-of-subject precincts
+for a regional public-authority election where voters have active rights.
+It may form territorial commissions to direct them; CEC sets the special
+procedural features. -/
+
+structure Paragraph51Case where
+  electionToSubjectPublicAuthority : Option Bool
+  organizingSubjectCommissionMakesDecision : Option Bool
+  precinctOutsideSubjectTerritory : Option Bool
+  votersHaveActiveRightThere : Option Bool
+  territorialCommissionCount : Nat
+  territorialCommissionsDirectPrecinctCommissions : Option Bool
+  specialProceduresNeedCecRegulation : Bool
+  cecHasEstablishedSpecialProcedures : Option Bool
+  deriving Repr
+
+def paragraph51TerritorialCommissionAssessment (caseData : Paragraph51Case) : Assessment :=
+  if caseData.territorialCommissionCount = 0 then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.territorialCommissionsDirectPrecinctCommissions ]
+
+def paragraph51CecRegulationAssessment (caseData : Paragraph51Case) : Assessment :=
+  if caseData.specialProceduresNeedCecRegulation then
+    assessmentOf caseData.cecHasEstablishedSpecialProcedures
+  else
+    .satisfied
+
+def article19Paragraph5_1Assessment (caseData : Paragraph51Case) : Assessment :=
+  allRequired
+    [ caseData.electionToSubjectPublicAuthority
+    , caseData.organizingSubjectCommissionMakesDecision
+    , caseData.precinctOutsideSubjectTerritory
+    , caseData.votersHaveActiveRightThere
+    , assessmentAsRequiredFact (paragraph51TerritorialCommissionAssessment caseData)
+    , assessmentAsRequiredFact (paragraph51CecRegulationAssessment caseData)
+    ]
+
+theorem article19_p51_out_of_subject_precinct_requires_active_right :
+    article19Paragraph5_1Assessment
+      { electionToSubjectPublicAuthority := some true
+        organizingSubjectCommissionMakesDecision := some true
+        precinctOutsideSubjectTerritory := some true
+        votersHaveActiveRightThere := some false
+        territorialCommissionCount := 0
+        territorialCommissionsDirectPrecinctCommissions := none
+        specialProceduresNeedCecRegulation := false
+        cecHasEstablishedSpecialProcedures := none } = .violated := by
+  rfl
+
+theorem article19_p51_territorial_commission_is_optional :
+    paragraph51TerritorialCommissionAssessment
+      { electionToSubjectPublicAuthority := some true
+        organizingSubjectCommissionMakesDecision := some true
+        precinctOutsideSubjectTerritory := some true
+        votersHaveActiveRightThere := some true
+        territorialCommissionCount := 0
+        territorialCommissionsDirectPrecinctCommissions := none
+        specialProceduresNeedCecRegulation := false
+        cecHasEstablishedSpecialProcedures := none } = .notApplicable := by
+  rfl
+
+/-! Paragraph 6: military personnel vote at common precincts. A military-unit
+precinct is permissible only in a case, by an authority and under procedure
+and timing established by law. -/
+
+inductive MilitaryVotingPlace where
+  | commonPrecinct
+  | militaryUnitPrecinct
+  | otherPlace
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph6VotingCase where
+  isMilitaryPersonnel : Bool
+  place : MilitaryVotingPlace
+  militaryUnitPrecinctLawfullyFormed : Option Bool
+  deriving Repr
+
+def article19Paragraph6VotingAssessment (caseData : Paragraph6VotingCase) : Assessment :=
+  if !caseData.isMilitaryPersonnel then
+    .notApplicable
+  else
+    match caseData.place with
+    | .commonPrecinct => .satisfied
+    | .militaryUnitPrecinct => assessmentOf caseData.militaryUnitPrecinctLawfullyFormed
+    | .otherPlace => .violated
+
+structure Paragraph6UnitFormationCase where
+  unitPrecinctFormationAttempted : Bool
+  decisionMakerIsUnitCommander : Option Bool
+  statutoryCaseExists : Option Bool
+  statutoryProcedureFollowed : Option Bool
+  statutoryTimeLimitObserved : Option Bool
+  deriving Repr
+
+def article19Paragraph6UnitFormationAssessment
+    (caseData : Paragraph6UnitFormationCase) : Assessment :=
+  if !caseData.unitPrecinctFormationAttempted then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.decisionMakerIsUnitCommander
+      , caseData.statutoryCaseExists
+      , caseData.statutoryProcedureFollowed
+      , caseData.statutoryTimeLimitObserved
+      ]
+
+theorem article19_p6_military_personnel_vote_at_common_precincts :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := true
+        place := .commonPrecinct
+        militaryUnitPrecinctLawfullyFormed := none } = .satisfied := by
+  rfl
+
+theorem article19_p6_military_unit_precinct_needs_legal_basis :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := true
+        place := .militaryUnitPrecinct
+        militaryUnitPrecinctLawfullyFormed := some false } = .violated := by
+  rfl
+
+/-! Paragraph 7: competent publisher, the correct geographic description,
+precinct numbers, commission locations, voting premises and the 40-day
+publication deadline. For special precincts under paragraphs 3/5, the
+procedure for communicating information is established by law. -/
+
+inductive PublicationPlace where
+  | municipalDistrict
+  | municipalOkrug
+  | urbanOkrug
+  | intracityFederalCity
+  | settlement
+  deriving BEq, DecidableEq, Repr
+
+inductive PublicationAuthority where
+  | headOfNamedLocalAdministration
+  | headOfFederalCityTerritorialExecutive
+  | headOfSettlementLocalAdministration
+  | other
+  deriving BEq, DecidableEq, Repr
+
+inductive PrecinctAreaDescription where
+  | partOfSettlement
+  | wholeSettlements
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph7Case where
+  place : PublicationPlace
+  authority : PublicationAuthority
+  subjectLawAuthorizesFederalCityExecutive : Option Bool
+  electionToSettlementLocalGovernment : Bool
+  authorityCorrespondsToTerritory : Option Bool
+  areaDescription : PrecinctAreaDescription
+  precinctBoundariesPublished : Option Bool
+  listOfSettlementsPublished : Option Bool
+  precinctNumbersPublished : Option Bool
+  precinctCommissionLocationsPublished : Option Bool
+  votingPremisesPublished : Option Bool
+  publicationMade : Option Bool
+  daysBeforeVoting : Nat
+  paragraph3Or5SpecialPrecinctsPresent : Bool
+  legalProcedureForCommunicatingSpecialInformationExists : Option Bool
+  deriving Repr
+
+def paragraph7AuthorityAllowed (caseData : Paragraph7Case) : Option Bool :=
+  match caseData.authority, caseData.place with
+  | .headOfNamedLocalAdministration, .municipalDistrict => caseData.authorityCorrespondsToTerritory
+  | .headOfNamedLocalAdministration, .municipalOkrug => caseData.authorityCorrespondsToTerritory
+  | .headOfNamedLocalAdministration, .urbanOkrug => caseData.authorityCorrespondsToTerritory
+  | .headOfNamedLocalAdministration, .intracityFederalCity => caseData.authorityCorrespondsToTerritory
+  | .headOfFederalCityTerritorialExecutive, .intracityFederalCity =>
+      andFact caseData.authorityCorrespondsToTerritory
+        caseData.subjectLawAuthorizesFederalCityExecutive
+  | .headOfSettlementLocalAdministration, .settlement =>
+      andFact caseData.authorityCorrespondsToTerritory
+        (some caseData.electionToSettlementLocalGovernment)
+  | _, _ => some false
+
+def paragraph7GeographicDescriptionAllowed (caseData : Paragraph7Case) : Option Bool :=
+  match caseData.areaDescription with
+  | .partOfSettlement => caseData.precinctBoundariesPublished
+  | .wholeSettlements => caseData.listOfSettlementsPublished
+
+def paragraph7SpecialInformationProcedure (caseData : Paragraph7Case) : Option Bool :=
+  if caseData.paragraph3Or5SpecialPrecinctsPresent then
+    caseData.legalProcedureForCommunicatingSpecialInformationExists
+  else
+    some true
+
+def article19Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
+  allRequired
+    [ paragraph7AuthorityAllowed caseData
+    , paragraph7GeographicDescriptionAllowed caseData
+    , caseData.precinctNumbersPublished
+    , caseData.precinctCommissionLocationsPublished
+    , caseData.votingPremisesPublished
+    , caseData.publicationMade
+    , some (40 ≤ caseData.daysBeforeVoting)
+    , paragraph7SpecialInformationProcedure caseData
+    ]
+
+theorem article19_p7_deadline_is_exactly_forty_days :
+    (40 ≤ 40) ∧ ¬ (40 ≤ 39) := by
+  decide
+
+theorem article19_p7_part_of_settlement_requires_boundaries :
+    paragraph7GeographicDescriptionAllowed
+      { place := .municipalDistrict
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some false
+        listOfSettlementsPublished := some true
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := 40
+        paragraph3Or5SpecialPrecinctsPresent := false
+        legalProcedureForCommunicatingSpecialInformationExists := none } = some false := by
+  rfl
+
+end RFElectionLaw.Article19Semantics

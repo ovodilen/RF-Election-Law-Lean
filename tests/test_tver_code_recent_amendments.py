@@ -126,7 +126,7 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
 
     def test_cross_check_registry_contains_only_approved_consultant_hosts(self):
         cross_checks = self.audit["permitted_reference_cross_checks"]
-        self.assertEqual(len(cross_checks), 2)
+        self.assertEqual(len(cross_checks), 3)
         for cross in cross_checks:
             self.assertEqual(cross["provider"], "consultant.ru")
             self.assertTrue(cross["source_url"].startswith("https://www.consultant.ru/"))

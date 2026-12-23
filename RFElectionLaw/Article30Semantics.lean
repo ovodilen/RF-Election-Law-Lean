@@ -159,7 +159,8 @@ structure Article30ObserverEligibilityFacts where
 def article30RelevantActiveRight (contest : Article30Contest)
     (facts : Article30ObserverEligibilityFacts) : Option Bool :=
   match contest with
-  | .federalElection | .federalReferendum => facts.federalActiveElectoralRight
+  | .federalElection => facts.federalActiveElectoralRight
+  | .federalReferendum => some true
   | .regionalElection | .municipalElection | .regionalReferendum | .localReferendum =>
       facts.subjectActiveElectoralOrReferendumRight
 
@@ -290,11 +291,13 @@ theorem article30_referendum_initiative_group_is_not_an_election_appointer :
 each voting day. A multi-day vote scales the ceiling by the number of voting
 days; it does not create one three-person cap for the entire multi-day period. -/
 
-def article30ObserverCountAllowedForVotingDays (observerCount votingDays : Nat) : Bool :=
-  votingDays > 0 && observerCount ≤ 3 * votingDays
+def article30ObserverCountAllowedForVotingDays (observerCount votingDays : Nat)
+    (federalLawException : Bool := false) : Bool :=
+  federalLawException || (votingDays > 0 && observerCount ≤ 3 * votingDays)
 
-def article30OneCommissionOnly (commissionCount : Nat) : Bool :=
-  commissionCount ≤ 1
+def article30OneCommissionOnly (commissionCount : Nat)
+    (federalLawException : Bool := false) : Bool :=
+  commissionCount ≤ 1 || federalLawException
 
 theorem article30_observer_limit_is_three_per_day :
     article30ObserverCountAllowedForVotingDays 3 1 = true ∧
@@ -308,6 +311,11 @@ theorem article30_multi_day_observer_limit_scales_by_day :
 
 theorem article30_same_person_may_not_be_assigned_to_two_commissions :
     article30OneCommissionOnly 1 = true ∧ article30OneCommissionOnly 2 = false := by
+  decide
+
+theorem article30_federal_law_may_supply_a_commission_assignment_exception :
+    article30OneCommissionOnly 2 true = true ∧
+    article30ObserverCountAllowedForVotingDays 8 1 true = true := by
   decide
 
 /-! Paragraphs 1, 3 and 5: access is a commission duty, not a discretionary
@@ -407,6 +415,9 @@ structure Article30ObserverListCase where
   listSentToCorrectCommission : Option Bool
   deriving Repr
 
+def article30ObserverListUses130FZWording (facts : Article30ObserverListCase) : Bool :=
+  article30_130FZAppliesToAppointment facts.electionOrReferendumAppointmentDate
+
 def article30ObserverListAssessment (facts : Article30ObserverListCase) : Assessment :=
   allRequired
     [ some (3 ≤ facts.daysBeforeFirstVotingDay)
@@ -497,7 +508,7 @@ structure Article30ObserverConductCase where
   signedForVoter : Option Bool
   filledBallotForVoter : Option Bool
   breachedVotingSecrecy : Option Bool
-  DirectlyCountedBallots : Option Bool
+  directlyCountedBallots : Option Bool
   obstructedCommission : Option Bool
   campaigned : Option Bool
   participatedInCommissionDecision : Option Bool
@@ -509,15 +520,35 @@ def article30ObserverConductAssessment (facts : Article30ObserverConductCase) : 
     , negateFact facts.signedForVoter
     , negateFact facts.filledBallotForVoter
     , negateFact facts.breachedVotingSecrecy
-    , negateFact facts.DirectlyCountedBallots
+    , negateFact facts.directlyCountedBallots
     , negateFact facts.obstructedCommission
     , negateFact facts.campaigned
     , negateFact facts.participatedInCommissionDecision
     ]
 
+/-! Paragraph 11: media representatives may inspect the specified
+commission protocols and receive copies, and may attend and report on
+campaign events. The two rights are evaluated separately because their
+factual triggers differ. -/
+
+def article30MediaProtocolRightAssessment (isMediaRepresentative : Bool)
+    (protocolAccessPreserved : Option Bool) (copyRightPreserved : Option Bool) :
+    Assessment :=
+  if !isMediaRepresentative then
+    .notApplicable
+  else
+    allRequired [protocolAccessPreserved, copyRightPreserved]
+
+def article30MediaCampaignEventRightAssessment (isMediaRepresentative campaignEventExists : Bool)
+    (presenceAndCoverageAllowed : Option Bool) : Assessment :=
+  if !isMediaRepresentative || !campaignEventExists then
+    .notApplicable
+  else
+    assessmentOf presenceAndCoverageAllowed
+
 /-! Paragraphs 1.2, 11.1 and 11.2: special press access depends on an
 employment contract concluded at least two months before official publication
-of the election/refendum appointment decision and CEC accreditation. -/
+of the election/referendum appointment decision and CEC accreditation. -/
 
 structure Article30MediaSpecialAccessCase where
   proceedingIsResultDeterminationOrCount : Bool
@@ -585,7 +616,7 @@ inductive Article30CertificationOfficer where
   | deputyChair
   | secretary
   | other
-  deriving DecidableEq, Repr
+  deriving BEq, DecidableEq, Repr
 
 inductive Article30CertificationMark where
   | verno

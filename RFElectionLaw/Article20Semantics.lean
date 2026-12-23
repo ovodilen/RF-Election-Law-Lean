@@ -237,7 +237,10 @@ structure Paragraph5CommissionCase where
 
 def article20Paragraph5CommissionPower (caseData : Paragraph5CommissionCase) : Assessment :=
   if caseData.recipient = .other then
-    .violated
+    match caseData.representationSubmitted with
+    | some true => .violated
+    | some false => .notApplicable
+    | none => .unresolved
   else
     allRequired
       [ caseData.commissionWithinCompetence
@@ -346,7 +349,7 @@ structure Paragraph5_1Case where
 
 def article20Paragraph5_1Permission (caseData : Paragraph5_1Case) : Assessment :=
   if caseData.recipient = .other then
-    .notApplicable
+    .violated
   else
     allRequired
       [ caseData.commissionWithinCompetence
@@ -885,20 +888,23 @@ def article20Paragraph16Assessment (caseData : Paragraph16Case) : Assessment :=
   if caseData.provider = .other then
     .notApplicable
   else
-    allRequired
-      [ caseData.assistanceNeededForCommissionPowers
-      , caseData.assistanceProvided
-      , caseData.providedFreeOfCharge
-      , if caseData.kind == .premises &&
-          (caseData.commission == .territorial ||
-            caseData.commission == .district ||
-            caseData.commission == .precinct)
-        then negateFact caseData.commissionPaysForPremisesUseOrUtilities
-        else some true
-      , if caseData.kind = .documentationStorage
-        then caseData.documentationStoredUntilLawfulTransferOrDestruction
-        else some true
-      ]
+    match caseData.assistanceNeededForCommissionPowers with
+    | some false => .notApplicable
+    | none => .unresolved
+    | some true =>
+        allRequired
+          [ caseData.assistanceProvided
+          , caseData.providedFreeOfCharge
+          , if caseData.kind == .premises &&
+              (caseData.commission == .territorial ||
+                caseData.commission == .district ||
+                caseData.commission == .precinct)
+            then negateFact caseData.commissionPaysForPremisesUseOrUtilities
+            else some true
+          , if caseData.kind = .documentationStorage
+            then caseData.documentationStoredUntilLawfulTransferOrDestruction
+            else some true
+          ]
 
 theorem article20_p16_premises_and_utilities_are_not_paid_by_tik :
     article20Paragraph16Assessment
@@ -1031,13 +1037,19 @@ structure Paragraph16_2Case where
   deriving Repr
 
 def article20Paragraph16_2Assessment (caseData : Paragraph16_2Case) : Assessment :=
-  allRequired
-    [ caseData.bodyIsRegionalSocialProtectionExecutive
-    , caseData.agreementConcluded
-    , caseData.assistsCommissions
-    , caseData.assistsCitizensWithDisabilities
-    , caseData.assistanceAccountsForPersistentFunctionalDisorders
-    ]
+  match caseData.bodyIsRegionalSocialProtectionExecutive with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      match caseData.agreementConcluded with
+      | some false => .notApplicable
+      | none => .unresolved
+      | some true =>
+          allRequired
+            [ caseData.assistsCommissions
+            , caseData.assistsCitizensWithDisabilities
+            , caseData.assistanceAccountsForPersistentFunctionalDisorders
+            ]
 
 /-! Paragraph 17: organizations with aggregate public participation strictly
 above 30 percent, measured on the official publication date of the decision
@@ -1163,14 +1175,17 @@ def article20Paragraph19Assessment (caseData : Paragraph19Case) : Assessment :=
   if caseData.addressee = .other then
     .notApplicable
   else
-    allRequired
-      [ caseData.requestMadeByCommission
-      , caseData.materialsAreNecessaryForCommissionPowers
-      , caseData.necessaryInformationAndMaterialsProvided
-      , caseData.replySent
-      , some (complaintReplyDeadlineMet caseData.receiptTime caseData.daysElapsedBeforeReply)
-      , caseData.informationProvidedFreeOfCharge
-      ]
+    match andFact caseData.requestMadeByCommission
+        caseData.materialsAreNecessaryForCommissionPowers with
+    | some false => .notApplicable
+    | none => .unresolved
+    | some true =>
+        allRequired
+          [ caseData.necessaryInformationAndMaterialsProvided
+          , caseData.replySent
+          , some (complaintReplyDeadlineMet caseData.receiptTime caseData.daysElapsedBeforeReply)
+          , caseData.informationProvidedFreeOfCharge
+          ]
 
 theorem article20_p19_reply_deadline_has_pre_voting_cutoff :
     complaintReplyDeadlineMet (.beforeVoting 3) 2 = false ∧
@@ -1250,6 +1265,7 @@ structure Paragraph20_1Case where
   recipientIsCentralElectionCommission : Option Bool
   agreementBetweenOperatorAndCecExists : Option Bool
   agreementSetsProcedureAndComposition : Option Bool
+  passportOrReplacementDocumentAvailable : Option Bool
   dataUsedToCompareWithGasVyboryAndUpdateIt : Option Bool
   personHasPatronymic : Bool
   fieldsProvided : List ESIADataField
@@ -1263,6 +1279,7 @@ def article20Paragraph20_1Assessment (caseData : Paragraph20_1Case) : Assessment
         , caseData.recipientIsCentralElectionCommission
         , caseData.agreementBetweenOperatorAndCecExists
         , caseData.agreementSetsProcedureAndComposition
+        , caseData.passportOrReplacementDocumentAvailable
         , caseData.dataUsedToCompareWithGasVyboryAndUpdateIt
         , some (article20Paragraph20_1FieldsComplete
             caseData.personHasPatronymic caseData.fieldsProvided)
@@ -1294,6 +1311,7 @@ theorem article20_p201_not_applied_to_pre_transition_appointment :
         recipientIsCentralElectionCommission := some true
         agreementBetweenOperatorAndCecExists := some true
         agreementSetsProcedureAndComposition := some true
+        passportOrReplacementDocumentAvailable := some true
         dataUsedToCompareWithGasVyboryAndUpdateIt := some true
         personHasPatronymic := false
         fieldsProvided := article20Paragraph20_1RequiredFields false } =

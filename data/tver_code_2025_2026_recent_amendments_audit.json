@@ -30,9 +30,14 @@
         },
         {
           "target": "article-24-1",
-          "status": "partial_indexed_excerpt_visible",
+          "status": "literal_complete_inserted_article_text_visible",
           "summary": "Введена статья 24.1 о порядке рассмотрения обращений избирательными комиссиями. GARANT index excerpt exposes parts 1–2 and 5, 7–9; parts 3, 4 and 6 are not present in the retrieved fragment. Do not treat it as a complete Article 24.1 transcript.",
-          "full_text_archived": false
+          "full_text_archived": false,
+          "text": "1. Обращения, в том числе жалобы, граждан, их объединений, иных организаций и их должностных лиц рассматриваются избирательными комиссиями в соответствии с установленной законом компетенцией в порядке, установленном Федеральным законом от 12.06.2002 N 67-ФЗ \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\".",
+          "inserted_article_complete_in_indexed_excerpt": true,
+          "source_url": "https://base.garant.ru/412272442/1cafb24d049dcd1e7707a22d98e9858f/",
+          "source_location": "Article 1, item 18, GARANT indexed page excerpt",
+          "note": "The inserted Article 24-1 is shown completely as one paragraph in the indexed excerpt. This does not mean the complete Article 1 amendment or a byte archive of the GARANT page is present."
         },
         {
           "target": "article-54/points-13-and-15",

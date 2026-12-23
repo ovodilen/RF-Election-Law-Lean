@@ -9,6 +9,10 @@ import RFElectionLaw.Article11Fallback
 import RFElectionLaw.Article11Framework
 import RFElectionLaw.Article11_1
 import RFElectionLaw.Article12
+import RFElectionLaw.Semantics.Core
+import RFElectionLaw.Semantics.Deontic
+import RFElectionLaw.Article12Semantics
+import RFElectionLaw.Article29Semantics
 import RFElectionLaw.Article13
 import RFElectionLaw.Article14
 import RFElectionLaw.Article15

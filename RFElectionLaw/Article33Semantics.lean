@@ -551,6 +551,7 @@ inductive Article33ProxySubmissionGround where
   | illness
   | custody
   | otherFederalLaw
+  | homeArrest
   | none
   deriving BEq, DecidableEq, Repr
 
@@ -559,7 +560,29 @@ structure Article33PersonalSubmissionCase where
   method : Article33SubmissionMethod
   proxyGround : Article33ProxySubmissionGround
   signatureAuthenticityCertifiedWhenRequired : Option Bool
+  homeArrestRepresentativeIsCriminalDefenseAdvocate : Option Bool
+  homeArrestDefenseAuthorityDocumented : Option Bool
+  homeArrestRepresentativeHasNotarizedPowerOfAttorney : Option Bool
+  homeArrestJudicialOrderAttached : Option Bool
+  candidateStatementSignatureNotarized : Option Bool
+  passportCopyRequiredByLaw : Bool
+  passportCopyNotarizedWhenRequired : Option Bool
+  notarialOpportunityProvidedDespiteHomeArrestRestrictions : Option Bool
   deriving Repr
+
+def article33HomeArrestSubmissionAssessment (facts : Article33PersonalSubmissionCase) :
+    Assessment :=
+  allRequired
+    [ orFact
+        (andFact facts.homeArrestRepresentativeIsCriminalDefenseAdvocate
+          facts.homeArrestDefenseAuthorityDocumented)
+        facts.homeArrestRepresentativeHasNotarizedPowerOfAttorney
+    , facts.homeArrestJudicialOrderAttached
+    , facts.candidateStatementSignatureNotarized
+    , if facts.passportCopyRequiredByLaw then facts.passportCopyNotarizedWhenRequired
+      else some true
+    , facts.notarialOpportunityProvidedDespiteHomeArrestRestrictions
+    ]
 
 def article33PersonalSubmissionAssessment
     (facts : Article33PersonalSubmissionCase) : Assessment :=
@@ -574,6 +597,7 @@ def article33PersonalSubmissionAssessment
         | .illness | .custody =>
             assessmentOf facts.signatureAuthenticityCertifiedWhenRequired
         | .otherFederalLaw => .satisfied
+        | .homeArrest => article33HomeArrestSubmissionAssessment facts
         | .none => .violated
 
 /-! Paragraph 5.1: an individual with a disability who cannot perform the

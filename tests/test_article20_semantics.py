@@ -108,6 +108,7 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
             "article20_p161_snapshot_dates_are_january_or_july_first",
             "article20_p161_delivery_must_be_in_the_corresponding_month",
             "article20_p17_exactly_thirty_percent_does_not_trigger_duty",
+            "article20_p17_duty_does_not_depend_on_an_individual_request",
             "article20_p17_thirty_point_zero_one_percent_triggers_duty",
             "article20_p201_requires_all_named_identity_fields",
         )

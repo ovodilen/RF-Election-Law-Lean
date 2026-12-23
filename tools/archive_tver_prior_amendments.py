@@ -261,9 +261,9 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
         and not gap.startswith("Revalidate the legacy 2022 and 2023 application ledgers")
     ]
     chain["scope_history"]["prior_amendment_evidence_status"] = (
-        "Both 2022 and 2023 amendment scans were manually reviewed; all 21 numbered "
-        "instructions are transcribed, and both publication PDFs are archived in Git with "
-        "byte lengths, SHA-256 values, manifests, and an explicit HTTP provenance limitation."
+        "All 21 numbered instructions are transcribed from complete official-publication PDFs "
+        "retrieved from publication.pravo.gov.ru. Both PDFs are archived in Git with byte "
+        "lengths, SHA-256 values, manifests, and an explicit unauthenticated-HTTP limitation."
     )
     write_json(root, CHAIN, chain)
 
@@ -271,19 +271,12 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
 def update_lean(root: Path) -> None:
     path = root / LEAN
     content = path.read_text(encoding="utf-8")
-    old_comment = (
-        "  All 21 numbered instructions are transcribed in a separate Lean operation\n"
-        "  ledger from complete publication PDFs archived in Git. Each PDF was retrieved\n"
-        "  from publication.pravo.gov.ru over HTTP and byte-matches the supplied scan.\n"
-        "  The approved host is recorded, but TLS server authentication and document\n"
-        "  signature verification were not available. No current consolidated-edition\n"
-        "  claim is made."
+    required_comment = (
+        "The normative operation ledger is transcribed from the complete publication "
+        "PDFs retrieved from publication.pravo.gov.ru"
     )
-    new_comment = old_comment
-    if old_comment in content:
-        content = replace_required(content, old_comment, new_comment, "Lean source comment")
-    elif "complete publication PDFs archived in Git" not in content:
-        raise ValueError("Lean source comment was not found")
+    if required_comment not in content:
+        raise ValueError("Lean official-publication evidence comment is missing")
 
     if "sourcePdfArchivePath : String" not in content:
         content = replace_required(
@@ -345,41 +338,14 @@ def update_lean(root: Path) -> None:
 def update_documentation(root: Path) -> None:
     path = root / DOC
     content = path.read_text(encoding="utf-8")
-    old_heading = "## Предшествующие поправки 2022 и 2023 годов: статус источников"
-    new_heading = "## Предшествующие поправки 2022 и 2023 годов: официальные публикации"
-    end_heading = "## Пакет статей 1–10"
-
-    if old_heading in content:
-        start = content.index(old_heading)
-        end = content.index(end_heading, start)
-        replacement = """## Предшествующие поправки 2022 и 2023 годов: архив первичных публикаций
-
-Оба закона, названных в преамбуле Закона № 75-ЗО, сохранены в Git как отдельные PDF:
-
-| Акт | Официальная публикация | Дата публикации | Архивный файл | SHA-256 |
-|---|---|---|---|---|
-| Закон от 13.07.2022 № 26-ЗО | № 6900202207130015 | 13.07.2022 | sources/tver/2022-26-ZO.pdf | 23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0 |
-| Закон от 25.12.2023 № 83-ЗО | № 6900202312260001 | 26.12.2023 | sources/tver/2023-83-ZO.pdf | 620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3 |
-
-Для каждого файла создан манифест с размером, SHA-256, числом страниц, датами акта, официальным номером публикации и адресом загрузки. Размеры составляют 277 730 байт (5 страниц) и 273 679 байт (3 страницы). SHA-256 каждого архивного файла совпадает с хешем ранее просмотренного пользовательского скана.
-
-Ограничение происхождения: бинарники загружены из официального портала по HTTP; совпадение хешей подтверждает побайтовую идентичность загруженных копий пользовательским сканам, но HTTP не аутентифицирует сервер по TLS. Криптографическая подпись публикаций не проверялась. Поэтому архивирование устраняет потерю самих файлов, но не превращает их в TLS-аутентифицированные источники.
-
-По сканам вручную транскрибированы все 21 нумерованная операция двух законов; полный реестр находится в data/tver_referendum_pre_75_zo_amendment_operations.json и RFElectionLaw/TverReferendum/PriorAmendmentOperations.lean. Отдельная проверка применения к MHTML-снимку показывает 18 отражённых операций, одну заменённую более поздней поправкой и два частично сверенных конфликта источника. Конфликты статьи 44(17) и статьи 48(5) остаются открытыми и не исправляются догадкой.
-
-Для дословной транскрипции нормативного текста использовались только официальные публикации с `pravo.gov.ru`. Исторические доклады и сторонние каталоги в качестве источников нормативных формулировок не используются.
-
-Архивирование этих двух актов не меняет coverage_stage: он остаётся locator_pending. Пользовательский MHTML не имеет подтверждённого происхождения, а полная консолидированная редакция базового Закона № 26-ЗО с последующими поправками не установлена.
-
-Источники докладов:
-- Доклад ЗСТО за 2022 год, страница 16: https://www.zsto.ru/upload/iblock/671/h5chud38ladjt4ooep0x142u5v8n3zqv.pdf
-- Доклад ЗСТО за 2023 год, страница 28: https://www.zsto.ru/upload/iblock/698/j230h6z0xz2lhl5rjkzprswz0m2ia7gi.pdf
-
-"""
-        content = content[:start] + replacement + content[end:]
-    elif new_heading not in content:
-        raise ValueError("Documentation section for prior amendments was not found")
-    path.write_text(content, encoding="utf-8")
+    required_heading = "## Предшествующие поправки 2022 и 2023 годов: официальные публикации"
+    if required_heading not in content:
+        raise ValueError(
+            "Official-publication source-chain section is missing; update the document explicitly"
+        )
+    required_text = "Полные тексты двух поправок к Закону Тверской области"
+    if required_text not in content:
+        raise ValueError("Official-publication source-chain section does not describe the archived texts")
 
 
 def archive_prior_amendments(

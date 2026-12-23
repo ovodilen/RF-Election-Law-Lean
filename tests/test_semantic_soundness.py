@@ -107,6 +107,19 @@ class SemanticSoundnessTests(unittest.TestCase):
             with self.subTest(theorem=theorem):
                 self.assertIn(theorem, source)
 
+    def test_audit_matches_order_independent_consistency_and_honors_domain(self):
+        core = self.read("RFElectionLaw/Semantics/Core.lean")
+        examples = self.read("RFElectionLaw/Semantics/SoundnessExamples.lean")
+        self.assertIn("clashes (other.yields case) (first.yields case)", core)
+        self.assertIn("if law.domain case then", core)
+        for theorem in (
+            "asymmetric_clash_relation_refutes_consistency",
+            "finite_audit_reports_reverse_direction_conflict",
+            "out_of_domain_cases_do_not_evaluate_rules",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", examples)
+
     def test_new_semantic_soundness_modules_have_no_placeholders(self):
         for path in (
             "RFElectionLaw/Semantics/Soundness.lean",

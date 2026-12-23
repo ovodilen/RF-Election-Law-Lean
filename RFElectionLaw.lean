@@ -60,6 +60,7 @@ import RFElectionLaw.Article32
 import RFElectionLaw.Article33
 import RFElectionLaw.Article33Semantics
 import RFElectionLaw.Article34
+import RFElectionLaw.Article34Semantics
 import RFElectionLaw.Article35
 import RFElectionLaw.Article35_1
 import RFElectionLaw.Article36

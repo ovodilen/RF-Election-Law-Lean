@@ -571,3 +571,244 @@ theorem article20_p10_outside_competence_does_not_create_binding_duty :
         decisionIsInForce := some true } = .violated := by
   rfl
 
+
+/-! Paragraph 11: a decision contrary to law or exceeding competence is
+subject to cancellation by a higher commission or a court. After cancellation,
+the higher commission may decide the merits or return the materials for
+reconsideration. If the lower commission does not reconsider, the higher
+commission may decide the merits itself. -/
+
+inductive PostCancellationRoute where
+  | higherCommissionDecidesMerits
+  | remandForReconsideration
+  | noDispositionYet
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph11Case where
+  decisionContraryToLaw : Option Bool
+  decisionExceedsCompetence : Option Bool
+  cancelledByHigherCommission : Option Bool
+  cancelledByCourt : Option Bool
+  route : PostCancellationRoute
+  lowerCommissionReconsidered : Option Bool
+  higherCommissionDecidedAfterFailureToReconsider : Option Bool
+  deriving Repr
+
+def article20Paragraph11CancellationAssessment (caseData : Paragraph11Case) : Assessment :=
+  match orFact caseData.decisionContraryToLaw caseData.decisionExceedsCompetence with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      assessmentOf
+        (orFact caseData.cancelledByHigherCommission caseData.cancelledByCourt)
+
+def article20Paragraph11RemedyAssessment (caseData : Paragraph11Case) : Assessment :=
+  match caseData.route with
+  | .higherCommissionDecidesMerits => .satisfied
+  | .noDispositionYet => .unresolved
+  | .remandForReconsideration =>
+      match caseData.lowerCommissionReconsidered with
+      | some true => .satisfied
+      | some false => assessmentOf caseData.higherCommissionDecidedAfterFailureToReconsider
+      | none => .unresolved
+
+def article20Paragraph11Assessment (caseData : Paragraph11Case) : Assessment :=
+  match article20Paragraph11CancellationAssessment caseData with
+  | .notApplicable => .notApplicable
+  | .satisfied =>
+      assessmentAsRequiredFact (article20Paragraph11RemedyAssessment caseData)
+  | other => other
+
+theorem article20_p11_illegal_decision_requires_cancellation :
+    article20Paragraph11CancellationAssessment
+      { decisionContraryToLaw := some true
+        decisionExceedsCompetence := some false
+        cancelledByHigherCommission := some false
+        cancelledByCourt := some false
+        route := .noDispositionYet
+        lowerCommissionReconsidered := none
+        higherCommissionDecidedAfterFailureToReconsider := none } = .violated := by
+  rfl
+
+theorem article20_p11_remand_followed_by_lower_commission_inactivity_allows_higher_decision :
+    article20Paragraph11RemedyAssessment
+      { decisionContraryToLaw := some true
+        decisionExceedsCompetence := some false
+        cancelledByHigherCommission := some true
+        cancelledByCourt := some false
+        route := .remandForReconsideration
+        lowerCommissionReconsidered := some false
+        higherCommissionDecidedAfterFailureToReconsider := some true } = .satisfied := by
+  rfl
+
+/-! Paragraph 12: commissions are independent of state and local government
+bodies within their statutory competence. This module checks the scope and
+the fact of independent decision-making; it does not infer general immunity
+from judicial review or statutory hierarchy. -/
+
+structure Paragraph12Case where
+  commissionWithinCompetence : Option Bool
+  decisionMadeIndependently : Option Bool
+  decisionControlledByStateOrLocalExecutive : Option Bool
+  deriving Repr
+
+def article20Paragraph12Assessment (caseData : Paragraph12Case) : Assessment :=
+  allRequired
+    [ caseData.commissionWithinCompetence
+    , caseData.decisionMadeIndependently
+    , negateFact caseData.decisionControlledByStateOrLocalExecutive
+    ]
+
+theorem article20_p12_independence_is_scoped_to_competence :
+    article20Paragraph12Assessment
+      { commissionWithinCompetence := some true
+        decisionMadeIndependently := some true
+        decisionControlledByStateOrLocalExecutive := some false } = .satisfied := by
+  rfl
+
+theorem article20_p12_external_executive_control_is_incompatible_with_independence :
+    article20Paragraph12Assessment
+      { commissionWithinCompetence := some true
+        decisionMadeIndependently := some false
+        decisionControlledByStateOrLocalExecutive := some true } = .violated := by
+  rfl
+
+/-! Paragraph 13: acts adopted within competence bind the enumerated public
+bodies and participants. Commission decisions and other acts do not require
+state registration. -/
+
+inductive Paragraph13Recipient where
+  | federalExecutiveBody
+  | subjectExecutiveBody
+  | stateInstitution
+  | localGovernmentBody
+  | candidate
+  | electoralAssociation
+  | publicAssociation
+  | organization
+  | official
+  | voter
+  | referendumParticipant
+  | other
+  deriving BEq, DecidableEq, Repr
+
+def article20Paragraph13RecipientListed (recipient : Paragraph13Recipient) : Bool :=
+  match recipient with
+  | .other => false
+  | _ => true
+
+structure Paragraph13Case where
+  actAdoptedByCommission : Option Bool
+  actWithinCommissionCompetence : Option Bool
+  recipient : Paragraph13Recipient
+  recipientIsBoundByAct : Option Bool
+  deriving Repr
+
+def article20Paragraph13BindingAssessment (caseData : Paragraph13Case) : Assessment :=
+  if !article20Paragraph13RecipientListed caseData.recipient then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.actAdoptedByCommission
+      , caseData.actWithinCommissionCompetence
+      , caseData.recipientIsBoundByAct
+      ]
+
+def article20Paragraph13StateRegistrationRequired
+    (actAdoptedByCommission actWithinCommissionCompetence : Bool) : Bool :=
+  false
+
+theorem article20_p13_in_competence_act_binds_listed_voter :
+    article20Paragraph13BindingAssessment
+      { actAdoptedByCommission := some true
+        actWithinCommissionCompetence := some true
+        recipient := .voter
+        recipientIsBoundByAct := some true } = .satisfied := by
+  rfl
+
+theorem article20_p13_commission_act_does_not_require_state_registration :
+    article20Paragraph13StateRegistrationRequired true true = false := by
+  rfl
+
+/-! Paragraph 14: funding routes depend on commission type and legal status. -/
+
+inductive FundingCommissionType where
+  | centralCommission
+  | subjectCommission
+  | permanentTerritorialCommissionLegalEntity
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph14Case where
+  commission : FundingCommissionType
+  federalBudgetAppropriationExists : Option Bool
+  subjectBudgetAppropriationExists : Option Bool
+  cecDeterminedFederalTransferProcedureAndAmount : Option Bool
+  federalTransferWithinFederalAppropriations : Option Bool
+  deriving Repr
+
+def article20Paragraph14Assessment (caseData : Paragraph14Case) : Assessment :=
+  match caseData.commission with
+  | .centralCommission =>
+      assessmentOf caseData.federalBudgetAppropriationExists
+  | .subjectCommission =>
+      allRequired
+        [ caseData.subjectBudgetAppropriationExists
+        , caseData.federalBudgetAppropriationExists
+        , caseData.cecDeterminedFederalTransferProcedureAndAmount
+        , caseData.federalTransferWithinFederalAppropriations
+        ]
+  | .permanentTerritorialCommissionLegalEntity =>
+      assessmentOf caseData.subjectBudgetAppropriationExists
+  | .other => .notApplicable
+
+theorem article20_p14_subject_commission_needs_both_budget_routes :
+    article20Paragraph14Assessment
+      { commission := .subjectCommission
+        federalBudgetAppropriationExists := some true
+        subjectBudgetAppropriationExists := some false
+        cecDeterminedFederalTransferProcedureAndAmount := some true
+        federalTransferWithinFederalAppropriations := some true } = .violated := by
+  rfl
+
+theorem article20_p14_permanent_tik_funding_is_from_subject_budget :
+    article20Paragraph14Assessment
+      { commission := .permanentTerritorialCommissionLegalEntity
+        federalBudgetAppropriationExists := none
+        subjectBudgetAppropriationExists := some true
+        cecDeterminedFederalTransferProcedureAndAmount := none
+        federalTransferWithinFederalAppropriations := none } = .satisfied := by
+  rfl
+
+/-! Paragraph 15: the CEC, subject election commissions and territorial
+commissions report use of the corresponding budget funds in the procedure
+established by Russian legislation. -/
+
+inductive ReportingCommissionType where
+  | central
+  | subject
+  | territorial
+  | district
+  | precinct
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph15Case where
+  commission : ReportingCommissionType
+  reportSubmitted : Option Bool
+  reportCoversCommissionActivity : Option Bool
+  reportCoversElectionAndReferendumExpenditure : Option Bool
+  reportFollowsProcedureEstablishedByLaw : Option Bool
+  deriving Repr
+
+def article20Paragraph15Assessment (caseData : Paragraph15Case) : Assessment :=
+  match caseData.commission with
+  | .central | .subject | .territorial =>
+      allRequired
+        [ caseData.reportSubmitted
+        , caseData.reportCoversCommissionActivity
+        , caseData.reportCoversElectionAndReferendumExpenditure
+        , caseData.reportFollowsProcedureEstablishedByLaw
+        ]
+  | .district | .precinct | .other => .notApplicable
+

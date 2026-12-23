@@ -18,7 +18,8 @@
     "official_publication_source_provider": "pravo.gov.ru",
     "source_class": "official_publication_unverified_transport",
     "source_retrieval_transport": "http",
-    "source_transport_authenticated": false
+    "source_transport_authenticated": false,
+    "full_primary_amendment_text_archived": true
   },
   "amendments": [
     {

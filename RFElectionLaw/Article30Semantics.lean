@@ -141,7 +141,8 @@ inductive Article30Contest where
 structure Article30ObserverEligibilityFacts where
   russianCitizen : Option Bool
   federalActiveElectoralRight : Option Bool
-  subjectActiveElectoralOrReferendumRight : Option Bool
+  subjectActiveElectoralRight : Option Bool
+  subjectRightToParticipateInReferendum : Option Bool
   electedPublicOfficial : Option Bool
   senator : Option Bool
   deputy : Option Bool
@@ -156,13 +157,13 @@ structure Article30ObserverEligibilityFacts where
   extremistOrTerroristRegisterEntry : Option Bool
   deriving Repr
 
-def article30RelevantActiveRight (contest : Article30Contest)
-    (facts : Article30ObserverEligibilityFacts) : Option Bool :=
+def article30RelevantActiveRights (contest : Article30Contest)
+    (facts : Article30ObserverEligibilityFacts) : List (Option Bool) :=
   match contest with
-  | .federalElection => facts.federalActiveElectoralRight
-  | .federalReferendum => some true
+  | .federalElection => [facts.federalActiveElectoralRight]
+  | .federalReferendum => []
   | .regionalElection | .municipalElection | .regionalReferendum | .localReferendum =>
-      facts.subjectActiveElectoralOrReferendumRight
+      [facts.subjectActiveElectoralRight, facts.subjectRightToParticipateInReferendum]
 
 def article30ObserverDisqualificationAssessment
     (facts : Article30ObserverEligibilityFacts) : Assessment :=
@@ -189,10 +190,8 @@ def article30ObserverEligibilityAssessment (contest : Article30Contest)
       assessmentAsRequiredFact disqualification
   | _ =>
       allRequired
-        [ facts.russianCitizen
-        , article30RelevantActiveRight contest facts
-        , assessmentAsRequiredFact disqualification
-        ]
+        ([facts.russianCitizen] ++ article30RelevantActiveRights contest facts ++
+          [assessmentAsRequiredFact disqualification])
 
 theorem article30_suspended_decisive_member_is_not_disqualified_by_that_status :
     article30ObserverDisqualificationAssessment
@@ -290,7 +289,8 @@ theorem article30_federal_referendum_has_no_extra_article30_active_right_test :
     article30ObserverEligibilityAssessment .federalReferendum
       { russianCitizen := some false
         federalActiveElectoralRight := some false
-        subjectActiveElectoralOrReferendumRight := some false
+        subjectActiveElectoralRight := some false
+        subjectRightToParticipateInReferendum := some false
         electedPublicOfficial := some false
         senator := some false
         deputy := some false
@@ -333,26 +333,55 @@ theorem article30_referendum_initiative_group_is_not_an_election_appointer :
         candidateProxyIsAuthorizedByFederalLaw := some false } = .violated := by
   rfl
 
-/-! Per paragraph 4, the ceiling is three observers for one commission for
-each voting day. A multi-day vote scales the ceiling by the number of voting
-days; it does not create one three-person cap for the entire multi-day period. -/
+/-! Per paragraph 4, no more than three observers may be appointed by one
+authorized appointing actor to each listed commission on each voting day.
+Counts therefore have to be checked day by day, not only in aggregate. -/
 
-def article30ObserverCountAllowedForVotingDays (observerCount votingDays : Nat)
+inductive Article30ObserverCommissionKind where
+  | precinct
+  | territorial
+  | district
+  | subjectCommission
+  | districtPowersTransferredToSubjectCommission
+  deriving DecidableEq, Repr
+
+def article30DailyObserverCountsAllowed (dailyCounts : List Nat) (votingDays : Nat)
     (federalLawException : Bool := false) : Bool :=
-  federalLawException || (votingDays > 0 && observerCount ≤ 3 * votingDays)
+  federalLawException ||
+    (votingDays > 0 && dailyCounts.length == votingDays &&
+      dailyCounts.all (fun count => count ≤ 3))
+
+def article30ObserverDailyLimitAssessment (commissionKind : Article30ObserverCommissionKind)
+    (dailyCounts : List Nat) (votingDays : Nat)
+    (federalLawException : Bool := false) : Assessment :=
+  match commissionKind with
+  | .precinct | .territorial | .district =>
+      assessmentOf (some (article30DailyObserverCountsAllowed
+        dailyCounts votingDays federalLawException))
+  | .subjectCommission | .districtPowersTransferredToSubjectCommission => .notApplicable
 
 def article30OneCommissionOnly (commissionCount : Nat)
     (federalLawException : Bool := false) : Bool :=
   commissionCount ≤ 1 || federalLawException
 
 theorem article30_observer_limit_is_three_per_day :
-    article30ObserverCountAllowedForVotingDays 3 1 = true ∧
-    article30ObserverCountAllowedForVotingDays 4 1 = false := by
+    article30DailyObserverCountsAllowed [3] 1 = true ∧
+    article30DailyObserverCountsAllowed [4] 1 = false := by
   decide
 
-theorem article30_multi_day_observer_limit_scales_by_day :
-    article30ObserverCountAllowedForVotingDays 6 2 = true ∧
-    article30ObserverCountAllowedForVotingDays 7 2 = false := by
+theorem article30_multi_day_observer_limit_is_checked_per_day :
+    article30DailyObserverCountsAllowed [3, 3] 2 = true ∧
+    article30DailyObserverCountsAllowed [4, 2] 2 = false := by
+  decide
+
+theorem article30_daily_limit_requires_one_count_per_voting_day :
+    article30DailyObserverCountsAllowed [3] 2 = false := by
+  decide
+
+theorem article30_daily_limit_excludes_subject_commission_and_transferred_district_powers :
+    article30ObserverDailyLimitAssessment .subjectCommission [4] 1 = .notApplicable ∧
+    article30ObserverDailyLimitAssessment .districtPowersTransferredToSubjectCommission [4] 1 =
+      .notApplicable := by
   decide
 
 theorem article30_same_person_may_not_be_assigned_to_two_commissions :
@@ -361,7 +390,7 @@ theorem article30_same_person_may_not_be_assigned_to_two_commissions :
 
 theorem article30_federal_law_may_supply_a_commission_assignment_exception :
     article30OneCommissionOnly 2 true = true ∧
-    article30ObserverCountAllowedForVotingDays 8 1 true = true := by
+    article30DailyObserverCountsAllowed [8] 1 true = true := by
   decide
 
 /-! Paragraphs 2 and 2.1: election-related commission decisions are

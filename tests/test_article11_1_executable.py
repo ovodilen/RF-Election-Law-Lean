@@ -12,6 +12,9 @@ class Article11_1ExecutableTests(unittest.TestCase):
     def test_four_paragraph_rules_are_connected_to_the_shared_law_engine(self):
         source = (ROOT / "RFElectionLaw" / "Article11_1Executable.lean").read_text(encoding="utf-8")
         self.assertIn("def article11_1Law : Law DeadlineCase DeadlineOutcome", source)
+        self.assertIn("Nat.blt query.eventDay query.actionDay", source)
+        self.assertIn("Nat.ble query.eventDay (query.actionDay + query.requiredDays + 1)", source)
+        self.assertNotIn("decide (article11_1Paragraph", source)
         for paragraph in range(1, 5):
             self.assertIn(f'provisionId := "67-FZ:11.1({paragraph})"', source)
             self.assertIn(f"theorem p{paragraph}", source)

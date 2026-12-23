@@ -187,7 +187,7 @@ def article30ObserverEligibilityAssessment (contest : Article30Contest)
   let disqualification := article30ObserverDisqualificationAssessment facts
   match contest with
   | .federalReferendum =>
-      assessmentAsRequiredFact disqualification
+      allRequired [facts.russianCitizen, assessmentAsRequiredFact disqualification]
   | _ =>
       allRequired
         ([facts.russianCitizen] ++ article30RelevantActiveRights contest facts ++
@@ -195,8 +195,11 @@ def article30ObserverEligibilityAssessment (contest : Article30Contest)
 
 theorem article30_suspended_decisive_member_is_not_disqualified_by_that_status :
     article30ObserverDisqualificationAssessment
-      { electedPublicOfficial := some false
-        senator := some false
+      { russianCitizen := some true
+        federalActiveElectoralRight := some false
+        subjectActiveElectoralRight := some false
+        subjectRightToParticipateInReferendum := some false
+        electedPublicOfficial := some false
         deputy := some false
         headOfSubject := some false
         headOfLocalAdministration := some false
@@ -308,7 +311,7 @@ theorem article30_subject_contests_require_both_electoral_and_referendum_rights 
 
 theorem article30_federal_referendum_has_no_extra_article30_active_right_test :
     article30ObserverEligibilityAssessment .federalReferendum
-      { russianCitizen := some false
+      { russianCitizen := some true
         federalActiveElectoralRight := some false
         subjectActiveElectoralRight := some false
         subjectRightToParticipateInReferendum := some false

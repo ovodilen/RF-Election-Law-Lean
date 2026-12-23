@@ -111,9 +111,10 @@ structure Article33CandidateStatementCase where
   isDeputyOnNonPermanentBasis : Bool
   nonPermanentDeputyStatusAndBodyPresent : Option Bool
   politicalPartyMembershipDisclosed : Bool
+  politicalPartyAffiliationDocumentSignedByAuthorizedPerson : Option Bool
   numberOfOtherPublicAssociationsDisclosed : Nat
   otherAssociationRegisteredAtLeastOneYearBeforeVoting : Option Bool
-  affiliationStatusDocumentSignedByAuthorizedPerson : Option Bool
+  otherAssociationAffiliationDocumentSignedByAuthorizedPerson : Option Bool
   deriving Repr
 
 def article33CandidateStatementAssessment
@@ -138,14 +139,14 @@ def article33CandidateStatementAssessment
       else
         some true
     , if facts.politicalPartyMembershipDisclosed then
-        facts.affiliationStatusDocumentSignedByAuthorizedPerson
+        facts.politicalPartyAffiliationDocumentSignedByAuthorizedPerson
       else
         some true
     , if facts.numberOfOtherPublicAssociationsDisclosed = 0 then
         some true
       else if facts.numberOfOtherPublicAssociationsDisclosed = 1 then
         andFact facts.otherAssociationRegisteredAtLeastOneYearBeforeVoting
-          facts.affiliationStatusDocumentSignedByAuthorizedPerson
+          facts.otherAssociationAffiliationDocumentSignedByAuthorizedPerson
       else
         some false
     ]
@@ -184,7 +185,8 @@ theorem article33_candidate_acquires_nominated_status_after_written_consent :
         politicalPartyMembershipDisclosed := false
         numberOfOtherPublicAssociationsDisclosed := 0
         otherAssociationRegisteredAtLeastOneYearBeforeVoting := none
-        affiliationStatusDocumentSignedByAuthorizedPerson := none } = .satisfied := by
+        politicalPartyAffiliationDocumentSignedByAuthorizedPerson := none
+        otherAssociationAffiliationDocumentSignedByAuthorizedPerson := none } = .satisfied := by
   rfl
 
 theorem article33_candidate_does_not_acquire_status_without_written_statement :
@@ -209,7 +211,8 @@ theorem article33_candidate_does_not_acquire_status_without_written_statement :
         politicalPartyMembershipDisclosed := false
         numberOfOtherPublicAssociationsDisclosed := 0
         otherAssociationRegisteredAtLeastOneYearBeforeVoting := none
-        affiliationStatusDocumentSignedByAuthorizedPerson := none } = .violated := by
+        politicalPartyAffiliationDocumentSignedByAuthorizedPerson := none
+        otherAssociationAffiliationDocumentSignedByAuthorizedPerson := none } = .violated := by
   rfl
 
 theorem article33_unknown_statement_fact_stays_unresolved :
@@ -234,7 +237,8 @@ theorem article33_unknown_statement_fact_stays_unresolved :
         politicalPartyMembershipDisclosed := false
         numberOfOtherPublicAssociationsDisclosed := 0
         otherAssociationRegisteredAtLeastOneYearBeforeVoting := none
-        affiliationStatusDocumentSignedByAuthorizedPerson := none } = .unresolved := by
+        politicalPartyAffiliationDocumentSignedByAuthorizedPerson := none
+        otherAssociationAffiliationDocumentSignedByAuthorizedPerson := none } = .unresolved := by
   rfl
 
 /-! Paragraph 2.1: criminal-history and foreign-agent statements are
@@ -372,7 +376,10 @@ def article33IncomeDisclosureWithMunicipalException
     (exceptionFacts : Article33MunicipalDisclosureExceptionCase)
     (incomeFacts : Article33IncomePropertyCase) : Assessment :=
   if article33Paragraph3DisclosureExceptionApplies exceptionFacts then
-    .notApplicable
+    if incomeFacts.candidateIsFormerDeputyOfDissolvedMunicipalBodyWithNoFaultCourtFinding then
+      assessmentOf incomeFacts.finalCourtDecisionAttached
+    else
+      .notApplicable
   else
     article33IncomePropertyAssessment incomeFacts
 
@@ -771,6 +778,7 @@ is specifically included. Proven false data are transmitted to mass media. -/
 structure Article33PublicationCase where
   organizingCommissionSetPublicationScope : Option Bool
   candidateInformationPublishedWithinThatScope : Option Bool
+  candidateIsForeignAgentOrAffiliated : Bool
   foreignAgentOrAffiliationStatusIncluded : Option Bool
   deriving Repr
 
@@ -779,7 +787,10 @@ def article33CandidatePublicationAssessment (facts : Article33PublicationCase) :
   allRequired
     [ facts.organizingCommissionSetPublicationScope
     , facts.candidateInformationPublishedWithinThatScope
-    , facts.foreignAgentOrAffiliationStatusIncluded
+    , if facts.candidateIsForeignAgentOrAffiliated then
+        facts.foreignAgentOrAffiliationStatusIncluded
+      else
+        some true
     ]
 
 def article33FalseInformationMediaNoticeAssessment

@@ -1047,3 +1047,249 @@ theorem article20_p17_thirty_point_zero_one_percent_triggers_duty :
     article20Paragraph17ThresholdMet 3001 = true := by
   decide
 
+
+/-! Paragraph 18: state and municipal broadcasters provide free airtime for
+voter/referendum participant information; state and municipal periodicals
+provide free space for commission decisions and other information. The
+expense route is delegated to Article 50(10). -/
+
+inductive PublicMediaType where
+  | stateBroadcaster
+  | municipalBroadcaster
+  | statePeriodical
+  | municipalPeriodical
+  | privateMedia
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph18Case where
+  mediaType : PublicMediaType
+  commissionIsRecipient : Option Bool
+  freeAirtimeForInformation : Option Bool
+  freePrintSpaceForCommissionActsAndInformation : Option Bool
+  followsProcedureInElectionLaws : Option Bool
+  expensesHandledUnderArticle50Paragraph10 : Option Bool
+  deriving Repr
+
+def article20Paragraph18Assessment (caseData : Paragraph18Case) : Assessment :=
+  match caseData.mediaType with
+  | .stateBroadcaster | .municipalBroadcaster =>
+      allRequired
+        [ caseData.commissionIsRecipient
+        , caseData.freeAirtimeForInformation
+        , caseData.followsProcedureInElectionLaws
+        , caseData.expensesHandledUnderArticle50Paragraph10
+        ]
+  | .statePeriodical | .municipalPeriodical =>
+      allRequired
+        [ caseData.commissionIsRecipient
+        , caseData.freePrintSpaceForCommissionActsAndInformation
+        , caseData.followsProcedureInElectionLaws
+        , caseData.expensesHandledUnderArticle50Paragraph10
+        ]
+  | .privateMedia => .notApplicable
+
+theorem article20_p18_private_media_is_not_in_the_enumerated_category :
+    article20Paragraph18Assessment
+      { mediaType := .privateMedia
+        commissionIsRecipient := some true
+        freeAirtimeForInformation := none
+        freePrintSpaceForCommissionActsAndInformation := none
+        followsProcedureInElectionLaws := some true
+        expensesHandledUnderArticle50Paragraph10 := none } = .notApplicable := by
+  rfl
+
+/-! Paragraph 19: public bodies, public associations, organizations of every
+ownership form, broadcasters, periodical editors and their officials supply
+necessary information/materials and respond within five days, subject to
+the pre-voting and immediate-response rules. Delivery is free of charge. -/
+
+inductive Paragraph19Addressee where
+  | stateBody
+  | localGovernmentBody
+  | publicAssociation
+  | organizationAnyOwnership
+  | broadcaster
+  | periodicalEditorialOffice
+  | officialOfNamedAddressee
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph19Case where
+  addressee : Paragraph19Addressee
+  requestMadeByCommission : Option Bool
+  materialsAreNecessaryForCommissionPowers : Option Bool
+  necessaryInformationAndMaterialsProvided : Option Bool
+  replySent : Option Bool
+  receiptTime : ComplaintReceiptTime
+  daysUntilReply : Nat
+  informationProvidedFreeOfCharge : Option Bool
+  deriving Repr
+
+def article20Paragraph19Assessment (caseData : Paragraph19Case) : Assessment :=
+  if caseData.addressee = .other then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.requestMadeByCommission
+      , caseData.materialsAreNecessaryForCommissionPowers
+      , caseData.necessaryInformationAndMaterialsProvided
+      , caseData.replySent
+      , some (complaintReplyDeadlineMet caseData.receiptTime caseData.daysUntilReply)
+      , caseData.informationProvidedFreeOfCharge
+      ]
+
+theorem article20_p19_reply_deadline_has_pre_voting_cutoff :
+    complaintReplyDeadlineMet (.beforeVoting 3) 2 = false ∧
+    complaintReplyDeadlineMet (.beforeVoting 3) 1 = true := by
+  decide
+
+theorem article20_p19_information_is_free :
+    article20Paragraph19Assessment
+      { addressee := .organizationAnyOwnership
+        requestMadeByCommission := some true
+        materialsAreNecessaryForCommissionPowers := some true
+        necessaryInformationAndMaterialsProvided := some true
+        replySent := some true
+        receiptTime := .otherDuringCampaign
+        daysUntilReply := 5
+        informationProvidedFreeOfCharge := some false } = .violated := by
+  rfl
+
+/-! Paragraph 20: use of the federal Unified Portal is permissive, not a
+condition that every commission or voter must use the portal. -/
+
+structure Paragraph20Case where
+  portalUsed : Bool
+  portalIsUnifiedFederalStateServicesPortal : Option Bool
+  useSupportsElectoralOrReferendumRightsOrCommissionPowers : Option Bool
+  deriving Repr
+
+def article20Paragraph20Assessment (caseData : Paragraph20Case) : Assessment :=
+  if !caseData.portalUsed then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.portalIsUnifiedFederalStateServicesPortal
+      , caseData.useSupportsElectoralOrReferendumRightsOrCommissionPowers
+      ]
+
+theorem article20_p20_not_using_portal_is_not_a_breach :
+    article20Paragraph20Assessment
+      { portalUsed := false
+        portalIsUnifiedFederalStateServicesPortal := none
+        useSupportsElectoralOrReferendumRightsOrCommissionPowers := none } =
+      .notApplicable := by
+  rfl
+
+/-! Paragraph 20.1: after the 2 May 2026 transition date, the ESIA operator
+provides specified identity fields to the CEC for matching with and updating
+GAS Vybory. The agreement between operator and CEC sets the procedure and
+composition of the data. -/
+
+inductive ESIADataField where
+  | surname
+  | firstName
+  | patronymic
+  | dateOfBirth
+  | placeOfResidence
+  | passportSeries
+  | passportNumber
+  | passportIssueDate
+  | snils
+  deriving BEq, DecidableEq, Repr
+
+def article20Paragraph20_1RequiredFields (hasPatronymic : Bool) : List ESIADataField :=
+  [ .surname, .firstName ] ++
+  (if hasPatronymic then [.patronymic] else []) ++
+  [ .dateOfBirth, .placeOfResidence, .passportSeries, .passportNumber,
+    .passportIssueDate, .snils ]
+
+def article20Paragraph20_1FieldsComplete
+    (hasPatronymic : Bool) (providedFields : List ESIADataField) : Bool :=
+  (article20Paragraph20_1RequiredFields hasPatronymic).all
+    (fun field => providedFields.contains field)
+
+structure Paragraph20_1Case where
+  event : Article20Event
+  appointmentDate : CivilDate
+  esiaOperatorProvidesData : Option Bool
+  recipientIsCentralElectionCommission : Option Bool
+  agreementBetweenOperatorAndCecExists : Option Bool
+  agreementSetsProcedureAndComposition : Option Bool
+  dataUsedToCompareWithGasVyboryAndUpdateIt : Option Bool
+  personHasPatronymic : Bool
+  fieldsProvided : List ESIADataField
+  deriving Repr
+
+def article20Paragraph20_1Assessment (caseData : Paragraph20_1Case) : Assessment :=
+  match article20Amendment130Transition caseData.event caseData.appointmentDate with
+  | .currentWordingApplies =>
+      allRequired
+        [ caseData.esiaOperatorProvidesData
+        , caseData.recipientIsCentralElectionCommission
+        , caseData.agreementBetweenOperatorAndCecExists
+        , caseData.agreementSetsProcedureAndComposition
+        , caseData.dataUsedToCompareWithGasVyboryAndUpdateIt
+        , some (article20Paragraph20_1FieldsComplete
+            caseData.personHasPatronymic caseData.fieldsProvided)
+        ]
+  | .earlierWordingMustBeResolved => .notApplicable
+  | .noteDoesNotSpecifyReferendum => .unresolved
+  | .invalidAppointmentDate => .unresolved
+
+theorem article20_p201_requires_all_named_identity_fields :
+    article20Paragraph20_1FieldsComplete true
+      [.surname, .firstName, .patronymic, .dateOfBirth, .placeOfResidence,
+       .passportSeries, .passportNumber, .passportIssueDate, .snils] = true ∧
+    article20Paragraph20_1FieldsComplete true
+      [.surname, .firstName, .dateOfBirth, .placeOfResidence,
+       .passportSeries, .passportNumber, .passportIssueDate, .snils] = false := by
+  decide
+
+theorem article20_p201_optional_patronymic_is_not_required_when_absent :
+    article20Paragraph20_1FieldsComplete false
+      [.surname, .firstName, .dateOfBirth, .placeOfResidence,
+       .passportSeries, .passportNumber, .passportIssueDate, .snils] = true := by
+  decide
+
+theorem article20_p201_not_applied_to_pre_transition_appointment :
+    article20Paragraph20_1Assessment
+      { event := .referendum
+        appointmentDate := { year := 2026, month := 5, day := 2 }
+        esiaOperatorProvidesData := some true
+        recipientIsCentralElectionCommission := some true
+        agreementBetweenOperatorAndCecExists := some true
+        agreementSetsProcedureAndComposition := some true
+        dataUsedToCompareWithGasVyboryAndUpdateIt := some true
+        personHasPatronymic := false
+        fieldsProvided := article20Paragraph20_1RequiredFields false } =
+      .notApplicable := by
+  decide
+
+theorem article20_p201_applies_after_transition_to_elections_and_referenda :
+    article20Amendment130Transition .election
+      { year := 2026, month := 5, day := 3 } = .currentWordingApplies ∧
+    article20Amendment130Transition .referendum
+      { year := 2026, month := 5, day := 3 } = .currentWordingApplies := by
+  decide
+
+/-! Paragraph 21: data in the unified federal population register under
+Federal Law No. 168-FZ is provided to commissions for use in exercising
+powers under election and referendum legislation. The separate law governs
+the register; this paragraph is not a source for inventing new data fields. -/
+
+structure Paragraph21Case where
+  dataComesFromUnifiedFederalPopulationRegister : Option Bool
+  registerOperatesUnderFederalLaw168 : Option Bool
+  dataProvidedToElectionOrReferendumCommission : Option Bool
+  useLimitedToCommissionPowersUnderElectionAndReferendumLaw : Option Bool
+  deriving Repr
+
+def article20Paragraph21Assessment (caseData : Paragraph21Case) : Assessment :=
+  allRequired
+    [ caseData.dataComesFromUnifiedFederalPopulationRegister
+    , caseData.registerOperatesUnderFederalLaw168
+    , caseData.dataProvidedToElectionOrReferendumCommission
+    , caseData.useLimitedToCommissionPowersUnderElectionAndReferendumLaw
+    ]
+

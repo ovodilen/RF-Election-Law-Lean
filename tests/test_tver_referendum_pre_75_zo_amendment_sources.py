@@ -121,7 +121,7 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         )
         self.assertIn("priorAmendmentOfficialPublicationUrls_exact", self.lean)
         self.assertIn("priorAmendmentOfficialPublicationUrls_exact", self.evidence_lean)
-        self.assertIn("priorAmendmentEvidenceTransportCaveat_exact", self.evidence_lean)
+        self.assertIn("priorAmendmentTransportCaveat_exact", self.evidence_lean)
 
     def test_2026_amendment_article_impact_notes_are_not_false_negatives(self):
         expected = {
@@ -285,7 +285,7 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         ]
         for source in expected_sources:
             self.assertIn(source, evidence)
-        self.assertIn("HTTP без TLS-аутентификации", evidence)
+        self.assertIn("Бинарные файлы были переданы по HTTP, поэтому сервер не аутентифицирован TLS", evidence)
         self.assertIn("publication.pravo.gov.ru", evidence)
         self.assertIn("official_publication_unverified_transport", evidence)
         self.assertIn("transport_authenticated=false", evidence)

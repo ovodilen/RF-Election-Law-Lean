@@ -812,3 +812,238 @@ def article20Paragraph15Assessment (caseData : Paragraph15Case) : Assessment :=
         ]
   | .district | .precinct | .other => .notApplicable
 
+
+/-! Paragraph 16: public authorities, local-government bodies, state and
+municipal institutions and their officials must assist commissions. The
+listed forms are non-exhaustive. Assistance is free; for territorial,
+district and precinct commissions the use of premises and utilities is also
+not reimbursed or paid by the commission. -/
+
+inductive AssistanceProvider where
+  | stateAuthority
+  | localGovernmentBody
+  | stateInstitution
+  | municipalInstitution
+  | officialOfSuchBodyOrInstitution
+  | other
+  deriving BEq, DecidableEq, Repr
+
+inductive AssistanceKind where
+  | premises
+  | documentationStorage
+  | premisesAndEquipmentProtection
+  | transport
+  | communications
+  | technicalEquipment
+  | otherAssistance
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph16Case where
+  provider : AssistanceProvider
+  commission : CommissionType
+  assistanceNeededForCommissionPowers : Option Bool
+  kind : AssistanceKind
+  assistanceProvided : Option Bool
+  providedFreeOfCharge : Option Bool
+  commissionPaysForPremisesUseOrUtilities : Option Bool
+  documentationStoredUntilLawfulTransferOrDestruction : Option Bool
+  deriving Repr
+
+def article20Paragraph16Assessment (caseData : Paragraph16Case) : Assessment :=
+  if caseData.provider = .other then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.assistanceNeededForCommissionPowers
+      , caseData.assistanceProvided
+      , caseData.providedFreeOfCharge
+      , if caseData.kind = .premises &&
+          (caseData.commission = .territorial ||
+            caseData.commission = .district ||
+            caseData.commission = .precinct)
+        then negateFact caseData.commissionPaysForPremisesUseOrUtilities
+        else some true
+      , if caseData.kind = .documentationStorage
+        then caseData.documentationStoredUntilLawfulTransferOrDestruction
+        else some true
+      ]
+
+theorem article20_p16_premises_and_utilities_are_not_paid_by_tik :
+    article20Paragraph16Assessment
+      { provider := .stateInstitution
+        commission := .territorial
+        assistanceNeededForCommissionPowers := some true
+        kind := .premises
+        assistanceProvided := some true
+        providedFreeOfCharge := some true
+        commissionPaysForPremisesUseOrUtilities := some true
+        documentationStoredUntilLawfulTransferOrDestruction := none } = .violated := by
+  rfl
+
+theorem article20_p16_documentation_storage_must_follow_legal_retention :
+    article20Paragraph16Assessment
+      { provider := .municipalInstitution
+        commission := .precinct
+        assistanceNeededForCommissionPowers := some true
+        kind := .documentationStorage
+        assistanceProvided := some true
+        providedFreeOfCharge := some true
+        commissionPaysForPremisesUseOrUtilities := none
+        documentationStoredUntilLawfulTransferOrDestruction := some false } = .violated := by
+  rfl
+
+/-! Paragraph 16.1: twice-yearly disability information from the Social
+Fund, based on the single social digital platform, as of 1 January and
+1 July, supplied during the corresponding month. Separate routing rules
+apply to subject-level and municipal data. -/
+
+inductive DisabilityDataTerritory where
+  | subject
+  | municipality
+  deriving BEq, DecidableEq, Repr
+
+inductive DisabilityDataRecipient where
+  | centralElectionCommission
+  | subjectElectionCommission
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph16_1Case where
+  senderIsSocialFund : Option Bool
+  sourceIsUnifiedSocialDigitalPlatform : Option Bool
+  snapshotDate : CivilDate
+  deliveryDate : CivilDate
+  includesVotersAndReferendumParticipantsWithDisabilities : Option Bool
+  includesWheelchairUsers : Option Bool
+  includesGuideDogUsers : Option Bool
+  includesBlindAndLowVisionCounts : Option Bool
+  includesDeafCounts : Option Bool
+  includesMarkedUpperOrLowerLimbImpairmentCounts : Option Bool
+  derivesGroupsByDisabilityAndPersistentFunctionDisorder : Option Bool
+  deriving Repr
+
+def article20Paragraph16_1ScheduleValid
+    (snapshotDate deliveryDate : CivilDate) : Bool :=
+  civilDateValid snapshotDate &&
+  civilDateValid deliveryDate &&
+  decide (snapshotDate.day = 1) &&
+  decide (snapshotDate.month = 1 || snapshotDate.month = 7) &&
+  decide (deliveryDate.year = snapshotDate.year) &&
+  decide (deliveryDate.month = snapshotDate.month)
+
+def article20Paragraph16_1Assessment (caseData : Paragraph16_1Case) : Assessment :=
+  allRequired
+    [ caseData.senderIsSocialFund
+    , caseData.sourceIsUnifiedSocialDigitalPlatform
+    , some (article20Paragraph16_1ScheduleValid
+        caseData.snapshotDate caseData.deliveryDate)
+    , caseData.includesVotersAndReferendumParticipantsWithDisabilities
+    , caseData.includesWheelchairUsers
+    , caseData.includesGuideDogUsers
+    , caseData.includesBlindAndLowVisionCounts
+    , caseData.includesDeafCounts
+    , caseData.includesMarkedUpperOrLowerLimbImpairmentCounts
+    , caseData.derivesGroupsByDisabilityAndPersistentFunctionDisorder
+    ]
+
+def article20Paragraph16_1Recipient
+    (territory : DisabilityDataTerritory) : DisabilityDataRecipient :=
+  match territory with
+  | .subject => .centralElectionCommission
+  | .municipality => .subjectElectionCommission
+
+def article20Paragraph16_1RouteAssessment
+    (territory : DisabilityDataTerritory)
+    (recipient : DisabilityDataRecipient) : Assessment :=
+  assessmentOf (some (recipient = article20Paragraph16_1Recipient territory))
+
+theorem article20_p161_snapshot_dates_are_january_or_july_first :
+    article20Paragraph16_1ScheduleValid
+      { year := 2026, month := 1, day := 1 }
+      { year := 2026, month := 1, day := 31 } = true ∧
+    article20Paragraph16_1ScheduleValid
+      { year := 2026, month := 7, day := 1 }
+      { year := 2026, month := 7, day := 15 } = true ∧
+    article20Paragraph16_1ScheduleValid
+      { year := 2026, month := 2, day := 1 }
+      { year := 2026, month := 2, day := 15 } = false := by
+  decide
+
+theorem article20_p161_delivery_must_be_in_the_corresponding_month :
+    article20Paragraph16_1ScheduleValid
+      { year := 2026, month := 1, day := 1 }
+      { year := 2026, month := 2, day := 1 } = false := by
+  decide
+
+theorem article20_p161_subject_data_goes_to_central_commission :
+    article20Paragraph16_1RouteAssessment .subject .centralElectionCommission =
+      .satisfied := by
+  rfl
+
+theorem article20_p161_municipal_data_goes_to_subject_commission :
+    article20Paragraph16_1RouteAssessment .municipality .subjectElectionCommission =
+      .satisfied := by
+  rfl
+
+/-! Paragraph 16.2: regional executive bodies responsible for social
+protection/support must help commissions and citizens with disabilities,
+taking account of persistent functional disorders, on the basis of an
+agreement between the relevant bodies. -/
+
+structure Paragraph16_2Case where
+  bodyIsRegionalSocialProtectionExecutive : Option Bool
+  agreementConcluded : Option Bool
+  assistsCommissions : Option Bool
+  assistsCitizensWithDisabilities : Option Bool
+  assistanceAccountsForPersistentFunctionalDisorders : Option Bool
+  deriving Repr
+
+def article20Paragraph16_2Assessment (caseData : Paragraph16_2Case) : Assessment :=
+  allRequired
+    [ caseData.bodyIsRegionalSocialProtectionExecutive
+    , caseData.agreementConcluded
+    , caseData.assistsCommissions
+    , caseData.assistsCitizensWithDisabilities
+    , caseData.assistanceAccountsForPersistentFunctionalDisorders
+    ]
+
+/-! Paragraph 17: organizations with aggregate public participation strictly
+above 30 percent, measured on the official publication date of the decision
+appointing the election/referendum, and their officials must assist commissions. -/
+
+structure Paragraph17Case where
+  publicCapitalShareBasisPoints : Nat
+  shareMeasuredOnOfficialAppointmentPublicationDate : Option Bool
+  appointmentDecisionOfficiallyPublished : Option Bool
+  assistanceRequestedForCommissionPowers : Option Bool
+  transportProvided : Option Bool
+  communicationsProvided : Option Bool
+  technicalEquipmentProvided : Option Bool
+  premisesProvided : Option Bool
+  deriving Repr
+
+def article20Paragraph17ThresholdMet (shareBasisPoints : Nat) : Bool :=
+  decide (3000 < shareBasisPoints)
+
+def article20Paragraph17Assessment (caseData : Paragraph17Case) : Assessment :=
+  if !article20Paragraph17ThresholdMet caseData.publicCapitalShareBasisPoints then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.shareMeasuredOnOfficialAppointmentPublicationDate
+      , caseData.appointmentDecisionOfficiallyPublished
+      , caseData.assistanceRequestedForCommissionPowers
+      , caseData.transportProvided
+      , caseData.communicationsProvided
+      , caseData.technicalEquipmentProvided
+      , caseData.premisesProvided
+      ]
+
+theorem article20_p17_exactly_thirty_percent_does_not_trigger_duty :
+    article20Paragraph17ThresholdMet 3000 = false := by
+  decide
+
+theorem article20_p17_thirty_point_zero_one_percent_triggers_duty :
+    article20Paragraph17ThresholdMet 3001 = true := by
+  decide
+

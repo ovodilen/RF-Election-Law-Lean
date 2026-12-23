@@ -1,23 +1,31 @@
 import RFElectionLaw.LegalNorm
 
 /-!
-LEGACY ARCHIVAL MODULE — NOT CURRENT NORMATIVE EVIDENCE.
+OFFICIAL-PUBLICATION AMENDMENT TRANSCRIPTION — TRANSPORT NOT AUTHENTICATED.
 
-Retained to preserve pre-policy work only. The contents must not be used as
-validated wording, amendment application, or a current consolidated edition
-until revalidated from pravo.gov.ru, consultant.ru or garant.ru.
+The 21 numbered Article 1 instructions below were transcribed from the complete
+publication PDFs archived under sources/tver/. Both files were retrieved from
+publication.pravo.gov.ru over HTTP and are byte-identical to the user-provided
+publication scans. The official host is an approved source, but HTTP does not
+authenticate the server by TLS and no document signature was verified.
+
+This module records amendment instructions only. It does not apply them to
+historical parent-law quotations and does not claim a current consolidated
+edition of Law No. 26-ZO.
 -/
 
 namespace RFElectionLaw.TverReferendum
 
 /-
-  Verbatim numbered Article 1 amendment instructions from the user-supplied page
-  scans of Tver Oblast Laws No. 26-ZO (13 July 2022) and No. 83-ZO (25 December
-  2023). Page line breaks are normalized. PDF hashes and page provenance are
-  recorded in the JSON evidence ledger. The original PDF binaries are not stored
-  in Git; identity to independently downloaded official copies and cryptographic
-  signatures were not verified. These operations are not applied to historical
-  parent-law quotations; this is not a consolidated current-edition claim.
+  Verbatim numbered Article 1 amendment instructions from the complete
+  publication PDFs of Tver Oblast Laws No. 26-ZO (13 July 2022) and No. 83-ZO
+  (25 December 2023). Page-layout line breaks alone are normalized. PDF hashes,
+  archive paths, official publication URLs, and transport limitations are
+  recorded in the JSON evidence ledger and PDF manifests. Retrieval used HTTP:
+  the approved official host is recorded, but TLS server authentication and
+  document-signature verification were not available. These operations are not
+  applied to historical parent-law quotations; this is not a consolidated
+  current-edition claim.
 -/
 
 inductive PriorAmendmentAction where
@@ -43,6 +51,11 @@ def priorAmendment2022PDFSha256 : String := "23e8dd5da6ced6438e0b8cd8281242db898
 def priorAmendment2022PDFPageCount : Nat := 5
 def priorAmendment2022OfficialPublicationNumber : String := "6900202207130015"
 def priorAmendment2022EntryIntoForceText : String := "Настоящий закон вступает в силу со дня его официального опубликования."
+def priorAmendment2022SourceProvider : String := "pravo.gov.ru"
+def priorAmendment2022SourceClass : String := "official_publication_unverified_transport"
+def priorAmendment2022RetrievalUrl : String := "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202207130015"
+def priorAmendment2022TransportAuthenticated : Bool := false
+
 
 def priorAmendment2022Operations : List PriorAmendmentOperation := [
   { item := 1, targetArticle := "3", sourcePages := [1], actions := [.removeText], verbatimInstruction := "1) в части 4 статьи 3 слова «(представительных)» и «государственной власти» исключить;" },
@@ -63,6 +76,11 @@ def priorAmendment2023PDFSha256 : String := "620ea50f95c9bf1f479fe5dc03c1027cb99
 def priorAmendment2023PDFPageCount : Nat := 3
 def priorAmendment2023OfficialPublicationNumber : String := "6900202312260001"
 def priorAmendment2023EntryIntoForceText : String := "Настоящий закон вступает в силу со дня его официального опубликования."
+def priorAmendment2023SourceProvider : String := "pravo.gov.ru"
+def priorAmendment2023SourceClass : String := "official_publication_unverified_transport"
+def priorAmendment2023RetrievalUrl : String := "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001"
+def priorAmendment2023TransportAuthenticated : Bool := false
+
 
 def priorAmendment2023Operations : List PriorAmendmentOperation := [
   { item := 1, targetArticle := "8", sourcePages := [1], actions := [.insertText], verbatimInstruction := "1) часть 1 статьи 8 дополнить словами «, за исключением случаев, предусмотренных пунктами 8 и 11 статьи 10¹ Федерального закона»;" },
@@ -118,5 +136,19 @@ theorem priorAmendment2022SourceFingerprint_exact :
     priorAmendment2022PDFSha256 = "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0" := by rfl
 theorem priorAmendment2023SourceFingerprint_exact :
     priorAmendment2023PDFSha256 = "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3" := by rfl
+theorem priorAmendmentSourceProviders_exact :
+    priorAmendment2022SourceProvider = "pravo.gov.ru" ∧
+    priorAmendment2023SourceProvider = "pravo.gov.ru" := by
+  decide
+
+theorem priorAmendmentSourceClass_exact :
+    priorAmendment2022SourceClass = "official_publication_unverified_transport" ∧
+    priorAmendment2023SourceClass = "official_publication_unverified_transport" := by
+  decide
+
+theorem priorAmendmentTransportNotAuthenticated :
+    priorAmendment2022TransportAuthenticated = false ∧
+    priorAmendment2023TransportAuthenticated = false := by
+  decide
 
 end RFElectionLaw.TverReferendum

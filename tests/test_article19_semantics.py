@@ -45,6 +45,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         declarations = (
             "article19Paragraph1Assessment",
             "article19Paragraph2Assessment",
+            "article19Paragraph2AssessmentWithParagraph24",
             "article19Paragraph2_1Assessment",
             "article19Paragraph2_1aAssessment",
             "article19Paragraph2_1bAssessment",
@@ -80,8 +81,12 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (
             "article19_p2_ordinary_limit_includes_exactly_three_thousand",
+            "article19_p2_p24_exception_requires_the_same_precinct_identifier",
+            "article19_p2_p24_exception_is_bound_to_the_same_precinct_population",
             "article19_p2_federal_city_local_head_loses_competence_when_regional_law_assigns_it_elsewhere",
             "article19_p5_formation_requires_a_commission_determined_term",
+            "article19_p5_mismatched_site_facts_remain_unresolved",
+            "article19_p5_facts_must_share_the_precinct_identifier",
             "article19_p51_requires_each_delegated_procedure_to_be_settled",
             "article19_p2_more_than_three_thousand_needs_exception",
             "article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct",

@@ -516,26 +516,34 @@
       {
         "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
         "url": "https://base.garant.ru/408284405/",
-        "content_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 text not retrieved",
+        "content_retrieval_status": "full official publication PDF archived from pravo.gov.ru over HTTP; byte identity with user copy confirmed",
         "metadata_review": {
           "adopted_on": "2023-12-21",
           "signed_on": "2023-12-25",
           "effective_on": "2023-12-26",
           "official_publication_number": "6900202312260001",
           "official_publication_date": "2023-12-26"
-        }
+        },
+        "official_publication_archive_path": "sources/tver/2023-83-ZO.pdf",
+        "official_publication_manifest_path": "sources/tver/2023-83-ZO.manifest.json",
+        "official_publication_sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+        "source_class": "official_publication_unverified_transport"
       },
       {
         "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
         "url": "https://base.garant.ru/404989323/",
-        "content_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 text not retrieved",
+        "content_retrieval_status": "full official publication PDF archived from pravo.gov.ru over HTTP; byte identity with user copy confirmed",
         "metadata_review": {
           "adopted_on": "2022-06-30",
           "signed_on": "2022-07-13",
           "effective_on": "2022-07-13",
           "official_publication_number": "6900202207130015",
           "official_publication_date": "2022-07-13"
-        }
+        },
+        "official_publication_archive_path": "sources/tver/2022-26-ZO.pdf",
+        "official_publication_manifest_path": "sources/tver/2022-26-ZO.manifest.json",
+        "official_publication_sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+        "source_class": "official_publication_unverified_transport"
       },
       {
         "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
@@ -575,7 +583,7 @@
     ],
     "parent_body_revision_as_of": "2017-07-18",
     "amendment_register_as_of": "2026-12-10",
-    "status": "ten GARANT history links identified; indexed metadata for the 2022 and 2023 cards and the 75-ZO act page reviewed; no complete amendment Article 1 text archived",
+    "status": "Ten GARANT history links identified. Full official publication PDFs for the 2022 and 2023 amendments are archived and transcribed; 2019, 2021 and 2026 amendment texts remain to be retrieved. The 2022/2023 transfers used HTTP without TLS authentication.",
     "parent_publication_metadata": {
       "issue": "Тверские ведомости № 17",
       "publication_period": "13–19.04.2007",

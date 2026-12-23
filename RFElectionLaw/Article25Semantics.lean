@@ -133,9 +133,11 @@ def article25Paragraph2Assessment (caseData : Paragraph2Case) : Assessment :=
       | some false =>
           match article25OrdinaryExpiryTrigger caseData with
           | some true =>
-              assessmentOf
-                (some (caseData.powersHaveAlreadyTerminated ==
-                  (2 ≤ caseData.monthsSinceOfficialPublication)))
+              match caseData.powersHaveAlreadyTerminated with
+              | some terminated =>
+                  assessmentOf (some
+                    (terminated == (2 ≤ caseData.monthsSinceOfficialPublication)))
+              | none => .unresolved
           | some false =>
               if caseData.powersHaveAlreadyTerminated = some false then
                 .satisfied

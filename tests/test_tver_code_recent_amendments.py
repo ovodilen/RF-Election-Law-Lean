@@ -64,6 +64,18 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
         self.assertIn("избирательных объединений", transition)
         self.assertIn("после 1 января 2028 года", transition)
         self.assertFalse(source["exact_page_bytes_archived"])
+        cross = source["permitted_reference_cross_check"]
+        self.assertEqual(cross["provider"], "consultant.ru")
+        self.assertEqual(
+            cross["source_url"],
+            "https://www.consultant.ru/law/review/reg/rlaw/rlaw4362026-06-05.html",
+        )
+        self.assertEqual(cross["source_class"], "permitted_reference_editorial_summary")
+        self.assertFalse(cross["exact_article_1_text_retrieved"])
+        self.assertIsNone(cross["affected_article_numbers"])
+        self.assertIn("самозанятые", cross["summary"]["candidate_occupation"])
+        self.assertIn("иностранных граждан", cross["summary"]["foreign_participation"])
+        self.assertIn("голоса человека", cross["summary"]["campaign_image_and_voice"])
 
     def test_1zo_tverzhok_tik_change_is_metadata_summary_not_verbatim_text(self):
         source = self._source("tver-code-amendment-1-zo-2026")
@@ -114,7 +126,7 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
 
     def test_cross_check_registry_contains_only_approved_consultant_hosts(self):
         cross_checks = self.audit["permitted_reference_cross_checks"]
-        self.assertEqual(len(cross_checks), 2)
+        self.assertEqual(len(cross_checks), 3)
         for cross in cross_checks:
             self.assertEqual(cross["provider"], "consultant.ru")
             self.assertTrue(cross["source_url"].startswith("https://www.consultant.ru/"))

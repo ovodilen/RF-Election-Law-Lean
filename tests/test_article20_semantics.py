@@ -123,7 +123,8 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("article20_p5_commission_power_is_not_a_duty", source)
         self.assertIn("article20_p51_warning_is_discretionary", source)
         self.assertIn("article20_p20_not_using_portal_is_not_a_breach", source)
-        self.assertIn("passportOrReplacementDocumentAvailable", source)
+        self.assertIn("identityDocumentOrReplacementAvailable", source)
+        self.assertIn("complaintAllegesViolationByCandidateAssociationOrInitiativeGroup", source)
         self.assertIn("| historicalRepeal", source)
         self.assertIn("article20_p9_repeal_transition_covers_referenda_as_well", source)
 
@@ -150,6 +151,7 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("inductive CommissionReceiptTime", source)
         self.assertIn("| ordinaryPeriod", source)
         self.assertNotIn("otherDuringCampaign", source)
+        self.assertNotIn("federalElectionOrReferendumWork", source)
         self.assertNotIn("daysUntilWrittenReply", source)
         self.assertNotIn("daysUntilDecision", source)
 

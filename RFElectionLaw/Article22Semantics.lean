@@ -418,7 +418,7 @@ force, but retains a historical anchor for structural completeness. -/
 def provisionForces : Article22Provision → List PrescriptionForce
   | .p1 => [.procedure, .ground]
   | .p2 => [.procedure, .ground]
-  | .p3 => [.right, .procedure]
+  | .p3 => [.ground, .procedure]
   | .p3_1 => [.duty, .procedure]
   | .p3_2 => []
   | .p3_3 => [.permission, .procedure, .prohibition]

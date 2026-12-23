@@ -1023,6 +1023,16 @@ theorem article20_p161_municipal_data_goes_to_subject_commission :
       .satisfied := by
   rfl
 
+
+theorem article20_p161a_rejects_non_cec_recipient :
+    article20Paragraph16_1aAssessment .subjectElectionCommission = .violated := by
+  rfl
+
+theorem article20_p161b_rejects_non_subject_recipient :
+    article20Paragraph16_1bAssessment .centralElectionCommission = .violated := by
+  rfl
+
+
 /-! Paragraph 16.2: regional executive bodies responsible for social
 protection/support must help commissions and citizens with disabilities,
 taking account of persistent functional disorders, on the basis of an
@@ -1035,6 +1045,16 @@ structure Paragraph16_2Case where
   assistsCitizensWithDisabilities : Option Bool
   assistanceAccountsForPersistentFunctionalDisorders : Option Bool
   deriving Repr
+
+
+def article20Paragraph16_1aAssessment
+    (recipient : DisabilityDataRecipient) : Assessment :=
+  article20Paragraph16_1RouteAssessment .subject recipient
+
+def article20Paragraph16_1bAssessment
+    (recipient : DisabilityDataRecipient) : Assessment :=
+  article20Paragraph16_1RouteAssessment .municipality recipient
+
 
 def article20Paragraph16_2Assessment (caseData : Paragraph16_2Case) : Assessment :=
   match caseData.bodyIsRegionalSocialProtectionExecutive with

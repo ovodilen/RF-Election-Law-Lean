@@ -118,13 +118,14 @@ def article27Paragraph1Assessment (caseData : Paragraph1Case) : Assessment :=
     , caseData.combinesDifferentLevelCampaignPowers
     , requiredWhen caseData.precinctFormedUnderArticle19Paragraph2
         caseData.formedByTerritorialCommission
-    , if caseData.municipalOrganizingPowersAssignedToUik then
-        allRequired
-          [ caseData.decisionMadeBySubjectElectionCommission
-          , caseData.uikActsWithinMunicipalBoundaries
-          ]
-      else
-        .satisfied
+    , assessmentAsRequiredFact
+        (if caseData.municipalOrganizingPowersAssignedToUik then
+          allRequired
+            [ caseData.decisionMadeBySubjectElectionCommission
+            , caseData.uikActsWithinMunicipalBoundaries
+            ]
+        else
+          .satisfied)
     ]
 
 /-! Paragraph 1.1: special precinct categories, the 15-day normal deadline

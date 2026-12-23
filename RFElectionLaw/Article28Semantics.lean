@@ -349,14 +349,15 @@ def article28Paragraph13Assessment (caseData : Paragraph13Case) : Assessment :=
   allRequired
     [ some (article28EstablishedMajority
         caseData.yesVotes caseData.establishedDecisiveVoteMembers)
-    , match caseData.decisionKind with
-      | .dismissElectedOfficeHolder =>
-          allRequired
-            [ requiredWhen (some (!caseData.officerDismissalBasedOnPersonalStatement))
-                caseData.secretBallotUsedForOfficerDismissal
-            , caseData.newOfficersElectedUnderParagraph4Or8
-            ]
-      | _ => .satisfied
+    , assessmentAsRequiredFact
+        (match caseData.decisionKind with
+        | .dismissElectedOfficeHolder =>
+            allRequired
+              [ requiredWhen (some (!caseData.officerDismissalBasedOnPersonalStatement))
+                  caseData.secretBallotUsedForOfficerDismissal
+              , caseData.newOfficersElectedUnderParagraph4Or8
+              ]
+        | _ => .satisfied)
     ]
 
 /-! Paragraph 14: all non-enumerated matters are decided by a majority of

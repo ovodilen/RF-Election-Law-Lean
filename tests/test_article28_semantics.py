@@ -66,6 +66,7 @@ class Article28SubjectSemanticsTests(unittest.TestCase):
             "article28_other_commission_meeting_requires_strict_majority",
             "article28_special_uik_chair_appointed_by_subject_commission",
             "article28_p13_majority_is_from_established_membership",
+            "article28_p13_officer_dismissal_secret_ballot_has_personal_request_exception",
             "article28_p14_majority_is_from_present_members",
             "article28_p15_tie_is_decided_by_chair",
             "article28_p17_publication_requirement_is_conditional",

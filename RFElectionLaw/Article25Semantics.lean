@@ -18,6 +18,13 @@ namespace RFElectionLaw.Article25Semantics
 open RFElectionLaw.LegalNorm
 open RFElectionLaw.Article19Semantics
 
+/-- A conditional requirement remains inactive only on a known false trigger. -/
+def requiredWhen (trigger requirement : Option Bool) : Option Bool :=
+  match trigger with
+  | some false => some true
+  | some true => requirement
+  | none => none
+
 inductive Article25Provision where
   | p1 | p2 | p3 | p4 | p5 | p6 | p7 | p7a | p7b | p7_1
   | p7_1a | p7_1b | p7_1v | p8 | p8a | p8b | p8v | p8g | p8d
@@ -139,12 +146,10 @@ def article25Paragraph2Assessment (caseData : Paragraph2Case) : Assessment :=
                     (terminated == (2 ≤ caseData.monthsSinceOfficialPublication)))
               | none => .unresolved
           | some false =>
-              if caseData.powersHaveAlreadyTerminated = some false then
-                .satisfied
-              else
-                match caseData.powersHaveAlreadyTerminated with
-                | none => .unresolved
-                | some true => .violated
+              match caseData.powersHaveAlreadyTerminated with
+              | some false => .satisfied
+              | some true => .violated
+              | none => .unresolved
           | none => .unresolved
       | none => .unresolved
   | none => .unresolved
@@ -418,7 +423,7 @@ current force. The ten paragraph-8 powers retain separate evaluators. -/
 
 def provisionForces : Article25Provision → List PrescriptionForce
   | .p1 => [.procedure, .permission]
-  | .p2 => [.effect, .procedure]
+  | .p2 => [.ground, .procedure]
   | .p3 => [.delegation]
   | .p4 | .p5 => []
   | .p6 => [.procedure, .duty]

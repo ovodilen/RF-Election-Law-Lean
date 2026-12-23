@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-23",
   "act": {
     "act_id": "tver-code-20-zo-2003",
     "citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
@@ -359,7 +359,7 @@
     }
   ],
   "history_reconciliation": {
-    "status": "unresolved_difference_between_preambles",
+    "status": "preamble_difference_confirmed_operating_effects_not_reconciled",
     "present_in_2025_39_zo_preamble_but_absent_from_2026_58_zo_preamble": [
       {
         "date": "2012-05-28",
@@ -383,7 +383,15 @@
       }
     ],
     "interpretation": "An omission from the later amending-law preamble is not, by itself, evidence that the earlier amending act was repealed, never affected the Code, or is irrelevant to the Code's version history.",
-    "required_follow_up": "Check each discrepant amending law against its official publication and compare its operative provisions with the consolidated Code before declaring a complete amendment ledger."
+    "required_follow_up": "Retrieve each of the five individual amending Acts from an approved provider and compare their operative provisions with the Code.",
+    "confirmed_by_permitted_garant_excerpt": {
+      "observed_on": "2026-12-23",
+      "provider": "garant.ru",
+      "source_url": "https://base.garant.ru/412272442/",
+      "law_39_zo_preamble_contains_discrepant_items": true,
+      "later_58_zo_preamble_excerpt_omits_same_items": true,
+      "conclusion": "The preamble disagreement is confirmed in permitted GARANT records; operative effect and historical relevance of the five individual laws remain unverified."
+    }
   },
   "2026_58_zo_amendments": {
     "source_class": "secondary_transcription_of_amending_act",

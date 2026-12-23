@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-23",
+  "parent_act_id": "tver-code-20-zo-2003",
+  "parent_act_citation": "Закон Тверской области от 07.04.2003 № 20-ЗО «Избирательный кодекс Тверской области»",
+  "provider_policy": "Only GARANT records and excerpts are used in this audit. No normative wording is imported from ZSTO, Infocodex, or other unapproved domains.",
+  "sources": [
+    {
+      "source_id": "tver-code-amendment-39-zo-2025",
+      "citation": "Закон Тверской области от 01.07.2025 № 39-ЗО",
+      "provider": "garant.ru",
+      "act_url": "https://base.garant.ru/412272442/",
+      "article_1_url": "https://base.garant.ru/412272442/1cafb24d049dcd1e7707a22d98e9858f/",
+      "article_2_url": "https://base.garant.ru/412272442/741609f9002bd54a24e5c49cb5af953b/",
+      "official_publication": {
+        "number": "6900202507020003",
+        "date": "2025-07-02",
+        "portal_url": "https://publication.pravo.gov.ru/document/6900202507020003"
+      },
+      "adopted_by_legislative_assembly": "2025-06-25",
+      "signed_on": "2025-07-01",
+      "effective_on": "2025-07-02",
+      "retrieval_class": "GARANT indexed page and article excerpts",
+      "full_article_1_archived": false,
+      "evidence": [
+        {
+          "target": "article-17/point-19",
+          "status": "literal_indexed_excerpt_visible",
+          "text": "19. Сведения, содержащиеся в едином федеральном информационном регистре, содержащем сведения о населении Российской Федерации, в соответствии с Федеральным законом от 08.06.2020 N 168-ФЗ «О едином федеральном информационном регистре, содержащем сведения о населении Российской Федерации» предоставляются избирательным комиссиям для использования в целях осуществления ими полномочий, предусмотренных законодательством Российской Федерации о выборах."
+        },
+        {
+          "target": "article-24-1",
+          "status": "literal_complete_inserted_article_text_visible",
+          "summary": "The complete inserted Article 24-1 text is visible as one paragraph in GARANT's indexed excerpt. The full Article 1 page response bytes are not archived.",
+          "full_text_archived": false,
+          "text": "1. Обращения, в том числе жалобы, граждан, их объединений, иных организаций и их должностных лиц рассматриваются избирательными комиссиями в соответствии с установленной законом компетенцией в порядке, установленном Федеральным законом от 12.06.2002 N 67-ФЗ \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\".",
+          "inserted_article_complete_in_indexed_excerpt": true,
+          "source_url": "https://base.garant.ru/412272442/1cafb24d049dcd1e7707a22d98e9858f/",
+          "source_location": "Article 1, item 18, GARANT indexed page excerpt",
+          "note": "The inserted Article 24-1 is shown completely as one paragraph in the indexed excerpt. This does not mean the complete Article 1 amendment or a byte archive of the GARANT page is present."
+        },
+        {
+          "target": "article-54/points-13-and-15",
+          "status": "act_page_summary_and_transition_visible",
+          "summary": "The amendment permits remote opening, maintenance and closing of special election accounts. The 39-ZO transition provides that the remote account-opening provisions apply to elections appointed after 1 January 2026, subject to a later exception added by Law No. 30-ZO."
+        },
+        {
+          "target": "article-61/point-9-and-15-1",
+          "status": "act_page_summary_and_transition_visible",
+          "summary": "The amendment sets a rule for a repeat request for a replacement ballot after a spoiled ballot. The 39-ZO transition applies the relevant point 9 and point 15-1 provisions to elections appointed after 1 January 2026."
+        }
+      ],
+      "history_preamble_items": [
+        {
+          "date": "2012-05-28",
+          "number": "34-ЗО"
+        },
+        {
+          "date": "2013-12-19",
+          "number": "122-ЗО"
+        },
+        {
+          "date": "2019-11-06",
+          "number": "64-ЗО"
+        },
+        {
+          "date": "2022-12-23",
+          "number": "91-ЗО"
+        },
+        {
+          "date": "2023-12-25",
+          "number": "82-ЗО"
+        }
+      ],
+      "text_status": "permitted_reference_excerpt_retrieved_not_archived",
+      "scope_limit": "The indexed excerpt and act-page summaries do not establish that the full Article 1 has been archived or exhaustively reconciled against the Code."
+    },
+    {
+      "source_id": "tver-code-amendment-30-zo-2026-article-2",
+      "citation": "Закон Тверской области от 29.05.2026 № 30-ЗО",
+      "provider": "garant.ru",
+      "act_url": "https://base.garant.ru/414314104/",
+      "article_2_url": "https://base.garant.ru/414314104/741609f9002bd54a24e5c49cb5af953b/",
+      "effective_on": "2026-06-01",
+      "retrieval_class": "GARANT indexed Article 2 excerpt",
+      "article_2_operations": [
+        {
+          "item": 1,
+          "target": "статья 2 Закона Тверской области от 01.07.2025 № 39-ЗО, часть 4",
+          "text": "часть 4 дополнить словами «, за исключением случая, указанного в части 6 настоящей статьи»."
+        },
+        {
+          "item": 2,
+          "target": "статья 2 Закона Тверской области от 01.07.2025 № 39-ЗО",
+          "text": "6. Положения пунктов 13 и 15 статьи 54 Избирательного кодекса Тверской области от 07.04.2003 N 20-ЗО (в редакции настоящего закона) в части открытия специальных избирательных счетов избирательных объединений без личного присутствия (дистанционно) применяются к правоотношениям, возникшим в связи с проведением выборов, назначенных после 1 января 2028 года."
+        }
+      ],
+      "legal_effect": "The later rule narrows the general after-01.01.2026 transition in Law No. 39-ZO: remote opening of special election accounts by electoral associations under points 13 and 15 of Article 54 applies to elections appointed after 1 January 2028.",
+      "exact_page_bytes_archived": false,
+      "official_publication_number": null,
+      "official_publication_date": null,
+      "text_status": "permitted_reference_excerpt_retrieved_not_archived",
+      "scope_limit": "Only the two operations in the visible GARANT Article 2 result are recorded; no complete binary or full act archive is claimed."
+    },
+    {
+      "source_id": "tver-code-amendment-1-zo-2026",
+      "citation": "Закон Тверской области от 20.02.2026 № 1-ЗО",
+      "provider": "garant.ru",
+      "url": "https://www.garant.ru/hotlaw/tver/2018938/",
+      "adopted_on": "2026-02-20",
+      "effective_on": "2026-02-20",
+      "retrieval_class": "GARANT hotlaw metadata and editorial summary",
+      "summary": "Из перечня территориальных избирательных комиссий, действующих на территории Тверской области, исключена территориальная избирательная комиссия города Торжка.",
+      "target": "подпункт 36 абзаца второго пункта 1 статьи 22 Избирательного кодекса",
+      "action": "repeal",
+      "exact_article_1_text_retrieved": false,
+      "official_publication_number": null,
+      "text_status": "permitted_reference_metadata_and_summary_retrieved_text_not_archived",
+      "scope_limit": "The hotlaw page states the act title and summary but does not expose the exact operative sentence or the official publication number."
+    },
+    {
+      "source_id": "tver-code-amendment-34-zo-2026",
+      "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/414391649/",
+      "official_publication": {
+        "number": "6900202606160002",
+        "date": "2026-06-16"
+      },
+      "effective_on": "2026-06-16",
+      "retrieval_class": "GARANT act metadata",
+      "full_article_1_retrieved": false,
+      "text_status": "permitted_reference_locator_found_text_not_retrieved"
+    },
+    {
+      "source_id": "tver-code-amendment-54-zo-2024",
+      "citation": "Закон Тверской области от 21.12.2024 № 54-ЗО",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/411163419/",
+      "official_publication": {
+        "number": "6900202412210005",
+        "date": "2024-12-21"
+      },
+      "effective_on": "2024-12-21",
+      "retrieval_class": "GARANT act metadata",
+      "full_article_1_retrieved": false,
+      "text_status": "permitted_reference_locator_found_text_not_retrieved"
+    },
+    {
+      "source_id": "tver-code-amendment-58-zo-2026",
+      "citation": "Закон Тверской области от 09.11.2026 № 58-ЗО",
+      "provider": "garant.ru",
+      "url": "https://base.garant.ru/415251283/",
+      "article_1_url": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+      "official_publication": {
+        "number": "6900202611100014",
+        "date": "2026-11-10"
+      },
+      "effective_on": "2026-11-10",
+      "retrieval_class": "GARANT indexed Article 1 excerpt",
+      "excerpt_audit_path": "data/tver_code_58zo_article1_excerpt_audit.json",
+      "target_articles": [
+        32,
+        34
+      ],
+      "full_article_1_retrieved": false,
+      "text_status": "permitted_reference_excerpt_retrieved_not_archived"
+    }
+  ],
+  "preamble_reconciliation": {
+    "status": "preamble_difference_confirmed_operating_effects_not_reconciled",
+    "source_39_zo": "https://base.garant.ru/412272442/",
+    "source_58_zo": "https://base.garant.ru/415251283/1cafb24d049dcd1e7707a22d98e9858f/",
+    "present_in_39_zo_preamble_but_absent_from_58_zo_preamble": [
+      {
+        "date": "2012-05-28",
+        "number": "34-ЗО"
+      },
+      {
+        "date": "2013-12-19",
+        "number": "122-ЗО"
+      },
+      {
+        "date": "2019-11-06",
+        "number": "64-ЗО"
+      },
+      {
+        "date": "2022-12-23",
+        "number": "91-ЗО"
+      },
+      {
+        "date": "2023-12-25",
+        "number": "82-ЗО"
+      }
+    ],
+    "legal_assessment": "This is a confirmed difference between the two amendment-law preambles. It does not prove that the five acts were repealed, never affected the Code, or no longer matter. Their operative text still needs individual review.",
+    "follow_up": "Retrieve each of the five acts from an approved provider and reconcile operative provisions with the Code."
+  },
+  "coverage_and_application": {
+    "current_stage": "locator_recorded",
+    "stage_changed": false,
+    "current_consolidated_code_proven": false,
+    "lean_modules_changed": false,
+    "amendments_applied_to_article_modules": [],
+    "reason": "The recent GARANT results provide a mixture of exact indexed excerpts, metadata, and editorial summaries. None is a complete, archived, hash-linked consolidation or a complete byte archive of the individual amending Acts."
+  }
+}

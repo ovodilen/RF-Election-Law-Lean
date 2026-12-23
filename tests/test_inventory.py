@@ -205,7 +205,7 @@ class CurrentLawInventoryTests(unittest.TestCase):
         )
 
     def test_inventory_snapshot_is_refreshed(self):
-        self.assertEqual(self.data["inventory_as_of"], "2026-12-22")
+        self.assertEqual(self.data["inventory_as_of"], "2026-12-23")
 
     def test_67fz_130fz_is_recorded_without_displacing_latest_261fz(self):
         act = self.acts["fz-67-2002"]
@@ -225,6 +225,22 @@ class CurrentLawInventoryTests(unittest.TestCase):
             "https://publication.pravo.gov.ru/document/0001202605020015",
         )
         self.assertEqual(record["text_status"], "not_archived")
+
+    def test_tver_code_39zo_garant_excerpt_is_recorded_without_claiming_full_text(self):
+        record = next(
+            item for item in self.data["revision_publications"]
+            if item["id"] == "tver-code-amendment-39-zo-2025"
+        )
+        self.assertEqual(record["parent_act_id"], "tver-code-20-zo-2003")
+        self.assertEqual(record["publication_number"], "6900202507020003")
+        self.assertEqual(record["publication_date"], "2025-07-02")
+        self.assertEqual(record["permitted_reference_provider"], "garant.ru")
+        self.assertEqual(record["permitted_reference_url"], "https://base.garant.ru/412272442/")
+        self.assertEqual(record["text_status"], "permitted_reference_excerpt_retrieved_not_archived")
+        self.assertEqual(record["permitted_reference_excerpt_audit_path"], "data/tver_code_2025_2026_recent_amendments_audit.json")
+        coverage = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))
+        code = next(item for item in coverage["acts"] if item["act_id"] == "tver-code-20-zo-2003")
+        self.assertEqual(code["stage"], "locator_recorded")
 
     def test_tver_code_58zo_article_excerpt_is_recorded_without_claiming_full_text(self):
         record = next(

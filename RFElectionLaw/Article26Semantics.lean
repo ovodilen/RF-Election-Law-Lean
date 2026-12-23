@@ -373,6 +373,7 @@ structure Paragraph9vCase where
   electoralSystemDevelopment : Option Bool
   automationImplementationOperationAndDevelopment : Option Bool
   voterLegalCultureAndParticipantTraining : Option Bool
+  necessaryPrintedPublicationsProvided : Option Bool
   deriving Repr
 
 def article26Paragraph9vAssessment (caseData : Paragraph9vCase) : Assessment :=
@@ -381,6 +382,7 @@ def article26Paragraph9vAssessment (caseData : Paragraph9vCase) : Assessment :=
     , caseData.electoralSystemDevelopment
     , caseData.automationImplementationOperationAndDevelopment
     , caseData.voterLegalCultureAndParticipantTraining
+    , caseData.necessaryPrintedPublicationsProvided
     ]
 
 structure Paragraph9gCase where
@@ -590,8 +592,10 @@ structure Paragraph9_1zhCase where
   tikOrganizesMunicipalElectionOrLocalReferendum : Bool
   localElectionOrReferendumFinancingRequired : Option Bool
   financingOrganized : Option Bool
-  budgetFundsAllocated : Option Bool
-  allocatedFundsDistributed : Option Bool
+  localBudgetFundsAllocated : Option Bool
+  localBudgetFundsDistributed : Option Bool
+  subjectBudgetFundsAllocated : Option Bool
+  subjectBudgetFundsDistributed : Option Bool
   targetedUseControlled : Option Bool
   deriving Repr
 
@@ -600,8 +604,11 @@ def article26Paragraph9_1zhAssessment (caseData : Paragraph9_1zhCase) : Assessme
     allRequired
       [ requiredWhen caseData.localElectionOrReferendumFinancingRequired
           caseData.financingOrganized
-      , requiredWhen caseData.budgetFundsAllocated caseData.allocatedFundsDistributed
-      , requiredWhen caseData.budgetFundsAllocated caseData.targetedUseControlled
+      , requiredWhen caseData.localBudgetFundsAllocated caseData.localBudgetFundsDistributed
+      , requiredWhen caseData.subjectBudgetFundsAllocated caseData.subjectBudgetFundsDistributed
+      , requiredWhen
+          (orFact caseData.localBudgetFundsAllocated caseData.subjectBudgetFundsAllocated)
+          caseData.targetedUseControlled
       ]
   else
     .notApplicable
@@ -757,12 +764,12 @@ def provisionQuoteAnchor : Article26Provision → String
   | .p7a => "федеральные списки кандидатов ... Государственной Думе"
   | .p7b => "списки кандидатов ... законодательном органе субъекта"
   | .p7v => "избирательных объединений ... представительном органе муниципального образования"
-  | .p8 => "с большим числом избирателей может формироваться несколько территориальных комиссий"
+  | .p8 => "может формироваться несколько территориальных комиссий; комиссии для судов и полярных станций; комиссии за пределами РФ; специальные ТИК для ДЭГ"
   | .p8_1 => "Для федеральной территории Центральной избирательной комиссией формируется отдельная территориальная избирательная комиссия"
   | .p9 => "Территориальная комиссия:"
   | .p9a => "контроль за соблюдением избирательных прав"
   | .p9b => "нормативов технологического оборудования"
-  | .p9v => "реализацию мероприятий, связанных с подготовкой и проведением выборов"
+  | .p9v => "реализацию мероприятий, связанных с подготовкой и проведением выборов; печатные публикации"
   | .p9g => "соблюдению единого порядка установления итогов голосования"
   | .p9d => "распределяет выделенные ей из федерального бюджета, бюджета субъекта"
   | .p9e => "методическую, организационно-техническую помощь нижестоящим комиссиям"
@@ -777,7 +784,7 @@ def provisionQuoteAnchor : Article26Provision → String
   | .p9_1g => "единого порядка распределения эфирного времени и печатной площади"
   | .p9_1d => "единого порядка установления итогов голосования"
   | .p9_1e => "порядка опубликования итогов голосования и результатов выборов"
-  | .p9_1zh => "финансирования подготовки и проведения выборов в органы местного самоуправления"
+  | .p9_1zh => "финансирование из местного бюджета и (или) бюджета субъекта"
   | .p9_1z => "правовую, методическую, организационно-техническую помощь"
   | .p9_1i => "заслушивает сообщения органов местного самоуправления"
   | .p9_1k => "принимает ... мотивированные решения"
@@ -792,29 +799,10 @@ theorem every_article26_provision_has_a_source_anchor :
     semanticProvisionInventory.all (fun provision => !(provisionQuoteAnchor provision).isEmpty) = true := by
   decide
 
-/-! Transition note from Federal Law No. 184-FZ of 29 May 2023 applies to
-relationships connected with elections and referenda appointed after that
-date. Unlike Article 23's amendment note, Article 26's note expressly names
-both elections and referenda. -/
-
-def article26RelationsAfterMay29_2023 (date : CivilDate) : Bool :=
-  decide (2023 < date.year ||
-    (date.year = 2023 &&
-      (5 < date.month || (date.month = 5 && 29 < date.day))))
-
-inductive Article26TransitionResult where
-  | currentWordingApplies
-  | earlierWordingMustBeResolved
-  | invalidAppointmentDate
-  deriving BEq, DecidableEq, Repr
-
-def article26TransitionAssessment (appointmentDate : CivilDate) : Article26TransitionResult :=
-  if !civilDateValid appointmentDate then
-    .invalidAppointmentDate
-  else if article26RelationsAfterMay29_2023 appointmentDate then
-    .currentWordingApplies
-  else
-    .earlierWordingMustBeResolved
+/-! The current consolidated Article 26 text identifies specific
+amendments (including 115-FZ of 23 May 2025 and 531-FZ of 14 November 2023).
+No separate Article 26 transition note is encoded here; the module does not
+infer a transition date from amendment dates alone. -/
 
 /-! Proofs of term, formation, quorum and competence boundaries. -/
 
@@ -888,7 +876,75 @@ theorem article26_p8_multiple_tiks_require_cec_agreement :
       { multipleTiksFormedInOneAdministrativeUnit := true
         numberOfVotersLarge := some true
         decisionMadeBySubjectCommission := some true
-        centralCommissionAgreementObtained := some false } = .violated := by
+        centralCommissionAgreementForMultipleTiks := some false
+        tikForShipOrPolarPrecinctsFormed := false
+        shipOrPolarPrecinctsExist := none
+        formedBySubjectCommissionForShipOrPolarPrecincts := none
+        tikForOverseasPrecinctsFormed := false
+        overseasPrecinctsExist := none
+        overseasFormationAllowedByFederalLaw := none
+        formedByCecForOverseasPrecincts := none
+        specialTikForRemoteElectronicVotingFormed := false
+        remoteVotingTikFormedByCec := none
+        remoteVotingTikFormedBySubjectCommission := none
+        cecAgreementForSubjectCommissionRemoteVotingTik := none } = .violated := by
+  decide
+
+theorem article26_p8_ship_and_polar_tiks_may_be_formed_by_subject_commission :
+    article26Paragraph8ShipAndPolarAssessment
+      { multipleTiksFormedInOneAdministrativeUnit := false
+        numberOfVotersLarge := none
+        decisionMadeBySubjectCommission := none
+        centralCommissionAgreementForMultipleTiks := none
+        tikForShipOrPolarPrecinctsFormed := true
+        shipOrPolarPrecinctsExist := some true
+        formedBySubjectCommissionForShipOrPolarPrecincts := some true
+        tikForOverseasPrecinctsFormed := false
+        overseasPrecinctsExist := none
+        overseasFormationAllowedByFederalLaw := none
+        formedByCecForOverseasPrecincts := none
+        specialTikForRemoteElectronicVotingFormed := false
+        remoteVotingTikFormedByCec := none
+        remoteVotingTikFormedBySubjectCommission := none
+        cecAgreementForSubjectCommissionRemoteVotingTik := none } = .satisfied := by
+  rfl
+
+theorem article26_p8_overseas_tik_requires_federal_law_and_cec :
+    article26Paragraph8OverseasAssessment
+      { multipleTiksFormedInOneAdministrativeUnit := false
+        numberOfVotersLarge := none
+        decisionMadeBySubjectCommission := none
+        centralCommissionAgreementForMultipleTiks := none
+        tikForShipOrPolarPrecinctsFormed := false
+        shipOrPolarPrecinctsExist := none
+        formedBySubjectCommissionForShipOrPolarPrecincts := none
+        tikForOverseasPrecinctsFormed := true
+        overseasPrecinctsExist := some true
+        overseasFormationAllowedByFederalLaw := some true
+        formedByCecForOverseasPrecincts := some true
+        specialTikForRemoteElectronicVotingFormed := false
+        remoteVotingTikFormedByCec := none
+        remoteVotingTikFormedBySubjectCommission := none
+        cecAgreementForSubjectCommissionRemoteVotingTik := none } = .satisfied := by
+  rfl
+
+theorem article26_p8_subject_commission_remote_voting_tik_needs_cec_agreement :
+    article26Paragraph8RemoteVotingAssessment
+      { multipleTiksFormedInOneAdministrativeUnit := false
+        numberOfVotersLarge := none
+        decisionMadeBySubjectCommission := none
+        centralCommissionAgreementForMultipleTiks := none
+        tikForShipOrPolarPrecinctsFormed := false
+        shipOrPolarPrecinctsExist := none
+        formedBySubjectCommissionForShipOrPolarPrecincts := none
+        tikForOverseasPrecinctsFormed := false
+        overseasPrecinctsExist := none
+        overseasFormationAllowedByFederalLaw := none
+        formedByCecForOverseasPrecincts := none
+        specialTikForRemoteElectronicVotingFormed := true
+        remoteVotingTikFormedByCec := some false
+        remoteVotingTikFormedBySubjectCommission := some true
+        cecAgreementForSubjectCommissionRemoteVotingTik := some false } = .violated := by
   rfl
 
 theorem article26_p8_1_has_distinct_federal_territory_hierarchy_routes :
@@ -953,18 +1009,6 @@ theorem article26_p10_is_optional_and_has_alternative_illegal_information_ground
         illegalCampaignMaterialsMadeOrDistributed := some true
         illegalElectionInformationDistributed := some false
         addressedToFederalSupervisoryAuthority := some true } = .satisfied := by
-  decide
-
-theorem article26_transition_cutoff_is_strict :
-    article26TransitionAssessment
-      { year := 2023, month := 5, day := 29 } = .earlierWordingMustBeResolved ∧
-    article26TransitionAssessment
-      { year := 2023, month := 5, day := 30 } = .currentWordingApplies := by
-  decide
-
-theorem article26_transition_rejects_invalid_calendar_date :
-    article26TransitionAssessment
-      { year := 2023, month := 2, day := 30 } = .invalidAppointmentDate := by
   decide
 
 theorem article26_unknown_powers_remain_unresolved :

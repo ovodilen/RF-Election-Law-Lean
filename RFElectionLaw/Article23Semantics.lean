@@ -111,7 +111,7 @@ def article23Paragraph1Assessment (caseData : Paragraph1Case) : Assessment :=
 the subject's administrative center may be vested in the subject commission
 only by its decision agreed with the CEC. -/
 
-structure Paragraph11Case where
+structure Paragraph1_1Case where
   subjectCommissionAssumesAdministrativeCenterOrganizerPowers : Bool
   territoryIsSubjectAdministrativeCenter : Option Bool
   eventIsLocalElectionOrLocalReferendum : Option Bool
@@ -119,7 +119,7 @@ structure Paragraph11Case where
   agreedWithCec : Option Bool
   deriving Repr
 
-def article23Paragraph11Assessment (caseData : Paragraph11Case) : Assessment :=
+def article23Paragraph1_1Assessment (caseData : Paragraph1_1Case) : Assessment :=
   if !caseData.subjectCommissionAssumesAdministrativeCenterOrganizerPowers then
     .notApplicable
   else

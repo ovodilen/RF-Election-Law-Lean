@@ -370,6 +370,32 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertEqual(record["text_status"], "permitted_reference_locator_found_text_not_retrieved")
         self.assertEqual(record["permitted_reference_retrieval_status"], "not_retrieved_by_web_or_fetch_tool")
 
+    def test_tver_electoral_code_consultantplus_current_text_locator_is_not_treated_as_archived(self):
+        code = next(
+            item for item in self.data["acts"]
+            if item["id"] == "tver-code-20-zo-2003"
+        )
+        self.assertEqual(len(code["additional_permitted_reference_locators"]), 1)
+        locator = code["additional_permitted_reference_locators"][0]
+        self.assertEqual(locator["provider"], "consultant.ru")
+        self.assertEqual(locator["document_database"], "RLAW436")
+        self.assertEqual(locator["document_number"], "137256")
+        self.assertEqual(locator["displayed_edition_as_of"], "2026-11-09")
+        self.assertEqual(
+            locator["url"],
+            "https://www.consultant.ru/regbase/cgi/online.cgi?req=doc%3Bbase%3DRLAW436%3Bn%3D137256",
+        )
+        self.assertFalse(locator["exact_text_retrieved"])
+        self.assertIsNone(locator["byte_archive"])
+        coverage = json.loads((ROOT / "data" / "coverage.json").read_text(encoding="utf-8"))
+        record = next(
+            item for item in coverage["acts"]
+            if item["act_id"] == "tver-code-20-zo-2003"
+        )
+        self.assertEqual(record["stage"], "locator_recorded")
+        self.assertIsNone(record["official_text_artifact"])
+        self.assertIsNone(record["structure_artifact"])
+
     def test_tver_electoral_code_garant_parent_and_58zo_text_are_recorded(self):
         act = self.acts["tver-code-20-zo-2003"]
         self.assertEqual(act["permitted_reference_locator"]["provider"], "garant.ru")

@@ -1,3 +1,4 @@
+import RFElectionLaw.Article29
 import RFElectionLaw.Semantics.Core
 import RFElectionLaw.Semantics.Deontic
 

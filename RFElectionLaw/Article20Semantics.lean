@@ -1060,7 +1060,6 @@ structure Paragraph17Case where
   shareMeasuredOnOfficialAppointmentPublicationDate : Option Bool
   appointmentDecisionOfficiallyPublished : Option Bool
   dutyExtendsToOrganizationOfficials : Option Bool
-  assistanceRequestedForCommissionPowers : Option Bool
   transportProvided : Option Bool
   communicationsProvided : Option Bool
   technicalEquipmentProvided : Option Bool
@@ -1078,12 +1077,25 @@ def article20Paragraph17Assessment (caseData : Paragraph17Case) : Assessment :=
       [ caseData.shareMeasuredOnOfficialAppointmentPublicationDate
       , caseData.appointmentDecisionOfficiallyPublished
       , caseData.dutyExtendsToOrganizationOfficials
-      , caseData.assistanceRequestedForCommissionPowers
       , caseData.transportProvided
       , caseData.communicationsProvided
       , caseData.technicalEquipmentProvided
       , caseData.premisesProvided
       ]
+
+
+theorem article20_p17_duty_does_not_depend_on_an_individual_request :
+    article20Paragraph17Assessment
+      { publicCapitalShareBasisPoints := 3001
+        shareMeasuredOnOfficialAppointmentPublicationDate := some true
+        appointmentDecisionOfficiallyPublished := some true
+        dutyExtendsToOrganizationOfficials := some true
+        transportProvided := some true
+        communicationsProvided := some true
+        technicalEquipmentProvided := some true
+        premisesProvided := some true } = .satisfied := by
+  rfl
+
 
 theorem article20_p17_exactly_thirty_percent_does_not_trigger_duty :
     article20Paragraph17ThresholdMet 3000 = false := by

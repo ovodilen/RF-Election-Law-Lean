@@ -1507,4 +1507,97 @@ theorem article29_p26_replacement_limit_is_five :
     article29Paragraph26ReplacementAllowed 6 = false := by
   decide
 
+
+
+/-! Permissions remain permissions: the non-use of an optional appointment,
+replacement or reimbursement power is not modelled as a breach of duty. -/
+
+theorem article29_p17_1_optional_reimbursement_is_not_a_duty :
+    article29Paragraph17_1Assessment
+      { worksNotFullTime := true
+        commissionDecisionSendsMemberOutsideCommissionLocality := some true
+        travelAccommodationAndAdditionalResidenceCostsCompensated := some false
+        statutoryTravelReimbursementRulesApplied := none } = .notApplicable := by
+  rfl
+
+theorem article29_p17_2_optional_deg_reimbursement_is_not_a_duty :
+    article29Paragraph17_2Assessment
+      { isSpecialCecFormedDegTerritorialCommissionMember := true
+        registeredOutsideCommissionSubject := some true
+        sentToCommissionSubjectToPerformPowers := some true
+        travelAccommodationAndAdditionalResidenceCostsCompensated := some false
+        paragraph17_1RulesApplied := none } = .notApplicable := by
+  rfl
+
+theorem article29_p20_not_appointing_an_advisory_member_is_not_a_breach :
+    article29Paragraph20Assessment
+      { federalElection := true
+        subjectElection := false
+        appointmentAttempted := false
+        registrationDocumentsSubmitted := none
+        appointingCandidateOrAssociationMayAppoint := none
+        cecAppointmentWithinOneMemberLimit := none
+        subjectCommissionAppointmentWithinOneMemberLimit := none } = .notApplicable := by
+  rfl
+
+theorem article29_p20_federal_advisory_appointment_checks_both_one_member_limits :
+    article29Paragraph20Assessment
+      { federalElection := true
+        subjectElection := false
+        appointmentAttempted := true
+        registrationDocumentsSubmitted := some true
+        appointingCandidateOrAssociationMayAppoint := some true
+        cecAppointmentWithinOneMemberLimit := some true
+        subjectCommissionAppointmentWithinOneMemberLimit := some false } = .violated := by
+  decide
+
+theorem article29_p21_not_appointing_a_referendum_member_is_not_a_breach :
+    article29Paragraph21Assessment
+      { appointmentAttempted := false
+        subjectReferendumAppointedAndPublished := none
+        initiativeGroupIsAppointer := none
+        associationListAdmittedToMandateDistribution := none
+        appointmentWithinRelevantSubjectCommission := none } = .notApplicable := by
+  rfl
+
+theorem article29_p21_referendum_appointment_requires_a_qualified_appointer :
+    article29Paragraph21Assessment
+      { appointmentAttempted := true
+        subjectReferendumAppointedAndPublished := some true
+        initiativeGroupIsAppointer := some false
+        associationListAdmittedToMandateDistribution := some false
+        appointmentWithinRelevantSubjectCommission := some true } = .violated := by
+  decide
+
+theorem article29_p26_not_replacing_an_advisory_member_is_not_a_breach :
+    article29Paragraph26Assessment
+      { replacementAttempted := false
+        replacementCountForSameCommissionByCandidateOrAssociation := 0
+        appointingPersonOrBodyHasAuthorityToReplaceMember := none
+        candidateOrAssociationReplacementRequested := none } = .notApplicable := by
+  rfl
+
+theorem article29_p26_candidate_replacement_exceeds_limit :
+    article29Paragraph26Assessment
+      { replacementAttempted := true
+        replacementCountForSameCommissionByCandidateOrAssociation := 6
+        appointingPersonOrBodyHasAuthorityToReplaceMember := some true
+        candidateOrAssociationReplacementRequested := some true } = .violated := by
+  decide
+
+theorem article29_p18_and_p18_1_use_distinct_investigative_authorities :
+    let facts : Article29Paragraph18Facts :=
+      { officer := .cecDecisiveVoteMember
+        regionalInvestigativeAuthorityActs := none
+        regionalInvestigativeHeadConsentsToDetentionRequest := none
+        subjectProsecutorConsentsToJudicialAdministrativePenalty := none
+        investigativeCommitteeChairActs := some true
+        investigativeCommitteeChairConsentsToDetentionRequest := none
+        generalProsecutorConsentsToJudicialAdministrativePenalty := none
+        detentionMeasureRequested := false
+        judicialAdministrativePenaltyImposed := false }
+    article29Paragraph18Assessment facts = .notApplicable ∧
+    article29Paragraph18_1Assessment facts = .satisfied := by
+  decide
+
 end RFElectionLaw.Article29Semantics

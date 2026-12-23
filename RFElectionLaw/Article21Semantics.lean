@@ -149,7 +149,7 @@ structure Paragraph4Case where
   federationCouncilAppointmentCount : Nat
   presidentAppointmentCount : Nat
   dumaNominationSourcesValid : Option Bool
-  dumaAssociationIdentifiers : List String
+  dumaAssociationIdentifiers : List (Option String)
   federationCouncilNominationSourcesValid : Option Bool
   deriving Repr
 
@@ -162,7 +162,8 @@ def article21Paragraph4Assessment (caseData : Paragraph4Case) : Assessment :=
         caseData.federationCouncilAppointmentCount +
         caseData.presidentAppointmentCount == 15)
     , caseData.dumaNominationSourcesValid
-    , some (decide caseData.dumaAssociationIdentifiers.Nodup)
+    , some (caseData.dumaAssociationIdentifiers.length == 5)
+    , some (decide (caseData.dumaAssociationIdentifiers.filterMap (fun association => association)).Nodup)
     , caseData.federationCouncilNominationSourcesValid
     ]
 
@@ -354,15 +355,19 @@ def article21Paragraph9eAssessment (caseData : Paragraph9eCase) : Assessment :=
 free-standing duty to conduct an activity in every case. -/
 
 structure Paragraph9zhCase where
-  cooperationActivityPerformed : Bool
+  internationalCooperationRequiredInObservedCircumstances : Option Bool
+  cooperationActivityPerformed : Option Bool
   activityWithinElectoralSystems : Option Bool
   deriving Repr
 
 def article21Paragraph9zhAssessment (caseData : Paragraph9zhCase) : Assessment :=
-  if caseData.cooperationActivityPerformed then
-    assessmentOf caseData.activityWithinElectoralSystems
-  else
-    .notApplicable
+  match caseData.internationalCooperationRequiredInObservedCircumstances with
+  | some false => .notApplicable
+  | some true => allRequired
+      [ caseData.cooperationActivityPerformed
+      , caseData.activityWithinElectoralSystems
+      ]
+  | none => .unresolved
 
 /-! Paragraph 9(з): hearing of public-authority reports is evaluated as a
 competence with defined subject-matter limits, not as a requirement to convene
@@ -476,8 +481,8 @@ structure Paragraph10_1Case where
   referralFiled : Bool
   federalElectionOrRussianFederationReferendum : Option Bool
   informationTelecommunicationNetworkIncludingInternet : Option Bool
-  campaignMaterialOrInformationDistributed : Option Bool
-  distributionViolatesElectionOrReferendumLaw : Option Bool
+  illegalCampaignMaterialsMadeOrDistributed : Option Bool
+  illegalElectionOrReferendumInformationDistributed : Option Bool
   addressedToFederalSupervisoryAuthority : Option Bool
   deriving Repr
 
@@ -486,8 +491,8 @@ def article21Paragraph10_1Assessment (caseData : Paragraph10_1Case) : Assessment
     allRequired
       [ caseData.federalElectionOrRussianFederationReferendum
       , caseData.informationTelecommunicationNetworkIncludingInternet
-      , caseData.campaignMaterialOrInformationDistributed
-      , caseData.distributionViolatesElectionOrReferendumLaw
+      , orFact caseData.illegalCampaignMaterialsMadeOrDistributed
+          caseData.illegalElectionOrReferendumInformationDistributed
       , caseData.addressedToFederalSupervisoryAuthority
       ]
   else
@@ -635,7 +640,7 @@ def provisionForces : Article21Provision → List PrescriptionForce
   | .p9g => [.power, .procedure]
   | .p9d => [.power, .duty, .procedure]
   | .p9e => [.duty]
-  | .p9zh => [.power]
+  | .p9zh => [.duty]
   | .p9z => [.power]
   | .p9i => [.power]
   | .p9k => [.duty, .procedure]
@@ -729,7 +734,7 @@ theorem article21_p4_exact_fifteen_member_composition :
         federationCouncilAppointmentCount := 5
         presidentAppointmentCount := 5
         dumaNominationSourcesValid := some true
-        dumaAssociationIdentifiers := ["faction-a", "faction-b"]
+        dumaAssociationIdentifiers := [some "faction-a", some "faction-b", none, none, none]
         federationCouncilNominationSourcesValid := some true } = .satisfied := by
   decide
 
@@ -739,7 +744,7 @@ theorem article21_p4_rejects_two_duma_representatives_from_one_association :
         federationCouncilAppointmentCount := 5
         presidentAppointmentCount := 5
         dumaNominationSourcesValid := some true
-        dumaAssociationIdentifiers := ["faction-a", "faction-a"]
+        dumaAssociationIdentifiers := [some "faction-a", some "faction-a", none, none, none]
         federationCouncilNominationSourcesValid := some true } = .violated := by
   decide
 
@@ -802,9 +807,14 @@ theorem article21_p9d_special_commission_funding_is_conditional :
 
 theorem article21_p9zh_international_cooperation_is_not_an_unconditional_duty :
     article21Paragraph9zhAssessment
-      { cooperationActivityPerformed := false
-        activityWithinElectoralSystems := none } = .notApplicable := by
-  rfl
+      { internationalCooperationRequiredInObservedCircumstances := some false
+        cooperationActivityPerformed := none
+        activityWithinElectoralSystems := none } = .notApplicable ∧
+    article21Paragraph9zhAssessment
+      { internationalCooperationRequiredInObservedCircumstances := some true
+        cooperationActivityPerformed := some false
+        activityWithinElectoralSystems := some true } = .violated := by
+  decide
 
 theorem article21_p9k_requires_reasoned_decision_on_covered_complaint :
     article21Paragraph9kAssessment
@@ -839,8 +849,8 @@ theorem article21_p10_1_is_permission_not_a_duty_to_file :
       { referralFiled := false
         federalElectionOrRussianFederationReferendum := none
         informationTelecommunicationNetworkIncludingInternet := none
-        campaignMaterialOrInformationDistributed := none
-        distributionViolatesElectionOrReferendumLaw := none
+        illegalCampaignMaterialsMadeOrDistributed := none
+        illegalElectionOrReferendumInformationDistributed := none
         addressedToFederalSupervisoryAuthority := none } = .notApplicable := by
   rfl
 

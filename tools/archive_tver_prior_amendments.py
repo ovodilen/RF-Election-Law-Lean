@@ -180,6 +180,7 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
 
     sources = read_json(root, SOURCES)
     sources["evidence_policy"]["source_pdf_binaries_archived_in_repository"] = True
+    sources["evidence_policy"]["full_primary_amendment_text_archived"] = True
     sources["evidence_policy"]["official_publication_source_provider"] = "pravo.gov.ru"
     sources["evidence_policy"]["source_class"] = "official_publication_unverified_transport"
     sources["evidence_policy"]["source_retrieval_transport"] = "http"
@@ -219,7 +220,7 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
 
     chain = read_json(root, CHAIN)
     archived_scans = chain["source_artifacts"]["prior_amendment_user_supplied_pdfs"]
-    archived_scans["source_policy_status"] = "approved_provider_retrieval_over_http_transport_unverified"
+    archived_scans["source_policy_status"] = "user_supplied_copy_intake_only_excluded_from_normative_evidence"
     archived_scans["evidence_role"] = (
         "User-provided copies are retained as intake provenance only; normative transcription "
         "uses the byte-identical copies retrieved from the approved official portal pravo.gov.ru. "
@@ -234,7 +235,7 @@ def update_metadata(root: Path, manifests: dict[str, dict]) -> None:
             {
                 "official_portal_source_provider": "pravo.gov.ru",
                 "official_portal_source_class": "official_publication_unverified_transport",
-                "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified",
+                "source_policy_status": "user_supplied_copy_intake_only_excluded_from_normative_evidence",
                 "source_transport_authenticated": False,
                 "official_publication_url": spec["official_url"],
                 "pdf_binary_committed_to_repository": True,

@@ -28,7 +28,7 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
                 url,
             )
 
-    def test_39zo_article17_and_article24_1_are_only_partial_excerpt_evidence(self):
+    def test_39zo_article17_and_article24_1_are_grounded_in_literal_garant_excerpts(self):
         source = self._source("tver-code-amendment-39-zo-2025")
         self.assertEqual(source["official_publication"]["number"], "6900202507020003")
         self.assertEqual(source["effective_on"], "2025-07-02")
@@ -39,11 +39,21 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
             "literal_indexed_excerpt_visible",
         )
         self.assertIn("едином федеральном информационном регистре", evidence["article-17/point-19"]["text"])
+        article_24_1 = evidence["article-24-1"]
         self.assertEqual(
-            evidence["article-24-1"]["status"],
-            "partial_indexed_excerpt_visible",
+            article_24_1["status"],
+            "literal_complete_inserted_article_text_visible",
         )
-        self.assertFalse(evidence["article-24-1"]["full_text_archived"])
+        self.assertTrue(article_24_1["inserted_article_complete_in_indexed_excerpt"])
+        self.assertFalse(article_24_1["full_text_archived"])
+        self.assertEqual(
+            article_24_1["text"],
+            "1. Обращения, в том числе жалобы, граждан, их объединений, иных организаций и их должностных лиц рассматриваются избирательными комиссиями в соответствии с установленной законом компетенцией в порядке, установленном Федеральным законом от 12.06.2002 N 67-ФЗ \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\".",
+        )
+        self.assertEqual(
+            article_24_1["source_url"],
+            "https://base.garant.ru/412272442/1cafb24d049dcd1e7707a22d98e9858f/",
+        )
 
     def test_30zo_special_transition_is_after_2028_for_electoral_associations(self):
         source = self._source("tver-code-amendment-30-zo-2026-article-2")

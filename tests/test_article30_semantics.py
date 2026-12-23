@@ -53,7 +53,8 @@ class Article30SubjectSemanticsTests(unittest.TestCase):
             "article30Paragraph3PresenceAssessment",
             "article30AppointerAssessment",
             "article30ObserverEligibilityAssessment",
-            "article30ObserverCountAllowedForVotingDays",
+            "article30DailyObserverCountsAllowed",
+            "article30ObserverDailyLimitAssessment",
             "article30Paragraph5SpecialPrecinctAccessAssessment",
             "article30Paragraph6PresenceAssessment",
             "article30ObserverDirectionAssessment",
@@ -78,11 +79,15 @@ class Article30SubjectSemanticsTests(unittest.TestCase):
 
     def test_130fz_transition_and_constitutional_order_are_explicit(self):
         source = self.read("RFElectionLaw/Article30Semantics.lean")
+        self.assertIn("subjectActiveElectoralRight", source)
+        self.assertIn("subjectRightToParticipateInReferendum", source)
+        self.assertIn("article30_subject_contests_require_both_electoral_and_referendum_rights", source)
         self.assertIn("article30_130FZAppliesToAppointment", source)
         self.assertIn("article30_130fz_cutoff_is_strict", source)
         self.assertIn("article30ObserverListUses130FZWording", source)
         self.assertIn("article30DuplicateObserverAssessment", source)
         self.assertIn("article30DifferentAppointersResolution", source)
+        self.assertIn("article30_multi_day_observer_limit_is_checked_per_day", source)
         self.assertIn("50-P", source)
         self.assertIn("25.12.2025", source)
 

@@ -1293,3 +1293,158 @@ def article20Paragraph21Assessment (caseData : Paragraph21Case) : Assessment :=
     , caseData.useLimitedToCommissionPowersUnderElectionAndReferendumLaw
     ]
 
+
+/-! Paragraph 1 executable inventory. The current commission system is a
+closed list; the former municipal-formation commission category is retained
+only as historical information, not as a current commission type. -/
+
+def article20Paragraph1Assessment (actualCommissionTypes : List CommissionType) : Assessment :=
+  assessmentOf (some (actualCommissionTypes == currentCommissionTypes))
+
+/-! Stable semantic addresses for all 27 structural entries in Article 20. -/
+
+inductive Article20Provision where
+  | p1 | p2 | p3 | p4 | p5 | p51 | p6 | p7 | p8 | p9
+  | p10 | p11 | p12 | p13 | p14 | p15 | p16 | p161 | p161a | p161b
+  | p162 | p17 | p18 | p19 | p20 | p201 | p21
+  deriving BEq, DecidableEq, Repr
+
+def provisionId : Article20Provision → String
+  | .p1 => "article-20/paragraph-1"
+  | .p2 => "article-20/paragraph-2"
+  | .p3 => "article-20/paragraph-3"
+  | .p4 => "article-20/paragraph-4"
+  | .p5 => "article-20/paragraph-5"
+  | .p51 => "article-20/paragraph-5.1"
+  | .p6 => "article-20/paragraph-6"
+  | .p7 => "article-20/paragraph-7"
+  | .p8 => "article-20/paragraph-8"
+  | .p9 => "article-20/paragraph-9"
+  | .p10 => "article-20/paragraph-10"
+  | .p11 => "article-20/paragraph-11"
+  | .p12 => "article-20/paragraph-12"
+  | .p13 => "article-20/paragraph-13"
+  | .p14 => "article-20/paragraph-14"
+  | .p15 => "article-20/paragraph-15"
+  | .p16 => "article-20/paragraph-16"
+  | .p161 => "article-20/paragraph-16.1"
+  | .p161a => "article-20/paragraph-16.1.a"
+  | .p161b => "article-20/paragraph-16.1.b"
+  | .p162 => "article-20/paragraph-16.2"
+  | .p17 => "article-20/paragraph-17"
+  | .p18 => "article-20/paragraph-18"
+  | .p19 => "article-20/paragraph-19"
+  | .p20 => "article-20/paragraph-20"
+  | .p201 => "article-20/paragraph-20.1"
+  | .p21 => "article-20/paragraph-21"
+
+def semanticProvisionInventory : List Article20Provision :=
+  [.p1, .p2, .p3, .p4, .p5, .p51, .p6, .p7, .p8, .p9, .p10, .p11,
+   .p12, .p13, .p14, .p15, .p16, .p161, .p161a, .p161b, .p162, .p17,
+   .p18, .p19, .p20, .p201, .p21]
+
+def semanticProvisionIds : List String :=
+  semanticProvisionInventory.map provisionId
+
+theorem article20_semantic_inventory_matches_structural_coverage :
+    semanticProvisionIds = article20Coverage.expectedProvisionIds := by
+  decide
+
+theorem article20_structural_inventory_is_valid :
+    article20Coverage.valid = true := by
+  decide
+
+inductive PrescriptionForce where
+  | status
+  | duty
+  | prohibition
+  | permission
+  | power
+  | procedure
+  | delegation
+  | effect
+  | remedy
+  | independence
+  | funding
+  | reporting
+  | dataTransfer
+  | historicalRepeal
+  deriving BEq, DecidableEq, Repr
+
+def provisionForce : Article20Provision → PrescriptionForce
+  | .p1 => .status
+  | .p2 => .status
+  | .p3 => .duty
+  | .p4 => .duty
+  | .p5 => .power
+  | .p51 => .power
+  | .p6 => .duty
+  | .p7 => .delegation
+  | .p8 => .delegation
+  | .p9 => .historicalRepeal
+  | .p10 => .effect
+  | .p11 => .remedy
+  | .p12 => .independence
+  | .p13 => .effect
+  | .p14 => .funding
+  | .p15 => .reporting
+  | .p16 => .duty
+  | .p161 => .dataTransfer
+  | .p161a => .dataTransfer
+  | .p161b => .dataTransfer
+  | .p162 => .duty
+  | .p17 => .duty
+  | .p18 => .duty
+  | .p19 => .duty
+  | .p20 => .permission
+  | .p201 => .dataTransfer
+  | .p21 => .dataTransfer
+
+def provisionQuoteAnchor : Article20Provision → String
+  | .p1 => "В Российской Федерации действуют следующие избирательные комиссии"
+  | .p2 => "действуют в качестве комиссий референдума"
+  | .p3 => "обеспечивают реализацию и защиту избирательных прав"
+  | .p4 => "рассматривать поступившие к ним в период избирательной кампании обращения"
+  | .p5 => "обращаться с представлениями о проведении соответствующих проверок"
+  | .p51 => "комиссия вправе вынести предупреждение"
+  | .p6 => "обеспечивают информирование избирателей, участников референдума"
+  | .p7 => "Компетенция, полномочия и порядок деятельности Центральной избирательной комиссии"
+  | .p8 => "Компетенция, полномочия и порядок деятельности избирательных комиссий субъектов"
+  | .p9 => "Утратил силу"
+  | .p10 => "Решения вышестоящей комиссии, принятые в пределах ее компетенции"
+  | .p11 => "Решение комиссии, противоречащее закону либо принятое с превышением"
+  | .p12 => "Комиссии в пределах своей компетенции независимы"
+  | .p13 => "Решения и иные акты комиссий, принятые в пределах их компетенции"
+  | .p14 => "Финансовое обеспечение деятельности Центральной избирательной комиссии"
+  | .p15 => "представляют отчеты об использовании средств соответствующих бюджетов"
+  | .p16 => "обязаны оказывать комиссиям содействие в реализации их полномочий"
+  | .p161 => "представляются по состоянию на 1 января и 1 июля каждого года"
+  | .p161a => "по субъектам Российской Федерации - в Центральную избирательную комиссию"
+  | .p161b => "по муниципальным образованиям - в избирательные комиссии субъектов"
+  | .p162 => "обязаны содействовать избирательным комиссиям, комиссиям референдума"
+  | .p17 => "превышает 30 процентов на день официального опубликования"
+  | .p18 => "обязаны безвозмездно предоставлять комиссиям эфирное время"
+  | .p19 => "обязаны предоставлять комиссиям необходимые сведения и материалы"
+  | .p20 => "может быть использована федеральная государственная информационная система"
+  | .p201 => "предоставляются оператором указанной информационной системы Центральной избирательной комиссии"
+  | .p21 => "сведения, содержащиеся в едином федеральном информационном регистре"
+
+theorem every_article20_provision_has_a_legal_force :
+    semanticProvisionInventory.all
+      (fun provision => (provisionForce provision) != .historicalRepeal ||
+        provision = .p9) = true := by
+  decide
+
+theorem every_article20_provision_has_a_source_anchor :
+    semanticProvisionInventory.all
+      (fun provision => !(provisionQuoteAnchor provision).isEmpty) = true := by
+  decide
+
+theorem article20_p1_exact_commission_inventory_is_enforced :
+    article20Paragraph1Assessment currentCommissionTypes = .satisfied ∧
+    article20Paragraph1Assessment
+      [.central, .subject, .district, .territorial, .precinct, .other] =
+        .violated := by
+  decide
+
+end RFElectionLaw.Article20Semantics

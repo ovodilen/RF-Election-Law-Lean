@@ -13,6 +13,8 @@ import RFElectionLaw.Semantics.Core
 import RFElectionLaw.Semantics.Deontic
 import RFElectionLaw.Semantics.Soundness
 import RFElectionLaw.Semantics.SoundnessExamples
+import RFElectionLaw.Semantics.References
+import RFElectionLaw.Semantics.ReferenceExamples
 import RFElectionLaw.Article12Semantics
 import RFElectionLaw.Article29Semantics
 import RFElectionLaw.Article13

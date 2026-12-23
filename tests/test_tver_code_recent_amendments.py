@@ -47,7 +47,7 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
         self.assertTrue(article_24_1["full_article_visible_in_indexed_extract"])
         self.assertEqual(article_24_1["visible_numbered_paragraphs"], 9)
         self.assertFalse(article_24_1["full_text_archived"])
-        self.assertIn("девять", article_24_1["summary"])
+        self.assertIn("all nine numbered paragraphs", article_24_1["summary"])
         self.assertEqual(
             article_24_1["visible_excerpt"],
             "Обращения, в том числе жалобы, граждан, их объединений...",

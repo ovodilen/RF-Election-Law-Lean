@@ -86,6 +86,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p2_ordinary_limit_includes_exactly_three_thousand",
             "article19_p21d_includes_the_express_paragraph24_case",
             "article19_p23_paragraph24_case_can_establish_the_21d_ground",
+            "article19_p2_p24_composition_accepts_a_lawful_large_precinct",
             "article19_p2_p24_exception_requires_the_same_precinct_identifier",
             "article19_p2_p24_exception_is_bound_to_the_same_precinct_population",
             "article19_p2_federal_city_local_head_loses_competence_when_regional_law_assigns_it_elsewhere",

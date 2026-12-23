@@ -129,6 +129,22 @@ structure Article33CandidateStatementCase where
   otherAssociationAffiliationDocumentSignedByAuthorizedPerson : Option Bool
   deriving Repr
 
+def article33AffiliationDisclosureAssessment (politicalPartyMembershipDisclosed : Bool)
+    (partyDocumentSigned : Option Bool) (otherPublicAssociationsDisclosed : Nat)
+    (otherAssociationRegisteredAtLeastOneYear : Option Bool)
+    (otherAssociationDocumentSigned : Option Bool) : Assessment :=
+  if politicalPartyMembershipDisclosed then
+    allRequired
+      [ partyDocumentSigned
+      , some (otherPublicAssociationsDisclosed = 0)
+      ]
+  else if otherPublicAssociationsDisclosed = 0 then
+    .satisfied
+  else if otherPublicAssociationsDisclosed = 1 then
+    allRequired [otherAssociationRegisteredAtLeastOneYear, otherAssociationDocumentSigned]
+  else
+    .violated
+
 def article33CandidateStatementAssessment
     (facts : Article33CandidateStatementCase) : Assessment :=
   allRequired
@@ -150,18 +166,13 @@ def article33CandidateStatementAssessment
         facts.nonPermanentDeputyStatusAndBodyPresent
       else
         some true
-    , if facts.politicalPartyMembershipDisclosed then
-        allRequired
-          [ facts.politicalPartyAffiliationDocumentSignedByAuthorizedPerson
-          , some (facts.numberOfOtherPublicAssociationsDisclosed = 0)
-          ]
-      else if facts.numberOfOtherPublicAssociationsDisclosed = 0 then
-        some true
-      else if facts.numberOfOtherPublicAssociationsDisclosed = 1 then
-        andFact facts.otherAssociationRegisteredAtLeastOneYearBeforeVoting
-          facts.otherAssociationAffiliationDocumentSignedByAuthorizedPerson
-      else
-        some false
+    , assessmentAsRequiredFact
+        (article33AffiliationDisclosureAssessment
+          facts.politicalPartyMembershipDisclosed
+          facts.politicalPartyAffiliationDocumentSignedByAuthorizedPerson
+          facts.numberOfOtherPublicAssociationsDisclosed
+          facts.otherAssociationRegisteredAtLeastOneYearBeforeVoting
+          facts.otherAssociationAffiliationDocumentSignedByAuthorizedPerson)
     ]
 
 def article33NominationStatusAssessment
@@ -175,6 +186,13 @@ def article33NominationStatusAssessment
       , facts.consentToStandInRelevantConstituency
       , facts.undertakingToCeaseIncompatibleActivityIfElected
       ]
+
+theorem article33_statement_allows_party_or_one_other_association_but_not_both :
+    article33AffiliationDisclosureAssessment true (some true) 0 none none = .satisfied ∧
+    article33AffiliationDisclosureAssessment false none 1 (some true) (some true) = .satisfied ∧
+    article33AffiliationDisclosureAssessment true (some true) 1 (some true) (some true) = .violated ∧
+    article33AffiliationDisclosureAssessment false none 2 (some true) (some true) = .violated := by
+  decide
 
 theorem article33_candidate_acquires_nominated_status_after_written_consent :
     article33NominationStatusAssessment
@@ -537,7 +555,9 @@ def article33ForeignAgentStatusComplianceAssessment
     assessmentOf statusEndedByRegistrationSubmission
 
 /-! Paragraph 5: a candidate outside a list is normally required to submit
-the specified papers personally. Other-person submission is allowed for
+the specified papers personally. Constitutional Court Resolution No. 34-P
+of 22 December 2015 supplies a binding home-arrest route in addition to the
+express statutory illness/custody and other-federal-law cases. Other-person submission is allowed for
 illness, custody or another federal-law ground. For illness/custody the
 signature authenticity must be certified by the statutory authority. -/
 

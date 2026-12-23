@@ -414,3 +414,160 @@ def article20Paragraph6Assessment (caseData : Paragraph6Case) : Assessment :=
     , caseData.informsCandidateLists
     ]
 
+
+/-! Paragraph 7: competence and procedure for the CEC and other commissions
+in federal elections and the federal referendum are set by federal laws. -/
+
+inductive FederalProcess where
+  | federalElection
+  | federalReferendum
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph7Case where
+  commission : CommissionType
+  process : FederalProcess
+  competenceSetBy67FZ : Option Bool
+  competenceSetByOtherFederalLaw : Option Bool
+  deriving Repr
+
+def article20Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
+  if caseData.commission = .other then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.competenceSetBy67FZ
+      , caseData.competenceSetByOtherFederalLaw
+      ]
+
+/-! Paragraph 8: competence of subject, district, territorial and precinct
+commissions in regional/local elections and referenda is established by
+67-FZ together with the applicable regional and municipal instruments. -/
+
+inductive RegionalLocalProcess where
+  | subjectElection
+  | localElection
+  | subjectReferendum
+  | localReferendum
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph8Case where
+  commission : CommissionType
+  process : RegionalLocalProcess
+  competenceSetBy67FZ : Option Bool
+  subjectConstitutionOrCharterRequired : Bool
+  subjectConstitutionOrCharterFollowed : Option Bool
+  subjectLawRequired : Bool
+  subjectLawFollowed : Option Bool
+  municipalCharterRequired : Bool
+  municipalCharterFollowed : Option Bool
+  deriving Repr
+
+def article20Paragraph8Assessment (caseData : Paragraph8Case) : Assessment :=
+  if caseData.commission = .central || caseData.commission = .other then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.competenceSetBy67FZ
+      , if caseData.subjectConstitutionOrCharterRequired
+        then caseData.subjectConstitutionOrCharterFollowed else some true
+      , if caseData.subjectLawRequired
+        then caseData.subjectLawFollowed else some true
+      , if caseData.municipalCharterRequired
+        then caseData.municipalCharterFollowed else some true
+      ]
+
+/-! Paragraph 9 is repealed by Federal Law No. 130-FZ of 2 May 2026.
+The amendment's transition note applies to elections and referenda appointed
+after 2 May 2026. A prior appointment requires the previous edition to be
+resolved rather than pretending the repealed text still governs. -/
+
+inductive Article20Event where
+  | election
+  | referendum
+  deriving BEq, DecidableEq, Repr
+
+inductive TransitionResult where
+  | currentWordingApplies
+  | earlierWordingMustBeResolved
+  | noteDoesNotSpecifyReferendum
+  | invalidAppointmentDate
+  deriving BEq, DecidableEq, Repr
+
+def dateAfterMay2_2026 (date : CivilDate) : Bool :=
+  decide (2026 < date.year ||
+    (date.year = 2026 &&
+      (5 < date.month || (date.month = 5 && 2 < date.day))))
+
+def article20Amendment184Transition
+    (event : Article20Event) (appointmentDate : CivilDate) : TransitionResult :=
+  match event with
+  | .referendum => .noteDoesNotSpecifyReferendum
+  | .election =>
+      if !civilDateValid appointmentDate then
+        .invalidAppointmentDate
+      else if electionAppointedAfterMay29_2023 appointmentDate then
+        .currentWordingApplies
+      else
+        .earlierWordingMustBeResolved
+
+def article20Amendment130Transition
+    (event : Article20Event) (appointmentDate : CivilDate) : TransitionResult :=
+  if !civilDateValid appointmentDate then
+    .invalidAppointmentDate
+  else if dateAfterMay2_2026 appointmentDate then
+    .currentWordingApplies
+  else
+    .earlierWordingMustBeResolved
+
+def article20Paragraph9Status (appointmentDate : CivilDate) : TransitionResult :=
+  article20Amendment130Transition .election appointmentDate
+
+theorem article20_p9_repeal_cutoff_is_after_may_2_2026 :
+    article20Paragraph9Status { year := 2026, month := 5, day := 2 } =
+      .earlierWordingMustBeResolved ∧
+    article20Paragraph9Status { year := 2026, month := 5, day := 3 } =
+      .currentWordingApplies := by
+  decide
+
+theorem article20_p130_transition_applies_to_referenda_after_cutoff :
+    article20Amendment130Transition .referendum
+      { year := 2026, month := 5, day := 3 } = .currentWordingApplies := by
+  decide
+
+theorem article20_p184_transition_note_does_not_infer_referendum_rule :
+    article20Amendment184Transition .referendum
+      { year := 2026, month := 5, day := 3 } =
+        .noteDoesNotSpecifyReferendum := by
+  rfl
+
+theorem article20_invalid_appointment_date_is_not_accepted :
+    article20Amendment130Transition .election
+      { year := 2026, month := 2, day := 30 } = .invalidAppointmentDate := by
+  decide
+
+/-! Paragraph 10: a decision of a higher commission binds lower commissions
+only when the decision is within the higher commission's competence. -/
+
+structure Paragraph10Case where
+  issuerIsHigherCommission : Option Bool
+  recipientIsLowerCommission : Option Bool
+  decisionWithinIssuerCompetence : Option Bool
+  decisionIsInForce : Option Bool
+  deriving Repr
+
+def article20Paragraph10Assessment (caseData : Paragraph10Case) : Assessment :=
+  allRequired
+    [ caseData.issuerIsHigherCommission
+    , caseData.recipientIsLowerCommission
+    , caseData.decisionWithinIssuerCompetence
+    , caseData.decisionIsInForce
+    ]
+
+theorem article20_p10_outside_competence_does_not_create_binding_duty :
+    article20Paragraph10Assessment
+      { issuerIsHigherCommission := some true
+        recipientIsLowerCommission := some true
+        decisionWithinIssuerCompetence := some false
+        decisionIsInForce := some true } = .violated := by
+  rfl
+

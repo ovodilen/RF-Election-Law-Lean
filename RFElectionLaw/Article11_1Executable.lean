@@ -73,7 +73,9 @@ private def paragraph1Rule : Rule DeadlineCase DeadlineOutcome :=
   {
     provisionId := "67-FZ:11.1(1)"
     quote := "Если какое-либо действие может (должно) осуществляться со дня наступления какого-либо события, то первым днем, в который это действие может (должно) быть осуществлено, является календарная дата наступления соответствующего события, но не ранее времени наступления этого события."
-    covers := fun query => query.kind == .fromEventMoment
+    covers := fun query => match query.kind with
+      | .fromEventMoment => true
+      | _ => false
     yields := fun query =>
       if paragraphAllows query then .permitted else .outsideWindow
   }
@@ -82,7 +84,9 @@ private def paragraph2Rule : Rule DeadlineCase DeadlineOutcome :=
   {
     provisionId := "67-FZ:11.1(2)"
     quote := "Если какое-либо действие может (должно) осуществляться не позднее чем за определенное количество дней или за определенное количество дней до дня наступления какого-либо события, то соответственно последним днем или днем, когда данное действие может (должно) быть осуществлено, является день, после которого остается указанное в настоящем Федеральном законе количество дней до дня наступления соответствующего события."
-    covers := fun query => query.kind == .beforeEvent
+    covers := fun query => match query.kind with
+      | .beforeEvent => true
+      | _ => false
     yields := fun query =>
       if paragraphAllows query then .permitted else .outsideWindow
   }
@@ -91,7 +95,9 @@ private def paragraph3Rule : Rule DeadlineCase DeadlineOutcome :=
   {
     provisionId := "67-FZ:11.1(3)"
     quote := "Если какое-либо действие может (должно) осуществляться не ранее чем за определенное количество дней до дня наступления какого-либо события, то первым днем, когда данное действие может (должно) быть осуществлено, является день, после которого остается указанное в настоящем Федеральном законе количество дней до дня наступления соответствующего события."
-    covers := fun query => query.kind == .notBeforeEvent
+    covers := fun query => match query.kind with
+      | .notBeforeEvent => true
+      | _ => false
     yields := fun query =>
       if paragraphAllows query then .permitted else .outsideWindow
   }
@@ -100,7 +106,9 @@ private def paragraph4Rule : Rule DeadlineCase DeadlineOutcome :=
   {
     provisionId := "67-FZ:11.1(4)"
     quote := "Если какое-либо действие может (должно) осуществляться не позднее чем через определенное количество дней после дня наступления какого-либо события, то данное действие может (должно) быть осуществлено в течение указанного в настоящем Федеральном законе количества дней. При этом первым днем считается день, следующий после календарной даты наступления этого события, а последним - день, следующий за днем, в который истекает указанное количество дней."
-    covers := fun query => query.kind == .afterEvent
+    covers := fun query => match query.kind with
+      | .afterEvent => true
+      | _ => false
     yields := fun query =>
       if paragraphAllows query then .permitted else .outsideWindow
   }

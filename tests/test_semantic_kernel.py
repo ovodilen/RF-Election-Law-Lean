@@ -31,6 +31,8 @@ class SemanticKernelTests(unittest.TestCase):
         semantic = self.read("RFElectionLaw/Article12Semantics.lean")
         self.assertIn("delegatedToFederalConstitutionalLaw", semantic)
         self.assertIn("mandatoryQuestionAuthorityAllowed", semantic)
+        self.assertIn("federal_question_still_checks_universal_paragraphs", semantic)
+        self.assertIn("federal_question_still_fails_universal_rights_rule", semantic)
         self.assertIn("(5, some (article12Paragraph5Allows question))", semantic)
         self.assertIn("(7, some (article12Paragraph7Allows question))", semantic)
 

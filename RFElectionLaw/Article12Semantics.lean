@@ -40,7 +40,7 @@ def isPermitted (assessment : QuestionAssessment) : Bool :=
 end QuestionAssessment
 
 inductive QuestionAssessmentResult where
-  | delegatedToFederalConstitutionalLaw
+  | delegatedToFederalConstitutionalLaw (commonChecks : QuestionAssessment)
   | evaluated (assessment : QuestionAssessment)
   deriving Repr
 
@@ -49,12 +49,17 @@ namespace QuestionAssessmentResult
 /-- None means that Article 12(1) delegates the federal question to the FKZ. -/
 def eligibility (result : QuestionAssessmentResult) : Option Bool :=
   match result with
-  | .delegatedToFederalConstitutionalLaw => none
+  | .delegatedToFederalConstitutionalLaw _ => none
   | .evaluated assessment => some assessment.isPermitted
+
+def checkedParagraphs (result : QuestionAssessmentResult) : List Nat :=
+  match result with
+  | .delegatedToFederalConstitutionalLaw checks => checks.checkedParagraphs
+  | .evaluated assessment => assessment.checkedParagraphs
 
 def failedParagraphs (result : QuestionAssessmentResult) : List Nat :=
   match result with
-  | .delegatedToFederalConstitutionalLaw => []
+  | .delegatedToFederalConstitutionalLaw checks => checks.failedParagraphs
   | .evaluated assessment => assessment.failedParagraphs
 
 end QuestionAssessmentResult
@@ -77,7 +82,8 @@ def restrictionChecks (question : Article12QuestionFacts) : List RestrictionChec
 /-- Evaluate the restrictions applicable to this referendum level. -/
 def assess (question : Article12QuestionFacts) : QuestionAssessmentResult :=
   match question.level with
-  | .federal => .delegatedToFederalConstitutionalLaw
+  | .federal =>
+      .delegatedToFederalConstitutionalLaw { checks := restrictionChecks question }
   | .subject | .local => .evaluated { checks := restrictionChecks question }
 
 /-- Paragraph 4 remains a separate executable test for mandatory-question sources. -/
@@ -128,6 +134,18 @@ theorem valid_local_question_passes_applicable_restrictions :
 
 theorem federal_question_is_delegated_not_approved :
     (assess { validSubjectQuestion with level := .federal }).eligibility = none := by
+  decide
+
+theorem federal_question_still_checks_universal_paragraphs :
+    (assess { validSubjectQuestion with level := .federal }).checkedParagraphs = [5, 7] := by
+  decide
+
+theorem federal_question_still_fails_universal_rights_rule :
+    (assess {
+      validSubjectQuestion with
+      level := .federal
+      impairsRecognizedRightsOrConstitutionalGuarantees := true
+    }).failedParagraphs = [5] := by
   decide
 
 theorem municipal_charter_is_not_a_subject_level_mandatory_question_source :

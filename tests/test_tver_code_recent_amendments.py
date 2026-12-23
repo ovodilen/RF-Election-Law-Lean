@@ -72,7 +72,7 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
         )
         self.assertEqual(cross["source_class"], "permitted_reference_editorial_summary")
         self.assertFalse(cross["exact_article_1_text_retrieved"])
-        self.assertFalse(cross["affected_article_numbers_not_derived_from_review"])
+        self.assertIsNone(cross["affected_article_numbers"])
         self.assertIn("самозанятые", cross["summary"]["candidate_occupation"])
         self.assertIn("иностранных граждан", cross["summary"]["foreign_participation"])
         self.assertIn("голоса человека", cross["summary"]["campaign_image_and_voice"])

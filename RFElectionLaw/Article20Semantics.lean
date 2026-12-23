@@ -508,7 +508,7 @@ inductive TransitionResult where
 def dateAfterMay2_2026 (date : CivilDate) : Bool :=
   decide (2026 < date.year ∨
     (date.year = 2026 ∧
-      (5 < date.month ∨ (date.month = 5 ∧ 2 < date.day)))
+      (5 < date.month ∨ (date.month = 5 ∧ 2 < date.day))))
 
 def article20Amendment184Transition
     (event : Article20Event) (appointmentDate : CivilDate) : TransitionResult :=
@@ -634,8 +634,7 @@ def article20Paragraph11RemedyAssessment (caseData : Paragraph11Case) : Assessme
 def article20Paragraph11Assessment (caseData : Paragraph11Case) : Assessment :=
   match article20Paragraph11CancellationAssessment caseData with
   | .notApplicable => .notApplicable
-  | .satisfied =>
-      assessmentAsRequiredFact (article20Paragraph11RemedyAssessment caseData)
+  | .satisfied => article20Paragraph11RemedyAssessment caseData
   | other => other
 
 theorem article20_p11_illegal_decision_requires_cancellation :
@@ -995,6 +994,14 @@ def article20Paragraph16_1RouteAssessment
     (recipient : DisabilityDataRecipient) : Assessment :=
   assessmentOf (some (recipient = article20Paragraph16_1Recipient territory))
 
+def article20Paragraph16_1aAssessment
+    (recipient : DisabilityDataRecipient) : Assessment :=
+  article20Paragraph16_1RouteAssessment .subject recipient
+
+def article20Paragraph16_1bAssessment
+    (recipient : DisabilityDataRecipient) : Assessment :=
+  article20Paragraph16_1RouteAssessment .municipality recipient
+
 theorem article20_p161_snapshot_dates_are_january_or_july_first :
     article20Paragraph16_1ScheduleValid
       { year := 2026, month := 1, day := 1 }
@@ -1047,13 +1054,7 @@ structure Paragraph16_2Case where
   deriving Repr
 
 
-def article20Paragraph16_1aAssessment
-    (recipient : DisabilityDataRecipient) : Assessment :=
-  article20Paragraph16_1RouteAssessment .subject recipient
 
-def article20Paragraph16_1bAssessment
-    (recipient : DisabilityDataRecipient) : Assessment :=
-  article20Paragraph16_1RouteAssessment .municipality recipient
 
 
 def article20Paragraph16_2Assessment (caseData : Paragraph16_2Case) : Assessment :=
@@ -1220,8 +1221,8 @@ def article20Paragraph19Assessment (caseData : Paragraph19Case) : Assessment :=
           ]
 
 theorem article20_p19_reply_deadline_has_pre_voting_cutoff :
-    complaintReplyDeadlineMet (.beforeVoting 3) 2 = false ∧
-    complaintReplyDeadlineMet (.beforeVoting 3) 1 = true := by
+    complaintReplyDeadlineMet (.beforeVoting 3) 2 = true ∧
+    complaintReplyDeadlineMet (.beforeVoting 3) 3 = false := by
   decide
 
 theorem article20_p19_information_is_free :

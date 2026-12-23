@@ -30,7 +30,7 @@
       "published_on": "2022-07-13",
       "effective_on": "2022-07-13",
       "official_publication_number": "6900202207130015",
-      "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202207130015",
+      "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202207130015",
       "metadata_sources": [
         {
           "kind": "legal_reference_metadata",
@@ -61,7 +61,8 @@
         "source_pdf_manifest_path": "sources/tver/2022-26-ZO.manifest.json",
         "source_provider": "pravo.gov.ru",
         "source_class": "official_publication_unverified_transport",
-        "source_transport_authenticated": false
+        "source_transport_authenticated": false,
+        "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202207130015"
       },
       "verbatim_source": {
         "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
@@ -85,7 +86,8 @@
         "byte_identity_with_user_supplied_copy_confirmed": true,
         "source_provider": "pravo.gov.ru",
         "source_class": "official_publication_unverified_transport",
-        "source_transport_authenticated": false
+        "source_transport_authenticated": false,
+        "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202207130015"
       }
     },
     {
@@ -97,7 +99,7 @@
       "published_on": "2023-12-26",
       "effective_on": "2023-12-26",
       "official_publication_number": "6900202312260001",
-      "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202312260001",
+      "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202312260001",
       "metadata_sources": [
         {
           "kind": "legal_reference_metadata",
@@ -126,7 +128,8 @@
         "source_pdf_manifest_path": "sources/tver/2023-83-ZO.manifest.json",
         "source_provider": "pravo.gov.ru",
         "source_class": "official_publication_unverified_transport",
-        "source_transport_authenticated": false
+        "source_transport_authenticated": false,
+        "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202312260001"
       },
       "verbatim_source": {
         "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
@@ -148,7 +151,8 @@
         "byte_identity_with_user_supplied_copy_confirmed": true,
         "source_provider": "pravo.gov.ru",
         "source_class": "official_publication_unverified_transport",
-        "source_transport_authenticated": false
+        "source_transport_authenticated": false,
+        "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202312260001"
       }
     }
   ]

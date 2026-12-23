@@ -70,6 +70,7 @@ class Article31SubjectSemanticsTests(unittest.TestCase):
             "article31_court_decision_period_is_fourteen_days_outside_campaign",
             "article31_temporary_formation_limit_is_three_days",
             "article31_regular_formation_limit_is_one_month",
+            "article31_regular_commission_is_not_subject_to_temporary_powers_rule",
         )
         for theorem in expected:
             with self.subTest(theorem=theorem):

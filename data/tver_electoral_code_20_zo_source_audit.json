@@ -338,34 +338,6 @@
       },
       "official_publication_number": null,
       "official_publication_date": null
-    },
-    {
-      "source_id": "garant-electoral-code-amendment-34zo-2026-recheck",
-      "provider": "garant.ru",
-      "source_kind": "permitted_legal_text_reference",
-      "url": "https://base.garant.ru/414391649/",
-      "observed_on": "2026-12-23",
-      "citation": "Закон Тверской области от 16.06.2026 № 34-ЗО",
-      "official_publication_number": "6900202606160002",
-      "official_publication_date": "2026-06-16",
-      "effective_on": "2026-06-16",
-      "evidentiary_role": "permitted_reference_locator_and_act_metadata",
-      "text_status": "permitted_reference_locator_found_text_not_retrieved",
-      "content_retrieval_status": "GARANT act identity and publication metadata are searchable; Article 1 operative text was not retrieved."
-    },
-    {
-      "source_id": "garant-electoral-code-amendment-54zo-2024-recheck",
-      "provider": "garant.ru",
-      "source_kind": "permitted_legal_text_reference",
-      "url": "https://base.garant.ru/411163419/",
-      "observed_on": "2026-12-23",
-      "citation": "Закон Тверской области от 21.12.2024 № 54-ЗО",
-      "official_publication_number": "6900202412210005",
-      "official_publication_date": "2024-12-21",
-      "effective_on": "2024-12-21",
-      "evidentiary_role": "permitted_reference_locator_and_act_metadata",
-      "text_status": "permitted_reference_locator_found_text_not_retrieved",
-      "content_retrieval_status": "GARANT act identity and publication metadata are searchable; Article 1 operative text was not retrieved."
     }
   ],
   "conclusion": {

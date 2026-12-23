@@ -38,7 +38,7 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
             evidence["article-17/point-19"]["status"],
             "literal_indexed_excerpt_visible",
         )
-        self.assertIn("единый федеральный информационный регистр", evidence["article-17/point-19"]["text"])
+        self.assertIn("едином федеральном информационном регистре", evidence["article-17/point-19"]["text"])
         self.assertEqual(
             evidence["article-24-1"]["status"],
             "partial_indexed_excerpt_visible",
@@ -56,7 +56,7 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
 
     def test_1zo_tverzhok_tik_change_is_metadata_summary_not_verbatim_text(self):
         source = self._source("tver-code-amendment-1-zo-2026")
-        self.assertIn("ТИК города Торжка", source["summary"])
+        self.assertIn("территориальная избирательная комиссия города Торжка", source["summary"])
         self.assertFalse(source["exact_article_1_text_retrieved"])
         self.assertIsNone(source["official_publication_number"])
 

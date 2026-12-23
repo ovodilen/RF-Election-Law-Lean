@@ -216,7 +216,7 @@ def article32FormerSubjectHeadEarlyTerminationAssessment
     | none => .unresolved
     | some true =>
         allRequired
-          [ facts.servedAsHighestSubjectOfficialAtLeastOneYear
+          [ facts.yearsServedAsHighestSubjectOfficial.map RFElectionLaw.article32PriorServicePeriodSatisfied
           , facts.presidentialConsentToNomination
           , facts.electionAppointedUnder414FZArticle28Part1Clause2
           ]

@@ -11,12 +11,14 @@
     "amendment_operations_extracted": true,
     "consolidated_parent_law_reconstructed": false,
     "coverage_stage": "locator_pending",
-    "repository_git_history_checked": true,
-    "repository_history_contains_full_amendment_text": false,
-    "next_source_route": "Capture and authenticate the consolidated parent Law No. 26-ZO, then apply the verified intermediate amendment layers without replacing historical quotations.",
+    "next_source_route": "Capture or retrieve the complete parent Law No. 26-ZO from an approved provider, then apply the already archived 2022 and 2023 amendment layers and the remaining verified amendment layers in chronological order.",
     "verbatim_amendment_text_transcribed": true,
     "source_pdf_binaries_archived_in_repository": true,
-    "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json"
+    "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json",
+    "official_publication_source_provider": "pravo.gov.ru",
+    "source_class": "official_publication_unverified_transport",
+    "source_retrieval_transport": "http",
+    "source_transport_authenticated": false
   },
   "amendments": [
     {
@@ -34,36 +36,10 @@
           "kind": "legal_reference_metadata",
           "url": "https://base.garant.ru/404989323/",
           "evidence_role": "citation_dates_and_publication_metadata"
-        },
-        {
-          "kind": "repository_catalog_record",
-          "url": "https://raw.githubusercontent.com/lexifina/russia-tver-law/main/zakony-2022/26-zo.md",
-          "blob_sha": "01885b4822292fe386e0c67d2bb097daa289cd7d",
-          "repository_commit": "8a335f5cb091a19352ca6463de6cd4a35b13a8bd",
-          "evidence_role": "metadata_card_only_not_full_amendment_text"
         }
       ],
-      "official_explanatory_source": {
-        "authority": "Законодательное Собрание Тверской области",
-        "title": "Доклад «О состоянии законодательства Тверской области в 2022 году»",
-        "url": "https://www.zsto.ru/upload/iblock/671/h5chud38ladjt4ooep0x142u5v8n3zqv.pdf",
-        "printed_pages_reviewed": [
-          16
-        ],
-        "manually_reviewed_page_image": true,
-        "text_location": "paragraph describing Law No. 26-ZO dated 13 July 2022",
-        "evidence_role": "official_legislative_explanatory_summary_not_normative_text"
-      },
-      "verified_topic_summary": [
-        "Проведение референдума при введении режима повышенной готовности или чрезвычайной ситуации.",
-        "Составление списка участников референдума в электронном виде.",
-        "Проведение дистанционного электронного голосования.",
-        "Осуществление наблюдения в помещении для голосования, а также в помещении приёма и суммирования протоколов.",
-        "Исключение членов комиссий с правом совещательного голоса из числа субъектов референдумного процесса.",
-        "Закупка товаров, работ или услуг, связанных с подготовкой и проведением референдума."
-      ],
       "exact_text_status": {
-        "full_primary_amendment_text_archived": false,
+        "full_primary_amendment_text_archived": true,
         "verbatim_amendment_text_transcribed": true,
         "article_level_operations_extracted": true,
         "source_pdf_binary_archived_in_repository": true,
@@ -78,28 +54,18 @@
           4,
           5
         ],
-        "source_provenance_limitation": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
+        "source_provenance_limitation": "Full publication PDF retrieved from publication.pravo.gov.ru over unencrypted HTTP, archived byte-for-byte, and byte-identical to the user-provided copy. The official host is an approved source, but HTTP does not authenticate the server by TLS and no document signature was verified.",
         "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json",
-        "remaining_step": "Acquire and authenticate the consolidated parent Law No. 26-ZO before applying these operations to historical article texts.",
+        "remaining_step": "The full parent Law No. 26-ZO must be obtained from an approved provider before these verified amendment operations are applied to historical article texts or a consolidated edition is claimed.",
         "source_pdf_archive_path": "sources/tver/2022-26-ZO.pdf",
-        "source_pdf_manifest_path": "sources/tver/2022-26-ZO.manifest.json"
-      },
-      "repository_history": {
-        "repository_path": "zakony-2022/26-zo.md",
-        "observed_commit_count": 1,
-        "only_observed_commit": {
-          "sha": "f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
-          "url": "https://github.com/lexifina/russia-tver-law/commit/f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
-          "committed_at": "2022-07-13T09:00:00Z",
-          "message_scope": "Catalogue entries for the acts of Tver Oblast (facts only, no law text).",
-          "path_history_api": "https://api.github.com/repos/lexifina/russia-tver-law/commits?path=zakony-2022/26-zo.md&per_page=100"
-        },
-        "historical_full_text_version_found": false,
-        "content_at_only_commit_verified": true
+        "source_pdf_manifest_path": "sources/tver/2022-26-ZO.manifest.json",
+        "source_provider": "pravo.gov.ru",
+        "source_class": "official_publication_unverified_transport",
+        "source_transport_authenticated": false
       },
       "verbatim_source": {
-        "source_kind": "user_supplied_scanned_publication_copy",
-        "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
+        "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
+        "provenance_note": "Full publication PDF retrieved from publication.pravo.gov.ru over unencrypted HTTP, archived byte-for-byte, and byte-identical to the user-provided copy. The official host is an approved source, but HTTP does not authenticate the server by TLS and no document signature was verified.",
         "pdf_name": "6900202207130015.pdf",
         "byte_length": 277730,
         "sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
@@ -116,7 +82,10 @@
         "manifest_path": "sources/tver/2022-26-ZO.manifest.json",
         "archive_retrieval_transport": "http",
         "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202207130015",
-        "byte_identity_with_user_supplied_copy_confirmed": true
+        "byte_identity_with_user_supplied_copy_confirmed": true,
+        "source_provider": "pravo.gov.ru",
+        "source_class": "official_publication_unverified_transport",
+        "source_transport_authenticated": false
       }
     },
     {
@@ -134,35 +103,10 @@
           "kind": "legal_reference_metadata",
           "url": "https://base.garant.ru/408284405/",
           "evidence_role": "citation_dates_and_publication_metadata"
-        },
-        {
-          "kind": "repository_catalog_record",
-          "url": "https://raw.githubusercontent.com/lexifina/russia-tver-law/main/zakony-2023/83-zo.md",
-          "blob_sha": "ef375884056aec217b8f40ad9672b84ad393f1d6",
-          "repository_commit": "8a335f5cb091a19352ca6463de6cd4a35b13a8bd",
-          "evidence_role": "metadata_card_only_not_full_amendment_text"
         }
       ],
-      "official_explanatory_source": {
-        "authority": "Законодательное Собрание Тверской области",
-        "title": "Доклад «О состоянии законодательства Тверской области в 2023 году»",
-        "url": "https://www.zsto.ru/upload/iblock/698/j230h6z0xz2lhl5rjkzprswz0m2ia7gi.pdf",
-        "printed_pages_reviewed": [
-          28
-        ],
-        "manually_reviewed_page_image": true,
-        "text_location": "paragraphs describing Laws No. 83-ZO and No. 84-ZO dated 25 December 2023",
-        "evidence_role": "official_legislative_explanatory_summary_not_normative_text"
-      },
-      "verified_topic_summary": [
-        "Уточнение положений, связанных со статусом иностранного агента.",
-        "Фото- и видеосъёмка должна проводиться с соблюдением режима конфиденциальности.",
-        "В помещениях для голосования в воинских частях фото- и видеосъёмка допускается только аккредитованным представителям СМИ по согласованию с командиром воинской части; наблюдатели исключены из числа лиц, ведущих такую съёмку.",
-        "Определение мест для наблюдателей и представителей СМИ с учётом требований Центральной избирательной комиссии Российской Федерации.",
-        "Возможность ведения в электронном виде специального реестра заявлений и устных обращений участников референдума о голосовании вне помещения для голосования."
-      ],
       "exact_text_status": {
-        "full_primary_amendment_text_archived": false,
+        "full_primary_amendment_text_archived": true,
         "verbatim_amendment_text_transcribed": true,
         "article_level_operations_extracted": true,
         "source_pdf_binary_archived_in_repository": true,
@@ -175,28 +119,18 @@
           2,
           3
         ],
-        "source_provenance_limitation": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
+        "source_provenance_limitation": "Full publication PDF retrieved from publication.pravo.gov.ru over unencrypted HTTP, archived byte-for-byte, and byte-identical to the user-provided copy. The official host is an approved source, but HTTP does not authenticate the server by TLS and no document signature was verified.",
         "operation_ledger_path": "data/tver_referendum_pre_75_zo_amendment_operations.json",
-        "remaining_step": "Acquire and authenticate the consolidated parent Law No. 26-ZO before applying these operations to historical article texts.",
+        "remaining_step": "The full parent Law No. 26-ZO must be obtained from an approved provider before these verified amendment operations are applied to historical article texts or a consolidated edition is claimed.",
         "source_pdf_archive_path": "sources/tver/2023-83-ZO.pdf",
-        "source_pdf_manifest_path": "sources/tver/2023-83-ZO.manifest.json"
-      },
-      "repository_history": {
-        "repository_path": "zakony-2023/83-zo.md",
-        "observed_commit_count": 1,
-        "only_observed_commit": {
-          "sha": "c40b5de0582afe4c0291da939f339995c2c7d7e0",
-          "url": "https://github.com/lexifina/russia-tver-law/commit/c40b5de0582afe4c0291da939f339995c2c7d7e0",
-          "committed_at": "2023-12-26T09:00:00Z",
-          "message_scope": "Catalogue entries for the acts of Tver Oblast (facts only, no law text).",
-          "path_history_api": "https://api.github.com/repos/lexifina/russia-tver-law/commits?path=zakony-2023/83-zo.md&per_page=100"
-        },
-        "historical_full_text_version_found": false,
-        "content_at_only_commit_verified": true
+        "source_pdf_manifest_path": "sources/tver/2023-83-ZO.manifest.json",
+        "source_provider": "pravo.gov.ru",
+        "source_class": "official_publication_unverified_transport",
+        "source_transport_authenticated": false
       },
       "verbatim_source": {
-        "source_kind": "user_supplied_scanned_publication_copy",
-        "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
+        "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
+        "provenance_note": "Full publication PDF retrieved from publication.pravo.gov.ru over unencrypted HTTP, archived byte-for-byte, and byte-identical to the user-provided copy. The official host is an approved source, but HTTP does not authenticate the server by TLS and no document signature was verified.",
         "pdf_name": "6900202312260001.pdf",
         "byte_length": 273679,
         "sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
@@ -211,42 +145,11 @@
         "manifest_path": "sources/tver/2023-83-ZO.manifest.json",
         "archive_retrieval_transport": "http",
         "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
-        "byte_identity_with_user_supplied_copy_confirmed": true
+        "byte_identity_with_user_supplied_copy_confirmed": true,
+        "source_provider": "pravo.gov.ru",
+        "source_class": "official_publication_unverified_transport",
+        "source_transport_authenticated": false
       }
     }
-  ],
-  "repository_history_audit": {
-    "repository": "https://github.com/lexifina/russia-tver-law",
-    "checked_on": "2026-12-21",
-    "method": "GitHub path-specific commit history (per-file commits API), followed by fetching each file at its sole observed commit",
-    "result": "one metadata-only creation commit for each catalog file; no earlier full-text file revision exists at either path",
-    "files": [
-      {
-        "repository_path": "zakony-2022/26-zo.md",
-        "observed_commit_count": 1,
-        "only_observed_commit": {
-          "sha": "f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
-          "url": "https://github.com/lexifina/russia-tver-law/commit/f3d709a36508d76f9f1aa8c9636af8bcf4fea3e9",
-          "committed_at": "2022-07-13T09:00:00Z",
-          "message_scope": "Catalogue entries for the acts of Tver Oblast (facts only, no law text).",
-          "path_history_api": "https://api.github.com/repos/lexifina/russia-tver-law/commits?path=zakony-2022/26-zo.md&per_page=100"
-        },
-        "historical_full_text_version_found": false,
-        "content_at_only_commit_verified": true
-      },
-      {
-        "repository_path": "zakony-2023/83-zo.md",
-        "observed_commit_count": 1,
-        "only_observed_commit": {
-          "sha": "c40b5de0582afe4c0291da939f339995c2c7d7e0",
-          "url": "https://github.com/lexifina/russia-tver-law/commit/c40b5de0582afe4c0291da939f339995c2c7d7e0",
-          "committed_at": "2023-12-26T09:00:00Z",
-          "message_scope": "Catalogue entries for the acts of Tver Oblast (facts only, no law text).",
-          "path_history_api": "https://api.github.com/repos/lexifina/russia-tver-law/commits?path=zakony-2023/83-zo.md&per_page=100"
-        },
-        "historical_full_text_version_found": false,
-        "content_at_only_commit_verified": true
-      }
-    ]
-  }
+  ]
 }

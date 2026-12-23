@@ -509,4 +509,694 @@ def article29Paragraph8Assessment
 
 def article29Paragraph9Status : String := "repealed"
 
+
+
+structure Article29Paragraph10Facts where
+  campaignPeriod : Bool
+  daysSinceWrittenResignationOrOtherInabilityGround : Nat
+  daysAfterAppointingAuthorityDefault : Nat
+  commissionMadeFallbackDecision : Option Bool
+  deriving Repr
+
+def article29Paragraph10AuthorityDeadlineDays (campaignPeriod : Bool) : Nat :=
+  if campaignPeriod then 10 else 30
+
+def article29Paragraph10Assessment
+    (facts : Article29Paragraph10Facts) : Article29Assessment :=
+  if facts.daysSinceWrittenResignationOrOtherInabilityGround ≤
+      article29Paragraph10AuthorityDeadlineDays facts.campaignPeriod then
+    .notApplicable
+  else
+    article29FromFact
+      (article29AndFact facts.commissionMadeFallbackDecision
+        (some (facts.daysAfterAppointingAuthorityDefault ≤ 3)))
+
+structure Article29Paragraph11Facts where
+  campaignPeriod : Bool
+  commission : Article29CommissionKind
+  daysSinceVacancy : Nat
+  monthsSinceVacancy : Nat
+  primaryAppointingBodyMadeAppointment : Option Bool
+  fallbackAuthorityMadeAppointment : Option Bool
+  precinctReplacementDrawnFromReserve : Option Bool
+  deriving Repr
+
+def article29Paragraph11DeadlineMet (facts : Article29Paragraph11Facts) : Bool :=
+  if facts.campaignPeriod then
+    facts.daysSinceVacancy ≤ 10
+  else
+    match facts.commission with
+    | .precinct => facts.monthsSinceVacancy ≤ 3
+    | _ => facts.daysSinceVacancy ≤ 30
+
+def article29Paragraph11Assessment
+    (facts : Article29Paragraph11Facts) : Article29Assessment :=
+  match facts.primaryAppointingBodyMadeAppointment with
+  | some true =>
+      if article29Paragraph11DeadlineMet facts then .satisfied else .violated
+  | some false =>
+      if article29Paragraph11DeadlineMet facts then .unresolved
+      else
+        article29AssessmentOfRequirements
+          [ facts.fallbackAuthorityMadeAppointment
+          , if facts.commission == .precinct then facts.precinctReplacementDrawnFromReserve
+            else some true
+          ]
+  | none => .unresolved
+
+structure Article29Paragraph11_1Facts where
+  motivatedRepresentationReceived : Option Bool
+  candidateForReplacementSubmitted : Option Bool
+  decisionWithinOneMonth : Option Bool
+  decisionIsTerminationAndAppointmentOrReasonedRefusal : Option Bool
+  partyOrCecInformedOfDecision : Option Bool
+  deriving Repr
+
+def article29Paragraph11_1Assessment
+    (facts : Article29Paragraph11_1Facts) : Article29Assessment :=
+  article29AssessmentOfRequirements
+    [ facts.motivatedRepresentationReceived
+    , facts.candidateForReplacementSubmitted
+    , facts.decisionWithinOneMonth
+    , facts.decisionIsTerminationAndAppointmentOrReasonedRefusal
+    , facts.partyOrCecInformedOfDecision
+    ]
+
+inductive Article29CommissionRole where
+  | cecChair
+  | cecDeputy
+  | cecSecretary
+  | subjectChair
+  | subjectDeputy
+  | subjectSecretary
+  | permanentLegalEntityCommissionChair
+  | permanentLegalEntityCommissionSecretary
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Article29Paragraph12Facts where
+  role : Article29CommissionRole
+  worksFullTime : Option Bool
+  subjectCommissionChairHasHigherEducation : Option Bool
+  deriving Repr
+
+def article29Paragraph12FullTimeRequired (role : Article29CommissionRole) : Bool :=
+  match role with
+  | .cecChair | .cecDeputy | .cecSecretary | .subjectChair | .subjectDeputy
+  | .subjectSecretary | .permanentLegalEntityCommissionChair
+  | .permanentLegalEntityCommissionSecretary => true
+  | .other => false
+
+def article29Paragraph12Assessment
+    (facts : Article29Paragraph12Facts) : Article29Assessment :=
+  if !article29Paragraph12FullTimeRequired facts.role then
+    .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.worksFullTime
+      , if facts.role == .subjectChair then facts.subjectCommissionChairHasHigherEducation
+        else some true
+      ]
+
+structure Article29Paragraph13Facts where
+  isOtherCecDecisiveVoteMember : Bool
+  optsForFullTimeWork : Bool
+  deriving Repr
+
+def article29Paragraph13Assessment
+    (facts : Article29Paragraph13Facts) : Article29Assessment :=
+  if facts.isOtherCecDecisiveVoteMember && facts.optsForFullTimeWork then
+    .satisfied
+  else
+    .notApplicable
+
+structure Article29Paragraph14Facts where
+  commissionIsSubjectOrPermanentTerritorialLegalEntity : Bool
+  regionalLawAllowsFullTimeWork : Option Bool
+  regionalLawSetsPayAndOtherPayments : Option Bool
+  deriving Repr
+
+def article29Paragraph14Assessment
+    (facts : Article29Paragraph14Facts) : Article29Assessment :=
+  if !facts.commissionIsSubjectOrPermanentTerritorialLegalEntity then
+    .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.regionalLawAllowsFullTimeWork
+      , facts.regionalLawSetsPayAndOtherPayments
+      ]
+
+structure Article29Paragraph15Facts where
+  worksFullTime : Bool
+  commissionIsCecSubjectOrPermanentLegalEntity : Bool
+  holdsOtherPublicOffice : Option Bool
+  engagesInOtherPaidActivity : Option Bool
+  activityIsTeachingScientificOrCreative : Option Bool
+  suchActivityExclusivelyForeignFunded : Option Bool
+  deriving Repr
+
+def article29Paragraph15Assessment
+    (facts : Article29Paragraph15Facts) : Article29Assessment :=
+  if !facts.worksFullTime || !facts.commissionIsCecSubjectOrPermanentLegalEntity then
+    .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ article29NotFact facts.holdsOtherPublicOffice
+      , article29OrFact (article29NotFact facts.engagesInOtherPaidActivity)
+          (article29AndFact facts.activityIsTeachingScientificOrCreative
+            (article29NotFact facts.suchActivityExclusivelyForeignFunded))
+      ]
+
+structure Article29Paragraph15_1Facts where
+  worksFullTimeInCoveredCommission : Bool
+  foreignNgoGovernanceMembership : Option Bool
+  internationalTreatyOrLawExceptionForForeignNgo : Option Bool
+  unauthorizedRemunerationOrServices : Option Bool
+  foreignFundedTravelOutsideServiceTravelExceptions : Option Bool
+  misuseOfOfficialResources : Option Bool
+  disclosureOrMisuseOfRestrictedInformation : Option Bool
+  deriving Repr
+
+def article29Paragraph15_1aAssessment
+    (facts : Article29Paragraph15_1Facts) : Article29Assessment :=
+  if !facts.worksFullTimeInCoveredCommission then .notApplicable
+  else
+    article29AssessmentOfAnyGround
+      [article29ExceptWhen facts.foreignNgoGovernanceMembership
+        facts.internationalTreatyOrLawExceptionForForeignNgo]
+
+def article29Paragraph15_1bAssessment
+    (facts : Article29Paragraph15_1Facts) : Article29Assessment :=
+  if !facts.worksFullTimeInCoveredCommission then .notApplicable
+  else article29FromFact facts.unauthorizedRemunerationOrServices
+
+def article29Paragraph15_1vAssessment
+    (facts : Article29Paragraph15_1Facts) : Article29Assessment :=
+  if !facts.worksFullTimeInCoveredCommission then .notApplicable
+  else article29FromFact facts.foreignFundedTravelOutsideServiceTravelExceptions
+
+def article29Paragraph15_1gAssessment
+    (facts : Article29Paragraph15_1Facts) : Article29Assessment :=
+  if !facts.worksFullTimeInCoveredCommission then .notApplicable
+  else article29FromFact facts.misuseOfOfficialResources
+
+def article29Paragraph15_1dAssessment
+    (facts : Article29Paragraph15_1Facts) : Article29Assessment :=
+  if !facts.worksFullTimeInCoveredCommission then .notApplicable
+  else article29FromFact facts.disclosureOrMisuseOfRestrictedInformation
+
+def article29Paragraph15_1Assessment
+    (facts : Article29Paragraph15_1Facts) : Article29Assessment :=
+  if !facts.worksFullTimeInCoveredCommission then .notApplicable
+  else
+    article29AssessmentOfAnyGround
+      [ article29ExceptWhen facts.foreignNgoGovernanceMembership
+          facts.internationalTreatyOrLawExceptionForForeignNgo
+      , facts.unauthorizedRemunerationOrServices
+      , facts.foreignFundedTravelOutsideServiceTravelExceptions
+      , facts.misuseOfOfficialResources
+      , facts.disclosureOrMisuseOfRestrictedInformation
+      ]
+
+structure Article29ProtocolGiftFacts where
+  receivedInOfficialProtocolOrBusinessTrip : Bool
+  giftIsLegallyExemptFromTransfer : Option Bool
+  transferredToRelevantCommissionByAct : Option Bool
+  memberRequestsBuyback : Bool
+  buybackProcedureFollowed : Option Bool
+  deriving Repr
+
+def article29Paragraph15_1bGiftAssessment
+    (facts : Article29ProtocolGiftFacts) : Article29Assessment :=
+  if !facts.receivedInOfficialProtocolOrBusinessTrip then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ article29RequiredWhen (article29NotFact facts.giftIsLegallyExemptFromTransfer)
+          facts.transferredToRelevantCommissionByAct
+      , article29RequiredWhen (some facts.memberRequestsBuyback)
+          facts.buybackProcedureFollowed
+      ]
+
+structure Article29Paragraph15_2Facts where
+  worksInCoveredFullTimeRole : Bool
+  ownsIncomeProducingSecuritiesOrEquityShare : Option Bool
+  ownershipMayCauseConflictOfInterest : Option Bool
+  transferredToTrustManagement : Option Bool
+  deriving Repr
+
+def article29Paragraph15_2Assessment
+    (facts : Article29Paragraph15_2Facts) : Article29Assessment :=
+  if !facts.worksInCoveredFullTimeRole then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ article29RequiredWhen
+          (article29AndFact facts.ownsIncomeProducingSecuritiesOrEquityShare
+            facts.ownershipMayCauseConflictOfInterest)
+          facts.transferredToTrustManagement
+      ]
+
+structure Article29Paragraph15_3_4Facts where
+  coveredFullTimeCecMember : Bool
+  coveredFullTimeSubjectOrPermanentLegalEntityMember : Bool
+  personalInterestMayCauseConflict : Option Bool
+  reportedInterestInPrescribedProcedure : Option Bool
+  tookPreventionOrSettlementMeasures : Option Bool
+  deriving Repr
+
+def article29Paragraph15_3Assessment
+    (facts : Article29Paragraph15_3_4Facts) : Article29Assessment :=
+  if !facts.coveredFullTimeCecMember then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ article29RequiredWhen facts.personalInterestMayCauseConflict
+          facts.reportedInterestInPrescribedProcedure
+      , article29RequiredWhen facts.personalInterestMayCauseConflict
+          facts.tookPreventionOrSettlementMeasures
+      ]
+
+def article29Paragraph15_4Assessment
+    (facts : Article29Paragraph15_3_4Facts) : Article29Assessment :=
+  if !facts.coveredFullTimeSubjectOrPermanentLegalEntityMember then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ article29RequiredWhen facts.personalInterestMayCauseConflict
+          facts.reportedInterestInPrescribedProcedure
+      , article29RequiredWhen facts.personalInterestMayCauseConflict
+          facts.tookPreventionOrSettlementMeasures
+      ]
+
+structure Article29Paragraph15_5Facts where
+  worksFullTimeInCoveredCommission : Bool
+  compliesWithAntiCorruptionAndForeignAssetRestrictions : Option Bool
+  deriving Repr
+
+def article29Paragraph15_5Assessment
+    (facts : Article29Paragraph15_5Facts) : Article29Assessment :=
+  if !facts.worksFullTimeInCoveredCommission then .notApplicable
+  else article29FromFact facts.compliesWithAntiCorruptionAndForeignAssetRestrictions
+
+structure Article29Paragraph16Facts where
+  recipientIsCoveredFullTimeMember : Bool
+  stateBodyTakesMaterialAndSocialSupportMeasures : Option Bool
+  levelMeetsStatutoryComparator : Option Bool
+  payEstablishedByCompetentFederalOrRegionalAct : Option Bool
+  deriving Repr
+
+def article29Paragraph16Assessment
+    (facts : Article29Paragraph16Facts) : Article29Assessment :=
+  if !facts.recipientIsCoveredFullTimeMember then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.stateBodyTakesMaterialAndSocialSupportMeasures
+      , facts.levelMeetsStatutoryComparator
+      , facts.payEstablishedByCompetentFederalOrRegionalAct
+      ]
+
+structure Article29Paragraph16_1Facts where
+  formerFullTimeCecOfficeHolder : Bool
+  cecTermEndedAndMemberNotReappointed : Option Bool
+  jobOrPensionTransitionWithinThreeMonths : Option Bool
+  monthsOfRetainedPayAndSupport : Nat
+  continuousServiceGapWithinThreeMonths : Option Bool
+  deriving Repr
+
+def article29Paragraph16_1Assessment
+    (facts : Article29Paragraph16_1Facts) : Article29Assessment :=
+  if !facts.formerFullTimeCecOfficeHolder then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.cecTermEndedAndMemberNotReappointed
+      , facts.jobOrPensionTransitionWithinThreeMonths
+      , some (facts.monthsOfRetainedPayAndSupport ≤ 3)
+      , facts.continuousServiceGapWithinThreeMonths
+      ]
+
+structure Article29Paragraph17Facts where
+  additionalPaymentMade : Bool
+  paymentWithinAllocatedBudget : Option Bool
+  competentOrganizingCommissionSetsRateAndProcedure : Option Bool
+  mainJobReleasedUnderCommissionSubmission : Bool
+  mainPositionPreserved : Option Bool
+  compensationForReleasedPeriodPaid : Option Bool
+  deriving Repr
+
+def article29Paragraph17Assessment
+    (facts : Article29Paragraph17Facts) : Article29Assessment :=
+  article29AssessmentOfRequirements
+    [ article29RequiredWhen (some facts.additionalPaymentMade)
+        facts.paymentWithinAllocatedBudget
+    , article29RequiredWhen (some facts.additionalPaymentMade)
+        facts.competentOrganizingCommissionSetsRateAndProcedure
+    , article29RequiredWhen (some facts.mainJobReleasedUnderCommissionSubmission)
+        facts.mainPositionPreserved
+    , article29RequiredWhen (some facts.mainJobReleasedUnderCommissionSubmission)
+        facts.compensationForReleasedPeriodPaid
+    ]
+
+structure Article29Paragraph17_1Facts where
+  worksNotFullTime : Bool
+  commissionDecisionSendsMemberOutsideCommissionLocality : Option Bool
+  travelAccommodationAndAdditionalResidenceCostsCompensated : Option Bool
+  statutoryTravelReimbursementRulesApplied : Option Bool
+  deriving Repr
+
+def article29Paragraph17_1Assessment
+    (facts : Article29Paragraph17_1Facts) : Article29Assessment :=
+  if !facts.worksNotFullTime then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ article29RequiredWhen facts.commissionDecisionSendsMemberOutsideCommissionLocality
+          facts.travelAccommodationAndAdditionalResidenceCostsCompensated
+      , article29RequiredWhen facts.commissionDecisionSendsMemberOutsideCommissionLocality
+          facts.statutoryTravelReimbursementRulesApplied
+      ]
+
+structure Article29Paragraph17_2Facts where
+  isSpecialCecFormedDegTerritorialCommissionMember : Bool
+  registeredOutsideCommissionSubject : Option Bool
+  sentToCommissionSubjectToPerformPowers : Option Bool
+  travelAccommodationAndAdditionalResidenceCostsCompensated : Option Bool
+  paragraph17_1RulesApplied : Option Bool
+  deriving Repr
+
+def article29Paragraph17_2Assessment
+    (facts : Article29Paragraph17_2Facts) : Article29Assessment :=
+  if !facts.isSpecialCecFormedDegTerritorialCommissionMember then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.registeredOutsideCommissionSubject
+      , article29RequiredWhen facts.sentToCommissionSubjectToPerformPowers
+          facts.travelAccommodationAndAdditionalResidenceCostsCompensated
+      , article29RequiredWhen facts.sentToCommissionSubjectToPerformPowers
+          facts.paragraph17_1RulesApplied
+      ]
+
+inductive Article29ProtectedOfficer where
+  | ordinaryDecisiveVoteMember
+  | cecDecisiveVoteMember
+  | subjectCommissionChair
+  deriving BEq, DecidableEq, Repr
+
+structure Article29Paragraph18Facts where
+  officer : Article29ProtectedOfficer
+  competentInvestigativeAuthorityActs : Option Bool
+  detentionMeasureRequested : Bool
+  detentionRequestHasRequiredConsent : Option Bool
+  judicialAdministrativePenaltyImposed : Bool
+  administrativePenaltyHasRequiredProsecutorConsent : Option Bool
+  deriving Repr
+
+def article29Paragraph18_1AuthorityApplies
+    (officer : Article29ProtectedOfficer) : Bool :=
+  officer == .cecDecisiveVoteMember || officer == .subjectCommissionChair
+
+def article29Paragraph18Assessment
+    (facts : Article29Paragraph18Facts) : Article29Assessment :=
+  article29AssessmentOfRequirements
+    [ facts.competentInvestigativeAuthorityActs
+    , article29RequiredWhen (some facts.detentionMeasureRequested)
+        facts.detentionRequestHasRequiredConsent
+    , article29RequiredWhen (some facts.judicialAdministrativePenaltyImposed)
+        facts.administrativePenaltyHasRequiredProsecutorConsent
+    ]
+
+structure Article29Paragraph19Facts where
+  decisiveVoteMember : Bool
+  advisoryVoteMember : Bool
+  memberTermNotEnded : Option Bool
+  campaignPeriodActive : Option Bool
+  employerDismissedOnOwnInitiative : Option Bool
+  employerTransferredWithoutConsent : Option Bool
+  deriving Repr
+
+def article29Paragraph19Assessment
+    (facts : Article29Paragraph19Facts) : Article29Assessment :=
+  article29AssessmentOfAnyGround
+    [ article29AndFact (some facts.decisiveVoteMember)
+        (article29AndFact facts.memberTermNotEnded
+          facts.employerDismissedOnOwnInitiative)
+    , article29AndFact (some facts.decisiveVoteMember)
+        (article29AndFact facts.memberTermNotEnded
+          facts.employerTransferredWithoutConsent)
+    , article29AndFact (some facts.advisoryVoteMember)
+        (article29AndFact facts.campaignPeriodActive
+          facts.employerDismissedOnOwnInitiative)
+    , article29AndFact (some facts.advisoryVoteMember)
+        (article29AndFact facts.campaignPeriodActive
+          facts.employerTransferredWithoutConsent)
+    ]
+
+structure Article29Paragraph20Facts where
+  federalElection : Bool
+  subjectElection : Bool
+  registrationDocumentsSubmitted : Option Bool
+  appointingCandidateOrAssociationMayAppoint : Option Bool
+  cecAdvisoryMemberAppointed : Option Bool
+  oneAdvisoryMemberPerSubjectCommissionAppointed : Option Bool
+  deriving Repr
+
+def article29Paragraph20Assessment
+    (facts : Article29Paragraph20Facts) : Article29Assessment :=
+  if !facts.federalElection && !facts.subjectElection then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.registrationDocumentsSubmitted
+      , facts.appointingCandidateOrAssociationMayAppoint
+      , if facts.federalElection then facts.cecAdvisoryMemberAppointed else some true
+      , if facts.federalElection then facts.oneAdvisoryMemberPerSubjectCommissionAppointed else some true
+      ]
+
+structure Article29Paragraph21Facts where
+  subjectReferendumAppointedAndPublished : Option Bool
+  initiativeGroupIsAppointer : Option Bool
+  associationListAdmittedToMandateDistribution : Option Bool
+  advisoryReferendumMemberAppointed : Option Bool
+  deriving Repr
+
+def article29Paragraph21Assessment
+    (facts : Article29Paragraph21Facts) : Article29Assessment :=
+  article29AssessmentOfRequirements
+    [ facts.subjectReferendumAppointedAndPublished
+    , article29OrFact facts.initiativeGroupIsAppointer
+        facts.associationListAdmittedToMandateDistribution
+    , facts.advisoryReferendumMemberAppointed
+    ]
+
+structure Article29Paragraph21_1Facts where
+  foreignOrNoRussianCitizenship : Option Bool
+  incapacityOrLimitedCapacity : Option Bool
+  under18 : Option Bool
+  senatorOrDeputy : Option Bool
+  electedOfficialOrLocalAdministrationHead : Option Bool
+  nonRetiredJudgeOrProsecutor : Option Bool
+  convictionOrRelevantAdministrativePenalty : Option Bool
+  foreignAgentOrExtremistRegisterEntry : Option Bool
+  commissionApparatusEmployee : Option Bool
+  candidateOrAssociationProxy : Option Bool
+  militaryUnitOrInstitutionCommander : Option Bool
+  deriving Repr
+
+def article29Paragraph21_1Assessment
+    (facts : Article29Paragraph21_1Facts) : Article29Assessment :=
+  article29AssessmentOfAnyGround
+    [ facts.foreignOrNoRussianCitizenship
+    , facts.incapacityOrLimitedCapacity
+    , facts.under18
+    , facts.senatorOrDeputy
+    , facts.electedOfficialOrLocalAdministrationHead
+    , facts.nonRetiredJudgeOrProsecutor
+    , facts.convictionOrRelevantAdministrativePenalty
+    , facts.foreignAgentOrExtremistRegisterEntry
+    , facts.commissionApparatusEmployee
+    , facts.candidateOrAssociationProxy
+    , facts.militaryUnitOrInstitutionCommander
+    ]
+
+structure Article29Paragraph21_2Facts where
+  decisiveVoteMember : Bool
+  specificallyAuthorizedByCommission : Option Bool
+  administrativeProtocolDraftedUnderKoAP : Bool
+  deriving Repr
+
+def article29Paragraph21_2Assessment
+    (facts : Article29Paragraph21_2Facts) : Article29Assessment :=
+  if !facts.decisiveVoteMember || !facts.administrativeProtocolDraftedUnderKoAP then
+    .notApplicable
+  else
+    article29FromFact facts.specificallyAuthorizedByCommission
+
+structure Article29Paragraph21_3Facts where
+  appointedToOnlyOneCommission : Option Bool
+  appointedByOnlyOneCandidateAssociationOrInitiativeGroup : Option Bool
+  deriving Repr
+
+def article29Paragraph21_3Assessment
+    (facts : Article29Paragraph21_3Facts) : Article29Assessment :=
+  article29AssessmentOfRequirements
+    [ facts.appointedToOnlyOneCommission
+    , facts.appointedByOnlyOneCandidateAssociationOrInitiativeGroup
+    ]
+
+structure Article29Paragraph22Facts where
+  advisoryVoteMemberUnderParagraph20Or21 : Bool
+  draftsVotingOrResultsProtocol : Option Bool
+  votesOnCommissionDecisionOrSignsIt : Option Bool
+  draftsAdministrativeOffenseProtocol : Option Bool
+  observationOfDecisiveVoteMembersPerformingThoseActsDenied : Option Bool
+  deriving Repr
+
+def article29Paragraph22ProhibitedActs
+    (facts : Article29Paragraph22Facts) : List (String × Option Bool) :=
+  [ ("22(a)", facts.draftsVotingOrResultsProtocol)
+  , ("22(b)", facts.votesOnCommissionDecisionOrSignsIt)
+  , ("22(v)", facts.draftsAdministrativeOffenseProtocol)
+  ]
+
+def article29Paragraph22Assessment
+    (facts : Article29Paragraph22Facts) : Article29Assessment :=
+  if !facts.advisoryVoteMemberUnderParagraph20Or21 then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ article29NotFact facts.draftsVotingOrResultsProtocol
+      , article29NotFact facts.votesOnCommissionDecisionOrSignsIt
+      , article29NotFact facts.draftsAdministrativeOffenseProtocol
+      , article29NotFact facts.observationOfDecisiveVoteMembersPerformingThoseActsDenied
+      ]
+
+structure Article29DecisiveMemberRightsFacts where
+  notifiedOfMeetingsInAdvance : Option Bool
+  maySpeakProposeAndDemandVote : Option Bool
+  mayAskAgendaRelatedQuestionsAndReceiveSubstantiveAnswers : Option Bool
+  mayAccessAndCopyCurrentCommissionDocumentsSubjectToConfidentialityExclusions : Option Bool
+  mayAccessAndCopyLowerCommissionDocumentsSubjectToSameExclusions : Option Bool
+  mayVerifyVoterCountsAndBallotSorting : Option Bool
+  mayAppealCommissionActionsOrInaction : Option Bool
+  deriving Repr
+
+def article29Paragraph23RightsAssessment
+    (facts : Article29DecisiveMemberRightsFacts) : Article29Assessment :=
+  article29AssessmentOfRequirements
+    [ facts.notifiedOfMeetingsInAdvance
+    , facts.maySpeakProposeAndDemandVote
+    , facts.mayAskAgendaRelatedQuestionsAndReceiveSubstantiveAnswers
+    , facts.mayAccessAndCopyCurrentCommissionDocumentsSubjectToConfidentialityExclusions
+    , facts.mayAccessAndCopyLowerCommissionDocumentsSubjectToSameExclusions
+    , facts.mayVerifyVoterCountsAndBallotSorting
+    , facts.mayAppealCommissionActionsOrInaction
+    ]
+
+structure Article29AdvisoryMemberRightsFacts where
+  rightsUnder23aTo23gAnd23eGranted : Option Bool
+  rightToDraftProtocolGranted : Option Bool
+  rightToVoteOrSignCommissionDecisionGranted : Option Bool
+  rightToDraftAdministrativeOffenseProtocolGranted : Option Bool
+  deriving Repr
+
+def article29Paragraph23_1Assessment
+    (facts : Article29AdvisoryMemberRightsFacts) : Article29Assessment :=
+  article29AssessmentOfRequirements
+    [ facts.rightsUnder23aTo23gAnd23eGranted
+    , article29NotFact facts.rightToDraftProtocolGranted
+    , article29NotFact facts.rightToVoteOrSignCommissionDecisionGranted
+    , article29NotFact facts.rightToDraftAdministrativeOffenseProtocolGranted
+    ]
+
+structure Article29Paragraph24Facts where
+  officialResultsPublished : Option Bool
+  registrationRefusedCancelledOrAnnulled : Bool
+  refusalRegistrationAppealedInCourt : Bool
+  courtFinalDecisionUpholdsRefusal : Option Bool
+  candidateOrListWithdrewEarly : Bool
+  deriving Repr
+
+def article29Paragraph24TerminationTrigger
+    (facts : Article29Paragraph24Facts) : Option Bool :=
+  article29OrFact
+    (article29AndFact (some facts.registrationRefusedCancelledOrAnnulled)
+      (if facts.refusalRegistrationAppealedInCourt then
+        facts.courtFinalDecisionUpholdsRefusal
+       else some true))
+    (some facts.candidateOrListWithdrewEarly)
+
+def article29Paragraph24Assessment
+    (facts : Article29Paragraph24Facts) : Article29Assessment :=
+  match article29OrFact facts.officialResultsPublished
+      (article29Paragraph24TerminationTrigger facts) with
+  | some true => .satisfied
+  | some false => .notApplicable
+  | none => .unresolved
+
+structure Article29Paragraph25Facts where
+  advisoryMemberMandateActive : Bool
+  commissionParticipatesInElectionOrReferendum : Option Bool
+  statutoryRightsAppliedToThatProcess : Option Bool
+  deriving Repr
+
+def article29Paragraph25Assessment
+    (facts : Article29Paragraph25Facts) : Article29Assessment :=
+  if !facts.advisoryMemberMandateActive then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.commissionParticipatesInElectionOrReferendum
+      , facts.statutoryRightsAppliedToThatProcess
+      ]
+
+structure Article29Paragraph26Facts where
+  replacementCountForSameCommissionByCandidateOrAssociation : Nat
+  appointingPersonOrBodyTerminatedAndReplacedMember : Option Bool
+  candidateOrAssociationReplacementRequested : Option Bool
+  deriving Repr
+
+def article29Paragraph26ReplacementAllowed (count : Nat) : Bool :=
+  count ≤ 5
+
+def article29Paragraph26Assessment
+    (facts : Article29Paragraph26Facts) : Article29Assessment :=
+  article29AssessmentOfRequirements
+    [ facts.appointingPersonOrBodyTerminatedAndReplacedMember
+    , article29RequiredWhen facts.candidateOrAssociationReplacementRequested
+        (some (article29Paragraph26ReplacementAllowed
+          facts.replacementCountForSameCommissionByCandidateOrAssociation))
+    ]
+
+def article29Paragraph27Status : String := "repealed"
+
+/-! Exact day cutoffs in the two published transition notes. The notes are
+separate: 99-FZ concerns appointment of elections after 15 May 2024; 184-FZ
+concerns elections and referenda after 29 May 2023. -/
+
+structure Article29CivilDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving BEq, DecidableEq, Repr
+
+def article29DateAfter
+    (date : Article29CivilDate) (year month day : Nat) : Bool :=
+  decide (year < date.year ||
+    (year = date.year &&
+      (month < date.month || (month = date.month && day < date.day))))
+
+def article29_99FZAppliesToElectionAppointment
+    (appointmentDate : Article29CivilDate) : Bool :=
+  article29DateAfter appointmentDate 2024 5 15
+
+def article29_184FZAppliesToElectionOrReferendumAppointment
+    (appointmentDate : Article29CivilDate) : Bool :=
+  article29DateAfter appointmentDate 2023 5 29
+
+theorem article29_99fz_transition_cutoff_is_strict :
+    article29_99FZAppliesToElectionAppointment
+      { year := 2024, month := 5, day := 15 } = false ∧
+    article29_99FZAppliesToElectionAppointment
+      { year := 2024, month := 5, day := 16 } = true := by
+  decide
+
+theorem article29_184fz_transition_cutoff_is_strict :
+    article29_184FZAppliesToElectionOrReferendumAppointment
+      { year := 2023, month := 5, day := 29 } = false ∧
+    article29_184FZAppliesToElectionOrReferendumAppointment
+      { year := 2023, month := 5, day := 30 } = true := by
+  decide
+
 end RFElectionLaw.Article29Semantics

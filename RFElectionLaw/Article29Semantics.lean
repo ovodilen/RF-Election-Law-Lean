@@ -864,12 +864,14 @@ def article29Paragraph17_1Assessment
     (facts : Article29Paragraph17_1Facts) : Article29Assessment :=
   if !facts.worksNotFullTime then .notApplicable
   else
-    article29AssessmentOfRequirements
-      [ article29RequiredWhen facts.commissionDecisionSendsMemberOutsideCommissionLocality
-          facts.travelAccommodationAndAdditionalResidenceCostsCompensated
-      , article29RequiredWhen facts.commissionDecisionSendsMemberOutsideCommissionLocality
-          facts.statutoryTravelReimbursementRulesApplied
-      ]
+    match facts.commissionDecisionSendsMemberOutsideCommissionLocality with
+    | some false => .notApplicable
+    | none => .unresolved
+    | some true =>
+        match facts.travelAccommodationAndAdditionalResidenceCostsCompensated with
+        | some false => .notApplicable
+        | none => .unresolved
+        | some true => article29FromFact facts.statutoryTravelReimbursementRulesApplied
 
 structure Article29Paragraph17_2Facts where
   isSpecialCecFormedDegTerritorialCommissionMember : Bool
@@ -883,13 +885,17 @@ def article29Paragraph17_2Assessment
     (facts : Article29Paragraph17_2Facts) : Article29Assessment :=
   if !facts.isSpecialCecFormedDegTerritorialCommissionMember then .notApplicable
   else
-    article29AssessmentOfRequirements
-      [ facts.registeredOutsideCommissionSubject
-      , article29RequiredWhen facts.sentToCommissionSubjectToPerformPowers
-          facts.travelAccommodationAndAdditionalResidenceCostsCompensated
-      , article29RequiredWhen facts.sentToCommissionSubjectToPerformPowers
-          facts.paragraph17_1RulesApplied
-      ]
+    match facts.registeredOutsideCommissionSubject,
+        facts.sentToCommissionSubjectToPerformPowers with
+    | some false, _ => .notApplicable
+    | none, _ => .unresolved
+    | some true, some false => .notApplicable
+    | some true, none => .unresolved
+    | some true, some true =>
+        match facts.travelAccommodationAndAdditionalResidenceCostsCompensated with
+        | some false => .notApplicable
+        | none => .unresolved
+        | some true => article29FromFact facts.paragraph17_1RulesApplied
 
 inductive Article29ProtectedOfficer where
   | ordinaryDecisiveVoteMember
@@ -899,11 +905,14 @@ inductive Article29ProtectedOfficer where
 
 structure Article29Paragraph18Facts where
   officer : Article29ProtectedOfficer
-  competentInvestigativeAuthorityActs : Option Bool
+  regionalInvestigativeAuthorityActs : Option Bool
+  regionalInvestigativeHeadConsentsToDetentionRequest : Option Bool
+  subjectProsecutorConsentsToJudicialAdministrativePenalty : Option Bool
+  investigativeCommitteeChairActs : Option Bool
+  investigativeCommitteeChairConsentsToDetentionRequest : Option Bool
+  generalProsecutorConsentsToJudicialAdministrativePenalty : Option Bool
   detentionMeasureRequested : Bool
-  detentionRequestHasRequiredConsent : Option Bool
   judicialAdministrativePenaltyImposed : Bool
-  administrativePenaltyHasRequiredProsecutorConsent : Option Bool
   deriving Repr
 
 def article29Paragraph18_1AuthorityApplies
@@ -912,13 +921,27 @@ def article29Paragraph18_1AuthorityApplies
 
 def article29Paragraph18Assessment
     (facts : Article29Paragraph18Facts) : Article29Assessment :=
-  article29AssessmentOfRequirements
-    [ facts.competentInvestigativeAuthorityActs
-    , article29RequiredWhen (some facts.detentionMeasureRequested)
-        facts.detentionRequestHasRequiredConsent
-    , article29RequiredWhen (some facts.judicialAdministrativePenaltyImposed)
-        facts.administrativePenaltyHasRequiredProsecutorConsent
-    ]
+  if facts.officer != .ordinaryDecisiveVoteMember then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.regionalInvestigativeAuthorityActs
+      , article29RequiredWhen (some facts.detentionMeasureRequested)
+          facts.regionalInvestigativeHeadConsentsToDetentionRequest
+      , article29RequiredWhen (some facts.judicialAdministrativePenaltyImposed)
+          facts.subjectProsecutorConsentsToJudicialAdministrativePenalty
+      ]
+
+def article29Paragraph18_1Assessment
+    (facts : Article29Paragraph18Facts) : Article29Assessment :=
+  if !article29Paragraph18_1AuthorityApplies facts.officer then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.investigativeCommitteeChairActs
+      , article29RequiredWhen (some facts.detentionMeasureRequested)
+          facts.investigativeCommitteeChairConsentsToDetentionRequest
+      , article29RequiredWhen (some facts.judicialAdministrativePenaltyImposed)
+          facts.generalProsecutorConsentsToJudicialAdministrativePenalty
+      ]
 
 structure Article29Paragraph19Facts where
   decisiveVoteMember : Bool
@@ -949,38 +972,48 @@ def article29Paragraph19Assessment
 structure Article29Paragraph20Facts where
   federalElection : Bool
   subjectElection : Bool
+  appointmentAttempted : Bool
   registrationDocumentsSubmitted : Option Bool
   appointingCandidateOrAssociationMayAppoint : Option Bool
-  cecAdvisoryMemberAppointed : Option Bool
-  oneAdvisoryMemberPerSubjectCommissionAppointed : Option Bool
+  cecAppointmentWithinOneMemberLimit : Option Bool
+  subjectCommissionAppointmentWithinOneMemberLimit : Option Bool
   deriving Repr
 
+/-- Paragraph 20 grants an appointment power. Non-exercise of that power is
+not treated as breach of a duty to appoint an advisory-vote member. -/
 def article29Paragraph20Assessment
     (facts : Article29Paragraph20Facts) : Article29Assessment :=
-  if !facts.federalElection && !facts.subjectElection then .notApplicable
+  if !facts.appointmentAttempted ||
+      (!facts.federalElection && !facts.subjectElection) then .notApplicable
   else
     article29AssessmentOfRequirements
       [ facts.registrationDocumentsSubmitted
       , facts.appointingCandidateOrAssociationMayAppoint
-      , if facts.federalElection then facts.cecAdvisoryMemberAppointed else some true
-      , if facts.federalElection then facts.oneAdvisoryMemberPerSubjectCommissionAppointed else some true
+      , if facts.federalElection then facts.cecAppointmentWithinOneMemberLimit else some true
+      , if facts.federalElection || facts.subjectElection then
+          facts.subjectCommissionAppointmentWithinOneMemberLimit
+        else some true
       ]
 
 structure Article29Paragraph21Facts where
+  appointmentAttempted : Bool
   subjectReferendumAppointedAndPublished : Option Bool
   initiativeGroupIsAppointer : Option Bool
   associationListAdmittedToMandateDistribution : Option Bool
-  advisoryReferendumMemberAppointed : Option Bool
+  appointmentWithinRelevantSubjectCommission : Option Bool
   deriving Repr
 
+/-- Paragraph 21 is a permission for defined actors, not a duty to appoint. -/
 def article29Paragraph21Assessment
     (facts : Article29Paragraph21Facts) : Article29Assessment :=
-  article29AssessmentOfRequirements
-    [ facts.subjectReferendumAppointedAndPublished
-    , article29OrFact facts.initiativeGroupIsAppointer
-        facts.associationListAdmittedToMandateDistribution
-    , facts.advisoryReferendumMemberAppointed
-    ]
+  if !facts.appointmentAttempted then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.subjectReferendumAppointedAndPublished
+      , article29OrFact facts.initiativeGroupIsAppointer
+          facts.associationListAdmittedToMandateDistribution
+      , facts.appointmentWithinRelevantSubjectCommission
+      ]
 
 structure Article29Paragraph21_1Facts where
   foreignOrNoRussianCitizenship : Option Bool
@@ -1142,28 +1175,35 @@ def article29Paragraph25Assessment
       ]
 
 structure Article29Paragraph26Facts where
+  replacementAttempted : Bool
   replacementCountForSameCommissionByCandidateOrAssociation : Nat
-  appointingPersonOrBodyTerminatedAndReplacedMember : Option Bool
+  appointingPersonOrBodyHasAuthorityToReplaceMember : Option Bool
   candidateOrAssociationReplacementRequested : Option Bool
   deriving Repr
 
 def article29Paragraph26ReplacementAllowed (count : Nat) : Bool :=
   count ≤ 5
 
+/-- Paragraph 26 grants a termination/replacement power. Its non-exercise is
+not a breach; the five-replacement limit applies to candidate/association
+replacement requests only. -/
 def article29Paragraph26Assessment
     (facts : Article29Paragraph26Facts) : Article29Assessment :=
-  article29AssessmentOfRequirements
-    [ facts.appointingPersonOrBodyTerminatedAndReplacedMember
-    , article29RequiredWhen facts.candidateOrAssociationReplacementRequested
-        (some (article29Paragraph26ReplacementAllowed
-          facts.replacementCountForSameCommissionByCandidateOrAssociation))
-    ]
+  if !facts.replacementAttempted then .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ facts.appointingPersonOrBodyHasAuthorityToReplaceMember
+      , article29RequiredWhen facts.candidateOrAssociationReplacementRequested
+          (some (article29Paragraph26ReplacementAllowed
+            facts.replacementCountForSameCommissionByCandidateOrAssociation))
+      ]
 
 def article29Paragraph27Status : String := "repealed"
 
-/-! Exact day cutoffs in the two published transition notes. The notes are
-separate: 99-FZ concerns appointment of elections after 15 May 2024; 184-FZ
-concerns elections and referenda after 29 May 2023. -/
+/-! Exact day cutoffs in the two published transition notes. The 99-FZ
+version applies to election relations arising from elections appointed after
+15 May 2024. The 184-FZ version relevant to the Article 29 rights in paragraph
+23 applies to election and referendum relations arising after 29 May 2023. -/
 
 structure Article29CivilDate where
   year : Nat
@@ -1181,7 +1221,7 @@ def article29_99FZAppliesToElectionAppointment
     (appointmentDate : Article29CivilDate) : Bool :=
   article29DateAfter appointmentDate 2024 5 15
 
-def article29_184FZAppliesToElectionOrReferendumAppointment
+def article29_184FZAppliesToParagraph23Transition
     (appointmentDate : Article29CivilDate) : Bool :=
   article29DateAfter appointmentDate 2023 5 29
 
@@ -1192,10 +1232,10 @@ theorem article29_99fz_transition_cutoff_is_strict :
       { year := 2024, month := 5, day := 16 } = true := by
   decide
 
-theorem article29_184fz_transition_cutoff_is_strict :
-    article29_184FZAppliesToElectionOrReferendumAppointment
+theorem article29_184fz_p23_transition_cutoff_is_strict :
+    article29_184FZAppliesToParagraph23Transition
       { year := 2023, month := 5, day := 29 } = false ∧
-    article29_184FZAppliesToElectionOrReferendumAppointment
+    article29_184FZAppliesToParagraph23Transition
       { year := 2023, month := 5, day := 30 } = true := by
   decide
 

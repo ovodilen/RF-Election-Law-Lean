@@ -157,7 +157,7 @@ structure Paragraph1_1Case where
 
 def article27Paragraph1_1TimeAllowed (caseData : Paragraph1_1Case) : Bool :=
   if caseData.exceptionalFormationCase then
-    caseData.daysBeforeVoting ≤ 1
+    1 ≤ caseData.daysBeforeVoting
   else
     15 ≤ caseData.daysBeforeVoting
 
@@ -872,6 +872,17 @@ theorem article27_p1_1_normal_and_exceptional_deadlines_are_distinct :
       { site := .hardToReachOrRemoteArea
         precinctCommissionFormed := true
         formedByTerritorialCommissionFromReserve := some true
+        daysBeforeVoting := 0
+        exceptionalFormationCase := true
+        formationByMilitaryUnitCommander := none
+        militaryCompositionFromEligiblePersons := none
+        lawAllowsFormationBySiteOfficials := none
+        formationByShipPolarOrShiftOfficial := none
+        formationFromShipPolarOrShiftPersonnel := none } = false ∧
+    article27Paragraph1_1TimeAllowed
+      { site := .hardToReachOrRemoteArea
+        precinctCommissionFormed := true
+        formedByTerritorialCommissionFromReserve := some true
         daysBeforeVoting := 1
         exceptionalFormationCase := true
         formationByMilitaryUnitCommander := none
@@ -889,7 +900,7 @@ theorem article27_p1_1_normal_and_exceptional_deadlines_are_distinct :
         militaryCompositionFromEligiblePersons := none
         lawAllowsFormationBySiteOfficials := none
         formationByShipPolarOrShiftOfficial := none
-        formationFromShipPolarOrShiftPersonnel := none } = false := by
+        formationFromShipPolarOrShiftPersonnel := none } = true := by
   decide
 
 theorem article27_p2_term_range_is_one_to_five_years :

@@ -425,7 +425,7 @@
   "recent_amendment_audit_additional_cross_checks": {
     "path": "data/tver_code_2025_2026_recent_amendments_audit.json",
     "sources": [
-      "consultant.ru editorial reviews for Tver Laws No. 34-ZO of 16.06.2026 and No. 1-ZO of 20.02.2026"
+      "ConsultantPlus editorial reviews of Tver Code amendments 1-ZO, 30-ZO and 34-ZO"
     ],
     "exact_normative_text_imported": false,
     "coverage_stage_changed": false

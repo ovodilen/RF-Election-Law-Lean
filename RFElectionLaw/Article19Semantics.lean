@@ -659,6 +659,31 @@ def article19Paragraph2AssessmentWithParagraph24
           article19Paragraph2_4Assessment exceptionCase }
 
 
+
+theorem article19_p2_p24_composition_accepts_a_lawful_large_precinct :
+    article19Paragraph2AssessmentWithParagraph24
+      { territory := .intracityFederalCity
+        precinctKey := "precinct-large"
+        authority := .headOfFederalCityTerritorialExecutive
+        subjectLawAuthorizesFederalCityExecutive := some true
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 3001
+        paragraph24AboveLimitException := .unresolved
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some false
+        boundaryViolationCorrected := none }
+      { precinctKey := "precinct-large"
+        location := .federalCity
+        territory := .intracityFederalCity
+        electorsInUrbanDistrict := 0
+        eligibleParticipantsOnPrecinct := 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .satisfied := by
+  rfl
+
+
 theorem article19_p2_p24_exception_requires_the_same_precinct_identifier :
     article19Paragraph2AssessmentWithParagraph24
       { territory := .intracityFederalCity
@@ -696,9 +721,9 @@ theorem article19_p2_p24_exception_is_bound_to_the_same_precinct_population :
         maximumConvenienceEnsured := some true
         precinctBoundaryCrossesElectoralDistrict := some false
         boundaryViolationCorrected := none }
-      { location := .federalCity
+      { location := .subjectAdministrativeCentre
         precinctKey := "article19-test-precinct"
-        territory := .intracityFederalCity
+        territory := .municipalDistrict
         electorsInUrbanDistrict := 0
         eligibleParticipantsOnPrecinct := 3002
         subjectElectionCommissionApproval := some true

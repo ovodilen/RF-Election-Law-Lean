@@ -62,6 +62,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19Paragraph6UnitFormationAssessment",
             "article19Paragraph6Assessment",
             "article19Paragraph7Assessment",
+            "paragraph23TerritoryQualified",
             "article19TransitionAssessment",
         )
         for declaration in declarations:
@@ -79,6 +80,9 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (
             "article19_p2_ordinary_limit_includes_exactly_three_thousand",
+            "article19_p2_federal_city_local_head_loses_competence_when_regional_law_assigns_it_elsewhere",
+            "article19_p5_formation_requires_a_commission_determined_term",
+            "article19_p51_requires_each_delegated_procedure_to_be_settled",
             "article19_p2_more_than_three_thousand_needs_exception",
             "article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct",
             "article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct",

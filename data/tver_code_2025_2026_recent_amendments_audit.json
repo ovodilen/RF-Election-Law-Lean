@@ -113,8 +113,8 @@
           "campaign_image_and_voice": "Введено ограничение на использование в предвыборных агитационных материалах изображения (образа) и (или) воспроизведения голоса человека, в том числе вымышленного или умершего, а также созданных с применением информационных технологий. Исключения включают собственные изображение и голос кандидата и использование с письменного согласия другого совершеннолетнего гражданина без ограничений на участие в выборах. Для изображений или голоса лица, аффилированного с иностранным агентом, предусмотрено обязательное указание на этот факт."
         },
         "exact_article_1_text_retrieved": false,
-        "affected_article_numbers_not_derived_from_review": false,
-        "limit": "This is a permitted ConsultantPlus editorial summary of the amendment's subject matter. It does not disclose the exact operative wording or exact affected article locators and is not applied to Lean modules."
+        "limit": "This is a permitted ConsultantPlus editorial summary of the amendment's subject matter. It does not disclose the exact operative wording or exact affected article locators and is not applied to Lean modules.",
+        "affected_article_numbers": null
       }
     },
     {

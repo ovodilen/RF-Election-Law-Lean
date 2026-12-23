@@ -1199,4 +1199,272 @@ theorem article29_184fz_transition_cutoff_is_strict :
       { year := 2023, month := 5, day := 30 } = true := by
   decide
 
+
+
+/-- Stable semantic address inventory; repealed paragraphs 9 and 27 remain
+historically addressable but do not receive active obligations. -/
+def article29SemanticProvisionIds : List String :=
+  [ "article-29/paragraph-1", "article-29/paragraph-1.a"
+  , "article-29/paragraph-1.b", "article-29/paragraph-1.v"
+  , "article-29/paragraph-1.g", "article-29/paragraph-1.d"
+  , "article-29/paragraph-1.e", "article-29/paragraph-1.zh"
+  , "article-29/paragraph-1.z", "article-29/paragraph-1.i"
+  , "article-29/paragraph-1.k", "article-29/paragraph-1.l"
+  , "article-29/paragraph-1.m", "article-29/paragraph-1.n"
+  , "article-29/paragraph-1.o", "article-29/paragraph-2"
+  , "article-29/paragraph-3", "article-29/paragraph-4"
+  , "article-29/paragraph-4.1", "article-29/paragraph-5"
+  , "article-29/paragraph-6", "article-29/paragraph-6.a"
+  , "article-29/paragraph-6.b", "article-29/paragraph-6.1"
+  , "article-29/paragraph-6.2", "article-29/paragraph-6.3"
+  , "article-29/paragraph-7", "article-29/paragraph-8"
+  , "article-29/paragraph-8.a", "article-29/paragraph-8.b"
+  , "article-29/paragraph-8.v", "article-29/paragraph-8.g"
+  , "article-29/paragraph-8.d", "article-29/paragraph-8.e"
+  , "article-29/paragraph-8.zh", "article-29/paragraph-9"
+  , "article-29/paragraph-10", "article-29/paragraph-11"
+  , "article-29/paragraph-11.1", "article-29/paragraph-12"
+  , "article-29/paragraph-13", "article-29/paragraph-14"
+  , "article-29/paragraph-15", "article-29/paragraph-15.1"
+  , "article-29/paragraph-15.1.a", "article-29/paragraph-15.1.b"
+  , "article-29/paragraph-15.1.v", "article-29/paragraph-15.1.g"
+  , "article-29/paragraph-15.1.d", "article-29/paragraph-15.2"
+  , "article-29/paragraph-15.3", "article-29/paragraph-15.4"
+  , "article-29/paragraph-15.5", "article-29/paragraph-16"
+  , "article-29/paragraph-16.1", "article-29/paragraph-17"
+  , "article-29/paragraph-17.1", "article-29/paragraph-17.2"
+  , "article-29/paragraph-18", "article-29/paragraph-18.1"
+  , "article-29/paragraph-19", "article-29/paragraph-20"
+  , "article-29/paragraph-21", "article-29/paragraph-21.1"
+  , "article-29/paragraph-21.2", "article-29/paragraph-21.3"
+  , "article-29/paragraph-22", "article-29/paragraph-22.a"
+  , "article-29/paragraph-22.b", "article-29/paragraph-22.v"
+  , "article-29/paragraph-23", "article-29/paragraph-23.a"
+  , "article-29/paragraph-23.b", "article-29/paragraph-23.v"
+  , "article-29/paragraph-23.g", "article-29/paragraph-23.g1"
+  , "article-29/paragraph-23.d", "article-29/paragraph-23.e"
+  , "article-29/paragraph-23.1", "article-29/paragraph-24"
+  , "article-29/paragraph-25", "article-29/paragraph-26"
+  , "article-29/paragraph-27"
+  ]
+
+theorem article29_semantic_inventory_matches_structural_coverage :
+    article29SemanticProvisionIds = RFElectionLaw.article29Coverage.expectedProvisionIds := by
+  decide
+
+theorem article29_repealed_paragraphs_have_no_current_rules :
+    (RFElectionLaw.article29Coverage.provisions.filter
+      (fun provision => provision.id == "article-29/paragraph-9" ||
+        provision.id == "article-29/paragraph-27")).all
+      (fun provision => provision.status == .repealed && provision.rules.isEmpty) = true := by
+  decide
+
+theorem article29_all_active_inventory_nodes_have_a_structural_rule :
+    RFElectionLaw.article29Coverage.valid = true := by
+  decide
+
+/-! Boundary and semantic proofs. -/
+
+theorem article29_p1_foreign_residence_permit_alone_does_not_exclude_territorial_member :
+    article29Paragraph1Assessment
+      { commission := .territorial
+        event := .election
+        isRussianCitizen := some true
+        hasForeignCitizenship := some false
+        hasForeignPermanentResidencePermit := some true
+        declaredIncapableOrLimitedByFinalJudgment := some false
+        under18 := some false
+        isSenatorOrDeputy := some false
+        isElectiveOfficialOrLocalAdministrationHead := some false
+        isNonRetiredJudgeOrProsecutor := some false
+        candidateOrElectionRepresentativeInRelevantElection := some false
+        referendumInitiativeGroupMemberOrRepresentative := some false
+        advisoryVoteMemberInSameEvent := some false
+        candidateRelativeInRelevantElection := some false
+        directlySubordinateToCandidateInRelevantElection := some false
+        removedOrDissolvedWithoutNoFaultFindingWithinFiveYears := some false
+        unexpungedConviction := some false
+        relevantAdministrativePenaltyStillRunning := some false
+        foreignAgentRegisterEntry := some false
+        extremistOrTerroristRegisterEntry := some false
+        candidateNominatedOrRegisteredInDifferentDistrict := some false } = .satisfied := by
+  decide
+
+theorem article29_p1_foreign_citizenship_remains_disqualifying_for_territorial_member :
+    article29Paragraph1aDisqualification
+      { commission := .territorial
+        event := .election
+        isRussianCitizen := some true
+        hasForeignCitizenship := some true
+        hasForeignPermanentResidencePermit := some false
+        declaredIncapableOrLimitedByFinalJudgment := none
+        under18 := none
+        isSenatorOrDeputy := none
+        isElectiveOfficialOrLocalAdministrationHead := none
+        isNonRetiredJudgeOrProsecutor := none
+        candidateOrElectionRepresentativeInRelevantElection := none
+        referendumInitiativeGroupMemberOrRepresentative := none
+        advisoryVoteMemberInSameEvent := none
+        candidateRelativeInRelevantElection := none
+        directlySubordinateToCandidateInRelevantElection := none
+        removedOrDissolvedWithoutNoFaultFindingWithinFiveYears := none
+        unexpungedConviction := none
+        relevantAdministrativePenaltyStillRunning := none
+        foreignAgentRegisterEntry := none
+        extremistOrTerroristRegisterEntry := none
+        candidateNominatedOrRegisteredInDifferentDistrict := none } = some true := by
+  rfl
+
+theorem article29_p2_different_district_exception_is_limited_to_three_commission_types :
+    article29Paragraph2Exception .precinct .election (some true) = some true ∧
+    article29Paragraph2Exception .territorial .election (some true) = some true ∧
+    article29Paragraph2Exception .district .election (some true) = some true ∧
+    article29Paragraph2Exception .subject .election (some true) = some false ∧
+    article29Paragraph2Exception .territorial .referendum (some true) = some false := by
+  decide
+
+theorem article29_p3_any_managerial_power_establishes_direct_subordination :
+    article29Paragraph3IsDirectSubordination
+      { superiorCanHireOrDismiss := some false
+        superiorCanIssueBindingOrders := some true
+        superiorCanRewardOrDiscipline := some false } = some true := by
+  rfl
+
+theorem article29_p4_simultaneous_membership_on_same_event_is_prohibited :
+    article29Paragraph4Assessment
+      { decisiveVoteMember := true
+        otherCommissionDecisiveVoteMembership := some true
+        sameElectionOrReferendum := some true } = .violated ∧
+    article29Paragraph4Assessment
+      { decisiveVoteMember := true
+        otherCommissionDecisiveVoteMembership := some true
+        sameElectionOrReferendum := some false } = .satisfied := by
+  decide
+
+theorem article29_p6_resignation_lockout_has_severe_illness_exception :
+    article29Paragraph6aResignationAllowed
+      { writtenResignationSubmitted := true
+        daysBeforeFirstVotingDay := 10
+        resultsDetermined := false
+        forcedBySevereIllnessOfMemberOrCloseRelative := some false } = some false ∧
+    article29Paragraph6aResignationAllowed
+      { writtenResignationSubmitted := true
+        daysBeforeFirstVotingDay := 10
+        resultsDetermined := false
+        forcedBySevereIllnessOfMemberOrCloseRelative := some true } = some true := by
+  decide
+
+theorem article29_p7_lawful_composition_requires_suspension_not_termination :
+    article29Paragraph7Assessment
+      { oneOfGrounds1g1k1l := some true
+        commissionRemainsLawfulAfterSuspension := some true
+        suspendedByCommission := some true
+        terminatedByAppointingAuthority := none } = .satisfied ∧
+    article29Paragraph7Assessment
+      { oneOfGrounds1g1k1l := some true
+        commissionRemainsLawfulAfterSuspension := some false
+        suspendedByCommission := none
+        terminatedByAppointingAuthority := some true } = .satisfied := by
+  decide
+
+theorem article29_p8_residence_permit_only_does_not_end_territorial_member_powers :
+    article29Paragraph8aTermination
+      { isRussianCitizen := some true
+        hasForeignCitizenship := some false
+        hasForeignPermanentResidencePermit := some true
+        commission := .territorial
+        finalConvictionOrRelevantAdministrativeDecision := none
+        finalJudgmentIncapableLimitedAbsentOrDeceased := none
+        death := none
+        finalJudgmentSystematicNonPerformance := none
+        finalJudgmentDissolvingCommission := none
+        foreignAgentRegisterEntry := none
+        extremistOrTerroristRegisterEntry := none } = some false := by
+  rfl
+
+theorem article29_p10_campaign_authority_period_is_shorter_than_ordinary_period :
+    article29Paragraph10AuthorityDeadlineDays true = 10 ∧
+    article29Paragraph10AuthorityDeadlineDays false = 30 := by
+  decide
+
+theorem article29_p11_campaign_and_non_campaign_replacement_routes_are_distinct :
+    article29Paragraph11DeadlineMet
+      { campaignPeriod := true, commission := .precinct, daysSinceVacancy := 10,
+        monthsSinceVacancy := 0, primaryAppointingBodyMadeAppointment := some true,
+        fallbackAuthorityMadeAppointment := none, precinctReplacementDrawnFromReserve := none } = true ∧
+    article29Paragraph11DeadlineMet
+      { campaignPeriod := false, commission := .precinct, daysSinceVacancy := 100,
+        monthsSinceVacancy := 3, primaryAppointingBodyMadeAppointment := some true,
+        fallbackAuthorityMadeAppointment := none, precinctReplacementDrawnFromReserve := none } = true ∧
+    article29Paragraph11DeadlineMet
+      { campaignPeriod := false, commission := .territorial, daysSinceVacancy := 30,
+        monthsSinceVacancy := 1, primaryAppointingBodyMadeAppointment := some true,
+        fallbackAuthorityMadeAppointment := none, precinctReplacementDrawnFromReserve := none } = true := by
+  decide
+
+theorem article29_p12_subject_commission_chair_requires_higher_education :
+    article29Paragraph12Assessment
+      { role := .subjectChair, worksFullTime := some true,
+        subjectCommissionChairHasHigherEducation := some false } = .violated ∧
+    article29Paragraph12Assessment
+      { role := .subjectChair, worksFullTime := some true,
+        subjectCommissionChairHasHigherEducation := some true } = .satisfied := by
+  decide
+
+theorem article29_p15_full_time_exclusivity_allows_teaching_but_not_other_office :
+    article29Paragraph15Assessment
+      { worksFullTime := true, commissionIsCecSubjectOrPermanentLegalEntity := true,
+        holdsOtherPublicOffice := some false, engagesInOtherPaidActivity := some true,
+        activityIsTeachingScientificOrCreative := some true,
+        suchActivityExclusivelyForeignFunded := some false } = .satisfied ∧
+    article29Paragraph15Assessment
+      { worksFullTime := true, commissionIsCecSubjectOrPermanentLegalEntity := true,
+        holdsOtherPublicOffice := some true, engagesInOtherPaidActivity := some false,
+        activityIsTeachingScientificOrCreative := some false,
+        suchActivityExclusivelyForeignFunded := some false } = .violated := by
+  decide
+
+theorem article29_p19_protects_decisive_member_until_term_end :
+    article29Paragraph19Assessment
+      { decisiveVoteMember := true, advisoryVoteMember := false,
+        memberTermNotEnded := some true, campaignPeriodActive := some false,
+        employerDismissedOnOwnInitiative := some true,
+        employerTransferredWithoutConsent := some false } = .violated := by
+  decide
+
+theorem article29_p21_3_one_commission_and_one_appointer_are_both_required :
+    article29Paragraph21_3Assessment
+      { appointedToOnlyOneCommission := some true
+        appointedByOnlyOneCandidateAssociationOrInitiativeGroup := some true } = .satisfied ∧
+    article29Paragraph21_3Assessment
+      { appointedToOnlyOneCommission := some false
+        appointedByOnlyOneCandidateAssociationOrInitiativeGroup := some true } = .violated := by
+  decide
+
+theorem article29_p22_prohibited_acts_do_not_remove_observation_right :
+    article29Paragraph22Assessment
+      { advisoryVoteMemberUnderParagraph20Or21 := true
+        draftsVotingOrResultsProtocol := some true
+        votesOnCommissionDecisionOrSignsIt := some false
+        draftsAdministrativeOffenseProtocol := some false
+        observationOfDecisiveVoteMembersPerformingThoseActsDenied := some false } = .violated ∧
+    article29Paragraph22Assessment
+      { advisoryVoteMemberUnderParagraph20Or21 := true
+        draftsVotingOrResultsProtocol := some false
+        votesOnCommissionDecisionOrSignsIt := some false
+        draftsAdministrativeOffenseProtocol := some false
+        observationOfDecisiveVoteMembersPerformingThoseActsDenied := some false } = .satisfied ∧
+    article29Paragraph22Assessment
+      { advisoryVoteMemberUnderParagraph20Or21 := true
+        draftsVotingOrResultsProtocol := some false
+        votesOnCommissionDecisionOrSignsIt := some false
+        draftsAdministrativeOffenseProtocol := some false
+        observationOfDecisiveVoteMembersPerformingThoseActsDenied := some true } = .violated := by
+  decide
+
+theorem article29_p26_replacement_limit_is_five :
+    article29Paragraph26ReplacementAllowed 5 = true ∧
+    article29Paragraph26ReplacementAllowed 6 = false := by
+  decide
+
 end RFElectionLaw.Article29Semantics

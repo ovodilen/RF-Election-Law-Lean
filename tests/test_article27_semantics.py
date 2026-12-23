@@ -106,6 +106,9 @@ class Article27SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("article27SpecialTenDayTrigger", source)
         self.assertIn("article27Paragraph3_2Assessment", source)
         self.assertIn("article27_p1_1_normal_and_exceptional_deadlines_are_distinct", source)
+        self.assertIn("1 ≤ caseData.daysBeforeVoting", source)
+        self.assertIn("daysBeforeVoting := 0", source)
+        self.assertIn("daysBeforeVoting := 2", source)
 
     def test_exact_boundaries_and_transition_notes_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article27Semantics.lean")

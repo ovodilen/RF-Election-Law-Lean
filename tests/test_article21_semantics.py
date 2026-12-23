@@ -103,6 +103,7 @@ class Article21SubjectSemanticsTests(unittest.TestCase):
             "article21_p10_is_not_triggered_by_unrelated_complaint",
             "article21_p10_requires_article75_paragraph7_procedure",
             "article21_p10_1_is_permission_not_a_duty_to_file",
+            "article21_p10_1_illegal_materials_and_information_are_alternatives",
             "article21_p11_wage_powers_require_appropriations",
             "article21_p13_instruction_is_optional_but_binding_when_issued",
             "article21_unknown_facts_remain_unresolved",
@@ -120,6 +121,8 @@ class Article21SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("dumaAssociationIdentifiers : List (Option String)", source)
         self.assertIn("illegalCampaignMaterialsMadeOrDistributed", source)
         self.assertIn("illegalElectionOrReferendumInformationDistributed", source)
+        self.assertIn("complaintAllegesViolationOfElectoralOrReferendumRight", source)
+        self.assertNotIn("violatesElectoralOrReferendumRight", source)
         self.assertIn("| unresolved", self.read("RFElectionLaw/Article19Semantics.lean"))
         self.assertIn("| notApplicable", self.read("RFElectionLaw/Article19Semantics.lean"))
         self.assertNotIn("sorry", source)

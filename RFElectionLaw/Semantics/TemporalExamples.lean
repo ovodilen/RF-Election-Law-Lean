@@ -77,9 +77,14 @@ theorem second_edition_applies_on_amendment_day :
     lookupAt timeline "law-a:article-1" 10 = .unique sourceV2 := by
   decide
 
+theorem reference_uses_first_edition_before_amendment :
+    resolveReferenceAt timeline reference 9 =
+      .resolved sourceV1 targetV1 := by
+  decide
+
 theorem reference_resolves_before_target_repeal :
     resolveReferenceAt timeline reference 19 =
-      .resolved sourceV1 targetV1 := by
+      .resolved sourceV2 targetV1 := by
   decide
 
 theorem reference_target_is_repealed_on_repeal_day :

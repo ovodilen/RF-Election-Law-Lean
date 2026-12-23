@@ -1389,7 +1389,7 @@ theorem article29_p3_any_managerial_power_establishes_direct_subordination :
     article29Paragraph3IsDirectSubordination
       { superiorCanHireOrDismiss := some false
         superiorCanIssueBindingOrders := some true
-        superiorCanRewardOrDiscipline := some false } = some true := by
+        superiorCanRewardAndDiscipline := some false } = some true := by
   rfl
 
 theorem article29_p4_simultaneous_membership_on_same_event_is_prohibited :
@@ -1453,15 +1453,18 @@ theorem article29_p11_campaign_and_non_campaign_replacement_routes_are_distinct 
     article29Paragraph11DeadlineMet
       { campaignPeriod := true, commission := .precinct, daysSinceVacancy := 10,
         monthsSinceVacancy := 0, primaryAppointingBodyMadeAppointment := some true,
-        fallbackAuthorityMadeAppointment := none, precinctReplacementDrawnFromReserve := none } = true ∧
+        fallbackAuthorityMadeAppointment := none, fallbackAuthorityCompetentForCommission := none,
+        precinctReplacementDrawnFromReserve := none } = true ∧
     article29Paragraph11DeadlineMet
       { campaignPeriod := false, commission := .precinct, daysSinceVacancy := 100,
         monthsSinceVacancy := 3, primaryAppointingBodyMadeAppointment := some true,
-        fallbackAuthorityMadeAppointment := none, precinctReplacementDrawnFromReserve := none } = true ∧
+        fallbackAuthorityMadeAppointment := none, fallbackAuthorityCompetentForCommission := none,
+        precinctReplacementDrawnFromReserve := none } = true ∧
     article29Paragraph11DeadlineMet
       { campaignPeriod := false, commission := .territorial, daysSinceVacancy := 30,
         monthsSinceVacancy := 1, primaryAppointingBodyMadeAppointment := some true,
-        fallbackAuthorityMadeAppointment := none, precinctReplacementDrawnFromReserve := none } = true := by
+        fallbackAuthorityMadeAppointment := none, fallbackAuthorityCompetentForCommission := none,
+        precinctReplacementDrawnFromReserve := none } = true := by
   decide
 
 theorem article29_p12_subject_commission_chair_requires_higher_education :

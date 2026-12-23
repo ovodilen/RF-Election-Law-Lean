@@ -82,6 +82,7 @@ class Article30SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("subjectActiveElectoralRight", source)
         self.assertIn("subjectRightToParticipateInReferendum", source)
         self.assertIn("article30_subject_contests_require_both_electoral_and_referendum_rights", source)
+        self.assertIn("article30_federal_referendum_has_no_paragraph4_franchise_test", source)
         self.assertIn("article30_130FZAppliesToAppointment", source)
         self.assertIn("article30_130fz_cutoff_is_strict", source)
         self.assertIn("article30ObserverListUses130FZWording", source)

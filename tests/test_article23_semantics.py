@@ -129,13 +129,13 @@ class Article23SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article23Semantics.lean")
         self.assertIn("| .p8 => []", source)
         self.assertIn("activeSemanticProvisionInventory", source)
-        self.assertIn('"status := .repealed"', self.read("RFElectionLaw/Article23.lean"))
+        self.assertIn("status := .repealed", self.read("RFElectionLaw/Article23.lean"))
 
     def test_source_and_transition_limits_are_explicit(self):
         source = self.read("RFElectionLaw/Article23Semantics.lean")
         self.assertIn("edition dated 26 July 2026", source)
         self.assertIn("29 May 2023", source)
-        self.assertIn("does not specify a referendum transition rule", source)
+        self.assertIn("does not specify a\nreferendum transition rule", source)
         self.assertNotIn("sorry", source)
         self.assertNotIn("axiom ", source)
         coverage = self.read("data/coverage.json")

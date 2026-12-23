@@ -51,9 +51,12 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19Paragraph2_1bAssessment",
             "article19Paragraph2_1cAssessment",
             "article19Paragraph2_1dAssessment",
+            "article19Paragraph2_1dAssessmentWithParagraph24",
+            "article19Paragraph2_1AssessmentWithParagraph24",
             "article19Paragraph2_1eAssessment",
             "article19Paragraph2_2Assessment",
             "article19Paragraph2_3Assessment",
+            "article19Paragraph2_3AssessmentWithParagraph24",
             "article19Paragraph2_4Assessment",
             "article19Paragraph3Assessment",
             "article19Paragraph4Assessment",
@@ -81,6 +84,8 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (
             "article19_p2_ordinary_limit_includes_exactly_three_thousand",
+            "article19_p21d_includes_the_express_paragraph24_case",
+            "article19_p23_paragraph24_case_can_establish_the_21d_ground",
             "article19_p2_p24_exception_requires_the_same_precinct_identifier",
             "article19_p2_p24_exception_is_bound_to_the_same_precinct_population",
             "article19_p2_federal_city_local_head_loses_competence_when_regional_law_assigns_it_elsewhere",

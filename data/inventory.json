@@ -434,10 +434,10 @@
       "permitted_reference_retrieval_status": "GARANT act page and indexed Article 1 excerpt retrieved; full Article 1 not archived",
       "permitted_reference_excerpt_audit_path": "data/tver_code_2025_2026_recent_amendments_audit.json",
       "target_articles": [
-        17,
-        24.1,
-        54,
-        61
+        "17",
+        "24.1",
+        "54",
+        "61"
       ],
       "effective_on": "2025-07-02"
     }

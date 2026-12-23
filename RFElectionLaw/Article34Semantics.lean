@@ -4,7 +4,7 @@ import RFElectionLaw.Article19Semantics
 /-!
 Clause-level executable semantics for Article 34 of Federal Law No. 67-FZ.
 
-Current-text reference: GARANT, Article 34:
+Current-text reference: ГАРАНТ (GARANT), Article 34:
 https://base.garant.ru/184566/caed1f338455c425853a4f32b00aa739/
 
 Cross-check of the current consolidated text (edition 26 July 2026):

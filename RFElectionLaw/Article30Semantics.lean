@@ -327,6 +327,7 @@ structure Article30DecisionDisclosureCase where
   decisionDirectlyRelatedToElectionOrReferendum : Bool
   decisionPublishedOrOtherwiseCommunicated : Option Bool
   transmittedToOtherMediaAsLawRequires : Option Bool
+  containsCandidatePersonalData : Bool
   candidatePassportSeriesOrNumberPublished : Option Bool
   candidatePassportIssueDatePublished : Option Bool
   candidatePassportIssuingAuthorityPublished : Option Bool
@@ -341,10 +342,16 @@ def article30Paragraph2DisclosureAssessment
     allRequired
       [ facts.decisionPublishedOrOtherwiseCommunicated
       , facts.transmittedToOtherMediaAsLawRequires
-      , negateFact facts.candidatePassportSeriesOrNumberPublished
-      , negateFact facts.candidatePassportIssueDatePublished
-      , negateFact facts.candidatePassportIssuingAuthorityPublished
-      , facts.candidateResidenceLocalitySubstitutedForFullAddress
+      , if facts.containsCandidatePersonalData then
+          assessmentAsRequiredFact
+            (allRequired
+              [ negateFact facts.candidatePassportSeriesOrNumberPublished
+              , negateFact facts.candidatePassportIssueDatePublished
+              , negateFact facts.candidatePassportIssuingAuthorityPublished
+              , facts.candidateResidenceLocalitySubstitutedForFullAddress
+              ])
+        else
+          some true
       ]
 
 structure Article30OfficialWebsiteCase where
@@ -466,7 +473,9 @@ structure Article30ObserverDirectionCase where
   receivingCommissionNamed : Option Bool
   absenceOfParagraph4RestrictionsRecorded : Option Bool
   passportOrSubstitutePresented : Option Bool
-  noAdditionalInformationOrSealDemanded : Option Bool
+  noAdditionalInformationDemanded : Option Bool
+  appointerIsCandidateProxyOrReferendumInitiativeGroup : Bool
+  sealWasDemandedFromAppointer : Option Bool
   deriving Repr
 
 def article30ObserverDirectionAssessment
@@ -479,7 +488,11 @@ def article30ObserverDirectionAssessment
     , facts.receivingCommissionNamed
     , facts.absenceOfParagraph4RestrictionsRecorded
     , facts.passportOrSubstitutePresented
-    , facts.noAdditionalInformationOrSealDemanded
+    , facts.noAdditionalInformationDemanded
+    , if facts.appointerIsCandidateProxyOrReferendumInitiativeGroup then
+        negateFact facts.sealWasDemandedFromAppointer
+      else
+        some true
     ]
 
 /-! Paragraph 7.1: current wording requires paper and machine-readable lists,
@@ -559,32 +572,44 @@ theorem article30_p8_federal_exception_can_satisfy_list_condition :
 the commission preserved access to each statutory mode of observation. An
 observer is not required to exercise every right. -/
 
+structure Article30ConditionalRightCase where
+  rightApplies : Option Bool
+  rightWasDenied : Option Bool
+  deriving Repr
+
+def article30ConditionalRightAssessment
+    (facts : Article30ConditionalRightCase) : Assessment :=
+  match facts.rightApplies with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true => assessmentOf (negateFact facts.rightWasDenied)
+
 structure Article30ObserverRightsCase where
-  voterListAndOutOfPremisesRegisterAccessPreserved : Option Bool
-  votingRoomPresencePreserved : Option Bool
-  ballotIssuanceObservationPreserved : Option Bool
-  outOfPremisesVotingPresencePreserved : Option Bool
-  countingAndProtocolObservationPreserved : Option Bool
-  protocolAndCertifiedCopyAccessPreserved : Option Bool
-  badgeRightPreserved : Option Bool
-  complaintRightPreserved : Option Bool
-  recountPresencePreserved : Option Bool
-  photoVideoRightPreserved : Option Bool
+  voterListAndOutOfPremisesRegisterAccess : Article30ConditionalRightCase
+  votingRoomPresence : Article30ConditionalRightCase
+  ballotIssuanceObservation : Article30ConditionalRightCase
+  outOfPremisesVotingPresence : Article30ConditionalRightCase
+  countingAndProtocolObservation : Article30ConditionalRightCase
+  protocolAndCertifiedCopyAccess : Article30ConditionalRightCase
+  badge : Article30ConditionalRightCase
+  complaint : Article30ConditionalRightCase
+  recountPresence : Article30ConditionalRightCase
+  photoVideo : Article30ConditionalRightCase
   deriving Repr
 
 def article30ObserverRightsAssessment
     (facts : Article30ObserverRightsCase) : Assessment :=
   allRequired
-    [ facts.voterListAndOutOfPremisesRegisterAccessPreserved
-    , facts.votingRoomPresencePreserved
-    , facts.ballotIssuanceObservationPreserved
-    , facts.outOfPremisesVotingPresencePreserved
-    , facts.countingAndProtocolObservationPreserved
-    , facts.protocolAndCertifiedCopyAccessPreserved
-    , facts.badgeRightPreserved
-    , facts.complaintRightPreserved
-    , facts.recountPresencePreserved
-    , facts.photoVideoRightPreserved
+    [ assessmentAsRequiredFact (article30ConditionalRightAssessment facts.voterListAndOutOfPremisesRegisterAccess)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.votingRoomPresence)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.ballotIssuanceObservation)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.outOfPremisesVotingPresence)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.countingAndProtocolObservation)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.protocolAndCertifiedCopyAccess)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.badge)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.complaint)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.recountPresence)
+    , assessmentAsRequiredFact (article30ConditionalRightAssessment facts.photoVideo)
     ]
 
 /-! Paragraph 10: the eight statutory prohibitions are modeled as prohibitions
@@ -612,6 +637,14 @@ def article30ObserverConductAssessment (facts : Article30ObserverConductCase) : 
     , negateFact facts.campaigned
     , negateFact facts.participatedInCommissionDecision
     ]
+
+def article30MediaParagraph1_1MeetingAccessAssessment
+    (isMediaRepresentative isParagraph1_2Proceeding : Bool)
+    (meetingAndDocumentAccessPreserved : Option Bool) : Assessment :=
+  if !isMediaRepresentative || isParagraph1_2Proceeding then
+    .notApplicable
+  else
+    assessmentOf meetingAndDocumentAccessPreserved
 
 /-! Paragraph 11: media representatives may inspect the specified
 commission protocols and receive copies, and may attend and report on

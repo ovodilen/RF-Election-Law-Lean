@@ -611,6 +611,23 @@ theorem article28_p13_majority_is_from_established_membership :
         newOfficersElectedUnderParagraph4Or8 := none } = .satisfied := by
   decide
 
+theorem article28_p13_officer_dismissal_secret_ballot_has_personal_request_exception :
+    article28Paragraph13Assessment
+      { decisionKind := .dismissElectedOfficeHolder
+        yesVotes := 8
+        establishedDecisiveVoteMembers := 14
+        officerDismissalBasedOnPersonalStatement := false
+        secretBallotUsedForOfficerDismissal := some false
+        newOfficersElectedUnderParagraph4Or8 := some true } = .violated ∧
+    article28Paragraph13Assessment
+      { decisionKind := .dismissElectedOfficeHolder
+        yesVotes := 8
+        establishedDecisiveVoteMembers := 14
+        officerDismissalBasedOnPersonalStatement := true
+        secretBallotUsedForOfficerDismissal := none
+        newOfficersElectedUnderParagraph4Or8 := some true } = .satisfied := by
+  decide
+
 theorem article28_p14_majority_is_from_present_members :
     article28Paragraph14Assessment
       { presentDecisiveVoteMembers := 8, yesVotes := 5 } = .satisfied ∧

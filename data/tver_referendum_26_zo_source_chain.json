@@ -70,10 +70,10 @@
         "byte_identity_with_user_supplied_copy_confirmed": true,
         "official_portal_source_provider": "pravo.gov.ru",
         "official_portal_source_class": "official_publication_unverified_transport",
-        "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified",
+        "source_policy_status": "user_supplied_copy_intake_only_excluded_from_normative_evidence",
         "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202207130015",
         "source_transport_authenticated": false,
-        "evidence_role": "The user-supplied file is retained as intake provenance only; its bytes match the separately archived PDF retrieved from the approved official publication host. Normative transcription uses the archived official-portal copy, with HTTP transport limitation recorded."
+        "evidence_role": "User-supplied comparison copy only; the normative text is sourced from the separate archived official publication PDF."
       },
       "law_83_zo_2023": {
         "source_kind": "user_supplied_scanned_publication_copy",
@@ -95,13 +95,13 @@
         "byte_identity_with_user_supplied_copy_confirmed": true,
         "official_portal_source_provider": "pravo.gov.ru",
         "official_portal_source_class": "official_publication_unverified_transport",
-        "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified",
+        "source_policy_status": "user_supplied_copy_intake_only_excluded_from_normative_evidence",
         "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202312260001",
         "source_transport_authenticated": false,
-        "evidence_role": "The user-supplied file is retained as intake provenance only; its bytes match the separately archived PDF retrieved from the approved official publication host. Normative transcription uses the archived official-portal copy, with HTTP transport limitation recorded."
+        "evidence_role": "User-supplied comparison copy only; the normative text is sourced from the separate archived official publication PDF."
       },
-      "evidence_role": "legacy_user_supplied_scans_retained_for_audit_not_used_as_current_normative_text_source",
-      "source_policy_status": "excluded_from_new_normative_transcription_until_revalidated_against_consultant_or_garant"
+      "evidence_role": "The uploaded PDFs are retained as intake provenance and byte-comparison copies only. Normative transcription uses the separate complete official-publication PDFs retrieved from publication.pravo.gov.ru; the retrieval transfer used HTTP without TLS authentication.",
+      "source_policy_status": "user_supplied_copy_intake_only_excluded_from_normative_evidence"
     },
     "prior_amendment_pdf_archive": {
       "law_26_zo_2022": {

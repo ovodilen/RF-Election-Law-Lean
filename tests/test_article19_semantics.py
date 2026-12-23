@@ -80,6 +80,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p2_ordinary_limit_includes_exactly_three_thousand",
             "article19_p2_more_than_three_thousand_needs_exception",
             "article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct",
+            "article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct",
             "article19_p21b_thresholds_are_exact",
             "article19_p21c_requires_reduction_to_exactly_fifteen_hundred",
             "article19_p22_exceptional_boundary_is_seventy_days",

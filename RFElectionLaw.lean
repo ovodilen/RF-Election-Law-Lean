@@ -32,6 +32,7 @@ import RFElectionLaw.Article18
 import RFElectionLaw.Article19
 import RFElectionLaw.Article19Semantics
 import RFElectionLaw.Article20
+import RFElectionLaw.Article20Semantics
 import RFElectionLaw.Article21
 import RFElectionLaw.Article21Semantics
 import RFElectionLaw.Article22

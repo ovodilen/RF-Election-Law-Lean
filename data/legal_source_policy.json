@@ -58,6 +58,7 @@
   "rules": [
     "Нормативные тексты, редакции, тексты поправок и сведения об их опубликовании для дальнейшей работы берутся только с pravo.gov.ru, consultant.ru или garant.ru.",
     "pravo.gov.ru является источником официальной публикации. Если доступна официальная публикация, сохраняются её точный URL, номер публикации, дата и исходные байты.",
+    "Полный файл официальной публикации, полученный с publication.pravo.gov.ru по HTTP, может использоваться для дословной транскрипции только с отдельной маркировкой source_class=official_publication_unverified_transport, точным retrieval_url, SHA-256 и явным transport_authenticated=false. Такая запись подтверждает, что файл получен с разрешённого домена и сохранён без изменения, но не аутентифицирует сервер по TLS и не подтверждает криптографическую подпись документа.",
     "consultant.ru и garant.ru разрешены как источники полного текста, статей, текста операций поправок, редакционных заголовков и истории изменений.",
     "Копия с consultant.ru или garant.ru должна быть обозначена как текст из соответствующей правовой системы, а не как байты официального опубликования. Сохраняются URL, дата получения, заявленная редакция и SHA-256 локального файла.",
     "Если заголовок текста указывает редакцию раньше, чем последняя поправка в истории документа, такой текст нельзя называть действующей сводной редакцией. Последующие поправки требуется отдельно открыть на разрешённом источнике и сверить постатейно.",
@@ -87,7 +88,6 @@
       "RFElectionLaw/TverReferendum/Amendment75ZOArticles51_55_Appendices1_2.lean",
       "RFElectionLaw/TverReferendum/Amendment75ZOApplicationAudit.lean",
       "RFElectionLaw/TverReferendum/Amendment75ZOMasterApplicationRegister.lean",
-      "RFElectionLaw/TverReferendum/PriorAmendmentOperations.lean",
       "RFElectionLaw/TverReferendum/PriorAmendmentApplicationAudit.lean",
       "data/upstream-source-manifest.json",
       "docs/UPSTREAM_SOURCE_ARCHIVE.md",
@@ -107,7 +107,8 @@
   "source_classification": {
     "official_publication": "Точный опубликованный документ, размещённый на pravo.gov.ru.",
     "permitted_reference_text": "Текст или история редакций, опубликованные в ConsultantPlus либо ГАРАНТ; не тождественен официальному бинарному файлу.",
-    "unverified_or_stale": "Текстовая копия, для которой редакционный заголовок, история изменений или исходные байты не подтверждают нужную редакцию."
+    "unverified_or_stale": "Текстовая копия, для которой редакционный заголовок, история изменений или исходные байты не подтверждают нужную редакцию.",
+    "official_publication_unverified_transport": "Полный файл официальной публикации, полученный с pravo.gov.ru по HTTP. Разрешён для дословной транскрипции с явным указанием неаутентифицированного транспорта; не называть TLS-проверенным источником. Сам по себе не доказывает текущую сводную редакцию базового закона."
   },
   "permitted_source_reviews": [
     "data/tver_referendum_75_zo_garant_review.json",

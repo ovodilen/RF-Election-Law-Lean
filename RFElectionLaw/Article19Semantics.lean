@@ -187,11 +187,16 @@ def paragraph2AuthorityAllowed (caseData : Paragraph2Case) : Option Bool :=
       caseData.subjectLawAuthorizesFederalCityExecutive
   | _, _ => some false
 
+def paragraph24ExceptionEvidence : Assessment → Option Bool
+  | .satisfied => some true
+  | .violated | .notApplicable => some false
+  | .unresolved => none
+
 def paragraph2PopulationAllowed (caseData : Paragraph2Case) : Option Bool :=
   if caseData.registeredElectorsOnPrecinct ≤ 3000 then
     some true
   else
-    assessmentAsRequiredFact caseData.paragraph24AboveLimitException
+    paragraph24ExceptionEvidence caseData.paragraph24AboveLimitException
 
 def paragraph2BoundaryCorrectionSatisfied (caseData : Paragraph2Case) : Option Bool :=
   match caseData.precinctBoundaryCrossesElectoralDistrict with
@@ -660,7 +665,7 @@ def article19Paragraph5DetentionAssessment
     | some .article64Paragraph17
     | some .article66Paragraph19
     | some .article65Paragraph17 => .satisfied
-    | some .other => .violated
+    | some .other => .notApplicable
     | none => .unresolved
 
 def article19Paragraph5Assessment

@@ -304,16 +304,17 @@ def article29Paragraph2Assessment
 structure Article29SubordinationFacts where
   superiorCanHireOrDismiss : Option Bool
   superiorCanIssueBindingOrders : Option Bool
-  superiorCanRewardOrDiscipline : Option Bool
+  superiorCanRewardAndDiscipline : Option Bool
   deriving Repr
 
-/-- Paragraph 3 is an alternative test: any one of the listed managerial
-powers is enough to constitute immediate subordination. -/
+/-- Paragraph 3 is an alternative test: hiring/dismissal authority, mandatory
+orders, or the combined incentive-and-discipline authority establishes direct
+subordination. -/
 def article29Paragraph3IsDirectSubordination
     (facts : Article29SubordinationFacts) : Option Bool :=
   article29OrFact facts.superiorCanHireOrDismiss
     (article29OrFact facts.superiorCanIssueBindingOrders
-      facts.superiorCanRewardOrDiscipline)
+      facts.superiorCanRewardAndDiscipline)
 
 def article29Paragraph3Assessment
     (facts : Article29SubordinationFacts) : Article29Assessment :=
@@ -538,6 +539,7 @@ structure Article29Paragraph11Facts where
   monthsSinceVacancy : Nat
   primaryAppointingBodyMadeAppointment : Option Bool
   fallbackAuthorityMadeAppointment : Option Bool
+  fallbackAuthorityCompetentForCommission : Option Bool
   precinctReplacementDrawnFromReserve : Option Bool
   deriving Repr
 
@@ -559,6 +561,7 @@ def article29Paragraph11Assessment
       else
         article29AssessmentOfRequirements
           [ facts.fallbackAuthorityMadeAppointment
+          , facts.fallbackAuthorityCompetentForCommission
           , if facts.commission == .precinct then facts.precinctReplacementDrawnFromReserve
             else some true
           ]
@@ -795,8 +798,20 @@ def article29Paragraph15_5Assessment
   if !facts.worksFullTimeInCoveredCommission then .notApplicable
   else article29FromFact facts.compliesWithAntiCorruptionAndForeignAssetRestrictions
 
+inductive Article29SupportComparator where
+  | centralCommission
+  | subjectCommission
+  | territorialCommission
+  | otherPermanentLegalEntityCommission
+  deriving BEq, DecidableEq, Repr
+
+def article29Paragraph16HasExpressComparator
+    (comparator : Article29SupportComparator) : Bool :=
+  comparator != .otherPermanentLegalEntityCommission
+
 structure Article29Paragraph16Facts where
   recipientIsCoveredFullTimeMember : Bool
+  comparator : Article29SupportComparator
   stateBodyTakesMaterialAndSocialSupportMeasures : Option Bool
   levelMeetsStatutoryComparator : Option Bool
   payEstablishedByCompetentFederalOrRegionalAct : Option Bool
@@ -808,7 +823,9 @@ def article29Paragraph16Assessment
   else
     article29AssessmentOfRequirements
       [ facts.stateBodyTakesMaterialAndSocialSupportMeasures
-      , facts.levelMeetsStatutoryComparator
+      , if article29Paragraph16HasExpressComparator facts.comparator then
+          facts.levelMeetsStatutoryComparator
+        else some true
       , facts.payEstablishedByCompetentFederalOrRegionalAct
       ]
 
@@ -818,18 +835,23 @@ structure Article29Paragraph16_1Facts where
   jobOrPensionTransitionWithinThreeMonths : Option Bool
   monthsOfRetainedPayAndSupport : Nat
   continuousServiceGapWithinThreeMonths : Option Bool
+  otherPermanentLegalEntityCommissionMember : Bool
+  subjectLawEstablishesEquivalentGuarantees : Option Bool
   deriving Repr
 
 def article29Paragraph16_1Assessment
     (facts : Article29Paragraph16_1Facts) : Article29Assessment :=
-  if !facts.formerFullTimeCecOfficeHolder then .notApplicable
-  else
+  if facts.formerFullTimeCecOfficeHolder then
     article29AssessmentOfRequirements
       [ facts.cecTermEndedAndMemberNotReappointed
       , facts.jobOrPensionTransitionWithinThreeMonths
       , some (facts.monthsOfRetainedPayAndSupport ≤ 3)
       , facts.continuousServiceGapWithinThreeMonths
       ]
+  else if facts.otherPermanentLegalEntityCommissionMember then
+    article29FromFact facts.subjectLawEstablishesEquivalentGuarantees
+  else
+    .notApplicable
 
 structure Article29Paragraph17Facts where
   additionalPaymentMade : Bool

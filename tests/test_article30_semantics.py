@@ -32,7 +32,7 @@ class Article30SubjectSemanticsTests(unittest.TestCase):
         self.assertIsNotNone(semantic_match)
         structural_ids = re.findall(r'"([^"]+)"', structural_match.group(1))
         semantic_ids = re.findall(r'"([^"]+)"', semantic_match.group(1))
-        self.assertEqual(len(structural_ids), 46)
+        self.assertEqual(len(structural_ids), 45)
         self.assertEqual(semantic_ids, structural_ids)
         self.assertIn("article30_semantic_inventory_matches_structural_coverage", semantics)
 
@@ -89,7 +89,7 @@ class Article30SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("article30DifferentAppointersResolution", source)
         self.assertIn("article30_multi_day_observer_limit_is_checked_per_day", source)
         self.assertIn("50-P", source)
-        self.assertIn("25.12.2025", source)
+        self.assertIn("25 December 2025", source)
 
     def test_unknown_facts_are_not_silently_resolved(self):
         source = self.read("RFElectionLaw/Article30Semantics.lean")

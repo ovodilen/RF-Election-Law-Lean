@@ -380,14 +380,17 @@ def article22Paragraph9Assessment (caseData : Paragraph9Case) : Assessment :=
       match caseData.commission with
       | .subject | .territorial | .precinct => some true
       | .district | .other => some false
+    let proposalWindowConsistent :=
+      match caseData.proposalWindowStartsDaysAfterOfficialResults,
+        caseData.proposalWindowDurationDays,
+        caseData.proposalWindowEndsDaysAfterOfficialResults with
+      | some startDay, some durationDays, some endDay =>
+          some (durationDays == 30 && endDay == startDay + durationDays && endDay ≤ 60)
+      | _, _, _ => none
     allRequired
       [ coveredCommission
       , negateFact caseData.newCompositionFormedBeforeOfficialResultsPublished
-      , caseData.proposalWindowStartsDaysAfterOfficialResults.map
-          (fun days => decide (0 ≤ days))
-      , caseData.proposalWindowDurationDays.map (fun days => decide (days == 30))
-      , caseData.proposalWindowEndsDaysAfterOfficialResults.map
-          (fun days => decide (days ≤ 60))
+      , proposalWindowConsistent
       , caseData.firstMeetingDaysAfterCampaignEnd.map
           (fun days => decide (days ≤ 10))
       ]

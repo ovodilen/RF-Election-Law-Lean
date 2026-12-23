@@ -11,6 +11,8 @@ import RFElectionLaw.Article11_1
 import RFElectionLaw.Article12
 import RFElectionLaw.Semantics.Core
 import RFElectionLaw.Semantics.Deontic
+import RFElectionLaw.Semantics.Soundness
+import RFElectionLaw.Semantics.SoundnessExamples
 import RFElectionLaw.Article12Semantics
 import RFElectionLaw.Article29Semantics
 import RFElectionLaw.Article13

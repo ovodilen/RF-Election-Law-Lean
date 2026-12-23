@@ -313,7 +313,9 @@ chair/deputy/secretary requires a secret ballot unless based on a personal
 statement; new officers are then elected under paragraphs 4 and 8. -/
 
 inductive Article28QualifiedDecision where
-  | electAppointDismissChairOrDeputyOrSecretary
+  | electOfficeHolder
+  | appointOfficeHolder
+  | dismissElectedOfficeHolder
   | proposeCandidatesForCommissionOffice
   | financialSupportForElectionOrReferendum
   | registerCandidateOrList
@@ -328,7 +330,6 @@ structure Paragraph13Case where
   decisionKind : Article28QualifiedDecision
   yesVotes : Nat
   establishedDecisiveVoteMembers : Nat
-  dismissesOfficerPreviouslyElectedByCommission : Bool
   officerDismissalBasedOnPersonalStatement : Bool
   secretBallotUsedForOfficerDismissal : Option Bool
   newOfficersElectedUnderParagraph4Or8 : Option Bool
@@ -341,14 +342,14 @@ def article28Paragraph13Assessment (caseData : Paragraph13Case) : Assessment :=
   allRequired
     [ some (article28EstablishedMajority
         caseData.yesVotes caseData.establishedDecisiveVoteMembers)
-    , if caseData.dismissesOfficerPreviouslyElectedByCommission &&
-          !caseData.officerDismissalBasedOnPersonalStatement then
-        allRequired
-          [ caseData.secretBallotUsedForOfficerDismissal
-          , caseData.newOfficersElectedUnderParagraph4Or8
-          ]
-      else
-        .satisfied
+    , match caseData.decisionKind with
+      | .dismissElectedOfficeHolder =>
+          allRequired
+            [ requiredWhen (some (!caseData.officerDismissalBasedOnPersonalStatement))
+                caseData.secretBallotUsedForOfficerDismissal
+            , caseData.newOfficersElectedUnderParagraph4Or8
+            ]
+      | _ => .satisfied
     ]
 
 /-! Paragraph 14: all non-enumerated matters are decided by a majority of
@@ -597,7 +598,6 @@ theorem article28_p13_majority_is_from_established_membership :
       { decisionKind := .financialSupportForElectionOrReferendum
         yesVotes := 7
         establishedDecisiveVoteMembers := 14
-        dismissesOfficerPreviouslyElectedByCommission := false
         officerDismissalBasedOnPersonalStatement := false
         secretBallotUsedForOfficerDismissal := none
         newOfficersElectedUnderParagraph4Or8 := none } = .violated ∧

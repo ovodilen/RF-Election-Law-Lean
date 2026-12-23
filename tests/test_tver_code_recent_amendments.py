@@ -71,13 +71,54 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
         self.assertFalse(source["exact_article_1_text_retrieved"])
         self.assertIsNone(source["official_publication_number"])
 
-    def test_34zo_and_54zo_remain_metadata_only(self):
-        for source_id in (
-            "tver-code-amendment-34-zo-2026",
-            "tver-code-amendment-54-zo-2024",
-        ):
-            source = self._source(source_id)
-            self.assertEqual(source["text_status"], "permitted_reference_locator_found_text_not_retrieved")
+    def test_34zo_consultant_summary_records_fund_limits_without_claiming_exact_text(self):
+        source = self._source("tver-code-amendment-34-zo-2026")
+        cross = source["permitted_reference_cross_check"]
+        self.assertEqual(cross["provider"], "consultant.ru")
+        self.assertEqual(
+            cross["source_url"],
+            "https://www.consultant.ru/law/review/reg/rlaw/rlaw4362026-06-19.html",
+        )
+        self.assertEqual(cross["source_class"], "permitted_reference_editorial_summary")
+        self.assertFalse(cross["exact_article_1_text_retrieved"])
+        self.assertEqual(
+            cross["reported_limits_thousand_rub"],
+            {
+                "governor_candidate": {"previous": 60000, "current": 90000},
+                "regional_list_electoral_association": {"previous": 50000, "current": 80000},
+                "legislative_assembly_candidate": {"previous": 5000, "current": 8000},
+            },
+        )
+        self.assertEqual(source["official_publication"]["number"], "6900202606160002")
+
+    def test_1zo_consultant_review_is_only_editorial_cross_check(self):
+        source = self._source("tver-code-amendment-1-zo-2026")
+        cross = source["permitted_reference_cross_check"]
+        self.assertEqual(cross["provider"], "consultant.ru")
+        self.assertEqual(
+            cross["source_url"],
+            "https://www.consultant.ru/law/review/reg/rlaw/rlaw4362026-02-27.html",
+        )
+        self.assertIn("города Торжка", cross["summary"])
+        self.assertFalse(cross["exact_article_1_text_retrieved"])
+        self.assertIsNone(cross["official_publication_number"])
+        self.assertFalse(source["exact_article_1_text_retrieved"])
+
+    def test_54zo_official_publication_metadata_is_retrieved_but_text_is_not(self):
+        source = self._source("tver-code-amendment-54-zo-2024")
+        self.assertEqual(source["official_publication"]["number"], "6900202412210005")
+        self.assertEqual(source["official_publication"]["date"], "2024-12-21")
+        self.assertEqual(source["official_publication"]["provider"], "pravo.gov.ru")
+        self.assertFalse(source["full_article_1_retrieved"])
+        self.assertEqual(source["text_status"], "permitted_reference_locator_found_text_not_retrieved")
+
+    def test_cross_check_registry_contains_only_approved_consultant_hosts(self):
+        cross_checks = self.audit["permitted_reference_cross_checks"]
+        self.assertEqual(len(cross_checks), 2)
+        for cross in cross_checks:
+            self.assertEqual(cross["provider"], "consultant.ru")
+            self.assertTrue(cross["source_url"].startswith("https://www.consultant.ru/"))
+            self.assertFalse(cross["exact_normative_text"])
 
     def test_five_preamble_omissions_are_confirmed_but_not_substantively_resolved(self):
         comparison = self.audit["preamble_reconciliation"]

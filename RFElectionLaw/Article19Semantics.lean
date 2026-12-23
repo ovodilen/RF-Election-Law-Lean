@@ -312,7 +312,7 @@ def article19Paragraph2_1cAssessment (caseData : Paragraph21GroundFacts) : Asses
     caseData.participantsBeforeReduction caseData.participantsAfterReduction))
 
 def article19Paragraph2_1dAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
-  assessmentOf (paragraph21dGround caseData)
+  assessmentOf (paragraph21dGround caseData.purposeIsToIncreaseElectorsOnPrecinct)
 
 def article19Paragraph2_1eAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
   assessmentOf (paragraph21eGround caseData)
@@ -442,13 +442,15 @@ def article19Paragraph2_3Assessment (caseData : Paragraph23Case) : Assessment :=
 theorem article19_p23_other_ground_does_not_trigger_approvals :
     article19Paragraph2_3Assessment
       { ground := .other
-        groundFacts := { municipalBoundaryChangedOrTransformedOrAbolished := some false
+        groundFacts := {
+          municipalBoundaryChangedOrTransformedOrAbolished := some false
           registeredEligibleParticipantsOnPrecinct := 1000
           participantsBeforeReduction := 1000
           participantsAfterReduction := 1000
           purposeIsToIncreaseElectorsOnPrecinct := some false
           newHousingPutIntoService := some false
-          votingPremisesNeedReplacement := some false }
+          votingPremisesNeedReplacement := some false
+        }
         territory := .municipalDistrict
         numberOfPrecinctsIncreased := some true
         subjectElectionCommissionApproval := none
@@ -459,13 +461,15 @@ theorem article19_p23_other_ground_does_not_trigger_approvals :
 theorem article19_p23_federal_campaign_prohibits_triggered_decision :
     article19Paragraph2_3Assessment
       { ground := .subparagraphD
-        groundFacts := { municipalBoundaryChangedOrTransformedOrAbolished := some false
+        groundFacts := {
+          municipalBoundaryChangedOrTransformedOrAbolished := some false
           registeredEligibleParticipantsOnPrecinct := 1000
           participantsBeforeReduction := 1000
           participantsAfterReduction := 1000
           purposeIsToIncreaseElectorsOnPrecinct := some true
           newHousingPutIntoService := some false
-          votingPremisesNeedReplacement := some false }
+          votingPremisesNeedReplacement := some false
+        }
         territory := .municipalDistrict
         numberOfPrecinctsIncreased := some true
         subjectElectionCommissionApproval := some true
@@ -477,13 +481,15 @@ theorem article19_p23_federal_campaign_prohibits_triggered_decision :
 theorem article19_p23_requires_the_selected_21c_ground :
     article19Paragraph2_3Assessment
       { ground := .subparagraphC
-        groundFacts := { municipalBoundaryChangedOrTransformedOrAbolished := some false
+        groundFacts := {
+          municipalBoundaryChangedOrTransformedOrAbolished := some false
           registeredEligibleParticipantsOnPrecinct := 1000
           participantsBeforeReduction := 1000
           participantsAfterReduction := 1000
           purposeIsToIncreaseElectorsOnPrecinct := some false
           newHousingPutIntoService := some false
-          votingPremisesNeedReplacement := some false }
+          votingPremisesNeedReplacement := some false
+        }
         territory := .municipalDistrict
         numberOfPrecinctsIncreased := some true
         subjectElectionCommissionApproval := none

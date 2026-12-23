@@ -273,6 +273,7 @@ theorem article19_p2_federal_city_local_head_loses_competence_when_regional_law_
         authority := .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := some true
         territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
         registeredEligibleParticipantsOnPrecinct := 1000
         paragraph24AboveLimitException := .notApplicable
         maximumConvenienceEnsured := some true
@@ -518,36 +519,6 @@ theorem article19_p23_requires_the_selected_21c_ground :
 
 
 
-
-theorem article19_p23_paragraph24_case_can_establish_the_21d_ground :
-    article19Paragraph2_3AssessmentWithParagraph24
-      { caseData :=
-          { ground := .subparagraphD
-            groundFacts := {
-              precinctKey := "precinct-A"
-              territory := .intracityFederalCity
-              municipalBoundaryChangedOrTransformedOrAbolished := some false
-              registeredEligibleParticipantsOnPrecinct := 3001
-              participantsBeforeReduction := 3001
-              participantsAfterReduction := 3001
-              purposeIsToIncreaseElectorsOnPrecinct := some false
-              newHousingPutIntoService := some false
-              votingPremisesNeedReplacement := some false }
-            territory := .intracityFederalCity
-            numberOfPrecinctsIncreased := some true
-            subjectElectionCommissionApproval := some true
-            cecApprovalAfterSubjectCommission := some true
-            federalGovernmentElectionCampaign := some false }
-        exceptionCase := some
-          { precinctKey := "precinct-A"
-            location := .federalCity
-            territory := .intracityFederalCity
-            electorsInUrbanDistrict := 0
-            eligibleParticipantsOnPrecinct := 3001
-            subjectElectionCommissionApproval := some true
-            cecApprovalAfterSubjectCommission := some true
-            maximumConvenienceEnsured := some true } } = .satisfied := by
-  rfl
 
 
 theorem article19_p23_outside_territory_does_not_trigger_sequential_approvals :
@@ -809,6 +780,36 @@ def article19Paragraph2_3AssessmentWithParagraph24
         , combined.caseData.cecApprovalAfterSubjectCommission
         , negateFact combined.caseData.federalGovernmentElectionCampaign
         ]
+
+theorem article19_p23_paragraph24_case_can_establish_the_21d_ground :
+    article19Paragraph2_3AssessmentWithParagraph24
+      { caseData :=
+          { ground := .subparagraphD
+            groundFacts := {
+              precinctKey := "precinct-A"
+              territory := .intracityFederalCity
+              municipalBoundaryChangedOrTransformedOrAbolished := some false
+              registeredEligibleParticipantsOnPrecinct := 3001
+              participantsBeforeReduction := 3001
+              participantsAfterReduction := 3001
+              purposeIsToIncreaseElectorsOnPrecinct := some false
+              newHousingPutIntoService := some false
+              votingPremisesNeedReplacement := some false }
+            territory := .intracityFederalCity
+            numberOfPrecinctsIncreased := some true
+            subjectElectionCommissionApproval := some true
+            cecApprovalAfterSubjectCommission := some true
+            federalGovernmentElectionCampaign := some false }
+        exceptionCase := some
+          { precinctKey := "precinct-A"
+            location := .federalCity
+            territory := .intracityFederalCity
+            electorsInUrbanDistrict := 0
+            eligibleParticipantsOnPrecinct := 3001
+            subjectElectionCommissionApproval := some true
+            cecApprovalAfterSubjectCommission := some true
+            maximumConvenienceEnsured := some true } } = .satisfied := by
+  rfl
 
 
 theorem article19_p21d_includes_the_express_paragraph24_case :

@@ -33,7 +33,7 @@ inductive NormativeForce where
   deriving BEq, DecidableEq, Repr
 
 /-- The lexical NormKind layer is mapped without silently upgrading .other. -/
-def NormKind.semanticForce : NormKind → Option NormativeForce
+def RFElectionLaw.LegalNorm.NormKind.semanticForce : NormKind → Option NormativeForce
   | .duty => some .duty
   | .prohibition => some .prohibition
   | .permission => some .permission

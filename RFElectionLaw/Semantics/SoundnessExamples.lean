@@ -238,4 +238,40 @@ theorem out_of_domain_cases_do_not_evaluate_rules :
       result.conflictingProvisions = [] := by
   decide
 
+
+/-- The evaluator also reports a rule whose outcome clashes with itself. -/
+def selfClashingRelation : ExampleOutcome → ExampleOutcome → Bool
+  | .mayAct, .mayAct => true
+  | _, _ => false
+
+def selfClashingLaw : Law ExampleCase ExampleOutcome :=
+  {
+    domain := fun case => case != .outside
+    rules := [permissionRule]
+    clashes := selfClashingRelation
+  }
+
+def selfClashWitness : ContradictionWitness selfClashingLaw :=
+  {
+    case := .included
+    inDomain := rfl
+    left := permissionRule
+    leftInRules := by simp [selfClashingLaw]
+    leftApplies := rfl
+    right := permissionRule
+    rightInRules := by simp [selfClashingLaw]
+    rightApplies := rfl
+    clashes := rfl
+  }
+
+theorem self_clash_refutes_consistency :
+    ¬ Law.Consistent selfClashingLaw :=
+  selfClashWitness.not_consistent
+
+theorem finite_audit_reports_self_clash :
+    selfClashingLaw.auditOn [.included] =
+      [.conflictingRules .included
+        [("example:permission", "example:permission")]] := by
+  decide
+
 end RFElectionLaw.Semantics.SoundnessExamples

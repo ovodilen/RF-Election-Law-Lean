@@ -110,6 +110,7 @@ structure Paragraph4Case where
   additionalVerificationRequired : Option Bool
   decisionMade : Option Bool
   daysElapsedBeforeDecision : Nat
+  complaintAllegesViolationByCandidateAssociationOrInitiativeGroup : Option Bool
   respondentIsCandidateAssociationOrInitiativeGroup : Option Bool
   respondentNotifiedImmediately : Option Bool
   opportunityToExplainProvided : Option Bool
@@ -132,14 +133,18 @@ def article20Paragraph4DecisionAssessment (caseData : Paragraph4Case) : Assessme
   | none => .unresolved
 
 def article20Paragraph4RespondentAssessment (caseData : Paragraph4Case) : Assessment :=
-  match caseData.respondentIsCandidateAssociationOrInitiativeGroup with
-  | some true =>
-      allRequired
-        [ caseData.respondentNotifiedImmediately
-        , caseData.opportunityToExplainProvided
-        ]
+  match caseData.complaintAllegesViolationByCandidateAssociationOrInitiativeGroup with
   | some false => .notApplicable
   | none => .unresolved
+  | some true =>
+      match caseData.respondentIsCandidateAssociationOrInitiativeGroup with
+      | some true =>
+          allRequired
+            [ caseData.respondentNotifiedImmediately
+            , caseData.opportunityToExplainProvided
+            ]
+      | some false => .violated
+      | none => .unresolved
 
 def article20Paragraph4Assessment (caseData : Paragraph4Case) : Assessment :=
   match andFact caseData.commissionWithinCompetence
@@ -182,6 +187,7 @@ theorem article20_p4_additional_check_decision_limit_is_ten_days :
         additionalVerificationRequired := some true
         decisionMade := some true
         daysElapsedBeforeDecision := 10
+        complaintAllegesViolationByCandidateAssociationOrInitiativeGroup := some false
         respondentIsCandidateAssociationOrInitiativeGroup := some false
         respondentNotifiedImmediately := none
         opportunityToExplainProvided := none }) = .satisfied ∧
@@ -196,6 +202,7 @@ theorem article20_p4_additional_check_decision_limit_is_ten_days :
         additionalVerificationRequired := some true
         decisionMade := some true
         daysElapsedBeforeDecision := 11
+        complaintAllegesViolationByCandidateAssociationOrInitiativeGroup := some false
         respondentIsCandidateAssociationOrInitiativeGroup := some false
         respondentNotifiedImmediately := none
         opportunityToExplainProvided := none }) = .violated := by
@@ -213,6 +220,7 @@ theorem article20_p4_candidate_complaint_requires_notice_and_explanation_opportu
         additionalVerificationRequired := some false
         decisionMade := none
         daysElapsedBeforeDecision := 0
+        complaintAllegesViolationByCandidateAssociationOrInitiativeGroup := some true
         respondentIsCandidateAssociationOrInitiativeGroup := some true
         respondentNotifiedImmediately := some true
         opportunityToExplainProvided := some false } = .violated := by
@@ -761,7 +769,6 @@ inductive FundingCommissionType where
 
 structure Paragraph14Case where
   commission : FundingCommissionType
-  federalElectionOrReferendumWork : Bool
   federalBudgetAppropriationExists : Option Bool
   subjectBudgetAppropriationExists : Option Bool
   cecDeterminedFederalTransferProcedureAndAmount : Option Bool
@@ -775,15 +782,9 @@ def article20Paragraph14Assessment (caseData : Paragraph14Case) : Assessment :=
   | .subjectCommission =>
       allRequired
         [ caseData.subjectBudgetAppropriationExists
-        , if caseData.federalElectionOrReferendumWork then
-            assessmentAsRequiredFact
-              (allRequired
-                [ caseData.federalBudgetAppropriationExists
-                , caseData.cecDeterminedFederalTransferProcedureAndAmount
-                , caseData.federalTransferWithinFederalAppropriations
-                ])
-          else
-            some true
+        , caseData.federalBudgetAppropriationExists
+        , caseData.cecDeterminedFederalTransferProcedureAndAmount
+        , caseData.federalTransferWithinFederalAppropriations
         ]
   | .permanentTerritorialCommissionLegalEntity =>
       assessmentOf caseData.subjectBudgetAppropriationExists
@@ -792,7 +793,6 @@ def article20Paragraph14Assessment (caseData : Paragraph14Case) : Assessment :=
 theorem article20_p14_subject_commission_needs_both_budget_routes :
     article20Paragraph14Assessment
       { commission := .subjectCommission
-        federalElectionOrReferendumWork := true
         federalBudgetAppropriationExists := some true
         subjectBudgetAppropriationExists := some false
         cecDeterminedFederalTransferProcedureAndAmount := some true
@@ -800,21 +800,10 @@ theorem article20_p14_subject_commission_needs_both_budget_routes :
   rfl
 
 
-theorem article20_p14_subject_only_work_does_not_require_federal_transfer :
-    article20Paragraph14Assessment
-      { commission := .subjectCommission
-        federalElectionOrReferendumWork := false
-        federalBudgetAppropriationExists := none
-        subjectBudgetAppropriationExists := some true
-        cecDeterminedFederalTransferProcedureAndAmount := none
-        federalTransferWithinFederalAppropriations := none } = .satisfied := by
-  rfl
-
 
 theorem article20_p14_permanent_tik_funding_is_from_subject_budget :
     article20Paragraph14Assessment
       { commission := .permanentTerritorialCommissionLegalEntity
-        federalElectionOrReferendumWork := false
         federalBudgetAppropriationExists := none
         subjectBudgetAppropriationExists := some true
         cecDeterminedFederalTransferProcedureAndAmount := none
@@ -1297,17 +1286,17 @@ inductive ESIADataField where
   | patronymic
   | dateOfBirth
   | placeOfResidence
-  | passportSeries
-  | passportNumber
-  | passportIssueDate
+  | identityDocumentSeries
+  | identityDocumentNumber
+  | identityDocumentIssueDate
   | snils
   deriving BEq, DecidableEq, Repr
 
 def article20Paragraph20_1RequiredFields (hasPatronymic : Bool) : List ESIADataField :=
   [ .surname, .firstName ] ++
   (if hasPatronymic then [.patronymic] else []) ++
-  [ .dateOfBirth, .placeOfResidence, .passportSeries, .passportNumber,
-    .passportIssueDate, .snils ]
+  [ .dateOfBirth, .placeOfResidence, .identityDocumentSeries, .identityDocumentNumber,
+    .identityDocumentIssueDate, .snils ]
 
 def article20Paragraph20_1FieldsComplete
     (hasPatronymic : Bool) (providedFields : List ESIADataField) : Bool :=
@@ -1321,7 +1310,7 @@ structure Paragraph20_1Case where
   recipientIsCentralElectionCommission : Option Bool
   agreementBetweenOperatorAndCecExists : Option Bool
   agreementSetsProcedureAndComposition : Option Bool
-  passportOrReplacementDocumentAvailable : Option Bool
+  identityDocumentOrReplacementAvailable : Option Bool
   dataUsedToCompareWithGasVyboryAndUpdateIt : Option Bool
   personHasPatronymic : Bool
   fieldsProvided : List ESIADataField
@@ -1335,7 +1324,7 @@ def article20Paragraph20_1Assessment (caseData : Paragraph20_1Case) : Assessment
         , caseData.recipientIsCentralElectionCommission
         , caseData.agreementBetweenOperatorAndCecExists
         , caseData.agreementSetsProcedureAndComposition
-        , caseData.passportOrReplacementDocumentAvailable
+        , caseData.identityDocumentOrReplacementAvailable
         , caseData.dataUsedToCompareWithGasVyboryAndUpdateIt
         , some (article20Paragraph20_1FieldsComplete
             caseData.personHasPatronymic caseData.fieldsProvided)
@@ -1347,16 +1336,16 @@ def article20Paragraph20_1Assessment (caseData : Paragraph20_1Case) : Assessment
 theorem article20_p201_requires_all_named_identity_fields :
     article20Paragraph20_1FieldsComplete true
       [.surname, .firstName, .patronymic, .dateOfBirth, .placeOfResidence,
-       .passportSeries, .passportNumber, .passportIssueDate, .snils] = true ∧
+       .identityDocumentSeries, .identityDocumentNumber, .identityDocumentIssueDate, .snils] = true ∧
     article20Paragraph20_1FieldsComplete true
       [.surname, .firstName, .dateOfBirth, .placeOfResidence,
-       .passportSeries, .passportNumber, .passportIssueDate, .snils] = false := by
+       .identityDocumentSeries, .identityDocumentNumber, .identityDocumentIssueDate, .snils] = false := by
   decide
 
 theorem article20_p201_optional_patronymic_is_not_required_when_absent :
     article20Paragraph20_1FieldsComplete false
       [.surname, .firstName, .dateOfBirth, .placeOfResidence,
-       .passportSeries, .passportNumber, .passportIssueDate, .snils] = true := by
+       .identityDocumentSeries, .identityDocumentNumber, .identityDocumentIssueDate, .snils] = true := by
   decide
 
 theorem article20_p201_not_applied_to_pre_transition_appointment :
@@ -1367,7 +1356,7 @@ theorem article20_p201_not_applied_to_pre_transition_appointment :
         recipientIsCentralElectionCommission := some true
         agreementBetweenOperatorAndCecExists := some true
         agreementSetsProcedureAndComposition := some true
-        passportOrReplacementDocumentAvailable := some true
+        identityDocumentOrReplacementAvailable := some true
         dataUsedToCompareWithGasVyboryAndUpdateIt := some true
         personHasPatronymic := false
         fieldsProvided := article20Paragraph20_1RequiredFields false } =
@@ -1611,7 +1600,7 @@ theorem article20_p201_requires_a_passport_or_replacement_document :
         recipientIsCentralElectionCommission := some true
         agreementBetweenOperatorAndCecExists := some true
         agreementSetsProcedureAndComposition := some true
-        passportOrReplacementDocumentAvailable := some false
+        identityDocumentOrReplacementAvailable := some false
         dataUsedToCompareWithGasVyboryAndUpdateIt := some true
         personHasPatronymic := false
         fieldsProvided := article20Paragraph20_1RequiredFields false } = .violated := by

@@ -185,4 +185,57 @@ theorem ambiguous_definitions_are_not_determined :
     ¬ DefinitionSystem.Determined selfReferentialDefinitions :=
   ambiguousDefinitionsWitness.not_determined
 
+
+/-- An intentionally asymmetric relation exposes direction-sensitive audits. -/
+def asymmetricClashes : ExampleOutcome → ExampleOutcome → Bool
+  | .mustNotAct, .mayAct => true
+  | _, _ => false
+
+def asymmetricConflictLaw : Law ExampleCase ExampleOutcome :=
+  {
+    domain := fun case => case != .outside
+    rules := [permissionRule, prohibitionRule]
+    clashes := asymmetricClashes
+  }
+
+def asymmetricConflictWitness : ContradictionWitness asymmetricConflictLaw :=
+  {
+    case := .included
+    inDomain := rfl
+    left := prohibitionRule
+    leftInRules := by simp [asymmetricConflictLaw]
+    leftApplies := rfl
+    right := permissionRule
+    rightInRules := by simp [asymmetricConflictLaw]
+    rightApplies := rfl
+    clashes := rfl
+  }
+
+theorem asymmetric_clash_relation_refutes_consistency :
+    ¬ Law.Consistent asymmetricConflictLaw :=
+  asymmetricConflictWitness.not_consistent
+
+theorem finite_audit_reports_reverse_direction_conflict :
+    asymmetricConflictLaw.auditOn [.included] =
+      [.conflictingRules .included
+        [("example:permission", "example:prohibition")]] := by
+  decide
+
+/-- A rule that covers a value outside the law's declared subject domain
+must not be evaluated as an applicable legal rule. -/
+def outOfDomainLaw : Law ExampleCase ExampleOutcome :=
+  {
+    domain := fun _ => false
+    rules := [permissionRule, prohibitionRule]
+    clashes := exampleClashes
+  }
+
+theorem out_of_domain_cases_do_not_evaluate_rules :
+    let result := outOfDomainLaw.evaluate .included
+    result.inDomain = false ∧
+      result.applicableProvisions = [] ∧
+      result.outcomes = [] ∧
+      result.conflictingProvisions = [] := by
+  decide
+
 end RFElectionLaw.Semantics.SoundnessExamples

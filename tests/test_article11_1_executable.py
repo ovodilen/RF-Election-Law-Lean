@@ -13,7 +13,7 @@ class Article11_1ExecutableTests(unittest.TestCase):
         source = (ROOT / "RFElectionLaw" / "Article11_1Executable.lean").read_text(encoding="utf-8")
         self.assertIn("def article11_1Law : Law DeadlineCase DeadlineOutcome", source)
         self.assertIn("Nat.blt query.eventDay query.actionDay", source)
-        self.assertEqual(source.count("match query.kind with"), 4)
+        self.assertEqual(source.count("covers := fun query =>\n      match query.kind with"), 4)
         self.assertIn("Nat.ble query.eventDay (query.actionDay + query.requiredDays + 1)", source)
         self.assertNotIn("decide (article11_1Paragraph", source)
         for paragraph in range(1, 5):

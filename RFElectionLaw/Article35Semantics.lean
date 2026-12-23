@@ -683,8 +683,7 @@ theorem article35_district_list_requires_motivated_refusal_and_three_day_decisio
         allSubparagraph14_1DocumentsPresent := false
         PoliticalPartiesActAnd67FZNominationRulesFollowed := true
         refusalIssued := true
-        refusalIssued := false
-        refusalIsReasoned := none
+        refusalIsReasoned := some true
         candidatesMissingArticle33ConsentExist := false
         candidatesWithoutArticle33ConsentRemoved := none
         candidatesWithUnidentifiableIdentityExist := false
@@ -695,7 +694,8 @@ theorem article35_district_list_requires_motivated_refusal_and_three_day_decisio
       { daysFromReceiptToDecision := 4
         allSubparagraph14_1DocumentsPresent := true
         PoliticalPartiesActAnd67FZNominationRulesFollowed := true
-        refusalIsReasoned := some true
+        refusalIssued := false
+        refusalIsReasoned := none
         candidatesMissingArticle33ConsentExist := false
         candidatesWithoutArticle33ConsentRemoved := none
         candidatesWithUnidentifiableIdentityExist := false

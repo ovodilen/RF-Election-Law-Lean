@@ -60,6 +60,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19Paragraph5_1Assessment",
             "article19Paragraph6VotingAssessment",
             "article19Paragraph6UnitFormationAssessment",
+            "article19Paragraph6Assessment",
             "article19Paragraph7Assessment",
         )
         for declaration in declarations:
@@ -78,6 +79,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         theorems = (
             "article19_p2_ordinary_limit_includes_exactly_three_thousand",
             "article19_p2_more_than_three_thousand_needs_exception",
+            "article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct",
             "article19_p21b_thresholds_are_exact",
             "article19_p21c_requires_reduction_to_exactly_fifteen_hundred",
             "article19_p22_exceptional_boundary_is_seventy_days",
@@ -96,6 +98,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         self.assertIn("| unresolved", source)
         self.assertIn("| notApplicable", source)
+        self.assertNotIn("specialProceduresNeedCecRegulation", source)
         self.assertNotIn("sorry", source)
         self.assertNotIn("axiom ", source)
 

@@ -147,6 +147,9 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article20Semantics.lean")
         self.assertIn("daysElapsedBeforeWrittenReply", source)
         self.assertIn("daysElapsedBeforeDecision", source)
+        self.assertIn("inductive CommissionReceiptTime", source)
+        self.assertIn("| ordinaryPeriod", source)
+        self.assertNotIn("otherDuringCampaign", source)
         self.assertNotIn("daysUntilWrittenReply", source)
         self.assertNotIn("daysUntilDecision", source)
 

@@ -185,9 +185,13 @@ formation, with the full set of statutory proposal sources considered. -/
 structure Paragraph5Case where
   legislativeBodyParticipates : Option Bool
   highestRegionalOfficialParticipates : Option Bool
+  eligibleArticle22Paragraph1PartyProposalsReceived : Option Bool
   eligibleArticle22Paragraph1PartyProposalsConsidered : Option Bool
+  municipalRepresentativeBodyProposalsReceived : Option Bool
   municipalRepresentativeBodyProposalsConsidered : Option Bool
+  previousCommissionProposalsReceived : Option Bool
   previousCommissionProposalsConsidered : Option Bool
+  cecProposalsReceived : Option Bool
   cecProposalsConsidered : Option Bool
   deriving Repr
 
@@ -195,10 +199,14 @@ def article23Paragraph5Assessment (caseData : Paragraph5Case) : Assessment :=
   allRequired
     [caseData.legislativeBodyParticipates
     ,caseData.highestRegionalOfficialParticipates
-    ,caseData.eligibleArticle22Paragraph1PartyProposalsConsidered
-    ,caseData.municipalRepresentativeBodyProposalsConsidered
-    ,caseData.previousCommissionProposalsConsidered
-    ,caseData.cecProposalsConsidered]
+    ,requiredWhen caseData.eligibleArticle22Paragraph1PartyProposalsReceived
+        caseData.eligibleArticle22Paragraph1PartyProposalsConsidered
+    ,requiredWhen caseData.municipalRepresentativeBodyProposalsReceived
+        caseData.municipalRepresentativeBodyProposalsConsidered
+    ,requiredWhen caseData.previousCommissionProposalsReceived
+        caseData.previousCommissionProposalsConsidered
+    ,requiredWhen caseData.cecProposalsReceived
+        caseData.cecProposalsConsidered]
 
 /-! Paragraph 6: exact parity of appointments between the regional
 legislative body and the highest regional official. -/
@@ -241,24 +249,22 @@ def article23Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
 proposal classes are preserved as separate predicates. -/
 
 structure Paragraph7aCase where
+  proposalUsedTowardParagraph7Minimum : Bool
   partyFederalListAdmittedToDumaMandateDistribution : Option Bool
-  proposalSubmittedToSubjectCommissionFormation : Option Bool
   deriving Repr
 
 def article23Paragraph7aAssessment (caseData : Paragraph7aCase) : Assessment :=
-  allRequired
-    [caseData.partyFederalListAdmittedToDumaMandateDistribution
-    ,caseData.proposalSubmittedToSubjectCommissionFormation]
+  if !caseData.proposalUsedTowardParagraph7Minimum then .notApplicable
+  else assessmentOf caseData.partyFederalListAdmittedToDumaMandateDistribution
 
 structure Paragraph7bCase where
+  proposalUsedTowardParagraph7Minimum : Bool
   partyListAdmittedToSubjectLegislatureMandateDistribution : Option Bool
-  proposalSubmittedToSubjectCommissionFormation : Option Bool
   deriving Repr
 
 def article23Paragraph7bAssessment (caseData : Paragraph7bCase) : Assessment :=
-  allRequired
-    [caseData.partyListAdmittedToSubjectLegislatureMandateDistribution
-    ,caseData.proposalSubmittedToSubjectCommissionFormation]
+  if !caseData.proposalUsedTowardParagraph7Minimum then .notApplicable
+  else assessmentOf caseData.partyListAdmittedToSubjectLegislatureMandateDistribution
 
 /-! Paragraph 9: both appointing authorities must appoint at least one
 member on the proposal of the CEC. -/
@@ -298,6 +304,11 @@ def article23Paragraph91Assessment (caseData : Paragraph91Case) : Assessment :=
       ,negateFact caseData.withinFirstYearAfterAppointment
       ,negateFact caseData.duringElectionCampaignInWhichSubjectCommissionParticipates
       ,negateFact caseData.duringReferendumCampaignInWhichSubjectCommissionParticipates]
+
+/-- Aggregate the itemized Article 23(10)(a)-(м) powers without treating a
+repealed or inapplicable subpower as a failed current duty. -/
+def article23Paragraph10Assessment (subpowers : List Assessment) : Assessment :=
+  allRequired (subpowers.map assessmentAsRequiredFact)
 
 /-! Paragraph 10(a): territorial control of electoral and referendum rights. -/
 

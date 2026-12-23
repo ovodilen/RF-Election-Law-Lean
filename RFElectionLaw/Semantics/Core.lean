@@ -53,12 +53,19 @@ private def conflictPairs {Case Outcome : Type}
     List (Rule Case Outcome) → List (String × String)
   | [] => []
   | first :: rest =>
+      let selfConflict :=
+        if clashes (first.yields case) (first.yields case) then
+          [(first.provisionId, first.provisionId)]
+        else
+          []
       let conflicts := rest.filterMap fun other =>
-        if clashes (first.yields case) (other.yields case) then
+        let forward := clashes (first.yields case) (other.yields case)
+        let backward := clashes (other.yields case) (first.yields case)
+        if forward || backward then
           some (first.provisionId, other.provisionId)
         else
           none
-      conflicts ++ conflictPairs clashes case rest
+      selfConflict ++ conflicts ++ conflictPairs clashes case rest
 
 /-- A law whose clash relation is always false has no conflicting pairs. -/
 @[simp] theorem conflictPairs_false {Case Outcome : Type}
@@ -73,7 +80,11 @@ namespace Law
 
 /-- Evaluate all rules whose coverage predicate holds for the supplied case. -/
 def evaluate (law : Law Case Outcome) (case : Case) : Evaluation Outcome :=
-  let applicable := law.rules.filter fun rule => rule.covers case
+  let applicable :=
+    if law.domain case then
+      law.rules.filter fun rule => rule.covers case
+    else
+      []
   {
     inDomain := law.domain case
     applicableProvisions := applicable.map (fun rule => rule.provisionId)

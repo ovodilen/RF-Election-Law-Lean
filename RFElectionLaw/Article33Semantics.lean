@@ -4,7 +4,7 @@ import RFElectionLaw.Article19Semantics
 /-!
 Clause-level executable semantics for Article 33 of Federal Law No. 67-FZ.
 
-Current-text reference: ConsultantPlus, edition dated 26 July 2026:
+Current-text reference: КонсультантПлюс (ConsultantPlus), edition dated 26 July 2026:
 https://www.consultant.ru/document/cons_doc_LAW_37119/54811b1c5c9b41d76ddca1a4f9f3f60b61d2b45c/
 
 Article 33 in the wording of Federal Law No. 99-FZ applies to elections and

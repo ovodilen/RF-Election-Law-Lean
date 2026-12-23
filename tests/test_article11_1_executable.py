@@ -12,6 +12,8 @@ class Article11_1ExecutableTests(unittest.TestCase):
     def test_four_paragraph_rules_are_connected_to_the_shared_law_engine(self):
         source = (ROOT / "RFElectionLaw" / "Article11_1Executable.lean").read_text(encoding="utf-8")
         self.assertIn("def article11_1Law : Law DeadlineCase DeadlineOutcome", source)
+        core = (ROOT / "RFElectionLaw" / "Semantics" / "Core.lean").read_text(encoding="utf-8")
+        self.assertIn("theorem conflictPairs_false", core)
         self.assertIn("Nat.blt query.eventDay query.actionDay", source)
         self.assertEqual(source.count("covers := fun query => match query.kind with"), 4)
         self.assertIn("Nat.ble query.eventDay (query.actionDay + query.requiredDays + 1)", source)

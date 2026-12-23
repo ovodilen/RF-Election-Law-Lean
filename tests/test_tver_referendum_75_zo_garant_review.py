@@ -36,13 +36,29 @@ class TverReferendum75ZOGarantReviewTests(unittest.TestCase):
         self.assertEqual(transition["appointment_cutoff"], "after 2028-01-01")
         self.assertEqual(
             transition["evidence_class"],
-            "permitted_reference_page_summary_not_primary_pdf_transcription",
+            "permitted_reference_page_rendered_text_not_primary_pdf_transcription",
         )
         self.assertTrue(transition["exact_primary_wording_from_article_2_not_yet_archived"])
 
+    def test_literal_transition_wording_is_separately_attributed_to_garant(self):
+        wording = self.audit["transition_rendered_wording"]
+        self.assertEqual(wording["provider"], "garant.ru")
+        self.assertEqual(wording["source_class"], "permitted_reference_text")
+        self.assertEqual(wording["source_url"], "https://base.garant.ru/415443089/")
+        self.assertEqual(wording["retrieved_on"], "2026-12-23")
+        self.assertEqual(
+            wording["text"],
+            "Положения частей 10 и 11 статьи 37 закона Тверской области от 12.04.2007 N 26-ЗО \"О референдуме Тверской области\" (в редакции настоящего закона) в части открытия специальных счетов референдума без личного присутствия (дистанционно) применяются к правоотношениям, возникшим в связи с проведением референдумов, назначенных после 1 января 2028 г.",
+        )
+        self.assertEqual(wording["official_publication_binary"], "not_retrieved")
+        self.assertFalse(wording["primary_pdf_byte_identity_verified"])
+
     def test_article_1_operations_remain_unverified_and_unapplied(self):
         article_1 = self.audit["article_1_review"]
-        self.assertEqual(article_1["retrieval_status"], "not_retrieved_by_review_tool")
+        self.assertEqual(
+            article_1["retrieval_status"],
+            "direct_article1_link_open_attempt_failed_2026-12-23",
+        )
         self.assertIsNone(article_1["operation_count"])
         self.assertFalse(article_1["operations_transcribed"])
         self.assertEqual(self.audit["reconciliation_status"]["base_act_articles_updated"], "none")

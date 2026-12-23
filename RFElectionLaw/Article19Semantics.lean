@@ -266,10 +266,10 @@ def paragraph21aGround (caseData : Paragraph21GroundFacts) : Option Bool :=
   caseData.municipalBoundaryChangedOrTransformedOrAbolished
 
 def paragraph21bGround (registeredElectors : Nat) : Bool :=
-  registeredElectors ≤ 100 || 3000 < registeredElectors
+  decide (registeredElectors ≤ 100 ∨ 3000 < registeredElectors)
 
 def paragraph21cGround (beforeReduction afterReduction : Nat) : Bool :=
-  1500 < beforeReduction && afterReduction = 1500
+  decide (1500 < beforeReduction ∧ afterReduction = 1500)
 
 def paragraph21dGround (purposeIsToIncreaseElectors : Option Bool) : Option Bool :=
   purposeIsToIncreaseElectors
@@ -448,7 +448,7 @@ def paragraph24LocationQualified (caseData : Paragraph24Case) : Bool :=
   match caseData.location with
   | .federalCity => true
   | .subjectAdministrativeCentre => true
-  | .urbanDistrict => 500000 < caseData.electorsInUrbanDistrict
+  | .urbanDistrict => decide (500000 < caseData.electorsInUrbanDistrict)
   | .other => false
 
 def article19Paragraph2_4Assessment (caseData : Paragraph24Case) : Assessment :=

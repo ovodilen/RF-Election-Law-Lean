@@ -446,7 +446,7 @@ structure Paragraph10Case where
   complaintReceived : Bool
   concernsSubjectCommissionOrItsOfficial : Option Bool
   eventIsSubjectElectionSubjectReferendumLocalElectionOrLocalReferendum : Option Bool
-  violatesElectoralOrReferendumRight : Option Bool
+  complaintAllegesViolationOfElectoralOrReferendumRight : Option Bool
   article75Paragraph7ProcedureFollowed : Option Bool
   complaintConsidered : Option Bool
   deriving Repr
@@ -458,7 +458,7 @@ def article21Paragraph10Assessment (caseData : Paragraph10Case) : Assessment :=
     match allRequired
       [ caseData.concernsSubjectCommissionOrItsOfficial
       , caseData.eventIsSubjectElectionSubjectReferendumLocalElectionOrLocalReferendum
-      , caseData.violatesElectoralOrReferendumRight
+      , caseData.complaintAllegesViolationOfElectoralOrReferendumRight
       ] with
     | .satisfied => allRequired
         [ caseData.article75Paragraph7ProcedureFollowed
@@ -549,7 +549,7 @@ structure Paragraph12_1Case where
   checksPerformedJointlyWithSubjectCommissions : Option Bool
   consolidatedPartyFinancialReportsChecked : Option Bool
   receiptsAndExpensesInformationChecked : Option Bool
-  sourcesAndAmountsOfMembershipFeesAndDonationsControlled : Option Bool
+  sourcesAndAmountsOfEntryFeesMembershipFeesAndDonationsControlled : Option Bool
   citizensInformedOfCheckResults : Option Bool
   deriving Repr
 
@@ -558,7 +558,7 @@ def article21Paragraph12_1Assessment (caseData : Paragraph12_1Case) : Assessment
     [ caseData.checksPerformedJointlyWithSubjectCommissions
     , caseData.consolidatedPartyFinancialReportsChecked
     , caseData.receiptsAndExpensesInformationChecked
-    , caseData.sourcesAndAmountsOfMembershipFeesAndDonationsControlled
+    , caseData.sourcesAndAmountsOfEntryFeesMembershipFeesAndDonationsControlled
     , caseData.citizensInformedOfCheckResults
     ]
 

@@ -133,7 +133,7 @@ class Article27SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article27Semantics.lean")
         self.assertIn("| .p6e | .p6l => []", source)
         coverage = self.read("RFElectionLaw/Article27.lean")
-        self.assertIn('"status := .repealed"', coverage)
+        self.assertIn("status := .repealed", coverage)
 
     def test_source_and_both_transition_cutoffs_are_explicit(self):
         source = self.read("RFElectionLaw/Article27Semantics.lean")

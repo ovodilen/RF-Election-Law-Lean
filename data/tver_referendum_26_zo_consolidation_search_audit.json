@@ -150,9 +150,9 @@
         "effective_on": "2022-07-13",
         "publication_number": "6900202207130015"
       },
-      "evidentiary_role": "permitted_GARANT_document_metadata_only_not_amendment_operation_text",
-      "text_reconciliation_status": "Search-indexed GARANT card provides act identity, adoption/signature/effective dates and publication metadata. The Article 1 operative amendment text was not returned in the retrieved snippet and the full page could not be opened.",
-      "content_retrieval_status": "GARANT indexed document header retrieved; amendment Article 1 text not retrieved",
+      "evidentiary_role": "official_pravo_gov_ru_publication_copy_for_verbatim_amendment_transcription; GARANT used for bibliographic cross-check",
+      "text_reconciliation_status": "The full official-publication PDF is archived in Git, all pages were visually reviewed, and the 11/10 numbered Article 1 operations are transcribed in the operation ledger. The archived bytes match the user-provided copy exactly. Retrieval used unencrypted HTTP, so the transfer origin was not TLS-authenticated.",
+      "content_retrieval_status": "official_publication_pdf_archived; retrieval_over_http_transport_unverified",
       "observations": {
         "garant_indexed_metadata": {
           "url": "https://base.garant.ru/404989323/",
@@ -167,7 +167,31 @@
           "newspaper_date_range": "20–26.07.2022",
           "full_article_text_retrieved": false
         },
-        "full_article_text_retrieved": false
+        "full_article_text_retrieved": false,
+        "official_publication_archive": {
+          "provider": "pravo.gov.ru",
+          "source_class": "official_publication_unverified_transport",
+          "publication_number": "6900202207130015",
+          "publication_url": "https://publication.pravo.gov.ru/Document/View/6900202207130015",
+          "archive_path": "sources/tver/2022-26-ZO.pdf",
+          "manifest_path": "sources/tver/2022-26-ZO.manifest.json",
+          "byte_length": 277730,
+          "sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+          "page_count": 5,
+          "effective_on": "2022-07-13",
+          "retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202207130015",
+          "retrieval_transport": "http",
+          "transport_authenticated": false,
+          "visually_reviewed_pages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "byte_identical_to_user_supplied_copy": true,
+          "full_article_text_retrieved": true
+        }
       }
     },
     {
@@ -183,9 +207,9 @@
         "effective_on": "2023-12-26",
         "publication_number": "6900202312260001"
       },
-      "evidentiary_role": "permitted_GARANT_document_metadata_only_not_amendment_operation_text",
-      "text_reconciliation_status": "Search-indexed GARANT card provides act identity, adoption/signature/effective dates and publication metadata. The Article 1 operative amendment text was not returned in the retrieved snippet and the full page could not be opened.",
-      "content_retrieval_status": "GARANT indexed document header retrieved; amendment Article 1 text not retrieved",
+      "evidentiary_role": "official_pravo_gov_ru_publication_copy_for_verbatim_amendment_transcription; GARANT used for bibliographic cross-check",
+      "text_reconciliation_status": "The full official-publication PDF is archived in Git, all pages were visually reviewed, and the 11/10 numbered Article 1 operations are transcribed in the operation ledger. The archived bytes match the user-provided copy exactly. Retrieval used unencrypted HTTP, so the transfer origin was not TLS-authenticated.",
+      "content_retrieval_status": "official_publication_pdf_archived; retrieval_over_http_transport_unverified",
       "observations": {
         "garant_indexed_metadata": {
           "url": "https://base.garant.ru/408284405/",
@@ -200,7 +224,29 @@
           "newspaper_date_range": "27–31.12.2023",
           "full_article_text_retrieved": false
         },
-        "full_article_text_retrieved": false
+        "full_article_text_retrieved": false,
+        "official_publication_archive": {
+          "provider": "pravo.gov.ru",
+          "source_class": "official_publication_unverified_transport",
+          "publication_number": "6900202312260001",
+          "publication_url": "https://publication.pravo.gov.ru/Document/View/6900202312260001",
+          "archive_path": "sources/tver/2023-83-ZO.pdf",
+          "manifest_path": "sources/tver/2023-83-ZO.manifest.json",
+          "byte_length": 273679,
+          "sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+          "page_count": 3,
+          "effective_on": "2023-12-26",
+          "retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
+          "retrieval_transport": "http",
+          "transport_authenticated": false,
+          "visually_reviewed_pages": [
+            1,
+            2,
+            3
+          ],
+          "byte_identical_to_user_supplied_copy": true,
+          "full_article_text_retrieved": true
+        }
       }
     },
     {
@@ -316,12 +362,11 @@
     "amendment_chain_records_found": 10,
     "current_consolidated_text_proven": false,
     "current_consolidated_text_archived": false,
-    "reason": "GARANT exposes the body text only in the revision header through 18.07.2017, while its amendment list includes amendments through Law No. 75-ZO published 10.12.2026. Individual amendment pages for 2019, 2021, 2022, 2023 and 2026 are now identified on GARANT. These must be transcribed and applied in order before a current consolidated text can be claimed.",
+    "reason": "GARANT's public parent page exposes the body text only in the revision header through 18.07.2017 and an amendment-history list through Law No. 75-ZO. Full official-portal publication PDFs for the 2022 and 2023 amendments are now archived and their 21 numbered Article 1 operations transcribed. Their retrieval used HTTP and is explicitly marked as not TLS-authenticated. Individual texts for the remaining amendment years are not yet retrieved. The base law is still not a current consolidated edition.",
     "stage_change": false,
     "coverage_stage": "locator_pending",
     "next_steps": [
-      "For the 2022 and 2023 amendments, retrieve the complete Article 1 text from the respective GARANT card or the official publication PDF; the indexed header is metadata evidence only.",
-      "Preserve the exact text, target provisions and effective-date rules for each amendment separately. The two effective-date entries for Laws No. 40-ZO (2015) and No. 77-ZO (2014) must remain separate.",
+      "For the 2019, 2021 and 2026 amendment cards, retrieve complete texts from the individual GARANT pages or official pravo.gov.ru publication files; preserve each source and effective-date rule.",
       "For Law No. 75-ZO, retrieve Article 1 from the GARANT page linked at https://base.garant.ru/415443089/1cafb24d049dcd1e7707a22d98e9858f/; until then the old 43-item OCR ledger stays excluded.",
       "Do not promote the coverage stage or apply amendment operations until the corresponding full text has actually been retrieved from a permitted provider."
     ]

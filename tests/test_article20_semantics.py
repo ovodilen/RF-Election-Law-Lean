@@ -95,6 +95,11 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
             "article20_p4_reply_must_be_before_voting_day",
             "article20_p4_voting_day_and_next_day_are_immediate",
             "article20_p4_additional_check_decision_limit_is_ten_days",
+            "article20_p16_no_assistance_need_is_not_a_breach",
+            "article20_p162_assistance_duty_depends_on_concluded_agreement",
+            "article20_p19_no_request_means_no_reply_deadline",
+            "article20_p51_warning_to_unlisted_recipient_is_outside_power",
+            "article20_p201_requires_a_passport_or_replacement_document",
             "article20_p5_agency_must_act_immediately_on_voting_day",
             "article20_p5_agency_additional_check_has_ten_day_limit",
             "article20_p9_repeal_cutoff_is_after_may_2_2026",
@@ -115,6 +120,7 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("article20_p5_commission_power_is_not_a_duty", source)
         self.assertIn("article20_p51_warning_is_discretionary", source)
         self.assertIn("article20_p20_not_using_portal_is_not_a_breach", source)
+        self.assertIn("passportOrReplacementDocumentAvailable", source)
         self.assertIn("| historicalRepeal", source)
         self.assertIn("article20_p9_repeal_transition_covers_referenda_as_well", source)
 

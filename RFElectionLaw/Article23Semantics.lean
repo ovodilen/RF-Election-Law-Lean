@@ -21,6 +21,13 @@ namespace RFElectionLaw.Article23Semantics
 open RFElectionLaw.LegalNorm
 open RFElectionLaw.Article19Semantics
 
+/-- Conditional duties remain inactive only when their trigger is known false. -/
+def requiredWhen (trigger requirement : Option Bool) : Option Bool :=
+  match trigger with
+  | some false => some true
+  | some true => requirement
+  | none => none
+
 inductive Article23Provision where
   | p1 | p1_1 | p2 | p3 | p4 | p5 | p6 | p7 | p7a | p7b | p8 | p9 | p9_1
   | p10 | p10a | p10b | p10v | p10g | p10d | p10d1 | p10e | p10e1

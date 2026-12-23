@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "act_id": "tver-referendum-amendment-75-zo-2026",
   "citation": "Закон Тверской области от 07.12.2026 № 75-ЗО «О внесении изменений в закон Тверской области «О референдуме Тверской области»",
   "provider": "garant.ru",
   "source_url": "https://base.garant.ru/415443089/",
   "source_class": "permitted_reference_text",
   "source_page_review": {
-    "retrieved_on": "2026-12-22",
+    "retrieved_on": "2026-12-23",
     "title_and_number_verified": true,
     "legislative_assembly_adoption_date": "2026-11-27",
     "signed_date": "2026-12-07",
@@ -34,24 +34,24 @@
     "subject": "Opening special referendum-fund accounts without personal presence (remotely)",
     "appointment_cutoff": "after 2028-01-01",
     "legal_effect_summary": "GARANT states that the provisions of parts 10 and 11 of Article 37 of the base law, in the wording of Law No. 75-ZO, apply to legal relations connected with referendums appointed after 1 January 2028.",
-    "evidence_class": "permitted_reference_page_summary_not_primary_pdf_transcription",
+    "evidence_class": "permitted_reference_page_rendered_text_not_primary_pdf_transcription",
     "exact_primary_wording_from_article_2_not_yet_archived": true
   },
   "article_1_review": {
     "link_label": "Статья 1",
     "url": "https://base.garant.ru/415443089/1cafb24d049dcd1e7707a22d98e9858f/",
-    "retrieval_status": "not_retrieved_by_review_tool",
+    "retrieval_status": "direct_article1_link_open_attempt_failed_2026-12-23",
     "operation_count": null,
     "affected_articles": null,
     "operations_transcribed": false,
-    "note": "The GARANT act page exposes a direct Article 1 link, but the article subpage was not retrievable in this review session. No amendment operation or affected-article list is asserted here. The previous 43-item transcription was produced from a non-permitted OCR source and remains quarantined."
+    "note": "The GARANT act page exposes a direct Article 1 link. The direct link was opened from the GARANT page on 2026-12-23, but the article subpage returned an access error. No amendment operation or affected-article list is asserted here. The previous 43-item transcription was produced from a non-permitted OCR source and remains quarantined."
   },
   "reconciliation_status": {
     "act_identity": "confirmed_from_garant",
     "adoption_and_signature_dates": "confirmed_from_garant",
     "entry_into_force": "confirmed_from_garant",
     "official_publication_metadata": "displayed_on_garant; not independently retrieved from pravo.gov.ru in this review",
-    "transition_summary": "confirmed_as_garant_page_summary",
+    "transition_summary": "verbatim_garant_page_rendering_recorded_primary_pdf_not_verified",
     "article_1_operations": "not_retrieved",
     "prior_43_item_ledger": "excluded_from_new_normative_evidence",
     "prior_infocodex_ocr": "excluded_from_new_normative_evidence",
@@ -59,18 +59,30 @@
     "base_act_articles_updated": "none"
   },
   "source_limits": [
-    "This record is based only on the permitted GARANT page.",
-    "The GARANT page gives the entry-into-force date as 10.12.2026 and displays the official publication number/date.",
-    "The exact Article 1 amendment operations were not retrieved; the direct Article 1 link returned an access error in this review.",
-    "The Article 2 transition is recorded only as the GARANT page's summary; the official publication PDF was not fetched and byte-verified.",
+    "The record uses only the permitted GARANT act page for normative wording and bibliographic metadata.",
+    "The GARANT page gives the entry-into-force date as 10.12.2026 and displays official publication number 6900202612100005 with publication date 10.12.2026.",
+    "The transition paragraph is recorded literally as rendered on the GARANT act page. It remains permitted_reference_text, not an archived official publication binary.",
+    "The official publication PDF was not retrieved and byte-verified; the GARANT rendering is not asserted to be byte-identical to the official publication.",
+    "The exact Article 1 amendment operations were not retrieved; the direct GARANT Article 1 link returned an access error on 2026-12-23.",
     "The legacy 43-operation ledger and Infocodex OCR remain excluded until the operations are transcribed and compared with the permitted GARANT Article 1 text or the official publication from pravo.gov.ru.",
     "No coverage stage is raised and no amendment is applied to historical parent-law modules."
   ],
   "next_steps": [
-    "Retrieve the full Article 1 text from the GARANT link or the official publication record on pravo.gov.ru.",
+    "Retrieve the complete Article 1 text from the GARANT link or the official publication record on pravo.gov.ru.",
     "Transcribe every numbered operation and map each target provision directly from that permitted text.",
     "Compare the newly transcribed operations against the legacy 43-item ledger only as a non-authoritative discrepancy checklist.",
-    "Verify Article 2 verbatim against the full permitted text before recording its exact wording as a source artifact.",
-    "Do not apply any of the operations to the historical base-law text until the full permitted source and its effective-date rules have been reviewed."
-  ]
+    "Compare the GARANT-rendered transition wording with the complete Article 2 text once the permitted full text is accessible.",
+    "Do not apply any of the operations to the historical parent-law text or raise coverage until the complete permitted source and its effective-date rules have been reviewed."
+  ],
+  "transition_rendered_wording": {
+    "provider": "garant.ru",
+    "source_url": "https://base.garant.ru/415443089/",
+    "retrieved_on": "2026-12-23",
+    "source_location": "GARANT act page, displayed body paragraph immediately after the entry-into-force note",
+    "source_class": "permitted_reference_text",
+    "text": "Положения частей 10 и 11 статьи 37 закона Тверской области от 12.04.2007 N 26-ЗО \"О референдуме Тверской области\" (в редакции настоящего закона) в части открытия специальных счетов референдума без личного присутствия (дистанционно) применяются к правоотношениям, возникшим в связи с проведением референдумов, назначенных после 1 января 2028 г.",
+    "text_kind": "literal_text_rendered_on_GARANT_act_page",
+    "official_publication_binary": "not_retrieved",
+    "primary_pdf_byte_identity_verified": false
+  }
 }

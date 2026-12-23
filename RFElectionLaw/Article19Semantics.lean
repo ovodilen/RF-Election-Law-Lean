@@ -961,4 +961,63 @@ theorem article19_p7_part_of_settlement_requires_boundaries :
         legalProcedureForCommunicatingSpecialInformationExists := none } = some false := by
   rfl
 
+
+/-! Each structural node also records the legal force being evaluated.
+Grounds are kept distinct from permissions; a power is not rewritten as
+a duty, and statutory delegation remains explicit. -/
+
+inductive PrescriptionForce where
+  | ground
+  | duty
+  | prohibition
+  | permission
+  | power
+  | procedure
+  | delegation
+  deriving BEq, DecidableEq, Repr
+
+def provisionForces : Article19Provision → List PrescriptionForce
+  | .p1 => [.duty, .procedure]
+  | .p2 => [.duty, .procedure, .prohibition]
+  | .p21 => [.permission, .procedure]
+  | .p21a | .p21b | .p21c | .p21d | .p21e => [.ground]
+  | .p22 => [.duty, .prohibition]
+  | .p23 => [.duty, .prohibition, .procedure]
+  | .p24 => [.permission, .procedure]
+  | .p3 => [.power, .duty, .exception]
+  | .p4 => [.prohibition]
+  | .p5 => [.permission, .procedure, .delegation]
+  | .p51 => [.permission, .power, .delegation]
+  | .p6 => [.duty, .permission, .power]
+  | .p7 => [.duty, .delegation]
+
+def provisionQuoteAnchor : Article19Provision → String
+  | .p1 => "Избирательные участки являются едиными для всех выборов"
+  | .p2 => "не более чем три тысячи избирателей"
+  | .p21 => "в следующих случаях:"
+  | .p21a => "изменение границ, преобразование, упразднение муниципальных образований"
+  | .p21b => "уменьшение (до 100 и менее) либо превышение (более 3000)"
+  | .p21c => "до полутора тысяч"
+  | .p21d => "в целях увеличения численности"
+  | .p21e => "вводом в эксплуатацию новых многоквартирных домов"
+  | .p22 => "не позднее чем за 70 дней до дня голосования"
+  | .p23 => "последующему согласованию с Центральной избирательной комиссией"
+  | .p24 => "превышающим три тысячи"
+  | .p3 => "руководители дипломатических представительств или консульских учреждений"
+  | .p4 => "не должны пересекать границы избирательных округов"
+  | .p5 => "не позднее чем за 30 дней до дня голосования"
+  | .p51 => "за пределами территории субъекта Российской Федерации"
+  | .p6 => "Военнослужащие голосуют на общих избирательных участках"
+  | .p7 => "не позднее чем за 40 дней до дня голосования"
+
+theorem every_article19_provision_has_a_legal_force :
+    semanticProvisionInventory.all
+      (fun provision => !(provisionForces provision).isEmpty) = true := by
+  decide
+
+theorem every_article19_provision_has_a_source_anchor :
+    semanticProvisionInventory.all
+      (fun provision => !(provisionQuoteAnchor provision).isEmpty) = true := by
+  decide
+
 end RFElectionLaw.Article19Semantics

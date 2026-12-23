@@ -581,7 +581,7 @@ def specialPrecinctSiteListed (site : SpecialPrecinctSite) : Bool :=
 structure Paragraph5Case where
   site : SpecialPrecinctSite
   formationByCommissionProvidedByLaw : Option Bool
-  daysBeforeVoting : Nat
+  daysBeforeFirstVotingDay : Nat
   exceptionalCase : Option Bool
   higherCommissionAgreement : Option Bool
   districtAssignedByLocationOrShipRegistration : Option Bool
@@ -594,13 +594,13 @@ def paragraph5TimingAssessment (caseData : Paragraph5Case) : Assessment :=
   match caseData.exceptionalCase with
   | some true =>
       allRequired
-        [ some (3 ≤ caseData.daysBeforeVoting)
+        [ some (3 ≤ caseData.daysBeforeFirstVotingDay)
         , caseData.higherCommissionAgreement
         ]
   | some false =>
-      if 30 ≤ caseData.daysBeforeVoting then .satisfied else .violated
+      if 30 ≤ caseData.daysBeforeFirstVotingDay then .satisfied else .violated
   | none =>
-      if 30 ≤ caseData.daysBeforeVoting then .satisfied else .unresolved
+      if 30 ≤ caseData.daysBeforeFirstVotingDay then .satisfied else .unresolved
 
 def article19Paragraph5FormationAssessment (caseData : Paragraph5Case) : Assessment :=
   allRequired
@@ -687,7 +687,7 @@ theorem article19_p5_normal_route_requires_thirty_days :
     paragraph5TimingAssessment
       { site := .hospital
         formationByCommissionProvidedByLaw := some true
-        daysBeforeVoting := 30
+        daysBeforeFirstVotingDay := 30
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
@@ -697,7 +697,7 @@ theorem article19_p5_normal_route_requires_thirty_days :
     paragraph5TimingAssessment
       { site := .hospital
         formationByCommissionProvidedByLaw := some true
-        daysBeforeVoting := 29
+        daysBeforeFirstVotingDay := 29
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
@@ -710,7 +710,7 @@ theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
     paragraph5TimingAssessment
       { site := .shipAtSeaOnVotingDay
         formationByCommissionProvidedByLaw := some true
-        daysBeforeVoting := 3
+        daysBeforeFirstVotingDay := 3
         exceptionalCase := some true
         higherCommissionAgreement := some true
         districtAssignedByLocationOrShipRegistration := some true
@@ -720,7 +720,7 @@ theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
     paragraph5TimingAssessment
       { site := .shipAtSeaOnVotingDay
         formationByCommissionProvidedByLaw := some true
-        daysBeforeVoting := 2
+        daysBeforeFirstVotingDay := 2
         exceptionalCase := some true
         higherCommissionAgreement := some true
         districtAssignedByLocationOrShipRegistration := some true
@@ -757,7 +757,6 @@ structure Paragraph51Case where
   votersHaveActiveRightThere : Option Bool
   territorialCommissionCount : Nat
   territorialCommissionsDirectPrecinctCommissions : Option Bool
-  specialProceduresNeedCecRegulation : Bool
   cecHasEstablishedSpecialProcedures : Option Bool
   deriving Repr
 
@@ -769,10 +768,7 @@ def paragraph51TerritorialCommissionAssessment (caseData : Paragraph51Case) : As
       [ caseData.territorialCommissionsDirectPrecinctCommissions ]
 
 def paragraph51CecRegulationAssessment (caseData : Paragraph51Case) : Assessment :=
-  if caseData.specialProceduresNeedCecRegulation then
-    assessmentOf caseData.cecHasEstablishedSpecialProcedures
-  else
-    .satisfied
+  assessmentOf caseData.cecHasEstablishedSpecialProcedures
 
 def article19Paragraph5_1Assessment (caseData : Paragraph51Case) : Assessment :=
   allRequired
@@ -792,7 +788,6 @@ theorem article19_p51_out_of_subject_precinct_requires_active_right :
         votersHaveActiveRightThere := some false
         territorialCommissionCount := 0
         territorialCommissionsDirectPrecinctCommissions := none
-        specialProceduresNeedCecRegulation := false
         cecHasEstablishedSpecialProcedures := none } = .violated := by
   rfl
 
@@ -804,7 +799,6 @@ theorem article19_p51_territorial_commission_is_optional :
         votersHaveActiveRightThere := some true
         territorialCommissionCount := 0
         territorialCommissionsDirectPrecinctCommissions := none
-        specialProceduresNeedCecRegulation := false
         cecHasEstablishedSpecialProcedures := none } = .notApplicable := by
   rfl
 
@@ -840,6 +834,15 @@ structure Paragraph6UnitFormationCase where
   statutoryProcedureFollowed : Option Bool
   statutoryTimeLimitObserved : Option Bool
   deriving Repr
+
+
+def article19Paragraph6Assessment
+    (voting : Paragraph6VotingCase)
+    (formation : Paragraph6UnitFormationCase) : Assessment :=
+  allRequired
+    [ assessmentAsRequiredFact (article19Paragraph6VotingAssessment voting)
+    , assessmentAsRequiredFact (article19Paragraph6UnitFormationAssessment formation)
+    ]
 
 def article19Paragraph6UnitFormationAssessment
     (caseData : Paragraph6UnitFormationCase) : Assessment :=

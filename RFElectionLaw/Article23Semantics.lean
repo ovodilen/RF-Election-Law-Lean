@@ -820,6 +820,29 @@ theorem article23_p111_referral_is_optional_and_information_grounds_are_alternat
         addressedToFederalSupervisoryAuthority := some true } = .violated := by
   decide
 
+theorem article23_p111_local_referral_requires_organizer_material :
+    article23Paragraph111Assessment
+      { referralFiled := true
+        eventIsSubjectElectionOrReferendum := some false
+        eventIsLocalElectionOrReferendum := some true
+        cecProcedureFollowed := some true
+        informationTelecommunicationNetworkIncludingInternet := some true
+        illegalCampaignMaterialsMadeOrDistributed := some true
+        illegalElectionOrReferendumInformationDistributed := some false
+        organizingLocalCommissionForwardedMaterials := some false
+        addressedToFederalSupervisoryAuthority := some true } = .violated ∧
+    article23Paragraph111Assessment
+      { referralFiled := true
+        eventIsSubjectElectionOrReferendum := some false
+        eventIsLocalElectionOrReferendum := some true
+        cecProcedureFollowed := some true
+        informationTelecommunicationNetworkIncludingInternet := some true
+        illegalCampaignMaterialsMadeOrDistributed := some true
+        illegalElectionOrReferendumInformationDistributed := some false
+        organizingLocalCommissionForwardedMaterials := some true
+        addressedToFederalSupervisoryAuthority := some true } = .satisfied := by
+  decide
+
 theorem article23_transition_cutoff_is_strict :
     article23TransitionAssessment { year := 2023, month := 5, day := 29 } =
       .earlierWordingMustBeResolved ∧

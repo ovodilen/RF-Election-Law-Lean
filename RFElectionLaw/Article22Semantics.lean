@@ -538,6 +538,25 @@ theorem article22_p9_delays_new_composition_and_caps_proposal_window :
         firstMeetingDaysAfterCampaignEnd := some 10 } = .violated := by
   rfl
 
+theorem article22_p9_proposal_window_must_be_contiguous_and_thirty_days :
+    article22Paragraph9Assessment
+      { commission := .territorial
+        termExpiresDuringElectionOrReferendumCampaign := true
+        newCompositionFormedBeforeOfficialResultsPublished := some false
+        proposalWindowStartsDaysAfterOfficialResults := some 10
+        proposalWindowDurationDays := some 30
+        proposalWindowEndsDaysAfterOfficialResults := some 40
+        firstMeetingDaysAfterCampaignEnd := some 10 } = .satisfied ∧
+    article22Paragraph9Assessment
+      { commission := .territorial
+        termExpiresDuringElectionOrReferendumCampaign := true
+        newCompositionFormedBeforeOfficialResultsPublished := some false
+        proposalWindowStartsDaysAfterOfficialResults := some 10
+        proposalWindowDurationDays := some 30
+        proposalWindowEndsDaysAfterOfficialResults := some 41
+        firstMeetingDaysAfterCampaignEnd := some 10 } = .violated := by
+  decide
+
 theorem article22_transition_cutoff_is_strict :
     article22TransitionAssessment { year := 2024, month := 5, day := 15 } =
       .earlierWordingMustBeResolved ∧

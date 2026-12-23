@@ -165,6 +165,7 @@ inductive FormationAuthority where
   deriving BEq, DecidableEq, Repr
 
 structure Paragraph2Case where
+  precinctKey : String
   territory : FormationTerritory
   authority : FormationAuthority
   subjectLawAuthorizesFederalCityExecutive : Option Bool
@@ -218,6 +219,7 @@ def article19Paragraph2Assessment (caseData : Paragraph2Case) : Assessment :=
 theorem article19_p2_ordinary_limit_includes_exactly_three_thousand :
     paragraph2PopulationAllowed
       { territory := .municipalDistrict
+        precinctKey := "article19-test-precinct"
         authority := .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
         territorialCommissionAgreement := some true
@@ -232,6 +234,7 @@ theorem article19_p2_ordinary_limit_includes_exactly_three_thousand :
 theorem article19_p2_more_than_three_thousand_needs_exception :
     paragraph2PopulationAllowed
       { territory := .municipalDistrict
+        precinctKey := "article19-test-precinct"
         authority := .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
         territorialCommissionAgreement := some true
@@ -250,6 +253,7 @@ theorem article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_preci
 theorem article19_p2_crossing_requires_boundary_correction :
     paragraph2BoundaryCorrectionSatisfied
       { territory := .municipalDistrict
+        precinctKey := "article19-test-precinct"
         authority := .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
         territorialCommissionAgreement := some true
@@ -265,6 +269,7 @@ theorem article19_p2_crossing_requires_boundary_correction :
 theorem article19_p2_federal_city_local_head_loses_competence_when_regional_law_assigns_it_elsewhere :
     paragraph2AuthorityAllowed
       { territory := .intracityFederalCity
+        precinctKey := "article19-test-precinct"
         authority := .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := some true
         territorialCommissionAgreement := some true
@@ -516,6 +521,7 @@ inductive Paragraph24Location where
   deriving BEq, DecidableEq, Repr
 
 structure Paragraph24Case where
+  precinctKey : String
   location : Paragraph24Location
   territory : FormationTerritory
   electorsInUrbanDistrict : Nat
@@ -551,6 +557,7 @@ def article19Paragraph2_4Assessment (caseData : Paragraph24Case) : Assessment :=
 theorem article19_p24_location_must_match_formation_territory :
     paragraph24LocationQualified
       { location := .federalCity
+        precinctKey := "article19-test-precinct"
         territory := .urbanOkrug
         electorsInUrbanDistrict := 600000
         eligibleParticipantsOnPrecinct := 3501
@@ -563,6 +570,7 @@ theorem article19_p24_location_must_match_formation_territory :
 theorem article19_p24_urban_district_threshold_is_strict :
     paragraph24LocationQualified
       { location := .urbanDistrict
+        precinctKey := "article19-test-precinct"
         territory := .urbanOkrug
         electorsInUrbanDistrict := 500000
         eligibleParticipantsOnPrecinct := 3500
@@ -571,6 +579,7 @@ theorem article19_p24_urban_district_threshold_is_strict :
         maximumConvenienceEnsured := some true } = false ∧
     paragraph24LocationQualified
       { location := .urbanDistrict
+        precinctKey := "article19-test-precinct"
         territory := .urbanOkrug
         electorsInUrbanDistrict := 500001
         eligibleParticipantsOnPrecinct := 3500
@@ -589,6 +598,10 @@ def article19Paragraph2AssessmentWithParagraph24
   if formation.registeredEligibleParticipantsOnPrecinct ≤ 3000 then
     article19Paragraph2Assessment
       { formation with paragraph24AboveLimitException := .notApplicable }
+  else if formation.precinctKey.isEmpty || exceptionCase.precinctKey.isEmpty then
+    .unresolved
+  else if formation.precinctKey != exceptionCase.precinctKey then
+    .unresolved
   else if formation.territory != exceptionCase.territory then
     .unresolved
   else if formation.registeredEligibleParticipantsOnPrecinct !=
@@ -599,9 +612,35 @@ def article19Paragraph2AssessmentWithParagraph24
       { formation with paragraph24AboveLimitException :=
           article19Paragraph2_4Assessment exceptionCase }
 
+
+theorem article19_p2_p24_exception_requires_the_same_precinct_identifier :
+    article19Paragraph2AssessmentWithParagraph24
+      { territory := .intracityFederalCity
+        precinctKey := "precinct-A"
+        authority := .headOfLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := some false
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 3001
+        paragraph24AboveLimitException := .unresolved
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some false
+        boundaryViolationCorrected := none }
+      { precinctKey := "precinct-B"
+        location := .federalCity
+        territory := .intracityFederalCity
+        electorsInUrbanDistrict := 0
+        eligibleParticipantsOnPrecinct := 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .unresolved := by
+  rfl
+
+
 theorem article19_p2_p24_exception_is_bound_to_the_same_precinct_population :
     article19Paragraph2AssessmentWithParagraph24
       { territory := .municipalDistrict
+        precinctKey := "article19-test-precinct"
         authority := .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
         territorialCommissionAgreement := some true
@@ -612,6 +651,7 @@ theorem article19_p2_p24_exception_is_bound_to_the_same_precinct_population :
         precinctBoundaryCrossesElectoralDistrict := some false
         boundaryViolationCorrected := none }
       { location := .federalCity
+        precinctKey := "article19-test-precinct"
         territory := .intracityFederalCity
         electorsInUrbanDistrict := 0
         eligibleParticipantsOnPrecinct := 3002
@@ -711,6 +751,7 @@ def specialPrecinctSiteListed (site : SpecialPrecinctSite) : Bool :=
   | .other => false
 
 structure Paragraph5Case where
+  precinctKey : String
   site : SpecialPrecinctSite
   formationByCommissionProvidedByLaw : Option Bool
   commissionDeterminedPrecinctTerm : Option Bool
@@ -760,6 +801,7 @@ inductive HigherCommissionSiteConsent where
   deriving BEq, DecidableEq, Repr
 
 structure Paragraph5HigherCommissionCase where
+  precinctKey : String
   site : SpecialPrecinctSite
   formedByHigherCommission : Bool
   consent : HigherCommissionSiteConsent
@@ -788,6 +830,7 @@ inductive DetentionVotingGround where
   deriving BEq, DecidableEq, Repr
 
 structure Paragraph5DetentionCase where
+  precinctKey : String
   site : SpecialPrecinctSite
   formedBySubjectElectionCommission : Bool
   statutoryVotingGround : Option DetentionVotingGround
@@ -810,7 +853,10 @@ def article19Paragraph5Assessment
     (formation : Paragraph5Case)
     (higherCommission : Paragraph5HigherCommissionCase)
     (detention : Paragraph5DetentionCase) : Assessment :=
-  if formation.site != higherCommission.site ||
+  if formation.precinctKey.isEmpty ||
+      formation.precinctKey != higherCommission.precinctKey ||
+      formation.precinctKey != detention.precinctKey ||
+      formation.site != higherCommission.site ||
       formation.site != detention.site then
     .unresolved
   else
@@ -822,9 +868,36 @@ def article19Paragraph5Assessment
       ]
 
 
+
+theorem article19_p5_facts_must_share_the_precinct_identifier :
+    article19Paragraph5Assessment
+      { site := .hospital
+        precinctKey := "precinct-A"
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := 30
+        exceptionalCase := some false
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none }
+      { site := .hospital
+        precinctKey := "precinct-B"
+        formedByHigherCommission := false
+        consent := .other
+        consentObtained := none }
+      { site := .hospital
+        precinctKey := "precinct-A"
+        formedBySubjectElectionCommission := false
+        statutoryVotingGround := none } = .unresolved := by
+  rfl
+
+
 theorem article19_p5_mismatched_site_facts_remain_unresolved :
     article19Paragraph5Assessment
       { site := .hospital
+        precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
         daysBeforeFirstVotingDay := 30
@@ -835,10 +908,12 @@ theorem article19_p5_mismatched_site_facts_remain_unresolved :
         usesSubjectLawAlternativeDistrictProcedure := false
         subjectLawEstablishesAlternativeDistrictProcedure := none }
       { site := .shipAtSeaOnVotingDay
+        precinctKey := "article19-test-precinct"
         formedByHigherCommission := true
         consent := .shipCaptainOrShipowner
         consentObtained := some true }
       { site := .hospital
+        precinctKey := "article19-test-precinct"
         formedBySubjectElectionCommission := false
         statutoryVotingGround := none } = .unresolved := by
   rfl
@@ -847,6 +922,7 @@ theorem article19_p5_mismatched_site_facts_remain_unresolved :
 theorem article19_p5_normal_route_requires_thirty_days :
     paragraph5TimingAssessment
       { site := .hospital
+        precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
         daysBeforeFirstVotingDay := 30
@@ -858,6 +934,7 @@ theorem article19_p5_normal_route_requires_thirty_days :
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied ∧
     paragraph5TimingAssessment
       { site := .hospital
+        precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
         daysBeforeFirstVotingDay := 29
@@ -872,6 +949,7 @@ theorem article19_p5_normal_route_requires_thirty_days :
 theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
     paragraph5TimingAssessment
       { site := .shipAtSeaOnVotingDay
+        precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
         daysBeforeFirstVotingDay := 3
@@ -883,6 +961,7 @@ theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied ∧
     paragraph5TimingAssessment
       { site := .shipAtSeaOnVotingDay
+        precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
         daysBeforeFirstVotingDay := 2
@@ -897,6 +976,7 @@ theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
 theorem article19_p5_matching_site_consent_is_required :
     article19Paragraph5HigherCommissionAssessment
       { site := .shipAtSeaOnVotingDay
+        precinctKey := "article19-test-precinct"
         formedByHigherCommission := true
         consent := .shipCaptainOrShipowner
         consentObtained := some false } = .violated := by
@@ -905,6 +985,7 @@ theorem article19_p5_matching_site_consent_is_required :
 theorem article19_p5_detention_route_is_limited_to_enumerated_voting_procedures :
     article19Paragraph5DetentionAssessment
       { site := .detentionFacility
+        precinctKey := "article19-test-precinct"
         formedBySubjectElectionCommission := true
         statutoryVotingGround := some .other } = .notApplicable := by
   rfl
@@ -997,6 +1078,7 @@ theorem article19_p51_territorial_commission_is_optional :
 theorem article19_p5_formation_requires_a_commission_determined_term :
     article19Paragraph5FormationAssessment
       { site := .hospital
+        precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some false
         daysBeforeFirstVotingDay := 30

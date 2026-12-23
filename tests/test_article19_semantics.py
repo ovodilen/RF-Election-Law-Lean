@@ -85,12 +85,13 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p51_requires_each_delegated_procedure_to_be_settled",
             "article19_p2_more_than_three_thousand_needs_exception",
             "article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct",
-            "article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct",
             "article19_p21b_thresholds_are_exact",
             "article19_p21c_requires_reduction_to_exactly_fifteen_hundred",
             "article19_p22_exceptional_boundary_is_seventy_days",
             "article19_p23_federal_campaign_prohibits_triggered_decision",
             "article19_p23_requires_the_selected_21c_ground",
+            "article19_p23_outside_territory_does_not_trigger_sequential_approvals",
+            "article19_p7_respects_federal_city_publication_authority_transfer",
             "article19_p24_urban_district_threshold_is_strict",
             "article19_p5_normal_route_requires_thirty_days",
             "article19_p5_exceptional_route_requires_three_days_and_agreement",
@@ -108,6 +109,8 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         self.assertIn("| unresolved", source)
         self.assertIn("| notApplicable", source)
+        self.assertIn("registeredEligibleParticipantsOnPrecinct", source)
+        self.assertNotIn("registeredElectorsOnPrecinct", source)
         self.assertNotIn("specialProceduresNeedCecRegulation", source)
         self.assertNotIn("sorry", source)
         self.assertNotIn("axiom ", source)

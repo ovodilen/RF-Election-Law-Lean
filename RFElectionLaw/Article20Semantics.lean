@@ -472,7 +472,7 @@ structure Paragraph8Case where
   deriving Repr
 
 def article20Paragraph8Assessment (caseData : Paragraph8Case) : Assessment :=
-  if caseData.commission = .central || caseData.commission = .other then
+  if caseData.commission == .central || caseData.commission == .other then
     .notApplicable
   else
     allRequired
@@ -503,9 +503,9 @@ inductive TransitionResult where
   deriving BEq, DecidableEq, Repr
 
 def dateAfterMay2_2026 (date : CivilDate) : Bool :=
-  decide (2026 < date.year ||
-    (date.year = 2026 &&
-      (5 < date.month || (date.month = 5 && 2 < date.day))))
+  decide (2026 < date.year ∨
+    (date.year = 2026 ∧
+      (5 < date.month ∨ (date.month = 5 ∧ 2 < date.day)))
 
 def article20Amendment184Transition
     (event : Article20Event) (appointmentDate : CivilDate) : TransitionResult :=
@@ -889,10 +889,10 @@ def article20Paragraph16Assessment (caseData : Paragraph16Case) : Assessment :=
       [ caseData.assistanceNeededForCommissionPowers
       , caseData.assistanceProvided
       , caseData.providedFreeOfCharge
-      , if caseData.kind = .premises &&
-          (caseData.commission = .territorial ||
-            caseData.commission = .district ||
-            caseData.commission = .precinct)
+      , if caseData.kind == .premises &&
+          (caseData.commission == .territorial ||
+            caseData.commission == .district ||
+            caseData.commission == .precinct)
         then negateFact caseData.commissionPaysForPremisesUseOrUtilities
         else some true
       , if caseData.kind = .documentationStorage
@@ -959,7 +959,7 @@ def article20Paragraph16_1ScheduleValid
   civilDateValid snapshotDate &&
   civilDateValid deliveryDate &&
   decide (snapshotDate.day = 1) &&
-  decide (snapshotDate.month = 1 || snapshotDate.month = 7) &&
+  decide (snapshotDate.month = 1 ∨ snapshotDate.month = 7) &&
   decide (deliveryDate.year = snapshotDate.year) &&
   decide (deliveryDate.month = snapshotDate.month)
 
@@ -1466,7 +1466,7 @@ def provisionQuoteAnchor : Article20Provision → String
 theorem every_article20_provision_has_a_legal_force :
     semanticProvisionInventory.all
       (fun provision => (provisionForce provision) != .historicalRepeal ||
-        provision = .p9) = true := by
+        provision == .p9) = true := by
   decide
 
 theorem every_article20_provision_has_a_source_anchor :

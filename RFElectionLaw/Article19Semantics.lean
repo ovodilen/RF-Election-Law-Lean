@@ -1037,4 +1037,84 @@ theorem every_article19_provision_has_a_source_anchor :
       (fun provision => !(provisionQuoteAnchor provision).isEmpty) = true := by
   decide
 
+
+/-! Temporal transition note: the Article 19 wording introduced by Federal
+Law No. 184-FZ of 29 May 2023 applies to legal relations connected with
+elections appointed after 29 May 2023. The note expressly speaks about
+elections; it does not determine the transition rule for referenda. -/
+
+structure CivilDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving BEq, DecidableEq, Repr
+
+def civilDateLeapYear (year : Nat) : Bool :=
+  decide (year % 400 = 0 ∨ (year % 4 = 0 ∧ year % 100 ≠ 0))
+
+def civilDateDaysInMonth (year month : Nat) : Nat :=
+  match month with
+  | 1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
+  | 4 | 6 | 9 | 11 => 30
+  | 2 => if civilDateLeapYear year then 29 else 28
+  | _ => 0
+
+def civilDateValid (date : CivilDate) : Bool :=
+  decide (1 ≤ date.year) &&
+  decide (1 ≤ date.month) &&
+  decide (date.month ≤ 12) &&
+  decide (1 ≤ date.day) &&
+  decide (date.day ≤ civilDateDaysInMonth date.year date.month)
+
+def electionAppointedAfterMay29_2023 (date : CivilDate) : Bool :=
+  decide (2023 < date.year ∨
+    (date.year = 2023 ∧
+      (5 < date.month ∨ (date.month = 5 ∧ 29 < date.day))))
+
+inductive Article19TransitionEvent where
+  | election
+  | referendum
+  deriving BEq, DecidableEq, Repr
+
+inductive Article19TransitionResult where
+  | currentWordingApplies
+  | earlierWordingMustBeResolved
+  | noteDoesNotSpecifyReferendum
+  | invalidAppointmentDate
+  deriving BEq, DecidableEq, Repr
+
+def article19TransitionAssessment
+    (event : Article19TransitionEvent)
+    (appointmentDate : CivilDate) : Article19TransitionResult :=
+  match event with
+  | .referendum => .noteDoesNotSpecifyReferendum
+  | .election =>
+      if !civilDateValid appointmentDate then
+        .invalidAppointmentDate
+      else if electionAppointedAfterMay29_2023 appointmentDate then
+        .currentWordingApplies
+      else
+        .earlierWordingMustBeResolved
+
+theorem article19_transition_cutoff_is_strict :
+    article19TransitionAssessment .election
+      { year := 2023, month := 5, day := 29 } =
+        .earlierWordingMustBeResolved ∧
+    article19TransitionAssessment .election
+      { year := 2023, month := 5, day := 30 } =
+        .currentWordingApplies := by
+  decide
+
+theorem article19_transition_rejects_invalid_calendar_date :
+    article19TransitionAssessment .election
+      { year := 2023, month := 2, day := 30 } =
+        .invalidAppointmentDate := by
+  decide
+
+theorem article19_transition_note_does_not_infer_referendum_rule :
+    article19TransitionAssessment .referendum
+      { year := 2023, month := 5, day := 30 } =
+        .noteDoesNotSpecifyReferendum := by
+  rfl
+
 end RFElectionLaw.Article19Semantics

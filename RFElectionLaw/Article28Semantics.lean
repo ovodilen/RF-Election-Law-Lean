@@ -184,7 +184,7 @@ structure Paragraph7Case where
   commissionKind : Article28CommissionKind
   chairAppointedOrDismissed : Bool
   personIsDecisiveVoteCommissionMember : Option Bool
-  decisionMadeByCorrectAppointingAuthority : Option Bool
+  actualAppointingAuthority : Article28AppointingAuthority
   deriving Repr
 
 def article28Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
@@ -193,10 +193,8 @@ def article28Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
   else
     allRequired
       [ caseData.personIsDecisiveVoteCommissionMember
-      , match caseData.decisionMadeByCorrectAppointingAuthority with
-        | some false => some false
-        | some true => some true
-        | none => none
+      , some (caseData.actualAppointingAuthority ==
+          article28ExpectedChairAuthority caseData.commissionKind)
       ]
 
 /-! Paragraph 8: deputy chair and secretary are elected by secret ballot at
@@ -302,10 +300,11 @@ def article28Paragraph12Assessment (caseData : Paragraph12Case) : Assessment :=
       caseData.higherCommissionMemberPresentRequestedVote with
   | some false => .notApplicable
   | some true =>
-      allRequired
-        [ caseData.competenceMatterIncludedInApprovedAgenda
-        , caseData.voteConducted
-        ]
+      match assessmentOf caseData.competenceMatterIncludedInApprovedAgenda with
+      | .satisfied => assessmentOf caseData.voteConducted
+      | .violated => .notApplicable
+      | .unresolved => .unresolved
+      | .notApplicable => .notApplicable
   | none => .unresolved
 
 /-! Paragraph 13: the enumerated high-impact decisions require a majority
@@ -590,7 +589,7 @@ theorem article28_special_uik_chair_appointed_by_subject_commission :
       { commissionKind := .specialPrecinctUnderArticle27_1_2_1
         chairAppointedOrDismissed := true
         personIsDecisiveVoteCommissionMember := some true
-        decisionMadeByCorrectAppointingAuthority := some true } = .satisfied := by
+        actualAppointingAuthority := .subjectCommission } = .satisfied := by
   rfl
 
 theorem article28_p13_majority_is_from_established_membership :

@@ -393,7 +393,7 @@ correct receiving commission and submission at least three days before the
 first voting day. -/
 
 structure Article30ObserverListCase where
-  appointmentDate : Article30CivilDate
+  electionOrReferendumAppointmentDate : Article30CivilDate
   daysBeforeFirstVotingDay : Nat
   paperCopySubmitted : Option Bool
   machineReadableCopySubmitted : Option Bool
@@ -547,11 +547,14 @@ structure Article30MediaPollingRoomCase where
 
 def article30MediaPollingRoomAssessment
     (facts : Article30MediaPollingRoomCase) : Assessment :=
-  allRequired
-    [ facts.personFallsUnderParagraph1_2
-    , facts.accreditedUnderParagraph11_2
-    , facts.photoVideoNoticeGivenToCommissionOfficer
-    ]
+  match facts.personFallsUnderParagraph1_2 with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      allRequired
+        [ facts.accreditedUnderParagraph11_2
+        , facts.photoVideoNoticeGivenToCommissionOfficer
+        ]
 
 def article30MediaDeemedNotified (statutoryPublicationRequirementsMet : Option Bool) :
     Assessment :=
@@ -588,7 +591,7 @@ inductive Article30CertificationMark where
   | verno
   | copyVerna
   | other
-  deriving DecidableEq, Repr
+  deriving BEq, DecidableEq, Repr
 
 structure Article30CopyCertificationCase where
   officer : Article30CertificationOfficer

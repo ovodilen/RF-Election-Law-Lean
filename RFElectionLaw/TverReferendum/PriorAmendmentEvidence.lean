@@ -88,18 +88,18 @@ theorem priorAmendmentEffectiveDates_exact :
       ["2022-07-13", "2023-12-26"] := by
   decide
 
-theorem priorAmendmentSourceProviders_exact :
+theorem priorAmendmentEvidenceSourceProviders_exact :
     priorAmendmentEvidence.map (fun entry => entry.sourceProvider) =
       ["pravo.gov.ru", "pravo.gov.ru"] := by
   decide
 
-theorem priorAmendmentOfficialPublicationUrls_exact :
+theorem priorAmendmentEvidenceOfficialPublicationUrls_exact :
     priorAmendmentEvidence.map (fun entry => entry.officialPublicationUrl) =
       ["https://publication.pravo.gov.ru/Document/View/6900202207130015",
        "https://publication.pravo.gov.ru/Document/View/6900202312260001"] := by
   decide
 
-theorem priorAmendmentSourceClass_exact :
+theorem priorAmendmentEvidenceSourceClass_exact :
     priorAmendmentEvidence.all
       (fun entry => entry.sourceClass = "official_publication_unverified_transport") = true := by
   decide

@@ -49,21 +49,25 @@ def eventMoment (query : DeadlineCase) : ElectoralMoment :=
 def actionMoment (query : DeadlineCase) : ElectoralMoment :=
   ⟨query.actionDay, query.actionMinute.val, query.actionMinute.isLt⟩
 
-/-- The statutory permission test for each of the four paragraphs. -/
+/-- The statutory permission test for each paragraph, written directly
+as Boolean arithmetic so it can be evaluated by the executable kernel. -/
 def paragraphAllows (query : DeadlineCase) : Bool :=
   match query.kind with
   | .fromEventMoment =>
-      decide (article11_1Paragraph1Allows
-        (eventMoment query) (actionMoment query))
+      Nat.blt query.eventDay query.actionDay ||
+        (query.eventDay == query.actionDay &&
+          Nat.ble query.eventMinute.val query.actionMinute.val)
   | .beforeEvent =>
-      decide (article11_1Paragraph2Allows query.beforeMode
-        query.actionDay query.eventDay query.requiredDays)
+      match query.beforeMode with
+      | .noLaterThan =>
+          Nat.ble (query.actionDay + query.requiredDays + 1) query.eventDay
+      | .exactly =>
+          (query.actionDay + query.requiredDays + 1) == query.eventDay
   | .notBeforeEvent =>
-      decide (article11_1Paragraph3Allows
-        query.actionDay query.eventDay query.requiredDays)
+      Nat.ble query.eventDay (query.actionDay + query.requiredDays + 1)
   | .afterEvent =>
-      decide (article11_1Paragraph4Allows
-        query.eventDay query.actionDay query.requiredDays)
+      Nat.ble (query.eventDay + 1) query.actionDay &&
+        Nat.ble query.actionDay (query.eventDay + query.requiredDays + 1)
 
 private def paragraph1Rule : Rule DeadlineCase DeadlineOutcome :=
   {
@@ -216,12 +220,21 @@ theorem p4_day_after_last_day_is_excluded :
 theorem every_query_is_traced_to_exactly_one_paragraph
     (query : DeadlineCase) :
     (evaluate query).applicableProvisions.length = 1 := by
-  cases query.kind <;> decide
+  cases query with
+  | mk kind eventDay actionDay eventMinute actionMinute requiredDays beforeMode =>
+      cases kind <;>
+        simp [evaluate, Law.evaluate, article11_1Law,
+          paragraph1Rule, paragraph2Rule, paragraph3Rule, paragraph4Rule]
 
 theorem evaluated_deadline_is_covered_and_consistent
     (query : DeadlineCase) :
     (evaluate query).complete = true ∧
       (evaluate query).consistent = true := by
-  cases query.kind <;> decide
+  cases query with
+  | mk kind eventDay actionDay eventMinute actionMinute requiredDays beforeMode =>
+      cases kind <;>
+        simp [evaluate, Law.evaluate, article11_1Law,
+          Evaluation.complete, Evaluation.consistent,
+          paragraph1Rule, paragraph2Rule, paragraph3Rule, paragraph4Rule]
 
 end RFElectionLaw.Article11_1Executable

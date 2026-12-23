@@ -444,15 +444,18 @@ structure Article31FormationDeadlineCase where
 
 def article31FormationDeadlineAssessment (facts : Article31FormationDeadlineCase) :
     Assessment :=
-  allRequired
-    [ if facts.temporaryCommission then
-        assessmentOf (facts.daysSinceJudgmentOrCampaignEnd.map (fun days => days ≤ 3))
-      else
-        assessmentOf (facts.monthsSinceJudgmentOrCampaignEnd.map (fun months => months ≤ 1))
-    , facts.firstMeetingDateBeginsPowers
-    , facts.termSetByFormingCommission
-    , facts.firstMeetingConvenedByFormingAuthority
-    ]
+  if facts.temporaryCommission then
+    allRequired
+      [ assessmentOf (facts.daysSinceJudgmentOrCampaignEnd.map (fun days => days ≤ 3))
+      , facts.firstMeetingDateBeginsPowers
+      , facts.termSetByFormingCommission
+      , facts.firstMeetingConvenedByFormingAuthority
+      ]
+  else
+    allRequired
+      [ assessmentOf (facts.monthsSinceJudgmentOrCampaignEnd.map (fun months => months ≤ 1))
+      , facts.firstMeetingConvenedByFormingAuthority
+      ]
 
 theorem article31_temporary_formation_limit_is_three_days :
     article31FormationDeadlineAssessment
@@ -487,6 +490,16 @@ theorem article31_regular_formation_limit_is_one_month :
         termSetByFormingCommission := some true
         firstMeetingConvenedByFormingAuthority := some true } = .violated := by
   decide
+
+theorem article31_regular_commission_is_not_subject_to_temporary_powers_rule :
+    article31FormationDeadlineAssessment
+      { temporaryCommission := false
+        daysSinceJudgmentOrCampaignEnd := none
+        monthsSinceJudgmentOrCampaignEnd := some 1
+        firstMeetingDateBeginsPowers := none
+        termSetByFormingCommission := none
+        firstMeetingConvenedByFormingAuthority := some true } = .satisfied := by
+  rfl
 
 def article31ConsultativeVoteMembersRemainAuthorized
     (membersPowersContinued : Option Bool) : Assessment :=

@@ -72,7 +72,7 @@ class LegalSourcePolicyTests(unittest.TestCase):
             )
             self.assertEqual(record["official_publication_provider"], "pravo.gov.ru")
             self.assertEqual(record["text_status"], "official_publication_archived_transport_unverified")
-            self.assertEqual(record["official_publication_number"], publication_number)
+            self.assertEqual(record["publication_number"], publication_number)
             self.assertEqual(record["official_publication_archive_path"], archive_path)
             self.assertEqual(record["official_publication_sha256"], digest)
             self.assertEqual(record["official_publication_retrieval_transport"], "http")

@@ -183,11 +183,16 @@ def article30ObserverDisqualificationAssessment
 
 def article30ObserverEligibilityAssessment (contest : Article30Contest)
     (facts : Article30ObserverEligibilityFacts) : Assessment :=
-  allRequired
-    [ facts.russianCitizen
-    , article30RelevantActiveRight contest facts
-    , assessmentAsRequiredFact (article30ObserverDisqualificationAssessment facts)
-    ]
+  let disqualification := article30ObserverDisqualificationAssessment facts
+  match contest with
+  | .federalReferendum =>
+      assessmentAsRequiredFact disqualification
+  | _ =>
+      allRequired
+        [ facts.russianCitizen
+        , article30RelevantActiveRight contest facts
+        , assessmentAsRequiredFact disqualification
+        ]
 
 theorem article30_suspended_decisive_member_is_not_disqualified_by_that_status :
     article30ObserverDisqualificationAssessment
@@ -232,6 +237,7 @@ inductive Article30AppointerKind where
   | referendumInitiativeGroup
   | referendumPublicAssociation
   | candidateProxy
+  | otherPublicAssociation
   | other
   deriving DecidableEq, Repr
 
@@ -240,6 +246,7 @@ structure Article30AppointerFacts where
   appointer : Article30AppointerKind
   registeredCandidateStatus : Option Bool
   associationNominatedRegisteredCandidateOrList : Option Bool
+  otherPublicAssociationAuthorizedByApplicableLaw : Option Bool
   electionIsForStateOrLocalPublicAuthority : Option Bool
   publicControlEntityIsStatutorilyEligibleAndTerritoriallyConnected : Option Bool
   referendumInitiativeGroupIsAuthorized : Option Bool
@@ -255,6 +262,10 @@ def article30AppointerAssessment (facts : Article30AppointerFacts) : Assessment 
   | .electionAssociation, .federalElection | .electionAssociation, .regionalElection
   | .electionAssociation, .municipalElection =>
       assessmentOf facts.associationNominatedRegisteredCandidateOrList
+  | .otherPublicAssociation, .federalElection
+  | .otherPublicAssociation, .regionalElection
+  | .otherPublicAssociation, .municipalElection =>
+      assessmentOf facts.otherPublicAssociationAuthorizedByApplicableLaw
   | .publicControlSubject, .federalElection | .publicControlSubject, .regionalElection
   | .publicControlSubject, .municipalElection =>
       allRequired
@@ -274,12 +285,47 @@ def article30AppointerAssessment (facts : Article30AppointerFacts) : Assessment 
       assessmentOf facts.candidateProxyIsAuthorizedByFederalLaw
   | _, _ => .violated
 
+
+theorem article30_federal_referendum_has_no_extra_article30_active_right_test :
+    article30ObserverEligibilityAssessment .federalReferendum
+      { russianCitizen := some false
+        federalActiveElectoralRight := some false
+        subjectActiveElectoralOrReferendumRight := some false
+        electedPublicOfficial := some false
+        senator := some false
+        deputy := some false
+        headOfSubject := some false
+        headOfLocalAdministration := some false
+        directSubordinateOfListedOfficial := some false
+        judge := some false
+        prosecutor := some false
+        decisiveVoteCommissionMember := some false
+        powersSuspendedUnderArticle29Paragraph7 := none
+        foreignAgentRegisterEntry := some false
+        extremistOrTerroristRegisterEntry := some false } = .satisfied := by
+  rfl
+
+theorem article30_other_public_association_requires_law_authorization :
+    article30AppointerAssessment
+      { contest := .regionalElection
+        appointer := .otherPublicAssociation
+        registeredCandidateStatus := some false
+        associationNominatedRegisteredCandidateOrList := some false
+        otherPublicAssociationAuthorizedByApplicableLaw := some true
+        electionIsForStateOrLocalPublicAuthority := some false
+        publicControlEntityIsStatutorilyEligibleAndTerritoriallyConnected := some false
+        referendumInitiativeGroupIsAuthorized := some false
+        referendumAssociationIsRegisteredAtSameOrHigherLevel := some false
+        candidateProxyIsAuthorizedByFederalLaw := some false } = .satisfied := by
+  rfl
+
 theorem article30_referendum_initiative_group_is_not_an_election_appointer :
     article30AppointerAssessment
       { contest := .regionalElection
         appointer := .referendumInitiativeGroup
         registeredCandidateStatus := some false
         associationNominatedRegisteredCandidateOrList := some false
+        otherPublicAssociationAuthorizedByApplicableLaw := some false
         electionIsForStateOrLocalPublicAuthority := some false
         publicControlEntityIsStatutorilyEligibleAndTerritoriallyConnected := some false
         referendumInitiativeGroupIsAuthorized := some true

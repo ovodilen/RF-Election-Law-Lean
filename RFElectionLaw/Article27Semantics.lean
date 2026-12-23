@@ -317,8 +317,7 @@ def article27SpecialAppealAssessment (caseData : Paragraph2Case) : Assessment :=
   | some false => .notApplicable
   | some true =>
       allRequired
-        [ caseData.decisionExecutedByUik
-        , requiredWhen caseData.decisionExecutedByUik
+        [ requiredWhen caseData.decisionExecutedByUik
             caseData.powersCeasedDayAfterExecution
         ]
   | none => .unresolved
@@ -462,7 +461,7 @@ def article27Paragraph4Assessment (caseData : Paragraph4Case) : Assessment :=
     , caseData.municipalRepresentativeBodyProposalsConsidered
     , caseData.voterAssemblyProposalsConsidered
     , requiredWhen (some (caseData.submittedProposalCount > 0))
-        negateFact caseData.statutoryProposalCountCapApplied
+        (negateFact caseData.statutoryProposalCountCapApplied)
     ]
 
 /-! Paragraph 5: at least half the total UIK membership is appointed on

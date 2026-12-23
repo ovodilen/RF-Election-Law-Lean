@@ -33,7 +33,7 @@ inductive NormativeForce where
   deriving BEq, DecidableEq, Repr
 
 /-- The lexical NormKind layer is mapped without silently upgrading .other. -/
-def RFElectionLaw.LegalNorm.NormKind.semanticForce : NormKind → Option NormativeForce
+def semanticForce : NormKind → Option NormativeForce
   | .duty => some .duty
   | .prohibition => some .prohibition
   | .permission => some .permission
@@ -165,7 +165,7 @@ private def collectRules
         provisionStatus := provision.status
         ruleIndex := index
         kind := rule.kind
-        force := rule.kind.semanticForce
+        force := semanticForce rule.kind
         actorHint := rule.who
         statementText := rule.what
         conditions := rule.conditions
@@ -201,11 +201,11 @@ def executeProvision
 
 theorem semanticForce_is_defined_for_every_non_other_kind
     (kind : NormKind) (h : kind ≠ .other) :
-    kind.semanticForce.isSome = true := by
+    (semanticForce kind).isSome = true := by
   cases kind <;> simp [NormKind.semanticForce] at *
 
 theorem other_kind_is_not_promoted_to_a_legal_force :
-    NormKind.other.semanticForce = none := rfl
+    semanticForce .other = none := rfl
 
 theorem executeAll_preserves_the_article_norm_count
     (coverage : ArticleCoverage)

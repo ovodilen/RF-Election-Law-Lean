@@ -82,7 +82,7 @@ class Article33SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("article33_municipal_disclosure_exception_threshold_is_five_thousand", source)
         self.assertIn("article33_three_year_expense_threshold_is_strictly_greater", source)
         self.assertIn("article33_statement_allows_party_or_one_other_association_but_not_both", source)
-        self.assertIn("numberOfOtherPublicAssociationsDisclosed = 0", source)
+        self.assertIn("otherPublicAssociationsDisclosed = 0", source)
 
     def test_home_arrest_constitutional_procedure_is_explicit(self):
         source = self.read("RFElectionLaw/Article33Semantics.lean")

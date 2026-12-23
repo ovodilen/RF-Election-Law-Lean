@@ -76,6 +76,8 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
             "article20Paragraph16Assessment",
             "article20Paragraph16_1Assessment",
             "article20Paragraph16_1RouteAssessment",
+            "article20Paragraph16_1aAssessment",
+            "article20Paragraph16_1bAssessment",
             "article20Paragraph16_2Assessment",
             "article20Paragraph17Assessment",
             "article20Paragraph18Assessment",

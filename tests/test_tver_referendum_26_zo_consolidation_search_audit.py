@@ -83,9 +83,9 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
         )
         for amendment in chain["amendment_pages"]:
             self.assertEqual(urlparse(amendment["url"]).hostname, "base.garant.ru")
-        self.assertEqual(chain["status"], "ten GARANT history links identified; indexed metadata for the 2022 and 2023 cards and the 75-ZO act page reviewed; no complete amendment Article 1 text archived")
+        self.assertEqual(chain["status"], "Ten GARANT history links identified. Full official publication PDFs for the 2022 and 2023 amendments are archived and transcribed; 2019, 2021 and 2026 amendment texts remain to be retrieved. The 2022/2023 transfers used HTTP without TLS authentication.")
 
-    def test_individual_amendment_links_are_not_claimed_as_retrieved_text(self):
+    def test_individual_amendment_pages_distinguish_archived_text_from_locators(self):
         for source in self.audit["sources"][1:]:
             self.assertEqual(source["provider"], "garant.ru")
             if source["source_id"] == "garant-amendment-75zo-2026":
@@ -97,18 +97,24 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
                 "garant-amendment-26zo-2022",
                 "garant-amendment-83zo-2023",
             }:
+                archive = source["observations"]["official_publication_archive"]
                 self.assertEqual(
                     source["content_retrieval_status"],
-                    "GARANT indexed document header retrieved; amendment Article 1 text not retrieved",
+                    "official_publication_pdf_archived; retrieval_over_http_transport_unverified",
                 )
-                self.assertFalse(source["observations"]["garant_indexed_metadata"]["full_article_text_retrieved"])
+                self.assertEqual(archive["provider"], "pravo.gov.ru")
+                self.assertEqual(archive["source_class"], "official_publication_unverified_transport")
+                self.assertTrue(archive["full_article_text_retrieved"])
+                self.assertFalse(archive["transport_authenticated"])
+                self.assertTrue(archive["byte_identical_to_user_supplied_copy"])
             else:
                 self.assertEqual(
                     source["content_retrieval_status"],
                     "locator_identified_full_text_not_retrieved_in_this_review",
                 )
 
-    def test_2022_and_2023_garant_search_results_are_metadata_only(self):
+
+    def test_2022_and_2023_official_publication_pdfs_are_archived_with_garant_metadata_crosscheck(self):
         for source_id, publication_number, effective_on in (
             ("garant-amendment-26zo-2022", "6900202207130015", "2022-07-13"),
             ("garant-amendment-83zo-2023", "6900202312260001", "2023-12-26"),
@@ -118,12 +124,17 @@ class TverReferendum26ZOPermittedSourceTests(unittest.TestCase):
                 if item["source_id"] == source_id
             )
             metadata = source["observations"]["garant_indexed_metadata"]
+            archive = source["observations"]["official_publication_archive"]
             self.assertEqual(metadata["official_publication_number"], publication_number)
             self.assertEqual(metadata["effective_on"], effective_on)
             self.assertFalse(metadata["full_article_text_retrieved"])
+            self.assertEqual(archive["publication_number"], publication_number)
+            self.assertEqual(archive["source_class"], "official_publication_unverified_transport")
+            self.assertTrue(archive["full_article_text_retrieved"])
+            self.assertFalse(archive["transport_authenticated"])
             self.assertEqual(
                 source["content_retrieval_status"],
-                "GARANT indexed document header retrieved; amendment Article 1 text not retrieved",
+                "official_publication_pdf_archived; retrieval_over_http_transport_unverified",
             )
 
     def test_garant_reference_does_not_promote_current_consolidated_coverage(self):

@@ -68,7 +68,14 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         for row in self.operations["amendments"]:
             source = row["source"]
             self.assertEqual(len(source["sha256"]), 64)
-            self.assertEqual(source["source_kind"], "user_supplied_scanned_publication_copy")
+            self.assertEqual(
+                source["source_kind"],
+                "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
+            )
+            self.assertEqual(source["source_provider"], "pravo.gov.ru")
+            self.assertEqual(source["source_class"], "official_publication_unverified_transport")
+            self.assertFalse(source["source_transport_authenticated"])
+            self.assertEqual(source["archive_retrieval_transport"], "http")
             archived = self.sources["evidence_policy"]["source_pdf_binaries_archived_in_repository"]
             self.assertEqual(source["pdf_binary_committed_to_repository"], archived)
             self.assertEqual(len(source["manually_reviewed_pages"]), source["page_count"])
@@ -78,6 +85,11 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         self.assertTrue(policy["amendment_operations_extracted"])
         self.assertTrue(policy["verbatim_amendment_text_transcribed"])
         archived = policy["source_pdf_binaries_archived_in_repository"]
+        self.assertTrue(policy["full_primary_amendment_text_archived"])
+        self.assertEqual(policy["official_publication_source_provider"], "pravo.gov.ru")
+        self.assertEqual(policy["source_class"], "official_publication_unverified_transport")
+        self.assertEqual(policy["source_retrieval_transport"], "http")
+        self.assertFalse(policy["source_transport_authenticated"])
         self.assertEqual(policy["coverage_stage"], "locator_pending")
         for row in self.sources["amendments"]:
             status = row["exact_text_status"]
@@ -94,6 +106,22 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         else:
             self.assertIn("priorAmendmentSourcePdfsUnarchived_true", self.evidence_lean)
         self.assertEqual(self.evidence_lean.count("verbatimOperationTextTranscribed := true"), 2)
+        self.assertIn('priorAmendment2022SourceProvider : String := "pravo.gov.ru"', self.lean)
+        self.assertIn('priorAmendment2023SourceProvider : String := "pravo.gov.ru"', self.lean)
+        self.assertIn('priorAmendment2022SourceClass : String := "official_publication_unverified_transport"', self.lean)
+        self.assertIn('priorAmendment2023SourceClass : String := "official_publication_unverified_transport"', self.lean)
+        self.assertIn("priorAmendmentTransportNotAuthenticated", self.lean)
+        self.assertIn(
+            'priorAmendment2022OfficialPublicationUrl : String := "https://publication.pravo.gov.ru/Document/View/6900202207130015"',
+            self.lean,
+        )
+        self.assertIn(
+            'priorAmendment2023OfficialPublicationUrl : String := "https://publication.pravo.gov.ru/Document/View/6900202312260001"',
+            self.lean,
+        )
+        self.assertIn("priorAmendmentOfficialPublicationUrls_exact", self.lean)
+        self.assertIn("priorAmendmentEvidenceOfficialPublicationUrls_exact", self.evidence_lean)
+        self.assertIn("priorAmendmentTransportCaveat_exact", self.evidence_lean)
 
     def test_2026_amendment_article_impact_notes_are_not_false_negatives(self):
         expected = {
@@ -257,8 +285,11 @@ class TverReferendumPriorAmendmentEvidenceTests(unittest.TestCase):
         ]
         for source in expected_sources:
             self.assertIn(source, evidence)
-        self.assertIn("HTTP без TLS-аутентификации", evidence)
-        self.assertIn("побайтовое равенство предоставленным пользователем копиям", evidence)
+        self.assertIn("Бинарные файлы были переданы по HTTP, поэтому сервер не аутентифицирован TLS", evidence)
+        self.assertIn("publication.pravo.gov.ru", evidence)
+        self.assertIn("official_publication_unverified_transport", evidence)
+        self.assertIn("transport_authenticated=false", evidence)
+        self.assertIn("совпадают с предоставленными пользователем копиями побайтно", evidence)
         self.assertNotIn("PDF-бинарники пока не включены в Git", evidence)
         self.assertNotIn("оригинальные PDF не включены в Git", evidence)
 

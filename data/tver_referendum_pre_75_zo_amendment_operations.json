@@ -6,7 +6,11 @@
     "normalization": "Only page-layout line breaks are normalized.",
     "transcribed_operations_are_not_applied_to_historical_article_quotes": true,
     "consolidated_current_parent_act_claimed": false,
-    "source_pdf_binaries_in_repository": false
+    "source_pdf_binaries_in_repository": true,
+    "full_primary_amendment_text_archived": true,
+    "source_provider": "pravo.gov.ru",
+    "source_class": "official_publication_unverified_transport",
+    "source_transport_authenticated": false
   },
   "amendments": [
     {
@@ -16,10 +20,10 @@
       "signed_on": "2022-07-13",
       "published_and_effective_on": "2022-07-13",
       "official_publication_number": "6900202207130015",
-      "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202207130015",
+      "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202207130015",
       "source": {
-        "source_kind": "user_supplied_scanned_publication_copy",
-        "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
+        "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
+        "provenance_note": "Full publication PDF retrieved from publication.pravo.gov.ru over unencrypted HTTP, archived byte-for-byte, and byte-identical to the user-provided copy. HTTP does not authenticate the server by TLS and no document signature was verified.",
         "pdf_name": "6900202207130015.pdf",
         "byte_length": 277730,
         "sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
@@ -36,7 +40,11 @@
         "manifest_path": "sources/tver/2022-26-ZO.manifest.json",
         "archive_retrieval_transport": "http",
         "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202207130015",
-        "byte_identity_with_user_supplied_copy_confirmed": true
+        "byte_identity_with_user_supplied_copy_confirmed": true,
+        "source_provider": "pravo.gov.ru",
+        "source_class": "official_publication_unverified_transport",
+        "source_transport_authenticated": false,
+        "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified"
       },
       "article_2_entry_into_force": "Настоящий закон вступает в силу со дня его официального опубликования.",
       "operation_count": 11,
@@ -179,10 +187,10 @@
       "signed_on": "2023-12-25",
       "published_and_effective_on": "2023-12-26",
       "official_publication_number": "6900202312260001",
-      "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202312260001",
+      "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202312260001",
       "source": {
-        "source_kind": "user_supplied_scanned_publication_copy",
-        "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
+        "source_kind": "official_portal_pdf_download_byte_identical_to_user_supplied_scan",
+        "provenance_note": "Full publication PDF retrieved from publication.pravo.gov.ru over unencrypted HTTP, archived byte-for-byte, and byte-identical to the user-provided copy. HTTP does not authenticate the server by TLS and no document signature was verified.",
         "pdf_name": "6900202312260001.pdf",
         "byte_length": 273679,
         "sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
@@ -197,7 +205,11 @@
         "manifest_path": "sources/tver/2023-83-ZO.manifest.json",
         "archive_retrieval_transport": "http",
         "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
-        "byte_identity_with_user_supplied_copy_confirmed": true
+        "byte_identity_with_user_supplied_copy_confirmed": true,
+        "source_provider": "pravo.gov.ru",
+        "source_class": "official_publication_unverified_transport",
+        "source_transport_authenticated": false,
+        "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified"
       },
       "article_2_entry_into_force": "Настоящий закон вступает в силу со дня его официального опубликования.",
       "operation_count": 10,

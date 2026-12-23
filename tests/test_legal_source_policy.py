@@ -1,6 +1,7 @@
 import json
 import unittest
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY_PATH = ROOT / "data" / "legal_source_policy.json"
@@ -41,6 +42,61 @@ class LegalSourcePolicyTests(unittest.TestCase):
     def test_policy_defines_exactly_the_three_approved_providers(self):
         providers = {item["provider"] for item in self.policy["approved_providers"]}
         self.assertEqual(providers, {"pravo.gov.ru", "consultant.ru", "garant.ru"})
+
+    def test_official_portal_http_publications_have_explicit_transport_caveat(self):
+        self.assertIn(
+            "official_publication_unverified_transport",
+            self.policy["source_classification"],
+        )
+        self.assertTrue(any(
+            "transport_authenticated=false" in rule and "publication.pravo.gov.ru" in rule
+            for rule in self.policy["rules"]
+        ))
+        for act_id, publication_number, archive_path, digest in (
+            (
+                "tver-referendum-amendment-26-zo-2022",
+                "6900202207130015",
+                "sources/tver/2022-26-ZO.pdf",
+                "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+            ),
+            (
+                "tver-referendum-amendment-83-zo-2023",
+                "6900202312260001",
+                "sources/tver/2023-83-ZO.pdf",
+                "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+            ),
+        ):
+            record = next(
+                item for item in self.inventory["revision_publications"]
+                if item["id"] == act_id
+            )
+            self.assertEqual(record["official_publication_provider"], "pravo.gov.ru")
+            self.assertEqual(record["text_status"], "official_publication_archived_transport_unverified")
+            self.assertEqual(record["publication_number"], publication_number)
+            self.assertEqual(record["official_publication_archive_path"], archive_path)
+            self.assertEqual(record["official_publication_sha256"], digest)
+            self.assertEqual(record["official_publication_retrieval_transport"], "http")
+            self.assertFalse(record["official_publication_transport_authenticated"])
+            self._assert_approved_url(record["official_publication_url"])
+            self.assertEqual(
+                urlparse(record["official_publication_retrieval_url"]).hostname,
+                "publication.pravo.gov.ru",
+            )
+
+    def test_revalidated_amendment_operations_are_not_left_in_the_legacy_source_quarantine(self):
+        affected = set(self.policy["legacy_policy"]["affected_paths"])
+        self.assertNotIn("RFElectionLaw/TverReferendum/PriorAmendmentOperations.lean", affected)
+        self.assertIn("RFElectionLaw/TverReferendum/PriorAmendmentApplicationAudit.lean", affected)
+        operations = (
+            ROOT / "RFElectionLaw" / "TverReferendum" / "PriorAmendmentOperations.lean"
+        ).read_text(encoding="utf-8")
+        application = (
+            ROOT / "RFElectionLaw" / "TverReferendum" / "PriorAmendmentApplicationAudit.lean"
+        ).read_text(encoding="utf-8")
+        self.assertNotIn("LEGACY ARCHIVAL MODULE", operations)
+        self.assertIn("OFFICIAL-PUBLICATION AMENDMENT TRANSCRIPTION", operations)
+        self.assertIn("LEGACY ARCHIVAL MODULE", application)
+        self.assertIn("locator_pending", self.source_chain["coverage_policy"]["current_stage"])
 
     def test_tver_26zo_sources_are_only_from_approved_providers(self):
         self.assertTrue(self.tver_audit["sources"])

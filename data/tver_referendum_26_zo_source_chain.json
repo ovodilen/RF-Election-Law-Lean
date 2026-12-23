@@ -67,7 +67,13 @@
         "manifest_path": "sources/tver/2022-26-ZO.manifest.json",
         "archive_retrieval_transport": "http",
         "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202207130015",
-        "byte_identity_with_user_supplied_copy_confirmed": true
+        "byte_identity_with_user_supplied_copy_confirmed": true,
+        "official_portal_source_provider": "pravo.gov.ru",
+        "official_portal_source_class": "official_publication_unverified_transport",
+        "source_policy_status": "user_supplied_copy_intake_only_excluded_from_normative_evidence",
+        "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202207130015",
+        "source_transport_authenticated": false,
+        "evidence_role": "User-supplied comparison copy only; the normative text is sourced from the separate archived official publication PDF."
       },
       "law_83_zo_2023": {
         "source_kind": "user_supplied_scanned_publication_copy",
@@ -86,10 +92,16 @@
         "manifest_path": "sources/tver/2023-83-ZO.manifest.json",
         "archive_retrieval_transport": "http",
         "archive_retrieval_url": "http://publication.pravo.gov.ru/File/Pdf?eoNumber=6900202312260001",
-        "byte_identity_with_user_supplied_copy_confirmed": true
+        "byte_identity_with_user_supplied_copy_confirmed": true,
+        "official_portal_source_provider": "pravo.gov.ru",
+        "official_portal_source_class": "official_publication_unverified_transport",
+        "source_policy_status": "user_supplied_copy_intake_only_excluded_from_normative_evidence",
+        "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202312260001",
+        "source_transport_authenticated": false,
+        "evidence_role": "User-supplied comparison copy only; the normative text is sourced from the separate archived official publication PDF."
       },
-      "evidence_role": "legacy_user_supplied_scans_retained_for_audit_not_used_as_current_normative_text_source",
-      "source_policy_status": "excluded_from_new_normative_transcription_until_revalidated_against_consultant_or_garant"
+      "evidence_role": "The uploaded PDFs are retained as intake provenance and byte-comparison copies only. Normative transcription uses the separate complete official-publication PDFs retrieved from publication.pravo.gov.ru; the retrieval transfer used HTTP without TLS authentication.",
+      "source_policy_status": "user_supplied_copy_intake_only_excluded_from_normative_evidence"
     },
     "prior_amendment_pdf_archive": {
       "law_26_zo_2022": {
@@ -111,7 +123,7 @@
         "signed_on": "2022-07-13",
         "published_on": "2022-07-13",
         "official_publication_number": "6900202207130015",
-        "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202207130015",
+        "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202207130015",
         "effective_from": "2022-07-13",
         "parent_act_id": "tver-referendum-law-26-zo-2007",
         "page_count": 5,
@@ -124,7 +136,11 @@
         "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "coverage_effect": "none; an amendment publication does not constitute a consolidated parent-act text",
         "archived_at_utc": "2026-12-21T17:01:43+00:00",
-        "source_policy_status": "legacy_http_copy_not_current_allowed_source_artifact"
+        "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified",
+        "source_provider": "pravo.gov.ru",
+        "source_class": "official_publication_unverified_transport",
+        "source_transport_authenticated": false,
+        "evidence_role": "Full official publication PDF retrieved from publication.pravo.gov.ru over unencrypted HTTP, archived and SHA-256 verified, and byte-identical to the user-provided copy. The host is an approved source; transport origin is not TLS-authenticated."
       },
       "law_83_zo_2023": {
         "schema_version": 1,
@@ -145,7 +161,7 @@
         "signed_on": "2023-12-25",
         "published_on": "2023-12-26",
         "official_publication_number": "6900202312260001",
-        "official_publication_url": "http://publication.pravo.gov.ru/Document/View/6900202312260001",
+        "official_publication_url": "https://publication.pravo.gov.ru/Document/View/6900202312260001",
         "effective_from": "2023-12-26",
         "parent_act_id": "tver-referendum-law-26-zo-2007",
         "page_count": 3,
@@ -158,9 +174,13 @@
         "provenance_note": "The archived PDF was retrieved from the official publication portal over HTTP. Its byte length and SHA-256 match the user-supplied scanned publication copy exactly. HTTP does not authenticate the server by TLS, and no document signature was verified.",
         "coverage_effect": "none; an amendment publication does not constitute a consolidated parent-act text",
         "archived_at_utc": "2026-12-21T17:01:43+00:00",
-        "source_policy_status": "legacy_http_copy_not_current_allowed_source_artifact"
+        "source_policy_status": "approved_provider_retrieval_over_http_transport_unverified",
+        "source_provider": "pravo.gov.ru",
+        "source_class": "official_publication_unverified_transport",
+        "source_transport_authenticated": false,
+        "evidence_role": "Full official publication PDF retrieved from publication.pravo.gov.ru over unencrypted HTTP, archived and SHA-256 verified, and byte-identical to the user-provided copy. The host is an approved source; transport origin is not TLS-authenticated."
       },
-      "evidence_role": "Byte-preserved copies of both amendment publications. Each archive file matches the manually reviewed user-supplied scan by SHA-256; retrieval used HTTP without TLS server authentication."
+      "evidence_role": "Two complete amendment publication PDFs retrieved from the approved official portal pravo.gov.ru over unencrypted HTTP, archived byte-for-byte, SHA-256 verified, and compared to the user-provided copies. The official host is allowed, but transfer origin is not TLS-authenticated and no document signature was verified."
     }
   },
   "latest_amendment": {
@@ -363,7 +383,7 @@
     "notes": "The article packages were originally derived from a user-supplied MHTML export whose origin is not embedded in the upload. That file is preserved only as historical input and is excluded from new normative transcription under data/legal_source_policy.json. The 2022 and 2023 amendment PDFs were also supplied by the user and archived after HTTP retrieval; their past byte hashes remain in audit metadata, but all new wording and amendment reconciliation must be rechecked against the permitted ConsultantPlus/GARANT pages. The 2026 Law No. 75-ZO operation ledger remains a legacy transcription and must be revalidated item by item against the GARANT document before it can be used as evidence. No current consolidated-edition claim is made.",
     "chapter_heading_note": "The Chapter II heading is encoded in a PRE element, which the shared BlockTextParser intentionally excludes. The package stores this heading with an HTML source offset rather than inventing a normal block index.",
     "prior_amendment_evidence_inventory": "data/tver_referendum_pre_75_zo_amendment_sources.json",
-    "prior_amendment_evidence_status": "legacy_user_supplied_scans retained only for traceability; new transcription must be revalidated from ConsultantPlus or GARANT",
+    "prior_amendment_evidence_status": "All 21 numbered instructions from Laws No. 26-ZO (2022) and No. 83-ZO (2023) are transcribed from the complete official-portal PDF copies archived in Git. Both files were fetched from publication.pravo.gov.ru over HTTP and are byte-identical to the user-provided scans. The official provider is approved; HTTP transport is not TLS-authenticated. No current consolidated parent-law claim is made.",
     "prior_amendment_operations_ledger": "data/tver_referendum_pre_75_zo_amendment_operations.json",
     "prior_amendment_operation_count": 21,
     "prior_amendment_layers_identified_in_75_zo_preamble": [
@@ -453,8 +473,7 @@
   },
   "open_evidence_gaps": [
     "Obtain or reconstruct the complete current wording of Law No. 26-ZO using the GARANT parent-act text and the individual amendment documents dated 2019, 2021, 2022, 2023 and 2026. The public parent-act body itself is marked only through 18.07.2017.",
-    "Transcribe and apply each individual amendment from its GARANT page; preserve exact wording, the target provision, and the effective-date rule.",
-    "Revalidate the legacy 2022 and 2023 application ledgers against the GARANT pages; do not rely on the uploaded scan transcriptions as the new source of legal text.",
+    "Retrieve and apply the remaining individual amendments to Law No. 26-ZO (2019, 2021 and 2026) from their approved GARANT or pravo.gov.ru texts; the 2022 and 2023 official-portal publication PDFs are already archived and transcribed.",
     "Revalidate all 43 items in the legacy Law No. 75-ZO ledger against https://base.garant.ru/415443089/ before using it as current amendment evidence.",
     "Resolve the legacy Article 48(5) and Article 44(17) source mismatches by comparing the corresponding base text and amendment operations on ConsultantPlus or GARANT; do not reconstruct missing wording.",
     "Do not change coverage until the complete current wording has been recovered from approved sources, saved with provider URL/date/revision/SHA-256, and checked against every amendment."
@@ -497,26 +516,34 @@
       {
         "citation": "Закон Тверской области от 25.12.2023 № 83-ЗО",
         "url": "https://base.garant.ru/408284405/",
-        "content_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 text not retrieved",
+        "content_retrieval_status": "full official publication PDF archived from pravo.gov.ru over HTTP; byte identity with user copy confirmed",
         "metadata_review": {
           "adopted_on": "2023-12-21",
           "signed_on": "2023-12-25",
           "effective_on": "2023-12-26",
           "official_publication_number": "6900202312260001",
           "official_publication_date": "2023-12-26"
-        }
+        },
+        "official_publication_archive_path": "sources/tver/2023-83-ZO.pdf",
+        "official_publication_manifest_path": "sources/tver/2023-83-ZO.manifest.json",
+        "official_publication_sha256": "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+        "source_class": "official_publication_unverified_transport"
       },
       {
         "citation": "Закон Тверской области от 13.07.2022 № 26-ЗО",
         "url": "https://base.garant.ru/404989323/",
-        "content_retrieval_status": "GARANT indexed card metadata retrieved; Article 1 text not retrieved",
+        "content_retrieval_status": "full official publication PDF archived from pravo.gov.ru over HTTP; byte identity with user copy confirmed",
         "metadata_review": {
           "adopted_on": "2022-06-30",
           "signed_on": "2022-07-13",
           "effective_on": "2022-07-13",
           "official_publication_number": "6900202207130015",
           "official_publication_date": "2022-07-13"
-        }
+        },
+        "official_publication_archive_path": "sources/tver/2022-26-ZO.pdf",
+        "official_publication_manifest_path": "sources/tver/2022-26-ZO.manifest.json",
+        "official_publication_sha256": "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+        "source_class": "official_publication_unverified_transport"
       },
       {
         "citation": "Закон Тверской области от 25.06.2021 № 44-ЗО",
@@ -556,7 +583,7 @@
     ],
     "parent_body_revision_as_of": "2017-07-18",
     "amendment_register_as_of": "2026-12-10",
-    "status": "ten GARANT history links identified; indexed metadata for the 2022 and 2023 cards and the 75-ZO act page reviewed; no complete amendment Article 1 text archived",
+    "status": "Ten GARANT history links identified. Full official publication PDFs for the 2022 and 2023 amendments are archived and transcribed; 2019, 2021 and 2026 amendment texts remain to be retrieved. The 2022/2023 transfers used HTTP without TLS authentication.",
     "parent_publication_metadata": {
       "issue": "Тверские ведомости № 17",
       "publication_period": "13–19.04.2007",

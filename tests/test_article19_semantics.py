@@ -86,6 +86,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p21c_requires_reduction_to_exactly_fifteen_hundred",
             "article19_p22_exceptional_boundary_is_seventy_days",
             "article19_p23_federal_campaign_prohibits_triggered_decision",
+            "article19_p23_requires_the_selected_21c_ground",
             "article19_p24_urban_district_threshold_is_strict",
             "article19_p5_normal_route_requires_thirty_days",
             "article19_p5_exceptional_route_requires_three_days_and_agreement",

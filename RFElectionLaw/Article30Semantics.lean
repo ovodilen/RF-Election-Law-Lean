@@ -20,7 +20,7 @@ namespace RFElectionLaw.Article30Semantics
 
 open RFElectionLaw.Article19Semantics
 
-/-- All 46 structural addresses, including the two repealed subparagraphs. -/
+/-- All 45 structural addresses, including the two repealed subparagraphs. -/
 def article30SemanticProvisionIds : List String :=
   [ "article-30/paragraph-1"
   , "article-30/paragraph-1.1"
@@ -940,7 +940,7 @@ def article30MilitaryPrecinctRecordingAssessment
       , facts.commanderAgreementObtained
       ]
 
-/-! Constitutional Court Resolution No. 50-P of 25 December 2025 supplied a
+/-! Constitutional Court Resolution No. 50-P of 25 December 2025 (25.12.2025) supplied a
 temporary procedure for the narrow case where the same person appears in
 lists as appointed to different precinct commissions. It did not invalidate
 paragraph 4 as a whole. Unknown confirmations remain unresolved. -/

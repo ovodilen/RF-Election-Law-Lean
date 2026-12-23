@@ -116,7 +116,19 @@
       "exact_article_1_text_retrieved": false,
       "official_publication_number": null,
       "text_status": "permitted_reference_metadata_and_summary_retrieved_text_not_archived",
-      "scope_limit": "The hotlaw page states the act title and summary but does not expose the exact operative sentence or the official publication number."
+      "scope_limit": "The hotlaw page states the act title and summary but does not expose the exact operative sentence or the official publication number.",
+      "permitted_reference_cross_check": {
+        "provider": "consultant.ru",
+        "source_url": "https://www.consultant.ru/law/review/reg/rlaw/rlaw4362026-02-27.html",
+        "observed_on": "2026-12-23",
+        "source_class": "permitted_reference_editorial_summary",
+        "source_title": "Новое в законодательстве Тверской области. Выпуск за 27 февраля 2026 года",
+        "summary": "Из перечня территориальных избирательных комиссий, действующих на территории Тверской области, исключена территориальная избирательная комиссия города Торжка.",
+        "target": "подпункт 36 абзаца второго пункта 1 статьи 22 Избирательного кодекса",
+        "exact_article_1_text_retrieved": false,
+        "official_publication_number": null,
+        "limit": "The ConsultantPlus entry is an editorial summary. It corroborates the GARANT hotlaw summary but does not provide the verbatim Article 1 amendment or the official publication number."
+      }
     },
     {
       "source_id": "tver-code-amendment-34-zo-2026",
@@ -130,7 +142,36 @@
       "effective_on": "2026-06-16",
       "retrieval_class": "GARANT act metadata",
       "full_article_1_retrieved": false,
-      "text_status": "permitted_reference_locator_found_text_not_retrieved"
+      "text_status": "permitted_reference_locator_found_text_not_retrieved",
+      "permitted_reference_cross_check": {
+        "provider": "consultant.ru",
+        "source_url": "https://www.consultant.ru/law/review/reg/rlaw/rlaw4362026-06-19.html",
+        "observed_on": "2026-12-23",
+        "source_class": "permitted_reference_editorial_summary",
+        "source_title": "Новое в законодательстве Тверской области. Выпуск за 19 июня 2026 года",
+        "summary": "Предельная сумма всех расходов из средств избирательного фонда кандидата на должность Губернатора Тверской области повышена с 60 000 до 90 000 тысяч рублей; для избирательного объединения, выдвинувшего областной список кандидатов, — с 50 000 до 80 000 тысяч рублей; для кандидата в депутаты Законодательного Собрания Тверской области — с 5 000 до 8 000 тысяч рублей.",
+        "reported_limits_thousand_rub": {
+          "governor_candidate": {
+            "previous": 60000,
+            "current": 90000
+          },
+          "regional_list_electoral_association": {
+            "previous": 50000,
+            "current": 80000
+          },
+          "legislative_assembly_candidate": {
+            "previous": 5000,
+            "current": 8000
+          }
+        },
+        "exact_article_1_text_retrieved": false,
+        "official_publication_metadata_from_garant": {
+          "number": "6900202606160002",
+          "date": "2026-06-16",
+          "url": "https://publication.pravo.gov.ru/document/6900202606160002"
+        },
+        "limit": "ConsultantPlus provides an editorial summary of the financial limits, not the complete operative text of Article 1. No provision-level application is claimed."
+      }
     },
     {
       "source_id": "tver-code-amendment-54-zo-2024",
@@ -138,13 +179,17 @@
       "provider": "garant.ru",
       "url": "https://base.garant.ru/411163419/",
       "official_publication": {
+        "provider": "pravo.gov.ru",
         "number": "6900202412210005",
-        "date": "2024-12-21"
+        "date": "2024-12-21",
+        "url": "https://publication.pravo.gov.ru/document/6900202412210005",
+        "evidence_role": "publication metadata displayed on the GARANT act page; official publication file not retrieved"
       },
       "effective_on": "2024-12-21",
-      "retrieval_class": "GARANT act metadata",
+      "retrieval_class": "GARANT act metadata and official-publication metadata",
       "full_article_1_retrieved": false,
-      "text_status": "permitted_reference_locator_found_text_not_retrieved"
+      "text_status": "permitted_reference_locator_found_text_not_retrieved",
+      "limit": "The GARANT page confirms the act identity, effective date and official publication number/date. Full Article 1 wording and publication-file bytes were not retrieved."
     },
     {
       "source_id": "tver-code-amendment-58-zo-2026",
@@ -203,5 +248,26 @@
     "lean_modules_changed": false,
     "amendments_applied_to_article_modules": [],
     "reason": "The recent GARANT results provide a mixture of exact indexed excerpts, metadata, and editorial summaries. None is a complete, archived, hash-linked consolidation or a complete byte archive of the individual amending Acts."
-  }
+  },
+  "permitted_reference_cross_checks": [
+    {
+      "source_id": "consultant-tver-code-amendment-34-zo-2026",
+      "provider": "consultant.ru",
+      "source_url": "https://www.consultant.ru/law/review/reg/rlaw/rlaw4362026-06-19.html",
+      "source_class": "permitted_reference_editorial_summary",
+      "observed_on": "2026-12-23",
+      "supports": "tver-code-amendment-34-zo-2026",
+      "exact_normative_text": false
+    },
+    {
+      "source_id": "consultant-tver-code-amendment-1-zo-2026",
+      "provider": "consultant.ru",
+      "source_url": "https://www.consultant.ru/law/review/reg/rlaw/rlaw4362026-02-27.html",
+      "source_class": "permitted_reference_editorial_summary",
+      "observed_on": "2026-12-23",
+      "supports": "tver-code-amendment-1-zo-2026",
+      "exact_normative_text": false
+    }
+  ],
+  "cross_check_policy": "ConsultantPlus regional review pages are recorded only as permitted editorial summaries. They corroborate act identity and summarized effects, but they are not transcribed as operative statutory wording and do not satisfy full-text archival requirements."
 }

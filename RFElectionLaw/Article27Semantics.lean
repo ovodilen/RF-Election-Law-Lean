@@ -236,7 +236,8 @@ def article27Paragraph1_2_1Assessment (caseData : Paragraph1_2_1Case) : Assessme
   else
     allRequired
       [ article27Paragraph1_2_1Ground caseData
-      , caseData.formedBySubjectElectionCommission
+      , requiredWhen (some caseData.specialCommissionFormed)
+          caseData.formedBySubjectElectionCommission
       ]
 
 /-! Paragraph 1.3: newly formed precincts after list correction have two
@@ -313,11 +314,12 @@ def article27SpecialTenDayTrigger (caseData : Paragraph2Case) : Option Bool :=
 
 def article27SpecialAppealAssessment (caseData : Paragraph2Case) : Assessment :=
   match caseData.specialPrecinctResultAppealed with
-  | some false => .satisfied
+  | some false => .notApplicable
   | some true =>
       allRequired
         [ caseData.decisionExecutedByUik
-        , caseData.powersCeasedDayAfterExecution
+        , requiredWhen caseData.decisionExecutedByUik
+            caseData.powersCeasedDayAfterExecution
         ]
   | none => .unresolved
 
@@ -396,6 +398,7 @@ structure Paragraph3_1Case where
   uikExecutedDecision : Option Bool
   temporaryMembersRemainUntilStatutoryEndpoint : Option Bool
   additionalRemunerationPaid : Option Bool
+  memberReleasedFromMainWork : Option Bool
   compensationForReleasedWorkPaid : Option Bool
   deriving Repr
 
@@ -420,8 +423,8 @@ def article27Paragraph3_1Assessment (caseData : Paragraph3_1Case) : Assessment :
           caseData.temporaryMembersRemainUntilStatutoryEndpoint
       , requiredWhen (some (caseData.additionalMembersAppointedFromReserve > 0))
           caseData.additionalRemunerationPaid
-      , requiredWhen (some (caseData.additionalMembersAppointedFromReserve > 0))
-          caseData.compensationForReleasedWorkPaid
+      , requiredWhen (andFact (some (caseData.additionalMembersAppointedFromReserve > 0))
+          caseData.memberReleasedFromMainWork) caseData.compensationForReleasedWorkPaid
       ]
 
 /-! Paragraph 3.2: overseas precincts with more than 3000 registered voters
@@ -450,7 +453,7 @@ structure Paragraph4Case where
   municipalRepresentativeBodyProposalsConsidered : Option Bool
   voterAssemblyProposalsConsidered : Option Bool
   submittedProposalCount : Nat
-  allSubmittedProposalsAcceptedForConsideration : Option Bool
+  statutoryProposalCountCapApplied : Option Bool
   deriving Repr
 
 def article27Paragraph4Assessment (caseData : Paragraph4Case) : Assessment :=
@@ -459,7 +462,7 @@ def article27Paragraph4Assessment (caseData : Paragraph4Case) : Assessment :=
     , caseData.municipalRepresentativeBodyProposalsConsidered
     , caseData.voterAssemblyProposalsConsidered
     , requiredWhen (some (caseData.submittedProposalCount > 0))
-        caseData.allSubmittedProposalsAcceptedForConsideration
+        negateFact caseData.statutoryProposalCountCapApplied
     ]
 
 /-! Paragraph 5: at least half the total UIK membership is appointed on
@@ -614,13 +617,14 @@ def article27Paragraph6dAssessment (caseData : Paragraph6dCase) : Assessment :=
 
 structure Paragraph6zhCase where
   votingOnVotingDayOrganized : Option Bool
-  earlyVotingOrganizedWhereApplicable : Option Bool
+  earlyVotingApplicable : Option Bool
+  earlyVotingOrganized : Option Bool
   deriving Repr
 
 def article27Paragraph6zhAssessment (caseData : Paragraph6zhCase) : Assessment :=
   allRequired
     [ caseData.votingOnVotingDayOrganized
-    , caseData.earlyVotingOrganizedWhereApplicable
+    , requiredWhen caseData.earlyVotingApplicable caseData.earlyVotingOrganized
     ]
 
 structure Paragraph6zCase where
@@ -723,10 +727,10 @@ def provisionForces : Article27Provision → List PrescriptionForce
   | .p1_2 => [.delegation, .procedure]
   | .p1_2_1 => [.permission, .procedure]
   | .p1_3 => [.procedure, .duty]
-  | .p2 => [.effect, .exception, .procedure]
+  | .p2 => [.procedure, .exception]
   | .p3 => [.procedure]
   | .p3a | .p3b | .p3v => [.ground]
-  | .p3_1 => [.permission, .procedure, .effect]
+  | .p3_1 => [.permission, .procedure]
   | .p3_2 => [.exception]
   | .p4 => [.procedure]
   | .p5 => [.duty, .procedure]

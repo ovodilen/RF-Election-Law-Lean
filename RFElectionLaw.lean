@@ -40,6 +40,7 @@ import RFElectionLaw.Article22Semantics
 import RFElectionLaw.Article23
 import RFElectionLaw.Article23Semantics
 import RFElectionLaw.Article24
+import RFElectionLaw.Article24Semantics
 import RFElectionLaw.Article25
 import RFElectionLaw.Article25Semantics
 import RFElectionLaw.Article26

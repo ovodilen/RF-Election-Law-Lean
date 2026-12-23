@@ -265,7 +265,7 @@ class CurrentLawInventoryTests(unittest.TestCase):
         self.assertFalse(audit["operations"][0]["exact_wording_archived"])
         self.assertFalse(audit["operations"][1]["exact_wording_archived"])
 
-    def test_tver_referendum_2022_and_2023_garant_cards_are_metadata_only(self):
+    def test_tver_referendum_2022_and_2023_official_publication_pdfs_are_archived(self):
         expected = {
             "tver-referendum-amendment-26-zo-2022": (
                 "https://base.garant.ru/404989323/",
@@ -278,6 +278,22 @@ class CurrentLawInventoryTests(unittest.TestCase):
                 "2023-12-26",
             ),
         }
+        expected_official = {
+            "tver-referendum-amendment-26-zo-2022": (
+                "sources/tver/2022-26-ZO.pdf",
+                "sources/tver/2022-26-ZO.manifest.json",
+                "23e8dd5da6ced6438e0b8cd8281242db898c0b9e4c2b6194841277a7ea6621b0",
+                277730,
+                5,
+            ),
+            "tver-referendum-amendment-83-zo-2023": (
+                "sources/tver/2023-83-ZO.pdf",
+                "sources/tver/2023-83-ZO.manifest.json",
+                "620ea50f95c9bf1f479fe5dc03c1027cb9903ccd0820b693524d579e71aa11d3",
+                273679,
+                3,
+            ),
+        }
         for act_id, (url, publication_number, effective_on) in expected.items():
             record = next(
                 item for item in self.data["revision_publications"]
@@ -285,16 +301,30 @@ class CurrentLawInventoryTests(unittest.TestCase):
             )
             self.assertEqual(record["permitted_reference_provider"], "garant.ru")
             self.assertEqual(record["permitted_reference_url"], url)
-            self.assertEqual(
-                record["text_status"],
-                "permitted_reference_metadata_retrieved_text_not_retrieved",
-            )
-            self.assertEqual(
-                record["permitted_reference_retrieval_status"],
-                "GARANT indexed card metadata retrieved; Article 1 amendment text not retrieved",
-            )
+            self.assertEqual(record["text_status"], "official_publication_archived_transport_unverified")
+            self.assertEqual(record["permitted_reference_retrieval_status"], "GARANT act metadata cross-check; full text independently archived from official pravo.gov.ru publication PDF")
             self.assertEqual(record["metadata_review"]["publication_number"], publication_number)
             self.assertEqual(record["metadata_review"]["effective_on"], effective_on)
+            self.assertEqual(record["official_publication_provider"], "pravo.gov.ru")
+            self.assertEqual(
+                record["official_publication_url"],
+                f"https://publication.pravo.gov.ru/Document/View/{publication_number}",
+            )
+            self.assertEqual(
+                record["official_publication_transport_authenticated"],
+                False,
+            )
+            archive_path, manifest_path, digest, byte_length, page_count = expected_official[act_id]
+            self.assertEqual(record["official_publication_archive_path"], archive_path)
+            self.assertEqual(record["official_publication_manifest_path"], manifest_path)
+            self.assertEqual(record["official_publication_sha256"], digest)
+            self.assertEqual(record["official_publication_byte_length"], byte_length)
+            self.assertEqual(record["official_publication_page_count"], page_count)
+            self.assertEqual(record["official_publication_retrieval_transport"], "http")
+            self.assertEqual(
+                record["official_publication_retrieval_url"],
+                f"http://publication.pravo.gov.ru/File/Pdf?eoNumber={publication_number}",
+            )
 
     def test_tver_75zo_garant_reference_is_separate_from_legacy_http_archive(self):
         parent = self.acts["tver-referendum-law-26-zo-2007"]

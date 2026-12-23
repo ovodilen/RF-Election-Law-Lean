@@ -387,13 +387,16 @@ structure Article35AssociationNameCase where
   ballotChoice : Article35BallotNameChoice
   agreedShortName : Option Bool
   agreedNameUsesOnlyConstituentWords : Option Bool
+  federalLaw130EgrulOnlyRouteAppliesAfterNameChange : Bool
   deriving Repr
 
 def article35AssociationNameAssessment (facts : Article35AssociationNameCase) :
     Assessment :=
   allRequired
     [ some (if facts.associationIsLegalEntity then
-        facts.source == .registrationDocument || facts.source == .egrul
+        (facts.source == .registrationDocument || facts.source == .egrul) &&
+          (!facts.federalLaw130EgrulOnlyRouteAppliesAfterNameChange ||
+            facts.source == .egrul)
       else
         facts.source == .creationDecision)
     , match facts.ballotChoice with
@@ -546,11 +549,17 @@ def article35UnifiedListCertificationAssessment
   allRequired
     [ some (facts.daysFromReceiptToDecision ≤
         (facts.otherFederalCertificationDeadlineDays.getD 3))
-    , if article35UnifiedListRefusalHasGround facts then
-        facts.commissionDecisionIsReasoned
+    , if facts.refusalIssued then
+        allRequired
+          [ some (article35UnifiedListRefusalHasGround facts)
+          , facts.commissionDecisionIsReasoned
+          ]
       else
         some true
-    , facts.candidatesWithoutArticle33Paragraph2OrParagraph3DocumentsRemovedBeforeCertification
+    , if facts.candidatesMissingArticle33Paragraph2OrParagraph3DocumentsExist then
+        facts.candidatesWithoutArticle33Paragraph2OrParagraph3DocumentsRemovedBeforeCertification
+      else
+        some true
     ]
 
 def article35RefusalLawfulnessAssessment
@@ -572,8 +581,10 @@ theorem article35_absence_of_candidate_documents_is_candidate_removal_route :
         otherFederalCertificationDeadlineDays := none
         legallyRequiredDocumentsMissing := false
         politicalPartiesActOr67FZNominationViolation := false
-        commissionDecisionIsReasoned := some true
-        candidatesWithoutArticle33Paragraph2OrParagraph3DocumentsRemovedBeforeCertification := some true
+        refusalIssued := false
+        commissionDecisionIsReasoned := none
+        candidatesMissingArticle33Paragraph2OrParagraph3DocumentsExist := false
+        candidatesWithoutArticle33Paragraph2OrParagraph3DocumentsRemovedBeforeCertification := none
       } = .satisfied := by
   rfl
 
@@ -628,7 +639,9 @@ structure Article35DistrictListCertificationCase where
   allSubparagraph14_1DocumentsPresent : Bool
   PoliticalPartiesActAnd67FZNominationRulesFollowed : Bool
   refusalIsReasoned : Option Bool
+  candidatesMissingArticle33ConsentExist : Bool
   candidatesWithoutArticle33ConsentRemoved : Option Bool
+  candidatesWithUnidentifiableIdentityExist : Bool
   candidatesWhoseIdentityCannotBeEstablishedRemoved : Option Bool
   candidateCountsAndSeatsByDistrict : List (Nat × Nat)
   allCandidatesInOverrepresentedDistrictsRemoved : Option Bool
@@ -646,8 +659,14 @@ def article35DistrictListCertificationAssessment
         some true
       else
         facts.refusalIsReasoned
-    , facts.candidatesWithoutArticle33ConsentRemoved
-    , facts.candidatesWhoseIdentityCannotBeEstablishedRemoved
+    , if facts.candidatesMissingArticle33ConsentExist then
+        facts.candidatesWithoutArticle33ConsentRemoved
+      else
+        some true
+    , if facts.candidatesWithUnidentifiableIdentityExist then
+        facts.candidatesWhoseIdentityCannotBeEstablishedRemoved
+      else
+        some true
     , if article35EveryDistrictWithinMandates facts.candidateCountsAndSeatsByDistrict then
         some true
       else
@@ -660,8 +679,10 @@ theorem article35_district_list_requires_motivated_refusal_and_three_day_decisio
         allSubparagraph14_1DocumentsPresent := false
         PoliticalPartiesActAnd67FZNominationRulesFollowed := true
         refusalIsReasoned := some true
-        candidatesWithoutArticle33ConsentRemoved := some true
-        candidatesWhoseIdentityCannotBeEstablishedRemoved := some true
+        candidatesMissingArticle33ConsentExist := false
+        candidatesWithoutArticle33ConsentRemoved := none
+        candidatesWithUnidentifiableIdentityExist := false
+        candidatesWhoseIdentityCannotBeEstablishedRemoved := none
         candidateCountsAndSeatsByDistrict := []
         allCandidatesInOverrepresentedDistrictsRemoved := some true } = .satisfied ∧
     article35DistrictListCertificationAssessment
@@ -669,8 +690,10 @@ theorem article35_district_list_requires_motivated_refusal_and_three_day_decisio
         allSubparagraph14_1DocumentsPresent := true
         PoliticalPartiesActAnd67FZNominationRulesFollowed := true
         refusalIsReasoned := some true
-        candidatesWithoutArticle33ConsentRemoved := some true
-        candidatesWhoseIdentityCannotBeEstablishedRemoved := some true
+        candidatesMissingArticle33ConsentExist := false
+        candidatesWithoutArticle33ConsentRemoved := none
+        candidatesWithUnidentifiableIdentityExist := false
+        candidatesWhoseIdentityCannotBeEstablishedRemoved := none
         candidateCountsAndSeatsByDistrict := []
         allCandidatesInOverrepresentedDistrictsRemoved := some true } = .violated := by
   decide

@@ -74,7 +74,7 @@ class TverCodeSourceChainTests(unittest.TestCase):
         self.assertEqual(recorded, expected)
         self.assertEqual(
             self.chain["history_reconciliation"]["status"],
-            "unresolved_difference_between_preambles",
+            "preamble_difference_confirmed_operating_effects_not_reconciled",
         )
 
     def test_2026_amendment_is_kept_as_three_separate_operations(self):

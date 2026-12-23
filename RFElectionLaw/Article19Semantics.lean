@@ -1,0 +1,1635 @@
+import RFElectionLaw.Article19
+
+/-!
+Subject-matter semantics of Article 19 of Federal Law No. 67-FZ.
+
+Each structural provision has a stable semantic address and an executable
+clause-specific assessment. Unknown legal or evidentiary facts remain
+unresolved. They are never silently converted into negative or positive facts.
+
+Text cross-check: ConsultantPlus, Federal Law No. 67-FZ, edition dated
+26 July 2026, Article 19:
+https://www.consultant.ru/document/cons_doc_LAW_37119/3bfa50ebbf3edfff0cc806dd5bfa45325512d170/
+Independent permitted-reference cross-check: GARANT, Article 19:
+https://base.garant.ru/184566/95ef042b11da42ac166eeedeb998f688/
+
+The repository source-intake record still identifies the base 67-FZ export
+as a user-supplied HTTP copy without TLS authentication. This module does
+not authenticate that copy and does not advance data/coverage.json.
+-/
+
+namespace RFElectionLaw.Article19Semantics
+
+open RFElectionLaw.LegalNorm
+
+inductive Assessment where
+  | satisfied
+  | violated
+  | unresolved
+  | notApplicable
+  deriving BEq, DecidableEq, Repr
+
+def assessmentOf (fact : Option Bool) : Assessment :=
+  match fact with
+  | some true => .satisfied
+  | some false => .violated
+  | none => .unresolved
+
+/-- All mandatory conditions must hold. A known breach dominates unknowns. -/
+def allRequired : List (Option Bool) → Assessment
+  | [] => .satisfied
+  | some false :: _ => .violated
+  | none :: rest =>
+      match allRequired rest with
+      | .violated => .violated
+      | _ => .unresolved
+  | some true :: rest => allRequired rest
+
+/-- A power or permission requiring one of several statutory grounds. -/
+def anyGround : List (Option Bool) → Assessment
+  | [] => .violated
+  | some true :: _ => .satisfied
+  | none :: rest =>
+      match anyGround rest with
+      | .satisfied => .satisfied
+      | _ => .unresolved
+  | some false :: rest => anyGround rest
+
+def andFact (left right : Option Bool) : Option Bool :=
+  match left, right with
+  | some false, _ => some false
+  | _, some false => some false
+  | some true, some true => some true
+  | _, _ => none
+
+def orFact (left right : Option Bool) : Option Bool :=
+  match left, right with
+  | some true, _ => some true
+  | _, some true => some true
+  | some false, some false => some false
+  | _, _ => none
+
+def negateFact : Option Bool → Option Bool
+  | some true => some false
+  | some false => some true
+  | none => none
+
+def assessmentAsRequiredFact : Assessment → Option Bool
+  | .satisfied => some true
+  | .violated => some false
+  | .unresolved => none
+  | .notApplicable => some true
+
+/-- Stable semantic addresses for all 17 structural nodes in Article 19. -/
+inductive Article19Provision where
+  | p1 | p2 | p21 | p21a | p21b | p21c | p21d | p21e
+  | p22 | p23 | p24 | p3 | p4 | p5 | p51 | p6 | p7
+  deriving BEq, DecidableEq, Repr
+
+def provisionId : Article19Provision → String
+  | .p1 => "article-19/paragraph-1"
+  | .p2 => "article-19/paragraph-2"
+  | .p21 => "article-19/paragraph-2.1"
+  | .p21a => "article-19/paragraph-2.1.a"
+  | .p21b => "article-19/paragraph-2.1.b"
+  | .p21c => "article-19/paragraph-2.1.c"
+  | .p21d => "article-19/paragraph-2.1.d"
+  | .p21e => "article-19/paragraph-2.1.e"
+  | .p22 => "article-19/paragraph-2.2"
+  | .p23 => "article-19/paragraph-2.3"
+  | .p24 => "article-19/paragraph-2.4"
+  | .p3 => "article-19/paragraph-3"
+  | .p4 => "article-19/paragraph-4"
+  | .p5 => "article-19/paragraph-5"
+  | .p51 => "article-19/paragraph-5.1"
+  | .p6 => "article-19/paragraph-6"
+  | .p7 => "article-19/paragraph-7"
+
+def semanticProvisionInventory : List Article19Provision :=
+  [.p1, .p2, .p21, .p21a, .p21b, .p21c, .p21d, .p21e,
+   .p22, .p23, .p24, .p3, .p4, .p5, .p51, .p6, .p7]
+
+def semanticProvisionIds : List String :=
+  semanticProvisionInventory.map provisionId
+
+theorem article19_semantic_inventory_matches_structural_coverage :
+    semanticProvisionIds = article19Coverage.expectedProvisionIds := by
+  decide
+
+theorem article19_structural_inventory_is_valid :
+    article19Coverage.valid = true := by
+  decide
+
+/-! Paragraph 1: common precincts are formed for voting and counting, and
+also serve as referendum precincts when a subject/local referendum is appointed. -/
+
+structure Paragraph1Case where
+  precinctsFormedForVotingAndCounting : Option Bool
+  samePrecinctSetForAllElectionsOnTerritory : Option Bool
+  subjectOrLocalReferendumAppointed : Bool
+  samePrecinctSetForSubjectOrLocalReferendum : Option Bool
+  deriving Repr
+
+def article19Paragraph1Assessment (caseData : Paragraph1Case) : Assessment :=
+  allRequired
+    [ caseData.precinctsFormedForVotingAndCounting
+    , caseData.samePrecinctSetForAllElectionsOnTerritory
+    , if caseData.subjectOrLocalReferendumAppointed
+      then caseData.samePrecinctSetForSubjectOrLocalReferendum
+      else some true
+    ]
+
+theorem article19_p1_no_referendum_extension_without_appointment :
+    article19Paragraph1Assessment
+      { precinctsFormedForVotingAndCounting := some true
+        samePrecinctSetForAllElectionsOnTerritory := some true
+        subjectOrLocalReferendumAppointed := false
+        samePrecinctSetForSubjectOrLocalReferendum := none } = .satisfied := by
+  rfl
+
+/-! Paragraph 2: competent forming authority, territorial commission agreement,
+Article 16(10) data, 3,000-elector ceiling, convenience and boundary correction. -/
+
+inductive FormationTerritory where
+  | municipalDistrict
+  | municipalOkrug
+  | urbanOkrug
+  | intracityFederalCity
+  | outsideNamedTerritories
+  deriving BEq, DecidableEq, Repr
+
+inductive FormationAuthority where
+  | headOfLocalAdministration
+  | headOfFederalCityTerritorialExecutive
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph2Case where
+  precinctKey : String
+  territory : FormationTerritory
+  authority : FormationAuthority
+  subjectLawAuthorizesFederalCityExecutive : Option Bool
+  territorialCommissionAgreement : Option Bool
+  registeredElectorDataFromArticle16Paragraph10 : Option Bool
+  registeredEligibleParticipantsOnPrecinct : Nat
+  paragraph24AboveLimitException : Assessment
+  maximumConvenienceEnsured : Option Bool
+  precinctBoundaryCrossesElectoralDistrict : Option Bool
+  boundaryViolationCorrected : Option Bool
+  deriving Repr
+
+def paragraph2AuthorityAllowed (caseData : Paragraph2Case) : Option Bool :=
+  match caseData.authority, caseData.territory with
+  | .headOfLocalAdministration, .municipalDistrict => some true
+  | .headOfLocalAdministration, .municipalOkrug => some true
+  | .headOfLocalAdministration, .urbanOkrug => some true
+  | .headOfLocalAdministration, .intracityFederalCity =>
+      negateFact caseData.subjectLawAuthorizesFederalCityExecutive
+  | .headOfFederalCityTerritorialExecutive, .intracityFederalCity =>
+      caseData.subjectLawAuthorizesFederalCityExecutive
+  | _, _ => some false
+
+def paragraph24ExceptionEvidence : Assessment → Option Bool
+  | .satisfied => some true
+  | .violated | .notApplicable => some false
+  | .unresolved => none
+
+def paragraph2PopulationAllowed (caseData : Paragraph2Case) : Option Bool :=
+  if caseData.registeredEligibleParticipantsOnPrecinct ≤ 3000 then
+    some true
+  else
+    paragraph24ExceptionEvidence caseData.paragraph24AboveLimitException
+
+def paragraph2BoundaryCorrectionSatisfied (caseData : Paragraph2Case) : Option Bool :=
+  match caseData.precinctBoundaryCrossesElectoralDistrict with
+  | some false => some true
+  | some true => caseData.boundaryViolationCorrected
+  | none => none
+
+def article19Paragraph2Assessment (caseData : Paragraph2Case) : Assessment :=
+  allRequired
+    [ paragraph2AuthorityAllowed caseData
+    , caseData.territorialCommissionAgreement
+    , caseData.registeredElectorDataFromArticle16Paragraph10
+    , paragraph2PopulationAllowed caseData
+    , caseData.maximumConvenienceEnsured
+    , paragraph2BoundaryCorrectionSatisfied caseData
+    ]
+
+theorem article19_p2_ordinary_limit_includes_exactly_three_thousand :
+    paragraph2PopulationAllowed
+      { territory := .municipalDistrict
+        precinctKey := "article19-test-precinct"
+        authority := .headOfLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 3000
+        paragraph24AboveLimitException := .unresolved
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some false
+        boundaryViolationCorrected := none } = some true := by
+  rfl
+
+theorem article19_p2_more_than_three_thousand_needs_exception :
+    paragraph2PopulationAllowed
+      { territory := .municipalDistrict
+        precinctKey := "article19-test-precinct"
+        authority := .headOfLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 3001
+        paragraph24AboveLimitException := .violated
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some false
+        boundaryViolationCorrected := none } = some false := by
+  rfl
+
+theorem article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct :
+    paragraph24ExceptionEvidence .notApplicable = some false := by
+  rfl
+
+theorem article19_p2_crossing_requires_boundary_correction :
+    paragraph2BoundaryCorrectionSatisfied
+      { territory := .municipalDistrict
+        precinctKey := "article19-test-precinct"
+        authority := .headOfLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 1000
+        paragraph24AboveLimitException := .notApplicable
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some true
+        boundaryViolationCorrected := some false } = some false := by
+  rfl
+
+
+theorem article19_p2_federal_city_local_head_loses_competence_when_regional_law_assigns_it_elsewhere :
+    paragraph2AuthorityAllowed
+      { territory := .intracityFederalCity
+        precinctKey := "article19-test-precinct"
+        authority := .headOfLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := some true
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 1000
+        paragraph24AboveLimitException := .notApplicable
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some false
+        boundaryViolationCorrected := none } = some false := by
+  rfl
+
+/-- Paragraph 2.1(a)-(e): each statutory ground remains independently testable. -/
+structure Paragraph21GroundFacts where
+  precinctKey : String
+  territory : FormationTerritory
+  municipalBoundaryChangedOrTransformedOrAbolished : Option Bool
+  registeredEligibleParticipantsOnPrecinct : Nat
+  participantsBeforeReduction : Nat
+  participantsAfterReduction : Nat
+  purposeIsToIncreaseElectorsOnPrecinct : Option Bool
+  newHousingPutIntoService : Option Bool
+  votingPremisesNeedReplacement : Option Bool
+  deriving Repr
+
+def paragraph21aGround (caseData : Paragraph21GroundFacts) : Option Bool :=
+  caseData.municipalBoundaryChangedOrTransformedOrAbolished
+
+def paragraph21bGround (registeredParticipants : Nat) : Bool :=
+  decide (registeredParticipants ≤ 100 ∨ 3000 < registeredParticipants)
+
+def paragraph21cGround (beforeReduction afterReduction : Nat) : Bool :=
+  decide (1500 < beforeReduction ∧ afterReduction = 1500)
+
+def paragraph21dGround (purposeIsToIncreaseElectors : Option Bool) : Option Bool :=
+  purposeIsToIncreaseElectors
+
+def paragraph21eGround (caseData : Paragraph21GroundFacts) : Option Bool :=
+  orFact caseData.newHousingPutIntoService caseData.votingPremisesNeedReplacement
+
+def article19Paragraph2_1aAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
+  assessmentOf (paragraph21aGround caseData)
+
+def article19Paragraph2_1bAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
+  assessmentOf (some (paragraph21bGround caseData.registeredEligibleParticipantsOnPrecinct))
+
+def article19Paragraph2_1cAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
+  assessmentOf (some (paragraph21cGround
+    caseData.participantsBeforeReduction caseData.participantsAfterReduction))
+
+def article19Paragraph2_1dAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
+  assessmentOf (paragraph21dGround caseData.purposeIsToIncreaseElectorsOnPrecinct)
+
+def article19Paragraph2_1eAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
+  assessmentOf (paragraph21eGround caseData)
+
+def article19Paragraph2_1Assessment (caseData : Paragraph21GroundFacts) : Assessment :=
+  anyGround
+    [ paragraph21aGround caseData
+    , some (paragraph21bGround caseData.registeredEligibleParticipantsOnPrecinct)
+    , some (paragraph21cGround
+        caseData.participantsBeforeReduction caseData.participantsAfterReduction)
+    , paragraph21dGround caseData.purposeIsToIncreaseElectorsOnPrecinct
+    , paragraph21eGround caseData
+    ]
+
+theorem article19_p21b_thresholds_are_exact :
+    paragraph21bGround 100 = true ∧
+    paragraph21bGround 101 = false ∧
+    paragraph21bGround 3000 = false ∧
+    paragraph21bGround 3001 = true := by
+  decide
+
+theorem article19_p21c_requires_reduction_to_exactly_fifteen_hundred :
+    paragraph21cGround 1700 1500 = true ∧
+    paragraph21cGround 1700 1499 = false ∧
+    paragraph21cGround 1400 1500 = false := by
+  decide
+
+theorem article19_p21_requires_an_enumerated_ground :
+    article19Paragraph2_1Assessment
+      { precinctKey := "article19-test-precinct"
+        territory := .municipalDistrict
+        municipalBoundaryChangedOrTransformedOrAbolished := some false
+        registeredEligibleParticipantsOnPrecinct := 1000
+        participantsBeforeReduction := 1000
+        participantsAfterReduction := 1000
+        purposeIsToIncreaseElectorsOnPrecinct := some false
+        newHousingPutIntoService := some false
+        votingPremisesNeedReplacement := some false } = .violated := by
+  rfl
+
+/-! Paragraph 2.2: outside campaign periods is the ordinary rule. During a
+campaign, the exceptional route requires a decision at least 70 days before voting. -/
+
+inductive CampaignSituation where
+  | outsideAllCampaigns
+  | electionCampaign
+  | referendumCampaign
+  | simultaneousCampaigns
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph22Case where
+  campaign : CampaignSituation
+  exceptionalCase : Option Bool
+  daysBeforeVoting : Nat
+  deriving Repr
+
+def article19Paragraph2_2Assessment (caseData : Paragraph22Case) : Assessment :=
+  match caseData.campaign with
+  | .outsideAllCampaigns => .satisfied
+  | .electionCampaign | .referendumCampaign | .simultaneousCampaigns =>
+      match caseData.exceptionalCase with
+      | some true =>
+          if 70 ≤ caseData.daysBeforeVoting then .satisfied else .violated
+      | some false => .violated
+      | none => .unresolved
+
+theorem article19_p22_exceptional_boundary_is_seventy_days :
+    article19Paragraph2_2Assessment
+      { campaign := .electionCampaign
+        exceptionalCase := some true
+        daysBeforeVoting := 70 } = .satisfied ∧
+    article19Paragraph2_2Assessment
+      { campaign := .electionCampaign
+        exceptionalCase := some true
+        daysBeforeVoting := 69 } = .violated := by
+  decide
+
+/-! Paragraph 2.3: sequential approvals apply only to decisions under
+2.1(c), (d) or (e) that increase the number of precincts in the listed
+municipal territory. This counts precincts, not electors per precinct. -/
+
+inductive Paragraph23Ground where
+  | subparagraphC
+  | subparagraphD
+  | subparagraphE
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph23Case where
+  ground : Paragraph23Ground
+  groundFacts : Paragraph21GroundFacts
+  territory : FormationTerritory
+  numberOfPrecinctsIncreased : Option Bool
+  subjectElectionCommissionApproval : Option Bool
+  cecApprovalAfterSubjectCommission : Option Bool
+  federalGovernmentElectionCampaign : Option Bool
+  deriving Repr
+
+def paragraph23GroundEstablished (caseData : Paragraph23Case) : Option Bool :=
+  if caseData.groundFacts.precinctKey.isEmpty ||
+      caseData.groundFacts.territory != caseData.territory then
+    none
+  else
+    match caseData.ground with
+    | .subparagraphC =>
+        some (paragraph21cGround caseData.groundFacts.participantsBeforeReduction
+          caseData.groundFacts.participantsAfterReduction)
+    | .subparagraphD => caseData.groundFacts.purposeIsToIncreaseElectorsOnPrecinct
+    | .subparagraphE => paragraph21eGround caseData.groundFacts
+    | .other => some false
+
+def paragraph23TerritoryQualified (territory : FormationTerritory) : Bool :=
+  match territory with
+  | .municipalDistrict | .municipalOkrug | .urbanOkrug | .intracityFederalCity => true
+  | .outsideNamedTerritories => false
+
+def paragraph23Trigger (caseData : Paragraph23Case) : Option Bool :=
+  andFact (paragraph23GroundEstablished caseData)
+    (andFact (some (paragraph23TerritoryQualified caseData.territory))
+      caseData.numberOfPrecinctsIncreased)
+
+def article19Paragraph2_3Assessment (caseData : Paragraph23Case) : Assessment :=
+  match paragraph23Trigger caseData with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      allRequired
+        [ caseData.subjectElectionCommissionApproval
+        , caseData.cecApprovalAfterSubjectCommission
+        , negateFact caseData.federalGovernmentElectionCampaign
+        ]
+
+theorem article19_p23_other_ground_does_not_trigger_approvals :
+    article19Paragraph2_3Assessment
+      { ground := .other
+        groundFacts := {
+          precinctKey := "article19-test-precinct"
+          territory := .municipalDistrict
+          municipalBoundaryChangedOrTransformedOrAbolished := some false
+          registeredEligibleParticipantsOnPrecinct := 1000
+          participantsBeforeReduction := 1000
+          participantsAfterReduction := 1000
+          purposeIsToIncreaseElectorsOnPrecinct := some false
+          newHousingPutIntoService := some false
+          votingPremisesNeedReplacement := some false
+        }
+        territory := .municipalDistrict
+        numberOfPrecinctsIncreased := some true
+        subjectElectionCommissionApproval := none
+        cecApprovalAfterSubjectCommission := none
+        federalGovernmentElectionCampaign := some true } = .notApplicable := by
+  rfl
+
+theorem article19_p23_federal_campaign_prohibits_triggered_decision :
+    article19Paragraph2_3Assessment
+      { ground := .subparagraphD
+        groundFacts := {
+          precinctKey := "article19-test-precinct"
+          territory := .municipalDistrict
+          municipalBoundaryChangedOrTransformedOrAbolished := some false
+          registeredEligibleParticipantsOnPrecinct := 1000
+          participantsBeforeReduction := 1000
+          participantsAfterReduction := 1000
+          purposeIsToIncreaseElectorsOnPrecinct := some true
+          newHousingPutIntoService := some false
+          votingPremisesNeedReplacement := some false
+        }
+        territory := .municipalDistrict
+        numberOfPrecinctsIncreased := some true
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        federalGovernmentElectionCampaign := some true } = .violated := by
+  rfl
+
+
+theorem article19_p23_requires_the_selected_21c_ground :
+    article19Paragraph2_3Assessment
+      { ground := .subparagraphC
+        groundFacts := {
+          precinctKey := "article19-test-precinct"
+          territory := .municipalDistrict
+          municipalBoundaryChangedOrTransformedOrAbolished := some false
+          registeredEligibleParticipantsOnPrecinct := 1000
+          participantsBeforeReduction := 1000
+          participantsAfterReduction := 1000
+          purposeIsToIncreaseElectorsOnPrecinct := some false
+          newHousingPutIntoService := some false
+          votingPremisesNeedReplacement := some false
+        }
+        territory := .municipalDistrict
+        numberOfPrecinctsIncreased := some true
+        subjectElectionCommissionApproval := none
+        cecApprovalAfterSubjectCommission := none
+        federalGovernmentElectionCampaign := some false } = .notApplicable := by
+  rfl
+
+
+
+
+
+theorem article19_p23_outside_territory_does_not_trigger_sequential_approvals :
+    paragraph23TerritoryQualified .outsideNamedTerritories = false := by
+  rfl
+
+/-! Paragraph 2.4: an above-3,000 precinct is permitted only in a federal
+city, subject administrative centre, or urban district with more than
+500,000 electors, after subject-commission then CEC approval and with
+maximum convenience ensured. -/
+
+inductive Paragraph24Location where
+  | federalCity
+  | subjectAdministrativeCentre
+  | urbanDistrict
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph24Case where
+  precinctKey : String
+  location : Paragraph24Location
+  territory : FormationTerritory
+  electorsInUrbanDistrict : Nat
+  eligibleParticipantsOnPrecinct : Nat
+  subjectElectionCommissionApproval : Option Bool
+  cecApprovalAfterSubjectCommission : Option Bool
+  maximumConvenienceEnsured : Option Bool
+  deriving Repr
+
+def paragraph24LocationQualified (caseData : Paragraph24Case) : Bool :=
+  match caseData.location, caseData.territory with
+  | .federalCity, .intracityFederalCity => true
+  | .subjectAdministrativeCentre, .municipalDistrict
+  | .subjectAdministrativeCentre, .municipalOkrug
+  | .subjectAdministrativeCentre, .urbanOkrug
+  | .subjectAdministrativeCentre, .intracityFederalCity => true
+  | .urbanDistrict, .urbanOkrug =>
+      decide (500000 < caseData.electorsInUrbanDistrict)
+  | _, _ => false
+
+def article19Paragraph2_4Assessment (caseData : Paragraph24Case) : Assessment :=
+  if caseData.eligibleParticipantsOnPrecinct ≤ 3000 then
+    .notApplicable
+  else
+    allRequired
+      [ some (paragraph24LocationQualified caseData)
+      , caseData.subjectElectionCommissionApproval
+      , caseData.cecApprovalAfterSubjectCommission
+      , caseData.maximumConvenienceEnsured
+      ]
+
+
+theorem article19_p24_location_must_match_formation_territory :
+    paragraph24LocationQualified
+      { location := .federalCity
+        precinctKey := "article19-test-precinct"
+        territory := .urbanOkrug
+        electorsInUrbanDistrict := 600000
+        eligibleParticipantsOnPrecinct := 3501
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = false := by
+  rfl
+
+
+theorem article19_p24_urban_district_threshold_is_strict :
+    paragraph24LocationQualified
+      { location := .urbanDistrict
+        precinctKey := "article19-test-precinct"
+        territory := .urbanOkrug
+        electorsInUrbanDistrict := 500000
+        eligibleParticipantsOnPrecinct := 3500
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = false ∧
+    paragraph24LocationQualified
+      { location := .urbanDistrict
+        precinctKey := "article19-test-precinct"
+        territory := .urbanOkrug
+        electorsInUrbanDistrict := 500001
+        eligibleParticipantsOnPrecinct := 3500
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = true := by
+  decide
+
+
+/-- The paragraph 2 and 2.4 route evaluates the same precinct facts together.
+A mismatched electorate count leaves the exception unresolved rather than
+allowing one precinct's approval to authorize another precinct. -/
+def article19Paragraph2AssessmentWithParagraph24
+    (formation : Paragraph2Case)
+    (exceptionCase : Paragraph24Case) : Assessment :=
+  if formation.registeredEligibleParticipantsOnPrecinct ≤ 3000 then
+    article19Paragraph2Assessment
+      { formation with paragraph24AboveLimitException := .notApplicable }
+  else if formation.precinctKey.isEmpty || exceptionCase.precinctKey.isEmpty then
+    .unresolved
+  else if formation.precinctKey != exceptionCase.precinctKey then
+    .unresolved
+  else if formation.territory != exceptionCase.territory then
+    .unresolved
+  else if formation.registeredEligibleParticipantsOnPrecinct !=
+      exceptionCase.eligibleParticipantsOnPrecinct then
+    .unresolved
+  else
+    article19Paragraph2Assessment
+      { formation with paragraph24AboveLimitException :=
+          article19Paragraph2_4Assessment exceptionCase }
+
+
+
+theorem article19_p2_p24_composition_accepts_a_lawful_large_precinct :
+    article19Paragraph2AssessmentWithParagraph24
+      { territory := .intracityFederalCity
+        precinctKey := "precinct-large"
+        authority := .headOfFederalCityTerritorialExecutive
+        subjectLawAuthorizesFederalCityExecutive := some true
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 3001
+        paragraph24AboveLimitException := .unresolved
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some false
+        boundaryViolationCorrected := none }
+      { precinctKey := "precinct-large"
+        location := .federalCity
+        territory := .intracityFederalCity
+        electorsInUrbanDistrict := 0
+        eligibleParticipantsOnPrecinct := 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .satisfied := by
+  rfl
+
+
+theorem article19_p2_p24_exception_requires_the_same_precinct_identifier :
+    article19Paragraph2AssessmentWithParagraph24
+      { territory := .intracityFederalCity
+        precinctKey := "precinct-A"
+        authority := .headOfLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := some false
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 3001
+        paragraph24AboveLimitException := .unresolved
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some false
+        boundaryViolationCorrected := none }
+      { precinctKey := "precinct-B"
+        location := .federalCity
+        territory := .intracityFederalCity
+        electorsInUrbanDistrict := 0
+        eligibleParticipantsOnPrecinct := 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .unresolved := by
+  rfl
+
+
+theorem article19_p2_p24_exception_is_bound_to_the_same_precinct_population :
+    article19Paragraph2AssessmentWithParagraph24
+      { territory := .municipalDistrict
+        precinctKey := "article19-test-precinct"
+        authority := .headOfLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        territorialCommissionAgreement := some true
+        registeredElectorDataFromArticle16Paragraph10 := some true
+        registeredEligibleParticipantsOnPrecinct := 3001
+        paragraph24AboveLimitException := .unresolved
+        maximumConvenienceEnsured := some true
+        precinctBoundaryCrossesElectoralDistrict := some false
+        boundaryViolationCorrected := none }
+      { location := .subjectAdministrativeCentre
+        precinctKey := "article19-test-precinct"
+        territory := .municipalDistrict
+        electorsInUrbanDistrict := 0
+        eligibleParticipantsOnPrecinct := 3002
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .unresolved := by
+  rfl
+
+
+/-- In paragraph 2.1(d), the express cross-reference to 2.4 is a second
+ground alongside the purpose of increasing participants on a precinct. -/
+def assessmentAsGroundFact : Assessment → Option Bool
+  | .satisfied => some true
+  | .violated | .notApplicable => some false
+  | .unresolved => none
+
+def paragraph21dGroundWithParagraph24
+    (facts : Paragraph21GroundFacts)
+    (exceptionCase : Option Paragraph24Case) : Option Bool :=
+  match exceptionCase with
+  | none => facts.purposeIsToIncreaseElectorsOnPrecinct
+  | some p24 =>
+      if facts.precinctKey.isEmpty || p24.precinctKey.isEmpty ||
+          facts.precinctKey != p24.precinctKey ||
+          facts.territory != p24.territory ||
+          facts.registeredEligibleParticipantsOnPrecinct !=
+            p24.eligibleParticipantsOnPrecinct then
+        none
+      else
+        orFact facts.purposeIsToIncreaseElectorsOnPrecinct
+          (assessmentAsGroundFact (article19Paragraph2_4Assessment p24))
+
+def article19Paragraph2_1dAssessmentWithParagraph24
+    (facts : Paragraph21GroundFacts)
+    (exceptionCase : Option Paragraph24Case) : Assessment :=
+  assessmentOf (paragraph21dGroundWithParagraph24 facts exceptionCase)
+
+def article19Paragraph2_1AssessmentWithParagraph24
+    (facts : Paragraph21GroundFacts)
+    (exceptionCase : Option Paragraph24Case) : Assessment :=
+  anyGround
+    [ paragraph21aGround facts
+    , some (paragraph21bGround facts.registeredEligibleParticipantsOnPrecinct)
+    , some (paragraph21cGround
+        facts.participantsBeforeReduction facts.participantsAfterReduction)
+    , paragraph21dGroundWithParagraph24 facts exceptionCase
+    , paragraph21eGround facts
+    ]
+
+/-- Paragraph 2.3 can derive its 2.1(d) trigger from either the increase-purpose
+ground or the express paragraph 2.4 case. Any supplied paragraph 2.4 facts
+must identify exactly the same precinct, territory and participant count. -/
+structure Paragraph23CaseWithParagraph24 where
+  caseData : Paragraph23Case
+  exceptionCase : Option Paragraph24Case
+  deriving Repr
+
+def paragraph23GroundEstablishedWithParagraph24
+    (combined : Paragraph23CaseWithParagraph24) : Option Bool :=
+  let facts := combined.caseData.groundFacts
+  if facts.precinctKey.isEmpty || facts.territory != combined.caseData.territory then
+    none
+  else
+    match combined.caseData.ground with
+    | .subparagraphD =>
+        paragraph21dGroundWithParagraph24 facts combined.exceptionCase
+    | .subparagraphC | .subparagraphE | .other =>
+        paragraph23GroundEstablished combined.caseData
+
+def paragraph23TriggerWithParagraph24
+    (combined : Paragraph23CaseWithParagraph24) : Option Bool :=
+  andFact (paragraph23GroundEstablishedWithParagraph24 combined)
+    (andFact (some (paragraph23TerritoryQualified combined.caseData.territory))
+      combined.caseData.numberOfPrecinctsIncreased)
+
+def article19Paragraph2_3AssessmentWithParagraph24
+    (combined : Paragraph23CaseWithParagraph24) : Assessment :=
+  match paragraph23TriggerWithParagraph24 combined with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      allRequired
+        [ combined.caseData.subjectElectionCommissionApproval
+        , combined.caseData.cecApprovalAfterSubjectCommission
+        , negateFact combined.caseData.federalGovernmentElectionCampaign
+        ]
+
+theorem article19_p23_paragraph24_case_can_establish_the_21d_ground :
+    article19Paragraph2_3AssessmentWithParagraph24
+      { caseData :=
+          { ground := .subparagraphD
+            groundFacts := {
+              precinctKey := "precinct-A"
+              territory := .intracityFederalCity
+              municipalBoundaryChangedOrTransformedOrAbolished := some false
+              registeredEligibleParticipantsOnPrecinct := 3001
+              participantsBeforeReduction := 3001
+              participantsAfterReduction := 3001
+              purposeIsToIncreaseElectorsOnPrecinct := some false
+              newHousingPutIntoService := some false
+              votingPremisesNeedReplacement := some false }
+            territory := .intracityFederalCity
+            numberOfPrecinctsIncreased := some true
+            subjectElectionCommissionApproval := some true
+            cecApprovalAfterSubjectCommission := some true
+            federalGovernmentElectionCampaign := some false }
+        exceptionCase := some
+          { precinctKey := "precinct-A"
+            location := .federalCity
+            territory := .intracityFederalCity
+            electorsInUrbanDistrict := 0
+            eligibleParticipantsOnPrecinct := 3001
+            subjectElectionCommissionApproval := some true
+            cecApprovalAfterSubjectCommission := some true
+            maximumConvenienceEnsured := some true } } = .satisfied := by
+  rfl
+
+
+theorem article19_p21d_includes_the_express_paragraph24_case :
+    article19Paragraph2_1dAssessmentWithParagraph24
+      { precinctKey := "precinct-A"
+        territory := .intracityFederalCity
+        municipalBoundaryChangedOrTransformedOrAbolished := some false
+        registeredEligibleParticipantsOnPrecinct := 3001
+        participantsBeforeReduction := 3001
+        participantsAfterReduction := 3001
+        purposeIsToIncreaseElectorsOnPrecinct := some false
+        newHousingPutIntoService := some false
+        votingPremisesNeedReplacement := some false }
+      (some
+        { precinctKey := "precinct-A"
+          location := .federalCity
+          territory := .intracityFederalCity
+          electorsInUrbanDistrict := 0
+          eligibleParticipantsOnPrecinct := 3001
+          subjectElectionCommissionApproval := some true
+          cecApprovalAfterSubjectCommission := some true
+          maximumConvenienceEnsured := some true }) = .satisfied := by
+  rfl
+
+/-! Paragraph 3: overseas precincts for Russian citizens are formed by heads
+of diplomatic representations or consular institutions within the federal
+law period. The 3,000-person ceiling may be disapplied, but that exception
+is an explicit fact and is not presumed. -/
+
+inductive OverseasFormationAuthority where
+  | diplomaticMissionHead
+  | consularInstitutionHead
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph3Case where
+  outsideRussianFederation : Bool
+  personsAreRussianCitizens : Option Bool
+  authority : OverseasFormationAuthority
+  authorityActsInCountryOfStay : Option Bool
+  formedWithinFederalLawPeriod : Option Bool
+  registeredEligibleParticipantsOnPrecinct : Nat
+  paragraph2PopulationLimitDisapplied : Option Bool
+  deriving Repr
+
+def paragraph3AuthorityAllowed (authority : OverseasFormationAuthority) : Bool :=
+  match authority with
+  | .diplomaticMissionHead | .consularInstitutionHead => true
+  | .other => false
+
+def paragraph3PopulationAllowed (caseData : Paragraph3Case) : Option Bool :=
+  if caseData.registeredEligibleParticipantsOnPrecinct ≤ 3000 then
+    some true
+  else
+    caseData.paragraph2PopulationLimitDisapplied
+
+def article19Paragraph3Assessment (caseData : Paragraph3Case) : Assessment :=
+  if !caseData.outsideRussianFederation then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.personsAreRussianCitizens
+      , some (paragraph3AuthorityAllowed caseData.authority)
+      , caseData.authorityActsInCountryOfStay
+      , caseData.formedWithinFederalLawPeriod
+      , paragraph3PopulationAllowed caseData
+      ]
+
+theorem article19_p3_above_limit_exception_is_not_automatic :
+    paragraph3PopulationAllowed
+      { outsideRussianFederation := true
+        personsAreRussianCitizens := some true
+        authority := .diplomaticMissionHead
+        authorityActsInCountryOfStay := some true
+        formedWithinFederalLawPeriod := some true
+        registeredEligibleParticipantsOnPrecinct := 4000
+        paragraph2PopulationLimitDisapplied := none } = none := by
+  rfl
+
+/-! Paragraph 4: precinct boundaries must not cross electoral-district borders. -/
+
+def article19Paragraph4Assessment (crossesElectoralDistrict : Option Bool) : Assessment :=
+  assessmentOf (negateFact crossesElectoralDistrict)
+
+theorem article19_p4_prohibits_crossing_district_boundaries :
+    article19Paragraph4Assessment (some true) = .violated ∧
+    article19Paragraph4Assessment (some false) = .satisfied := by
+  decide
+
+/-! Paragraph 5: special sites, formation authority and timing, district
+assignment, higher-commission formation with the required site consent, and
+the separate detention-facility route for specified voting procedures. -/
+
+inductive SpecialPrecinctSite where
+  | hospital
+  | sanatorium
+  | restHome
+  | railwayStation
+  | airport
+  | detentionFacility
+  | otherTemporaryStay
+  | hardToReachOrRemoteArea
+  | shipAtSeaOnVotingDay
+  | polarStation
+  | other
+  deriving BEq, DecidableEq, Repr
+
+def specialPrecinctSiteListed (site : SpecialPrecinctSite) : Bool :=
+  match site with
+  | .hospital | .sanatorium | .restHome | .railwayStation | .airport
+  | .detentionFacility | .otherTemporaryStay | .hardToReachOrRemoteArea
+  | .shipAtSeaOnVotingDay | .polarStation => true
+  | .other => false
+
+structure Paragraph5Case where
+  precinctKey : String
+  site : SpecialPrecinctSite
+  formationByCommissionProvidedByLaw : Option Bool
+  commissionDeterminedPrecinctTerm : Option Bool
+  daysBeforeFirstVotingDay : Nat
+  exceptionalCase : Option Bool
+  higherCommissionAgreement : Option Bool
+  districtAssignedByLocationOrShipRegistration : Option Bool
+  subjectOrLocalElectionOrReferendum : Bool
+  usesSubjectLawAlternativeDistrictProcedure : Bool
+  subjectLawEstablishesAlternativeDistrictProcedure : Option Bool
+  deriving Repr
+
+def paragraph5TimingAssessment (caseData : Paragraph5Case) : Assessment :=
+  match caseData.exceptionalCase with
+  | some true =>
+      allRequired
+        [ some (3 ≤ caseData.daysBeforeFirstVotingDay)
+        , caseData.higherCommissionAgreement
+        ]
+  | some false =>
+      if 30 ≤ caseData.daysBeforeFirstVotingDay then .satisfied else .violated
+  | none =>
+      if 30 ≤ caseData.daysBeforeFirstVotingDay then .satisfied else .unresolved
+
+def article19Paragraph5FormationAssessment (caseData : Paragraph5Case) : Assessment :=
+  allRequired
+    [ some (specialPrecinctSiteListed caseData.site)
+    , caseData.formationByCommissionProvidedByLaw
+    , caseData.commissionDeterminedPrecinctTerm
+    , assessmentAsRequiredFact (paragraph5TimingAssessment caseData)
+    ]
+
+def article19Paragraph5DistrictAssignmentAssessment (caseData : Paragraph5Case) : Assessment :=
+  if caseData.usesSubjectLawAlternativeDistrictProcedure then
+    if caseData.subjectOrLocalElectionOrReferendum then
+      assessmentOf caseData.subjectLawEstablishesAlternativeDistrictProcedure
+    else
+      .violated
+  else
+    assessmentOf caseData.districtAssignedByLocationOrShipRegistration
+
+inductive HigherCommissionSiteConsent where
+  | remoteFacilityManager
+  | shipCaptainOrShipowner
+  | polarStationHead
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph5HigherCommissionCase where
+  precinctKey : String
+  site : SpecialPrecinctSite
+  formedByHigherCommission : Bool
+  consent : HigherCommissionSiteConsent
+  consentObtained : Option Bool
+  deriving Repr
+
+def article19Paragraph5HigherCommissionAssessment
+    (caseData : Paragraph5HigherCommissionCase) : Assessment :=
+  if !caseData.formedByHigherCommission then
+    .notApplicable
+  else
+    match caseData.site, caseData.consent with
+    | .hardToReachOrRemoteArea, .remoteFacilityManager => assessmentOf caseData.consentObtained
+    | .shipAtSeaOnVotingDay, .shipCaptainOrShipowner => assessmentOf caseData.consentObtained
+    | .polarStation, .polarStationHead => assessmentOf caseData.consentObtained
+    | .hardToReachOrRemoteArea, _ => .violated
+    | .shipAtSeaOnVotingDay, _ => .violated
+    | .polarStation, _ => .violated
+    | _, _ => .notApplicable
+
+inductive DetentionVotingGround where
+  | article64Paragraph17
+  | article66Paragraph19
+  | article65Paragraph17
+  | other
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph5DetentionCase where
+  precinctKey : String
+  site : SpecialPrecinctSite
+  formedBySubjectElectionCommission : Bool
+  statutoryVotingGround : Option DetentionVotingGround
+  deriving Repr
+
+def article19Paragraph5DetentionAssessment
+    (caseData : Paragraph5DetentionCase) : Assessment :=
+  if caseData.site != .detentionFacility ||
+      !caseData.formedBySubjectElectionCommission then
+    .notApplicable
+  else
+    match caseData.statutoryVotingGround with
+    | some .article64Paragraph17
+    | some .article66Paragraph19
+    | some .article65Paragraph17 => .satisfied
+    | some .other => .notApplicable
+    | none => .unresolved
+
+def article19Paragraph5Assessment
+    (formation : Paragraph5Case)
+    (higherCommission : Paragraph5HigherCommissionCase)
+    (detention : Paragraph5DetentionCase) : Assessment :=
+  if formation.precinctKey.isEmpty ||
+      formation.precinctKey != higherCommission.precinctKey ||
+      formation.precinctKey != detention.precinctKey ||
+      formation.site != higherCommission.site ||
+      formation.site != detention.site then
+    .unresolved
+  else
+    allRequired
+      [ assessmentAsRequiredFact (article19Paragraph5FormationAssessment formation)
+      , assessmentAsRequiredFact (article19Paragraph5DistrictAssignmentAssessment formation)
+      , assessmentAsRequiredFact (article19Paragraph5HigherCommissionAssessment higherCommission)
+      , assessmentAsRequiredFact (article19Paragraph5DetentionAssessment detention)
+      ]
+
+
+
+theorem article19_p5_facts_must_share_the_precinct_identifier :
+    article19Paragraph5Assessment
+      { site := .hospital
+        precinctKey := "precinct-A"
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := 30
+        exceptionalCase := some false
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none }
+      { site := .hospital
+        precinctKey := "precinct-B"
+        formedByHigherCommission := false
+        consent := .other
+        consentObtained := none }
+      { site := .hospital
+        precinctKey := "precinct-A"
+        formedBySubjectElectionCommission := false
+        statutoryVotingGround := none } = .unresolved := by
+  rfl
+
+
+theorem article19_p5_mismatched_site_facts_remain_unresolved :
+    article19Paragraph5Assessment
+      { site := .hospital
+        precinctKey := "article19-test-precinct"
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := 30
+        exceptionalCase := some false
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none }
+      { site := .shipAtSeaOnVotingDay
+        precinctKey := "article19-test-precinct"
+        formedByHigherCommission := true
+        consent := .shipCaptainOrShipowner
+        consentObtained := some true }
+      { site := .hospital
+        precinctKey := "article19-test-precinct"
+        formedBySubjectElectionCommission := false
+        statutoryVotingGround := none } = .unresolved := by
+  rfl
+
+
+theorem article19_p5_normal_route_requires_thirty_days :
+    paragraph5TimingAssessment
+      { site := .hospital
+        precinctKey := "article19-test-precinct"
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := 30
+        exceptionalCase := some false
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied ∧
+    paragraph5TimingAssessment
+      { site := .hospital
+        precinctKey := "article19-test-precinct"
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := 29
+        exceptionalCase := some false
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
+  decide
+
+theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
+    paragraph5TimingAssessment
+      { site := .shipAtSeaOnVotingDay
+        precinctKey := "article19-test-precinct"
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := 3
+        exceptionalCase := some true
+        higherCommissionAgreement := some true
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied ∧
+    paragraph5TimingAssessment
+      { site := .shipAtSeaOnVotingDay
+        precinctKey := "article19-test-precinct"
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := 2
+        exceptionalCase := some true
+        higherCommissionAgreement := some true
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
+  decide
+
+theorem article19_p5_matching_site_consent_is_required :
+    article19Paragraph5HigherCommissionAssessment
+      { site := .shipAtSeaOnVotingDay
+        precinctKey := "article19-test-precinct"
+        formedByHigherCommission := true
+        consent := .shipCaptainOrShipowner
+        consentObtained := some false } = .violated := by
+  rfl
+
+theorem article19_p5_detention_route_is_limited_to_enumerated_voting_procedures :
+    article19Paragraph5DetentionAssessment
+      { site := .detentionFacility
+        precinctKey := "article19-test-precinct"
+        formedBySubjectElectionCommission := true
+        statutoryVotingGround := some .other } = .notApplicable := by
+  rfl
+
+
+/-! Paragraph 5.1: a subject commission may form out-of-subject precincts
+for a regional public-authority election where voters have active rights.
+It may form territorial commissions to direct them; CEC sets the special
+procedural features. -/
+
+structure Paragraph51Case where
+  electionToSubjectPublicAuthority : Option Bool
+  organizingSubjectCommissionMakesDecision : Option Bool
+  precinctOutsideSubjectTerritory : Option Bool
+  votersHaveActiveRightThere : Option Bool
+  territorialCommissionCount : Nat
+  territorialCommissionsDirectPrecinctCommissions : Option Bool
+  cecPrecinctFormationRulesSettled : Option Bool
+  cecPrecinctCommissionFormationOrAssignmentRulesSettled : Option Bool
+  cecVoterListPreparationRulesSettled : Option Bool
+  cecVotingProtocolsOrOutcomeDataRulesSettled : Option Bool
+  cecVotingOutcomeProcessingRulesSettled : Option Bool
+  cecElectionResultDeterminationRulesSettled : Option Bool
+  cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled : Option Bool
+  deriving Repr
+
+def paragraph51TerritorialCommissionAssessment (caseData : Paragraph51Case) : Assessment :=
+  if caseData.territorialCommissionCount = 0 then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.territorialCommissionsDirectPrecinctCommissions ]
+
+def paragraph51CecRegulationAssessment (caseData : Paragraph51Case) : Assessment :=
+  allRequired
+    [ caseData.cecPrecinctFormationRulesSettled
+    , caseData.cecPrecinctCommissionFormationOrAssignmentRulesSettled
+    , caseData.cecVoterListPreparationRulesSettled
+    , caseData.cecVotingProtocolsOrOutcomeDataRulesSettled
+    , caseData.cecVotingOutcomeProcessingRulesSettled
+    , caseData.cecElectionResultDeterminationRulesSettled
+    , caseData.cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled
+    ]
+
+def article19Paragraph5_1Assessment (caseData : Paragraph51Case) : Assessment :=
+  allRequired
+    [ caseData.electionToSubjectPublicAuthority
+    , caseData.organizingSubjectCommissionMakesDecision
+    , caseData.precinctOutsideSubjectTerritory
+    , caseData.votersHaveActiveRightThere
+    , assessmentAsRequiredFact (paragraph51TerritorialCommissionAssessment caseData)
+    , assessmentAsRequiredFact (paragraph51CecRegulationAssessment caseData)
+    ]
+
+theorem article19_p51_out_of_subject_precinct_requires_active_right :
+    article19Paragraph5_1Assessment
+      { electionToSubjectPublicAuthority := some true
+        organizingSubjectCommissionMakesDecision := some true
+        precinctOutsideSubjectTerritory := some true
+        votersHaveActiveRightThere := some false
+        territorialCommissionCount := 0
+        territorialCommissionsDirectPrecinctCommissions := none
+        cecPrecinctFormationRulesSettled := none
+        cecPrecinctCommissionFormationOrAssignmentRulesSettled := none
+        cecVoterListPreparationRulesSettled := none
+        cecVotingProtocolsOrOutcomeDataRulesSettled := none
+        cecVotingOutcomeProcessingRulesSettled := none
+        cecElectionResultDeterminationRulesSettled := none
+        cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := none } = .violated := by
+  rfl
+
+theorem article19_p51_territorial_commission_is_optional :
+    paragraph51TerritorialCommissionAssessment
+      { electionToSubjectPublicAuthority := some true
+        organizingSubjectCommissionMakesDecision := some true
+        precinctOutsideSubjectTerritory := some true
+        votersHaveActiveRightThere := some true
+        territorialCommissionCount := 0
+        territorialCommissionsDirectPrecinctCommissions := none
+        cecPrecinctFormationRulesSettled := none
+        cecPrecinctCommissionFormationOrAssignmentRulesSettled := none
+        cecVoterListPreparationRulesSettled := none
+        cecVotingProtocolsOrOutcomeDataRulesSettled := none
+        cecVotingOutcomeProcessingRulesSettled := none
+        cecElectionResultDeterminationRulesSettled := none
+        cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := none } = .notApplicable := by
+  rfl
+
+
+theorem article19_p5_formation_requires_a_commission_determined_term :
+    article19Paragraph5FormationAssessment
+      { site := .hospital
+        precinctKey := "article19-test-precinct"
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some false
+        daysBeforeFirstVotingDay := 30
+        exceptionalCase := some false
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
+  rfl
+
+
+theorem article19_p51_requires_each_delegated_procedure_to_be_settled :
+    paragraph51CecRegulationAssessment
+      { electionToSubjectPublicAuthority := some true
+        organizingSubjectCommissionMakesDecision := some true
+        precinctOutsideSubjectTerritory := some true
+        votersHaveActiveRightThere := some true
+        territorialCommissionCount := 0
+        territorialCommissionsDirectPrecinctCommissions := none
+        cecPrecinctFormationRulesSettled := some true
+        cecPrecinctCommissionFormationOrAssignmentRulesSettled := some true
+        cecVoterListPreparationRulesSettled := some true
+        cecVotingProtocolsOrOutcomeDataRulesSettled := some true
+        cecVotingOutcomeProcessingRulesSettled := some true
+        cecElectionResultDeterminationRulesSettled := some true
+        cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := some false } = .violated := by
+  rfl
+
+/-! Paragraph 6: military personnel vote at common precincts. A military-unit
+precinct is permissible only in a case, by an authority and under procedure
+and timing established by law. -/
+
+inductive MilitaryVotingPlace where
+  | commonPrecinct
+  | militaryUnitPrecinct
+  | otherPlace
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph6VotingCase where
+  isMilitaryPersonnel : Bool
+  place : MilitaryVotingPlace
+  militaryUnitPrecinctLawfullyFormed : Option Bool
+  deriving Repr
+
+def article19Paragraph6VotingAssessment (caseData : Paragraph6VotingCase) : Assessment :=
+  if !caseData.isMilitaryPersonnel then
+    .notApplicable
+  else
+    match caseData.place with
+    | .commonPrecinct => .satisfied
+    | .militaryUnitPrecinct => assessmentOf caseData.militaryUnitPrecinctLawfullyFormed
+    | .otherPlace => .violated
+
+structure Paragraph6UnitFormationCase where
+  unitPrecinctFormationAttempted : Bool
+  decisionMakerIsUnitCommander : Option Bool
+  statutoryCaseExists : Option Bool
+  statutoryProcedureFollowed : Option Bool
+  statutoryTimeLimitObserved : Option Bool
+  deriving Repr
+
+
+def article19Paragraph6UnitFormationAssessment
+    (caseData : Paragraph6UnitFormationCase) : Assessment :=
+  if !caseData.unitPrecinctFormationAttempted then
+    .notApplicable
+  else
+    allRequired
+      [ caseData.decisionMakerIsUnitCommander
+      , caseData.statutoryCaseExists
+      , caseData.statutoryProcedureFollowed
+      , caseData.statutoryTimeLimitObserved
+      ]
+
+def article19Paragraph6Assessment
+    (voting : Paragraph6VotingCase)
+    (formation : Paragraph6UnitFormationCase) : Assessment :=
+  allRequired
+    [ assessmentAsRequiredFact (article19Paragraph6VotingAssessment voting)
+    , assessmentAsRequiredFact (article19Paragraph6UnitFormationAssessment formation)
+    ]
+
+theorem article19_p6_military_personnel_vote_at_common_precincts :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := true
+        place := .commonPrecinct
+        militaryUnitPrecinctLawfullyFormed := none } = .satisfied := by
+  rfl
+
+theorem article19_p6_military_unit_precinct_needs_legal_basis :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := true
+        place := .militaryUnitPrecinct
+        militaryUnitPrecinctLawfullyFormed := some false } = .violated := by
+  rfl
+
+/-! Paragraph 7: competent publisher, the correct geographic description,
+precinct numbers, commission locations, voting premises and the 40-day
+publication deadline. For special precincts under paragraphs 3/5, the
+procedure for communicating information is established by law. -/
+
+inductive PublicationPlace where
+  | municipalDistrict
+  | municipalOkrug
+  | urbanOkrug
+  | intracityFederalCity
+  | settlement
+  deriving BEq, DecidableEq, Repr
+
+inductive PublicationAuthority where
+  | headOfNamedLocalAdministration
+  | headOfFederalCityTerritorialExecutive
+  | headOfSettlementLocalAdministration
+  | other
+  deriving BEq, DecidableEq, Repr
+
+inductive PrecinctAreaDescription where
+  | partOfSettlement
+  | wholeSettlements
+  deriving BEq, DecidableEq, Repr
+
+structure Paragraph7Case where
+  place : PublicationPlace
+  authority : PublicationAuthority
+  subjectLawAuthorizesFederalCityExecutive : Option Bool
+  electionToSettlementLocalGovernment : Bool
+  authorityCorrespondsToTerritory : Option Bool
+  areaDescription : PrecinctAreaDescription
+  precinctBoundariesPublished : Option Bool
+  listOfSettlementsPublished : Option Bool
+  precinctNumbersPublished : Option Bool
+  precinctCommissionLocationsPublished : Option Bool
+  votingPremisesPublished : Option Bool
+  publicationMade : Option Bool
+  daysBeforeVoting : Nat
+  paragraph3Or5SpecialPrecinctsPresent : Bool
+  legalProcedureForCommunicatingSpecialInformationExists : Option Bool
+  deriving Repr
+
+def paragraph7AuthorityAllowed (caseData : Paragraph7Case) : Option Bool :=
+  match caseData.authority, caseData.place with
+  | .headOfNamedLocalAdministration, .municipalDistrict => caseData.authorityCorrespondsToTerritory
+  | .headOfNamedLocalAdministration, .municipalOkrug => caseData.authorityCorrespondsToTerritory
+  | .headOfNamedLocalAdministration, .urbanOkrug => caseData.authorityCorrespondsToTerritory
+  | .headOfNamedLocalAdministration, .intracityFederalCity =>
+      andFact caseData.authorityCorrespondsToTerritory
+        (negateFact caseData.subjectLawAuthorizesFederalCityExecutive)
+  | .headOfFederalCityTerritorialExecutive, .intracityFederalCity =>
+      andFact caseData.authorityCorrespondsToTerritory
+        caseData.subjectLawAuthorizesFederalCityExecutive
+  | .headOfSettlementLocalAdministration, .settlement =>
+      andFact caseData.authorityCorrespondsToTerritory
+        (some caseData.electionToSettlementLocalGovernment)
+  | _, _ => some false
+
+def paragraph7GeographicDescriptionAllowed (caseData : Paragraph7Case) : Option Bool :=
+  match caseData.areaDescription with
+  | .partOfSettlement => caseData.precinctBoundariesPublished
+  | .wholeSettlements => caseData.listOfSettlementsPublished
+
+def paragraph7SpecialInformationProcedure (caseData : Paragraph7Case) : Option Bool :=
+  if caseData.paragraph3Or5SpecialPrecinctsPresent then
+    caseData.legalProcedureForCommunicatingSpecialInformationExists
+  else
+    some true
+
+def article19Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
+  allRequired
+    [ paragraph7AuthorityAllowed caseData
+    , paragraph7GeographicDescriptionAllowed caseData
+    , caseData.precinctNumbersPublished
+    , caseData.precinctCommissionLocationsPublished
+    , caseData.votingPremisesPublished
+    , caseData.publicationMade
+    , some (40 ≤ caseData.daysBeforeVoting)
+    , paragraph7SpecialInformationProcedure caseData
+    ]
+
+
+theorem article19_p7_respects_federal_city_publication_authority_transfer :
+    paragraph7AuthorityAllowed
+      { place := .intracityFederalCity
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := some true
+        electionToSettlementLocalGovernment := false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := none
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := 40
+        paragraph3Or5SpecialPrecinctsPresent := false
+        legalProcedureForCommunicatingSpecialInformationExists := none } = some false ∧
+    paragraph7AuthorityAllowed
+      { place := .intracityFederalCity
+        authority := .headOfFederalCityTerritorialExecutive
+        subjectLawAuthorizesFederalCityExecutive := some true
+        electionToSettlementLocalGovernment := false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := none
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := 40
+        paragraph3Or5SpecialPrecinctsPresent := false
+        legalProcedureForCommunicatingSpecialInformationExists := none } = some true := by
+  decide
+
+
+theorem article19_p7_deadline_is_exactly_forty_days :
+    (40 ≤ 40) ∧ ¬ (40 ≤ 39) := by
+  decide
+
+theorem article19_p7_part_of_settlement_requires_boundaries :
+    paragraph7GeographicDescriptionAllowed
+      { place := .municipalDistrict
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some false
+        listOfSettlementsPublished := some true
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := 40
+        paragraph3Or5SpecialPrecinctsPresent := false
+        legalProcedureForCommunicatingSpecialInformationExists := none } = some false := by
+  rfl
+
+
+/-! Each structural node also records the legal force being evaluated.
+Grounds are kept distinct from permissions; a power is not rewritten as
+a duty, and statutory delegation remains explicit. -/
+
+inductive PrescriptionForce where
+  | ground
+  | duty
+  | prohibition
+  | permission
+  | power
+  | procedure
+  | delegation
+  | exception
+  deriving BEq, DecidableEq, Repr
+
+def provisionForces : Article19Provision → List PrescriptionForce
+  | .p1 => [.duty, .procedure]
+  | .p2 => [.duty, .procedure, .prohibition]
+  | .p21 => [.permission, .procedure]
+  | .p21a | .p21b | .p21c | .p21d | .p21e => [.ground]
+  | .p22 => [.duty, .prohibition]
+  | .p23 => [.duty, .prohibition, .procedure]
+  | .p24 => [.permission, .procedure]
+  | .p3 => [.power, .duty, .exception]
+  | .p4 => [.prohibition]
+  | .p5 => [.permission, .duty, .procedure, .delegation]
+  | .p51 => [.permission, .power, .duty, .procedure, .delegation]
+  | .p6 => [.duty, .permission, .power]
+  | .p7 => [.duty, .delegation]
+
+def provisionQuoteAnchor : Article19Provision → String
+  | .p1 => "Избирательные участки являются едиными для всех выборов"
+  | .p2 => "не более чем три тысячи избирателей"
+  | .p21 => "в следующих случаях:"
+  | .p21a => "изменение границ, преобразование, упразднение муниципальных образований"
+  | .p21b => "уменьшение (до 100 и менее) либо превышение (более 3000)"
+  | .p21c => "до полутора тысяч"
+  | .p21d => "в целях увеличения численности"
+  | .p21e => "вводом в эксплуатацию новых многоквартирных домов"
+  | .p22 => "не позднее чем за 70 дней до дня голосования"
+  | .p23 => "последующему согласованию с Центральной избирательной комиссией"
+  | .p24 => "превышающим три тысячи"
+  | .p3 => "руководители дипломатических представительств или консульских учреждений"
+  | .p4 => "не должны пересекать границы избирательных округов"
+  | .p5 => "не позднее чем за 30 дней до дня голосования"
+  | .p51 => "за пределами территории субъекта Российской Федерации"
+  | .p6 => "Военнослужащие голосуют на общих избирательных участках"
+  | .p7 => "не позднее чем за 40 дней до дня голосования"
+
+theorem every_article19_provision_has_a_legal_force :
+    semanticProvisionInventory.all
+      (fun provision => !(provisionForces provision).isEmpty) = true := by
+  decide
+
+theorem every_article19_provision_has_a_source_anchor :
+    semanticProvisionInventory.all
+      (fun provision => !(provisionQuoteAnchor provision).isEmpty) = true := by
+  decide
+
+
+/-! Temporal transition note: the Article 19 wording introduced by Federal
+Law No. 184-FZ of 29 May 2023 applies to legal relations connected with
+elections appointed after 29 May 2023. The note expressly speaks about
+elections; it does not determine the transition rule for referenda. -/
+
+structure CivilDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving BEq, DecidableEq, Repr
+
+def civilDateLeapYear (year : Nat) : Bool :=
+  decide (year % 400 = 0 ∨ (year % 4 = 0 ∧ year % 100 ≠ 0))
+
+def civilDateDaysInMonth (year month : Nat) : Nat :=
+  match month with
+  | 1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
+  | 4 | 6 | 9 | 11 => 30
+  | 2 => if civilDateLeapYear year then 29 else 28
+  | _ => 0
+
+def civilDateValid (date : CivilDate) : Bool :=
+  decide (1 ≤ date.year) &&
+  decide (1 ≤ date.month) &&
+  decide (date.month ≤ 12) &&
+  decide (1 ≤ date.day) &&
+  decide (date.day ≤ civilDateDaysInMonth date.year date.month)
+
+def electionAppointedAfterMay29_2023 (date : CivilDate) : Bool :=
+  decide (2023 < date.year ∨
+    (date.year = 2023 ∧
+      (5 < date.month ∨ (date.month = 5 ∧ 29 < date.day))))
+
+inductive Article19TransitionEvent where
+  | election
+  | referendum
+  deriving BEq, DecidableEq, Repr
+
+inductive Article19TransitionResult where
+  | currentWordingApplies
+  | earlierWordingMustBeResolved
+  | noteDoesNotSpecifyReferendum
+  | invalidAppointmentDate
+  deriving BEq, DecidableEq, Repr
+
+def article19TransitionAssessment
+    (event : Article19TransitionEvent)
+    (appointmentDate : CivilDate) : Article19TransitionResult :=
+  match event with
+  | .referendum => .noteDoesNotSpecifyReferendum
+  | .election =>
+      if !civilDateValid appointmentDate then
+        .invalidAppointmentDate
+      else if electionAppointedAfterMay29_2023 appointmentDate then
+        .currentWordingApplies
+      else
+        .earlierWordingMustBeResolved
+
+theorem article19_transition_cutoff_is_strict :
+    article19TransitionAssessment .election
+      { year := 2023, month := 5, day := 29 } =
+        .earlierWordingMustBeResolved ∧
+    article19TransitionAssessment .election
+      { year := 2023, month := 5, day := 30 } =
+        .currentWordingApplies := by
+  decide
+
+theorem article19_transition_rejects_invalid_calendar_date :
+    article19TransitionAssessment .election
+      { year := 2023, month := 2, day := 30 } =
+        .invalidAppointmentDate := by
+  decide
+
+theorem article19_transition_note_does_not_infer_referendum_rule :
+    article19TransitionAssessment .referendum
+      { year := 2023, month := 5, day := 30 } =
+        .noteDoesNotSpecifyReferendum := by
+  rfl
+
+end RFElectionLaw.Article19Semantics

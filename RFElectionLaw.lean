@@ -30,6 +30,7 @@ import RFElectionLaw.LegalNorm
 import RFElectionLaw.Article17
 import RFElectionLaw.Article18
 import RFElectionLaw.Article19
+import RFElectionLaw.Article19Semantics
 import RFElectionLaw.Article20
 import RFElectionLaw.Article21
 import RFElectionLaw.Article22

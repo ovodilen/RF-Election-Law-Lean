@@ -109,7 +109,7 @@ class Article25SubjectSemanticsTests(unittest.TestCase):
     def test_current_source_and_authentication_limits_are_explicit(self):
         source = self.read("RFElectionLaw/Article25Semantics.lean")
         self.assertIn("edition dated 26 July 2026", source)
-        self.assertIn("does not authenticate that export", source)
+        self.assertIn("does not\nauthenticate that export", source)
         self.assertNotIn("sorry", source)
         self.assertNotIn("axiom ", source)
         coverage = self.read("data/coverage.json")

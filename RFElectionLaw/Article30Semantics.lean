@@ -318,6 +318,59 @@ theorem article30_federal_law_may_supply_a_commission_assignment_exception :
     article30ObserverCountAllowedForVotingDays 8 1 true = true := by
   decide
 
+/-! Paragraphs 2 and 2.1: election-related commission decisions are
+published or otherwise brought to voters' attention and transmitted to other
+media as required by law. Candidate passport details are withheld; the
+candidate's full residence address is replaced by the statutory locality. -/
+
+structure Article30DecisionDisclosureCase where
+  decisionDirectlyRelatedToElectionOrReferendum : Bool
+  decisionPublishedOrOtherwiseCommunicated : Option Bool
+  transmittedToOtherMediaAsLawRequires : Option Bool
+  candidatePassportSeriesOrNumberPublished : Option Bool
+  candidatePassportIssueDatePublished : Option Bool
+  candidatePassportIssuingAuthorityPublished : Option Bool
+  candidateResidenceLocalitySubstitutedForFullAddress : Option Bool
+  deriving Repr
+
+def article30Paragraph2DisclosureAssessment
+    (facts : Article30DecisionDisclosureCase) : Assessment :=
+  if !facts.decisionDirectlyRelatedToElectionOrReferendum then
+    .notApplicable
+  else
+    allRequired
+      [ facts.decisionPublishedOrOtherwiseCommunicated
+      , facts.transmittedToOtherMediaAsLawRequires
+      , negateFact facts.candidatePassportSeriesOrNumberPublished
+      , negateFact facts.candidatePassportIssueDatePublished
+      , negateFact facts.candidatePassportIssuingAuthorityPublished
+      , facts.candidateResidenceLocalitySubstitutedForFullAddress
+      ]
+
+structure Article30OfficialWebsiteCase where
+  isCentralOrSubjectElectionCommissionOfficialWebsite : Bool
+  placedOnUnifiedPortal : Option Bool
+  deriving Repr
+
+def article30Paragraph2_1WebsiteAssessment
+    (facts : Article30OfficialWebsiteCase) : Assessment :=
+  if !facts.isCentralOrSubjectElectionCommissionOfficialWebsite then
+    .notApplicable
+  else
+    assessmentOf facts.placedOnUnifiedPortal
+
+/-! Paragraph 6: observers and international observers may attend other
+commissions while they conduct early voting, determine results, prepare the
+relevant protocols or perform a recount. -/
+
+def article30Paragraph6PresenceAssessment
+    (isOtherCommission relevantCommissionAction isObserverOrInternationalObserver : Bool)
+    (presenceAllowed : Option Bool) : Assessment :=
+  if !isOtherCommission || !relevantCommissionAction || !isObserverOrInternationalObserver then
+    .notApplicable
+  else
+    assessmentOf presenceAllowed
+
 /-! Paragraphs 1, 3 and 5: access is a commission duty, not a discretionary
 permit. Paragraph 3 is limited to the statutory observation window at a
 precinct commission. -/
@@ -354,6 +407,40 @@ def article30Paragraph3PresenceAssessment (isPrecinctCommission inObservationWin
 def article30Paragraph5SpecialPrecinctAccessAssessment
     (isSpecialPrecinct : Bool) (specifiedPersonsHaveAccess : Option Bool) : Assessment :=
   if isSpecialPrecinct then assessmentOf specifiedPersonsHaveAccess else .notApplicable
+
+
+theorem article30_p2_protects_candidate_passport_and_residence_details :
+    article30Paragraph2DisclosureAssessment
+      { decisionDirectlyRelatedToElectionOrReferendum := true
+        decisionPublishedOrOtherwiseCommunicated := some true
+        transmittedToOtherMediaAsLawRequires := some true
+        candidatePassportSeriesOrNumberPublished := some false
+        candidatePassportIssueDatePublished := some false
+        candidatePassportIssuingAuthorityPublished := some false
+        candidateResidenceLocalitySubstitutedForFullAddress := some true } = .satisfied ∧
+    article30Paragraph2DisclosureAssessment
+      { decisionDirectlyRelatedToElectionOrReferendum := true
+        decisionPublishedOrOtherwiseCommunicated := some true
+        transmittedToOtherMediaAsLawRequires := some true
+        candidatePassportSeriesOrNumberPublished := some true
+        candidatePassportIssueDatePublished := some false
+        candidatePassportIssuingAuthorityPublished := some false
+        candidateResidenceLocalitySubstitutedForFullAddress := some true } = .violated := by
+  decide
+
+theorem article30_p2_1_requires_unified_portal_placement :
+    article30Paragraph2_1WebsiteAssessment
+      { isCentralOrSubjectElectionCommissionOfficialWebsite := true
+        placedOnUnifiedPortal := some true } = .satisfied ∧
+    article30Paragraph2_1WebsiteAssessment
+      { isCentralOrSubjectElectionCommissionOfficialWebsite := true
+        placedOnUnifiedPortal := some false } = .violated := by
+  decide
+
+theorem article30_p6_protects_presence_at_other_commissions :
+    article30Paragraph6PresenceAssessment true true true (some true) = .satisfied ∧
+    article30Paragraph6PresenceAssessment true true true (some false) = .violated := by
+  decide
 
 theorem article30_p3_window_closes_after_protocol_unless_recount :
     article30Paragraph3ObservationWindow true true true false = false ∧

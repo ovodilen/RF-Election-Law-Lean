@@ -160,39 +160,28 @@ def article27Paragraph1_1TimeAllowed (caseData : Paragraph1_1Case) : Bool :=
   else
     15 ≤ caseData.daysBeforeVoting
 
-def article27Paragraph1_1MilitaryRoute (caseData : Paragraph1_1Case) : Option Bool :=
+def article27Paragraph1_1FormationRoute (caseData : Paragraph1_1Case) : Option Bool :=
   match caseData.site with
   | .remoteMilitaryUnit =>
-      andFact caseData.formationByMilitaryUnitCommander
-        caseData.militaryCompositionFromEligiblePersons
-  | _ => some true
-
-def article27Paragraph1_1SiteOfficialRoute (caseData : Paragraph1_1Case) : Option Bool :=
-  match caseData.site with
+      orFact
+        (andFact (negateFact caseData.formationByMilitaryUnitCommander)
+          caseData.formedByTerritorialCommissionFromReserve)
+        (andFact caseData.formationByMilitaryUnitCommander
+          caseData.militaryCompositionFromEligiblePersons)
   | .shipAtSeaOnVotingDay | .polarStation | .shiftSettlement =>
-      match caseData.lawAllowsFormationBySiteOfficials with
-      | some false => some true
-      | some true =>
-          orFact
-            (negateFact caseData.formationByShipPolarOrShiftOfficial)
-            (andFact caseData.formationByShipPolarOrShiftOfficial
-              caseData.formationFromShipPolarOrShiftPersonnel)
-      | none =>
-          if caseData.formationByShipPolarOrShiftOfficial = some false then
-            some true
-          else
-            none
-  | _ => some true
+      orFact caseData.formedByTerritorialCommissionFromReserve
+        (andFact caseData.lawAllowsFormationBySiteOfficials
+          (andFact caseData.formationByShipPolarOrShiftOfficial
+            caseData.formationFromShipPolarOrShiftPersonnel))
+  | _ => caseData.formedByTerritorialCommissionFromReserve
 
 def article27Paragraph1_1Assessment (caseData : Paragraph1_1Case) : Assessment :=
   if !caseData.precinctCommissionFormed then
     .notApplicable
   else
     allRequired
-      [ caseData.formedByTerritorialCommissionFromReserve
+      [ article27Paragraph1_1FormationRoute caseData
       , some (article27Paragraph1_1TimeAllowed caseData)
-      , article27Paragraph1_1MilitaryRoute caseData
-      , article27Paragraph1_1SiteOfficialRoute caseData
       ]
 
 /-! Paragraph 1.2: overseas UIK formation is delegated to a separate federal

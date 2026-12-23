@@ -46,6 +46,7 @@ class TverCodeRecentAmendmentsTests(unittest.TestCase):
         )
         self.assertTrue(article_24_1["inserted_article_complete_in_indexed_excerpt"])
         self.assertFalse(article_24_1["full_text_archived"])
+        self.assertNotIn("parts 1–2", article_24_1["summary"])
         self.assertEqual(
             article_24_1["text"],
             "1. Обращения, в том числе жалобы, граждан, их объединений, иных организаций и их должностных лиц рассматриваются избирательными комиссиями в соответствии с установленной законом компетенцией в порядке, установленном Федеральным законом от 12.06.2002 N 67-ФЗ \"Об основных гарантиях избирательных прав и права на участие в референдуме граждан Российской Федерации\".",

@@ -37,17 +37,28 @@ inductive Article73ReferendumLevel where
   | local
   deriving BEq, DecidableEq, Repr
 
-def article73DecisionTerritorialEffect
-    (level : Article73ReferendumLevel) (decisionIsBinding : Bool) : Bool :=
-  decisionIsBinding
+inductive Article73DecisionTerritory where
+  | entireFederation
+  | subjectTerritory
+  | municipalTerritory
+  deriving BEq, DecidableEq, Repr
+
+def article73DecisionTerritory : Article73ReferendumLevel → Article73DecisionTerritory
+  | .russianFederation => .entireFederation
+  | .subject => .subjectTerritory
+  | .local => .municipalTerritory
+
+def article73DecisionIsBinding (decisionHasBeenAdopted : Bool) : Bool :=
+  decisionHasBeenAdopted
 
 def article73DecisionChangeAssessment
     (yearsElapsed : Nat) (changeByLaterReferendum : Option Bool) : Assessment :=
-  if changeByLaterReferendum = some true then
-    if article73ReferendumDecisionChangeNotEarlierThanTwoYears yearsElapsed
-    then .satisfied else .violated
-  else
-    assessmentOf (some true)
+  match changeByLaterReferendum with
+  | some false => .notApplicable
+  | some true =>
+      if article73ReferendumDecisionChangeNotEarlierThanTwoYears yearsElapsed
+      then .satisfied else .violated
+  | none => .unresolved
 
 def article73NormativeActChangeAssessment
     (yearsElapsed : Nat) (changeIsByNormativeAct : Option Bool) : Assessment :=

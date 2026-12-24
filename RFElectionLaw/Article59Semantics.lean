@@ -361,29 +361,33 @@ spending information on its official site before voting, or on the regional
 commission's site if it has no site. The 130-FZ appointment-date transition
 applies to the amended publication rule. -/
 
+def article59CommissionPublicationSiteCondition
+    (commissionOwnOfficialSiteAvailable : Option Bool)
+    (publishedOnOwnOfficialSite : Option Bool)
+    (publishedOnRegionalCommissionOfficialSite : Option Bool) : Option Bool :=
+  match commissionOwnOfficialSiteAvailable with
+  | some true => publishedOnOwnOfficialSite
+  | some false => publishedOnRegionalCommissionOfficialSite
+  | none => none
+
 def article59CommissionPublicationAssessment
     (campaignHasNotReachedVotingDay : Option Bool)
     (commissionOwnOfficialSiteAvailable : Option Bool)
-    (publishedOnOwnOrRegionalCommissionOfficialSite : Option Bool)
+    (publishedOnOwnOfficialSite : Option Bool)
+    (publishedOnRegionalCommissionOfficialSite : Option Bool)
     (publicationIsPeriodic : Option Bool)
     (includesFundInflowsAndOutflows : Option Bool) : Assessment :=
   match campaignHasNotReachedVotingDay with
   | some false => .notApplicable
   | some true =>
       allRequired
-        [ article59PublicationSiteCondition commissionOwnOfficialSiteAvailable
-            publishedOnOwnOrRegionalCommissionOfficialSite
+        [ article59CommissionPublicationSiteCondition
+            commissionOwnOfficialSiteAvailable publishedOnOwnOfficialSite
+            publishedOnRegionalCommissionOfficialSite
         , publicationIsPeriodic
         , includesFundInflowsAndOutflows
         ]
   | none => .unresolved
-where
-  article59PublicationSiteCondition
-      (ownSiteAvailable publicationOnPermittedSite : Option Bool) : Option Bool :=
-    match ownSiteAvailable with
-    | some false => publicationOnPermittedSite
-    | some true => publicationOnPermittedSite
-    | none => none
 
 /-! Paragraph 9: candidates and associations file a final report within
 30 days after official publication of election results. The initiative-
@@ -396,7 +400,8 @@ def article59FinalReportDeadlineMet (daysAfterOfficialResults : Nat) : Bool :=
   decide (daysAfterOfficialResults ≤ 30)
 
 structure Article59FinalReportCase where
-  actorIsCandidateOrAssociation : Option Bool
+  actorIsCandidate : Option Bool
+  actorIsAssociation : Option Bool
   actorIsInitiativeGroup : Option Bool
   candidateCreatedFund : Option Bool
   reportSubmitted : Option Bool
@@ -409,8 +414,8 @@ structure Article59FinalReportCase where
 
 def article59FinalReportAssessment
     (facts : Article59FinalReportCase) : Assessment :=
-  match facts.actorIsCandidateOrAssociation, facts.actorIsInitiativeGroup with
-  | some true, _ =>
+  match facts.actorIsCandidate, facts.actorIsAssociation, facts.actorIsInitiativeGroup with
+  | some true, _, _ =>
       match facts.candidateCreatedFund with
       | some false => .notApplicable
       | some true =>
@@ -422,7 +427,15 @@ def article59FinalReportAssessment
                 facts.legallyRequiredFirstReportSubmittedWithRegistrationOrSignatureDocuments
             ]
       | none => .unresolved
-  | some false, some true =>
+  | some false, some true, _ =>
+      allRequired
+        [ facts.reportSubmitted
+        , facts.daysAfterOfficialPublicationOfResults.map article59FinalReportDeadlineMet
+        , facts.primaryFinancialDocumentsAttached
+        , article59ConditionalReportFact facts.firstReportRequiredByApplicableLaw
+            facts.legallyRequiredFirstReportSubmittedWithRegistrationOrSignatureDocuments
+        ]
+  | some false, some false, some true =>
       allRequired
         [ facts.reportSubmitted
         , facts.initiativeGroupReportWithinLawSetTerm
@@ -430,8 +443,8 @@ def article59FinalReportAssessment
         , article59ConditionalReportFact facts.firstReportRequiredByApplicableLaw
             facts.legallyRequiredFirstReportSubmittedWithRegistrationOrSignatureDocuments
         ]
-  | some false, some false => .notApplicable
-  | _, _ => .unresolved
+  | some false, some false, some false => .notApplicable
+  | _, _, _ => .unresolved
 where
   article59ConditionalReportFact (trigger requirement : Option Bool) : Option Bool :=
     match trigger with
@@ -443,7 +456,8 @@ theorem article59_final_report_deadline_and_no_fund_exception :
     article59FinalReportDeadlineMet 30 = true ∧
     article59FinalReportDeadlineMet 31 = false ∧
     article59FinalReportAssessment
-      { actorIsCandidateOrAssociation := some true
+      { actorIsCandidate := some true
+        actorIsAssociation := some false
         actorIsInitiativeGroup := some false
         candidateCreatedFund := some false
         reportSubmitted := none

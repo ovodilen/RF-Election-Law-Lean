@@ -231,7 +231,8 @@ def article43Paragraph3VersionApplicabilityAssessment
 structure Article43TrustedPersonActivityCase where
   paragraph3CurrentVersionApplies : Option Bool
   identificationCertificateIssued : Option Bool
-  campaignActivityInFavorOfAppointer : Option Bool
+  campaignActivityOccurs : Option Bool
+  activityInFavorOfAppointer : Option Bool
   observerPowersNotConferred : Option Bool
   unpaidLeaveRequested : Option Bool
   unpaidLeaveProvidedWhenRequested : Option Bool
@@ -245,7 +246,10 @@ def article43TrustedPersonActivityAssessment
   | some true =>
       allRequired
         [ facts.identificationCertificateIssued
-        , facts.campaignActivityInFavorOfAppointer
+        , match facts.campaignActivityOccurs with
+          | some false => some true
+          | some true => facts.activityInFavorOfAppointer
+          | none => none
         , facts.observerPowersNotConferred
         , match facts.unpaidLeaveRequested with
           | some false => some true
@@ -269,7 +273,8 @@ theorem article43_paragraph_3_certificate_campaign_leave_and_revocation :
     article43TrustedPersonActivityAssessment
       { paragraph3CurrentVersionApplies := some true
         identificationCertificateIssued := some true
-        campaignActivityInFavorOfAppointer := some true
+        campaignActivityOccurs := some true
+        activityInFavorOfAppointer := some true
         observerPowersNotConferred := some true
         unpaidLeaveRequested := some true
         unpaidLeaveProvidedWhenRequested := some true
@@ -277,7 +282,8 @@ theorem article43_paragraph_3_certificate_campaign_leave_and_revocation :
     article43TrustedPersonActivityAssessment
       { paragraph3CurrentVersionApplies := some true
         identificationCertificateIssued := some true
-        campaignActivityInFavorOfAppointer := some true
+        campaignActivityOccurs := some true
+        activityInFavorOfAppointer := some true
         observerPowersNotConferred := some false
         unpaidLeaveRequested := some false
         unpaidLeaveProvidedWhenRequested := none

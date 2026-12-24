@@ -22,7 +22,7 @@ The Lean module addresses all 13 paragraph IDs in `Article36.lean` and proves eq
 
 ## Deliberate limits
 
-Elapsed-day counts, local legal rules, the wording and lawfulness of the referendum question, and documentary facts are supplied as inputs. Unknown inputs remain `.unresolved`; the module does not infer a fact from absence of evidence. It does not authenticate the repository's user-supplied HTTP export, external records, or evidence, and it does not change `data/coverage.json`.
+Elapsed-day counts, local legal rules, the wording and lawfulness of the referendum question, and documentary facts are supplied as inputs. Unknown inputs remain `.unresolved`; the module does not infer a fact from absence of evidence. It does not authenticate the repository's user-supplied HTTP copy/export, external records, or evidence, and it does not change `data/coverage.json`.
 
 ## Verification
 

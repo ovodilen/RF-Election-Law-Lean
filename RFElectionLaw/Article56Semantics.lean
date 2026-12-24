@@ -393,18 +393,13 @@ def article56RightOfReplyAssessment
         , facts.opportunityProvidedBeforeEndOfAgitationPeriod
         , match facts.channel with
           | .broadcast =>
-              allRequired
-                [ facts.broadcastAtSameTimeOfDay
-                , facts.replyBroadcastMinutes.map
-                    (fun minutes => article56BroadcastReplyDurationSufficient
-                      minutes facts.originalBroadcastMinutes)
-                ]
+              andFact facts.broadcastAtSameTimeOfDay
+                (facts.replyBroadcastMinutes.map
+                  (fun minutes => article56BroadcastReplyDurationSufficient
+                    minutes facts.originalBroadcastMinutes))
           | .printPublication =>
-              allRequired
-                [ facts.printUsesSameFont
-                , facts.printUsesSamePagePosition
-                , facts.printLengthAtLeastOriginal
-                ]
+              andFact facts.printUsesSameFont
+                (andFact facts.printUsesSamePagePosition facts.printLengthAtLeastOriginal)
         ]
   | _, _, _ => .unresolved
 

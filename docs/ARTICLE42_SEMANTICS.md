@@ -14,7 +14,7 @@ The semantic inventory matches both structural paragraph IDs.
 - Paragraph 1: a member or authorized representative of a referendum initiative group may not use official/service advantages to advance or support the initiative, or to obtain a particular answer to the referendum question.
 - Paragraph 2: creation and registration of other referendum participant groups are conditional on the applicable law and registration by the referendum commission after the initiative group is registered.
 - A public association's governing body or structural unit requires charter authority to participate in elections/referenda, registration at the referendum level or higher, and registration at least six months before the initiative application.
-- Political-party governing bodies receive a separate statutory guarantee: the law must provide their ability to act as other participant groups.
+- Political-party governing bodies receive a separate statutory guarantee: the law must provide their ability to act as other participant groups at the referendum's level. An unclassified source type is left unresolved rather than treated as automatically prohibited.
 - Once registered, other groups are subject to the rules governing the initiative group and its members/authorized representatives unless the Federal Law provides otherwise.
 
 ## Limits

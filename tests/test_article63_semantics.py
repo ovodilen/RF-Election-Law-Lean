@@ -29,6 +29,7 @@ class Article63SemanticsTests(unittest.TestCase):
     def test_ballot_production_and_transfer_boundaries_are_executable(self):
         source = self.read("RFElectionLaw/Article63Semantics.lean")
         for marker in (
+            "article63BallotEntitlementAssessment",
             "article63ManufacturingAssessment",
             "article63AccessibleTemplateAssessment",
             "article63Paragraph3Assessment",

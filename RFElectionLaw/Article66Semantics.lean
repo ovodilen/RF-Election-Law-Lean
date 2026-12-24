@@ -79,12 +79,13 @@ theorem article66_observer_notice_boundary_is_thirty_minutes :
   decide
 
 /-! Paragraph 8 has three base capacity rules as transcribed in the source.
-The middle interval says 501 through 1,001, while the next rule says more
-than 1,000. The overlap at 1,001 is exposed as two candidate values rather
-than silently resolved by the model. -/
+The first interval says up to 501, while the middle interval starts at
+501; the middle interval ends at 1,001, while the next rule says more than
+1,000. Both boundary overlaps are exposed as candidate values rather than
+silently resolved by the model. -/
 
 def article66PortableBoxCountCandidates (voters : Nat) : List Nat :=
-  (if voters < 501 then [1] else []) ++
+  (if voters ≤ 501 then [1] else []) ++
   (if decide (voters ≥ 501 ∧ voters ≤ 1001) then [2] else []) ++
   (if voters > 1000 then [3] else [])
 
@@ -95,10 +96,12 @@ def article66DeterminatePortableBoxCount (voters : Nat) : Option Nat :=
 
 theorem article66_portable_box_thresholds_preserve_source_overlap :
     article66PortableBoxCountCandidates 500 = [1] ∧
-    article66PortableBoxCountCandidates 501 = [2] ∧
+    article66PortableBoxCountCandidates 501 = [1, 2] ∧
+    article66PortableBoxCountCandidates 502 = [2] ∧
     article66PortableBoxCountCandidates 1000 = [2] ∧
     article66PortableBoxCountCandidates 1001 = [2, 3] ∧
     article66PortableBoxCountCandidates 1002 = [3] ∧
+    article66DeterminatePortableBoxCount 501 = none ∧
     article66DeterminatePortableBoxCount 1001 = none := by
   decide
 

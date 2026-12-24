@@ -48,12 +48,18 @@
   ],
   "transitional_notes": [
     {
-      "provision_id": "article-59/paragraph-2",
+      "provision_id": "article-59/paragraph-8",
       "article": 59,
       "amendment": "Federal Law No. 130-FZ of 2 May 2026",
-      "note": "ConsultantPlus states that Article 59 in the version amended by Federal Law No. 130-FZ applies to legal relations connected with elections and referenda appointed after 2 May 2026."
+      "note": "ConsultantPlus states that Article 59 paragraphs 8 and 9.1 in the version amended by Federal Law No. 130-FZ of 2 May 2026 apply to legal relations connected with elections and referenda appointed after 2 May 2026."
+    },
+    {
+      "provision_id": "article-59/paragraph-9.1",
+      "article": 59,
+      "amendment": "Federal Law No. 130-FZ of 2 May 2026",
+      "note": "ConsultantPlus states that Article 59 paragraphs 8 and 9.1 in the version amended by Federal Law No. 130-FZ of 2 May 2026 apply to legal relations connected with elections and referenda appointed after 2 May 2026."
     }
   ],
   "interpretive_note_count": 1,
-  "transitional_note_count": 1
+  "transitional_note_count": 2
 }

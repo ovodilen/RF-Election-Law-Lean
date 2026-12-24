@@ -187,12 +187,14 @@ def load_metadata(root: Path) -> dict:
         "article-52/paragraph-1", "article-54/paragraph-5",
         "article-56/paragraph-1", "article-57/paragraph-1",
         "article-58/paragraph-1", "article-58/paragraph-11",
-        "article-58/paragraph-12", "article-59/paragraph-2",
+        "article-58/paragraph-12", "article-59/paragraph-8", "article-59/paragraph-9.1",
         "article-60/paragraph-1", "article-61/paragraph-2",
         "article-61/paragraph-3", "article-61/paragraph-4",
     }
     if not required.issubset(transition_ids):
         raise ValueError(f"missing transitional notes: {required - transition_ids}")
+    if "article-59/paragraph-2" in transition_ids:
+        raise ValueError("Article 59(2) must not carry the 130-FZ publication transition")
     if not any(
         item["provision_id"] == "article-58/paragraph-11"
         and "after 1 January 2026" in item["note"]

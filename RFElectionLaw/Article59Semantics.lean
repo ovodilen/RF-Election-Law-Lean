@@ -289,7 +289,8 @@ decision publication date, excluding securities, printed products and
 consumables. -/
 
 def article59FundMoneyLegitimatelyReceivedAssessment
-    (campaignExpensePaid) (moneyWasCreditedToCorrespondingFund : Option Bool) : Assessment :=
+    (campaignExpensePaid : Option Bool)
+    (moneyWasCreditedToCorrespondingFund : Option Bool) : Assessment :=
   match campaignExpensePaid with
   | some false => .notApplicable
   | some true => assessmentOf moneyWasCreditedToCorrespondingFund

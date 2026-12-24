@@ -31,11 +31,11 @@ later than the end of the two-year transitional period; the association
 must have been registered at the election level or higher. -/
 
 def article84LegacyAssociationEligibilityAssessment
-    (yearsFromPoliticalPartiesActToAppointment : Nat)
+    (monthsFromPoliticalPartiesActToAppointment : Nat)
     (registrationAtElectionLevelOrHigher : Option Bool)
     (registrationLeadMonths : Nat)
     (earlyElectionFollowingEarlyTermination : Bool) : Assessment :=
-  if decide (yearsFromPoliticalPartiesActToAppointment ≤ 2) then
+  if decide (monthsFromPoliticalPartiesActToAppointment < 24) then
     allRequired
       [registrationAtElectionLevelOrHigher,
        if earlyElectionFollowingEarlyTermination then
@@ -46,11 +46,11 @@ def article84LegacyAssociationEligibilityAssessment
     .notApplicable
 
 theorem article84_transitional_registration_windows_are_distinct :
-    article84LegacyAssociationEligibilityAssessment 2 (some true) 12 false = .satisfied ∧
-    article84LegacyAssociationEligibilityAssessment 2 (some true) 6 true = .satisfied ∧
-    article84LegacyAssociationEligibilityAssessment 2 (some true) 11 false = .violated ∧
-    article84LegacyAssociationEligibilityAssessment 2 (some true) 5 true = .violated ∧
-    article84LegacyAssociationEligibilityAssessment 3 (some true) 12 false = .notApplicable := by
+    article84LegacyAssociationEligibilityAssessment 23 (some true) 12 false = .satisfied ∧
+    article84LegacyAssociationEligibilityAssessment 23 (some true) 6 true = .satisfied ∧
+    article84LegacyAssociationEligibilityAssessment 23 (some true) 11 false = .violated ∧
+    article84LegacyAssociationEligibilityAssessment 23 (some true) 5 true = .violated ∧
+    article84LegacyAssociationEligibilityAssessment 24 (some true) 12 false = .notApplicable := by
   decide
 
 /-! Paragraph 2: preserved rights attach to the historic association/block

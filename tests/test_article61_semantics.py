@@ -38,6 +38,7 @@ class Article61SemanticsTests(unittest.TestCase):
             "article61PollingRoomLayoutAssessment",
             "article61InformationStandAssessment",
             "article61SenatorCandidateInformationAssessment",
+            "article61SenatorCandidateInformationDirectProvisionPermitted",
             "article61CandidateDisclosureAssessment",
             "article61ReferendumInformationAssessment",
             "article61StandCampaignNeutralityAssessment",

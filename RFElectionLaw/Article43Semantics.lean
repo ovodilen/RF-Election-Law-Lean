@@ -303,6 +303,15 @@ theorem article43_paragraph_3_certificate_campaign_leave_and_revocation :
         unpaidLeaveRequested := some false
         unpaidLeaveProvidedWhenRequested := none
         numberOfTrustedPersonsSetByApplicableLaw := some true } = .violated ∧
+    article43TrustedPersonActivityAssessment
+      { paragraph3CurrentVersionApplies := some true
+        identificationCertificateIssued := some true
+        campaignActivityOccurs := some false
+        activityInFavorOfAppointer := none
+        observerPowersNotConferred := some true
+        unpaidLeaveRequested := some false
+        unpaidLeaveProvidedWhenRequested := none
+        numberOfTrustedPersonsSetByApplicableLaw := some true } = .satisfied ∧
     article43TrustedPersonRevocationAssessment (some true) (some true) = .satisfied ∧
     article43TrustedPersonRevocationAssessment (some true) (some false) = .violated ∧
     article43TrustedPersonRevocationAssessment (some false) none = .notApplicable := by

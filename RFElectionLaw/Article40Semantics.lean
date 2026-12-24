@@ -301,7 +301,7 @@ def article40Subparagraph5zhAssessment
         organizerIsPoliticalParty with
   | some false, _, _ => .notApplicable
   | some true, some false, _ => .satisfied
-  | some true, some true, some true => .satisfied
+  | some true, _, some true => .satisfied
   | some true, some true, some false => .violated
   | _, _, _ => .unresolved
 
@@ -323,9 +323,8 @@ theorem article40_paragraph_5_closed_list_and_its_eight_distinct_cases :
     article40ClosedListCaseAssessment (some true) = .satisfied ∧
     article40ClosedListCaseAssessment (some false) = .violated ∧
     article40Subparagraph5aAssessment (some true) (some true) (some true) = .violated ∧
-    article40Subparagraph5bAssessment (some true) (some false) (some false) = .satisfied ∧
-    article40Subparagraph5bAssessment (some true) (some false) (some true) = .satisfied ∧
     article40Subparagraph5bAssessment (some true) (some false) (some false) = .violated ∧
+    article40Subparagraph5bAssessment (some true) (some false) (some true) = .satisfied ∧
     article40Subparagraph5bAssessment (some true) (some true) (some false) = .notApplicable ∧
     article40Subparagraph5vAssessment (some true) (some false) (some true) (some false) = .violated ∧
     article40Subparagraph5vAssessment (some true) (some false) (some true) (some true) = .satisfied ∧

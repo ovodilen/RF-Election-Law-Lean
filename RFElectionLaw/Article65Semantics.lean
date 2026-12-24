@@ -81,23 +81,26 @@ def article65IndividualEarlyVotingTimingAssessment
     (precinctCommissionRoute : Option Bool) : Assessment :=
   match territorialCommissionRoute, precinctCommissionRoute with
   | some true, some false =>
-      if decide (daysBeforeVoting ≥ 4) then .satisfied else .violated
+      if decide (daysBeforeVoting ≥ 4 ∧ daysBeforeVoting ≤ 10) then .satisfied else .violated
   | some false, some true =>
-      if decide (daysBeforeVoting ≥ 3) then .satisfied else .violated
+      if decide (daysBeforeVoting ≥ 1 ∧ daysBeforeVoting ≤ 3) then .satisfied else .violated
   | some true, some true => .unresolved
   | some false, some false => .violated
   | _, _ => .unresolved
 
 def article65HealthConvenienceRouteWithinTenDays (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ 10)
+  decide (daysBeforeVoting ≥ 1 ∧ daysBeforeVoting ≤ 10)
 
 theorem article65_early_voting_windows_have_distinct_boundaries :
     article65EarlyVotingNotEarlierThanTwentyDays 20 = true ∧
-    article65EarlyVotingNotEarlierThanTwentyDays 19 = false ∧
+    article65EarlyVotingNotEarlierThanTwentyDays 19 = true ∧
+    article65EarlyVotingNotEarlierThanTwentyDays 21 = false ∧
     article65ForeignPrecinctVotingNotEarlierThanFifteenDays 15 = true ∧
-    article65ForeignPrecinctVotingNotEarlierThanFifteenDays 14 = false ∧
+    article65ForeignPrecinctVotingNotEarlierThanFifteenDays 14 = true ∧
+    article65ForeignPrecinctVotingNotEarlierThanFifteenDays 16 = false ∧
     article65HealthConvenienceRouteWithinTenDays 10 = true ∧
-    article65HealthConvenienceRouteWithinTenDays 9 = false := by
+    article65HealthConvenienceRouteWithinTenDays 9 = true ∧
+    article65HealthConvenienceRouteWithinTenDays 11 = false := by
   decide
 
 /-! Paragraph 4: sessions last at least four hours; on working days they

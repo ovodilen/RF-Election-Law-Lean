@@ -216,12 +216,18 @@ def article59ThirdPartySupportAssessment
   match facts.supportRelatedToCampaignResult with
   | some false => .notApplicable
   | some true =>
-      allRequired
-        [ facts.financialSupportTransferredThroughCorrespondingFund
-        , article59PaidSupportCondition facts
-        , negateFact facts.freeOrUnreasonablyPricedSupportByLegalEntity
-        , article59VolunteerOrFundedSupportCondition facts
-        ]
+      match negateFact facts.freeOrUnreasonablyPricedSupportByLegalEntity with
+      | some false => .violated
+      | some true =>
+          match article59VolunteerExceptionApplies facts with
+          | some true => .satisfied
+          | some false =>
+              allRequired
+                [ facts.financialSupportTransferredThroughCorrespondingFund
+                , article59PaidSupportCondition facts
+                ]
+          | none => .unresolved
+      | none => .unresolved
   | none => .unresolved
 where
   article59PaidSupportCondition (facts : Article59ThirdPartySupportCase) : Option Bool :=
@@ -230,12 +236,6 @@ where
     | some true =>
         andFact facts.writtenOrDocumentedConsentOfAuthorisedCampaignActor
           facts.paidFromCorrespondingFund
-    | none => none
-  article59VolunteerOrFundedSupportCondition
-      (facts : Article59ThirdPartySupportCase) : Option Bool :=
-    match article59VolunteerExceptionApplies facts with
-    | some true => some true
-    | some false => some true
     | none => none
 
 theorem article59_volunteer_exception_is_personal_and_unfunded :
@@ -258,7 +258,27 @@ theorem article59_volunteer_exception_is_personal_and_unfunded :
         freeOrUnreasonablyPricedSupportByLegalEntity := some false
         volunteerIsCitizenActingPersonally := some true
         volunteerWorkIsFree := some true
-        volunteerUsesNoThirdParty := some false } = some false := by
+        volunteerUsesNoThirdParty := some false } = some false ∧
+    article59ThirdPartySupportAssessment
+      { supportRelatedToCampaignResult := some true
+        financialSupportTransferredThroughCorrespondingFund := some false
+        paidWorkGoodsOrServicesProvided := some false
+        writtenOrDocumentedConsentOfAuthorisedCampaignActor := none
+        paidFromCorrespondingFund := none
+        freeOrUnreasonablyPricedSupportByLegalEntity := some false
+        volunteerIsCitizenActingPersonally := some true
+        volunteerWorkIsFree := some true
+        volunteerUsesNoThirdParty := some true } = .satisfied ∧
+    article59ThirdPartySupportAssessment
+      { supportRelatedToCampaignResult := some true
+        financialSupportTransferredThroughCorrespondingFund := some false
+        paidWorkGoodsOrServicesProvided := some false
+        writtenOrDocumentedConsentOfAuthorisedCampaignActor := none
+        paidFromCorrespondingFund := none
+        freeOrUnreasonablyPricedSupportByLegalEntity := some false
+        volunteerIsCitizenActingPersonally := some true
+        volunteerWorkIsFree := some true
+        volunteerUsesNoThirdParty := some false } = .violated := by
   decide
 
 /-! Paragraph 6: only money lawfully credited to the relevant fund is used

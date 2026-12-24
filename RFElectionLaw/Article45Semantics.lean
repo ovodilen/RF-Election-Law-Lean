@@ -347,7 +347,7 @@ theorem article45_paragraph_5_1_foreign_agent_status_must_be_named :
     article45ForeignAgentCandidateLabelAssessment
       (some false) (some true) (some true) none = .notApplicable ∧
     article45ForeignAgentCandidateLabelAssessment
-      (some true) none (some true) none = .notApplicable ∧
+      (some true) none (some true) none = .unresolved ∧
     article45ForeignAgentCandidateLabelAssessment
       (some true) (some true) none none = .unresolved := by
   decide

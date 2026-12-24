@@ -471,7 +471,11 @@ def article37VoterEntryAssessment (facts : Article37VoterEntryCase) : Assessment
     , facts.noPencilUsed
     , match facts.disabilityPreventsIndependentEntry with
       | some true =>
-          allRequired [facts.helperIsLegallyEligible, facts.helperIdentityRecorded]
+          match facts.helperIsLegallyEligible, facts.helperIdentityRecorded with
+          | some true, some true => some true
+          | some false, _ => some false
+          | _, some false => some false
+          | _, _ => none
       | some false => some true
       | none => none
     , facts.noDuplicateForSameCandidateListOrInitiative
@@ -665,6 +669,15 @@ def article37PortalSignatureQuotaAssessment
       assessmentOf (some (2 * portal ≤ required))
   | _, _, _, _ => .unresolved
 
+def article37SupportModeAssessment
+    (paperSignatureSheetUsed portalSystemUsed : Option Bool) : Assessment :=
+  match paperSignatureSheetUsed, portalSystemUsed with
+  | some true, some false => .satisfied
+  | some false, some true => .satisfied
+  | some false, some false => .violated
+  | some true, some true => .satisfied
+  | _, _ => .unresolved
+
 def article37PortalCommonRulesAssessment
     (portalSignaturesUsed : Option Bool)
     (generalSignatureRulesApplied : Option Bool) : Assessment :=
@@ -728,6 +741,13 @@ theorem article37_paragraph_16_1_portal_signatures_are_capped_at_half :
     article37PortalSignatureQuotaAssessment (some true) (some true) (some 51) (some 100) = .violated ∧
     article37PortalSignatureQuotaAssessment (some true) (some false) (some 0) (some 100) = .satisfied ∧
     article37PortalSignatureQuotaAssessment (some true) (some false) (some 1) (some 100) = .violated := by
+  decide
+
+theorem article37_paragraph_16_3_permits_paper_or_portal_support :
+    article37SupportModeAssessment (some true) (some false) = .satisfied ∧
+    article37SupportModeAssessment (some false) (some true) = .satisfied ∧
+    article37SupportModeAssessment (some false) (some false) = .violated ∧
+    article37SupportModeAssessment none (some true) = .unresolved := by
   decide
 
 theorem article37_paragraphs_16_2_to_16_9_portal_guarantees_are_conditional :

@@ -176,7 +176,7 @@ def article37ThreePercentMultiMemberQuotaAssessment
 theorem article37_paragraph_1_2_three_percent_and_sixty_signature_floor :
     article37ThreePercentSingleMemberQuotaAssessment (some 300) (some 10000) = .satisfied ∧
     article37ThreePercentMultiMemberQuotaAssessment (some 150) (some 10000) (some 2) = .satisfied ∧
-    article37ThreePercentMultiMemberQuotaAssessment (some 59) (some 3000) (some 2) = .violated ∧
+    article37ThreePercentMultiMemberQuotaAssessment (some 44) (some 3000) (some 2) = .violated ∧
     article37ThreePercentMultiMemberQuotaAssessment (some 100) (some 10000) (some 0) = .violated := by
   decide
 

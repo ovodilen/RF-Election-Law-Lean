@@ -81,6 +81,39 @@ def article68PublicCountAssessment (caseData : Article68PublicCountCase) : Asses
      caseData.countNotSuspendedBeforeCompletion,
      caseData.resultsEnteredOnEnlargedProtocol]
 
+/-! Article 68(32): random manual control counting covers at least five
+percent of the selected precincts, but never fewer than three. The second
+threshold applies even where five percent is less than three precincts. -/
+
+def article68ManualControlSampleMeetsMinimum
+    (selectedPrecincts totalPrecincts : Nat) : Bool :=
+  decide (totalPrecincts > 0 ∧ selectedPrecincts ≥ 3 ∧
+    selectedPrecincts * 100 ≥ totalPrecincts * 5)
+
+theorem article68_manual_control_sample_has_five_percent_and_three_minimum :
+    article68ManualControlSampleMeetsMinimum 3 40 = true ∧
+    article68ManualControlSampleMeetsMinimum 2 40 = false ∧
+    article68ManualControlSampleMeetsMinimum 3 100 = false ∧
+    article68ManualControlSampleMeetsMinimum 5 100 = true ∧
+    article68ManualControlSampleMeetsMinimum 0 0 = false := by
+  decide
+
+/-! Article 68(32): a repeat protocol is required for a difference on line
+10 or a later line only when it is both greater than one percent of the
+larger count and at least three votes. -/
+
+def article68ManualCountDiscrepancyRequiresRepeatProtocol
+    (protocolLine difference largerCount : Nat) : Bool :=
+  decide (protocolLine ≥ 10 ∧ largerCount > 0 ∧
+    difference * 100 > largerCount ∧ difference ≥ 3)
+
+theorem article68_repeat_protocol_discrepancy_threshold_is_conjunctive :
+    article68ManualCountDiscrepancyRequiresRepeatProtocol 10 3 200 = true ∧
+    article68ManualCountDiscrepancyRequiresRepeatProtocol 10 2 100 = false ∧
+    article68ManualCountDiscrepancyRequiresRepeatProtocol 10 3 300 = false ∧
+    article68ManualCountDiscrepancyRequiresRepeatProtocol 9 10 100 = false := by
+  decide
+
 structure Article68VoterListTotals where
   votersOnListAtClose : Nat
   ballotsIssuedInside : Nat
@@ -111,6 +144,28 @@ def article68BallotCountAssessment (caseData : Article68BallotCountCase) : Asses
 /-! Electronic-counting results remain subject to the same legal checks.
 Before voting ends, only the total number of participants may be disclosed;
 control-ratio failure requires an additional count and a recorded decision. -/
+
+/-! Federal Law No. 130-FZ removed references to electronic-voting
+complexes from Article 68(32) and (35). The transition rule in its Article 6
+keeps the previous wording for election relations appointed before the
+amendment entered into force. This flag concerns the text applicable to a
+case; it does not by itself establish that any equipment is prohibited. -/
+
+def article68Amendment130FZApplies
+    (electionAppointedAfter130FZEntryIntoForce : Option Bool) : Assessment :=
+  assessmentOf electionAppointedAfter130FZEntryIntoForce
+
+def article68ElectronicVotingComplexNamedInApplicableArticle68Text
+    (electionAppointedAfter130FZEntryIntoForce : Bool) : Bool :=
+  !electionAppointedAfter130FZEntryIntoForce
+
+theorem article68_130fz_transition_keeps_old_text_only_for_prior_appointments :
+    article68Amendment130FZApplies (some true) = .satisfied ∧
+    article68Amendment130FZApplies (some false) = .violated ∧
+    article68Amendment130FZApplies none = .unresolved ∧
+    article68ElectronicVotingComplexNamedInApplicableArticle68Text false = true ∧
+    article68ElectronicVotingComplexNamedInApplicableArticle68Text true = false := by
+  decide
 
 def article68ElectronicDisclosureAssessment
     (votingFinished : Bool) (disclosedOnlyTurnout : Bool) : Assessment :=

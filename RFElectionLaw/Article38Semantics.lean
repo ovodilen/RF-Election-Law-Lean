@@ -460,10 +460,10 @@ def article38SenatorDuplicatePresentationAssessment
   match sameNomineePresentedByAnotherCandidate with
   | some false => .satisfied
   | some true =>
-      allRequired
-        [ thisCandidatePresentedFirst
-        , replacementSubmittedBeforeRegistration
-        ]
+      match thisCandidatePresentedFirst with
+      | some true => .satisfied
+      | some false => assessmentOf replacementSubmittedBeforeRegistration
+      | none => .unresolved
   | none => .unresolved
 
 structure Article38SenatorConsentCase where
@@ -885,6 +885,7 @@ structure Article38FinalProtocolCase where
   copyDeliveredAtLeastTwoDaysBeforeMeeting : Option Bool
   reviewSheetsRequestedWhenSpecialGroundApplied : Option Bool
   reviewSheetsAndOfficialDocumentsProvided : Option Bool
+  repeatVerificationOccurred : Option Bool
   repeatCheckWithinArticle76Paragraph6Authority : Option Bool
   repeatCheckLimitedToOriginallyCheckableSignatures : Option Bool
   deriving Repr
@@ -901,8 +902,16 @@ def article38FinalProtocolAssessment
       | some false => some true
       | some true => facts.reviewSheetsAndOfficialDocumentsProvided
       | none => none
-    , facts.repeatCheckWithinArticle76Paragraph6Authority
-    , facts.repeatCheckLimitedToOriginallyCheckableSignatures
+    , match facts.repeatVerificationOccurred with
+      | some false => some true
+      | some true =>
+          match facts.repeatCheckWithinArticle76Paragraph6Authority,
+                facts.repeatCheckLimitedToOriginallyCheckableSignatures with
+          | some true, some true => some true
+          | some false, _ => some false
+          | _, some false => some false
+          | _, _ => none
+      | none => none
     ]
 
 theorem article38_paragraph_7_final_protocol_and_access_to_evidence :
@@ -914,6 +923,7 @@ theorem article38_paragraph_7_final_protocol_and_access_to_evidence :
         copyDeliveredAtLeastTwoDaysBeforeMeeting := some true
         reviewSheetsRequestedWhenSpecialGroundApplied := some true
         reviewSheetsAndOfficialDocumentsProvided := some true
+        repeatVerificationOccurred := some true
         repeatCheckWithinArticle76Paragraph6Authority := some true
         repeatCheckLimitedToOriginallyCheckableSignatures := some true } = .satisfied ∧
     article38FinalProtocolAssessment
@@ -924,7 +934,8 @@ theorem article38_paragraph_7_final_protocol_and_access_to_evidence :
         copyDeliveredAtLeastTwoDaysBeforeMeeting := some false
         reviewSheetsRequestedWhenSpecialGroundApplied := some false
         reviewSheetsAndOfficialDocumentsProvided := none
-        repeatCheckWithinArticle76Paragraph6Authority := some true
+        repeatVerificationOccurred := some false
+        repeatCheckWithinArticle76Paragraph6Authority := none
         repeatCheckLimitedToOriginallyCheckableSignatures := some true } = .violated := by
   decide
 
@@ -941,7 +952,7 @@ def article38PartyNominationWithoutSignaturesAssessment
   | some true =>
       match candidateNominatedByQualifiedPartyBody with
       | some true => .satisfied
-      | some false => .unresolved
+      | some false => .notApplicable
       | none => .unresolved
   | none => .unresolved
 
@@ -1090,13 +1101,13 @@ def article38SubjectReferendumCompetenceDisputeAssessment
 
 def article38ReasonedRefusalCopyAssessment
     (refusalOrExclusionDecision : Option Bool)
-    (hoursUntilCopyDelivered : Option Nat)
+    (copyDeliveredWithinOneDay : Option Bool)
     (groundsIncludedInCopy : Option Bool) : Assessment :=
   match refusalOrExclusionDecision with
   | some false => .notApplicable
   | some true =>
       allRequired
-        [ Option.map (fun hours => hours ≤ 24) hoursUntilCopyDelivered
+        [ copyDeliveredWithinOneDay
         , groundsIncludedInCopy
         ]
   | none => .unresolved
@@ -1106,8 +1117,8 @@ theorem article38_paragraphs_21_to_23_referendum_forwarding_dispute_and_reasoned
     article38ReferendumMaterialsForwardingAssessment (some 16) (some true) (some true) = .violated ∧
     article38SubjectReferendumCompetenceDisputeAssessment (some true) (some true) = .satisfied ∧
     article38SubjectReferendumCompetenceDisputeAssessment (some false) none = .notApplicable ∧
-    article38ReasonedRefusalCopyAssessment (some true) (some 24) (some true) = .satisfied ∧
-    article38ReasonedRefusalCopyAssessment (some true) (some 25) (some true) = .violated := by
+    article38ReasonedRefusalCopyAssessment (some true) (some true) (some true) = .satisfied ∧
+    article38ReasonedRefusalCopyAssessment (some true) (some false) (some true) = .violated := by
   decide
 
 /-! Paragraph 24: candidate refusal is an OR of the exclusive statutory
@@ -1618,22 +1629,20 @@ def article38CandidateForceMajeureAssessment
     (closeRelativeSeriousIllnessOrPersistentHealthDisorder : Option Bool)
     (regionalOrMunicipalLawAddsPublicAppointment : Option Bool)
     (candidateAppointedToCorrespondingPublicOffice : Option Bool) : Assessment :=
-  if judicialCapacityRestriction = some true ||
-      seriousIllnessOrPersistentHealthDisorder = some true ||
-      closeRelativeSeriousIllnessOrPersistentHealthDisorder = some true then
-    .satisfied
-  else
-    match regionalOrMunicipalLawAddsPublicAppointment,
-          candidateAppointedToCorrespondingPublicOffice with
-    | some true, some true => .satisfied
-    | some false, _ => assessmentOf (orFact judicialCapacityRestriction
-        (orFact seriousIllnessOrPersistentHealthDisorder closeRelativeSeriousIllnessOrPersistentHealthDisorder))
-    | _, _ =>
-        match judicialCapacityRestriction,
-              seriousIllnessOrPersistentHealthDisorder,
-              closeRelativeSeriousIllnessOrPersistentHealthDisorder with
-        | some false, some false, some false => .violated
-        | _, _, _ => .unresolved
+  match anyGround
+      [ judicialCapacityRestriction
+      , seriousIllnessOrPersistentHealthDisorder
+      , closeRelativeSeriousIllnessOrPersistentHealthDisorder
+      ] with
+  | .satisfied => .satisfied
+  | .unresolved => .unresolved
+  | .violated =>
+      match regionalOrMunicipalLawAddsPublicAppointment,
+            candidateAppointedToCorrespondingPublicOffice with
+      | some false, _ => .violated
+      | some true, some true => .satisfied
+      | some true, some false => .violated
+      | _, _ => .unresolved
 
 def article38SenatorNomineeForceMajeureAssessment
     (death : Option Bool)

@@ -28,8 +28,19 @@ def article67SemanticProvisionIds : List String :=
    "article-67/paragraph-2.i", "article-67/paragraph-3"]
 
 def article67ActiveSemanticProvisionIds : List String :=
-  article67SemanticProvisionIds.filter fun id =>
-    !id.startsWith "article-67/paragraph-2.legacy-"
+  ["article-67/paragraph-1",
+   "article-67/paragraph-1.1",
+   "article-67/paragraph-2",
+   "article-67/paragraph-2.a",
+   "article-67/paragraph-2.b",
+   "article-67/paragraph-2.v",
+   "article-67/paragraph-2.g",
+   "article-67/paragraph-2.d",
+   "article-67/paragraph-2.e",
+   "article-67/paragraph-2.zh",
+   "article-67/paragraph-2.z",
+   "article-67/paragraph-2.i",
+   "article-67/paragraph-3"]
 
 theorem article67_semantic_inventory_matches_structural_coverage :
     article67SemanticProvisionIds = RFElectionLaw.article67Coverage.expectedProvisionIds := by

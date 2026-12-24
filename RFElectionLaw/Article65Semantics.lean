@@ -19,6 +19,18 @@ namespace RFElectionLaw.Article65Semantics
 
 open RFElectionLaw.Article19Semantics
 
+/-! Correct temporal interpretation of "not earlier than N days before
+voting": the authorised window is from one day before voting through day N.
+The legacy structural helpers in Article65.lean are retained unchanged for
+inventory reproducibility; executable legal evaluation uses these predicates. -/
+
+def article65EarlyVotingNotEarlierThanTwentyDays (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥ 1 ∧ daysBeforeVoting ≤ 20)
+
+def article65ForeignPrecinctVotingNotEarlierThanFifteenDays (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥ 1 ∧ daysBeforeVoting ≤ 15)
+
+
 def article65SemanticProvisionIds : List String :=
   ["article-65/paragraph-1", "article-65/paragraph-2",
    "article-65/paragraph-3", "article-65/paragraph-4",

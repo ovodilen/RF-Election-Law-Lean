@@ -236,20 +236,34 @@ structure Article41StatusLossFacts where
   officialResultsPublished : Option Bool
   candidateDepartedEarly : Option Bool
   listRegistrationDocumentsNotSubmittedInTime : Option Bool
+  commissionDecidedListCandidatesLostStatus : Option Bool
   directCandidateArticle38WithdrawalRecallOrDeathBeforeRegistration : Option Bool
   directCandidateRequiredRegistrationDocumentsNotSubmitted : Option Bool
+  commissionDecidedDirectCandidateLostStatus : Option Bool
   repeatVotingAppointed : Option Bool
   candidateDoesNotParticipateInRepeatVoting : Option Bool
   deriving Repr
+
+def article41ConditionalStatusLoss
+    (statutoryTrigger : Option Bool)
+    (commissionDecisionRequired : Option Bool) : Option Bool :=
+  match statutoryTrigger with
+  | some false => some false
+  | some true => commissionDecisionRequired
+  | none => none
 
 def article41CandidateStatusLossAssessment
     (facts : Article41StatusLossFacts) : Assessment :=
   anyGround
     [ facts.officialResultsPublished
     , facts.candidateDepartedEarly
-    , facts.listRegistrationDocumentsNotSubmittedInTime
-    , facts.directCandidateArticle38WithdrawalRecallOrDeathBeforeRegistration
-    , facts.directCandidateRequiredRegistrationDocumentsNotSubmitted
+    , article41ConditionalStatusLoss
+        facts.listRegistrationDocumentsNotSubmittedInTime
+        facts.commissionDecidedListCandidatesLostStatus
+    , article41ConditionalStatusLoss
+        (orFact facts.directCandidateArticle38WithdrawalRecallOrDeathBeforeRegistration
+          facts.directCandidateRequiredRegistrationDocumentsNotSubmitted)
+        facts.commissionDecidedDirectCandidateLostStatus
     , match facts.repeatVotingAppointed, facts.candidateDoesNotParticipateInRepeatVoting with
       | some false, _ => some false
       | some true, some doesNotParticipate => some doesNotParticipate
@@ -258,11 +272,12 @@ def article41CandidateStatusLossAssessment
 
 def article41Article59Paragraph9DutySurvivalAssessment
     (candidateStatusLost : Option Bool)
-    (Article59Paragraph9DutyExists : Option Bool) : Assessment :=
+    (Article59Paragraph9DutyExists : Option Bool)
+    (Article59Paragraph9DutyContinues : Option Bool) : Assessment :=
   match candidateStatusLost, Article59Paragraph9DutyExists with
   | some false, _ => .notApplicable
-  | some true, some true => .satisfied
   | some true, some false => .satisfied
+  | some true, some true => assessmentOf Article59Paragraph9DutyContinues
   | _, _ => .unresolved
 
 theorem article41_paragraph_5_status_ends_on_results_or_early_departure_but_art59_duty_survives :
@@ -270,36 +285,46 @@ theorem article41_paragraph_5_status_ends_on_results_or_early_departure_but_art5
       { officialResultsPublished := some true
         candidateDepartedEarly := some false
         listRegistrationDocumentsNotSubmittedInTime := some false
+        commissionDecidedListCandidatesLostStatus := some false
         directCandidateArticle38WithdrawalRecallOrDeathBeforeRegistration := some false
         directCandidateRequiredRegistrationDocumentsNotSubmitted := some false
+        commissionDecidedDirectCandidateLostStatus := some false
         repeatVotingAppointed := some false
         candidateDoesNotParticipateInRepeatVoting := none } = .satisfied ∧
     article41CandidateStatusLossAssessment
       { officialResultsPublished := some false
         candidateDepartedEarly := some false
         listRegistrationDocumentsNotSubmittedInTime := some false
+        commissionDecidedListCandidatesLostStatus := some false
         directCandidateArticle38WithdrawalRecallOrDeathBeforeRegistration := some false
         directCandidateRequiredRegistrationDocumentsNotSubmitted := some false
+        commissionDecidedDirectCandidateLostStatus := some false
         repeatVotingAppointed := some true
         candidateDoesNotParticipateInRepeatVoting := some true } = .satisfied ∧
     article41CandidateStatusLossAssessment
       { officialResultsPublished := some false
         candidateDepartedEarly := some false
         listRegistrationDocumentsNotSubmittedInTime := some false
+        commissionDecidedListCandidatesLostStatus := some false
         directCandidateArticle38WithdrawalRecallOrDeathBeforeRegistration := some false
         directCandidateRequiredRegistrationDocumentsNotSubmitted := some false
+        commissionDecidedDirectCandidateLostStatus := some false
         repeatVotingAppointed := some true
         candidateDoesNotParticipateInRepeatVoting := some false } = .violated ∧
     article41CandidateStatusLossAssessment
       { officialResultsPublished := some false
         candidateDepartedEarly := some false
         listRegistrationDocumentsNotSubmittedInTime := some false
+        commissionDecidedListCandidatesLostStatus := some false
         directCandidateArticle38WithdrawalRecallOrDeathBeforeRegistration := some false
         directCandidateRequiredRegistrationDocumentsNotSubmitted := some false
+        commissionDecidedDirectCandidateLostStatus := some false
         repeatVotingAppointed := none
         candidateDoesNotParticipateInRepeatVoting := some true } = .unresolved ∧
-    article41Article59Paragraph9DutySurvivalAssessment (some true) (some true) = .satisfied ∧
-    article41Article59Paragraph9DutySurvivalAssessment (some false) (some true) = .notApplicable := by
+    article41Article59Paragraph9DutySurvivalAssessment (some true) (some true) (some true) = .satisfied ∧
+    article41Article59Paragraph9DutySurvivalAssessment (some true) (some true) (some false) = .violated ∧
+    article41Article59Paragraph9DutySurvivalAssessment (some true) (some false) none = .satisfied ∧
+    article41Article59Paragraph9DutySurvivalAssessment (some false) (some true) none = .notApplicable := by
   decide
 
 /-! Paragraph 6: in the Article 71(3) case, a candidate who takes the place

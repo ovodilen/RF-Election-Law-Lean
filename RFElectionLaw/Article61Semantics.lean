@@ -507,6 +507,7 @@ structure Article61VisualOversightCase where
   ballotBoxesOrEquivalentDevicesVisible : Option Bool
   countingDevicesUsed : Option Bool
   countingDevicesVisible : Option Bool
+  allRelevantAreasVisibleSimultaneously : Option Bool
   visibleToCommissionMembers : Option Bool
   visibleToObservers : Option Bool
   deriving Repr
@@ -519,6 +520,7 @@ def article61VisualOversightAssessment
     , facts.ballotBoxesOrEquivalentDevicesVisible
     , article61ConditionalRequirement facts.countingDevicesUsed
         facts.countingDevicesVisible
+    , facts.allRelevantAreasVisibleSimultaneously
     , facts.visibleToCommissionMembers
     , facts.visibleToObservers
     ]

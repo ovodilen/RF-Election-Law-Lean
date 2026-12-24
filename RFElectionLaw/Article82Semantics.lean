@@ -32,7 +32,7 @@ theorem article82_semantic_inventory_matches_structural_coverage :
 theorem article82_active_inventory_matches_current_law :
     article82ActiveSemanticProvisionIds =
       RFElectionLaw.article82Coverage.provisions.filterMap
-        (fun provision => if provision.status == .active then some provision.id else none) := by
+        (fun provision => if decide (provision.status = .active) then some provision.id else none) := by
   decide
 
 theorem article82_structural_coverage_is_valid :

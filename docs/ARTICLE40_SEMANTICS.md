@@ -7,7 +7,7 @@ https://www.consultant.ru/document/cons_doc_LAW_37119/afb5baa7a0097b9bec028564c4
 
 ## Coverage
 
-The semantic inventory matches all 14 active structural addresses. Paragraph 3 is repealed and remains in the historical structural register without an active rule.
+The semantic inventory matches all 15 structural addresses. Fourteen are active; paragraph 3 is included as a historical address and has no active rule.
 
 ## Modeled rules
 

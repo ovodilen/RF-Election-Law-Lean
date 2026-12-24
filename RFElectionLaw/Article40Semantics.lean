@@ -218,11 +218,15 @@ def article40Subparagraph5aAssessment
     (subordinateOrDependentPersonsUsed : Option Bool)
     (usedDuringOfficialWorkingTime : Option Bool)
     (activityPromotesElectionOrReferendum : Option Bool) : Assessment :=
-  allRequired
-    [ subordinateOrDependentPersonsUsed
-    , usedDuringOfficialWorkingTime
-    , activityPromotesElectionOrReferendum
-    ]
+  match allRequired
+      [ subordinateOrDependentPersonsUsed
+      , usedDuringOfficialWorkingTime
+      , activityPromotesElectionOrReferendum
+      ] with
+  | .satisfied => .violated
+  | .violated => .satisfied
+  | .unresolved => .unresolved
+  | .notApplicable => .notApplicable
 
 def article40Subparagraph5bAssessment
     (publicOrOrganizationPremisesUsed : Option Bool)
@@ -265,11 +269,15 @@ def article40Subparagraph5dAssessment
     (actorInStatutoryPublicOrManagementCategory : Option Bool)
     (activityDuringOfficialFundedBusinessTrip : Option Bool)
     (signatureCollectionOrCampaignAgitation : Option Bool) : Assessment :=
-  allRequired
-    [ actorInStatutoryPublicOrManagementCategory
-    , activityDuringOfficialFundedBusinessTrip
-    , signatureCollectionOrCampaignAgitation
-    ]
+  match allRequired
+      [ actorInStatutoryPublicOrManagementCategory
+      , activityDuringOfficialFundedBusinessTrip
+      , signatureCollectionOrCampaignAgitation
+      ] with
+  | .satisfied => .violated
+  | .violated => .satisfied
+  | .unresolved => .unresolved
+  | .notApplicable => .notApplicable
 
 def article40Subparagraph5eAssessment
     (stateOrMunicipalMediaAccessUsedForCollectionOrAgitation : Option Bool)
@@ -308,15 +316,15 @@ def article40Subparagraph5zAssessment
 theorem article40_paragraph_5_closed_list_and_its_eight_distinct_cases :
     article40ClosedListCaseAssessment (some true) = .satisfied ∧
     article40ClosedListCaseAssessment (some false) = .violated ∧
-    article40Subparagraph5aAssessment (some true) (some true) (some true) = .satisfied ∧
+    article40Subparagraph5aAssessment (some true) (some true) (some true) = .violated ∧
     article40Subparagraph5bAssessment (some true) (some false) (some false) = .satisfied ∧
     article40Subparagraph5bAssessment (some true) (some false) (some true) = .satisfied ∧
-    article40Subparagraph5bAssessment (some true) (some false) (some false) = .satisfied ∧
+    article40Subparagraph5bAssessment (some true) (some true) (some false) = .notApplicable ∧
     article40Subparagraph5vAssessment (some true) (some false) (some true) (some false) = .violated ∧
     article40Subparagraph5vAssessment (some true) (some false) (some true) (some true) = .satisfied ∧
     article40Subparagraph5gAssessment (some true) (some true) (some false) = .violated ∧
     article40Subparagraph5gAssessment (some true) (some true) (some true) = .notApplicable ∧
-    article40Subparagraph5dAssessment (some true) (some true) (some true) = .satisfied ∧
+    article40Subparagraph5dAssessment (some true) (some true) (some true) = .violated ∧
     article40Subparagraph5eAssessment (some true) (some false) = .violated ∧
     article40Subparagraph5eAssessment (some true) (some true) = .satisfied ∧
     article40Subparagraph5zhAssessment (some true) (some true) (some false) = .violated ∧

@@ -235,7 +235,7 @@ def article45MediaPublicationAssessment
   | some true, some false => .satisfied
   | some true, some true =>
       allRequired
-        [ publicationKind.map (fun _ => true)
+        [ Option.map (fun _ => true) publicationKind
         , conformsToFederalLaw
         , meetsParagraph2Standards
         ]

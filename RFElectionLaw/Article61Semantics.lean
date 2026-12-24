@@ -280,6 +280,18 @@ def article61CandidateDisclosureAssessment
         ]
   | none => .unresolved
 
+def article61SenatorCandidateInformationDirectProvisionPermitted
+    (electionOfHighestRegionalOfficial : Option Bool) : Assessment :=
+  match electionOfHighestRegionalOfficial with
+  | some true => .satisfied
+  | some false => .notApplicable
+  | none => .unresolved
+
+theorem article61_direct_senator_candidate_materials_are_optional_not_mandatory :
+    article61SenatorCandidateInformationDirectProvisionPermitted (some true) = .satisfied ∧
+    article61SenatorCandidateInformationDirectProvisionPermitted (some false) = .notApplicable := by
+  decide
+
 theorem article61_conviction_and_foreign_agent_affiliation_disclosures_are_separate :
     article61CandidateDisclosureAssessment
       { isRegisteredCandidate := some true

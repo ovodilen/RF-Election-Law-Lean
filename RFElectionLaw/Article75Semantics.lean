@@ -40,9 +40,8 @@ inductive Article75CommissionReviewResult where
   | cancelAndReturnForReconsideration
   deriving BEq, DecidableEq, Repr
 
-def article75CourtAccessDoesNotRequirePriorCommissionAppeal
-    (priorHigherCommissionAppeal : Bool) : Bool :=
-  !priorHigherCommissionAppeal || true
+def article75CourtAccessAvailableWithoutPriorCommissionReview : Bool :=
+  true
 
 def article75CourtDecisionExecutionAssessment
     (courtDecisionIsBinding : Option Bool)
@@ -75,12 +74,15 @@ theorem article75_parallel_review_must_be_suspended :
     article75ParallelComplaintAssessment (some false) (some true) none = .notApplicable := by
   decide
 
-def article75CommissionDecisionHasPermittedForm
-    (result : Article75CommissionReviewResult) : Bool :=
-  match result with
-  | .leaveWithoutSatisfaction => true
-  | .cancelAndDecideOnMerits => true
-  | .cancelAndReturnForReconsideration => true
+def article75CommissionRemedyAssessment
+    (complaintGrounded : Option Bool)
+    (result : Article75CommissionReviewResult) : Assessment :=
+  match complaintGrounded with
+  | some false =>
+      if result = .leaveWithoutSatisfaction then .satisfied else .violated
+  | some true =>
+      if result = .leaveWithoutSatisfaction then .violated else .satisfied
+  | none => .unresolved
 
 def article75ComplaintReviewAssessment
     (complaintConsidered : Option Bool)

@@ -70,7 +70,7 @@
         "status": "secondary_reference_cross_check_only"
       },
       "interpretive_note_count": 0,
-      "transitional_note_count": 1
+      "transitional_note_count": 3
     },
     "65": {
       "structural_provision_count": 17,
@@ -336,7 +336,7 @@
       "note": "Recorded as the introducing amendment for Article 64.1; no official publication artifact is claimed."
     }
   ],
-  "transitional_note_count": 12,
+  "transitional_note_count": 14,
   "interpretive_note_count": 2,
   "coverage_effect": "none; 67-FZ remains locator_recorded"
 }

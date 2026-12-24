@@ -168,15 +168,15 @@ def article43TrustedPersonEligibilityAssessment
               facts.electionAppointedAfter15May2024 .extremistOrTerroristRegisterPerson
               facts.extremistOrTerroristRegisterPerson)
           ]
-      let serviceCondition :=
+      let serviceCondition : Assessment :=
         match facts.stateOrMunicipalServant with
-        | some false => .satisfied
+        | some false => Assessment.satisfied
         | some true =>
             allRequired
               [ facts.releasedFromServiceDuties
               , facts.orderOfReleaseSubmittedToCommission
               ]
-        | none => .unresolved
+        | none => Assessment.unresolved
       allRequired
         [ match disqualifications with
           | .satisfied => some true

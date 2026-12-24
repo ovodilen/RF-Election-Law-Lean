@@ -51,10 +51,11 @@ def article42InitiativeGroupAdvantageAssessment
         usedForReferendumInitiativeOrAnswerPurpose with
   | some false, _, _ => .notApplicable
   | some true, some true, some true => .violated
+  | some true, some true, some true => .violated
   | some true, some false, _ => .satisfied
   | some true, _, some false => .satisfied
-  | some true, none, none => .unresolved
-  | some true, some true, none => .unresolved
+  | some true, _, some true => .unresolved
+  | some true, _, none => .unresolved
   | none, _, _ => .unresolved
 
 theorem article42_paragraph_1_bans_official_advantage_for_referendum_purposes :

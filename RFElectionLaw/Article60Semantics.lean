@@ -363,19 +363,16 @@ System "Vybory" when exercising its statutory powers. This is a permission,
 not a mandatory requirement to use the system in every review. -/
 
 def article60GasVyboryUseIsPermitted
-    (auditServiceExercisesStatutoryPowers : Option Bool)
-    (usesGasVybory : Option Bool) : Assessment :=
-  match auditServiceExercisesStatutoryPowers, usesGasVybory with
-  | some false, _ => .notApplicable
-  | some true, some true => .satisfied
-  | some true, some false => .satisfied
-  | some true, none => .unresolved
-  | none, _ => .unresolved
+    (auditServiceExercisesStatutoryPowers : Option Bool) : Assessment :=
+  match auditServiceExercisesStatutoryPowers with
+  | some false => .notApplicable
+  | some true => .satisfied
+  | none => .unresolved
 
 theorem article60_gas_vybory_is_permission_not_a_duty :
-    article60GasVyboryUseIsPermitted (some true) (some true) = .satisfied ∧
-    article60GasVyboryUseIsPermitted (some true) (some false) = .satisfied ∧
-    article60GasVyboryUseIsPermitted (some false) none = .notApplicable := by
+    article60GasVyboryUseIsPermitted (some true) = .satisfied ∧
+    article60GasVyboryUseIsPermitted (some false) = .notApplicable ∧
+    article60GasVyboryUseIsPermitted none = .unresolved := by
   decide
 
 end RFElectionLaw.Article60Semantics

@@ -7,8 +7,8 @@ Clause-level executable semantics for Article 69 of Federal Law No. 67-FZ.
 The model formalises the hand-off and aggregation of precinct protocols,
 verification of subordinate records, visibility of the aggregation process,
 the two-copy protocol package, correction of clerical mistakes, and a
-reasoned decision for a repeat count. External evidence (protocols, delivery
-times, complaints and commission decisions) is supplied as case facts.
+reasoned decision for a repeat count. It separately models the 2026
+electronic summary-table/protocol route and its transition rule.
 -/
 
 namespace RFElectionLaw.Article69Semantics
@@ -43,6 +43,20 @@ def article69ProtocolReceiptAssessment (facts : Article69ProtocolReceiptCase) : 
   allRequired [facts.firstCopyDelivered, facts.signedByDecisiveMembers,
     facts.certifiedCopiesProvidedToEligiblePersons,
     facts.accompanyingDocumentsComplete, facts.receiptTimeRecorded]
+
+def article69ElectronicSummaryProtocolAssessment
+    (electronicSummaryTableAndProtocolUsed : Bool)
+    (electionAppointedAfter130FZEntryIntoForce : Option Bool)
+    (organisingCommissionDecisionExists : Option Bool)
+    (cecProcedureFollowed : Option Bool)
+    (previousRegimeRequirementsSatisfied : Option Bool) : Assessment :=
+  if !electronicSummaryTableAndProtocolUsed then .notApplicable
+  else
+    match electionAppointedAfter130FZEntryIntoForce with
+    | some true =>
+        allRequired [organisingCommissionDecisionExists, cecProcedureFollowed]
+    | some false => assessmentOf previousRegimeRequirementsSatisfied
+    | none => .unresolved
 
 structure Article69AggregationCase where
   lowerProtocolsReceived : Option Bool
@@ -94,6 +108,19 @@ def article69RepeatCountMayBeOrdered
   | some false => .notApplicable
   | some true => assessmentOf higherCommissionDecisionReasoned
   | none => .unresolved
+
+theorem article69_130fz_transition_for_electronic_summary_protocol :
+    article69ElectronicSummaryProtocolAssessment true (some true)
+      (some true) (some true) none = .satisfied ∧
+    article69ElectronicSummaryProtocolAssessment true (some true)
+      (some false) (some true) none = .violated ∧
+    article69ElectronicSummaryProtocolAssessment true (some false)
+      none none (some true) = .satisfied ∧
+    article69ElectronicSummaryProtocolAssessment true none
+      (some true) (some true) none = .unresolved ∧
+    article69ElectronicSummaryProtocolAssessment false none
+      none none none = .notApplicable := by
+  decide
 
 theorem article69_repeat_count_requires_error_and_reasoned_decision :
     article69RepeatCountMayBeOrdered (some false) none = .notApplicable ∧

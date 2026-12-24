@@ -109,6 +109,7 @@ structure Article42OtherGroupSourceCase where
   registrationAtReferendumLevelOrHigher : Option Bool
   registeredAtLeastSixMonthsBeforeInitiativeApplication : Option Bool
   applicableLawAllowsPartyGoverningBodies : Option Bool
+  partyGoverningBodyCorrespondsToReferendumLevel : Option Bool
   deriving Repr
 
 def article42OtherGroupSourceEligibilityAssessment
@@ -121,8 +122,11 @@ def article42OtherGroupSourceEligibilityAssessment
         , facts.registeredAtLeastSixMonthsBeforeInitiativeApplication
         ]
   | .politicalParty =>
-      assessmentOf facts.applicableLawAllowsPartyGoverningBodies
-  | .other => .violated
+      allRequired
+        [ facts.applicableLawAllowsPartyGoverningBodies
+        , facts.partyGoverningBodyCorrespondsToReferendumLevel
+        ]
+  | .other => .unresolved
 
 theorem article42_paragraph_2_public_association_six_month_rule_and_party_guarantee :
     article42OtherGroupSourceEligibilityAssessment
@@ -130,31 +134,36 @@ theorem article42_paragraph_2_public_association_six_month_rule_and_party_guaran
         charterProvidesElectionOrReferendumParticipation := some true
         registrationAtReferendumLevelOrHigher := some true
         registeredAtLeastSixMonthsBeforeInitiativeApplication := some true
-        applicableLawAllowsPartyGoverningBodies := none } = .satisfied ∧
+        applicableLawAllowsPartyGoverningBodies := none
+        partyGoverningBodyCorrespondsToReferendumLevel := none } = .satisfied ∧
     article42OtherGroupSourceEligibilityAssessment
       { source := .publicAssociation
         charterProvidesElectionOrReferendumParticipation := some true
         registrationAtReferendumLevelOrHigher := some true
         registeredAtLeastSixMonthsBeforeInitiativeApplication := some false
-        applicableLawAllowsPartyGoverningBodies := none } = .violated ∧
+        applicableLawAllowsPartyGoverningBodies := none
+        partyGoverningBodyCorrespondsToReferendumLevel := none } = .violated ∧
     article42OtherGroupSourceEligibilityAssessment
       { source := .politicalParty
         charterProvidesElectionOrReferendumParticipation := none
         registrationAtReferendumLevelOrHigher := none
         registeredAtLeastSixMonthsBeforeInitiativeApplication := none
-        applicableLawAllowsPartyGoverningBodies := some true } = .satisfied ∧
+        applicableLawAllowsPartyGoverningBodies := some true
+        partyGoverningBodyCorrespondsToReferendumLevel := some true } = .satisfied ∧
     article42OtherGroupSourceEligibilityAssessment
       { source := .politicalParty
         charterProvidesElectionOrReferendumParticipation := none
         registrationAtReferendumLevelOrHigher := none
         registeredAtLeastSixMonthsBeforeInitiativeApplication := none
-        applicableLawAllowsPartyGoverningBodies := some false } = .violated ∧
+        applicableLawAllowsPartyGoverningBodies := some false
+        partyGoverningBodyCorrespondsToReferendumLevel := some true } = .violated ∧
     article42OtherGroupSourceEligibilityAssessment
       { source := .other
         charterProvidesElectionOrReferendumParticipation := none
         registrationAtReferendumLevelOrHigher := none
         registeredAtLeastSixMonthsBeforeInitiativeApplication := none
-        applicableLawAllowsPartyGoverningBodies := none } = .violated := by
+        applicableLawAllowsPartyGoverningBodies := none
+        partyGoverningBodyCorrespondsToReferendumLevel := none } = .unresolved := by
   decide
 
 /-! Once another group has been registered, the legal provisions governing

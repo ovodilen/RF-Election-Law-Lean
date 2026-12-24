@@ -107,6 +107,12 @@ def article63BallotEntitlementAssessment
   | some true => allRequired [ballotProvidedForVoting, exactlyOneBallotProvided]
   | none => .unresolved
 
+theorem article63_one_ballot_per_eligible_person_is_checked :
+    article63BallotEntitlementAssessment (some true) (some true) (some true) = .satisfied ∧
+    article63BallotEntitlementAssessment (some true) (some true) (some false) = .violated ∧
+    article63BallotEntitlementAssessment (some false) none none = .notApplicable := by
+  decide
+
 /-! Paragraph 2: ballots are printed only on a commission order, are not
 individually numbered, and the print run may exceed the registered-voter
 count by no more than 1.5 percent. Cross multiplication avoids rounding. -/
@@ -750,7 +756,7 @@ def article63PrecinctTransferAssessment
     (facts : Article63PrecinctTransferCase) : Assessment :=
   allRequired
     [ facts.daysBeforeFirstVotingDay.map article63PrecinctTransferDeadlineMet
-    , article63PrecinctTransferQuantityAssessment facts |> assessmentAsRequiredFact
+    , assessmentAsRequiredFact (article63PrecinctTransferQuantityAssessment facts)
     , facts.individualCountPerformed
     , article63ConditionalRequirement facts.defectiveBallotsIdentified
         (andFact facts.defectiveBallotsDestroyed facts.defectiveBallotDestructionActExists)

@@ -195,8 +195,8 @@ def article40NonCandidatePurposeAssessment
   | some true, some true, some true => .violated
   | some true, some false, _ => .satisfied
   | some true, _, some false => .satisfied
-  | some true, none, none => .unresolved
-  | some true, some true, none => .unresolved
+  | some true, _, some true => .unresolved
+  | some true, _, none => .unresolved
   | none, _, _ => .unresolved
 
 theorem article40_paragraph_4_prohibition_is_purpose_limited :
@@ -204,7 +204,8 @@ theorem article40_paragraph_4_prohibition_is_purpose_limited :
     article40NonCandidatePurposeAssessment (some true) (some false) (some true) = .satisfied ∧
     article40NonCandidatePurposeAssessment (some true) (some true) (some false) = .satisfied ∧
     article40NonCandidatePurposeAssessment (some false) (some true) (some true) = .notApplicable ∧
-    article40NonCandidatePurposeAssessment (some true) (some true) none = .unresolved := by
+    article40NonCandidatePurposeAssessment (some true) (some true) none = .unresolved ∧
+    article40NonCandidatePurposeAssessment (some true) none (some true) = .unresolved := by
   decide
 
 /-! Paragraph 5 intro and subparagraphs (a)-(z): the statute defines

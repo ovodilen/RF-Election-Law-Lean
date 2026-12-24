@@ -112,7 +112,13 @@ theorem article65_early_voting_windows_have_distinct_boundaries :
     article65ForeignPrecinctVotingNotEarlierThanFifteenDays 16 = false ∧
     article65HealthConvenienceRouteWithinTenDays 10 = true ∧
     article65HealthConvenienceRouteWithinTenDays 9 = true ∧
-    article65HealthConvenienceRouteWithinTenDays 11 = false := by
+    article65HealthConvenienceRouteWithinTenDays 11 = false ∧
+    article65EarlyVotingNotEarlierThanTwentyDays 1 = true ∧
+    article65EarlyVotingNotEarlierThanTwentyDays 0 = false ∧
+    article65ForeignPrecinctVotingNotEarlierThanFifteenDays 1 = true ∧
+    article65ForeignPrecinctVotingNotEarlierThanFifteenDays 0 = false ∧
+    article65HealthConvenienceRouteWithinTenDays 1 = true ∧
+    article65HealthConvenienceRouteWithinTenDays 0 = false := by
   decide
 
 /-! Paragraph 4: sessions last at least four hours; on working days they

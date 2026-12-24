@@ -33,11 +33,8 @@ class Article40SemanticsTests(unittest.TestCase):
         structural_ids = re.findall(r'"([^"]+)"', structural_match.group(1))
         semantic_ids = re.findall(r'"([^"]+)"', semantic_match.group(1))
         self.assertEqual(len(structural_ids), 15)
-        self.assertEqual(len(semantic_ids), 14)
-        self.assertEqual(
-            semantic_ids,
-            [item for item in structural_ids if item != "article-40/paragraph-3"],
-        )
+        self.assertEqual(len(semantic_ids), 15)
+        self.assertEqual(semantic_ids, structural_ids)
         self.assertIn('status := .repealed, rules := []', structural)
         self.assertIn("article40_paragraph_3_is_history_only", semantics)
 

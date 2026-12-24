@@ -180,11 +180,13 @@ def article47AllRussianBroadcasterAssessment
 def article47RegionalBroadcasterAssessment
     (licensedCoverageSubjects totalSubjects : Nat)
     (subdivisionOfAllRussianBroadcaster : Option Bool) : Assessment :=
-  match subdivisionOfAllRussianBroadcaster with
-  | some true => .satisfied
-  | some false =>
-      assessmentOf (some (article47LessThanHalfSubjects licensedCoverageSubjects totalSubjects))
-  | none => .unresolved
+  if article47LessThanHalfSubjects licensedCoverageSubjects totalSubjects then
+    .satisfied
+  else
+    match subdivisionOfAllRussianBroadcaster with
+    | some true => .satisfied
+    | some false => .violated
+    | none => .unresolved
 
 def article47AllRussianPrintEditionAssessment
     (registeredCoverageSubjects totalSubjects : Nat) : Assessment :=
@@ -205,6 +207,7 @@ theorem article47_paragraph_5_half_subject_boundary_is_exact :
     article47RegionalBroadcasterAssessment 44 89 (some false) = .satisfied ∧
     article47RegionalBroadcasterAssessment 45 89 (some false) = .violated ∧
     article47RegionalBroadcasterAssessment 45 89 (some true) = .satisfied ∧
+    article47RegionalBroadcasterAssessment 44 89 none = .satisfied ∧
     article47AllRussianPrintEditionAssessment 45 90 = .satisfied ∧
     article47RegionalPrintEditionAssessment 44 90 = .satisfied := by
   decide

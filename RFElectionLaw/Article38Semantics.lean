@@ -501,7 +501,8 @@ theorem article38_paragraphs_1_2_to_1_5_senator_candidate_package :
         allWorkOrOccupationFieldsPresent := some true } = .violated ∧
     article38SenatorCandidatePriority 10 11 = true ∧
     article38SenatorCandidatePriority 11 10 = false ∧
-    article38SenatorDuplicatePresentationAssessment (some true) (some false) (some true) = .violated ∧
+    article38SenatorDuplicatePresentationAssessment (some true) (some false) (some true) = .satisfied ∧
+    article38SenatorDuplicatePresentationAssessment (some true) (some false) (some false) = .violated ∧
     article38SenatorDuplicatePresentationAssessment (some true) none (some true) = .unresolved ∧
     article38SenatorConsentAssessment
       { irrevocableWrittenConsent := some true
@@ -1643,6 +1644,7 @@ def article38CandidateForceMajeureAssessment
       | some true, some true => .satisfied
       | some true, some false => .violated
       | _, _ => .unresolved
+  | .notApplicable => .unresolved
 
 def article38SenatorNomineeForceMajeureAssessment
     (death : Option Bool)

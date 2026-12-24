@@ -232,7 +232,7 @@ theorem article35_candidate_occurs_only_once_in_unified_list :
   decide
 
 /-! Paragraph 1.1: subject law may authorize lists of candidates for
-single-/multi-member districts and may require their certification by the
+single- and multi-member districts and may require their certification by the
 organizing commission. -/
 
 structure Article35DistrictListRouteCase where
@@ -355,8 +355,8 @@ def article35Paragraph9Assessment (level : Article35ElectionLevel)
   allRequired
     [ facts.listReflectsEligibilityOnOfficialPublicationDate
     , assessmentAsRequiredFact (article35EligibleAssociationListAssessment level facts.categories)
-    , assessmentOf (some (RFElectionLaw.article35PartyEligibilityListPublishedWithinDays
-        facts.daysElapsedFromOfficialPublication))
+    , some (RFElectionLaw.article35PartyEligibilityListPublishedWithinDays
+        facts.daysElapsedFromOfficialPublication)
     , facts.postedOnOfficialWebsite
     , facts.sentToOrganizingCommission
     ]
@@ -403,12 +403,12 @@ def article35AssociationNameAssessment (facts : Article35AssociationNameCase) :
       | .fullName => some (facts.fullNameWords ≤ 7)
       | .shortName => some (facts.fullNameWords > 7 && facts.shortNameWords ≤ 7)
       | .agreedShortName =>
-          allRequired
+          assessmentAsRequiredFact (allRequired
             [ some (facts.fullNameWords > 7 && facts.shortNameWords > 7)
             , facts.agreedShortName
             , some (facts.shortNameWords ≤ 7)
             , facts.agreedNameUsesOnlyConstituentWords
-            ]
+            ])
     ]
 
 /-! Paragraph 12: an association may submit its emblem only in cases and
@@ -509,10 +509,10 @@ def article35UnifiedListSubmissionAssessment
       else
         some true
     , if facts.nonPartyAssociationCandidatesIncluded then
-        allRequired
+        assessmentAsRequiredFact (allRequired
           [ facts.nonPartyAssociationAgreementNotarized
           , facts.candidatesIncludedUnderThatAgreementListed
-          ]
+          ])
       else
         some true
     , if facts.regionalGroupStructureRequiredByLaw then facts.regionalGroupStructureMeetsLaw
@@ -552,10 +552,10 @@ def article35UnifiedListCertificationAssessment
     [ some (facts.daysFromReceiptToDecision ≤
         (facts.otherFederalCertificationDeadlineDays.getD 3))
     , if facts.refusalIssued then
-        allRequired
+        assessmentAsRequiredFact (allRequired
           [ some (article35UnifiedListRefusalHasGround facts)
           , facts.commissionDecisionIsReasoned
-          ]
+          ])
       else
         some true
     , if facts.candidatesMissingArticle33Paragraph2OrParagraph3DocumentsExist then
@@ -656,11 +656,11 @@ def article35DistrictListCertificationAssessment
     [ some (RFElectionLaw.article35PartyListEndorsementWithinDays
         facts.daysFromReceiptToDecision)
     , if facts.refusalIssued then
-        allRequired
+        assessmentAsRequiredFact (allRequired
           [ some (!facts.allSubparagraph14_1DocumentsPresent ||
               !facts.PoliticalPartiesActAnd67FZNominationRulesFollowed)
           , facts.refusalIsReasoned
-          ]
+          ])
       else
         some true
     , if facts.candidatesMissingArticle33ConsentExist then

@@ -46,6 +46,7 @@ class Article63SemanticsTests(unittest.TestCase):
             "article63ReferendumBallotAssessment",
             "article63BallotLanguageAssessment",
             "article63PrintingOrganisationTransferAssessment",
+            "article63PersonMaySignPrintingTransferAct",
             "article63InterCommissionTransferAssessment",
             "article63PrecinctTransferAssessment",
             "article63TransferAttendanceAssessment",

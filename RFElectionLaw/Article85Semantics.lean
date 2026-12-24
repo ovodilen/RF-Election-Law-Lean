@@ -21,7 +21,7 @@ theorem article85_semantic_inventory_matches_structural_coverage :
 theorem article85_repealed_article_has_no_active_rule :
     article85ActiveSemanticProvisionIds.isEmpty = true ∧
     RFElectionLaw.article85Coverage.provisions.all
-      (fun provision => provision.status == .repealed && provision.rules.isEmpty) = true := by
+      (fun provision => decide (provision.status = .repealed) && provision.rules.isEmpty) = true := by
   decide
 
 theorem article85_structural_coverage_is_valid :

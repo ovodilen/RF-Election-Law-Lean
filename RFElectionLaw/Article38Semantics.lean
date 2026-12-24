@@ -443,7 +443,7 @@ structure Article38SenatorCandidateListCase where
 def article38SenatorCandidateListAssessment
     (facts : Article38SenatorCandidateListCase) : Assessment :=
   allRequired
-    [ Option.map (fun count => count = 3) facts.numberOfCandidates
+    [ Option.map (fun count => decide (count = 3)) facts.numberOfCandidates
     , facts.allNamesAndBirthDatesPresent
     , facts.allResidenceLocalitiesPresent
     , facts.allWorkOrOccupationFieldsPresent

@@ -51,7 +51,6 @@ def article42InitiativeGroupAdvantageAssessment
         usedForReferendumInitiativeOrAnswerPurpose with
   | some false, _, _ => .notApplicable
   | some true, some true, some true => .violated
-  | some true, some true, some true => .violated
   | some true, some false, _ => .satisfied
   | some true, _, some false => .satisfied
   | some true, _, some true => .unresolved

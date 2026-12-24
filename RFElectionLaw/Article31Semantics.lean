@@ -254,7 +254,7 @@ def article31PetitionWindowAssessment (facts : Article31PetitionTimingCase) : As
   | .precinctCommissionBeforeRepeatVoting =>
       allRequired
         [ facts.precinctResultsAlreadyEstablished
-        , assessmentOf (facts.daysBeforeRepeatVoting.map (fun days => 7 ≤ days))
+        , some (facts.daysBeforeRepeatVoting.map (fun days => decide (7 ≤ days)))
         ]
 
 theorem article31_other_commission_may_apply_thirty_days_before_vote :
@@ -329,8 +329,7 @@ def article31CourtProceedingAssessment (facts : Article31CourtProceedingCase) :
     Assessment :=
   allRequired
     [ facts.acceptedImmediately
-    , assessmentOf (facts.daysFromFilingToDecision.map (fun days =>
-        if facts.campaignInProgress then days ≤ 3 else days ≤ 14))
+    , facts.daysFromFilingToDecision.map (fun days => decide (if facts.campaignInProgress then days ≤ 3 else days ≤ 14))
     , facts.consideredCollegially
     ]
 
@@ -446,14 +445,14 @@ def article31FormationDeadlineAssessment (facts : Article31FormationDeadlineCase
     Assessment :=
   if facts.temporaryCommission then
     allRequired
-      [ assessmentOf (facts.daysSinceJudgmentOrCampaignEnd.map (fun days => days ≤ 3))
+      [ facts.daysSinceJudgmentOrCampaignEnd.map (fun days => decide (days ≤ 3))
       , facts.firstMeetingDateBeginsPowers
       , facts.termSetByFormingCommission
       , facts.firstMeetingConvenedByFormingAuthority
       ]
   else
     allRequired
-      [ assessmentOf (facts.monthsSinceJudgmentOrCampaignEnd.map (fun months => months ≤ 1))
+      [ facts.monthsSinceJudgmentOrCampaignEnd.map (fun months => decide (months ≤ 1))
       , facts.firstMeetingConvenedByFormingAuthority
       ]
 

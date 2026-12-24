@@ -283,6 +283,7 @@ public-ownership details are conditional on the corresponding facts existing. -/
 
 structure Article47MediaListEntryCase where
   daysAfterAppointmentDecisionPublished : Option Nat
+  mediaForm : Article47MediaForm
   listSubmittedToRelevantCommission : Option Bool
   organizationAndMediaNameIncluded : Option Bool
   distributionFormAndTerritoryIncluded : Option Bool
@@ -316,13 +317,17 @@ def article47MediaListEntryAssessment
     , facts.foundersIncluded
     , article47ConditionalMetadata facts.budgetFundingExisted facts.budgetFundingKindAndAmountIncluded
     , article47ConditionalMetadata facts.publicOwnershipShareExisted facts.publicOwnershipShareIncluded
-    , facts.printPeriodicityIncluded
+    , if facts.mediaForm == .periodicPrintEdition then
+        facts.printPeriodicityIncluded
+      else
+        some true
     , facts.specializationStatusIncluded
     ]
 
 theorem article47_paragraph_8_media_list_deadline_and_conditional_metadata :
     article47MediaListEntryAssessment
       { daysAfterAppointmentDecisionPublished := some 10
+        mediaForm := .periodicPrintEdition
         listSubmittedToRelevantCommission := some true
         organizationAndMediaNameIncluded := some true
         distributionFormAndTerritoryIncluded := some true
@@ -337,6 +342,7 @@ theorem article47_paragraph_8_media_list_deadline_and_conditional_metadata :
         specializationStatusIncluded := some true } = .satisfied ∧
     article47MediaListEntryAssessment
       { daysAfterAppointmentDecisionPublished := some 11
+        mediaForm := .periodicPrintEdition
         listSubmittedToRelevantCommission := some true
         organizationAndMediaNameIncluded := some true
         distributionFormAndTerritoryIncluded := some true
@@ -351,6 +357,7 @@ theorem article47_paragraph_8_media_list_deadline_and_conditional_metadata :
         specializationStatusIncluded := some true } = .violated ∧
     article47MediaListEntryAssessment
       { daysAfterAppointmentDecisionPublished := some 9
+        mediaForm := .periodicPrintEdition
         listSubmittedToRelevantCommission := some true
         organizationAndMediaNameIncluded := some true
         distributionFormAndTerritoryIncluded := some true
@@ -381,13 +388,15 @@ def article47Paragraph9FederalAgencyDutyAssessment
     (context : Article47AppointmentContext)
     (daysAfterAppointmentDecisionPublished : Option Nat)
     (federalBudgetFundedMediaListSubmitted : Option Bool)
+    (federalBudgetFundingExisted : Option Bool)
     (kindAndAmountOfFederalFundingIncluded : Option Bool) : Assessment :=
   match context with
   | .federalElection =>
       allRequired
         [ Option.map (fun days => days ≤ 5) daysAfterAppointmentDecisionPublished
         , federalBudgetFundedMediaListSubmitted
-        , kindAndAmountOfFederalFundingIncluded
+        , article47ConditionalMetadata federalBudgetFundingExisted
+            kindAndAmountOfFederalFundingIncluded
         ]
   | _ => .notApplicable
 
@@ -396,6 +405,7 @@ def article47Paragraph10RegionalExecutiveDutyAssessment
     (daysAfterAppointmentDecisionPublished : Option Nat)
     (regionalStateMediaListSubmitted : Option Bool)
     (founderFundingOrRegionalShareCriteriaIncluded : Option Bool)
+    (regionalBudgetFundingExisted : Option Bool)
     (kindAndAmountOfRegionalFundingIncluded : Option Bool) : Assessment :=
   match context with
   | .federalElection
@@ -405,7 +415,8 @@ def article47Paragraph10RegionalExecutiveDutyAssessment
         [ Option.map (fun days => days ≤ 5) daysAfterAppointmentDecisionPublished
         , regionalStateMediaListSubmitted
         , founderFundingOrRegionalShareCriteriaIncluded
-        , kindAndAmountOfRegionalFundingIncluded
+        , article47ConditionalMetadata regionalBudgetFundingExisted
+            kindAndAmountOfRegionalFundingIncluded
         ]
   | .municipalElection
   | .localReferendum => .notApplicable
@@ -414,6 +425,7 @@ def article47Paragraph11MunicipalAuthorityDutyAssessment
     (context : Article47AppointmentContext)
     (daysAfterAppointmentDecisionPublished : Option Nat)
     (municipalMediaListSubmitted : Option Bool)
+    (localBudgetFundingExisted : Option Bool)
     (localBudgetFundingKindAndAmountIncluded : Option Bool) : Assessment :=
   match context with
   | .federalElection
@@ -424,26 +436,27 @@ def article47Paragraph11MunicipalAuthorityDutyAssessment
       allRequired
         [ Option.map (fun days => days ≤ 5) daysAfterAppointmentDecisionPublished
         , municipalMediaListSubmitted
-        , localBudgetFundingKindAndAmountIncluded
+        , article47ConditionalMetadata localBudgetFundingExisted
+            localBudgetFundingKindAndAmountIncluded
         ]
 
 theorem article47_paragraphs_9_to_11_distinct_five_day_authority_duties :
     article47Paragraph9FederalAgencyDutyAssessment .federalElection
-      (some 5) (some true) (some true) = .satisfied ∧
+      (some 5) (some true) (some false) none = .satisfied ∧
     article47Paragraph9FederalAgencyDutyAssessment .subjectElection
-      none none none = .notApplicable ∧
-    article47Paragraph9FederalAgencyDutyAssessment .federalElection
-      (some 6) (some true) (some true) = .violated ∧
-    article47Paragraph10RegionalExecutiveDutyAssessment .subjectReferendum
-      (some 5) (some true) (some true) (some true) = .satisfied ∧
-    article47Paragraph10RegionalExecutiveDutyAssessment .municipalElection
       none none none none = .notApplicable ∧
+    article47Paragraph9FederalAgencyDutyAssessment .federalElection
+      (some 6) (some true) (some true) (some true) = .violated ∧
+    article47Paragraph10RegionalExecutiveDutyAssessment .subjectReferendum
+      (some 5) (some true) (some true) (some false) none = .satisfied ∧
+    article47Paragraph10RegionalExecutiveDutyAssessment .municipalElection
+      none none none none none = .notApplicable ∧
     article47Paragraph10RegionalExecutiveDutyAssessment .subjectElection
-      (some 5) (some true) (some true) (some false) = .violated ∧
+      (some 5) (some true) (some true) (some true) (some false) = .violated ∧
     article47Paragraph11MunicipalAuthorityDutyAssessment .localReferendum
-      (some 5) (some true) (some true) = .satisfied ∧
+      (some 5) (some true) (some false) none = .satisfied ∧
     article47Paragraph11MunicipalAuthorityDutyAssessment .municipalElection
-      (some 6) (some true) (some true) = .violated := by
+      (some 6) (some true) (some true) (some true) = .violated := by
   decide
 
 end RFElectionLaw.Article47Semantics

@@ -55,44 +55,55 @@ structure Article43TrustedPersonAppointmentCase where
   deriving Repr
 
 def article43TrustedPersonAppointmentAssessment
+    (electionAppointedAfter15May2024 : Option Bool)
     (facts : Article43TrustedPersonAppointmentCase) : Assessment :=
-  match facts.appointedByCandidateOrNominatingAssociation with
-  | some false => .violated
+  match electionAppointedAfter15May2024 with
+  | some false => .notApplicable
   | some true =>
-      allRequired
-        [ facts.writtenAppointmentStatementReceived
-        , facts.personalConsentStatementReceived
-        , Option.map (fun days => days ≤ 5)
-            facts.daysFromCompleteSubmissionToCommissionDecision
-        , facts.commissionRegisteredTrustedPerson
-        ]
+      match facts.appointedByCandidateOrNominatingAssociation with
+      | some false => .violated
+      | some true =>
+          allRequired
+            [ facts.writtenAppointmentStatementReceived
+            , facts.personalConsentStatementReceived
+            , Option.map (fun days => days ≤ 5)
+                facts.daysFromCompleteSubmissionToCommissionDecision
+            , facts.commissionRegisteredTrustedPerson
+            ]
+      | none => .unresolved
   | none => .unresolved
 
 theorem article43_paragraph_1_appointment_and_five_day_registration :
-    article43TrustedPersonAppointmentAssessment
+    article43TrustedPersonAppointmentAssessment (some true)
       { appointedByCandidateOrNominatingAssociation := some true
         writtenAppointmentStatementReceived := some true
         personalConsentStatementReceived := some true
         daysFromCompleteSubmissionToCommissionDecision := some 5
         commissionRegisteredTrustedPerson := some true } = .satisfied ∧
-    article43TrustedPersonAppointmentAssessment
+    article43TrustedPersonAppointmentAssessment (some true)
       { appointedByCandidateOrNominatingAssociation := some true
         writtenAppointmentStatementReceived := some true
         personalConsentStatementReceived := some true
         daysFromCompleteSubmissionToCommissionDecision := some 6
         commissionRegisteredTrustedPerson := some true } = .violated ∧
-    article43TrustedPersonAppointmentAssessment
+    article43TrustedPersonAppointmentAssessment (some true)
       { appointedByCandidateOrNominatingAssociation := some true
         writtenAppointmentStatementReceived := some true
         personalConsentStatementReceived := some false
         daysFromCompleteSubmissionToCommissionDecision := some 1
         commissionRegisteredTrustedPerson := some true } = .violated ∧
-    article43TrustedPersonAppointmentAssessment
+    article43TrustedPersonAppointmentAssessment (some true)
       { appointedByCandidateOrNominatingAssociation := some true
         writtenAppointmentStatementReceived := some true
         personalConsentStatementReceived := none
         daysFromCompleteSubmissionToCommissionDecision := some 1
-        commissionRegisteredTrustedPerson := some true } = .unresolved := by
+        commissionRegisteredTrustedPerson := some true } = .unresolved ∧
+    article43TrustedPersonAppointmentAssessment (some false)
+      { appointedByCandidateOrNominatingAssociation := some true
+        writtenAppointmentStatementReceived := some true
+        personalConsentStatementReceived := some true
+        daysFromCompleteSubmissionToCommissionDecision := some 5
+        commissionRegisteredTrustedPerson := some true } = .notApplicable := by
   decide
 
 /-! Paragraph 2: candidates, holders of state/elected municipal positions,
@@ -142,39 +153,43 @@ structure Article43TrustedPersonEligibilityCase where
 
 def article43TrustedPersonEligibilityAssessment
     (facts : Article43TrustedPersonEligibilityCase) : Assessment :=
-  let disqualifications :=
-    allRequired
-      [ Option.map not facts.isCandidate
-      , Option.map not facts.stateOrElectedMunicipalOfficeHolder
-      , Option.map not facts.localAdministrationHead
-      , Option.map not facts.electionCommissionApparatusEmployee
-      , Option.map not (article43CategoryDisqualificationApplies
-          facts.electionAppointedAfter15May2024 .foreignAgent facts.foreignAgent)
-      , Option.map not (article43CategoryDisqualificationApplies
-          facts.electionAppointedAfter15May2024 .extremistOrTerroristRegisterPerson
-          facts.extremistOrTerroristRegisterPerson)
-      ]
-  let serviceCondition :=
-    match facts.stateOrMunicipalServant with
-    | some false => .satisfied
-    | some true =>
+  match facts.electionAppointedAfter15May2024 with
+  | some false => .notApplicable
+  | some true =>
+      let disqualifications :=
         allRequired
-          [ facts.releasedFromServiceDuties
-          , facts.orderOfReleaseSubmittedToCommission
+          [ Option.map not facts.isCandidate
+          , Option.map not facts.stateOrElectedMunicipalOfficeHolder
+          , Option.map not facts.localAdministrationHead
+          , Option.map not facts.electionCommissionApparatusEmployee
+          , Option.map not (article43CategoryDisqualificationApplies
+              facts.electionAppointedAfter15May2024 .foreignAgent facts.foreignAgent)
+          , Option.map not (article43CategoryDisqualificationApplies
+              facts.electionAppointedAfter15May2024 .extremistOrTerroristRegisterPerson
+              facts.extremistOrTerroristRegisterPerson)
           ]
-    | none => .unresolved
-  allRequired
-    [ match disqualifications with
-      | .satisfied => some true
-      | .violated => some false
-      | .unresolved => none
-      | .notApplicable => none
-    , match serviceCondition with
-      | .satisfied => some true
-      | .violated => some false
-      | .unresolved => none
-      | .notApplicable => none
-    ]
+      let serviceCondition :=
+        match facts.stateOrMunicipalServant with
+        | some false => .satisfied
+        | some true =>
+            allRequired
+              [ facts.releasedFromServiceDuties
+              , facts.orderOfReleaseSubmittedToCommission
+              ]
+        | none => .unresolved
+      allRequired
+        [ match disqualifications with
+          | .satisfied => some true
+          | .violated => some false
+          | .unresolved => none
+          | .notApplicable => none
+        , match serviceCondition with
+          | .satisfied => some true
+          | .violated => some false
+          | .unresolved => none
+          | .notApplicable => none
+        ]
+  | none => .unresolved
 
 theorem article43_paragraph_2_disqualification_categories_and_service_exception :
     article43CategoryDisqualificationApplies (some true) .foreignAgent (some true) = some true ∧
@@ -306,30 +321,40 @@ structure Article43TrustedPersonTerminationCase where
   deriving Repr
 
 def article43TrustedPersonPowersTerminationAssessment
+    (electionAppointedAfter29May2023 : Option Bool)
     (facts : Article43TrustedPersonTerminationCase) : Assessment :=
-  anyGround
-    [ facts.agitationPeriodEnded
-    , facts.appointingCandidateOrAssociationDecidedEarlyTermination
-    , facts.appointingCandidateLostStatus
-    , facts.candidatesInNominatingAssociationListLostStatus
-    ]
+  match electionAppointedAfter29May2023 with
+  | some false => .notApplicable
+  | some true =>
+      anyGround
+        [ facts.agitationPeriodEnded
+        , facts.appointingCandidateOrAssociationDecidedEarlyTermination
+        , facts.appointingCandidateLostStatus
+        , facts.candidatesInNominatingAssociationListLostStatus
+        ]
+  | none => .unresolved
 
 theorem article43_paragraph_4_trusted_person_powers_terminate_on_statutory_events :
-    article43TrustedPersonPowersTerminationAssessment
+    article43TrustedPersonPowersTerminationAssessment (some true)
       { agitationPeriodEnded := some true
         appointingCandidateOrAssociationDecidedEarlyTermination := some false
         appointingCandidateLostStatus := some false
         candidatesInNominatingAssociationListLostStatus := some false } = .satisfied ∧
-    article43TrustedPersonPowersTerminationAssessment
+    article43TrustedPersonPowersTerminationAssessment (some true)
       { agitationPeriodEnded := some false
         appointingCandidateOrAssociationDecidedEarlyTermination := some false
         appointingCandidateLostStatus := some false
         candidatesInNominatingAssociationListLostStatus := some false } = .violated ∧
-    article43TrustedPersonPowersTerminationAssessment
+    article43TrustedPersonPowersTerminationAssessment (some true)
       { agitationPeriodEnded := none
         appointingCandidateOrAssociationDecidedEarlyTermination := some false
         appointingCandidateLostStatus := some false
-        candidatesInNominatingAssociationListLostStatus := some false } = .unresolved := by
+        candidatesInNominatingAssociationListLostStatus := some false } = .unresolved ∧
+    article43TrustedPersonPowersTerminationAssessment (some false)
+      { agitationPeriodEnded := some true
+        appointingCandidateOrAssociationDecidedEarlyTermination := some false
+        appointingCandidateLostStatus := some false
+        candidatesInNominatingAssociationListLostStatus := some false } = .notApplicable := by
   decide
 
 end RFElectionLaw.Article43Semantics

@@ -25,6 +25,7 @@ open RFElectionLaw.Article19Semantics
 def article40SemanticProvisionIds : List String :=
   [ "article-40/paragraph-1"
   , "article-40/paragraph-2"
+  , "article-40/paragraph-3"
   , "article-40/paragraph-4"
   , "article-40/paragraph-5"
   , "article-40/paragraph-5.a"

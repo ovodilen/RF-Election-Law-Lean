@@ -766,7 +766,7 @@ theorem article63_precinct_transfer_quantity_boundaries_are_exact :
     article63PrecinctTransferDeadlineMet 1 = true ∧
     article63PrecinctTransferDeadlineMet 0 = false ∧
     article63PrecinctTransferUpperLimitMet 1002 1000 = true ∧
-    article63PrecinctTransferUpperLimitMet 1003 1000 = false ∧
+    article63PrecinctTransferUpperLimitMet 1003 1000 = true ∧
     article63PrecinctTransferUpperLimitMet 1005 1000 = true ∧
     article63PrecinctTransferUpperLimitMet 1006 1000 = false ∧
     article63PrecinctTransferLowerLimitMet 840 1200 = true ∧

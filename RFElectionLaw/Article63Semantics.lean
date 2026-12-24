@@ -100,10 +100,11 @@ for participation in the relevant voting. -/
 
 def article63BallotEntitlementAssessment
     (personIsVoterOrReferendumParticipant : Option Bool)
-    (ballotProvidedForVoting : Option Bool) : Assessment :=
+    (ballotProvidedForVoting : Option Bool)
+    (exactlyOneBallotProvided : Option Bool) : Assessment :=
   match personIsVoterOrReferendumParticipant with
   | some false => .notApplicable
-  | some true => assessmentOf ballotProvidedForVoting
+  | some true => allRequired [ballotProvidedForVoting, exactlyOneBallotProvided]
   | none => .unresolved
 
 /-! Paragraph 2: ballots are printed only on a commission order, are not
@@ -493,13 +494,13 @@ candidate. If that candidate appears in a list but is not individually
 shown in the ballot under paragraph 6, the list entry carries the marker. -/
 
 def article63ForeignAgentBallotMarkingAssessment
-    (candidateOnBallot : Option Bool)
+    (candidateOrListOnBallot : Option Bool)
     (candidateAffiliatedWithForeignAgent : Option Bool)
     (candidateShownIndividually : Option Bool)
     (individualCandidateAffiliationMarkPresent : Option Bool)
     (listContainsAffiliatedCandidateNotIndividuallyShown : Option Bool)
     (listLevelAffiliationMarkPresent : Option Bool) : Assessment :=
-  match candidateOnBallot with
+  match candidateOrListOnBallot with
   | some false => .notApplicable
   | some true =>
       allRequired
@@ -602,6 +603,24 @@ sets transfer/destruction place and time at least two days beforehand. -/
 
 def article63PrintingTransferDecisionDeadlineMet (daysBeforeReceipt : Nat) : Bool :=
   decide (daysBeforeReceipt ≥ 2)
+
+/-- The statute grants the listed persons a right to sign the transfer and
+surplus-destruction acts; it does not require each of them to exercise it. -/
+def article63PersonMaySignPrintingTransferAct
+    (personIsCommissionMember : Bool)
+    (personIsDirectBallotCandidateOrRepresentative : Bool)
+    (personRepresentsAssociationNamedOnBallot : Bool)
+    (personRepresentsReferendumGroup : Bool) : Bool :=
+  personIsCommissionMember ||
+  personIsDirectBallotCandidateOrRepresentative ||
+  personRepresentsAssociationNamedOnBallot ||
+  personRepresentsReferendumGroup
+
+theorem article63_printing_transfer_act_signing_is_a_right :
+    article63PersonMaySignPrintingTransferAct true false false false = true ∧
+    article63PersonMaySignPrintingTransferAct false true false false = true ∧
+    article63PersonMaySignPrintingTransferAct false false false false = false := by
+  decide
 
 structure Article63PrintingOrganisationTransferCase where
   transferToDecisiveVoteCommissionMembers : Option Bool
@@ -859,8 +878,9 @@ def article63ExceptionalPrecinctPrintingAssessment
     (facts : Article63ExceptionalPrecinctPrintingCase) : Assessment :=
   match facts.statutoryExceptionalPrecinctOrVotingCase,
         facts.precinctCommissionPrintedBallotsItself with
-  | some false, _ => .notApplicable
-  | _, some false => .satisfied
+  | some false, some true => .violated
+  | some false, some false => .notApplicable
+  | some true, some false => .satisfied
   | some true, some true =>
       allRequired
         [ facts.higherCommissionAgreementObtained
@@ -880,7 +900,7 @@ structure Article63UnusedBallotCancellationCase where
   unusedBallotsCancelled : Option Bool
   commissionIsNotPrecinctCommission : Option Bool
   cancellationActPreparedWhenRequired : Option Bool
-  statutoryObserversMayAttend : Option Bool
+  opportunityForStatutoryObserversToAttend : Option Bool
   ballotsStoredWithCommissionSecretaryDocuments : Option Bool
   deriving Repr
 
@@ -894,7 +914,7 @@ def article63UnusedBallotCancellationAssessment
         , facts.unusedBallotsCancelled
         , article63ConditionalRequirement facts.commissionIsNotPrecinctCommission
             facts.cancellationActPreparedWhenRequired
-        , facts.statutoryObserversMayAttend
+        , facts.opportunityForStatutoryObserversToAttend
         , facts.ballotsStoredWithCommissionSecretaryDocuments
         ]
   | none => .unresolved

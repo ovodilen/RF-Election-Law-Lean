@@ -121,7 +121,7 @@ structure Article61PollingRoomLayoutCase where
   secretVotingBoothsOrEquippedPlacesAvailable : Option Bool
   secretVotingPlacesHaveLighting : Option Bool
   writingMaterialsProvided : Option Bool
-  pencilsAreTheOnlyWritingMaterialOrSuppliedAsPermitted : Option Bool
+  pencilsProvidedAsWritingMaterials : Option Bool
   observerPlacesDeterminedUnderCecRequirements : Option Bool
   mediaRepresentativePlacesDeterminedUnderCecRequirements : Option Bool
   deriving Repr
@@ -136,7 +136,7 @@ def article61PollingRoomLayoutAssessment
         , facts.secretVotingBoothsOrEquippedPlacesAvailable
         , facts.secretVotingPlacesHaveLighting
         , facts.writingMaterialsProvided
-        , negateFact facts.pencilsAreTheOnlyWritingMaterialOrSuppliedAsPermitted
+        , negateFact facts.pencilsProvidedAsWritingMaterials
         , facts.observerPlacesDeterminedUnderCecRequirements
         , facts.mediaRepresentativePlacesDeterminedUnderCecRequirements
         ]
@@ -245,14 +245,10 @@ commission may also provide these materials directly to electors. -/
 
 def article61SenatorCandidateInformationAssessment
     (electionOfHighestRegionalOfficial : Option Bool)
-    (informationAboutSubmittedSenatorCandidatesShown : Option Bool)
-    (materialsAlsoProvidedDirectlyToElectors : Option Bool) : Assessment :=
+    (informationAboutSubmittedSenatorCandidatesShown : Option Bool) : Assessment :=
   match electionOfHighestRegionalOfficial with
   | some false => .notApplicable
-  | some true =>
-      assessmentOf
-        (orFact informationAboutSubmittedSenatorCandidatesShown
-          materialsAlsoProvidedDirectlyToElectors)
+  | some true => assessmentOf informationAboutSubmittedSenatorCandidatesShown
   | none => .unresolved
 
 /-! Paragraph 4: conviction history and foreign-agent affiliation are
@@ -508,7 +504,7 @@ commission members and observers. -/
 structure Article61VisualOversightCase where
   ballotIssuancePlacesVisible : Option Bool
   secretVotingPlacesVisible : Option Bool
-  ballotBoxesVisible : Option Bool
+  ballotBoxesOrEquivalentDevicesVisible : Option Bool
   countingDevicesUsed : Option Bool
   countingDevicesVisible : Option Bool
   visibleToCommissionMembers : Option Bool
@@ -520,7 +516,7 @@ def article61VisualOversightAssessment
   allRequired
     [ facts.ballotIssuancePlacesVisible
     , facts.secretVotingPlacesVisible
-    , facts.ballotBoxesVisible
+    , facts.ballotBoxesOrEquivalentDevicesVisible
     , article61ConditionalRequirement facts.countingDevicesUsed
         facts.countingDevicesVisible
     , facts.visibleToCommissionMembers
@@ -535,7 +531,8 @@ structure Article61DisabilityAccessCase where
   voterOrReferendumParticipantWithDisability : Option Bool
   barrierFreeAccessProvided : Option Bool
   abilityToVoteProvided : Option Bool
-  assistanceProvidedWhenNeeded : Option Bool
+  assistanceNeeded : Option Bool
+  assistanceProvided : Option Bool
   assistanceCompliesWithStatutoryProcedure : Option Bool
   deriving Repr
 
@@ -547,9 +544,8 @@ def article61DisabilityAccessAssessment
       allRequired
         [ facts.barrierFreeAccessProvided
         , facts.abilityToVoteProvided
-        , article61ConditionalRequirement
-            facts.assistanceProvidedWhenNeeded
-            facts.assistanceCompliesWithStatutoryProcedure
+        , article61ConditionalRequirement facts.assistanceNeeded
+            (andFact facts.assistanceProvided facts.assistanceCompliesWithStatutoryProcedure)
         ]
   | none => .unresolved
 
@@ -558,19 +554,22 @@ theorem article61_disability_access_and_assistance_are_checked :
       { voterOrReferendumParticipantWithDisability := some true
         barrierFreeAccessProvided := some true
         abilityToVoteProvided := some true
-        assistanceProvidedWhenNeeded := some true
+        assistanceNeeded := some true
+        assistanceProvided := some true
         assistanceCompliesWithStatutoryProcedure := some true } = .satisfied ∧
     article61DisabilityAccessAssessment
       { voterOrReferendumParticipantWithDisability := some true
         barrierFreeAccessProvided := some false
         abilityToVoteProvided := some true
-        assistanceProvidedWhenNeeded := some true
+        assistanceNeeded := some true
+        assistanceProvided := some true
         assistanceCompliesWithStatutoryProcedure := some true } = .violated ∧
     article61DisabilityAccessAssessment
       { voterOrReferendumParticipantWithDisability := some false
         barrierFreeAccessProvided := none
         abilityToVoteProvided := none
-        assistanceProvidedWhenNeeded := none
+        assistanceNeeded := none
+        assistanceProvided := none
         assistanceCompliesWithStatutoryProcedure := none } = .notApplicable := by
   decide
 

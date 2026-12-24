@@ -179,7 +179,7 @@
         "status": "secondary_reference_cross_check_only"
       },
       "interpretive_note_count": 1,
-      "transitional_note_count": 1
+      "transitional_note_count": 2
     },
     "60": {
       "structural_provision_count": 14,
@@ -258,7 +258,7 @@
       "note": "Official publication locator 0001202605020015 is verified; the official binary file could not be retrieved and is not archived in this repository."
     }
   ],
-  "transitional_note_count": 13,
+  "transitional_note_count": 14,
   "interpretive_note_count": 2,
   "coverage_effect": "none; 67-FZ remains locator_recorded"
 }

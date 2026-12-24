@@ -254,7 +254,7 @@ def article31PetitionWindowAssessment (facts : Article31PetitionTimingCase) : As
   | .precinctCommissionBeforeRepeatVoting =>
       allRequired
         [ facts.precinctResultsAlreadyEstablished
-        , some (facts.daysBeforeRepeatVoting.map (fun days => decide (7 ≤ days)))
+        , facts.daysBeforeRepeatVoting.map (fun days => decide (7 ≤ days))
         ]
 
 theorem article31_other_commission_may_apply_thirty_days_before_vote :

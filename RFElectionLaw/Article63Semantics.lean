@@ -608,11 +608,11 @@ def article63PrintingTransferDecisionDeadlineMet (daysBeforeReceipt : Nat) : Boo
 surplus-destruction acts; it does not require each of them to exercise it. -/
 def article63PersonMaySignPrintingTransferAct
     (personIsCommissionMember : Bool)
-    (personIsDirectBallotCandidateOrRepresentative : Bool)
+    (personIsIndividualCandidateOnBallotOrRepresentative : Bool)
     (personRepresentsAssociationNamedOnBallot : Bool)
     (personRepresentsReferendumGroup : Bool) : Bool :=
   personIsCommissionMember ||
-  personIsDirectBallotCandidateOrRepresentative ||
+  personIsIndividualCandidateOnBallotOrRepresentative ||
   personRepresentsAssociationNamedOnBallot ||
   personRepresentsReferendumGroup
 
@@ -872,6 +872,7 @@ structure Article63ExceptionalPrecinctPrintingCase where
   manufacturingTimeframeDetermined : Option Bool
   precinctCommissionPrintedBallotsItself : Option Bool
   article3SecurityPaperRuleDisapplied : Option Bool
+  article3SecurityPaperRequirementsSatisfiedWhenApplicable : Option Bool
   deriving Repr
 
 def article63ExceptionalPrecinctPrintingAssessment
@@ -886,6 +887,9 @@ def article63ExceptionalPrecinctPrintingAssessment
         [ facts.higherCommissionAgreementObtained
         , facts.necessaryPrintRunDetermined
         , facts.manufacturingTimeframeDetermined
+        , article63ConditionalRequirement
+            (negateFact facts.article3SecurityPaperRuleDisapplied)
+            facts.article3SecurityPaperRequirementsSatisfiedWhenApplicable
         ]
   | _, _ => .unresolved
 

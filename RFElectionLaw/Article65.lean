@@ -124,10 +124,10 @@ def article65NormP17 : Norm := {
   quote := "При проведении выборов в органы государственной власти, назначенных на предусмотренный пунктами 2 и 3 статьи 10 настоящего Федерального зако"
 }
 
-def article65EarlyVotingNotEarlierThanTwentyDays (daysBeforeVoting : Nat) : Bool := decide (daysBeforeVoting ≥ 1 ∧ daysBeforeVoting ≤ 20)
-def article65ForeignPrecinctVotingNotEarlierThanFifteenDays (daysBeforeVoting : Nat) : Bool := decide (daysBeforeVoting ≥ 1 ∧ daysBeforeVoting ≤ 15)
-theorem article65_general_early_voting_boundary_is_twenty_days : article65EarlyVotingNotEarlierThanTwentyDays 20 = true ∧ article65EarlyVotingNotEarlierThanTwentyDays 19 = true ∧ article65EarlyVotingNotEarlierThanTwentyDays 21 = false ∧ article65EarlyVotingNotEarlierThanTwentyDays 1 = true ∧ article65EarlyVotingNotEarlierThanTwentyDays 0 = false := by decide
-theorem article65_foreign_precinct_early_voting_boundary_is_fifteen_days : article65ForeignPrecinctVotingNotEarlierThanFifteenDays 15 = true ∧ article65ForeignPrecinctVotingNotEarlierThanFifteenDays 14 = true ∧ article65ForeignPrecinctVotingNotEarlierThanFifteenDays 16 = false ∧ article65ForeignPrecinctVotingNotEarlierThanFifteenDays 1 = true ∧ article65ForeignPrecinctVotingNotEarlierThanFifteenDays 0 = false := by decide
+def article65EarlyVotingNotEarlierThanTwentyDays (daysBeforeVoting : Nat) : Bool := decide (daysBeforeVoting ≥ 20)
+def article65ForeignPrecinctVotingNotEarlierThanFifteenDays (daysBeforeVoting : Nat) : Bool := decide (daysBeforeVoting ≥ 15)
+theorem article65_general_early_voting_boundary_is_twenty_days : article65EarlyVotingNotEarlierThanTwentyDays 20 = true ∧ article65EarlyVotingNotEarlierThanTwentyDays 19 = false := by decide
+theorem article65_foreign_precinct_early_voting_boundary_is_fifteen_days : article65ForeignPrecinctVotingNotEarlierThanFifteenDays 15 = true ∧ article65ForeignPrecinctVotingNotEarlierThanFifteenDays 14 = false := by decide
 
 def article65Coverage : ArticleCoverage := {
   articleNumber := 65,

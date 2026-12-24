@@ -175,8 +175,8 @@ def article37ThreePercentMultiMemberQuotaAssessment
 
 theorem article37_paragraph_1_2_three_percent_and_sixty_signature_floor :
     article37ThreePercentSingleMemberQuotaAssessment (some 300) (some 10000) = .satisfied ∧
-    article37ThreePercentMultiMemberQuotaAssessment (some 60) (some 10000) (some 2) = .satisfied ∧
-    article37ThreePercentMultiMemberQuotaAssessment (some 59) (some 10000) (some 2) = .violated ∧
+    article37ThreePercentMultiMemberQuotaAssessment (some 150) (some 10000) (some 2) = .satisfied ∧
+    article37ThreePercentMultiMemberQuotaAssessment (some 59) (some 3000) (some 2) = .violated ∧
     article37ThreePercentMultiMemberQuotaAssessment (some 100) (some 10000) (some 0) = .violated := by
   decide
 
@@ -193,8 +193,8 @@ def article37OtherMultiMemberQuotaAssessment
   | _, _, _ => .unresolved
 
 theorem article37_paragraph_2_half_percent_divided_by_mandates_and_ten_minimum :
-    article37OtherMultiMemberQuotaAssessment (some 10) (some 10000) (some 2) = .satisfied ∧
-    article37OtherMultiMemberQuotaAssessment (some 9) (some 10000) (some 2) = .violated ∧
+    article37OtherMultiMemberQuotaAssessment (some 10) (some 10000) (some 10) = .satisfied ∧
+    article37OtherMultiMemberQuotaAssessment (some 9) (some 10000) (some 10) = .violated ∧
     article37OtherMultiMemberQuotaAssessment (some 10) (some 10000) (some 0) = .violated := by
   decide
 
@@ -472,9 +472,8 @@ def article37VoterEntryAssessment (facts : Article37VoterEntryCase) : Assessment
     , match facts.disabilityPreventsIndependentEntry with
       | some true =>
           allRequired [facts.helperIsLegallyEligible, facts.helperIdentityRecorded]
-      | some false => some true |> assessmentOf
-      | none => .unresolved
-        |> assessmentAsRequiredFact
+      | some false => some true
+      | none => none
     , facts.noDuplicateForSameCandidateListOrInitiative
     ]
 

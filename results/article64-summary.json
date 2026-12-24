@@ -43,6 +43,18 @@
       "article": 64,
       "amendment": "Federal Law No. 99-FZ of 15 May 2024",
       "note": "The secondary consolidated reference identifies the Article 64 wording as amended by Federal Law No. 99-FZ as applicable to legal relations connected with elections and referenda appointed after 15 May 2024. The appointment date remains an external input."
+    },
+    {
+      "provision_id": "article-64/paragraph-9",
+      "article": 64,
+      "amendment": "Federal Law No. 115-FZ of 23 May 2025",
+      "note": "The secondary consolidated reference identifies the Article 64 wording as amended by Federal Law No. 115-FZ as applicable to legal relations connected with elections appointed after 1 January 2026. The appointment date remains an external input."
+    },
+    {
+      "provision_id": "article-64/paragraph-15",
+      "article": 64,
+      "amendment": "Federal Law No. 130-FZ of 2 May 2026",
+      "note": "The secondary consolidated reference identifies the Article 64 wording as amended by Federal Law No. 130-FZ as applicable to legal relations connected with elections and referenda appointed after 2 May 2026. The appointment date remains an external input."
     }
   ]
 }

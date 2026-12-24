@@ -712,12 +712,12 @@ structure Article33VerificationCase where
 def article33VerificationAssessment (facts : Article33VerificationCase) : Assessment :=
   let responseWithinDeadline :=
     if facts.daysBeforeVotingWhenRequestSent ≤ 10 then
-      facts.commissionDeadlineForLateRequest.map (fun days => facts.responseDays ≤ days)
+      facts.commissionDeadlineForLateRequest.map (fun days => decide (facts.responseDays ≤ days))
     else
-      some (facts.responseDays ≤
+      some (decide (facts.responseDays ≤
         match facts.verificationClass with
         | .statementCriminalStatusAndIdentity => 10
-        | .incomePropertyAndForeignAssetCompliance => 20)
+        | .incomePropertyAndForeignAssetCompliance => 20))
   if facts.verificationThroughInteragencySystemOrGAS then
     allRequired
       [ responseWithinDeadline

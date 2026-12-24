@@ -69,6 +69,8 @@ import RFElectionLaw.Article38Semantics
 import RFElectionLaw.Article39Semantics
 import RFElectionLaw.Article40Semantics
 import RFElectionLaw.Article41Semantics
+import RFElectionLaw.Article42Semantics
+import RFElectionLaw.Article43Semantics
 import RFElectionLaw.Article35_1
 import RFElectionLaw.Article36
 import RFElectionLaw.Article37

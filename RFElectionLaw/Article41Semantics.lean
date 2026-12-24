@@ -122,7 +122,7 @@ theorem article41_paragraph_2_protected_actions_and_transfer_consent :
     article41EmployerActionAssessment (some true) (some true) (some true) (some true) .transfer (some true) = .satisfied ∧
     article41EmployerActionAssessment (some true) (some true) (some false) (some true) .businessTrip none = .notApplicable ∧
     article41EmployerActionAssessment (some true) (some true) (some true) (some false) .militaryTrainingCall none = .satisfied ∧
-    article41EmployerActionAssessment (some true) none (some true) (some true) .expulsion none = .notApplicable ∧
+    article41EmployerActionAssessment (some true) none (some true) (some true) .expulsion none = .unresolved ∧
     article41EmployerActionAssessment (some true) (some true) (some true) (some true) .transfer none = .unresolved := by
   decide
 

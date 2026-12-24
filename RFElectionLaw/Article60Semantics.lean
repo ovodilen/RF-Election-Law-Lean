@@ -126,7 +126,8 @@ def article60SpecialistSecondmentAssessment
   | _, some false => .notApplicable
   | some true, some true =>
       allRequired
-        [ facts.monthsAfterOfficialPublicationOfAppointmentDecision.map
+        [ some (article60ServicePlacementIsStatutory facts.commissionLevel)
+        , facts.monthsAfterOfficialPublicationOfAppointmentDecision.map
             article60SpecialistSecondmentDeadlineMet
         , facts.specialistSeconded
         , facts.secondmentDurationMonths.map

@@ -236,7 +236,10 @@ def article40Subparagraph5bAssessment
   | some false, _ => .notApplicable
   | some true, some true => .notApplicable
   | some true, some false =>
-      assessmentOf (Option.map not equalAccessGuaranteedToOtherParticipants)
+      match equalAccessGuaranteedToOtherParticipants with
+      | some true => .satisfied
+      | some false => .violated
+      | none => .unresolved
   | _, _ => .unresolved
 
 def article40Subparagraph5vAssessment
@@ -282,10 +285,12 @@ def article40Subparagraph5dAssessment
 def article40Subparagraph5eAssessment
     (stateOrMunicipalMediaAccessUsedForCollectionOrAgitation : Option Bool)
     (equalAccessGuaranteedToOtherParticipants : Option Bool) : Assessment :=
-  match stateOrMunicipalMediaAccessUsedForCollectionOrAgitation with
-  | some false => .notApplicable
-  | some true => assessmentOf (Option.map not equalAccessGuaranteedToOtherParticipants)
-  | none => .unresolved
+  match stateOrMunicipalMediaAccessUsedForCollectionOrAgitation,
+        equalAccessGuaranteedToOtherParticipants with
+  | some false, _ => .notApplicable
+  | some true, some true => .satisfied
+  | some true, some false => .violated
+  | _, _ => .unresolved
 
 def article40Subparagraph5zhAssessment
     (agitationSpeechMadeAtPublicEvent : Option Bool)
@@ -319,6 +324,7 @@ theorem article40_paragraph_5_closed_list_and_its_eight_distinct_cases :
     article40Subparagraph5aAssessment (some true) (some true) (some true) = .violated ∧
     article40Subparagraph5bAssessment (some true) (some false) (some false) = .satisfied ∧
     article40Subparagraph5bAssessment (some true) (some false) (some true) = .satisfied ∧
+    article40Subparagraph5bAssessment (some true) (some false) (some false) = .violated ∧
     article40Subparagraph5bAssessment (some true) (some true) (some false) = .notApplicable ∧
     article40Subparagraph5vAssessment (some true) (some false) (some true) (some false) = .violated ∧
     article40Subparagraph5vAssessment (some true) (some false) (some true) (some true) = .satisfied ∧

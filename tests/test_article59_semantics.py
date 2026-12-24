@@ -30,7 +30,7 @@ class Article59SemanticsTests(unittest.TestCase):
         self.assertIn("заключаются лично кандидатом", by_id["article-59/paragraph-4"])
         self.assertNotIn("заключаются письменно", by_id["article-59/paragraph-4"])
         self.assertIn("находившееся в его пользовании", by_id["article-59/paragraph-6"])
-        self.assertIn("публикует сведения о поступлении и расходовании", by_id["article-59/paragraph-8"])
+        self.assertIn("размещает на официальном сайте сведения о поступлении и расходовании", by_id["article-59/paragraph-8"])
         self.assertIn("первичные финансовые документы", by_id["article-59/paragraph-9"])
         self.assertNotIn("первичные документы", by_id["article-59/paragraph-8"])
 

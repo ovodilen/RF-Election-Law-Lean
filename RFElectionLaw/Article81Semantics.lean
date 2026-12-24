@@ -53,11 +53,14 @@ def article81LegacyCommissionRetentionAssessment
   match commissionFormedBeforeEntryIntoForce with
   | some false => .notApplicable
   | some true =>
-      if article81LegacyCommissionRetentionPermitted
-          yearsSinceFormation (originalTermStillRunning == some true) then
-        assessmentOf vacantSeatsFilledUnderNewLaw
-      else
-        .violated
+      match originalTermStillRunning with
+      | some true =>
+          if article81PreviousCommissionTermAtMostFiveYears yearsSinceFormation then
+            assessmentOf vacantSeatsFilledUnderNewLaw
+          else
+            .violated
+      | some false => .violated
+      | none => .unresolved
   | none => .unresolved
 
 theorem article81_legacy_commission_maximum_and_original_term_both_apply :

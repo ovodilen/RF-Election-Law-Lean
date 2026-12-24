@@ -48,6 +48,7 @@ class Article42SemanticsTests(unittest.TestCase):
             "article42OtherGroupSourceEligibilityAssessment",
             "registeredAtLeastSixMonthsBeforeInitiativeApplication",
             "applicableLawAllowsPartyGoverningBodies",
+            "partyGoverningBodyCorrespondsToReferendumLevel",
             "article42InitiativeGroupRulesExtensionAssessment",
         ):
             self.assertIn(marker, source)

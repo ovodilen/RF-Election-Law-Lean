@@ -145,8 +145,8 @@ def load_metadata(root: Path) -> dict:
         raise ValueError(f"inventory mismatch: total={total}, repealed={len(repealed_seen)}")
 
     required_transitions = {
-        "article-63/paragraph-1", "article-63/paragraph-13", "article-63.1/paragraph-1",
-        "article-64/paragraph-1", "article-65/paragraph-1", "article-66/paragraph-1",
+        "article-63/paragraph-1", "article-63/paragraph-13", "article-63.1/paragraph-7",
+        "article-64/paragraph-1", "article-64/paragraph-9", "article-64/paragraph-15", "article-65/paragraph-1", "article-66/paragraph-1",
         "article-66/paragraph-19", "article-67/paragraph-1.1", "article-68/paragraph-1",
         "article-69/paragraph-1", "article-70/paragraph-1", "article-71/paragraph-1",
     }

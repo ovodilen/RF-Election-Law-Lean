@@ -341,10 +341,22 @@ def dumaArticle75NonReturnableRemainderToBudgetRequired
 after expiry of the 60-day period from voting day. Voting day is day 0;
 the first day after the complete period is day 61. -/
 def dumaArticle75BankMustTransferAndCloseRemainingAccount
-    (daysAfterVotingDay : Nat)
+    (daysAfterLastVotingDay : Nat)
     (remainingBalanceExists : Bool) : Bool :=
-  decide (daysAfterVotingDay > dumaArticle75RemainingFundsTransferDeadlineDays) &&
+  decide (daysAfterLastVotingDay > dumaArticle75RemainingFundsTransferDeadlineDays) &&
     remainingBalanceExists
+
+/-- Absolute-date Article 75(2) evaluation. Under Article 80.1(2), a
+multi-day election's post-voting period begins from the last voting day. -/
+def dumaArticle75BankTransferForVotingPeriod
+    (period : RFElectionLaw.Duma.Deadlines.DumaVotingPeriod)
+    (bankTransferDay : Nat)
+    (remainingBalanceExists : Bool) : Option Bool :=
+  if !period.valid then none
+  else
+    some (decide (bankTransferDay >
+      period.lastVotingDay + dumaArticle75RemainingFundsTransferDeadlineDays) &&
+      remainingBalanceExists)
 
 theorem duma_article75_unspent_funds_and_bank_transfer :
     dumaArticle75UnspentFundsMustBeDistributedToDonors true true true = true ∧
@@ -356,7 +368,15 @@ theorem duma_article75_unspent_funds_and_bank_transfer :
     dumaArticle75BankMustTransferAndCloseRemainingAccount 60 true = false ∧
     dumaArticle75BankMustTransferAndCloseRemainingAccount 61 true = true ∧
     dumaArticle75BankMustTransferAndCloseRemainingAccount 62 true = true ∧
-    dumaArticle75BankMustTransferAndCloseRemainingAccount 61 false = false := by
+    dumaArticle75BankMustTransferAndCloseRemainingAccount 61 false = false ∧
+    dumaArticle75BankTransferForVotingPeriod
+      { firstVotingDay := 100, lastVotingDay := 102 } 162 true = some false ∧
+    dumaArticle75BankTransferForVotingPeriod
+      { firstVotingDay := 100, lastVotingDay := 102 } 163 true = some true ∧
+    dumaArticle75BankTransferForVotingPeriod
+      { firstVotingDay := 100, lastVotingDay := 102 } 163 false = some false ∧
+    dumaArticle75BankTransferForVotingPeriod
+      { firstVotingDay := 100, lastVotingDay := 103 } 164 true = none := by
   decide
 
 /-! Article 76 — financial accountability of commissions. The precinct,

@@ -258,30 +258,50 @@ theorem duma_article4_multiday_age_anchor_uses_last_and_first_days :
     dumaMultiDayPassiveSuffrageAgeAnchor 10 (fun day => if day = 10 then 20 else 21) = false := by
   decide
 
-/-! Article 5 — the source module already supplies executable appointment
-windows and publication predicates. This file checks their boundary
-semantics and does not duplicate their definitions. -/
+/-! Articles 5 and 8 — the source-layer modules are generated from the
+canonical JSON registers. Keep statutory date arithmetic in this subject
+semantics layer so generated files remain byte-for-byte reproducible. -/
 
-theorem duma_article5_existing_appointment_rules_have_inclusive_boundaries :
-    dumaElectionAppointmentLeadInRange 90 = true ∧
-    dumaElectionAppointmentLeadInRange 110 = true ∧
-    dumaElectionAppointmentLeadInRange 89 = false ∧
-    dumaElectionAppointmentLeadInRange 111 = false ∧
-    dumaAppointmentDecisionPublicationWithinFiveDays 5 = true ∧
-    dumaAppointmentDecisionPublicationWithinFiveDays 6 = false ∧
-    dumaCentralElectionCommissionPublicationWithinSevenDays 7 = true ∧
-    dumaCentralElectionCommissionPublicationWithinSevenDays 8 = false := by
+def dumaArticle5AppointmentWindowUnderArticle11_1
+    (daysBeforeVoting : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent daysBeforeVoting 90 &&
+    RFElectionLaw.Duma.Deadlines.notEarlierThanCalendarDaysBeforeEvent daysBeforeVoting 110
+
+def dumaArticle5AppointmentPublicationUnderArticle11_1
+    (daysAfterDecision : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent daysAfterDecision 5
+
+def dumaArticle5CecPublicationUnderArticle11_1
+    (daysAfterDeadline : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent daysAfterDeadline 7
+
+def dumaArticle8CecOnlinePublicationUnderArticle11_1
+    (daysAfterAdoption : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent daysAfterAdoption 5
+
+theorem duma_article5_appointment_and_publication_boundaries :
+    dumaArticle5AppointmentWindowUnderArticle11_1 91 = true ∧
+    dumaArticle5AppointmentWindowUnderArticle11_1 111 = true ∧
+    dumaArticle5AppointmentWindowUnderArticle11_1 90 = false ∧
+    dumaArticle5AppointmentWindowUnderArticle11_1 112 = false ∧
+    dumaArticle5AppointmentPublicationUnderArticle11_1 0 = false ∧
+    dumaArticle5AppointmentPublicationUnderArticle11_1 1 = true ∧
+    dumaArticle5AppointmentPublicationUnderArticle11_1 5 = true ∧
+    dumaArticle5AppointmentPublicationUnderArticle11_1 6 = true ∧
+    dumaArticle5AppointmentPublicationUnderArticle11_1 7 = false ∧
+    dumaArticle5CecPublicationUnderArticle11_1 0 = false ∧
+    dumaArticle5CecPublicationUnderArticle11_1 1 = true ∧
+    dumaArticle5CecPublicationUnderArticle11_1 7 = true ∧
+    dumaArticle5CecPublicationUnderArticle11_1 8 = true ∧
+    dumaArticle5CecPublicationUnderArticle11_1 9 = false := by
   decide
 
-/-! Article 8 — normative acts of the CEC are published online within the
-statutory five-day period. -/
-
-theorem duma_article8_existing_online_publication_rule_is_exact :
-    dumaCecNormativeActsOnlineWithinFiveDays 0 = false ∧
-    dumaCecNormativeActsOnlineWithinFiveDays 1 = true ∧
-    dumaCecNormativeActsOnlineWithinFiveDays 5 = true ∧
-    dumaCecNormativeActsOnlineWithinFiveDays 6 = true ∧
-    dumaCecNormativeActsOnlineWithinFiveDays 7 = false := by
+theorem duma_article8_cec_online_publication_boundaries :
+    dumaArticle8CecOnlinePublicationUnderArticle11_1 0 = false ∧
+    dumaArticle8CecOnlinePublicationUnderArticle11_1 1 = true ∧
+    dumaArticle8CecOnlinePublicationUnderArticle11_1 5 = true ∧
+    dumaArticle8CecOnlinePublicationUnderArticle11_1 6 = true ∧
+    dumaArticle8CecOnlinePublicationUnderArticle11_1 7 = false := by
   decide
 
 /-! Article 12 — distribution and formation of the 225 single-member

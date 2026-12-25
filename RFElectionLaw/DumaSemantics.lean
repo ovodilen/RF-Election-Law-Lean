@@ -1,5 +1,6 @@
 import RFElectionLaw.Duma
 import RFElectionLaw.Article19Semantics
+import RFElectionLaw.Duma.DeadlineSemantics
 
 /-!
 Executable subject-matter semantics for the foundational stages of elections
@@ -346,7 +347,8 @@ def dumaArticle12DistrictFormationAssessment
      some facts.electorateDeviationAllowed]
 
 def dumaArticle12SchemeSubmissionOnTime (daysBeforeOldSchemeExpires : Nat) : Bool :=
-  decide (daysBeforeOldSchemeExpires ≥ dumaArticle12SchemeSubmissionLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeOldSchemeExpires dumaArticle12SchemeSubmissionLeadDays
 
 def dumaArticle12SchemeTermIsFiveYears (schemeTermYears : Nat) : Bool :=
   decide (schemeTermYears = dumaArticle12DistrictSchemeTermYears)
@@ -391,36 +393,46 @@ theorem duma_article12_district_structure_and_scheme_deadline :
 routes are distinct, as are foreign precinct formation and notification. -/
 
 def dumaArticle14OrdinarySiteFormationOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle14OrdinarySiteFormationLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle14OrdinarySiteFormationLeadDays
 
 def dumaArticle14ExceptionalSiteFormationOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle14ExceptionalSiteFormationLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle14ExceptionalSiteFormationLeadDays
 
 def dumaArticle14OverseasSiteFormationOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle14OverseasSiteFormationLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle14OverseasSiteFormationLeadDays
 
 def dumaArticle14OverseasNotificationOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle14OverseasNotificationLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle14OverseasNotificationLeadDays
 
 def dumaArticle14SiteListClarificationOnTime (daysAfterRequest : Nat) : Bool :=
-  decide (daysAfterRequest ≤ dumaArticle14SiteListClarificationDeadlineDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterRequest dumaArticle14SiteListClarificationDeadlineDays
 
 def dumaArticle14FallbackFormationOnTime (daysAfterTrigger : Nat) : Bool :=
-  decide (daysAfterTrigger ≤ dumaArticle14FallbackSiteFormationDeadlineDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterTrigger dumaArticle14FallbackSiteFormationDeadlineDays
 
 theorem duma_article14_precinct_deadlines_are_exact :
-    dumaArticle14OrdinarySiteFormationOnTime 30 = true ∧
-    dumaArticle14OrdinarySiteFormationOnTime 29 = false ∧
-    dumaArticle14ExceptionalSiteFormationOnTime 3 = true ∧
-    dumaArticle14ExceptionalSiteFormationOnTime 2 = false ∧
-    dumaArticle14OverseasSiteFormationOnTime 50 = true ∧
-    dumaArticle14OverseasSiteFormationOnTime 49 = false ∧
-    dumaArticle14OverseasNotificationOnTime 40 = true ∧
-    dumaArticle14OverseasNotificationOnTime 39 = false ∧
-    dumaArticle14SiteListClarificationOnTime 10 = true ∧
-    dumaArticle14SiteListClarificationOnTime 11 = false ∧
-    dumaArticle14FallbackFormationOnTime 12 = true ∧
-    dumaArticle14FallbackFormationOnTime 13 = false := by
+    dumaArticle14OrdinarySiteFormationOnTime 31 = true ∧
+    dumaArticle14OrdinarySiteFormationOnTime 30 = false ∧
+    dumaArticle14ExceptionalSiteFormationOnTime 4 = true ∧
+    dumaArticle14ExceptionalSiteFormationOnTime 3 = false ∧
+    dumaArticle14OverseasSiteFormationOnTime 51 = true ∧
+    dumaArticle14OverseasSiteFormationOnTime 50 = false ∧
+    dumaArticle14OverseasNotificationOnTime 41 = true ∧
+    dumaArticle14OverseasNotificationOnTime 40 = false ∧
+    dumaArticle14SiteListClarificationOnTime 0 = false ∧
+    dumaArticle14SiteListClarificationOnTime 1 = true ∧
+    dumaArticle14SiteListClarificationOnTime 11 = true ∧
+    dumaArticle14SiteListClarificationOnTime 12 = false ∧
+    dumaArticle14FallbackFormationOnTime 0 = false ∧
+    dumaArticle14FallbackFormationOnTime 1 = true ∧
+    dumaArticle14FallbackFormationOnTime 13 = true ∧
+    dumaArticle14FallbackFormationOnTime 14 = false := by
   decide
 
 /-! Article 16 — voter-list preparation, data hand-off and formalisation.
@@ -429,17 +441,24 @@ transfer deadlines are assessed independently. -/
 
 def dumaArticle16VoterListPreparationOnTime
     (daysBeforeVoting : Nat) (earlyVoting : Bool) : Bool :=
-  decide (daysBeforeVoting ≥
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting
     (if earlyVoting then
       dumaArticle16EarlyVotingVoterListPreparationLeadDays
     else
-      dumaArticle16RegularVoterListPreparationLeadDays))
+      dumaArticle16RegularVoterListPreparationLeadDays)
 
 def dumaArticle16VoterInformationSubmissionOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle16VoterInformationSubmissionLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle16VoterInformationSubmissionLeadDays
 
 def dumaArticle16VoterListTransferOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle16VoterListTransferLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle16VoterListTransferLeadDays
+
+def dumaArticle16EarlyVotingListTransferOnTime (daysBeforeVoting : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle16EarlyVotingVoterListPreparationLeadDays
 
 def dumaArticle16FinalReviewAtPermittedHour (hourOnPreviousDay : Nat) : Bool :=
   decide (hourOnPreviousDay ≤ dumaArticle16FinalReviewHourBeforeVotingDay)
@@ -461,14 +480,16 @@ def dumaArticle16ListFormatAssessment
      some (!facts.handwrittenFormatUsed || facts.exceptionalCircumstancesExist)]
 
 theorem duma_article16_preparation_and_transfer_deadlines :
-    dumaArticle16VoterListPreparationOnTime 11 false = true ∧
-    dumaArticle16VoterListPreparationOnTime 10 false = false ∧
-    dumaArticle16VoterListPreparationOnTime 21 true = true ∧
-    dumaArticle16VoterListPreparationOnTime 20 true = false ∧
-    dumaArticle16VoterInformationSubmissionOnTime 30 = true ∧
-    dumaArticle16VoterInformationSubmissionOnTime 29 = false ∧
-    dumaArticle16VoterListTransferOnTime 10 = true ∧
-    dumaArticle16VoterListTransferOnTime 9 = false := by
+    dumaArticle16VoterListPreparationOnTime 12 false = true ∧
+    dumaArticle16VoterListPreparationOnTime 11 false = false ∧
+    dumaArticle16VoterListPreparationOnTime 22 true = true ∧
+    dumaArticle16VoterListPreparationOnTime 21 true = false ∧
+    dumaArticle16VoterInformationSubmissionOnTime 31 = true ∧
+    dumaArticle16VoterInformationSubmissionOnTime 30 = false ∧
+    dumaArticle16VoterListTransferOnTime 11 = true ∧
+    dumaArticle16VoterListTransferOnTime 10 = false ∧
+    dumaArticle16EarlyVotingListTransferOnTime 22 = true ∧
+    dumaArticle16EarlyVotingListTransferOnTime 21 = false := by
   decide
 
 theorem duma_article16_list_format_and_review_time :
@@ -495,11 +516,12 @@ immediate decision. -/
 
 def dumaArticle18ListPresentedOnTime
     (daysBeforeVoting : Nat) (earlyVoting : Bool) : Bool :=
-  decide (daysBeforeVoting ≥
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting
     (if earlyVoting then
       dumaArticle18EarlyVotingInspectionLeadDays
     else
-      dumaArticle18RegularInspectionLeadDays))
+      dumaArticle18RegularInspectionLeadDays)
 
 def dumaArticle18CorrectionWithinDeadline
     (votingDay : Bool)
@@ -520,7 +542,8 @@ def dumaArticle18ComplaintDecisionWithinDeadline
   if votingDay || daysUntilVoting ≤ 3 then
     decisionMadeImmediately
   else
-    decide (daysAfterComplaint ≤ dumaArticle18ComplaintDecisionDays)
+    RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+      daysAfterComplaint dumaArticle18ComplaintDecisionDays
 
 def dumaArticle18SuccessfulAppealRequiresImmediateListCorrection
     (appealSatisfied : Bool)
@@ -528,10 +551,10 @@ def dumaArticle18SuccessfulAppealRequiresImmediateListCorrection
   !appealSatisfied || listCorrectedImmediately
 
 theorem duma_article18_list_inspection_and_correction_deadlines :
-    dumaArticle18ListPresentedOnTime 10 false = true ∧
-    dumaArticle18ListPresentedOnTime 9 false = false ∧
-    dumaArticle18ListPresentedOnTime 21 true = true ∧
-    dumaArticle18ListPresentedOnTime 20 true = false ∧
+    dumaArticle18ListPresentedOnTime 11 false = true ∧
+    dumaArticle18ListPresentedOnTime 10 false = false ∧
+    dumaArticle18ListPresentedOnTime 22 true = true ∧
+    dumaArticle18ListPresentedOnTime 21 true = false ∧
     dumaArticle18CorrectionWithinDeadline false 24 false = true ∧
     dumaArticle18CorrectionWithinDeadline false 25 false = false ∧
     dumaArticle18CorrectionWithinDeadline true 2 false = true ∧
@@ -540,8 +563,11 @@ theorem duma_article18_list_inspection_and_correction_deadlines :
   decide
 
 theorem duma_article18_complaint_routes_differ_near_voting_day :
+    dumaArticle18ComplaintDecisionWithinDeadline 4 false 0 false = false ∧
+    dumaArticle18ComplaintDecisionWithinDeadline 4 false 1 false = true ∧
     dumaArticle18ComplaintDecisionWithinDeadline 4 false 3 false = true ∧
-    dumaArticle18ComplaintDecisionWithinDeadline 4 false 4 false = false ∧
+    dumaArticle18ComplaintDecisionWithinDeadline 4 false 4 false = true ∧
+    dumaArticle18ComplaintDecisionWithinDeadline 4 false 5 false = false ∧
     dumaArticle18ComplaintDecisionWithinDeadline 3 false 0 true = true ∧
     dumaArticle18ComplaintDecisionWithinDeadline 3 false 1 false = false ∧
     dumaArticle18SuccessfulAppealRequiresImmediateListCorrection true true = true ∧
@@ -580,7 +606,8 @@ def dumaArticle21CommissionMembershipAllowed (membersWithDecisiveVote : Nat) : B
     membersWithDecisiveVote ≤ dumaArticle21CommissionMemberMaximum)
 
 def dumaArticle21CommissionFormationOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle21CommissionFormationLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle21CommissionFormationLeadDays
 
 def dumaArticle21QualifiedPartyRepresentationAllowed
     (membersAppointedFromQualifiedParties totalMembers : Nat) : Bool :=
@@ -588,18 +615,22 @@ def dumaArticle21QualifiedPartyRepresentationAllowed
 
 def dumaArticle21CandidateProposalPublicationOnTime
     (daysBeforeAppointmentDeadline : Nat) : Bool :=
-  decide (daysBeforeAppointmentDeadline ≥ dumaArticle21CandidateProposalPublicationLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeAppointmentDeadline dumaArticle21CandidateProposalPublicationLeadDays
 
 def dumaArticle21CandidateProposalPeriodOnTime (daysAfterPublication : Nat) : Bool :=
-  decide (daysAfterPublication ≤ dumaArticle21CandidateProposalPeriodDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterPublication dumaArticle21CandidateProposalPeriodDays
 
 def dumaArticle21EarlyElectionDecisionPublicationOnTime (daysAfterDecision : Nat) : Bool :=
-  decide (daysAfterDecision ≤ dumaArticle21EarlyElectionDecisionPublicationDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterDecision dumaArticle21EarlyElectionDecisionPublicationDays
 
 def dumaArticle21EarlyElectionCandidateProposalPublicationOnTime
     (daysAfterOfficialDecisionPublication : Nat) : Bool :=
-  decide (daysAfterOfficialDecisionPublication ≤
-    dumaArticle21EarlyElectionCandidateProposalPublicationDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterOfficialDecisionPublication
+    dumaArticle21EarlyElectionCandidateProposalPublicationDays
 
 structure DumaArticle21CommissionFormationCase where
   membershipCount : Nat
@@ -626,16 +657,22 @@ theorem duma_article21_commission_size_and_party_quota :
   decide
 
 theorem duma_article21_commission_formation_and_publication_windows :
-    dumaArticle21CommissionFormationOnTime 80 = true ∧
-    dumaArticle21CommissionFormationOnTime 79 = false ∧
-    dumaArticle21CandidateProposalPublicationOnTime 25 = true ∧
-    dumaArticle21CandidateProposalPublicationOnTime 24 = false ∧
-    dumaArticle21CandidateProposalPeriodOnTime 10 = true ∧
-    dumaArticle21CandidateProposalPeriodOnTime 11 = false ∧
-    dumaArticle21EarlyElectionDecisionPublicationOnTime 5 = true ∧
-    dumaArticle21EarlyElectionDecisionPublicationOnTime 6 = false ∧
-    dumaArticle21EarlyElectionCandidateProposalPublicationOnTime 6 = true ∧
-    dumaArticle21EarlyElectionCandidateProposalPublicationOnTime 7 = false := by
+    dumaArticle21CommissionFormationOnTime 81 = true ∧
+    dumaArticle21CommissionFormationOnTime 80 = false ∧
+    dumaArticle21CandidateProposalPublicationOnTime 26 = true ∧
+    dumaArticle21CandidateProposalPublicationOnTime 25 = false ∧
+    dumaArticle21CandidateProposalPeriodOnTime 0 = false ∧
+    dumaArticle21CandidateProposalPeriodOnTime 1 = true ∧
+    dumaArticle21CandidateProposalPeriodOnTime 11 = true ∧
+    dumaArticle21CandidateProposalPeriodOnTime 12 = false ∧
+    dumaArticle21EarlyElectionDecisionPublicationOnTime 0 = false ∧
+    dumaArticle21EarlyElectionDecisionPublicationOnTime 1 = true ∧
+    dumaArticle21EarlyElectionDecisionPublicationOnTime 6 = true ∧
+    dumaArticle21EarlyElectionDecisionPublicationOnTime 7 = false ∧
+    dumaArticle21EarlyElectionCandidateProposalPublicationOnTime 0 = false ∧
+    dumaArticle21EarlyElectionCandidateProposalPublicationOnTime 1 = true ∧
+    dumaArticle21EarlyElectionCandidateProposalPublicationOnTime 7 = true ∧
+    dumaArticle21EarlyElectionCandidateProposalPublicationOnTime 8 = false := by
   decide
 
 theorem duma_article21_commission_authority_fallbacks :

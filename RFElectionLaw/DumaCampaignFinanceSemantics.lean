@@ -554,7 +554,7 @@ def dumaRegionalPartyFundProratedSpendingWithinCap
 
 inductive DumaElectionFundPurpose where
   | signatureCollection
-  | campaignAgitation
+  | campaignAgitationExceptExcludedNationalMedia
   | paidAirtimeOnAllRussianBroadcaster
   | paidPrintSpaceInAllRussianPeriodical
   | informationOrConsultingService

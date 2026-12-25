@@ -279,6 +279,21 @@ def dumaArticle8CecOnlinePublicationUnderArticle11_1
     (daysAfterAdoption : Nat) : Bool :=
   RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent daysAfterAdoption 5
 
+/-- Article 80.1(1): the CEC's decision to hold multi-day voting must be
+adopted within ten days after official publication of the appointment decision. -/
+def dumaArticle80_1MultiDayVotingDecisionOnTime
+    (daysAfterAppointmentPublication : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterAppointmentPublication dumaArticle80_1CikDecisionDeadlineDays
+
+theorem duma_article80_1_multi_day_voting_decision_deadline :
+    dumaArticle80_1MultiDayVotingDecisionOnTime 0 = false ∧
+    dumaArticle80_1MultiDayVotingDecisionOnTime 1 = true ∧
+    dumaArticle80_1MultiDayVotingDecisionOnTime 10 = true ∧
+    dumaArticle80_1MultiDayVotingDecisionOnTime 11 = true ∧
+    dumaArticle80_1MultiDayVotingDecisionOnTime 12 = false := by
+  decide
+
 theorem duma_article5_appointment_and_publication_boundaries :
     dumaArticle5AppointmentWindowUnderArticle11_1 91 = true ∧
     dumaArticle5AppointmentWindowUnderArticle11_1 111 = true ∧

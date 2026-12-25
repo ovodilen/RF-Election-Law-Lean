@@ -612,12 +612,15 @@ def dumaArticle71DonorEligibilityAssessment
 /-- The 1.5 multiplier is available only in the three additional-nomination
 situations enumerated by Article 71(19). -/
 def dumaArticle71AdditionalNominationCase
+    (fundType : DumaElectionFundType)
     (additionalFederalListUnderArticle50_11 : Bool)
     (additionalDistrictCandidateUnderArticle51_14 : Bool)
     (additionalDistrictCandidateUnderArticle56_7 : Bool) : Bool :=
-  additionalFederalListUnderArticle50_11 ||
-    additionalDistrictCandidateUnderArticle51_14 ||
-    additionalDistrictCandidateUnderArticle56_7
+  match fundType with
+  | .politicalParty | .regionalBranch => additionalFederalListUnderArticle50_11
+  | .candidate =>
+      additionalDistrictCandidateUnderArticle51_14 ||
+        additionalDistrictCandidateUnderArticle56_7
 
 def dumaArticle71AdjustedFundMaximumSpendingKopecks
     (fundType : DumaElectionFundType)
@@ -626,7 +629,7 @@ def dumaArticle71AdjustedFundMaximumSpendingKopecks
     (additionalDistrictCandidateUnderArticle51_14 : Bool)
     (additionalDistrictCandidateUnderArticle56_7 : Bool) : Nat :=
   dumaElectionFundMaximumSpendingKopecks fundType registeredVotersInSubject
-    (dumaArticle71AdditionalNominationCase
+    (dumaArticle71AdditionalNominationCase fundType
       additionalFederalListUnderArticle50_11
       additionalDistrictCandidateUnderArticle51_14
       additionalDistrictCandidateUnderArticle56_7)
@@ -742,10 +745,13 @@ theorem duma_article71_fund_purpose_and_use_restrictions :
     dumaElectionFundMoneyAvailableForCampaignSpending true true = true ∧
     dumaElectionFundMoneyAvailableForCampaignSpending true false = false ∧
     dumaElectionFundMoneyAvailableForCampaignSpending false true = false ∧
-    dumaArticle71AdditionalNominationCase true false false = true ∧
-    dumaArticle71AdditionalNominationCase false true false = true ∧
-    dumaArticle71AdditionalNominationCase false false true = true ∧
-    dumaArticle71AdditionalNominationCase false false false = false ∧
+    dumaArticle71AdditionalNominationCase .politicalParty true false false = true ∧
+    dumaArticle71AdditionalNominationCase .regionalBranch true false false = true ∧
+    dumaArticle71AdditionalNominationCase .candidate true false false = false ∧
+    dumaArticle71AdditionalNominationCase .politicalParty false true false = false ∧
+    dumaArticle71AdditionalNominationCase .candidate false true false = true ∧
+    dumaArticle71AdditionalNominationCase .candidate false false true = true ∧
+    dumaArticle71AdditionalNominationCase .candidate false false false = false ∧
     dumaArticle71AdjustedFundMaximumSpendingKopecks .politicalParty 0 true false false = 105000000000 ∧
     dumaArticle71AdjustedFundMaximumSpendingKopecks .candidate 0 false true false = 6000000000 ∧
     dumaArticle71AdjustedFundMaximumSpendingKopecks .regionalBranch 100000 false false true = 2250000000 ∧

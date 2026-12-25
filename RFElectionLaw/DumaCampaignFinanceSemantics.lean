@@ -1,5 +1,6 @@
 import RFElectionLaw.Duma
 import RFElectionLaw.Article19Semantics
+import RFElectionLaw.Article58Semantics
 
 /-!
 Executable campaign, media and election-finance semantics for State Duma
@@ -570,7 +571,7 @@ def dumaElectionFundPurposeAllowed
   match fundType, purpose with
   | .politicalParty, .unrelatedExpense => false
   | .candidate, .unrelatedExpense => false
-  | .regionalBranch, .campaignAgitation => true
+  | .regionalBranch, .campaignAgitationExceptExcludedNationalMedia => true
   | .regionalBranch, .otherDirectCampaignExpense => true
   | .regionalBranch, _ => false
   | .politicalParty, _ => true
@@ -596,8 +597,26 @@ def dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment
 /-- Funds credited on or after the first voting day are not available for
 campaign expenditure under part 18. -/
 def dumaElectionFundMoneyAvailableForCampaignSpending
+    (creditedToTheFundInTheStatutoryManner : Bool)
     (creditedBeforeFirstVotingDay : Bool) : Bool :=
-  creditedBeforeFirstVotingDay
+  creditedToTheFundInTheStatutoryManner && creditedBeforeFirstVotingDay
+
+/-- Article 71(10) and (11) refer the admissibility of fund donors to the
+general donor restrictions in Federal Law No. 67-FZ, Article 58. -/
+def dumaArticle71DonorEligibilityAssessment
+    (facts : RFElectionLaw.Article58Semantics.Article58DonationEligibilityFacts) :
+    Assessment :=
+  RFElectionLaw.Article58Semantics.article58DonationEligibilityAssessment facts
+
+/-- The 1.5 multiplier is available only in the three additional-nomination
+situations enumerated by Article 71(19). -/
+def dumaArticle71AdditionalNominationCase
+    (additionalFederalListUnderArticle50_11 : Bool)
+    (additionalDistrictCandidateUnderArticle51_14 : Bool)
+    (additionalDistrictCandidateUnderArticle56_7 : Bool) : Bool :=
+  additionalFederalListUnderArticle50_11 ||
+    additionalDistrictCandidateUnderArticle51_14 ||
+    additionalDistrictCandidateUnderArticle56_7
 
 def dumaPartyMustCreateOwnElectionFund
     (nominatedFederalList : Bool) : Bool :=
@@ -668,7 +687,7 @@ theorem duma_article71_fund_purpose_and_use_restrictions :
     dumaMinimumVoluntaryDonationMet 299 10000 = false ∧
     dumaElectionFundPurposeAllowed .politicalParty .signatureCollection = true ∧
     dumaElectionFundPurposeAllowed .candidate .informationOrConsultingService = true ∧
-    dumaElectionFundPurposeAllowed .regionalBranch .campaignAgitation = true ∧
+    dumaElectionFundPurposeAllowed .regionalBranch .campaignAgitationExceptExcludedNationalMedia = true ∧
     dumaElectionFundPurposeAllowed .regionalBranch .otherDirectCampaignExpense = true ∧
     dumaElectionFundPurposeAllowed .regionalBranch .signatureCollection = false ∧
     dumaElectionFundPurposeAllowed .regionalBranch .informationOrConsultingService = false ∧
@@ -682,8 +701,13 @@ theorem duma_article71_fund_purpose_and_use_restrictions :
     dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment .printedProducts true = false ∧
     dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment .consumables true = false ∧
     dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment .realEstate false = false ∧
-    dumaElectionFundMoneyAvailableForCampaignSpending true = true ∧
-    dumaElectionFundMoneyAvailableForCampaignSpending false = false ∧
+    dumaElectionFundMoneyAvailableForCampaignSpending true true = true ∧
+    dumaElectionFundMoneyAvailableForCampaignSpending true false = false ∧
+    dumaElectionFundMoneyAvailableForCampaignSpending false true = false ∧
+    dumaArticle71AdditionalNominationCase true false false = true ∧
+    dumaArticle71AdditionalNominationCase false true false = true ∧
+    dumaArticle71AdditionalNominationCase false false true = true ∧
+    dumaArticle71AdditionalNominationCase false false false = false ∧
     dumaPartyMustCreateOwnElectionFund true = true ∧
     dumaPartyMustCreateOwnElectionFund false = false ∧
     dumaCandidateMustCreateOwnElectionFund true false = true ∧

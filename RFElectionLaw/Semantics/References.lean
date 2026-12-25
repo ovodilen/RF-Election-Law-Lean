@@ -3,8 +3,8 @@
 
 This module resolves a reference only against an explicit provision registry.
 It does not infer statutory numbering, rewrite a quotation, or decide legal
-applicability from natural language. Registry uniqueness is a required input
-invariant and can be checked with `registryIdsUnique`.
+applicability from natural language. Resolution fails closed unless all
+registry IDs are non-empty and unique.
 -/
 
 namespace RFElectionLaw.Semantics.References
@@ -48,8 +48,8 @@ inductive Resolution where
   | excludedTarget
   deriving BEq, DecidableEq, Repr
 
-/-- First-match lookup. Callers must validate registry ID uniqueness first. -/
-def findProvision : List ProvisionRef → String → Option ProvisionRef
+/-- Internal first-match lookup, called only after the registry is validated. -/
+private def findProvision : List ProvisionRef → String → Option ProvisionRef
   | [], _ => none
   | provision :: rest, id =>
       if provision.id == id then some provision else findProvision rest id

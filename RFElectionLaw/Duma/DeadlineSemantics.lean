@@ -74,10 +74,9 @@ theorem no_later_than_calendar_days_before_event_uses_n_plus_one :
   decide
 
 theorem exactly_calendar_days_before_event_uses_n_plus_one :
-    exactlyCalendarDaysBeforeEvent 5 4 = false ∧
     exactlyCalendarDaysBeforeEvent 4 4 = false ∧
-    exactlyCalendarDaysBeforeEvent 6 4 = true ∧
-    exactlyCalendarDaysBeforeEvent 7 4 = false := by
+    exactlyCalendarDaysBeforeEvent 5 4 = true ∧
+    exactlyCalendarDaysBeforeEvent 6 4 = false := by
   decide
 
 theorem not_earlier_than_calendar_days_before_event_uses_n_plus_one :

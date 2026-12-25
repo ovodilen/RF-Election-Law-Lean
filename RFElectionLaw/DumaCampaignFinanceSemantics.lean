@@ -502,6 +502,12 @@ def dumaPartyFundSpendingLimitMillionRubles : Nat :=
 def dumaCandidateFundSpendingLimitMillionRubles : Nat :=
   dumaArticle71CandidateFundMaximumMillionRubles
 
+inductive DumaElectionFundType where
+  | politicalParty
+  | regionalBranch
+  | candidate
+  deriving BEq, DecidableEq, Repr
+
 def dumaRegionalPartyFundSpendingLimitMillionRubles
     (registeredVotersInSubject : Nat) : Nat :=
   if registeredVotersInSubject ≤ 100000 then 15
@@ -544,12 +550,6 @@ def dumaRegionalPartyFundProratedSpendingWithinCap
     let multiplierNumerator := if additionalNominationCase then 3 else 2
     some (decide (spendingKopecks * totalSingleMemberDistricts * 2 ≤
       baseCapKopecks * districtsCoveredByRegionalGroup * multiplierNumerator))
-
-inductive DumaElectionFundType where
-  | politicalParty
-  | regionalBranch
-  | candidate
-  deriving BEq, DecidableEq, Repr
 
 inductive DumaElectionFundPurpose where
   | signatureCollection

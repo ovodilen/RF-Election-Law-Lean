@@ -29,6 +29,7 @@ def dumaRegistrationProvisionIds : List String :=
   dumaArticle50Coverage.expectedProvisionIds
 
 /-! Count recomputed directly from the nine source ArticleCoverage inventories. -/
+-- The registration package supplements the foundational suffrage and district package.
 
 theorem duma_registration_provision_count_is_exact :
     dumaRegistrationProvisionIds.length = 149 := by

@@ -86,4 +86,98 @@ theorem not_earlier_than_calendar_days_before_event_uses_n_plus_one :
     notEarlierThanCalendarDaysBeforeEvent 6 4 = false := by
   decide
 
+/-- Federal Law No. 20-FZ, Article 80.1(2): a multi-day voting period
+contains one to three consecutive calendar days. Deadlines before or after
+voting are anchored to the last voting day unless the statute expressly says
+"the first day of voting". -/
+structure DumaVotingPeriod where
+  firstVotingDay : Nat
+  lastVotingDay : Nat
+  deriving BEq, DecidableEq, Repr
+
+namespace DumaVotingPeriod
+
+def valid (period : DumaVotingPeriod) : Bool :=
+  decide (period.firstVotingDay ≤ period.lastVotingDay ∧
+    period.lastVotingDay ≤ period.firstVotingDay + 2)
+
+def lastVotingDayOffsetBefore
+    (period : DumaVotingPeriod) (actionDay : Nat) : Option Nat :=
+  if !period.valid || actionDay > period.lastVotingDay then none
+  else some (period.lastVotingDay - actionDay)
+
+def firstVotingDayOffsetBefore
+    (period : DumaVotingPeriod) (actionDay : Nat) : Option Nat :=
+  if !period.valid || actionDay > period.firstVotingDay then none
+  else some (period.firstVotingDay - actionDay)
+
+def lastVotingDayOffsetAfter
+    (period : DumaVotingPeriod) (actionDay : Nat) : Option Nat :=
+  if !period.valid || actionDay ≤ period.lastVotingDay then none
+  else some (actionDay - period.lastVotingDay)
+
+/-- For actions that may take place on a voting day or the preceding day,
+Article 80.1(2) allows the day before the first voting day and each voting day. -/
+def votingDayOrPrecedingDayAllowed
+    (period : DumaVotingPeriod) (actionDay : Nat) : Bool :=
+  period.valid &&
+    (actionDay = period.firstVotingDay - 1 ||
+      (period.firstVotingDay ≤ actionDay && actionDay ≤ period.lastVotingDay))
+
+end DumaVotingPeriod
+
+/-- Apply an N-day pre-voting deadline to the last voting day by default. -/
+def noLaterThanNDaysBeforeLastVotingDay
+    (period : DumaVotingPeriod) (actionDay requiredDays : Nat) : Option Bool :=
+  match period.lastVotingDayOffsetBefore actionDay with
+  | none => none
+  | some offset => some (noLaterThanCalendarDaysBeforeEvent offset requiredDays)
+
+/-- Apply a deadline that expressly refers to the first voting day. -/
+def noLaterThanNDaysBeforeFirstVotingDay
+    (period : DumaVotingPeriod) (actionDay requiredDays : Nat) : Option Bool :=
+  match period.firstVotingDayOffsetBefore actionDay with
+  | none => none
+  | some offset => some (noLaterThanCalendarDaysBeforeEvent offset requiredDays)
+
+/-- Apply a post-voting deadline to the last voting day. -/
+def withinNDaysAfterLastVotingDay
+    (period : DumaVotingPeriod) (actionDay allowedDays : Nat) : Option Bool :=
+  match period.lastVotingDayOffsetAfter actionDay with
+  | none => none
+  | some offset => some (withinCalendarDaysAfterEvent offset allowedDays)
+
+/-- Apply an exact-date trigger relative to the last voting day. -/
+def exactlyNDaysBeforeLastVotingDay
+    (period : DumaVotingPeriod) (actionDay requiredDays : Nat) : Option Bool :=
+  match period.lastVotingDayOffsetBefore actionDay with
+  | none => none
+  | some offset => some (exactlyCalendarDaysBeforeEvent offset requiredDays)
+
+def threeDayVotingPeriod : DumaVotingPeriod :=
+  { firstVotingDay := 100, lastVotingDay := 102 }
+
+def invalidFourDayVotingPeriod : DumaVotingPeriod :=
+  { firstVotingDay := 100, lastVotingDay := 103 }
+
+theorem article80_1_multi_day_deadlines_use_last_voting_day :
+    threeDayVotingPeriod.valid = true ∧
+    threeDayVotingPeriod.firstVotingDayOffsetBefore 96 = some 4 ∧
+    threeDayVotingPeriod.lastVotingDayOffsetBefore 96 = some 6 ∧
+    noLaterThanNDaysBeforeLastVotingDay threeDayVotingPeriod 96 5 = some true ∧
+    noLaterThanNDaysBeforeLastVotingDay threeDayVotingPeriod 97 5 = some false ∧
+    noLaterThanNDaysBeforeFirstVotingDay threeDayVotingPeriod 96 5 = some false ∧
+    withinNDaysAfterLastVotingDay threeDayVotingPeriod 103 3 = some true ∧
+    withinNDaysAfterLastVotingDay threeDayVotingPeriod 106 3 = some true ∧
+    withinNDaysAfterLastVotingDay threeDayVotingPeriod 107 3 = some false ∧
+    exactlyNDaysBeforeLastVotingDay threeDayVotingPeriod 96 5 = some true ∧
+    threeDayVotingPeriod.votingDayOrPrecedingDayAllowed 99 = true ∧
+    threeDayVotingPeriod.votingDayOrPrecedingDayAllowed 100 = true ∧
+    threeDayVotingPeriod.votingDayOrPrecedingDayAllowed 102 = true ∧
+    threeDayVotingPeriod.votingDayOrPrecedingDayAllowed 103 = false ∧
+    invalidFourDayVotingPeriod.valid = false ∧
+    noLaterThanNDaysBeforeLastVotingDay invalidFourDayVotingPeriod 96 5 = none := by
+  decide
+
+
 end RFElectionLaw.Duma.Deadlines

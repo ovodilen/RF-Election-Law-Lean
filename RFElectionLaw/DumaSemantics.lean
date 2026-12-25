@@ -458,7 +458,7 @@ def dumaArticle16ListFormatAssessment
     [some (decide (facts.copiesPrepared = 2)),
      some facts.paperCopyExists,
      some facts.machineReadableCopyExists,
-     some (facts.handwrittenFormatUsed → facts.exceptionalCircumstancesExist)]
+     some (!facts.handwrittenFormatUsed || facts.exceptionalCircumstancesExist)]
 
 theorem duma_article16_preparation_and_transfer_deadlines :
     dumaArticle16VoterListPreparationOnTime 11 false = true ∧

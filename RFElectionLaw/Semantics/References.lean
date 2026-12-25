@@ -39,6 +39,7 @@ structure CrossReference where
 
 inductive Resolution where
   | resolved
+  | invalidRegistry
   | missingSource
   | repealedSource
   | excludedSource
@@ -61,24 +62,28 @@ def registryIdsUnique : List ProvisionRef → Bool
         registryIdsUnique rest
 
 def registryValid (registry : List ProvisionRef) : Bool :=
-  registryIdsUnique registry
+  registry.all (fun provision => !provision.id.isEmpty) &&
+    registryIdsUnique registry
 
 /-- Resolve a reference only when both source and target are active. -/
 def resolve (registry : List ProvisionRef) (reference : CrossReference) : Resolution :=
-  match findProvision registry reference.sourceId with
-  | none => .missingSource
-  | some source =>
-      match source.status with
-      | .repealed => .repealedSource
-      | .excluded => .excludedSource
-      | .active =>
-          match findProvision registry reference.targetId with
-          | none => .missingTarget
-          | some target =>
-              match target.status with
-              | .active => .resolved
-              | .repealed => .repealedTarget
-              | .excluded => .excludedTarget
+  if !registryValid registry then
+    .invalidRegistry
+  else
+    match findProvision registry reference.sourceId with
+    | none => .missingSource
+    | some source =>
+        match source.status with
+        | .repealed => .repealedSource
+        | .excluded => .excludedSource
+        | .active =>
+            match findProvision registry reference.targetId with
+            | none => .missingTarget
+            | some target =>
+                match target.status with
+                | .active => .resolved
+                | .repealed => .repealedTarget
+                | .excluded => .excludedTarget
 
 structure ReferenceFinding where
   reference : CrossReference

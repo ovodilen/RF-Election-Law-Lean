@@ -3,8 +3,8 @@
 
 This module resolves a reference only against an explicit provision registry.
 It does not infer statutory numbering, rewrite a quotation, or decide legal
-applicability from natural language. Registry uniqueness is a required input
-invariant and can be checked with `registryIdsUnique`.
+applicability from natural language. Resolution fails closed unless all
+registry IDs are non-empty and unique.
 -/
 
 namespace RFElectionLaw.Semantics.References
@@ -39,6 +39,7 @@ structure CrossReference where
 
 inductive Resolution where
   | resolved
+  | invalidRegistry
   | missingSource
   | repealedSource
   | excludedSource
@@ -47,8 +48,8 @@ inductive Resolution where
   | excludedTarget
   deriving BEq, DecidableEq, Repr
 
-/-- First-match lookup. Callers must validate registry ID uniqueness first. -/
-def findProvision : List ProvisionRef → String → Option ProvisionRef
+/-- Internal first-match lookup, called only after the registry is validated. -/
+private def findProvision : List ProvisionRef → String → Option ProvisionRef
   | [], _ => none
   | provision :: rest, id =>
       if provision.id == id then some provision else findProvision rest id
@@ -61,24 +62,28 @@ def registryIdsUnique : List ProvisionRef → Bool
         registryIdsUnique rest
 
 def registryValid (registry : List ProvisionRef) : Bool :=
-  registryIdsUnique registry
+  registry.all (fun provision => !provision.id.isEmpty) &&
+    registryIdsUnique registry
 
 /-- Resolve a reference only when both source and target are active. -/
 def resolve (registry : List ProvisionRef) (reference : CrossReference) : Resolution :=
-  match findProvision registry reference.sourceId with
-  | none => .missingSource
-  | some source =>
-      match source.status with
-      | .repealed => .repealedSource
-      | .excluded => .excludedSource
-      | .active =>
-          match findProvision registry reference.targetId with
-          | none => .missingTarget
-          | some target =>
-              match target.status with
-              | .active => .resolved
-              | .repealed => .repealedTarget
-              | .excluded => .excludedTarget
+  if !registryValid registry then
+    .invalidRegistry
+  else
+    match findProvision registry reference.sourceId with
+    | none => .missingSource
+    | some source =>
+        match source.status with
+        | .repealed => .repealedSource
+        | .excluded => .excludedSource
+        | .active =>
+            match findProvision registry reference.targetId with
+            | none => .missingTarget
+            | some target =>
+                match target.status with
+                | .active => .resolved
+                | .repealed => .repealedTarget
+                | .excluded => .excludedTarget
 
 structure ReferenceFinding where
   reference : CrossReference

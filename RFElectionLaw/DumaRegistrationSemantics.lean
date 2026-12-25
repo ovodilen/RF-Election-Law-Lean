@@ -196,9 +196,11 @@ withdrawn within 24 hours after the later notification. -/
 def dumaArticle41SelfNominationWindowComplies
     (daysAfterOfficialAppointmentPublication : Nat)
     (hourLocalTimeOnFinalDay : Nat) : Bool :=
-  decide (daysAfterOfficialAppointmentPublication ≤ dumaArticle41NominationPeriodDays ∧
-    (daysAfterOfficialAppointmentPublication < dumaArticle41NominationPeriodDays ||
-      hourLocalTimeOnFinalDay ≤ dumaArticle41NominationDeadlineLocalHour))
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+      daysAfterOfficialAppointmentPublication dumaArticle41NominationPeriodDays &&
+    (daysAfterOfficialAppointmentPublication <
+        dumaArticle41NominationPeriodDays + 1 ||
+      hourLocalTimeOnFinalDay ≤ dumaArticle41NominationDeadlineLocalHour)
 
 def dumaArticle41SelfNominationRouteAssessment
     (hasPassiveSuffrage : Option Bool)
@@ -219,9 +221,11 @@ def dumaArticle41EarlierNotificationRemainsValid
     !earlierNoticeWithdrawnWithinTwentyFourHoursAfterLaterNotice
 
 theorem duma_article41_nomination_and_withdrawal_boundaries :
-    dumaArticle41SelfNominationWindowComplies 25 18 = true ∧
-    dumaArticle41SelfNominationWindowComplies 25 19 = false ∧
-    dumaArticle41SelfNominationWindowComplies 26 12 = false ∧
+    dumaArticle41SelfNominationWindowComplies 0 18 = false ∧
+    dumaArticle41SelfNominationWindowComplies 25 23 = true ∧
+    dumaArticle41SelfNominationWindowComplies 26 18 = true ∧
+    dumaArticle41SelfNominationWindowComplies 26 19 = false ∧
+    dumaArticle41SelfNominationWindowComplies 27 12 = false ∧
     dumaArticle41SelfNominationRouteAssessment
       (some true) 1 false true = .satisfied ∧
     dumaArticle41SelfNominationRouteAssessment
@@ -239,9 +243,11 @@ A separate seven-day period applies to the CEC's review. -/
 def dumaArticle42ListSubmissionWindowComplies
     (daysAfterOfficialAppointmentPublication : Nat)
     (moscowHourOnFinalDay : Nat) : Bool :=
-  decide (daysAfterOfficialAppointmentPublication ≤ dumaArticle42ListSubmissionPeriodDays ∧
-    (daysAfterOfficialAppointmentPublication < dumaArticle42ListSubmissionPeriodDays ||
-      moscowHourOnFinalDay ≤ dumaArticle42ListSubmissionDeadlineMoscowHour))
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+      daysAfterOfficialAppointmentPublication dumaArticle42ListSubmissionPeriodDays &&
+    (daysAfterOfficialAppointmentPublication <
+        dumaArticle42ListSubmissionPeriodDays + 1 ||
+      moscowHourOnFinalDay ≤ dumaArticle42ListSubmissionDeadlineMoscowHour)
 
 def dumaArticle42ListSubmissionFormatAssessment
     (paperCopyPresented : Option Bool)
@@ -256,9 +262,11 @@ def dumaArticle42CECReviewDecisionOnTime (daysAfterReceipt : Nat) : Bool :=
     daysAfterReceipt dumaArticle42CikReviewPeriodDays
 
 theorem duma_article42_list_submission_and_review_deadlines :
-    dumaArticle42ListSubmissionWindowComplies 25 18 = true ∧
-    dumaArticle42ListSubmissionWindowComplies 25 19 = false ∧
-    dumaArticle42ListSubmissionWindowComplies 26 10 = false ∧
+    dumaArticle42ListSubmissionWindowComplies 0 18 = false ∧
+    dumaArticle42ListSubmissionWindowComplies 25 23 = true ∧
+    dumaArticle42ListSubmissionWindowComplies 26 18 = true ∧
+    dumaArticle42ListSubmissionWindowComplies 26 19 = false ∧
+    dumaArticle42ListSubmissionWindowComplies 27 10 = false ∧
     dumaArticle42ListSubmissionFormatAssessment
       (some true) (some true) (some true) = .satisfied ∧
     dumaArticle42ListSubmissionFormatAssessment

@@ -219,6 +219,12 @@ def dumaArticle64MediaAccountingRetentionOnTime
     (yearsRetained : Nat) : Bool :=
   decide (yearsRetained ≥ dumaArticle64MediaAccountingRecordRetentionYears)
 
+/-- Article 64(15): media accounting data are submitted within ten days
+after voting day (calendar-day count under Article 11.1(4)). -/
+def dumaArticle64MediaAccountingSubmissionOnTime
+    (daysAfterVoting : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent daysAfterVoting 10
+
 def dumaArticle64AgitationCopySubmissionAssessment
     (copySubmittedAfterDeliveryToMedia : Option Bool)
     (copySubmittedBeforeDissemination : Option Bool)
@@ -239,6 +245,11 @@ theorem duma_article64_contract_and_media_records :
     dumaArticle64PriceTermsPublicationOnTime 30 = true ∧
     dumaArticle64PriceTermsPublicationOnTime 31 = true ∧
     dumaArticle64PriceTermsPublicationOnTime 32 = false ∧
+    dumaArticle64MediaAccountingSubmissionOnTime 0 = false ∧
+    dumaArticle64MediaAccountingSubmissionOnTime 1 = true ∧
+    dumaArticle64MediaAccountingSubmissionOnTime 10 = true ∧
+    dumaArticle64MediaAccountingSubmissionOnTime 11 = true ∧
+    dumaArticle64MediaAccountingSubmissionOnTime 12 = false ∧
     dumaArticle64MediaAccountingRetentionOnTime 3 = true ∧
     dumaArticle64MediaAccountingRetentionOnTime 2 = false := by
   decide
@@ -307,6 +318,24 @@ def dumaArticle65BroadcastLotteryOnTime (daysBeforeVoting : Nat) : Bool :=
   RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
     daysBeforeVoting dumaArticle65BroadcastLotteryLeadDays
 
+/-- Article 65(20): where broadcast is less than five days after the lottery,
+a refusal must be delivered on the lottery day; otherwise it is due no later
+than five days before broadcast. The two event offsets are explicit inputs. -/
+def dumaArticle65BroadcastUseRefusalOnTime
+    (daysBeforeBroadcast daysAfterLottery daysBetweenLotteryAndBroadcast : Nat) : Bool :=
+  if daysBetweenLotteryAndBroadcast < 5 then
+    decide (daysAfterLottery = 0)
+  else
+    RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+      daysBeforeBroadcast 5
+
+/-- Article 65(24): the payment document is submitted no later than one day
+before the airtime is supplied. -/
+def dumaArticle65AirtimePaymentDocumentOnTime
+    (daysBeforeAirtimeSupply : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeAirtimeSupply 1
+
 def dumaArticle65PaidAirtimeReserveWithinBounds
     (nationalBroadcaster : Bool)
     (freeAirtimeMinutes paidAirtimeMinutes : Nat) : Bool :=
@@ -342,6 +371,12 @@ theorem duma_article65_joint_events_refusal_and_reservation_limits :
     dumaArticle65BroadcastRefusalOnTime 35 = false ∧
     dumaArticle65BroadcastLotteryOnTime 31 = true ∧
     dumaArticle65BroadcastLotteryOnTime 30 = false ∧
+    dumaArticle65BroadcastUseRefusalOnTime 4 0 4 = true ∧
+    dumaArticle65BroadcastUseRefusalOnTime 3 1 4 = false ∧
+    dumaArticle65BroadcastUseRefusalOnTime 6 0 5 = true ∧
+    dumaArticle65BroadcastUseRefusalOnTime 5 0 5 = false ∧
+    dumaArticle65AirtimePaymentDocumentOnTime 2 = true ∧
+    dumaArticle65AirtimePaymentDocumentOnTime 1 = false ∧
     dumaArticle65PaidAirtimeReserveWithinBounds true 60 120 = true ∧
     dumaArticle65PaidAirtimeReserveWithinBounds true 60 121 = false ∧
     dumaArticle65PaidAirtimeReserveWithinBounds false 60 240 = true ∧
@@ -376,6 +411,18 @@ def dumaArticle66PrintLotteryOnTime (daysBeforeVoting : Nat) : Bool :=
   RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
     daysBeforeVoting dumaArticle66PrintLotteryLeadDays
 
+/-- Article 66(11): notice of refusal of allotted print space is due no
+later than five days before the planned publication. -/
+def dumaArticle66PrintSpaceRefusalOnTime (daysBeforePublication : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforePublication 5
+
+/-- Article 66(14): the payment document is due no later than two days
+before publication of the paid campaign material. -/
+def dumaArticle66PrintPaymentDocumentOnTime (daysBeforePublication : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforePublication 2
+
 theorem duma_article66_free_print_share_and_deadlines :
     dumaArticle66NationalFreePrintShareMet 10 100 = true ∧
     dumaArticle66NationalFreePrintShareMet 9 100 = false ∧
@@ -387,7 +434,11 @@ theorem duma_article66_free_print_share_and_deadlines :
     dumaArticle66PrintTermsPublicationOnTime 31 = true ∧
     dumaArticle66PrintTermsPublicationOnTime 32 = false ∧
     dumaArticle66PrintLotteryOnTime 31 = true ∧
-    dumaArticle66PrintLotteryOnTime 30 = false := by
+    dumaArticle66PrintLotteryOnTime 30 = false ∧
+    dumaArticle66PrintSpaceRefusalOnTime 6 = true ∧
+    dumaArticle66PrintSpaceRefusalOnTime 5 = false ∧
+    dumaArticle66PrintPaymentDocumentOnTime 3 = true ∧
+    dumaArticle66PrintPaymentDocumentOnTime 2 = false := by
   decide
 
 /-! Article 68 — commission copies and information about campaign materials;
@@ -410,11 +461,24 @@ def dumaArticle68AgitationSiteAllocationOnTime (daysBeforeVoting : Nat) : Bool :
   RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
     daysBeforeVoting dumaArticle68AgitationSiteAllocationLeadDays
 
+/-- Article 68(3): manufacturers and individual entrepreneurs publish
+campaign-material production prices within 30 days after the official
+publication of the appointment decision. -/
+def dumaArticle68ProductionPriceTermsPublicationOnTime
+    (daysAfterAppointmentPublication : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterAppointmentPublication 30
+
 theorem duma_article68_distribution_distance_and_material_submission :
     dumaArticle68MaterialDistributionDistanceAllowed 50 = true ∧
     dumaArticle68MaterialDistributionDistanceAllowed 49 = false ∧
     dumaArticle68AgitationSiteAllocationOnTime 31 = true ∧
     dumaArticle68AgitationSiteAllocationOnTime 30 = false ∧
+    dumaArticle68ProductionPriceTermsPublicationOnTime 0 = false ∧
+    dumaArticle68ProductionPriceTermsPublicationOnTime 1 = true ∧
+    dumaArticle68ProductionPriceTermsPublicationOnTime 30 = true ∧
+    dumaArticle68ProductionPriceTermsPublicationOnTime 31 = true ∧
+    dumaArticle68ProductionPriceTermsPublicationOnTime 32 = false ∧
     dumaArticle68MaterialCopySubmissionAssessment
       (some true) (some true) (some true) = .satisfied ∧
     dumaArticle68MaterialCopySubmissionAssessment

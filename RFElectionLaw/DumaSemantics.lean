@@ -254,7 +254,7 @@ theorem duma_article4_foreign_asset_and_agent_requirements_are_separate :
 theorem duma_article4_multiday_age_anchor_uses_last_and_first_days :
     dumaMultiDayActiveSuffrageAgeAnchor 12 (fun day => if day = 12 then 18 else 17) = true ∧
     dumaMultiDayPassiveSuffrageAgeAnchor 10 (fun day => if day = 10 then 21 else 20) = true ∧
-    dumaMultiDayPassiveSuffrageAgeAnchor 11 (fun day => if day = 10 then 20 else 21) = false := by
+    dumaMultiDayPassiveSuffrageAgeAnchor 10 (fun day => if day = 10 then 20 else 21) = false := by
   decide
 
 /-! Article 5 — the source module already supplies executable appointment

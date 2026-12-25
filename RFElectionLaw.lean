@@ -176,6 +176,7 @@ import RFElectionLaw.Article85
 import RFElectionLaw.Duma
 import RFElectionLaw.DumaSemantics
 import RFElectionLaw.DumaRegistrationSemantics
+import RFElectionLaw.DumaCampaignFinanceSemantics
 import RFElectionLaw.PresidentialElection.Articles1_10
 import RFElectionLaw.PresidentialElection.Articles11_20
 import RFElectionLaw.PresidentialElection.Articles21_30

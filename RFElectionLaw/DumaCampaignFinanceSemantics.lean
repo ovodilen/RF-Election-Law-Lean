@@ -1,0 +1,604 @@
+import RFElectionLaw.Duma
+import RFElectionLaw.Article19Semantics
+
+/-!
+Executable campaign, media and election-finance semantics for State Duma
+elections under Federal Law No. 20-FZ, Articles 62, 64–71.
+
+The module keeps the statutory distinctions between campaign eligibility,
+permission to use a person's statements/images/voice, foreign-agent labels,
+free and paid media resources, material distribution, public-budget flows,
+and the separate party, regional-party and candidate election-fund regimes.
+
+All percentage comparisons use integer cross multiplication. Monetary
+amounts are represented in the same smallest unit (e.g. kopecks), avoiding
+floating-point rounding. External facts such as a person's status, a media
+contract, a commission decision or the current subsistence minimum remain
+explicit inputs.
+-/
+
+namespace RFElectionLaw.DumaCampaignFinanceSemantics
+
+open RFElectionLaw.Duma
+open RFElectionLaw.Article19Semantics
+
+def dumaCampaignFinanceProvisionIds : List String :=
+  dumaArticle62Coverage.expectedProvisionIds ++
+  dumaArticle64Coverage.expectedProvisionIds ++
+  dumaArticle65Coverage.expectedProvisionIds ++
+  dumaArticle66Coverage.expectedProvisionIds ++
+  dumaArticle68Coverage.expectedProvisionIds ++
+  dumaArticle69Coverage.expectedProvisionIds ++
+  dumaArticle70Coverage.expectedProvisionIds ++
+  dumaArticle71Coverage.expectedProvisionIds
+
+theorem duma_campaign_finance_provision_count_is_exact :
+    dumaCampaignFinanceProvisionIds.length = 141 := by
+  decide
+
+theorem duma_campaign_finance_article_coverages_are_valid :
+    dumaArticle62Coverage.valid = true ∧
+    dumaArticle64Coverage.valid = true ∧
+    dumaArticle65Coverage.valid = true ∧
+    dumaArticle66Coverage.valid = true ∧
+    dumaArticle68Coverage.valid = true ∧
+    dumaArticle69Coverage.valid = true ∧
+    dumaArticle70Coverage.valid = true ∧
+    dumaArticle71Coverage.valid = true := by
+  decide
+
+/-! Article 62 — campaign actors and material content. A person younger
+than eighteen may not be involved in campaign activity or depicted/quoted
+in campaign materials. An ordinary person's statement requires written
+consent unless a statutory exception applies. -/
+
+def dumaArticle62AgitationActorAgeAllowed (ageOnVotingDay : Nat) : Bool :=
+  decide (ageOnVotingDay ≥ dumaArticle62MinimumAgitationStatementAge)
+
+inductive DumaArticle62StatementSource where
+  | candidateIncludedInPartyLists
+  | personWithWrittenConsent
+  | publiclyPublishedStatementWithSourceCitation
+  | quotationFromAnotherLawfulCampaignMaterial
+  | personWithoutStatutoryAgitationRight
+  deriving BEq, DecidableEq, Repr
+
+def dumaArticle62StatementUseAssessment
+    (source : DumaArticle62StatementSource)
+    (ageOnVotingDay : Nat)
+    (writtenConsent : Option Bool) : Assessment :=
+  if !dumaArticle62AgitationActorAgeAllowed ageOnVotingDay then
+    .violated
+  else
+    match source with
+    | .candidateIncludedInPartyLists
+    | .publiclyPublishedStatementWithSourceCitation
+    | .quotationFromAnotherLawfulCampaignMaterial => .satisfied
+    | .personWithWrittenConsent => assessmentOf writtenConsent
+    | .personWithoutStatutoryAgitationRight => .violated
+
+/-! Federal Law No. 130-FZ (2 May 2026) prohibits AI-generated or otherwise
+synthetic human images/voices, including fictional/deceased persons, unless
+the actual use satisfies one of the express Article 62(9.1) cases. A party's
+nominee and a candidate may use their own image/voice; another person must
+be a Russian citizen aged 18 or older, consent in writing and have none of
+the statutory disqualifications listed in Article 62(9.1)(3). -/
+
+structure DumaArticle62ImageVoiceCase where
+  depictsPartyNomineeOrCandidateHimself : Bool
+  otherPersonIsRussianCitizen : Bool
+  otherPersonAgeOnVotingDay : Nat
+  otherPersonWrittenConsent : Option Bool
+  otherPersonHasNoStatutoryDisqualification : Option Bool
+  syntheticOrAIgenerated : Bool
+  subjectIsFictionalOrDeceased : Bool
+  deriving Repr
+
+def dumaArticle62ImageVoiceUseAssessment
+    (facts : DumaArticle62ImageVoiceCase) : Assessment :=
+  if facts.depictsPartyNomineeOrCandidateHimself then
+    .satisfied
+  else if facts.otherPersonIsRussianCitizen &&
+      dumaArticle62AgitationActorAgeAllowed facts.otherPersonAgeOnVotingDay then
+    allRequired
+      [facts.otherPersonWrittenConsent,
+       facts.otherPersonHasNoStatutoryDisqualification]
+  else
+    .violated
+
+/-! The 15-percent disclosure occupies the statutory proportion of the
+whole material. The rule applies both to a foreign-agent candidate/party
+nomination disclosure and to a statement by a foreign agent; an affiliate's
+image/voice requires an affiliation label but is not assigned the 15-percent
+share unless the separate foreign-agent trigger applies. -/
+
+def dumaArticle62ForeignAgentDisclosureShareAllowed
+    (disclosureAreaOrDuration materialAreaOrDuration : Nat) : Bool :=
+  decide (materialAreaOrDuration > 0 ∧
+    disclosureAreaOrDuration * 100 ≥
+      materialAreaOrDuration * dumaArticle62ForeignAgentNoticeSharePercent)
+
+def dumaArticle62AffiliatedPersonImageVoiceAssessment
+    (personIsAffiliatedWithForeignAgent : Bool)
+    (affiliationLabelPresent : Option Bool) : Assessment :=
+  if personIsAffiliatedWithForeignAgent then
+    assessmentOf affiliationLabelPresent
+  else
+    .notApplicable
+
+def dumaArticle62ForeignAgentMaterialAssessment
+    (materialContainsForeignAgentCandidateOrStatement : Bool)
+    (disclosureAreaOrDuration materialAreaOrDuration : Nat)
+    (labelClearlyVisibleOrAudible : Option Bool) : Assessment :=
+  if !materialContainsForeignAgentCandidateOrStatement then
+    .notApplicable
+  else
+    allRequired
+      [labelClearlyVisibleOrAudible,
+       some (dumaArticle62ForeignAgentDisclosureShareAllowed
+         disclosureAreaOrDuration materialAreaOrDuration)]
+
+def dumaArticle62PartyProgrammePublicationOnTime
+    (daysBeforeOfficialPublication : Nat) : Bool :=
+  decide (daysBeforeOfficialPublication ≥ dumaArticle62PartyProgrammePublicationLeadDays)
+
+theorem duma_article62_actor_age_and_personal_statement_rules :
+    dumaArticle62AgitationActorAgeAllowed 18 = true ∧
+    dumaArticle62AgitationActorAgeAllowed 17 = false ∧
+    dumaArticle62StatementUseAssessment .candidateIncludedInPartyLists 18 none =
+      .satisfied ∧
+    dumaArticle62StatementUseAssessment .personWithWrittenConsent 18 (some true) =
+      .satisfied ∧
+    dumaArticle62StatementUseAssessment .personWithWrittenConsent 18 (some false) =
+      .violated ∧
+    dumaArticle62StatementUseAssessment .personWithoutStatutoryAgitationRight 18
+      (some true) = .violated := by
+  decide
+
+theorem duma_article62_synthetic_image_voice_requires_article_9_1_case :
+    dumaArticle62ImageVoiceUseAssessment
+      { depictsPartyNomineeOrCandidateHimself := true,
+        otherPersonIsRussianCitizen := false, otherPersonAgeOnVotingDay := 0,
+        otherPersonWrittenConsent := none,
+        otherPersonHasNoStatutoryDisqualification := none,
+        syntheticOrAIgenerated := true, subjectIsFictionalOrDeceased := true } =
+        .satisfied ∧
+    dumaArticle62ImageVoiceUseAssessment
+      { depictsPartyNomineeOrCandidateHimself := false,
+        otherPersonIsRussianCitizen := true, otherPersonAgeOnVotingDay := 18,
+        otherPersonWrittenConsent := some true,
+        otherPersonHasNoStatutoryDisqualification := some true,
+        syntheticOrAIgenerated := true, subjectIsFictionalOrDeceased := false } =
+        .satisfied ∧
+    dumaArticle62ImageVoiceUseAssessment
+      { depictsPartyNomineeOrCandidateHimself := false,
+        otherPersonIsRussianCitizen := true, otherPersonAgeOnVotingDay := 18,
+        otherPersonWrittenConsent := some false,
+        otherPersonHasNoStatutoryDisqualification := some true,
+        syntheticOrAIgenerated := true, subjectIsFictionalOrDeceased := false } =
+        .violated ∧
+    dumaArticle62ImageVoiceUseAssessment
+      { depictsPartyNomineeOrCandidateHimself := false,
+        otherPersonIsRussianCitizen := false, otherPersonAgeOnVotingDay := 25,
+        otherPersonWrittenConsent := some true,
+        otherPersonHasNoStatutoryDisqualification := some true,
+        syntheticOrAIgenerated := true, subjectIsFictionalOrDeceased := true } =
+        .violated := by
+  decide
+
+theorem duma_article62_foreign_agent_disclosure_is_inclusive_at_fifteen_percent :
+    dumaArticle62ForeignAgentDisclosureShareAllowed 15 100 = true ∧
+    dumaArticle62ForeignAgentDisclosureShareAllowed 14 100 = false ∧
+    dumaArticle62ForeignAgentDisclosureShareAllowed 150 1000 = true ∧
+    dumaArticle62ForeignAgentDisclosureShareAllowed 0 0 = false ∧
+    dumaArticle62PartyProgrammePublicationOnTime 20 = true ∧
+    dumaArticle62PartyProgrammePublicationOnTime 19 = false := by
+  decide
+
+/-! Article 64 — paid use of airtime, print space or network-publication
+services requires a written contract before the service is supplied.
+Campaign price terms and media accounting records have separate deadlines. -/
+
+def dumaArticle64MediaContractAssessment
+    (contractIsWritten : Option Bool)
+    (contractConcludedBeforeService : Option Bool)
+    (serviceAndPriceIdentified : Option Bool) : Assessment :=
+  allRequired
+    [contractIsWritten, contractConcludedBeforeService, serviceAndPriceIdentified]
+
+def dumaArticle64PriceTermsPublicationOnTime
+    (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥ dumaArticle64PriceTermsPublicationDeadlineDays)
+
+def dumaArticle64MediaAccountingRetentionOnTime
+    (yearsRetained : Nat) : Bool :=
+  decide (yearsRetained ≥ dumaArticle64MediaAccountingRecordRetentionYears)
+
+def dumaArticle64AgitationCopySubmissionAssessment
+    (copySubmittedAfterDeliveryToMedia : Option Bool)
+    (copySubmittedBeforeDissemination : Option Bool)
+    (candidateImageOrVoiceInformationAttached : Option Bool)
+    (candidateImageOrVoiceUsed : Bool) : Assessment :=
+  allRequired
+    [copySubmittedAfterDeliveryToMedia, copySubmittedBeforeDissemination,
+     if candidateImageOrVoiceUsed then candidateImageOrVoiceInformationAttached
+     else some true]
+
+theorem duma_article64_contract_and_media_records :
+    dumaArticle64MediaContractAssessment (some true) (some true) (some true) =
+      .satisfied ∧
+    dumaArticle64MediaContractAssessment (some true) (some false) (some true) =
+      .violated ∧
+    dumaArticle64PriceTermsPublicationOnTime 30 = true ∧
+    dumaArticle64PriceTermsPublicationOnTime 29 = false ∧
+    dumaArticle64MediaAccountingRetentionOnTime 3 = true ∧
+    dumaArticle64MediaAccountingRetentionOnTime 2 = false := by
+  decide
+
+theorem duma_article64_candidate_image_or_voice_copy_information :
+    dumaArticle64AgitationCopySubmissionAssessment
+      (some true) (some true) (some true) true = .satisfied ∧
+    dumaArticle64AgitationCopySubmissionAssessment
+      (some true) (some true) (some false) true = .violated ∧
+    dumaArticle64AgitationCopySubmissionAssessment
+      (some true) (some true) none false = .satisfied := by
+  decide
+
+/-! Article 65 — free and paid airtime. For regional broadcasters with
+less than two hours of daily total broadcasting, one quarter of actual
+broadcasting time is the special free-time minimum instead of the ordinary
+30-minute minimum. -/
+
+def dumaArticle65NationalFreeAirtimeMinimumMet
+    (freeAirtimeMinutesPerWorkday : Nat) : Bool :=
+  decide (freeAirtimeMinutesPerWorkday ≥
+    dumaArticle65NationalBroadcasterFreeAirtimeMinutesPerWorkday)
+
+def dumaArticle65RegionalFreeAirtimeMinimum
+    (totalBroadcastMinutesPerDay : Nat) : Nat :=
+  if totalBroadcastMinutesPerDay < 120 then
+    (totalBroadcastMinutesPerDay + 3) / 4
+  else
+    dumaArticle65RegionalBroadcasterFreeAirtimeMinutesPerWorkday
+
+def dumaArticle65RegionalFreeAirtimeMinimumMet
+    (totalBroadcastMinutesPerDay freeAirtimeMinutesPerWorkday : Nat) : Bool :=
+  decide (freeAirtimeMinutesPerWorkday ≥
+    dumaArticle65RegionalFreeAirtimeMinimum totalBroadcastMinutesPerDay)
+
+def dumaArticle65AdditionalElectionCandidateAirtimeMinimumMet
+    (freeAirtimeMinutesPerWorkday : Nat) : Bool :=
+  decide (freeAirtimeMinutesPerWorkday ≥
+    dumaArticle65AdditionalElectionCandidateAirtimeMinutesPerWorkday)
+
+def dumaArticle65RegionalAirtimeSplitAssessment
+    (totalFreeMinutes partyMinutes candidateMinutes : Nat) : Assessment :=
+  allRequired
+    [some (decide (partyMinutes + candidateMinutes = totalFreeMinutes)),
+     some (decide (partyMinutes * 2 = totalFreeMinutes)),
+     some (decide (candidateMinutes * 2 = totalFreeMinutes))]
+
+def dumaArticle65JointCampaignShareAssessment
+    (totalFreeMinutes jointCampaignMinutes participantCount : Nat) : Assessment :=
+  if totalFreeMinutes < participantCount * 5 then
+    .notApplicable
+  else
+    allRequired
+      [some (decide (jointCampaignMinutes * 2 ≥ totalFreeMinutes))]
+
+def dumaArticle65PartyCandidateFreeAirtimeAggregateCapMet
+    (totalFreeMinutes participantCount : Nat) : Bool :=
+  decide (totalFreeMinutes ≤
+    participantCount * dumaArticle65AirtimeCapMinutesPerPartyCandidate)
+
+def dumaArticle65BroadcastRefusalOnTime (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥ dumaArticle65AirtimeRefusalLeadDays)
+
+def dumaArticle65BroadcastLotteryOnTime (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥ dumaArticle65BroadcastLotteryLeadDays)
+
+def dumaArticle65PaidAirtimeReserveWithinBounds
+    (nationalBroadcaster : Bool)
+    (freeAirtimeMinutes paidAirtimeMinutes : Nat) : Bool :=
+  decide (paidAirtimeMinutes ≥ freeAirtimeMinutes ∧
+    paidAirtimeMinutes ≤
+      freeAirtimeMinutes * (if nationalBroadcaster then 2 else 4))
+
+def dumaArticle65BroadcastRecordRetentionOnTime (monthsRetained : Nat) : Bool :=
+  decide (monthsRetained ≥ dumaArticle65BroadcastRecordRetentionMonths)
+
+theorem duma_article65_free_airtime_minima_and_small_broadcaster_exception :
+    dumaArticle65NationalFreeAirtimeMinimumMet 60 = true ∧
+    dumaArticle65NationalFreeAirtimeMinimumMet 59 = false ∧
+    dumaArticle65RegionalFreeAirtimeMinimum 180 = 30 ∧
+    dumaArticle65RegionalFreeAirtimeMinimum 119 = 30 ∧
+    dumaArticle65RegionalFreeAirtimeMinimum 118 = 30 ∧
+    dumaArticle65RegionalFreeAirtimeMinimum 60 = 15 ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 60 15 = true ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 60 14 = false ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 120 30 = true ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 120 29 = false ∧
+    dumaArticle65AdditionalElectionCandidateAirtimeMinimumMet 10 = true ∧
+    dumaArticle65AdditionalElectionCandidateAirtimeMinimumMet 9 = false := by
+  decide
+
+theorem duma_article65_joint_events_refusal_and_reservation_limits :
+    dumaArticle65RegionalAirtimeSplitAssessment 60 30 30 = .satisfied ∧
+    dumaArticle65RegionalAirtimeSplitAssessment 60 31 29 = .violated ∧
+    dumaArticle65JointCampaignShareAssessment 100 50 10 = .satisfied ∧
+    dumaArticle65JointCampaignShareAssessment 100 49 10 = .violated ∧
+    dumaArticle65JointCampaignShareAssessment 40 0 10 = .notApplicable ∧
+    dumaArticle65BroadcastRefusalOnTime 35 = true ∧
+    dumaArticle65BroadcastRefusalOnTime 34 = false ∧
+    dumaArticle65BroadcastLotteryOnTime 30 = true ∧
+    dumaArticle65BroadcastLotteryOnTime 29 = false ∧
+    dumaArticle65PaidAirtimeReserveWithinBounds true 60 120 = true ∧
+    dumaArticle65PaidAirtimeReserveWithinBounds true 60 121 = false ∧
+    dumaArticle65PaidAirtimeReserveWithinBounds false 60 240 = true ∧
+    dumaArticle65PaidAirtimeReserveWithinBounds false 60 241 = false ∧
+    dumaArticle65BroadcastRecordRetentionOnTime 12 = true ∧
+    dumaArticle65BroadcastRecordRetentionOnTime 11 = false := by
+  decide
+
+/-! Article 66 — free print space is measured as a share of the relevant
+weekly print area. Publication and lottery lead-times are independent. -/
+
+def dumaArticle66NationalFreePrintShareMet
+    (freePrintArea totalPrintArea : Nat) : Bool :=
+  decide (totalPrintArea > 0 ∧
+    freePrintArea * 100 ≥ totalPrintArea *
+      dumaArticle66NationalWeeklyFreePrintSpaceMinimumPercent)
+
+def dumaArticle66RegionalCandidateFreePrintShareMet
+    (candidateFreePrintArea totalPrintArea : Nat) : Bool :=
+  decide (totalPrintArea > 0 ∧
+    candidateFreePrintArea * 100 ≥ totalPrintArea *
+      dumaArticle66RegionalCandidateWeeklyFreePrintSpaceMinimumPercent)
+
+def dumaArticle66PrintTermsPublicationOnTime (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥ dumaArticle66PrintSpaceTermsPublicationDeadlineDays)
+
+def dumaArticle66PrintLotteryOnTime (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥ dumaArticle66PrintLotteryLeadDays)
+
+theorem duma_article66_free_print_share_and_deadlines :
+    dumaArticle66NationalFreePrintShareMet 10 100 = true ∧
+    dumaArticle66NationalFreePrintShareMet 9 100 = false ∧
+    dumaArticle66RegionalCandidateFreePrintShareMet 5 100 = true ∧
+    dumaArticle66RegionalCandidateFreePrintShareMet 4 100 = false ∧
+    dumaArticle66PrintTermsPublicationOnTime 30 = true ∧
+    dumaArticle66PrintTermsPublicationOnTime 29 = false ∧
+    dumaArticle66PrintLotteryOnTime 30 = true ∧
+    dumaArticle66PrintLotteryOnTime 29 = false := by
+  decide
+
+/-! Article 68 — commission copies and information about campaign materials;
+50-metre exclusion from the voting premises. The relevant boolean facts are
+not inferred from a map and have to be established by the fact layer. -/
+
+def dumaArticle68MaterialDistributionDistanceAllowed (distanceFromVotingRoomMeters : Nat) : Bool :=
+  decide (distanceFromVotingRoomMeters ≥
+    dumaArticle68PollingRoomExcludedDistanceMeters)
+
+def dumaArticle68MaterialCopySubmissionAssessment
+    (requiredCopiesSubmitted : Option Bool)
+    (submissionBeforeDistribution : Option Bool)
+    (requiredCreatorAndSourceInformationProvided : Option Bool) : Assessment :=
+  allRequired
+    [requiredCopiesSubmitted, submissionBeforeDistribution,
+     requiredCreatorAndSourceInformationProvided]
+
+def dumaArticle68AgitationSiteAllocationOnTime (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥ dumaArticle68AgitationSiteAllocationLeadDays)
+
+theorem duma_article68_distribution_distance_and_material_submission :
+    dumaArticle68MaterialDistributionDistanceAllowed 50 = true ∧
+    dumaArticle68MaterialDistributionDistanceAllowed 49 = false ∧
+    dumaArticle68AgitationSiteAllocationOnTime 30 = true ∧
+    dumaArticle68AgitationSiteAllocationOnTime 29 = false ∧
+    dumaArticle68MaterialCopySubmissionAssessment
+      (some true) (some true) (some true) = .satisfied ∧
+    dumaArticle68MaterialCopySubmissionAssessment
+      (some true) (some false) (some true) = .violated := by
+  decide
+
+/-! Article 69 — the maximum cost of producing one agitation-material copy
+is two percent of the subsistence minimum. Amounts use the same minor unit. -/
+
+def dumaArticle69MaterialCopyCostAllowed
+    (copyCostMinorUnits subsistenceMinimumMinorUnits : Nat) : Bool :=
+  decide (subsistenceMinimumMinorUnits > 0 ∧
+    copyCostMinorUnits * 100 ≤
+      subsistenceMinimumMinorUnits *
+        dumaArticle69AgitationMaterialMaximumCostPercentOfSubsistenceMinimum)
+
+theorem duma_article69_material_copy_cost_ceiling_is_inclusive :
+    dumaArticle69MaterialCopyCostAllowed 200 10000 = true ∧
+    dumaArticle69MaterialCopyCostAllowed 201 10000 = false ∧
+    dumaArticle69MaterialCopyCostAllowed 0 10000 = true ∧
+    dumaArticle69MaterialCopyCostAllowed 1 0 = false := by
+  decide
+
+/-! Article 70 — public-budget transfer, distribution and return deadlines. -/
+
+def dumaArticle70FederalFundsToCECOnTime (daysAfterAppointmentPublication : Nat) : Bool :=
+  decide (daysAfterAppointmentPublication ≤
+    dumaArticle70FederalFundsTransferToCikDeadlineDays)
+
+def dumaArticle70CECDistributionOnTime (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥ dumaArticle70CikFundsDistributionLeadDays)
+
+def dumaArticle70SubordinateCommissionDistributionOnTime
+    (daysBeforeVoting : Nat) : Bool :=
+  decide (daysBeforeVoting ≥
+    dumaArticle70SubcommissionFundsDistributionLeadDays)
+
+def dumaArticle70UnusedFundsReturnOnTime (daysAfterReportPresentation : Nat) : Bool :=
+  decide (daysAfterReportPresentation ≤ dumaArticle70UnusedFundsReturnDeadlineDays)
+
+theorem duma_article70_public_budget_deadlines :
+    dumaArticle70FederalFundsToCECOnTime 10 = true ∧
+    dumaArticle70FederalFundsToCECOnTime 11 = false ∧
+    dumaArticle70CECDistributionOnTime 50 = true ∧
+    dumaArticle70CECDistributionOnTime 49 = false ∧
+    dumaArticle70SubordinateCommissionDistributionOnTime 30 = true ∧
+    dumaArticle70SubordinateCommissionDistributionOnTime 29 = false ∧
+    dumaArticle70UnusedFundsReturnOnTime 60 = true ∧
+    dumaArticle70UnusedFundsReturnOnTime 61 = false := by
+  decide
+
+/-! Article 71 — party, regional-party and candidate election funds. Limits
+use exact integer cross-multiplication. Percentage denominators are the
+maximum spending cap for the relevant fund, not another fund's cap. -/
+
+def dumaPartyFundOwnContributionAllowed
+    (ownContribution totalPartyFundCap : Nat) : Bool :=
+  decide (ownContribution * 2 ≤ totalPartyFundCap)
+
+def dumaPartyFundCitizenDonationAllowed
+    (donation totalPartyFundCap : Nat) : Bool :=
+  decide (donation * 10000 ≤ totalPartyFundCap * 7)
+
+def dumaPartyFundLegalEntityDonationAllowed
+    (donation totalPartyFundCap : Nat) : Bool :=
+  decide (donation * 10000 ≤ totalPartyFundCap * 350)
+
+def dumaRegionalFundOwnContributionAllowed
+    (ownContribution regionalFundCap : Nat) : Bool :=
+  decide (ownContribution * 2 ≤ regionalFundCap)
+
+def dumaRegionalFundCitizenDonationAllowed
+    (donation regionalFundCap : Nat) : Bool :=
+  decide (donation * 100 ≤ regionalFundCap * 2)
+
+def dumaRegionalFundLegalEntityDonationAllowed
+    (donation regionalFundCap : Nat) : Bool :=
+  decide (donation * 100 ≤ regionalFundCap * 20)
+
+def dumaCandidatePartyContributionAllowed
+    (partyContribution candidateFundCap : Nat) : Bool :=
+  decide (partyContribution * 2 ≤ candidateFundCap)
+
+def dumaCandidateOwnContributionAllowed
+    (candidateOwnContribution candidateFundCap : Nat) : Bool :=
+  decide (candidateOwnContribution * 2 ≤ candidateFundCap)
+
+def dumaCandidateCitizenDonationAllowed
+    (donation candidateFundCap : Nat) : Bool :=
+  decide (donation * 100 ≤ candidateFundCap * 2)
+
+def dumaCandidateLegalEntityDonationAllowed
+    (donation candidateFundCap : Nat) : Bool :=
+  decide (donation * 100 ≤ candidateFundCap * 20)
+
+def dumaMinimumVoluntaryDonationMet
+    (donationMinorUnits subsistenceMinimumMinorUnits : Nat) : Bool :=
+  decide (donationMinorUnits * 100 ≥
+    subsistenceMinimumMinorUnits *
+      dumaArticle71MinimumDonationPercentOfSubsistenceMinimum)
+
+def dumaPartyFundSpendingLimitMillionRubles : Nat :=
+  dumaArticle71PoliticalPartyFundMaximumMillionRubles
+
+def dumaCandidateFundSpendingLimitMillionRubles : Nat :=
+  dumaArticle71CandidateFundMaximumMillionRubles
+
+def dumaRegionalPartyFundSpendingLimitMillionRubles
+    (registeredVotersInSubject : Nat) : Nat :=
+  if registeredVotersInSubject ≤ 100000 then 15
+  else if registeredVotersInSubject ≤ 500000 then 20
+  else if registeredVotersInSubject ≤ 1000000 then 25
+  else if registeredVotersInSubject ≤ 2000000 then 35
+  else if registeredVotersInSubject ≤ 5000000 then 55
+  else 100
+
+def dumaRegionalPartyFundProratedCapMillionRubles
+    (registeredVotersInSubject totalSingleMemberDistricts
+      districtsCoveredByRegionalGroup : Nat) : Option Nat :=
+  if totalSingleMemberDistricts = 0 then none
+  else if districtsCoveredByRegionalGroup > totalSingleMemberDistricts then none
+  else
+    some
+      (dumaRegionalPartyFundSpendingLimitMillionRubles
+        registeredVotersInSubject * districtsCoveredByRegionalGroup /
+          totalSingleMemberDistricts)
+
+inductive DumaElectionFundPurpose where
+  | signatureCollection
+  | campaignAgitation
+  | informationOrConsultingService
+  | otherDirectCampaignExpense
+  | unrelatedExpense
+  deriving BEq, DecidableEq, Repr
+
+def dumaElectionFundPurposeAllowed (purpose : DumaElectionFundPurpose) : Bool :=
+  match purpose with
+  | .signatureCollection | .campaignAgitation
+  | .informationOrConsultingService | .otherDirectCampaignExpense => true
+  | .unrelatedExpense => false
+
+def dumaPartyMustCreateOwnElectionFund
+    (nominatedFederalList : Bool) : Bool :=
+  nominatedFederalList
+
+def dumaCandidateMustCreateOwnElectionFund
+    (nominatedInSingleMemberDistrict : Bool)
+    (includedInFederalList : Bool) : Bool :=
+  nominatedInSingleMemberDistrict && !includedInFederalList
+
+theorem duma_article71_party_and_candidate_fund_caps :
+    dumaPartyFundSpendingLimitMillionRubles = 700 ∧
+    dumaCandidateFundSpendingLimitMillionRubles = 40 ∧
+    dumaPartyFundOwnContributionAllowed 50 100 = true ∧
+    dumaPartyFundOwnContributionAllowed 51 100 = false ∧
+    dumaPartyFundCitizenDonationAllowed 7 10000 = true ∧
+    dumaPartyFundCitizenDonationAllowed 8 10000 = false ∧
+    dumaPartyFundLegalEntityDonationAllowed 350 10000 = true ∧
+    dumaPartyFundLegalEntityDonationAllowed 351 10000 = false := by
+  decide
+
+theorem duma_article71_regional_fund_caps_match_voter_brackets :
+    dumaRegionalPartyFundSpendingLimitMillionRubles 100000 = 15 ∧
+    dumaRegionalPartyFundSpendingLimitMillionRubles 100001 = 20 ∧
+    dumaRegionalPartyFundSpendingLimitMillionRubles 500000 = 20 ∧
+    dumaRegionalPartyFundSpendingLimitMillionRubles 500001 = 25 ∧
+    dumaRegionalPartyFundSpendingLimitMillionRubles 1000000 = 25 ∧
+    dumaRegionalPartyFundSpendingLimitMillionRubles 1000001 = 35 ∧
+    dumaRegionalPartyFundSpendingLimitMillionRubles 2000000 = 35 ∧
+    dumaRegionalPartyFundSpendingLimitMillionRubles 2000001 = 55 ∧
+    dumaRegionalPartyFundSpendingLimitMillionRubles 5000000 = 55 ∧
+    dumaRegionalPartyFundSpendingLimitMillionRubles 5000001 = 100 ∧
+    dumaRegionalPartyFundProratedCapMillionRubles 100000 10 5 = some 7 := by
+  decide
+
+theorem duma_article71_regional_and_candidate_donor_caps :
+    dumaRegionalFundOwnContributionAllowed 50 100 = true ∧
+    dumaRegionalFundOwnContributionAllowed 51 100 = false ∧
+    dumaRegionalFundCitizenDonationAllowed 2 100 = true ∧
+    dumaRegionalFundCitizenDonationAllowed 3 100 = false ∧
+    dumaRegionalFundLegalEntityDonationAllowed 20 100 = true ∧
+    dumaRegionalFundLegalEntityDonationAllowed 21 100 = false ∧
+    dumaCandidatePartyContributionAllowed 50 100 = true ∧
+    dumaCandidatePartyContributionAllowed 51 100 = false ∧
+    dumaCandidateOwnContributionAllowed 50 100 = true ∧
+    dumaCandidateOwnContributionAllowed 51 100 = false ∧
+    dumaCandidateCitizenDonationAllowed 2 100 = true ∧
+    dumaCandidateCitizenDonationAllowed 3 100 = false ∧
+    dumaCandidateLegalEntityDonationAllowed 20 100 = true ∧
+    dumaCandidateLegalEntityDonationAllowed 21 100 = false := by
+  decide
+
+theorem duma_article71_minimum_donation_and_fund_purpose :
+    dumaMinimumVoluntaryDonationMet 300 10000 = true ∧
+    dumaMinimumVoluntaryDonationMet 299 10000 = false ∧
+    dumaElectionFundPurposeAllowed .signatureCollection = true ∧
+    dumaElectionFundPurposeAllowed .campaignAgitation = true ∧
+    dumaElectionFundPurposeAllowed .otherDirectCampaignExpense = true ∧
+    dumaElectionFundPurposeAllowed .unrelatedExpense = false ∧
+    dumaPartyMustCreateOwnElectionFund true = true ∧
+    dumaPartyMustCreateOwnElectionFund false = false ∧
+    dumaCandidateMustCreateOwnElectionFund true false = true ∧
+    dumaCandidateMustCreateOwnElectionFund false true = false := by
+  decide
+
+end RFElectionLaw.DumaCampaignFinanceSemantics

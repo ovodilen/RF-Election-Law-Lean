@@ -383,8 +383,8 @@ theorem duma_article12_district_structure_and_scheme_deadline :
         districtBelongsToOneSubjectOnly := true,
         districtIsContiguousOrAnIsolatedEnclave := true,
         electorateDeviationAllowed := true } = .violated ∧
-    dumaArticle12SchemeSubmissionOnTime 80 = true ∧
-    dumaArticle12SchemeSubmissionOnTime 79 = false ∧
+    dumaArticle12SchemeSubmissionOnTime 81 = true ∧
+    dumaArticle12SchemeSubmissionOnTime 80 = false ∧
     dumaArticle12SchemeTermIsFiveYears 5 = true ∧
     dumaArticle12SchemeTermIsFiveYears 4 = false := by
   decide

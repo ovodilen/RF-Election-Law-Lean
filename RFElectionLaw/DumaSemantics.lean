@@ -323,7 +323,7 @@ def dumaArticle12SubjectEligibleForPrimaryRemainderAllocation
 numerators can be compared directly. Equality is reported separately below. -/
 def dumaArticle12LargestRemainderHasPriority
     (subjectRemainderNumerator competingRemainderNumerator : Nat) : Bool :=
-  decide (subjectRemainderNumerator ≥ competingRemainderNumerator)
+  decide (subjectRemainderNumerator > competingRemainderNumerator)
 
 inductive DumaArticle12RemainderOrder where
   | lower
@@ -429,9 +429,17 @@ private def dumaArticle12InitialAllocationCountForSubjects
           totalRegisteredVoters) +
         dumaArticle12InitialAllocationCountForSubjects totalRegisteredVoters rest
 
+/-- The input list represents every constituent entity exactly once. Its
+electorate sum must equal the national electorate used in the quota. -/
+def dumaArticle12ElectoratesMatchNationalTotal
+    (totalRegisteredVoters : Nat) (subjectElectorates : List Nat) : Bool :=
+  decide (subjectElectorates.sum = totalRegisteredVoters)
+
 def dumaArticle12InitialAllocationCount
     (totalRegisteredVoters : Nat) (subjectElectorates : List Nat) : Option Nat :=
-  if totalRegisteredVoters = 0 then none
+  if totalRegisteredVoters = 0 ||
+      !dumaArticle12ElectoratesMatchNationalTotal totalRegisteredVoters subjectElectorates then
+    none
   else some
     (dumaArticle12InitialAllocationCountForSubjects totalRegisteredVoters
       subjectElectorates)
@@ -448,7 +456,9 @@ def dumaArticle12AllocationPathForSubjects
 def dumaArticle12SecondaryAllocationContext
     (totalRegisteredVoters : Nat) (subjectElectorates : List Nat) :
     Option (Nat × Nat) :=
-  if totalRegisteredVoters = 0 then none
+  if totalRegisteredVoters = 0 ||
+      !dumaArticle12ElectoratesMatchNationalTotal totalRegisteredVoters subjectElectorates then
+    none
   else
     let belowNormCount :=
       dumaArticle12BelowNormSubjectCount totalRegisteredVoters subjectElectorates
@@ -465,6 +475,7 @@ def dumaArticle12SecondaryQuotaForSubject
     (subjectElectorates : List Nat)
     (subjectVoters : Nat) : Option (Nat × Nat) :=
   if totalRegisteredVoters = 0 ||
+      !dumaArticle12ElectoratesMatchNationalTotal totalRegisteredVoters subjectElectorates ||
       !subjectElectorates.contains subjectVoters ||
       subjectVoters * dumaArticle12SingleMemberDistrictCount <
         totalRegisteredVoters then
@@ -499,6 +510,8 @@ theorem duma_article12_exact_primary_quota_and_minimum_district :
     dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 225 1 = false ∧
     dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 225 2 = true ∧
     dumaArticle12LargestRemainderHasPriority 225 224 = true ∧
+    dumaArticle12LargestRemainderHasPriority 224 224 = false ∧
+    dumaArticle12LargestRemainderHasPriority 223 224 = false ∧
     dumaArticle12CompareRemainders 225 224 = .higher ∧
     dumaArticle12CompareRemainders 224 224 = .equal := by
   decide
@@ -516,6 +529,7 @@ theorem duma_article12_exact_deviation_limits :
 
 theorem duma_article12_secondary_allocation_is_applied_when_minimums_exceed_225 :
     let subjectElectorates := List.replicate 80 1 ++ List.replicate 9 111102
+    dumaArticle12ElectoratesMatchNationalTotal 999998 subjectElectorates = true ∧
     dumaArticle12InitialAllocationCount 999998 subjectElectorates = some 296 ∧
     dumaArticle12AllocationPathForSubjects 999998 subjectElectorates =
       some .secondary ∧
@@ -523,6 +537,11 @@ theorem duma_article12_secondary_allocation_is_applied_when_minimums_exceed_225 
       some (999918, 145) ∧
     dumaArticle12SecondaryQuotaForSubject 999998 subjectElectorates 111102 =
       some (16, 111102) ∧
+    dumaArticle12ElectoratesMatchNationalTotal 999999 subjectElectorates = false ∧
+    dumaArticle12InitialAllocationCount 999999 subjectElectorates = none ∧
+    dumaArticle12AllocationPathForSubjects 999999 subjectElectorates = none ∧
+    dumaArticle12SecondaryAllocationContext 999999 subjectElectorates = none ∧
+    dumaArticle12SecondaryQuotaForSubject 999999 subjectElectorates 111102 = none ∧
     dumaArticle12CompareRemainders 111102 111102 = .equal := by
   decide
 

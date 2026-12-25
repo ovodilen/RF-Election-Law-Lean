@@ -28,6 +28,8 @@ def dumaRegistrationProvisionIds : List String :=
   dumaArticle49Coverage.expectedProvisionIds ++
   dumaArticle50Coverage.expectedProvisionIds
 
+/-! Count recomputed directly from the nine source ArticleCoverage inventories. -/
+
 theorem duma_registration_provision_count_is_exact :
     dumaRegistrationProvisionIds.length = 149 := by
   decide

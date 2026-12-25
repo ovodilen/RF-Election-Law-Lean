@@ -1,5 +1,6 @@
 import RFElectionLaw.Duma
 import RFElectionLaw.Article19Semantics
+import RFElectionLaw.Duma.DeadlineSemantics
 import RFElectionLaw.Article58Semantics
 
 /-!
@@ -139,8 +140,9 @@ def dumaArticle62ForeignAgentMaterialAssessment
          disclosureAreaOrDuration materialAreaOrDuration)]
 
 def dumaArticle62PartyProgrammePublicationOnTime
-    (daysBeforeOfficialPublication : Nat) : Bool :=
-  decide (daysBeforeOfficialPublication ≥ dumaArticle62PartyProgrammePublicationLeadDays)
+    (daysBeforeVoting : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle62PartyProgrammePublicationLeadDays
 
 theorem duma_article62_actor_age_and_personal_statement_rules :
     dumaArticle62AgitationActorAgeAllowed 18 = true ∧
@@ -191,8 +193,8 @@ theorem duma_article62_foreign_agent_disclosure_is_inclusive_at_fifteen_percent 
     dumaArticle62ForeignAgentDisclosureShareAllowed 14 100 = false ∧
     dumaArticle62ForeignAgentDisclosureShareAllowed 150 1000 = true ∧
     dumaArticle62ForeignAgentDisclosureShareAllowed 0 0 = false ∧
-    dumaArticle62PartyProgrammePublicationOnTime 20 = true ∧
-    dumaArticle62PartyProgrammePublicationOnTime 19 = false := by
+    dumaArticle62PartyProgrammePublicationOnTime 21 = true ∧
+    dumaArticle62PartyProgrammePublicationOnTime 20 = false := by
   decide
 
 /-! Article 64 — paid use of airtime, print space or network-publication
@@ -206,9 +208,12 @@ def dumaArticle64MediaContractAssessment
   allRequired
     [contractIsWritten, contractConcludedBeforeService, serviceAndPriceIdentified]
 
+/-- Article 64(14): media price terms are published within 30 days after
+the official publication of the election-appointment decision. -/
 def dumaArticle64PriceTermsPublicationOnTime
-    (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle64PriceTermsPublicationDeadlineDays)
+    (calendarDaysAfterAppointmentPublication : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    calendarDaysAfterAppointmentPublication dumaArticle64PriceTermsPublicationDeadlineDays
 
 def dumaArticle64MediaAccountingRetentionOnTime
     (yearsRetained : Nat) : Bool :=
@@ -229,8 +234,11 @@ theorem duma_article64_contract_and_media_records :
       .satisfied ∧
     dumaArticle64MediaContractAssessment (some true) (some false) (some true) =
       .violated ∧
+    dumaArticle64PriceTermsPublicationOnTime 0 = false ∧
+    dumaArticle64PriceTermsPublicationOnTime 1 = true ∧
     dumaArticle64PriceTermsPublicationOnTime 30 = true ∧
-    dumaArticle64PriceTermsPublicationOnTime 29 = false ∧
+    dumaArticle64PriceTermsPublicationOnTime 31 = true ∧
+    dumaArticle64PriceTermsPublicationOnTime 32 = false ∧
     dumaArticle64MediaAccountingRetentionOnTime 3 = true ∧
     dumaArticle64MediaAccountingRetentionOnTime 2 = false := by
   decide
@@ -292,10 +300,12 @@ def dumaArticle65PartyCandidateFreeAirtimeAggregateCapMet
     participantCount * dumaArticle65AirtimeCapMinutesPerPartyCandidate)
 
 def dumaArticle65BroadcastRefusalOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle65AirtimeRefusalLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle65AirtimeRefusalLeadDays
 
 def dumaArticle65BroadcastLotteryOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle65BroadcastLotteryLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle65BroadcastLotteryLeadDays
 
 def dumaArticle65PaidAirtimeReserveWithinBounds
     (nationalBroadcaster : Bool)
@@ -328,10 +338,10 @@ theorem duma_article65_joint_events_refusal_and_reservation_limits :
     dumaArticle65JointCampaignShareAssessment 100 50 10 = .satisfied ∧
     dumaArticle65JointCampaignShareAssessment 100 49 10 = .violated ∧
     dumaArticle65JointCampaignShareAssessment 40 0 10 = .notApplicable ∧
-    dumaArticle65BroadcastRefusalOnTime 35 = true ∧
-    dumaArticle65BroadcastRefusalOnTime 34 = false ∧
-    dumaArticle65BroadcastLotteryOnTime 30 = true ∧
-    dumaArticle65BroadcastLotteryOnTime 29 = false ∧
+    dumaArticle65BroadcastRefusalOnTime 36 = true ∧
+    dumaArticle65BroadcastRefusalOnTime 35 = false ∧
+    dumaArticle65BroadcastLotteryOnTime 31 = true ∧
+    dumaArticle65BroadcastLotteryOnTime 30 = false ∧
     dumaArticle65PaidAirtimeReserveWithinBounds true 60 120 = true ∧
     dumaArticle65PaidAirtimeReserveWithinBounds true 60 121 = false ∧
     dumaArticle65PaidAirtimeReserveWithinBounds false 60 240 = true ∧
@@ -355,21 +365,29 @@ def dumaArticle66RegionalCandidateFreePrintShareMet
     candidateFreePrintArea * 100 ≥ totalPrintArea *
       dumaArticle66RegionalCandidateWeeklyFreePrintSpaceMinimumPercent)
 
-def dumaArticle66PrintTermsPublicationOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle66PrintSpaceTermsPublicationDeadlineDays)
+/-- Article 66(3): print-space volume information is published within
+30 days after the official publication of the election-appointment decision. -/
+def dumaArticle66PrintTermsPublicationOnTime
+    (calendarDaysAfterAppointmentPublication : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    calendarDaysAfterAppointmentPublication dumaArticle66PrintSpaceTermsPublicationDeadlineDays
 
 def dumaArticle66PrintLotteryOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle66PrintLotteryLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle66PrintLotteryLeadDays
 
 theorem duma_article66_free_print_share_and_deadlines :
     dumaArticle66NationalFreePrintShareMet 10 100 = true ∧
     dumaArticle66NationalFreePrintShareMet 9 100 = false ∧
     dumaArticle66RegionalCandidateFreePrintShareMet 5 100 = true ∧
     dumaArticle66RegionalCandidateFreePrintShareMet 4 100 = false ∧
+    dumaArticle66PrintTermsPublicationOnTime 0 = false ∧
+    dumaArticle66PrintTermsPublicationOnTime 1 = true ∧
     dumaArticle66PrintTermsPublicationOnTime 30 = true ∧
-    dumaArticle66PrintTermsPublicationOnTime 29 = false ∧
-    dumaArticle66PrintLotteryOnTime 30 = true ∧
-    dumaArticle66PrintLotteryOnTime 29 = false := by
+    dumaArticle66PrintTermsPublicationOnTime 31 = true ∧
+    dumaArticle66PrintTermsPublicationOnTime 32 = false ∧
+    dumaArticle66PrintLotteryOnTime 31 = true ∧
+    dumaArticle66PrintLotteryOnTime 30 = false := by
   decide
 
 /-! Article 68 — commission copies and information about campaign materials;
@@ -389,13 +407,14 @@ def dumaArticle68MaterialCopySubmissionAssessment
      requiredCreatorAndSourceInformationProvided]
 
 def dumaArticle68AgitationSiteAllocationOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle68AgitationSiteAllocationLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle68AgitationSiteAllocationLeadDays
 
 theorem duma_article68_distribution_distance_and_material_submission :
     dumaArticle68MaterialDistributionDistanceAllowed 50 = true ∧
     dumaArticle68MaterialDistributionDistanceAllowed 49 = false ∧
-    dumaArticle68AgitationSiteAllocationOnTime 30 = true ∧
-    dumaArticle68AgitationSiteAllocationOnTime 29 = false ∧
+    dumaArticle68AgitationSiteAllocationOnTime 31 = true ∧
+    dumaArticle68AgitationSiteAllocationOnTime 30 = false ∧
     dumaArticle68MaterialCopySubmissionAssessment
       (some true) (some true) (some true) = .satisfied ∧
     dumaArticle68MaterialCopySubmissionAssessment
@@ -422,29 +441,37 @@ theorem duma_article69_material_copy_cost_ceiling_is_inclusive :
 /-! Article 70 — public-budget transfer, distribution and return deadlines. -/
 
 def dumaArticle70FederalFundsToCECOnTime (daysAfterAppointmentPublication : Nat) : Bool :=
-  decide (daysAfterAppointmentPublication ≤
-    dumaArticle70FederalFundsTransferToCikDeadlineDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterAppointmentPublication dumaArticle70FederalFundsTransferToCikDeadlineDays
 
 def dumaArticle70CECDistributionOnTime (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle70CikFundsDistributionLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle70CikFundsDistributionLeadDays
 
 def dumaArticle70SubordinateCommissionDistributionOnTime
     (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥
-    dumaArticle70SubcommissionFundsDistributionLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle70SubcommissionFundsDistributionLeadDays
 
 def dumaArticle70UnusedFundsReturnOnTime (daysAfterReportPresentation : Nat) : Bool :=
-  decide (daysAfterReportPresentation ≤ dumaArticle70UnusedFundsReturnDeadlineDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterReportPresentation dumaArticle70UnusedFundsReturnDeadlineDays
 
 theorem duma_article70_public_budget_deadlines :
+    dumaArticle70FederalFundsToCECOnTime 0 = false ∧
+    dumaArticle70FederalFundsToCECOnTime 1 = true ∧
     dumaArticle70FederalFundsToCECOnTime 10 = true ∧
-    dumaArticle70FederalFundsToCECOnTime 11 = false ∧
-    dumaArticle70CECDistributionOnTime 50 = true ∧
-    dumaArticle70CECDistributionOnTime 49 = false ∧
-    dumaArticle70SubordinateCommissionDistributionOnTime 30 = true ∧
-    dumaArticle70SubordinateCommissionDistributionOnTime 29 = false ∧
+    dumaArticle70FederalFundsToCECOnTime 11 = true ∧
+    dumaArticle70FederalFundsToCECOnTime 12 = false ∧
+    dumaArticle70CECDistributionOnTime 51 = true ∧
+    dumaArticle70CECDistributionOnTime 50 = false ∧
+    dumaArticle70SubordinateCommissionDistributionOnTime 31 = true ∧
+    dumaArticle70SubordinateCommissionDistributionOnTime 30 = false ∧
+    dumaArticle70UnusedFundsReturnOnTime 0 = false ∧
+    dumaArticle70UnusedFundsReturnOnTime 1 = true ∧
     dumaArticle70UnusedFundsReturnOnTime 60 = true ∧
-    dumaArticle70UnusedFundsReturnOnTime 61 = false := by
+    dumaArticle70UnusedFundsReturnOnTime 61 = true ∧
+    dumaArticle70UnusedFundsReturnOnTime 62 = false := by
   decide
 
 /-! Article 71 — party, regional-party and candidate election funds. Limits

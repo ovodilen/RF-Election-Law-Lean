@@ -253,17 +253,14 @@ def dumaArticle65NationalFreeAirtimeMinimumMet
   decide (freeAirtimeMinutesPerWorkday ≥
     dumaArticle65NationalBroadcasterFreeAirtimeMinutesPerWorkday)
 
-def dumaArticle65RegionalFreeAirtimeMinimum
-    (totalBroadcastMinutesPerDay : Nat) : Nat :=
-  if totalBroadcastMinutesPerDay < 120 then
-    (totalBroadcastMinutesPerDay + 3) / 4
-  else
-    dumaArticle65RegionalBroadcasterFreeAirtimeMinutesPerWorkday
-
+/-- Exact one-quarter test in seconds. Using seconds avoids rounding a
+fractional quarter-hour-minute upward to a whole minute. -/
 def dumaArticle65RegionalFreeAirtimeMinimumMet
-    (totalBroadcastMinutesPerDay freeAirtimeMinutesPerWorkday : Nat) : Bool :=
-  decide (freeAirtimeMinutesPerWorkday ≥
-    dumaArticle65RegionalFreeAirtimeMinimum totalBroadcastMinutesPerDay)
+    (totalBroadcastSecondsPerDay freeAirtimeSecondsPerWorkday : Nat) : Bool :=
+  if totalBroadcastSecondsPerDay < 7200 then
+    decide (freeAirtimeSecondsPerWorkday * 4 ≥ totalBroadcastSecondsPerDay)
+  else
+    decide (freeAirtimeSecondsPerWorkday ≥ 1800)
 
 def dumaArticle65AdditionalElectionCandidateAirtimeMinimumMet
     (freeAirtimeMinutesPerWorkday : Nat) : Bool :=
@@ -309,14 +306,13 @@ def dumaArticle65BroadcastRecordRetentionOnTime (monthsRetained : Nat) : Bool :=
 theorem duma_article65_free_airtime_minima_and_small_broadcaster_exception :
     dumaArticle65NationalFreeAirtimeMinimumMet 60 = true ∧
     dumaArticle65NationalFreeAirtimeMinimumMet 59 = false ∧
-    dumaArticle65RegionalFreeAirtimeMinimum 180 = 30 ∧
-    dumaArticle65RegionalFreeAirtimeMinimum 119 = 30 ∧
-    dumaArticle65RegionalFreeAirtimeMinimum 118 = 30 ∧
-    dumaArticle65RegionalFreeAirtimeMinimum 60 = 15 ∧
-    dumaArticle65RegionalFreeAirtimeMinimumMet 60 15 = true ∧
-    dumaArticle65RegionalFreeAirtimeMinimumMet 60 14 = false ∧
-    dumaArticle65RegionalFreeAirtimeMinimumMet 120 30 = true ∧
-    dumaArticle65RegionalFreeAirtimeMinimumMet 120 29 = false ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 10800 1800 = true ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 7140 1785 = true ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 7140 1784 = false ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 3600 900 = true ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 3600 899 = false ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 7200 1800 = true ∧
+    dumaArticle65RegionalFreeAirtimeMinimumMet 7200 1799 = false ∧
     dumaArticle65AdditionalElectionCandidateAirtimeMinimumMet 10 = true ∧
     dumaArticle65AdditionalElectionCandidateAirtimeMinimumMet 9 = false := by
   decide

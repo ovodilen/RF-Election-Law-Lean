@@ -307,24 +307,34 @@ donors is transferred to federal budget revenue. Banks transfer an account's
 remaining balance after the sixty-day post-voting period. -/
 
 def dumaArticle75UnspentFundsMustBeDistributedToDonors
+    (postVotingOrRegistrationTerminationEventOccurred : Bool)
     (unspentBalanceExists : Bool)
     (finalFinancialReportNotYetSubmitted : Bool) : Bool :=
-  unspentBalanceExists && finalFinancialReportNotYetSubmitted
+  postVotingOrRegistrationTerminationEventOccurred &&
+    unspentBalanceExists && finalFinancialReportNotYetSubmitted
 
 def dumaArticle75NonReturnableRemainderToBudgetRequired
     (unspentBalanceNotReturnableToDonors : Bool) : Bool :=
   unspentBalanceNotReturnableToDonors
 
-def dumaArticle75BankTransferOfRemainingBalanceOnTime
-    (daysAfterVoting : Nat) : Bool :=
-  decide (daysAfterVoting ≤ dumaArticle75RemainingFundsTransferDeadlineDays)
+/-- The bank's statutory transfer-and-closure trigger arises once 60 days
+have elapsed since voting day; it is not a deadline that expires on day 60. -/
+def dumaArticle75BankMustTransferAndCloseRemainingAccount
+    (daysElapsedSinceVoting : Nat)
+    (remainingBalanceExists : Bool) : Bool :=
+  decide (daysElapsedSinceVoting ≥ dumaArticle75RemainingFundsTransferDeadlineDays) &&
+    remainingBalanceExists
 
 theorem duma_article75_unspent_funds_and_bank_transfer :
-    dumaArticle75UnspentFundsMustBeDistributedToDonors true true = true ∧
-    dumaArticle75UnspentFundsMustBeDistributedToDonors true false = false ∧
+    dumaArticle75UnspentFundsMustBeDistributedToDonors true true true = true ∧
+    dumaArticle75UnspentFundsMustBeDistributedToDonors false true true = false ∧
+    dumaArticle75UnspentFundsMustBeDistributedToDonors true false true = false ∧
+    dumaArticle75UnspentFundsMustBeDistributedToDonors true true false = false ∧
     dumaArticle75NonReturnableRemainderToBudgetRequired true = true ∧
-    dumaArticle75BankTransferOfRemainingBalanceOnTime 60 = true ∧
-    dumaArticle75BankTransferOfRemainingBalanceOnTime 61 = false := by
+    dumaArticle75BankMustTransferAndCloseRemainingAccount 59 true = false ∧
+    dumaArticle75BankMustTransferAndCloseRemainingAccount 60 true = true ∧
+    dumaArticle75BankMustTransferAndCloseRemainingAccount 61 true = true ∧
+    dumaArticle75BankMustTransferAndCloseRemainingAccount 60 false = false := by
   decide
 
 /-! Article 76 — financial accountability of commissions. The precinct,

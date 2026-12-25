@@ -1,4 +1,5 @@
 import RFElectionLaw.LegalNorm
+import RFElectionLaw.Duma.DeadlineSemantics
 
 namespace RFElectionLaw.Duma
 open RFElectionLaw.LegalNorm
@@ -69,14 +70,38 @@ def dumaArticle5NormP8 : Norm := {
   quote := "8. Если на части территории Российской Федерации введено военное положение, выборы депутатов Государственной Думы на такой ча"
 }
 
-def dumaElectionAppointmentLeadInRange (daysBeforeVoting : Nat) : Bool := decide (90 ≤ daysBeforeVoting ∧ daysBeforeVoting ≤ 110)
-def dumaAppointmentDecisionPublicationWithinFiveDays (daysAfterDecision : Nat) : Bool := decide (daysAfterDecision ≤ 5)
-def dumaCentralElectionCommissionPublicationWithinSevenDays (daysAfterDeadline : Nat) : Bool := decide (daysAfterDeadline ≤ 7)
+/-- Article 5(2): "not earlier than 110 days and not later than 90 days
+before voting", interpreted under Federal Law 67-FZ Article 11.1(2)-(3). -/
+def dumaElectionAppointmentLeadInRange (daysBeforeVoting : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent daysBeforeVoting 90 &&
+    RFElectionLaw.Duma.Deadlines.notEarlierThanCalendarDaysBeforeEvent daysBeforeVoting 110
+
+def dumaAppointmentDecisionPublicationWithinFiveDays (daysAfterDecision : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent daysAfterDecision 5
+
+def dumaCentralElectionCommissionPublicationWithinSevenDays (daysAfterDeadline : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent daysAfterDeadline 7
 def dumaEarlyDissolutionElectionWindowMonths : Nat := 3
 def dumaQuarterShortenedDays (days : Nat) : Nat := (3 * days + 2) / 4
-theorem duma_appointment_window_includes_both_limits : dumaElectionAppointmentLeadInRange 90 = true ∧ dumaElectionAppointmentLeadInRange 110 = true ∧ dumaElectionAppointmentLeadInRange 89 = false ∧ dumaElectionAppointmentLeadInRange 111 = false := by decide
-theorem duma_appointment_publication_deadline_is_five_days : dumaAppointmentDecisionPublicationWithinFiveDays 5 = true ∧ dumaAppointmentDecisionPublicationWithinFiveDays 6 = false := by decide
-theorem duma_cec_publication_deadline_is_seven_days : dumaCentralElectionCommissionPublicationWithinSevenDays 7 = true ∧ dumaCentralElectionCommissionPublicationWithinSevenDays 8 = false := by decide
+theorem duma_appointment_window_includes_both_limits :
+    dumaElectionAppointmentLeadInRange 91 = true ∧
+    dumaElectionAppointmentLeadInRange 111 = true ∧
+    dumaElectionAppointmentLeadInRange 90 = false ∧
+    dumaElectionAppointmentLeadInRange 112 = false := by decide
+
+theorem duma_appointment_publication_deadline_is_five_days :
+    dumaAppointmentDecisionPublicationWithinFiveDays 0 = false ∧
+    dumaAppointmentDecisionPublicationWithinFiveDays 1 = true ∧
+    dumaAppointmentDecisionPublicationWithinFiveDays 5 = true ∧
+    dumaAppointmentDecisionPublicationWithinFiveDays 6 = true ∧
+    dumaAppointmentDecisionPublicationWithinFiveDays 7 = false := by decide
+
+theorem duma_cec_publication_deadline_is_seven_days :
+    dumaCentralElectionCommissionPublicationWithinSevenDays 0 = false ∧
+    dumaCentralElectionCommissionPublicationWithinSevenDays 1 = true ∧
+    dumaCentralElectionCommissionPublicationWithinSevenDays 7 = true ∧
+    dumaCentralElectionCommissionPublicationWithinSevenDays 8 = true ∧
+    dumaCentralElectionCommissionPublicationWithinSevenDays 9 = false := by decide
 theorem duma_quarter_shortening_rounds_half_up : dumaQuarterShortenedDays 2 = 2 ∧ dumaQuarterShortenedDays 6 = 5 ∧ dumaQuarterShortenedDays 10 = 8 := by decide
 
 def dumaArticle5Coverage : ArticleCoverage := {

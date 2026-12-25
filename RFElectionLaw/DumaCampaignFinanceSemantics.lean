@@ -90,8 +90,6 @@ structure DumaArticle62ImageVoiceCase where
   otherPersonAgeOnVotingDay : Nat
   otherPersonWrittenConsent : Option Bool
   otherPersonHasNoStatutoryDisqualification : Option Bool
-  syntheticOrAIgenerated : Bool
-  subjectIsFictionalOrDeceased : Bool
   deriving Repr
 
 def dumaArticle62ImageVoiceUseAssessment
@@ -161,28 +159,28 @@ theorem duma_article62_synthetic_image_voice_requires_article_9_1_case :
         otherPersonIsRussianCitizen := false, otherPersonAgeOnVotingDay := 0,
         otherPersonWrittenConsent := none,
         otherPersonHasNoStatutoryDisqualification := none,
-        syntheticOrAIgenerated := true, subjectIsFictionalOrDeceased := true } =
+         } =
         .satisfied ∧
     dumaArticle62ImageVoiceUseAssessment
       { depictsPartyNomineeOrCandidateHimself := false,
         otherPersonIsRussianCitizen := true, otherPersonAgeOnVotingDay := 18,
         otherPersonWrittenConsent := some true,
         otherPersonHasNoStatutoryDisqualification := some true,
-        syntheticOrAIgenerated := true, subjectIsFictionalOrDeceased := false } =
+         } =
         .satisfied ∧
     dumaArticle62ImageVoiceUseAssessment
       { depictsPartyNomineeOrCandidateHimself := false,
         otherPersonIsRussianCitizen := true, otherPersonAgeOnVotingDay := 18,
         otherPersonWrittenConsent := some false,
         otherPersonHasNoStatutoryDisqualification := some true,
-        syntheticOrAIgenerated := true, subjectIsFictionalOrDeceased := false } =
+         } =
         .violated ∧
     dumaArticle62ImageVoiceUseAssessment
       { depictsPartyNomineeOrCandidateHimself := false,
         otherPersonIsRussianCitizen := false, otherPersonAgeOnVotingDay := 25,
         otherPersonWrittenConsent := some true,
         otherPersonHasNoStatutoryDisqualification := some true,
-        syntheticOrAIgenerated := true, subjectIsFictionalOrDeceased := true } =
+         } =
         .violated := by
   decide
 
@@ -512,7 +510,7 @@ def dumaRegionalPartyFundSpendingLimitMillionRubles
   else if registeredVotersInSubject ≤ 5000000 then 55
   else 100
 
-def dumaRegionalPartyFundProratedCapMillionRubles
+def dumaRegionalPartyFundProratedCapRubles
     (registeredVotersInSubject totalSingleMemberDistricts
       districtsCoveredByRegionalGroup : Nat) : Option Nat :=
   if totalSingleMemberDistricts = 0 then none
@@ -520,7 +518,7 @@ def dumaRegionalPartyFundProratedCapMillionRubles
   else
     some
       (dumaRegionalPartyFundSpendingLimitMillionRubles
-        registeredVotersInSubject * districtsCoveredByRegionalGroup /
+        registeredVotersInSubject * 1000000 * districtsCoveredByRegionalGroup /
           totalSingleMemberDistricts)
 
 inductive DumaElectionFundPurpose where
@@ -568,7 +566,7 @@ theorem duma_article71_regional_fund_caps_match_voter_brackets :
     dumaRegionalPartyFundSpendingLimitMillionRubles 2000001 = 55 ∧
     dumaRegionalPartyFundSpendingLimitMillionRubles 5000000 = 55 ∧
     dumaRegionalPartyFundSpendingLimitMillionRubles 5000001 = 100 ∧
-    dumaRegionalPartyFundProratedCapMillionRubles 100000 10 5 = some 7 := by
+    dumaRegionalPartyFundProratedCapRubles 100000 10 5 = some 7500000 := by
   decide
 
 theorem duma_article71_regional_and_candidate_donor_caps :

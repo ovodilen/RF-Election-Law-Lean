@@ -43,6 +43,14 @@ def noLaterThanCalendarDaysBeforeEvent
   paragraphAllows
     (query .beforeEvent calendarDaysBeforeEvent 0 requiredDays)
 
+/-- A status or action required on the exact statutory date "N days before
+the event" uses the exact-date form of Article 11.1(2). -/
+def exactlyCalendarDaysBeforeEvent
+    (calendarDaysBeforeEvent requiredDays : Nat) : Bool :=
+  paragraphAllows
+    ({ query .beforeEvent calendarDaysBeforeEvent 0 requiredDays with
+      beforeMode := .exactly })
+
 /-- "Not earlier than N days before the event": Article 11.1(3) makes the
 first permissible date the date after which exactly N days remain, i.e.
 offset N+1 before the event. Dates closer to the event are also permitted. -/
@@ -63,6 +71,13 @@ theorem no_later_than_calendar_days_before_event_uses_n_plus_one :
     noLaterThanCalendarDaysBeforeEvent 5 4 = true ∧
     noLaterThanCalendarDaysBeforeEvent 4 4 = false ∧
     noLaterThanCalendarDaysBeforeEvent 6 4 = true := by
+  decide
+
+theorem exactly_calendar_days_before_event_uses_n_plus_one :
+    exactlyCalendarDaysBeforeEvent 5 4 = false ∧
+    exactlyCalendarDaysBeforeEvent 4 4 = false ∧
+    exactlyCalendarDaysBeforeEvent 6 4 = true ∧
+    exactlyCalendarDaysBeforeEvent 7 4 = false := by
   decide
 
 theorem not_earlier_than_calendar_days_before_event_uses_n_plus_one :

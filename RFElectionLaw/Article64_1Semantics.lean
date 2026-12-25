@@ -66,13 +66,13 @@ def article64_1DecisionAuthorityAssessment
   match facts.scope, facts.authority with
   | .federalElectionOrRussianReferendum, .centralElectionCommission =>
       .satisfied
-  | .federalElectionOrRussianReferendum, _, _, _, _, _ => .violated
+  | .federalElectionOrRussianReferendum, _ => .violated
   | .subjectElectionOrReferendum, .subjectElectionCommission =>
       match facts.regionalSystemPreviouslyUsedAtFederalElection with
       | some true => assessmentOf facts.cecNotifiedOfRegionalDecision
       | some false => assessmentOf facts.cecCoordinationObtained
       | none => .unresolved
-  | .subjectElectionOrReferendum, _, _, _, _, _ => .violated
+  | .subjectElectionOrReferendum, _ => .violated
   | .federalTerritoryOrLocalElection, .subjectElectionCommission =>
       assessmentOf facts.cecCoordinationObtained
   | .federalTerritoryOrLocalElection, .organisingTerritorialCommission =>

@@ -311,6 +311,14 @@ def dumaArticle12SubjectReceivesMinimumOneDistrict
     subjectVoters * dumaArticle12SingleMemberDistrictCount <
       totalRegisteredVoters)
 
+/-- Part 5's remainder round is restricted to subjects whose exact primary
+quotient is strictly greater than one. -/
+def dumaArticle12SubjectEligibleForPrimaryRemainderAllocation
+    (totalRegisteredVoters subjectVoters : Nat) : Bool :=
+  decide (totalRegisteredVoters > 0 ∧
+    subjectVoters * dumaArticle12SingleMemberDistrictCount >
+      totalRegisteredVoters)
+
 /-- Remainders from one apportionment round share a denominator, so their
 numerators can be compared directly. Equality is reported separately below. -/
 def dumaArticle12LargestRemainderHasPriority
@@ -486,6 +494,10 @@ theorem duma_article12_exact_primary_quota_and_minimum_district :
     dumaArticle12SubjectPreliminaryDistrictCount 226 2 = some 1 ∧
     dumaArticle12SubjectRemainder 226 2 = some 224 ∧
     dumaArticle12SubjectReceivesMinimumOneDistrict 226 2 = false ∧
+    dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 226 1 = false ∧
+    dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 226 2 = true ∧
+    dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 225 1 = false ∧
+    dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 225 2 = true ∧
     dumaArticle12LargestRemainderHasPriority 225 224 = true ∧
     dumaArticle12CompareRemainders 225 224 = .higher ∧
     dumaArticle12CompareRemainders 224 224 = .equal := by

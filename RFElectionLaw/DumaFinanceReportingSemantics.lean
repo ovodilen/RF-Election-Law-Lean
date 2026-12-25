@@ -254,7 +254,7 @@ def dumaArticle74PublicDisclosureLegalEntityDonationRequired
   decide (donationRubles >
     (match fundType with
      | .politicalParty => 200000
-     | .regionalBranch | .candidate => 50000)
+     | .regionalBranch | .candidate => 50000))
 
 def dumaArticle74PublicDisclosureCitizenDonationCountRequired
     (citizenDonationRubles : Nat) : Bool :=

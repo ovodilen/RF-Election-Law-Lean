@@ -25,6 +25,7 @@ def dumaVotingResultsProvisionIds : List String :=
   dumaArticle77Coverage.expectedProvisionIds ++
   dumaArticle78Coverage.expectedProvisionIds ++
   dumaArticle79Coverage.expectedProvisionIds ++
+  dumaArticle80_1Coverage.expectedProvisionIds ++
   dumaArticle81Coverage.expectedProvisionIds ++
   dumaArticle82Coverage.expectedProvisionIds ++
   dumaArticle83Coverage.expectedProvisionIds ++
@@ -42,13 +43,14 @@ def dumaVotingResultsProvisionIds : List String :=
   dumaArticle95Coverage.expectedProvisionIds
 
 theorem duma_voting_results_provision_count_is_exact :
-    dumaVotingResultsProvisionIds.length = 238 := by
+    dumaVotingResultsProvisionIds.length = 244 := by
   decide
 
 theorem duma_voting_results_article_coverages_are_valid :
     dumaArticle77Coverage.valid = true ∧
     dumaArticle78Coverage.valid = true ∧
     dumaArticle79Coverage.valid = true ∧
+    dumaArticle80_1Coverage.valid = true ∧
     dumaArticle81Coverage.valid = true ∧
     dumaArticle82Coverage.valid = true ∧
     dumaArticle83Coverage.valid = true ∧
@@ -130,6 +132,79 @@ theorem duma_article79_booklet_and_printing_limits :
     dumaArticle79PrintedBallotExcessWithinOnePointFivePercent 1015 1000 = true ∧
     dumaArticle79PrintedBallotExcessWithinOnePointFivePercent 1016 1000 = false ∧
     dumaArticle79PrintedBallotExcessWithinOnePointFivePercent 999 1000 = false := by
+  decide
+
+/-! Article 80.1 — multi-day voting. The Central Election Commission
+may decide on two or three consecutive days, within ten days after official
+publication of the election appointment, and the decision is not reviewable.
+All pre/post voting deadlines are anchored to the last voting day. Counting
+starts only after the final day's close. Early voting and the Article 83(18)
+outside-premises procedure are prohibited in this multi-day regime. -/
+
+def dumaArticle80_1ConsecutiveVotingDaysAllowed (votingDays : Nat) : Bool :=
+  decide (votingDays ≥ 2 ∧ votingDays ≤ dumaArticle80_1MaximumConsecutiveVotingDays)
+
+def dumaArticle80_1CECDecisionOnTime (daysAfterAppointmentPublication : Nat) : Bool :=
+  decide (daysAfterAppointmentPublication ≤ dumaArticle80_1CikDecisionDeadlineDays)
+
+def dumaArticle80_1DecisionPermitted
+    (votingDays daysAfterAppointmentPublication : Nat)
+    (decisionWasRevised : Bool) : Bool :=
+  dumaArticle80_1ConsecutiveVotingDaysAllowed votingDays &&
+    dumaArticle80_1CECDecisionOnTime daysAfterAppointmentPublication &&
+    !decisionWasRevised
+
+def dumaArticle80_1DeadlineAnchorIsLastVotingDay
+    (actionOccursAfterVoting : Bool)
+    (daysAfterLastVotingDay : Nat)
+    (statutoryDeadlineDays : Nat) : Bool :=
+  !actionOccursAfterVoting || decide (daysAfterLastVotingDay ≤ statutoryDeadlineDays)
+
+def dumaArticle80_1CountingMayStart
+    (votingDayIsFinalDay : Bool)
+    (finalDayVotingHasClosed : Bool) : Bool :=
+  votingDayIsFinalDay && finalDayVotingHasClosed
+
+def dumaArticle80_1EarlyVotingPermitted
+    (multiDayDecisionAdopted : Bool) : Bool :=
+  !multiDayDecisionAdopted
+
+def dumaArticle80_1Article83OutsideVotingPermitted
+    (multiDayDecisionAdopted : Bool) : Bool :=
+  !multiDayDecisionAdopted
+
+def dumaArticle80_1AdditionalVotingMethodsPermitted
+    (cecDecisionExists : Bool)
+    (additionalMethodIncludedInDecision : Bool) : Bool :=
+  cecDecisionExists && additionalMethodIncludedInDecision
+
+theorem duma_article80_1_multi_day_limit_and_decision_deadline :
+    dumaArticle80_1ConsecutiveVotingDaysAllowed 2 = true ∧
+    dumaArticle80_1ConsecutiveVotingDaysAllowed 3 = true ∧
+    dumaArticle80_1ConsecutiveVotingDaysAllowed 1 = false ∧
+    dumaArticle80_1ConsecutiveVotingDaysAllowed 4 = false ∧
+    dumaArticle80_1CECDecisionOnTime 10 = true ∧
+    dumaArticle80_1CECDecisionOnTime 11 = false ∧
+    dumaArticle80_1DecisionPermitted 3 10 false = true ∧
+    dumaArticle80_1DecisionPermitted 3 10 true = false ∧
+    dumaArticle80_1DecisionPermitted 4 5 false = false := by
+  decide
+
+theorem duma_article80_1_last_day_anchor_and_count_start :
+    dumaArticle80_1DeadlineAnchorIsLastVotingDay true 14 14 = true ∧
+    dumaArticle80_1DeadlineAnchorIsLastVotingDay true 15 14 = false ∧
+    dumaArticle80_1CountingMayStart false true = false ∧
+    dumaArticle80_1CountingMayStart true false = false ∧
+    dumaArticle80_1CountingMayStart true true = true := by
+  decide
+
+theorem duma_article80_1_prevents_conflicting_early_and_mobile_voting :
+    dumaArticle80_1EarlyVotingPermitted true = false ∧
+    dumaArticle80_1Article83OutsideVotingPermitted true = false ∧
+    dumaArticle80_1EarlyVotingPermitted false = true ∧
+    dumaArticle80_1Article83OutsideVotingPermitted false = true ∧
+    dumaArticle80_1AdditionalVotingMethodsPermitted true true = true ∧
+    dumaArticle80_1AdditionalVotingMethodsPermitted false true = false := by
   decide
 
 /-! Article 81 — ordinary voting hours are 08:00 through 20:00 local time.
@@ -695,7 +770,9 @@ theorem duma_article89_full_group_and_additional_distribution_rules :
     dumaArticle89GroupEligibleForFirstExtraRound true true = true ∧
     dumaArticle89GroupEligibleForFirstExtraRound false true = false ∧
     dumaArticle89AdditionalRegionalGroupMandatePriority 2 100 3 100 = true ∧
-    dumaArticle89AdditionalRegionalGroupMandatePriority 2 100 2 150 = true ∧
+    dumaArticle89AdditionalRegionalGroupMandatePriority 2 150 2 100 = true ∧
+    dumaArticle89AdditionalRegionalGroupMandatePriority 2 100 2 150 = false ∧
+    dumaArticle89AdditionalRegionalGroupMandatePriority 1 200 2 100 = true ∧
     dumaArticle89AdditionalFederalListMandatePriority 2 100 3 100 = true ∧
     dumaArticle89VacantMandateFilledWithinOriginalGroup true = true ∧
     dumaArticle89VacantMandateRequiresSameListRedistribution false true = true ∧

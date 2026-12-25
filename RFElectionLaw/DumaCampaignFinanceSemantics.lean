@@ -260,7 +260,18 @@ def dumaArticle65RegionalFreeAirtimeMinimumMet
   if totalBroadcastSecondsPerDay < 7200 then
     decide (freeAirtimeSecondsPerWorkday * 4 ≥ totalBroadcastSecondsPerDay)
   else
-    decide (freeAirtimeSecondsPerWorkday ≥ 1800)
+    decide (freeAirtimeSecondsPerWorkday ≥
+      dumaArticle65RegionalBroadcasterFreeAirtimeMinutesPerWorkday * 60)
+
+/-- Registered parties and candidates have a duty to take part in the
+joint campaign events; non-duty actors are outside this requirement. -/
+def dumaArticle65JointCampaignParticipationAssessment
+    (participantHasStatutoryDuty : Bool)
+    (participatedInJointCampaign : Option Bool) : Assessment :=
+  if participantHasStatutoryDuty then
+    assessmentOf participatedInJointCampaign
+  else
+    .notApplicable
 
 def dumaArticle65AdditionalElectionCandidateAirtimeMinimumMet
     (freeAirtimeMinutesPerWorkday : Nat) : Bool :=
@@ -313,6 +324,10 @@ theorem duma_article65_free_airtime_minima_and_small_broadcaster_exception :
     dumaArticle65RegionalFreeAirtimeMinimumMet 3600 899 = false ∧
     dumaArticle65RegionalFreeAirtimeMinimumMet 7200 1800 = true ∧
     dumaArticle65RegionalFreeAirtimeMinimumMet 7200 1799 = false ∧
+    dumaArticle65JointCampaignParticipationAssessment true (some true) = .satisfied ∧
+    dumaArticle65JointCampaignParticipationAssessment true (some false) = .violated ∧
+    dumaArticle65JointCampaignParticipationAssessment true none = .unresolved ∧
+    dumaArticle65JointCampaignParticipationAssessment false none = .notApplicable ∧
     dumaArticle65AdditionalElectionCandidateAirtimeMinimumMet 10 = true ∧
     dumaArticle65AdditionalElectionCandidateAirtimeMinimumMet 9 = false := by
   decide

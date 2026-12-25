@@ -772,6 +772,8 @@ theorem duma_article89_full_group_and_additional_distribution_rules :
     dumaArticle89AdditionalRegionalGroupMandatePriority 2 100 3 100 = true ∧
     dumaArticle89AdditionalRegionalGroupMandatePriority 2 150 2 100 = true ∧
     dumaArticle89AdditionalRegionalGroupMandatePriority 2 100 2 150 = false ∧
+    dumaArticle89AdditionalRegionalGroupMandatePriority 2 200 1 100 = true ∧
+    dumaArticle89AdditionalRegionalGroupMandatePriority 1 100 2 200 = false ∧
     dumaArticle89AdditionalRegionalGroupMandatePriority 1 200 2 100 = true ∧
     dumaArticle89AdditionalFederalListMandatePriority 2 100 3 100 = true ∧
     dumaArticle89VacantMandateFilledWithinOriginalGroup true = true ∧

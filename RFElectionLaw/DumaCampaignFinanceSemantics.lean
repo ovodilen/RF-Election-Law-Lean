@@ -619,6 +619,32 @@ def dumaArticle71AdditionalNominationCase
     additionalDistrictCandidateUnderArticle51_14 ||
     additionalDistrictCandidateUnderArticle56_7
 
+def dumaArticle71AdjustedFundMaximumSpendingKopecks
+    (fundType : DumaElectionFundType)
+    (registeredVotersInSubject : Nat)
+    (additionalFederalListUnderArticle50_11 : Bool)
+    (additionalDistrictCandidateUnderArticle51_14 : Bool)
+    (additionalDistrictCandidateUnderArticle56_7 : Bool) : Nat :=
+  dumaElectionFundMaximumSpendingKopecks fundType registeredVotersInSubject
+    (dumaArticle71AdditionalNominationCase
+      additionalFederalListUnderArticle50_11
+      additionalDistrictCandidateUnderArticle51_14
+      additionalDistrictCandidateUnderArticle56_7)
+
+def dumaArticle71RegionalGroupProratedSpendingAllowed
+    (registeredVotersInSubject totalSingleMemberDistricts
+      districtsCoveredByRegionalGroup spendingKopecks : Nat)
+    (additionalFederalListUnderArticle50_11 : Bool)
+    (additionalDistrictCandidateUnderArticle51_14 : Bool)
+    (additionalDistrictCandidateUnderArticle56_7 : Bool) : Option Bool :=
+  dumaRegionalPartyFundProratedSpendingWithinCap
+    registeredVotersInSubject totalSingleMemberDistricts
+    districtsCoveredByRegionalGroup spendingKopecks
+    (dumaArticle71AdditionalNominationCase
+      additionalFederalListUnderArticle50_11
+      additionalDistrictCandidateUnderArticle51_14
+      additionalDistrictCandidateUnderArticle56_7)
+
 def dumaPartyMustCreateOwnElectionFund
     (nominatedFederalList : Bool) : Bool :=
   nominatedFederalList
@@ -720,6 +746,13 @@ theorem duma_article71_fund_purpose_and_use_restrictions :
     dumaArticle71AdditionalNominationCase false true false = true ∧
     dumaArticle71AdditionalNominationCase false false true = true ∧
     dumaArticle71AdditionalNominationCase false false false = false ∧
+    dumaArticle71AdjustedFundMaximumSpendingKopecks .politicalParty 0 true false false = 105000000000 ∧
+    dumaArticle71AdjustedFundMaximumSpendingKopecks .candidate 0 false true false = 6000000000 ∧
+    dumaArticle71AdjustedFundMaximumSpendingKopecks .regionalBranch 100000 false false true = 2250000000 ∧
+    dumaArticle71RegionalGroupProratedSpendingAllowed
+      100000 10 5 1125000000 false false true = some true ∧
+    dumaArticle71RegionalGroupProratedSpendingAllowed
+      100000 10 5 1125000001 false false true = some false ∧
     dumaPartyMustCreateOwnElectionFund true = true ∧
     dumaPartyMustCreateOwnElectionFund false = false ∧
     dumaRegionalBranchMayCreateOwnElectionFund true true true = true ∧

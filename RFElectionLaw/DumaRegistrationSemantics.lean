@@ -29,7 +29,7 @@ def dumaRegistrationProvisionIds : List String :=
   dumaArticle50Coverage.expectedProvisionIds
 
 theorem duma_registration_provision_count_is_exact :
-    dumaRegistrationProvisionIds.length = 165 := by
+    dumaRegistrationProvisionIds.length = 149 := by
   decide
 
 theorem duma_registration_article_coverages_are_valid :

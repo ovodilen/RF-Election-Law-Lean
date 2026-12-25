@@ -572,6 +572,7 @@ def dumaElectionFundPurposeAllowed
   | .politicalParty, .unrelatedExpense => false
   | .candidate, .unrelatedExpense => false
   | .regionalBranch, .campaignAgitationExceptExcludedNationalMedia => true
+  | .regionalBranch, .informationOrConsultingService => true
   | .regionalBranch, .otherDirectCampaignExpense => true
   | .regionalBranch, _ => false
   | .politicalParty, _ => true
@@ -621,6 +622,17 @@ def dumaArticle71AdditionalNominationCase
 def dumaPartyMustCreateOwnElectionFund
     (nominatedFederalList : Bool) : Bool :=
   nominatedFederalList
+
+/-- A regional party branch may create a separate fund only when it is
+registered in the relevant subject, the federal list contains a matching
+regional group, and the party's competent governing body has authorised it. -/
+def dumaRegionalBranchMayCreateOwnElectionFund
+    (branchRegisteredInSubject : Bool)
+    (matchingRegionalGroupInFederalList : Bool)
+    (authorisedPartyDecisionExists : Bool) : Bool :=
+  branchRegisteredInSubject &&
+    matchingRegionalGroupInFederalList &&
+    authorisedPartyDecisionExists
 
 def dumaCandidateMustCreateOwnElectionFund
     (nominatedInSingleMemberDistrict : Bool)
@@ -690,7 +702,7 @@ theorem duma_article71_fund_purpose_and_use_restrictions :
     dumaElectionFundPurposeAllowed .regionalBranch .campaignAgitationExceptExcludedNationalMedia = true ∧
     dumaElectionFundPurposeAllowed .regionalBranch .otherDirectCampaignExpense = true ∧
     dumaElectionFundPurposeAllowed .regionalBranch .signatureCollection = false ∧
-    dumaElectionFundPurposeAllowed .regionalBranch .informationOrConsultingService = false ∧
+    dumaElectionFundPurposeAllowed .regionalBranch .informationOrConsultingService = true ∧
     dumaElectionFundPurposeAllowed .regionalBranch .paidAirtimeOnAllRussianBroadcaster = false ∧
     dumaElectionFundPurposeAllowed .regionalBranch .paidPrintSpaceInAllRussianPeriodical = false ∧
     dumaElectionFundPurposeAllowed .regionalBranch .unrelatedExpense = false ∧
@@ -710,6 +722,10 @@ theorem duma_article71_fund_purpose_and_use_restrictions :
     dumaArticle71AdditionalNominationCase false false false = false ∧
     dumaPartyMustCreateOwnElectionFund true = true ∧
     dumaPartyMustCreateOwnElectionFund false = false ∧
+    dumaRegionalBranchMayCreateOwnElectionFund true true true = true ∧
+    dumaRegionalBranchMayCreateOwnElectionFund false true true = false ∧
+    dumaRegionalBranchMayCreateOwnElectionFund true false true = false ∧
+    dumaRegionalBranchMayCreateOwnElectionFund true true false = false ∧
     dumaCandidateMustCreateOwnElectionFund true false = true ∧
     dumaCandidateMustCreateOwnElectionFund false true = false := by
   decide

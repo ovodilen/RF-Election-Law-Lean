@@ -415,21 +415,63 @@ theorem duma_article12_district_structure_and_scheme_deadline :
 /-! Article 14 — precinct-formation deadlines. The ordinary and exceptional
 routes are distinct, as are foreign precinct formation and notification. -/
 
-def dumaArticle14OrdinarySiteFormationOnTime (daysBeforeVoting : Nat) : Bool :=
+/-- Ordinary deadlines refer to the voting day and, under Article 80.1(2),
+are measured from the last voting day. -/
+def dumaArticle14OrdinarySiteFormationOnTime (daysBeforeLastVotingDay : Nat) : Bool :=
   RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
-    daysBeforeVoting dumaArticle14OrdinarySiteFormationLeadDays
+    daysBeforeLastVotingDay dumaArticle14OrdinarySiteFormationLeadDays
 
-def dumaArticle14ExceptionalSiteFormationOnTime (daysBeforeVoting : Nat) : Bool :=
+/-- The exceptional three-day route expressly refers to the first voting day. -/
+def dumaArticle14ExceptionalSiteFormationOnTime (daysBeforeFirstVotingDay : Nat) : Bool :=
   RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
-    daysBeforeVoting dumaArticle14ExceptionalSiteFormationLeadDays
+    daysBeforeFirstVotingDay dumaArticle14ExceptionalSiteFormationLeadDays
 
-def dumaArticle14OverseasSiteFormationOnTime (daysBeforeVoting : Nat) : Bool :=
+def dumaArticle14OverseasSiteFormationOnTime (daysBeforeLastVotingDay : Nat) : Bool :=
   RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
-    daysBeforeVoting dumaArticle14OverseasSiteFormationLeadDays
+    daysBeforeLastVotingDay dumaArticle14OverseasSiteFormationLeadDays
 
-def dumaArticle14OverseasNotificationOnTime (daysBeforeVoting : Nat) : Bool :=
+/-- Exceptional overseas precinct formation is due five days before the
+first voting day, not the last voting day. -/
+def dumaArticle14ExceptionalOverseasSiteFormationOnTime
+    (daysBeforeFirstVotingDay : Nat) : Bool :=
   RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
-    daysBeforeVoting dumaArticle14OverseasNotificationLeadDays
+    daysBeforeFirstVotingDay 5
+
+def dumaArticle14OverseasNotificationOnTime (daysBeforeLastVotingDay : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeLastVotingDay dumaArticle14OverseasNotificationLeadDays
+
+/-- The exceptional overseas-precinct notification is due three days
+before the first voting day. -/
+def dumaArticle14ExceptionalOverseasNotificationOnTime
+    (daysBeforeFirstVotingDay : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeFirstVotingDay 3
+
+/-- Absolute-date variants select the statutory endpoint for multi-day voting. -/
+def dumaArticle14OrdinarySiteFormationForVotingPeriod
+    (period : RFElectionLaw.Duma.Deadlines.DumaVotingPeriod)
+    (actionDay : Nat) : Option Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanNDaysBeforeLastVotingDay
+    period actionDay dumaArticle14OrdinarySiteFormationLeadDays
+
+def dumaArticle14ExceptionalSiteFormationForVotingPeriod
+    (period : RFElectionLaw.Duma.Deadlines.DumaVotingPeriod)
+    (actionDay : Nat) : Option Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanNDaysBeforeFirstVotingDay
+    period actionDay dumaArticle14ExceptionalSiteFormationLeadDays
+
+def dumaArticle14ExceptionalOverseasSiteFormationForVotingPeriod
+    (period : RFElectionLaw.Duma.Deadlines.DumaVotingPeriod)
+    (actionDay : Nat) : Option Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanNDaysBeforeFirstVotingDay
+    period actionDay 5
+
+def dumaArticle14ExceptionalOverseasNotificationForVotingPeriod
+    (period : RFElectionLaw.Duma.Deadlines.DumaVotingPeriod)
+    (actionDay : Nat) : Option Bool :=
+  RFElectionLaw.Duma.Deadlines.noLaterThanNDaysBeforeFirstVotingDay
+    period actionDay 3
 
 def dumaArticle14SiteListClarificationOnTime (daysAfterRequest : Nat) : Bool :=
   RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
@@ -448,6 +490,10 @@ theorem duma_article14_precinct_deadlines_are_exact :
     dumaArticle14OverseasSiteFormationOnTime 50 = false ∧
     dumaArticle14OverseasNotificationOnTime 41 = true ∧
     dumaArticle14OverseasNotificationOnTime 40 = false ∧
+    dumaArticle14ExceptionalOverseasSiteFormationOnTime 6 = true ∧
+    dumaArticle14ExceptionalOverseasSiteFormationOnTime 5 = false ∧
+    dumaArticle14ExceptionalOverseasNotificationOnTime 4 = true ∧
+    dumaArticle14ExceptionalOverseasNotificationOnTime 3 = false ∧
     dumaArticle14SiteListClarificationOnTime 0 = false ∧
     dumaArticle14SiteListClarificationOnTime 1 = true ∧
     dumaArticle14SiteListClarificationOnTime 11 = true ∧
@@ -455,7 +501,17 @@ theorem duma_article14_precinct_deadlines_are_exact :
     dumaArticle14FallbackFormationOnTime 0 = false ∧
     dumaArticle14FallbackFormationOnTime 1 = true ∧
     dumaArticle14FallbackFormationOnTime 13 = true ∧
-    dumaArticle14FallbackFormationOnTime 14 = false := by
+    dumaArticle14FallbackFormationOnTime 14 = false ∧
+    let period : RFElectionLaw.Duma.Deadlines.DumaVotingPeriod :=
+      { firstVotingDay := 100, lastVotingDay := 102 }
+    dumaArticle14OrdinarySiteFormationForVotingPeriod period 71 = some true ∧
+    dumaArticle14OrdinarySiteFormationForVotingPeriod period 72 = some false ∧
+    dumaArticle14ExceptionalSiteFormationForVotingPeriod period 96 = some true ∧
+    dumaArticle14ExceptionalSiteFormationForVotingPeriod period 97 = some false ∧
+    dumaArticle14ExceptionalOverseasSiteFormationForVotingPeriod period 94 = some true ∧
+    dumaArticle14ExceptionalOverseasSiteFormationForVotingPeriod period 95 = some false ∧
+    dumaArticle14ExceptionalOverseasNotificationForVotingPeriod period 96 = some true ∧
+    dumaArticle14ExceptionalOverseasNotificationForVotingPeriod period 97 = some false := by
   decide
 
 /-! Article 16 — voter-list preparation, data hand-off and formalisation.
@@ -562,7 +618,11 @@ def dumaArticle18ComplaintDecisionWithinDeadline
     (votingDay : Bool)
     (daysAfterComplaint : Nat)
     (decisionMadeImmediately : Bool) : Bool :=
-  if votingDay || daysUntilVoting ≤ 3 then
+  /- Article 11.1(2): "за три дня до дня голосования" is the day
+  after which three calendar days remain, i.e. offset four from the voting
+  anchor. Article 80.1(2) makes that anchor the last voting day for deadlines
+  that do not expressly name the first day. -/
+  if votingDay || daysUntilVoting ≤ 4 then
     decisionMadeImmediately
   else
     RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
@@ -586,11 +646,12 @@ theorem duma_article18_list_inspection_and_correction_deadlines :
   decide
 
 theorem duma_article18_complaint_routes_differ_near_voting_day :
-    dumaArticle18ComplaintDecisionWithinDeadline 4 false 0 false = false ∧
-    dumaArticle18ComplaintDecisionWithinDeadline 4 false 1 false = true ∧
-    dumaArticle18ComplaintDecisionWithinDeadline 4 false 3 false = true ∧
-    dumaArticle18ComplaintDecisionWithinDeadline 4 false 4 false = true ∧
-    dumaArticle18ComplaintDecisionWithinDeadline 4 false 5 false = false ∧
+    dumaArticle18ComplaintDecisionWithinDeadline 5 false 0 false = false ∧
+    dumaArticle18ComplaintDecisionWithinDeadline 5 false 1 false = true ∧
+    dumaArticle18ComplaintDecisionWithinDeadline 5 false 3 false = true ∧
+    dumaArticle18ComplaintDecisionWithinDeadline 5 false 4 false = true ∧
+    dumaArticle18ComplaintDecisionWithinDeadline 4 false 0 true = true ∧
+    dumaArticle18ComplaintDecisionWithinDeadline 4 false 1 false = false ∧
     dumaArticle18ComplaintDecisionWithinDeadline 3 false 0 true = true ∧
     dumaArticle18ComplaintDecisionWithinDeadline 3 false 1 false = false ∧
     dumaArticle18SuccessfulAppealRequiresImmediateListCorrection true true = true ∧

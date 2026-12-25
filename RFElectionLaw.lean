@@ -4,6 +4,7 @@ import RFElectionLaw.Scope
 import RFElectionLaw.Coverage
 import RFElectionLaw.RevisionHistory
 import RFElectionLaw.Articles1_10_1
+import RFElectionLaw.Articles1_10_1Semantics
 import RFElectionLaw.Article11
 import RFElectionLaw.Article11Fallback
 import RFElectionLaw.Article11Framework
@@ -149,6 +150,7 @@ import RFElectionLaw.Article63
 import RFElectionLaw.Article63_1
 import RFElectionLaw.Article64
 import RFElectionLaw.Article64_1
+import RFElectionLaw.Article64_1Semantics
 import RFElectionLaw.Article65
 import RFElectionLaw.Article66
 import RFElectionLaw.Article67

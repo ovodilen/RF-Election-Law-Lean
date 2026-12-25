@@ -643,7 +643,7 @@ def dumaArticle71RegionalGroupProratedSpendingAllowed
   dumaRegionalPartyFundProratedSpendingWithinCap
     registeredVotersInSubject totalSingleMemberDistricts
     districtsCoveredByRegionalGroup spendingKopecks
-    (dumaArticle71AdditionalNominationCase
+    (dumaArticle71AdditionalNominationCase .regionalBranch
       additionalFederalListUnderArticle50_11
       additionalDistrictCandidateUnderArticle51_14
       additionalDistrictCandidateUnderArticle56_7)

@@ -1,4 +1,5 @@
 import RFElectionLaw.LegalNorm
+import RFElectionLaw.Duma.DeadlineSemantics
 
 namespace RFElectionLaw.Duma
 open RFElectionLaw.LegalNorm
@@ -27,8 +28,15 @@ def dumaArticle8NormP2 : Norm := {
   quote := "2. Нормативные правовые акты органов государственной власти и органов местного самоуправления, нормативные акты Центральной и"
 }
 
-def dumaCecNormativeActsOnlineWithinFiveDays (daysAfterAdoption : Nat) : Bool := decide (daysAfterAdoption ≤ 5)
-theorem duma_cec_online_publication_deadline_is_five_days : dumaCecNormativeActsOnlineWithinFiveDays 5 = true ∧ dumaCecNormativeActsOnlineWithinFiveDays 6 = false := by decide
+def dumaCecNormativeActsOnlineWithinFiveDays (daysAfterAdoption : Nat) : Bool :=
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent daysAfterAdoption 5
+
+theorem duma_cec_online_publication_deadline_is_five_days :
+    dumaCecNormativeActsOnlineWithinFiveDays 0 = false ∧
+    dumaCecNormativeActsOnlineWithinFiveDays 1 = true ∧
+    dumaCecNormativeActsOnlineWithinFiveDays 5 = true ∧
+    dumaCecNormativeActsOnlineWithinFiveDays 6 = true ∧
+    dumaCecNormativeActsOnlineWithinFiveDays 7 = false := by decide
 
 def dumaArticle8Coverage : ArticleCoverage := {
   articleNumber := 8,

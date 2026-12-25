@@ -317,12 +317,14 @@ def dumaArticle75NonReturnableRemainderToBudgetRequired
     (unspentBalanceNotReturnableToDonors : Bool) : Bool :=
   unspentBalanceNotReturnableToDonors
 
-/-- The bank's statutory transfer-and-closure trigger arises once 60 days
-have elapsed since voting day; it is not a deadline that expires on day 60. -/
+/-- Article 75(2) orders transfer and closure only after expiry of the
+60-day period counted from voting day. Day 1 is the calendar day following
+voting day; the period therefore expires at the end of day 60, and the bank's
+earliest trigger is day 61. -/
 def dumaArticle75BankMustTransferAndCloseRemainingAccount
-    (daysElapsedSinceVoting : Nat)
+    (calendarDaysAfterVotingDay : Nat)
     (remainingBalanceExists : Bool) : Bool :=
-  decide (daysElapsedSinceVoting ≥ dumaArticle75RemainingFundsTransferDeadlineDays) &&
+  decide (calendarDaysAfterVotingDay > dumaArticle75RemainingFundsTransferDeadlineDays) &&
     remainingBalanceExists
 
 theorem duma_article75_unspent_funds_and_bank_transfer :
@@ -332,9 +334,10 @@ theorem duma_article75_unspent_funds_and_bank_transfer :
     dumaArticle75UnspentFundsMustBeDistributedToDonors true true false = false ∧
     dumaArticle75NonReturnableRemainderToBudgetRequired true = true ∧
     dumaArticle75BankMustTransferAndCloseRemainingAccount 59 true = false ∧
-    dumaArticle75BankMustTransferAndCloseRemainingAccount 60 true = true ∧
+    dumaArticle75BankMustTransferAndCloseRemainingAccount 60 true = false ∧
     dumaArticle75BankMustTransferAndCloseRemainingAccount 61 true = true ∧
-    dumaArticle75BankMustTransferAndCloseRemainingAccount 60 false = false := by
+    dumaArticle75BankMustTransferAndCloseRemainingAccount 62 true = true ∧
+    dumaArticle75BankMustTransferAndCloseRemainingAccount 61 false = false := by
   decide
 
 /-! Article 76 — financial accountability of commissions. The precinct,

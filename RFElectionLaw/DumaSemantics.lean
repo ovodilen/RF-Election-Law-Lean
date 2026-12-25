@@ -277,8 +277,11 @@ theorem duma_article5_existing_appointment_rules_have_inclusive_boundaries :
 statutory five-day period. -/
 
 theorem duma_article8_existing_online_publication_rule_is_exact :
+    dumaCecNormativeActsOnlineWithinFiveDays 0 = false ∧
+    dumaCecNormativeActsOnlineWithinFiveDays 1 = true ∧
     dumaCecNormativeActsOnlineWithinFiveDays 5 = true ∧
-    dumaCecNormativeActsOnlineWithinFiveDays 6 = false := by
+    dumaCecNormativeActsOnlineWithinFiveDays 6 = true ∧
+    dumaCecNormativeActsOnlineWithinFiveDays 7 = false := by
   decide
 
 /-! Article 12 — distribution and formation of the 225 single-member

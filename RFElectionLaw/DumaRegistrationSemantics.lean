@@ -388,9 +388,9 @@ not a "no later than 35 days" deadline. -/
 def dumaArticle50TwoListPostponementTriggerReached
     (daysBeforeVoting : Nat)
     (registeredFederalListCount : Nat) : Bool :=
-  decide (daysBeforeVoting = dumaArticle50TwoListTriggerLeadDays ∧
-    registeredFederalListCount < 2)
-
+  RFElectionLaw.Duma.Deadlines.exactlyCalendarDaysBeforeEvent
+      daysBeforeVoting dumaArticle50TwoListTriggerLeadDays &&
+    decide (registeredFederalListCount < 2)
 def dumaArticle50PostponementAssessment
     (triggerReached : Bool)
     (cecDecisionPostponesVoting : Option Bool)
@@ -432,10 +432,10 @@ theorem duma_article50_registration_and_notice_deadlines :
   decide
 
 theorem duma_article50_two_list_trigger_and_postponement_limit :
-    dumaArticle50TwoListPostponementTriggerReached 35 1 = true ∧
-    dumaArticle50TwoListPostponementTriggerReached 35 2 = false ∧
-    dumaArticle50TwoListPostponementTriggerReached 36 1 = false ∧
-    dumaArticle50TwoListPostponementTriggerReached 34 1 = false ∧
+    dumaArticle50TwoListPostponementTriggerReached 36 1 = true ∧
+    dumaArticle50TwoListPostponementTriggerReached 36 2 = false ∧
+    dumaArticle50TwoListPostponementTriggerReached 35 1 = false ∧
+    dumaArticle50TwoListPostponementTriggerReached 37 1 = false ∧
     dumaArticle50PostponementAssessment true (some true) 2 = .satisfied ∧
     dumaArticle50PostponementAssessment true (some true) 3 = .violated ∧
     dumaArticle50PostponementAssessment true none 1 = .unresolved ∧

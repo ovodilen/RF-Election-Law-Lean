@@ -153,7 +153,9 @@ def dumaArticle72RemoteOpeningAssessment
   else
     match appointmentDate with
     | some date =>
-        if dumaArticle72RemoteSpecialAccountOpeningApplies date then
+        if !duma130FZAmendmentAppliesToAppointment date then
+          .notApplicable
+        else if dumaArticle72RemoteSpecialAccountOpeningApplies date then
           .satisfied
         else
           assessmentOf personalAttendanceProvided
@@ -165,7 +167,10 @@ theorem duma130fz_article72_remote_opening_has_separate_2028_gate :
     dumaArticle72RemoteSpecialAccountOpeningApplies
       { year := 2028, month := 1, day := 2 } = true ∧
     dumaArticle72RemoteOpeningAssessment
-      (some { year := 2027, month := 12, day := 31 })
+      (some { year := 2026, month := 5, day := 2 })
+      true (some false) = .notApplicable ∧
+    dumaArticle72RemoteOpeningAssessment
+      (some { year := 2026, month := 5, day := 3 })
       true (some false) = .violated ∧
     dumaArticle72RemoteOpeningAssessment
       (some { year := 2028, month := 1, day := 1 })

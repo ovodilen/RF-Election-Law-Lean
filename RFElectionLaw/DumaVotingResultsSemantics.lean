@@ -495,7 +495,7 @@ theorem duma_article88_five_percent_and_election_failure_thresholds :
     dumaArticle88ListMeetsFivePercentBarrier 49 1000 = false ∧
     dumaArticle88DistributionRoute [300, 250, 450] 1000 =
       .barrierListsOnly ∧
-    dumaArticle88DistributionRoute [500, 300, 200] 1000 =
+    dumaArticle88DistributionRoute [300, 200, 30, 20] 1000 =
       .includeBelowBarrierUntilCombinedShareExceedsHalf ∧
     dumaArticle88DistributionRoute [600, 40, 30, 30] 1000 =
       .majorityListAndBestBelowBarrier ∧
@@ -594,13 +594,14 @@ within three days, and the campaign period may be shortened by at most one
 third. -/
 
 def dumaArticle91RepeatElectionAppointmentOnTime
-    (exceptionalCase : Bool) (daysAfterRepeatElectionGround : Nat) : Bool :=
+    (exceptionalCase : Bool)
+    (monthsAfterRepeatElectionGround yearsAfterRepeatElectionGround : Nat) : Bool :=
   if exceptionalCase then
-    decide (daysAfterRepeatElectionGround ≤
-      dumaArticle91ExceptionalRepeatElectionDeadlineMonths * 30)
+    decide (monthsAfterRepeatElectionGround ≤
+      dumaArticle91ExceptionalRepeatElectionDeadlineMonths)
   else
-    decide (daysAfterRepeatElectionGround ≤
-      dumaArticle91OrdinaryRepeatElectionDeadlineYears * 365)
+    decide (yearsAfterRepeatElectionGround ≤
+      dumaArticle91OrdinaryRepeatElectionDeadlineYears)
 
 def dumaArticle91RepeatElectionNoticeOnTime (daysAfterDecision : Nat) : Bool :=
   decide (daysAfterDecision ≤ dumaArticle91RepeatElectionNoticeDeadlineDays)
@@ -614,10 +615,10 @@ def dumaArticle91ShortenedCampaignPeriodAllowed
           dumaArticle91MaximumCampaignPeriodReductionNumerator))
 
 theorem duma_article91_repeat_election_deadlines_and_campaign_length :
-    dumaArticle91RepeatElectionAppointmentOnTime true 120 = true ∧
-    dumaArticle91RepeatElectionAppointmentOnTime true 121 = false ∧
-    dumaArticle91RepeatElectionAppointmentOnTime false 365 = true ∧
-    dumaArticle91RepeatElectionAppointmentOnTime false 366 = false ∧
+    dumaArticle91RepeatElectionAppointmentOnTime true 4 0 = true ∧
+    dumaArticle91RepeatElectionAppointmentOnTime true 5 0 = false ∧
+    dumaArticle91RepeatElectionAppointmentOnTime false 0 1 = true ∧
+    dumaArticle91RepeatElectionAppointmentOnTime false 0 2 = false ∧
     dumaArticle91RepeatElectionNoticeOnTime 3 = true ∧
     dumaArticle91RepeatElectionNoticeOnTime 4 = false ∧
     dumaArticle91ShortenedCampaignPeriodAllowed 90 60 = true ∧

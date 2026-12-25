@@ -249,11 +249,14 @@ def dumaArticle83OutsideVotingApplicationWindowValid
 def dumaArticle83ObserverDepartureNoticeValid (minutesNotice : Nat) : Bool :=
   decide (minutesNotice ≥ 30)
 
+def dumaArticle83MobileBallotReserveMaximum
+    (applicationsReceived : Nat) : Nat :=
+  max 2 ((applicationsReceived * 105 + 99) / 100)
+
 def dumaArticle83MobileBallotReserveValid
     (ballotsIssued applicationsReceived : Nat) : Bool :=
   decide (applicationsReceived > 0 ∧ ballotsIssued ≥ 2 ∧
-    ballotsIssued ≥ applicationsReceived ∧
-    ballotsIssued * 100 ≤ applicationsReceived * 105)
+    ballotsIssued ≤ dumaArticle83MobileBallotReserveMaximum applicationsReceived)
 
 def dumaArticle83MobileVotingSafeguardsAssessment
     (voterIdentityChecked : Option Bool)
@@ -274,6 +277,8 @@ theorem duma_article83_mobile_voting_deadlines_and_ballot_reserve :
     dumaArticle83ObserverDepartureNoticeValid 29 = false ∧
     dumaArticle83MobileBallotReserveValid 105 100 = true ∧
     dumaArticle83MobileBallotReserveValid 106 100 = false ∧
+    dumaArticle83MobileBallotReserveValid 2 1 = true ∧
+    dumaArticle83MobileBallotReserveValid 3 1 = false ∧
     dumaArticle83MobileBallotReserveValid 1 1 = false := by
   decide
 
@@ -548,10 +553,122 @@ def dumaArticle89UnallocatedSeats
   dumaArticle89FederalDistrictMandateCount -
     dumaArticle88SumVotes initialSeatCounts
 
+/-! Part 4: candidates in the federal-wide part of the list receive
+mandates first, in their statutory order. Only the remainder is distributed
+to regional groups under parts 5–6. -/
+
+def dumaArticle89RegionalMandatesRemainingAfterFederalPart
+    (listMandates registeredFederalPartCandidates : Nat) : Nat :=
+  listMandates - min listMandates registeredFederalPartCandidates
+
 def dumaArticle89RegionalGroupInitialMandates
-    (regionalGroupVotes totalVotesForList listMandates : Nat) : Nat :=
-  if totalVotesForList = 0 then 0
-  else regionalGroupVotes * listMandates / totalVotesForList
+    (regionalGroupVotes totalRegionalGroupVotes listMandates
+      registeredFederalPartCandidates : Nat) : Nat :=
+  let remaining :=
+    dumaArticle89RegionalMandatesRemainingAfterFederalPart
+      listMandates registeredFederalPartCandidates
+  if totalRegionalGroupVotes = 0 then 0
+  else regionalGroupVotes * remaining / totalRegionalGroupVotes
+
+def dumaArticle89RegionalGroupRemainderNumerator
+    (regionalGroupVotes totalRegionalGroupVotes listMandates
+      registeredFederalPartCandidates : Nat) : Nat :=
+  let remaining :=
+    dumaArticle89RegionalMandatesRemainingAfterFederalPart
+      listMandates registeredFederalPartCandidates
+  if totalRegionalGroupVotes = 0 then 0
+  else regionalGroupVotes * remaining % totalRegionalGroupVotes
+
+def dumaArticle89RegionalGroupRemainderAtSixDecimals
+    (regionalGroupVotes totalRegionalGroupVotes listMandates
+      registeredFederalPartCandidates : Nat) : Nat :=
+  if totalRegionalGroupVotes = 0 then 0
+  else
+    dumaArticle89RegionalGroupRemainderNumerator regionalGroupVotes
+      totalRegionalGroupVotes listMandates registeredFederalPartCandidates *
+      1000000 / totalRegionalGroupVotes
+
+def dumaArticle89RegionalGroupRemainderPriority
+    (leftGroupVotes rightGroupVotes totalRegionalGroupVotes listMandates
+      registeredFederalPartCandidates : Nat) : Bool :=
+  let leftRemainder :=
+    dumaArticle89RegionalGroupRemainderAtSixDecimals leftGroupVotes
+      totalRegionalGroupVotes listMandates registeredFederalPartCandidates
+  let rightRemainder :=
+    dumaArticle89RegionalGroupRemainderAtSixDecimals rightGroupVotes
+      totalRegionalGroupVotes listMandates registeredFederalPartCandidates
+  leftRemainder > rightRemainder ||
+    (leftRemainder = rightRemainder && leftGroupVotes > rightGroupVotes)
+
+/-! Parts 6–7: after all groups/lists which had no remainder-seat award
+but still have unmandated registered candidates are served, further seats
+go one by one to the lowest extra-distribution coefficient. Comparisons are
+exact cross-products; equal ratios are broken by the higher vote total. -/
+
+def dumaArticle89AdditionalRegionalGroupMandatePriority
+    (leftMandates leftVotes rightMandates rightVotes : Nat) : Bool :=
+  leftVotes > 0 && rightVotes > 0 &&
+    (leftMandates * rightVotes < rightMandates * leftVotes ||
+      (leftMandates * rightVotes = rightMandates * leftVotes &&
+        leftVotes > rightVotes))
+
+def dumaArticle89AdditionalFederalListMandatePriority
+    (leftMandates leftVotes rightMandates rightVotes : Nat) : Bool :=
+  dumaArticle89AdditionalRegionalGroupMandatePriority
+    leftMandates leftVotes rightMandates rightVotes
+
+def dumaArticle89GroupEligibleForFirstExtraRound
+    (groupReceivedNoRemainderMandate : Bool)
+    (hasRegisteredCandidateWithoutMandate : Bool) : Bool :=
+  groupReceivedNoRemainderMandate && hasRegisteredCandidateWithoutMandate
+
+def dumaArticle89FederalListEligibleForAdditionalDistribution
+    (hasRegisteredCandidateWithoutMandate : Bool) : Bool :=
+  hasRegisteredCandidateWithoutMandate
+
+/-! Part 8: a vacant mandate first goes to an unmandated candidate in the
+same regional group or federal-wide list part. Only when none exists is it
+reallocated to another group of the same list under part 6. -/
+
+def dumaArticle89VacantMandateFilledWithinOriginalGroup
+    (unmandatedRegisteredCandidateExistsInOriginalGroup : Bool) : Bool :=
+  unmandatedRegisteredCandidateExistsInOriginalGroup
+
+def dumaArticle89VacantMandateRequiresSameListRedistribution
+    (unmandatedRegisteredCandidateExistsInOriginalGroup : Bool)
+    (otherEligibleGroupExistsInSameList : Bool) : Bool :=
+  !unmandatedRegisteredCandidateExistsInOriginalGroup &&
+    otherEligibleGroupExistsInSameList
+
+/-! Part 9: where a list has no registered candidates who can receive the
+remaining mandates, they stay vacant until the next Duma election unless
+the unqualified-list restoration rule in part 10 is triggered. -/
+
+def dumaArticle89UnallocatedMandatesRemainVacant
+    (noRegisteredCandidatesRemain : Bool)
+    (DumaWouldBecomeUnlawfullyIncomplete : Bool) : Bool :=
+  noRegisteredCandidatesRemain && !DumaWouldBecomeUnlawfullyIncomplete
+
+/-! Part 10: a non-admitted list can enter only if the Duma would otherwise
+be unlawfully incomplete and the list's vote count exceeds the first
+electoral quotient. The maximum for each such list is an explicit
+counterfactual entitlement supplied by a separate proportional calculation. -/
+
+def dumaArticle89FirstElectoralQuotientExceeded
+    (listVotes totalVotesForAdmittedLists : Nat) : Bool :=
+  listVotes * dumaArticle89FederalDistrictMandateCount >
+    totalVotesForAdmittedLists
+
+def dumaArticle89RestorationEligibilityAssessment
+    (DumaWouldBecomeUnlawfullyIncomplete : Option Bool)
+    (listVotesExceedFirstQuotient : Option Bool)
+    (registeredCandidatesWithoutMandatesExist : Option Bool)
+    (counterfactualEntitlementWithinCap : Option Bool) : Assessment :=
+  allRequired
+    [DumaWouldBecomeUnlawfullyIncomplete,
+     listVotesExceedFirstQuotient,
+     registeredCandidatesWithoutMandatesExist,
+     counterfactualEntitlementWithinCap]
 
 def dumaArticle89CandidateReceivesListSeat
     (candidatePosition listMandates : Nat)
@@ -569,8 +686,25 @@ theorem duma_article89_initial_mandates_and_remainders :
     dumaArticle89InitialMandates 0 0 = 0 := by
   decide
 
-theorem duma_article89_regional_group_and_candidate_order_rules :
-    dumaArticle89RegionalGroupInitialMandates 2500 10000 100 = 25 ∧
+theorem duma_article89_full_group_and_additional_distribution_rules :
+    dumaArticle89RegionalMandatesRemainingAfterFederalPart 100 10 = 90 ∧
+    dumaArticle89RegionalGroupInitialMandates 2500 10000 100 0 = 25 ∧
+    dumaArticle89RegionalGroupInitialMandates 2500 10000 100 10 = 22 ∧
+    dumaArticle89RegionalGroupRemainderNumerator 2500 10000 100 10 = 5000 ∧
+    dumaArticle89RegionalGroupRemainderPriority 2500 2000 10000 100 10 = true ∧
+    dumaArticle89GroupEligibleForFirstExtraRound true true = true ∧
+    dumaArticle89GroupEligibleForFirstExtraRound false true = false ∧
+    dumaArticle89AdditionalRegionalGroupMandatePriority 2 100 3 100 = true ∧
+    dumaArticle89AdditionalRegionalGroupMandatePriority 2 100 2 150 = true ∧
+    dumaArticle89AdditionalFederalListMandatePriority 2 100 3 100 = true ∧
+    dumaArticle89VacantMandateFilledWithinOriginalGroup true = true ∧
+    dumaArticle89VacantMandateRequiresSameListRedistribution false true = true ∧
+    dumaArticle89UnallocatedMandatesRemainVacant true false = true ∧
+    dumaArticle89UnallocatedMandatesRemainVacant true true = false ∧
+    dumaArticle89FirstElectoralQuotientExceeded 5 1000 = true ∧
+    dumaArticle89FirstElectoralQuotientExceeded 4 1000 = false ∧
+    dumaArticle89RestorationEligibilityAssessment (some true) (some true)
+      (some true) (some true) = .satisfied ∧
     dumaArticle89CandidateReceivesListSeat 0 10 false = true ∧
     dumaArticle89CandidateReceivesListSeat 9 10 false = true ∧
     dumaArticle89CandidateReceivesListSeat 10 10 false = false ∧

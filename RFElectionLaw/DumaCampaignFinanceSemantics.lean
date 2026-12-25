@@ -12,9 +12,10 @@ and the separate party, regional-party and candidate election-fund regimes.
 
 All percentage comparisons use integer cross multiplication. Monetary
 amounts are represented in the same smallest unit (e.g. kopecks), avoiding
-floating-point rounding. External facts such as a person's status, a media
-contract, a commission decision or the current subsistence minimum remain
-explicit inputs.
+floating-point rounding. Regional fund prorating is represented in rubles,
+not whole millions, so fractional-million amounts are preserved exactly.
+External facts such as a person's status, a media contract, a commission
+decision or the current subsistence minimum remain explicit inputs.
 -/
 
 namespace RFElectionLaw.DumaCampaignFinanceSemantics

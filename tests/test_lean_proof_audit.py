@@ -72,6 +72,21 @@ end Sample
             ["automation", "direct_evaluation"],
         )
 
+    def test_reads_grouped_and_instance_binders_without_scanning_result_type(self):
+        source = """
+theorem grouped (person registered : Nat) {hEligible : True}
+    [decidable : DecidableEq Nat] : {n : Nat // n = 0} := by
+  rfl
+"""
+        record = declaration_records(Path("Example.lean"), source)[0]
+        self.assertEqual(
+            record["named_parameters"],
+            ["person", "registered", "hEligible", "decidable"],
+        )
+        self.assertEqual(record["referenced_parameters"], [])
+        self.assertEqual(record["unreferenced_parameters"], record["named_parameters"])
+        self.assertNotIn("n", record["named_parameters"])
+
     def test_reads_result_implication_outside_binders_and_records(self):
         source = """
 theorem arrow_result : True → True := by

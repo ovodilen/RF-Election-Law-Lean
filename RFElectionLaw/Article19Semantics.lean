@@ -25,24 +25,6 @@ open RFElectionLaw.LegalNorm
 
 abbrev Assessment := RFElectionLaw.Semantics.Assessment
 
-/-- Preserve the original qualified constructor names used by downstream
-article modules while sharing the common assessment type. -/
-namespace Assessment
-
-abbrev satisfied : RFElectionLaw.Semantics.Assessment :=
-  RFElectionLaw.Semantics.Assessment.satisfied
-
-abbrev violated : RFElectionLaw.Semantics.Assessment :=
-  RFElectionLaw.Semantics.Assessment.violated
-
-abbrev unresolved : RFElectionLaw.Semantics.Assessment :=
-  RFElectionLaw.Semantics.Assessment.unresolved
-
-abbrev notApplicable : RFElectionLaw.Semantics.Assessment :=
-  RFElectionLaw.Semantics.Assessment.notApplicable
-
-end Assessment
-
 abbrev assessmentOf (fact : Option Bool) : Assessment :=
   RFElectionLaw.Semantics.assessmentOf fact
 

@@ -323,7 +323,7 @@ structure Paragraph4aSingleMemberCase where
   compactIndigenousTerritoryDesignatedBySubjectLaw : Option Bool
   municipalFragmentTwentyPercentExceptionApplies : Option Bool
   autonomousOkrugWholeTerritoryExceptionApplies : Option Bool
-  federalLawRequiresDistrictInEverySubject : Option Bool
+  federalElectionHasStatutoryOneDistrictPerSubjectRequirement : Option Bool
   deriving Repr
 
 def article18LimitGround (eligibility : Option Bool) (withinLimit : Bool) : Option Bool :=
@@ -347,7 +347,7 @@ def article18Paragraph4aSingleMemberAssessment
         (article18DeviationWithinPercent facts.actualElectors
           facts.averageRepresentationNorm 20)
     , facts.autonomousOkrugWholeTerritoryExceptionApplies
-    , facts.federalLawRequiresDistrictInEverySubject
+    , facts.federalElectionHasStatutoryOneDistrictPerSubjectRequirement
     ]
 
 /-- For multi-member districts the expected count is average norm multiplied
@@ -358,7 +358,7 @@ structure Paragraph4aMultiMemberCase where
   mandates : Nat
   remoteAreaQualifiesUnderSubjectLaw : Option Bool
   compactIndigenousTerritoryDesignatedBySubjectLaw : Option Bool
-  federalLawRequiresDistrictInEverySubject : Option Bool
+  federalElectionHasStatutoryOneDistrictPerSubjectRequirement : Option Bool
   deriving Repr
 
 def article18Paragraph4aMultiMemberAssessment
@@ -372,7 +372,7 @@ def article18Paragraph4aMultiMemberAssessment
     , article18LimitGround facts.compactIndigenousTerritoryDesignatedBySubjectLaw
         (article18MultiMemberDeviationWithinPercent facts.actualElectors
           facts.averageRepresentationNorm facts.mandates 40)
-    , facts.federalLawRequiresDistrictInEverySubject
+    , facts.federalElectionHasStatutoryOneDistrictPerSubjectRequirement
     ]
 
 theorem article18_p4a_single_member_ten_percent_boundary_is_exact :
@@ -388,7 +388,7 @@ theorem article18_p4a_remote_single_member_may_use_thirty_percent :
         compactIndigenousTerritoryDesignatedBySubjectLaw := some false
         municipalFragmentTwentyPercentExceptionApplies := some false
         autonomousOkrugWholeTerritoryExceptionApplies := some false
-        federalLawRequiresDistrictInEverySubject := some false } = .satisfied := by
+        federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .satisfied := by
   decide
 
 theorem article18_p4a_municipal_fragment_exception_is_twenty_percent :
@@ -399,7 +399,7 @@ theorem article18_p4a_municipal_fragment_exception_is_twenty_percent :
         compactIndigenousTerritoryDesignatedBySubjectLaw := some false
         municipalFragmentTwentyPercentExceptionApplies := some true
         autonomousOkrugWholeTerritoryExceptionApplies := some false
-        federalLawRequiresDistrictInEverySubject := some false } = .satisfied := by
+        federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .satisfied := by
   decide
 
 theorem article18_p4a_multi_member_tolerance_is_based_on_one_average_norm :
@@ -415,7 +415,7 @@ theorem article18_p4a_forty_percent_exception_requires_designation :
         compactIndigenousTerritoryDesignatedBySubjectLaw := some false
         municipalFragmentTwentyPercentExceptionApplies := some false
         autonomousOkrugWholeTerritoryExceptionApplies := some false
-        federalLawRequiresDistrictInEverySubject := some false } = .violated ∧
+        federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .violated ∧
     article18Paragraph4aSingleMemberAssessment
       { actualElectors := 1400
         averageRepresentationNorm := 1000
@@ -423,7 +423,7 @@ theorem article18_p4a_forty_percent_exception_requires_designation :
         compactIndigenousTerritoryDesignatedBySubjectLaw := some true
         municipalFragmentTwentyPercentExceptionApplies := some false
         autonomousOkrugWholeTerritoryExceptionApplies := some false
-        federalLawRequiresDistrictInEverySubject := some false } = .satisfied := by
+        federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .satisfied := by
   decide
 
 theorem article18_p4a_unknown_exception_is_not_assumed :
@@ -434,7 +434,7 @@ theorem article18_p4a_unknown_exception_is_not_assumed :
         compactIndigenousTerritoryDesignatedBySubjectLaw := some false
         municipalFragmentTwentyPercentExceptionApplies := some false
         autonomousOkrugWholeTerritoryExceptionApplies := some false
-        federalLawRequiresDistrictInEverySubject := some false } = .unresolved := by
+        federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .unresolved := by
   decide
 
 /-! Paragraph 4(b): the special 40% ceiling is available only for compact
@@ -578,10 +578,11 @@ is represented as a calendar-month fact rather than 270 days. -/
 def article18Paragraph7_2DeviationTrigger
     (absoluteDeviation averageNorm : Nat)
     (remoteOrIndigenousTerritory : Option Bool) : Option Bool :=
-  match remoteOrIndigenousTerritory with
-  | some false => some (article18DeviationExceedsPercent absoluteDeviation averageNorm 20)
-  | some true => some (article18DeviationExceedsPercent absoluteDeviation averageNorm 40)
-  | none => none
+  if averageNorm = 0 then none else
+    match remoteOrIndigenousTerritory with
+    | some false => some (article18DeviationExceedsPercent absoluteDeviation averageNorm 20)
+    | some true => some (article18DeviationExceedsPercent absoluteDeviation averageNorm 40)
+    | none => none
 
 structure Paragraph72Case where
   mainElectionScheduled : Option Bool
@@ -606,9 +607,10 @@ def article18Paragraph7_2Trigger (facts : Paragraph72Case) : Option Bool :=
         facts.averageRepresentationNorm facts.remoteOrIndigenousTerritoryQualifiesUnderLaw))
 
 def article18MoreThanHalfOfBoundariesRequireChange
-    (totalDistrictBoundaryCount districtBoundariesRequiringChange : Nat) : Bool :=
-  totalDistrictBoundaryCount > 0 &&
-    decide (2 * districtBoundariesRequiringChange > totalDistrictBoundaryCount)
+    (totalDistrictBoundaryCount districtBoundariesRequiringChange : Nat) : Option Bool :=
+  if totalDistrictBoundaryCount = 0 ||
+      totalDistrictBoundaryCount < districtBoundariesRequiringChange then none
+  else some (2 * districtBoundariesRequiringChange > totalDistrictBoundaryCount)
 
 def article18Paragraph7_2BoundaryScope (facts : Paragraph72Case) : Option Bool :=
   article18AndFacts
@@ -616,8 +618,8 @@ def article18Paragraph7_2BoundaryScope (facts : Paragraph72Case) : Option Bool :
     , article18RequiredWhen facts.otherDistrictBoundariesChanged
         facts.otherChangedDistrictsAlsoComplyWithParagraph4
     , article18RequiredWhen
-        (some (article18MoreThanHalfOfBoundariesRequireChange
-          facts.totalDistrictBoundaryCount facts.districtBoundariesRequiringChange))
+        (article18MoreThanHalfOfBoundariesRequireChange
+          facts.totalDistrictBoundaryCount facts.districtBoundariesRequiringChange)
         facts.newSchemeApprovedWhenMoreThanHalfRequireChange
     ]
 
@@ -645,8 +647,10 @@ theorem article18_p72_remote_threshold_is_strictly_forty_percent :
   decide
 
 theorem article18_p72_more_than_half_boundary_test_is_strict :
-    article18MoreThanHalfOfBoundariesRequireChange 10 5 = false ∧
-    article18MoreThanHalfOfBoundariesRequireChange 10 6 = true := by
+    article18MoreThanHalfOfBoundariesRequireChange 10 5 = some false ∧
+    article18MoreThanHalfOfBoundariesRequireChange 10 6 = some true ∧
+    article18MoreThanHalfOfBoundariesRequireChange 0 0 = none ∧
+    article18MoreThanHalfOfBoundariesRequireChange 10 11 = none := by
   decide
 
 /-! Paragraph 8: the five-mandate ceiling is waived only for the two named

@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Python tests and Lean root build
+    name: Python tests and proof evidence
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -35,13 +35,71 @@ jobs:
           python tools/audit_lean_proofs.py
       - name: Run the complete Python test suite
         run: python -m unittest discover -s tests -p "test_*.py" -v
-      - name: Configure Lean toolchain without implicit builds
-        uses: leanprover/lean-action@v1
+      - name: Test and report the balanced shard plan
+        run: |
+          python -m unittest tests.test_lean_build_shard -v
+          python tools/build_lean_shard.py --shards 16 --plan
+
+  lean-shards:
+    name: Lean module shard ${{ matrix.shard }}
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@v1
         with:
           auto-config: false
           build: false
           test: false
           lint: false
           use-github-cache: false
-      - name: Build the complete Lean root library
-        run: lake build
+      - name: Build assigned Lean modules
+        run: python tools/build_lean_shard.py --shards 16 --shard ${{ matrix.shard }}
+      - name: Archive Lake build outputs
+        run: tar -czf lean-build-shard-${{ matrix.shard }}.tar.gz -C .lake build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-build-shard-${{ matrix.shard }}
+          path: lean-build-shard-${{ matrix.shard }}.tar.gz
+          if-no-files-found: error
+
+  lean-root:
+    name: Lean root build
+    needs: [validate, lean-shards]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lean-build-shard-*
+          path: lean-shards
+          merge-multiple: true
+      - name: Restore compiled leaf modules
+        run: |
+          mkdir -p .lake
+          for archive in lean-shards/lean-build-shard-*.tar.gz; do
+            tar -xzf "$archive" -C .lake
+          done
+      - name: Build the root library from all shard outputs
+        run: lake build RFElectionLaw

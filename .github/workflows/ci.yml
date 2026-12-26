@@ -27,6 +27,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate canonical JSON registers and proof evidence
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python tools/generate_lean_registers.py --check
           python tools/validate_inventory.py

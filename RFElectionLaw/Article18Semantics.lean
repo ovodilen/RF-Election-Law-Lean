@@ -708,7 +708,7 @@ structure Paragraph72Case where
   absoluteDeviationFromAverageNorm : Nat
   averageRepresentationNorm : Nat
   remoteOrIndigenousTerritoryQualifiesUnderLaw : Option Bool
-  onlyNonCompliantDistrictsChanged : Option Bool
+  allNonCompliantDistrictsWereChanged : Option Bool
   otherDistrictBoundariesChanged : Option Bool
   otherDistrictBoundariesChangedAsConsequenceOfRequiredChanges : Option Bool
   otherChangedDistrictsAlsoComplyWithParagraph4 : Option Bool
@@ -733,7 +733,7 @@ def article18MoreThanHalfOfDistrictsRequireBoundaryChange
 
 def article18Paragraph7_2BoundaryScope (facts : Paragraph72Case) : Option Bool :=
   article18AndFacts
-    [ facts.onlyNonCompliantDistrictsChanged
+    [ facts.allNonCompliantDistrictsWereChanged
     , article18RequiredWhen facts.otherDistrictBoundariesChanged
         (article18AndFact facts.otherDistrictBoundariesChangedAsConsequenceOfRequiredChanges
           facts.otherChangedDistrictsAlsoComplyWithParagraph4)
@@ -786,7 +786,7 @@ theorem article18_p72_neighbouring_district_changes_must_be_caused_and_compliant
         absoluteDeviationFromAverageNorm := 250
         averageRepresentationNorm := 1000
         remoteOrIndigenousTerritoryQualifiesUnderLaw := some false
-        onlyNonCompliantDistrictsChanged := some true
+        allNonCompliantDistrictsWereChanged := some true
         otherDistrictBoundariesChanged := some true
         otherDistrictBoundariesChangedAsConsequenceOfRequiredChanges := some false
         otherChangedDistrictsAlsoComplyWithParagraph4 := some true
@@ -795,7 +795,23 @@ theorem article18_p72_neighbouring_district_changes_must_be_caused_and_compliant
         representativeBodyChangesWereOnOrganizingCommissionProposal := some true
         newSchemeApprovedWhenMoreThanHalfRequireChange := none
         representativeBodyCompletedChangesAtLeastNineCalendarMonthsBeforeVoting := some true
-        commissionCompletedChangesWithin30DaysAfterMissedDeadline := none } = some false := by
+        commissionCompletedChangesWithin30DaysAfterMissedDeadline := none } = some false ∧
+    article18Paragraph7_2BoundaryScope
+      { mainElectionScheduled := some true
+        assessedOnFirstJulyOfYearBeforeMainElection := some true
+        absoluteDeviationFromAverageNorm := 250
+        averageRepresentationNorm := 1000
+        remoteOrIndigenousTerritoryQualifiesUnderLaw := some false
+        allNonCompliantDistrictsWereChanged := some true
+        otherDistrictBoundariesChanged := some true
+        otherDistrictBoundariesChangedAsConsequenceOfRequiredChanges := some true
+        otherChangedDistrictsAlsoComplyWithParagraph4 := some true
+        totalDistrictCount := 10
+        districtsRequiringBoundaryChange := 1
+        representativeBodyChangesWereOnOrganizingCommissionProposal := some true
+        newSchemeApprovedWhenMoreThanHalfRequireChange := none
+        representativeBodyCompletedChangesAtLeastNineCalendarMonthsBeforeVoting := some true
+        commissionCompletedChangesWithin30DaysAfterMissedDeadline := none } = some true := by
   decide
 
 theorem article18_p72_new_scheme_is_required_when_more_than_half_need_change :
@@ -805,7 +821,7 @@ theorem article18_p72_new_scheme_is_required_when_more_than_half_need_change :
         absoluteDeviationFromAverageNorm := 250
         averageRepresentationNorm := 1000
         remoteOrIndigenousTerritoryQualifiesUnderLaw := some false
-        onlyNonCompliantDistrictsChanged := some true
+        allNonCompliantDistrictsWereChanged := some true
         otherDistrictBoundariesChanged := some false
         otherDistrictBoundariesChangedAsConsequenceOfRequiredChanges := none
         otherChangedDistrictsAlsoComplyWithParagraph4 := none

@@ -129,6 +129,9 @@ class Article28_1ExecutableSemanticsTests(unittest.TestCase):
         docs = self.read("docs/ARTICLE28_1_SEMANTICS.md")
         for declaration in (
             "CECParagraph2TransitionCase",
+            "article28_1EntryIntoForceAssessment",
+            "article28_1_pre_publication_relationship_is_not_applicable",
+            "article28_1_publication_day_is_in_scope",
             "article28_1CecTransitionAssessment",
             "article28_1_fz115_cec_definition_on_deadline_is_satisfied",
             "article28_1_fz115_cec_definition_after_deadline_is_violated",

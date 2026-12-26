@@ -12,6 +12,7 @@ import RFElectionLaw.Article11_1
 import RFElectionLaw.Article11_1Executable
 import RFElectionLaw.Article12
 import RFElectionLaw.Semantics.Core
+import RFElectionLaw.Semantics.Assessment
 import RFElectionLaw.Semantics.Norms
 import RFElectionLaw.Semantics.NormsExamples
 import RFElectionLaw.Semantics.Deontic

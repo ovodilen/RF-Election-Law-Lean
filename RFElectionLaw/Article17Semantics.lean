@@ -939,7 +939,18 @@ def article17Paragraph17FirstBranchAssessment
   permissionAssessment
     (article17Paragraph17FirstBranchConditions c)
     c.includedAtTemporaryStayPrecinct
-    (article17Paragraph17FirstBranchConditions c)
+    (andFact (article17Paragraph17FirstBranchConditions c)
+      c.commissionDecidedToInclude)
+
+theorem article17_p17_first_branch_inclusion_requires_commission_decision :
+    article17Paragraph17FirstBranchAssessment
+      { article64Paragraph16LocationRouteAvailable := some false
+        category := .temporaryStay
+        personalWrittenApplication := some true
+        daysBeforeVotingAtApplication := some 3
+        commissionDecidedToInclude := some false
+        includedAtTemporaryStayPrecinct := some true } = .violated := by
+  rfl
 
 structure Paragraph17SecondBranchCase where
   article64Paragraph16LocationRouteAvailable : Option Bool
@@ -973,7 +984,19 @@ def article17Paragraph17SecondBranchAssessment
   permissionAssessment
     (article17Paragraph17SecondBranchConditions c)
     c.includedAtTemporaryStayPrecinct
-    (article17Paragraph17SecondBranchConditions c)
+    (andFact (article17Paragraph17SecondBranchConditions c)
+      c.commissionDecidedToInclude)
+
+theorem article17_p17_second_branch_inclusion_requires_commission_decision :
+    article17Paragraph17SecondBranchAssessment
+      { article64Paragraph16LocationRouteAvailable := some true
+        category := .hospital
+        couldNotApplyForLocationInclusion := some true
+        personalWrittenApplication := some true
+        applicationSubmittedBy14LocalTimeOnPreviousDay := some true
+        commissionDecidedToInclude := some false
+        includedAtTemporaryStayPrecinct := some true } = .violated := by
+  rfl
 
 /-- When a person is included at a temporary-stay precinct, information is
 sent to the home precinct and the temporary inclusion is marked there. GAS

@@ -997,4 +997,101 @@ theorem article28_1_p9_unknown_alternative_procedure_stays_unresolved :
     article28_1Paragraph9Assessment none = .unresolved := by
   rfl
 
+/-! Related transition in Article 6(6) of Federal Law No. 115-FZ of
+23 May 2025: by 1 July 2025 the CEC had to define the other commissions that
+may receive electronic appeals, the submission methods and the processing
+procedure. This is a cross-act transition obligation, not a tenth paragraph
+of Article 28.1. -/
+
+structure Article28_1CivilDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def article28_1DateOnOrBefore
+    (date cutoff : Article28_1CivilDate) : Bool :=
+  if date.year = cutoff.year then
+    if date.month = cutoff.month then
+      decide (date.day ≤ cutoff.day)
+    else
+      decide (date.month ≤ cutoff.month)
+  else
+    decide (date.year ≤ cutoff.year)
+
+structure CECParagraph2TransitionCase where
+  otherElectronicCommissionsDefined : Option Bool
+  electronicSubmissionMethodsDefined : Option Bool
+  electronicProcessingProcedureDefined : Option Bool
+  fullDefinitionDate : Option Article28_1CivilDate
+  assessedOn : Article28_1CivilDate
+  deriving Repr
+
+def article28_1CecTransitionAssessment
+    (caseData : CECParagraph2TransitionCase) : Assessment :=
+  match andFacts
+      [ caseData.otherElectronicCommissionsDefined
+      , caseData.electronicSubmissionMethodsDefined
+      , caseData.electronicProcessingProcedureDefined
+      ] with
+  | some true =>
+      match caseData.fullDefinitionDate with
+      | some date =>
+          assessmentOf
+            (some (article28_1DateOnOrBefore date
+              { year := 2025, month := 7, day := 1 }))
+      | none => .unresolved
+  | some false =>
+      if article28_1DateOnOrBefore caseData.assessedOn
+          { year := 2025, month := 7, day := 1 } then
+        .unresolved
+      else
+        .violated
+  | none => .unresolved
+
+theorem article28_1_fz115_cec_definition_on_deadline_is_satisfied :
+    article28_1CecTransitionAssessment
+      { otherElectronicCommissionsDefined := some true
+        electronicSubmissionMethodsDefined := some true
+        electronicProcessingProcedureDefined := some true
+        fullDefinitionDate := some { year := 2025, month := 7, day := 1 }
+        assessedOn := { year := 2026, month := 1, day := 1 } } = .satisfied := by
+  rfl
+
+theorem article28_1_fz115_cec_definition_after_deadline_is_violated :
+    article28_1CecTransitionAssessment
+      { otherElectronicCommissionsDefined := some true
+        electronicSubmissionMethodsDefined := some true
+        electronicProcessingProcedureDefined := some true
+        fullDefinitionDate := some { year := 2025, month := 7, day := 2 }
+        assessedOn := { year := 2026, month := 1, day := 1 } } = .violated := by
+  rfl
+
+theorem article28_1_fz115_cec_deadline_not_yet_expired_stays_unresolved :
+    article28_1CecTransitionAssessment
+      { otherElectronicCommissionsDefined := some false
+        electronicSubmissionMethodsDefined := some false
+        electronicProcessingProcedureDefined := some false
+        fullDefinitionDate := none
+        assessedOn := { year := 2025, month := 6, day := 30 } } = .unresolved := by
+  rfl
+
+theorem article28_1_fz115_cec_missing_framework_after_deadline_is_violated :
+    article28_1CecTransitionAssessment
+      { otherElectronicCommissionsDefined := some false
+        electronicSubmissionMethodsDefined := some true
+        electronicProcessingProcedureDefined := some false
+        fullDefinitionDate := none
+        assessedOn := { year := 2025, month := 7, day := 2 } } = .violated := by
+  rfl
+
+theorem article28_1_fz115_cec_unknown_transition_facts_stay_unresolved :
+    article28_1CecTransitionAssessment
+      { otherElectronicCommissionsDefined := none
+        electronicSubmissionMethodsDefined := some true
+        electronicProcessingProcedureDefined := some true
+        fullDefinitionDate := none
+        assessedOn := { year := 2026, month := 1, day := 1 } } = .unresolved := by
+  rfl
+
 end RFElectionLaw.Article28_1Semantics

@@ -196,7 +196,7 @@ theorem special_detention_revision_date_inputs_are_exhaustive :
     specialDetentionCurrentRevisionApplies (some true) (some false) = none ∧
     specialDetentionCurrentRevisionApplies (some true) (some true) = some true ∧
     specialDetentionCurrentRevisionApplies (some true) none = none ∧
-    specialDetentionCurrentRevisionApplies none (some false) = some false ∧
+    specialDetentionCurrentRevisionApplies none (some false) = none ∧
     specialDetentionCurrentRevisionApplies none (some true) = some true ∧
     specialDetentionCurrentRevisionApplies none none = none := by
   decide

@@ -285,44 +285,81 @@ districts. The quota arithmetic, the minimum-one-district rule and the
 largest-remainder priority are explicit; the whole scheme is checked
 separately for total count, subject coverage, deviation and contiguity. -/
 
-def dumaArticle12UnifiedRepresentation
-    (totalRegisteredVoters : Nat) : Nat :=
-  totalRegisteredVoters / dumaArticle12SingleMemberDistrictCount
+/-- Exact primary quota arithmetic.
+
+The representation norm is the rational number
+`totalRegisteredVoters / 225`. The quotient for a subject is therefore
+`subjectVoters * 225 / totalRegisteredVoters`; the numerator remainder
+is compared over the common denominator `totalRegisteredVoters`.
+No preliminary floor of the representation norm is permitted. -/
 
 def dumaArticle12SubjectPreliminaryDistrictCount
-    (subjectVoters unifiedRepresentation : Nat) : Option Nat :=
-  if unifiedRepresentation = 0 then none
-  else some (subjectVoters / unifiedRepresentation)
+    (totalRegisteredVoters subjectVoters : Nat) : Option Nat :=
+  if totalRegisteredVoters = 0 then none
+  else some (subjectVoters * dumaArticle12SingleMemberDistrictCount /
+    totalRegisteredVoters)
 
 def dumaArticle12SubjectRemainder
-    (subjectVoters unifiedRepresentation : Nat) : Option Nat :=
-  if unifiedRepresentation = 0 then none
-  else some (subjectVoters % unifiedRepresentation)
+    (totalRegisteredVoters subjectVoters : Nat) : Option Nat :=
+  if totalRegisteredVoters = 0 then none
+  else some (subjectVoters * dumaArticle12SingleMemberDistrictCount %
+    totalRegisteredVoters)
 
 def dumaArticle12SubjectReceivesMinimumOneDistrict
-    (subjectVoters unifiedRepresentation : Nat) : Bool :=
-  decide (unifiedRepresentation > 0 ∧ subjectVoters < unifiedRepresentation)
+    (totalRegisteredVoters subjectVoters : Nat) : Bool :=
+  decide (totalRegisteredVoters > 0 ∧
+    subjectVoters * dumaArticle12SingleMemberDistrictCount <
+      totalRegisteredVoters)
 
+/-- Part 5's remainder round is restricted to subjects whose exact primary
+quotient is strictly greater than one. -/
+def dumaArticle12SubjectEligibleForPrimaryRemainderAllocation
+    (totalRegisteredVoters subjectVoters : Nat) : Bool :=
+  decide (totalRegisteredVoters > 0 ∧
+    subjectVoters * dumaArticle12SingleMemberDistrictCount >
+      totalRegisteredVoters)
+
+/-- Remainders from one apportionment round share a denominator, so their
+numerators can be compared directly. Equality is reported separately below. -/
 def dumaArticle12LargestRemainderHasPriority
-    (subjectRemainder competingSubjectRemainder : Nat) : Bool :=
-  decide (subjectRemainder ≥ competingSubjectRemainder)
+    (subjectRemainderNumerator competingRemainderNumerator : Nat) : Bool :=
+  decide (subjectRemainderNumerator > competingRemainderNumerator)
 
-def dumaArticle12DeviationWithinPercent
-    (subjectRegisteredVoters subjectDistrictAverage permittedPercent : Nat) : Bool :=
-  if subjectDistrictAverage = 0 then false
+inductive DumaArticle12RemainderOrder where
+  | lower
+  | equal
+  | higher
+  deriving BEq, DecidableEq, Repr
+
+def dumaArticle12CompareRemainders
+    (subjectRemainderNumerator competingRemainderNumerator : Nat) :
+    DumaArticle12RemainderOrder :=
+  if subjectRemainderNumerator < competingRemainderNumerator then
+    .lower
+  else if subjectRemainderNumerator = competingRemainderNumerator then
+    .equal
   else
-    let deviation :=
-      if subjectRegisteredVoters ≥ subjectDistrictAverage then
-        subjectRegisteredVoters - subjectDistrictAverage
+    .higher
+
+/-- Exact deviation test: district voters are compared with the rational
+regional mean (subject electorate / district count) without rounding it. -/
+def dumaArticle12DeviationWithinPercent
+    (districtVoters totalSubjectVoters districtsInSubject permittedPercent : Nat) : Bool :=
+  if totalSubjectVoters = 0 || districtsInSubject = 0 then false
+  else
+    let scaledDistrictVoters := districtVoters * districtsInSubject
+    let deviationNumerator :=
+      if scaledDistrictVoters ≥ totalSubjectVoters then
+        scaledDistrictVoters - totalSubjectVoters
       else
-        subjectDistrictAverage - subjectRegisteredVoters
-    decide (deviation * 100 ≤ subjectDistrictAverage * permittedPercent)
+        totalSubjectVoters - scaledDistrictVoters
+    decide (deviationNumerator * 100 ≤ totalSubjectVoters * permittedPercent)
 
 def dumaArticle12DistrictDeviationAllowed
-    (subjectRegisteredVoters subjectDistrictAverage : Nat)
+    (districtVoters totalSubjectVoters districtsInSubject : Nat)
     (remoteOrHardToReachArea : Bool) : Bool :=
-  dumaArticle12DeviationWithinPercent subjectRegisteredVoters
-    subjectDistrictAverage
+  dumaArticle12DeviationWithinPercent districtVoters totalSubjectVoters
+    districtsInSubject
     (if remoteOrHardToReachArea then
       dumaArticle12RemoteDeviationLimitPercent
     else
@@ -351,21 +388,161 @@ def dumaArticle12SchemeSubmissionOnTime (daysBeforeOldSchemeExpires : Nat) : Boo
 def dumaArticle12SchemeTermIsFiveYears (schemeTermYears : Nat) : Bool :=
   decide (schemeTermYears = dumaArticle12DistrictSchemeTermYears)
 
-theorem duma_article12_total_and_quota_arithmetic :
-    dumaArticle12UnifiedRepresentation 225000 = 1000 ∧
-    dumaArticle12SubjectPreliminaryDistrictCount 2500 1000 = some 2 ∧
-    dumaArticle12SubjectRemainder 2500 1000 = some 500 ∧
-    dumaArticle12SubjectPreliminaryDistrictCount 900 1000 = some 0 ∧
-    dumaArticle12SubjectReceivesMinimumOneDistrict 900 1000 = true := by
+/-! Part 6 fallback apportionment.
+
+If assigning the floor quotient to every subject and then granting one
+minimum district to each below-norm subject would exceed 225, part 6 first
+sets aside one district for each below-norm subject. The remaining electorate
+is divided by the remaining district count, and the other subjects are
+re-apportioned against this secondary norm. -/
+
+inductive DumaArticle12AllocationPath where
+  | primary
+  | secondary
+  deriving BEq, DecidableEq, Repr
+
+private def dumaArticle12BelowNormSubjectCount
+    (totalRegisteredVoters : Nat) : List Nat → Nat
+  | [] => 0
+  | subjectVoters :: rest =>
+      (if subjectVoters * dumaArticle12SingleMemberDistrictCount <
+          totalRegisteredVoters then 1 else 0) +
+        dumaArticle12BelowNormSubjectCount totalRegisteredVoters rest
+
+private def dumaArticle12AboveOrAtNormElectorate
+    (totalRegisteredVoters : Nat) : List Nat → Nat
+  | [] => 0
+  | subjectVoters :: rest =>
+      (if subjectVoters * dumaArticle12SingleMemberDistrictCount ≥
+          totalRegisteredVoters then subjectVoters else 0) +
+        dumaArticle12AboveOrAtNormElectorate totalRegisteredVoters rest
+
+private def dumaArticle12InitialAllocationCountForSubjects
+    (totalRegisteredVoters : Nat) : List Nat → Nat
+  | [] => 0
+  | subjectVoters :: rest =>
+      (if subjectVoters * dumaArticle12SingleMemberDistrictCount <
+          totalRegisteredVoters then
+        1
+      else
+        subjectVoters * dumaArticle12SingleMemberDistrictCount /
+          totalRegisteredVoters) +
+        dumaArticle12InitialAllocationCountForSubjects totalRegisteredVoters rest
+
+/-- The input list represents every constituent entity exactly once. Its
+electorate sum must equal the national electorate used in the quota. -/
+def dumaArticle12ElectoratesMatchNationalTotal
+    (totalRegisteredVoters : Nat) (subjectElectorates : List Nat) : Bool :=
+  decide (subjectElectorates.sum = totalRegisteredVoters)
+
+def dumaArticle12InitialAllocationCount
+    (totalRegisteredVoters : Nat) (subjectElectorates : List Nat) : Option Nat :=
+  if totalRegisteredVoters = 0 ||
+      !dumaArticle12ElectoratesMatchNationalTotal totalRegisteredVoters subjectElectorates then
+    none
+  else some
+    (dumaArticle12InitialAllocationCountForSubjects totalRegisteredVoters
+      subjectElectorates)
+
+def dumaArticle12AllocationPathForSubjects
+    (totalRegisteredVoters : Nat) (subjectElectorates : List Nat) :
+    Option DumaArticle12AllocationPath :=
+  match dumaArticle12InitialAllocationCount totalRegisteredVoters subjectElectorates with
+  | none => none
+  | some allocated =>
+      some (if allocated > dumaArticle12SingleMemberDistrictCount then
+        .secondary else .primary)
+
+def dumaArticle12SecondaryAllocationContext
+    (totalRegisteredVoters : Nat) (subjectElectorates : List Nat) :
+    Option (Nat × Nat) :=
+  if totalRegisteredVoters = 0 ||
+      !dumaArticle12ElectoratesMatchNationalTotal totalRegisteredVoters subjectElectorates then
+    none
+  else
+    let belowNormCount :=
+      dumaArticle12BelowNormSubjectCount totalRegisteredVoters subjectElectorates
+    let remainingDistricts := dumaArticle12SingleMemberDistrictCount - belowNormCount
+    let remainingElectorate :=
+      dumaArticle12AboveOrAtNormElectorate totalRegisteredVoters subjectElectorates
+    if remainingDistricts = 0 || remainingElectorate = 0 then none
+    else some (remainingElectorate, remainingDistricts)
+
+/-- Exact secondary quotient (whole part, remainder numerator) for a
+subject that is not one of the minimum-one-district subjects. -/
+def dumaArticle12SecondaryQuotaForSubject
+    (totalRegisteredVoters : Nat)
+    (subjectElectorates : List Nat)
+    (subjectVoters : Nat) : Option (Nat × Nat) :=
+  if totalRegisteredVoters = 0 ||
+      !dumaArticle12ElectoratesMatchNationalTotal totalRegisteredVoters subjectElectorates ||
+      !subjectElectorates.contains subjectVoters ||
+      subjectVoters * dumaArticle12SingleMemberDistrictCount <
+        totalRegisteredVoters then
+    none
+  else
+    match dumaArticle12AllocationPathForSubjects
+        totalRegisteredVoters subjectElectorates with
+    | some .secondary =>
+        match dumaArticle12SecondaryAllocationContext
+            totalRegisteredVoters subjectElectorates with
+        | none => none
+        | some (remainingElectorate, remainingDistricts) =>
+            some (
+              subjectVoters * remainingDistricts / remainingElectorate,
+              subjectVoters * remainingDistricts % remainingElectorate
+            )
+    | some .primary | none => none
+
+theorem duma_article12_exact_primary_quota_and_minimum_district :
+    dumaArticle12SubjectPreliminaryDistrictCount 225000 2500 = some 2 ∧
+    dumaArticle12SubjectRemainder 225000 2500 = some 112500 ∧
+    dumaArticle12SubjectPreliminaryDistrictCount 225000 900 = some 0 ∧
+    dumaArticle12SubjectReceivesMinimumOneDistrict 225000 900 = true ∧
+    dumaArticle12SubjectPreliminaryDistrictCount 226 1 = some 0 ∧
+    dumaArticle12SubjectRemainder 226 1 = some 225 ∧
+    dumaArticle12SubjectReceivesMinimumOneDistrict 226 1 = true ∧
+    dumaArticle12SubjectPreliminaryDistrictCount 226 2 = some 1 ∧
+    dumaArticle12SubjectRemainder 226 2 = some 224 ∧
+    dumaArticle12SubjectReceivesMinimumOneDistrict 226 2 = false ∧
+    dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 226 1 = false ∧
+    dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 226 2 = true ∧
+    dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 225 1 = false ∧
+    dumaArticle12SubjectEligibleForPrimaryRemainderAllocation 225 2 = true ∧
+    dumaArticle12LargestRemainderHasPriority 225 224 = true ∧
+    dumaArticle12LargestRemainderHasPriority 224 224 = false ∧
+    dumaArticle12LargestRemainderHasPriority 223 224 = false ∧
+    dumaArticle12CompareRemainders 225 224 = .higher ∧
+    dumaArticle12CompareRemainders 224 224 = .equal := by
   decide
 
-theorem duma_article12_deviation_limits_are_exact :
-    dumaArticle12DistrictDeviationAllowed 110 100 false = true ∧
-    dumaArticle12DistrictDeviationAllowed 111 100 false = false ∧
-    dumaArticle12DistrictDeviationAllowed 115 100 true = true ∧
-    dumaArticle12DistrictDeviationAllowed 116 100 true = false ∧
-    dumaArticle12DistrictDeviationAllowed 90 100 false = true ∧
-    dumaArticle12DistrictDeviationAllowed 89 100 false = false := by
+theorem duma_article12_exact_deviation_limits :
+    dumaArticle12DistrictDeviationAllowed 110 500 5 false = true ∧
+    dumaArticle12DistrictDeviationAllowed 111 500 5 false = false ∧
+    dumaArticle12DistrictDeviationAllowed 115 500 5 true = true ∧
+    dumaArticle12DistrictDeviationAllowed 116 500 5 true = false ∧
+    dumaArticle12DistrictDeviationAllowed 90 500 5 false = true ∧
+    dumaArticle12DistrictDeviationAllowed 89 500 5 false = false ∧
+    dumaArticle12DistrictDeviationAllowed 110 0 5 false = false ∧
+    dumaArticle12DistrictDeviationAllowed 110 500 0 false = false := by
+  decide
+
+theorem duma_article12_secondary_allocation_is_applied_when_minimums_exceed_225 :
+    let subjectElectorates := List.replicate 80 1 ++ List.replicate 9 111102
+    dumaArticle12ElectoratesMatchNationalTotal 999998 subjectElectorates = true ∧
+    dumaArticle12InitialAllocationCount 999998 subjectElectorates = some 296 ∧
+    dumaArticle12AllocationPathForSubjects 999998 subjectElectorates =
+      some .secondary ∧
+    dumaArticle12SecondaryAllocationContext 999998 subjectElectorates =
+      some (999918, 145) ∧
+    dumaArticle12SecondaryQuotaForSubject 999998 subjectElectorates 111102 =
+      some (16, 111102) ∧
+    dumaArticle12ElectoratesMatchNationalTotal 999999 subjectElectorates = false ∧
+    dumaArticle12InitialAllocationCount 999999 subjectElectorates = none ∧
+    dumaArticle12AllocationPathForSubjects 999999 subjectElectorates = none ∧
+    dumaArticle12SecondaryAllocationContext 999999 subjectElectorates = none ∧
+    dumaArticle12SecondaryQuotaForSubject 999999 subjectElectorates 111102 = none ∧
+    dumaArticle12CompareRemainders 111102 111102 = .equal := by
   decide
 
 theorem duma_article12_district_structure_and_scheme_deadline :

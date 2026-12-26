@@ -94,6 +94,7 @@ def paragraph4SubjectAppointmentAssessment
       ])
 
 structure Paragraph5Evidence where
+  level : ReferendumLevel
   authority : Article15LocalAppointmentAuthority
   representativeBodyExists : Option Bool
   representativeBodyFailedToDecideWithinDeadline : Option Bool
@@ -112,13 +113,14 @@ def paragraph5AuthorityAllowed (facts : Paragraph5Evidence) : Option Bool :=
   | .other => some false
 
 def paragraph5Assessment (facts : Paragraph5Evidence) : Assessment :=
-  allRequired
-    [ paragraph5AuthorityAllowed facts
-    , facts.compliesWithThisFederalLaw
-    , facts.compliesWithSubjectConstitutionOrCharter
-    , facts.compliesWithSubjectLaw
-    , facts.compliesWithMunicipalCharter
-    ]
+  conditionalDuty (some (facts.level == .local))
+    (allRequired
+      [ paragraph5AuthorityAllowed facts
+      , facts.compliesWithThisFederalLaw
+      , facts.compliesWithSubjectConstitutionOrCharter
+      , facts.compliesWithSubjectLaw
+      , facts.compliesWithMunicipalCharter
+      ])
 
 theorem article15_p3_nonfederal_referendum_is_not_applicable :
     paragraph3FederalAppointmentAssessment .subject none = .notApplicable := by
@@ -131,7 +133,8 @@ theorem article15_p4_unknown_source_compliance_is_unresolved :
 
 theorem article15_p5_court_is_not_authorized_when_body_may_still_decide :
     paragraph5AuthorityAllowed
-      { authority := .court
+      { level := .local
+        authority := .court
         representativeBodyExists := some true
         representativeBodyFailedToDecideWithinDeadline := some false
         compliesWithThisFederalLaw := some true
@@ -150,6 +153,27 @@ theorem article15_p5_unknown_court_fallback_fact_stays_unresolved :
         compliesWithSubjectLaw := some true
         compliesWithMunicipalCharter := some true } = .unresolved := by
   rfl
+
+theorem article15_p5_is_only_applicable_to_local_referenda :
+    paragraph5Assessment
+      { level := .federal
+        authority := .municipalRepresentativeBody
+        representativeBodyExists := some true
+        representativeBodyFailedToDecideWithinDeadline := some false
+        compliesWithThisFederalLaw := some true
+        compliesWithSubjectConstitutionOrCharter := some true
+        compliesWithSubjectLaw := some true
+        compliesWithMunicipalCharter := some true } = .notApplicable ∧
+    paragraph5Assessment
+      { level := .subject
+        authority := .municipalRepresentativeBody
+        representativeBodyExists := some true
+        representativeBodyFailedToDecideWithinDeadline := some false
+        compliesWithThisFederalLaw := some true
+        compliesWithSubjectConstitutionOrCharter := some true
+        compliesWithSubjectLaw := some true
+        compliesWithMunicipalCharter := some true } = .notApplicable := by
+  decide
 
 theorem article15_p5_absent_body_allows_court_fallback :
     paragraph5Assessment

@@ -138,7 +138,7 @@ def imported_lean_modules(root: Path) -> set[str]:
             result.extend(
                 name for name in declaration.split()
                 if re.fullmatch(
-                    r"[A-Za-z_][A-Za-z0-9_']*(?:\\.[A-Za-z_][A-Za-z0-9_']*)*",
+                    r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*",
                     name,
                 )
             )

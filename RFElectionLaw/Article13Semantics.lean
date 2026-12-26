@@ -86,7 +86,7 @@ only when the actor is a named appointing authority and initiative-stage
 illegality is established. -/
 
 structure Paragraph2Evidence where
-  authority : AppointmentDecisionAuthority
+  authority : Option AppointmentDecisionAuthority
   authorizedToAppointThisReferendum : Option Bool
   initiativeViolatesApplicablePreparationOrConductActs : Option Bool
   refusalMade : Option Bool
@@ -94,9 +94,10 @@ structure Paragraph2Evidence where
 
 def paragraph2PermissionTrigger (facts : Paragraph2Evidence) : Option Bool :=
   match facts.authority with
-  | .subjectStateAuthority | .localGovernment =>
+  | none => none
+  | some .subjectStateAuthority | some .localGovernment =>
       facts.authorizedToAppointThisReferendum
-  | .other => some false
+  | some .other => some false
 
 def paragraph2RefusalAssessment (facts : Paragraph2Evidence) : Assessment :=
   conditionalPermission (paragraph2PermissionTrigger facts) facts.refusalMade
@@ -104,15 +105,31 @@ def paragraph2RefusalAssessment (facts : Paragraph2Evidence) : Assessment :=
 
 theorem article13_p2_no_refusal_is_not_a_duty_breach :
     paragraph2RefusalAssessment
-      { authority := .subjectStateAuthority
+      { authority := some .subjectStateAuthority
         authorizedToAppointThisReferendum := none
         initiativeViolatesApplicablePreparationOrConductActs := none
         refusalMade := some false } = .notApplicable := by
   rfl
 
+theorem article13_p2_unknown_authority_stays_unresolved :
+    paragraph2RefusalAssessment
+      { authority := none
+        authorizedToAppointThisReferendum := some true
+        initiativeViolatesApplicablePreparationOrConductActs := some true
+        refusalMade := some true } = .unresolved := by
+  rfl
+
+theorem article13_p2_known_other_authority_remains_violated :
+    paragraph2RefusalAssessment
+      { authority := some .other
+        authorizedToAppointThisReferendum := some true
+        initiativeViolatesApplicablePreparationOrConductActs := some true
+        refusalMade := some true } = .violated := by
+  rfl
+
 theorem article13_p2_refusal_by_unnamed_authority_is_violated :
     paragraph2RefusalAssessment
-      { authority := .other
+      { authority := some .other
         authorizedToAppointThisReferendum := some true
         initiativeViolatesApplicablePreparationOrConductActs := some true
         refusalMade := some true } = .violated := by
@@ -120,7 +137,7 @@ theorem article13_p2_refusal_by_unnamed_authority_is_violated :
 
 theorem article13_p2_unknown_authority_or_initiative_facts_stay_unresolved :
     paragraph2RefusalAssessment
-      { authority := .localGovernment
+      { authority := some .localGovernment
         authorizedToAppointThisReferendum := some true
         initiativeViolatesApplicablePreparationOrConductActs := none
         refusalMade := some true } = .unresolved := by
@@ -133,7 +150,7 @@ Calendar arithmetic and legal applicability of the instrument remain inputs. -/
 
 structure Paragraph3Evidence where
   level : ReferendumLevel
-  authority : RepeatQuestionPeriodAuthority
+  authority : Option RepeatQuestionPeriodAuthority
   authorityApplicableToThisReferendum : Option Bool
   sameWordingOrMeaningAsPreviousQuestion : Option Bool
   periodEstablishedByInstrument : Option Bool
@@ -146,8 +163,9 @@ structure Paragraph3Evidence where
 def paragraph3StandstillTrigger (facts : Paragraph3Evidence) : Option Bool :=
   match facts.level, facts.authority with
   | .federal, _ => some false
-  | _, .other => some false
-  | .subject, _ | .local, _ =>
+  | _, none => none
+  | _, some .other => some false
+  | .subject, some _ | .local, some _ =>
       andFacts
         [ facts.authorityApplicableToThisReferendum
         , facts.sameWordingOrMeaningAsPreviousQuestion
@@ -164,7 +182,33 @@ def paragraph3Assessment (facts : Paragraph3Evidence) : Assessment :=
 theorem article13_p3_federal_referendum_is_outside_local_standstill :
     paragraph3Assessment
       { level := .federal
-        authority := .subjectLaw
+        authority := some .subjectLaw
+        authorityApplicableToThisReferendum := some true
+        sameWordingOrMeaningAsPreviousQuestion := some true
+        periodEstablishedByInstrument := some true
+        resultsOfficiallyPublished := some true
+        periodDoesNotExceedTwoYears := some true
+        periodStillInForce := some true
+        repeatedQuestionAppointedOrConducted := some true } = .notApplicable := by
+  rfl
+
+theorem article13_p3_unknown_authority_stays_unresolved :
+    paragraph3Assessment
+      { level := .subject
+        authority := none
+        authorityApplicableToThisReferendum := some true
+        sameWordingOrMeaningAsPreviousQuestion := some true
+        periodEstablishedByInstrument := some true
+        resultsOfficiallyPublished := some true
+        periodDoesNotExceedTwoYears := some true
+        periodStillInForce := some true
+        repeatedQuestionAppointedOrConducted := some true } = .unresolved := by
+  rfl
+
+theorem article13_p3_known_other_authority_does_not_establish_standstill :
+    paragraph3Assessment
+      { level := .subject
+        authority := some .other
         authorityApplicableToThisReferendum := some true
         sameWordingOrMeaningAsPreviousQuestion := some true
         periodEstablishedByInstrument := some true
@@ -177,7 +221,7 @@ theorem article13_p3_federal_referendum_is_outside_local_standstill :
 theorem article13_p3_unknown_same_meaning_fact_stays_unresolved :
     paragraph3Assessment
       { level := .subject
-        authority := .subjectLaw
+        authority := some .subjectLaw
         authorityApplicableToThisReferendum := some true
         sameWordingOrMeaningAsPreviousQuestion := none
         periodEstablishedByInstrument := some true
@@ -190,7 +234,7 @@ theorem article13_p3_unknown_same_meaning_fact_stays_unresolved :
 theorem article13_p3_known_expired_period_defeats_unknown_other_facts :
     paragraph3Assessment
       { level := .local
-        authority := .municipalCharter
+        authority := some .municipalCharter
         authorityApplicableToThisReferendum := none
         sameWordingOrMeaningAsPreviousQuestion := none
         periodEstablishedByInstrument := none

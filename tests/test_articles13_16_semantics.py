@@ -29,6 +29,10 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "def paragraph4AdditionalExclusionAssessment",
             "article13_p1_unknown_trigger_is_not_assumed_absent",
             "article13_p2_no_refusal_is_not_a_duty_breach",
+            "article13_p2_unknown_authority_stays_unresolved",
+            "article13_p2_known_other_authority_remains_violated",
+            "article13_p3_unknown_authority_stays_unresolved",
+            "article13_p3_known_other_authority_does_not_establish_standstill",
             "article13_p3_unknown_same_meaning_fact_stays_unresolved",
             "article13_p4_unknown_use_of_additional_exclusion_stays_unresolved",
         ):
@@ -91,6 +95,8 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "def paragraph7Assessment",
             "def paragraph8Assessment",
             "article15_p5_unknown_court_fallback_fact_stays_unresolved",
+            "article15_p5_unknown_authority_stays_unresolved",
+            "article15_p5_known_other_authority_remains_violated",
             "article15_p5_is_only_applicable_to_local_referenda",
             "article15_p6_local_exact_45_day_lead_time_is_satisfied",
             "article15_p7_delay_over_90_days_is_violated",
@@ -120,6 +126,8 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "def paragraph1Assessment",
             "def paragraph2Assessment",
             "def paragraph3Assessment",
+            "article16_p2_unknown_authority_stays_unresolved",
+            "article16_p2_known_other_authority_is_violated",
             "def paragraph4Assessment",
             "def paragraph5Assessment",
             "def paragraph6Assessment",
@@ -137,6 +145,26 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
         ):
             with self.subTest(declaration=declaration):
                 self.assertIn(declaration, source)
+
+    def test_unknown_legal_authorities_stay_unresolved(self):
+        article13 = self.read("RFElectionLaw/Article13Semantics.lean")
+        article15 = self.read("RFElectionLaw/Article15Semantics.lean")
+        article16 = self.read("RFElectionLaw/Article16Semantics.lean")
+        self.assertIn("authority : Option AppointmentDecisionAuthority", article13)
+        self.assertIn("authority : Option RepeatQuestionPeriodAuthority", article13)
+        self.assertIn(
+            "authority : Option Article15LocalAppointmentAuthority", article15
+        )
+        self.assertIn(
+            "authority : Option Article16MunicipalRegistrationAuthority", article16
+        )
+        self.assertIn("| some .other => some false", article16)
+        self.assertIn("authority := some .other", article16)
+        for source in (article13, article15, article16):
+            self.assertIn("| none => none", source)
+            self.assertIn("authority := none", source)
+            self.assertNotIn("sorry", source)
+            self.assertNotIn("axiom ", source)
 
     def test_existing_bool_apis_remain_available(self):
         expected = {

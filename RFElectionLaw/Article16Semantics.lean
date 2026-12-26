@@ -39,7 +39,7 @@ provides for it. -/
 structure Paragraph2Evidence where
   isFederalCityTerritory : Option Bool
   subjectLawProvidesTerritorialExecutiveAuthority : Option Bool
-  authority : Article16MunicipalRegistrationAuthority
+  authority : Option Article16MunicipalRegistrationAuthority
   personWithinMunicipalRegistrationScope : Option Bool
   isForcedMigrant : Option Bool
   residenceWithinMunicipality : Option Bool
@@ -49,12 +49,14 @@ structure Paragraph2Evidence where
 
 def paragraph2AuthorityMatches (facts : Paragraph2Evidence) : Option Bool :=
   match facts.authority with
-  | .localAdministrationHead =>
+  | none => none
+  | some .localAdministrationHead =>
       orFact (negateFact facts.isFederalCityTerritory)
         (negateFact facts.subjectLawProvidesTerritorialExecutiveAuthority)
-  | .federalCityTerritorialExecutiveHead =>
+  | some .federalCityTerritorialExecutiveHead =>
       andFact facts.isFederalCityTerritory
         facts.subjectLawProvidesTerritorialExecutiveAuthority
+  | some .other => some false
 
 def paragraph2LocationBasis (facts : Paragraph2Evidence) : Option Bool :=
   match facts.isForcedMigrant with
@@ -78,7 +80,7 @@ theorem article16_p2_unknown_forced_migrant_status_is_not_guessed :
     paragraph2Assessment
       { isFederalCityTerritory := some false
         subjectLawProvidesTerritorialExecutiveAuthority := some false
-        authority := .localAdministrationHead
+        authority := some .localAdministrationHead
         personWithinMunicipalRegistrationScope := some true
         isForcedMigrant := none
         residenceWithinMunicipality := some true
@@ -87,11 +89,37 @@ theorem article16_p2_unknown_forced_migrant_status_is_not_guessed :
       .unresolved := by
   rfl
 
+theorem article16_p2_unknown_authority_stays_unresolved :
+    paragraph2Assessment
+      { isFederalCityTerritory := some false
+        subjectLawProvidesTerritorialExecutiveAuthority := some false
+        authority := none
+        personWithinMunicipalRegistrationScope := some true
+        isForcedMigrant := some false
+        residenceWithinMunicipality := some true
+        temporaryStayWithinMunicipality := some false
+        factEstablishedByRegistrationAuthorityInformation := some true } =
+      .unresolved := by
+  rfl
+
+theorem article16_p2_known_other_authority_is_violated :
+    paragraph2Assessment
+      { isFederalCityTerritory := some false
+        subjectLawProvidesTerritorialExecutiveAuthority := some false
+        authority := some .other
+        personWithinMunicipalRegistrationScope := some true
+        isForcedMigrant := some false
+        residenceWithinMunicipality := some true
+        temporaryStayWithinMunicipality := some false
+        factEstablishedByRegistrationAuthorityInformation := some true } =
+      .violated := by
+  rfl
+
 theorem article16_p2_federal_city_alternative_requires_subject_law :
     paragraph2Assessment
       { isFederalCityTerritory := some true
         subjectLawProvidesTerritorialExecutiveAuthority := some false
-        authority := .federalCityTerritorialExecutiveHead
+        authority := some .federalCityTerritorialExecutiveHead
         personWithinMunicipalRegistrationScope := some true
         isForcedMigrant := some false
         residenceWithinMunicipality := some true
@@ -104,7 +132,7 @@ theorem article16_p2_not_resident_in_scope_is_not_applicable :
     paragraph2Assessment
       { isFederalCityTerritory := none
         subjectLawProvidesTerritorialExecutiveAuthority := none
-        authority := .localAdministrationHead
+        authority := some .localAdministrationHead
         personWithinMunicipalRegistrationScope := some false
         isForcedMigrant := none
         residenceWithinMunicipality := none

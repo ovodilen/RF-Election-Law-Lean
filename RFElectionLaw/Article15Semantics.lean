@@ -114,13 +114,13 @@ def paragraph5AuthorityAllowed (facts : Paragraph5Evidence) : Option Bool :=
 
 def paragraph5Assessment (facts : Paragraph5Evidence) : Assessment :=
   conditionalDuty (some (facts.level == .local))
-    (allRequired
+    (assessmentAsRequiredFact (allRequired
       [ paragraph5AuthorityAllowed facts
       , facts.compliesWithThisFederalLaw
       , facts.compliesWithSubjectConstitutionOrCharter
       , facts.compliesWithSubjectLaw
       , facts.compliesWithMunicipalCharter
-      ])
+      ]))
 
 theorem article15_p3_nonfederal_referendum_is_not_applicable :
     paragraph3FederalAppointmentAssessment .subject none = .notApplicable := by

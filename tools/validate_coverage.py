@@ -101,6 +101,34 @@ def artifact_errors(artifact: dict, prefix: str, root: Path) -> list[str]:
             errors.append(f"{item_prefix} must provide sha256 or git_blob_sha1")
     return errors
 
+def imported_lean_modules(root: Path) -> set[str]:
+    """Return Lean modules reachable from the default RFElectionLaw root."""
+    module_paths = {
+        ".".join(path.relative_to(root).with_suffix("").parts): path
+        for path in (root / "RFElectionLaw").rglob("*.lean")
+    }
+    root_path = root / "RFElectionLaw.lean"
+    if not root_path.is_file():
+        return set()
+
+    import_pattern = re.compile(r"(?m)^import\s+([A-Za-z0-9_.]+)\s*$")
+    reachable: set[str] = set()
+    pending = [root_path]
+    while pending:
+        path = pending.pop()
+        module = "RFElectionLaw" if path == root_path else ".".join(
+            path.relative_to(root).with_suffix("").parts
+        )
+        if module in reachable:
+            continue
+        reachable.add(module)
+        for imported in import_pattern.findall(path.read_text(encoding="utf-8")):
+            target = module_paths.get(imported)
+            if target is not None and imported not in reachable:
+                pending.append(target)
+    return reachable
+
+
 def proof_evidence_errors(
     evidence: dict,
     prefix: str,
@@ -138,6 +166,7 @@ def proof_evidence_errors(
         errors.append(f"{prefix}.theorems must be a non-empty list")
         theorems = []
 
+    reachable_modules = imported_lean_modules(root)
     seen: set[tuple[str, str]] = set()
     for index, theorem in enumerate(theorems):
         item_prefix = f"{prefix}.theorems[{index}]"
@@ -162,6 +191,11 @@ def proof_evidence_errors(
         if not module_path.is_file():
             errors.append(f"{item_prefix}.module does not exist: {module}")
             continue
+        module_name = ".".join(relative.with_suffix("").parts)
+        if module_name not in reachable_modules:
+            errors.append(
+                f"{item_prefix}.module is not imported by the RFElectionLaw root: {module}"
+            )
         if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", name):
             errors.append(f"{item_prefix}.name must be a Lean declaration name")
             continue

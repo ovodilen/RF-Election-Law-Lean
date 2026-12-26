@@ -54,6 +54,20 @@ class DumaArticles11To20Tests(unittest.TestCase):
         self.assertFalse(source["official_raw_response_archived"])
         self.assertEqual(source["edition_as_of"], "2026-05-02")
 
+    def test_article13_quote_is_complete_and_matches_the_checked_reference(self):
+        expected = (
+            "Федеральный избирательный округ включает в себя всю территорию "
+            "Российской Федерации. Избиратели, проживающие за пределами "
+            "территории Российской Федерации, считаются приписанными к "
+            "федеральному избирательному округу."
+        )
+        unit = self.data["articles"]["13"][0]
+        self.assertEqual(unit["quote"], expected)
+        self.assertIn(expected, unit["what"])
+        self.assertIn(expected, exporter.render_lean("13", self.data))
+        check = self.data["current_text_cross_checks"]["13"]
+        self.assertEqual(check["url"], "https://www.consultant.ru/document/cons_doc_LAW_159349/f47e2721ec8e6441716b6b601f0155f4f979d7ac/")
+
     def test_article16_transition_is_explicit_and_scoped(self):
         context = self.data["latest_consolidation_context"]
         self.assertTrue(context["affects_this_batch"])

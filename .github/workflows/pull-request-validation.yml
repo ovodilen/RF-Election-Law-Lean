@@ -1,0 +1,44 @@
+name: Pull request validation
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Python tests and Lean root build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate generated registers and legal-source coverage
+        run: |
+          python tools/generate_lean_registers.py --check
+          python tools/validate_inventory.py
+          python tools/validate_coverage.py
+          python tools/check_lean_module_coverage.py
+          python tools/audit_lean_proofs.py
+      - name: Run the complete Python test suite
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Configure Lean toolchain without implicit builds
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - name: Build the complete Lean root library
+        run: lake build

@@ -443,7 +443,7 @@
         "sha256": "f6a3d76f751f36292cf413acdf79bba0db1096ed0e8c78ecf56b0502f216bab8",
         "byte_length": 1893383
       },
-      "delayed_application": "По статье 2 части 2 положения статей 10 и 11 базового закона в части открытия специальных счетов фонда референдума без личного присутствия применяются к правоотношениям по референдумам, назначенным после 01.01.2028.",
+      "delayed_application": "По статье 2 части 2 положения частей 10 и 11 статьи 37 Закона Тверской области от 12.04.2007 № 26-ЗО в части дистанционного открытия специальных счетов референдума применяются к правоотношениям по референдумам, назначенным после 01.01.2028.",
       "permitted_reference_provider": "garant.ru",
       "permitted_reference_url": "https://base.garant.ru/415443089/",
       "legacy_archive": {
@@ -455,7 +455,24 @@
         "source_policy_status": "legacy_http_copy_excluded_from_current_normative_evidence"
       },
       "garant_review_path": "data/tver_referendum_75_zo_garant_review.json",
-      "garant_review_status": "act_identity_effective_date_and_transition_summary_verified; Article 1 operations not retrieved"
+      "garant_review_status": "act_identity_effective_date_and_transition_summary_verified; Article 1 operations not retrieved",
+      "transition_summary": {
+        "provider": "garant.ru",
+        "source_url": "https://base.garant.ru/415443089/",
+        "source_location": "GARANT act page, immediately after the entry-into-force note",
+        "base_act_id": "tver-referendum-law-26-zo-2007",
+        "base_act_article": "37",
+        "base_act_parts": [
+          "10",
+          "11"
+        ],
+        "subject": "Opening special referendum-fund accounts without personal presence (remotely)",
+        "appointment_cutoff": "after 2028-01-01",
+        "legal_effect_summary": "GARANT states that the provisions of parts 10 and 11 of Article 37 of the base law, in the wording of Law No. 75-ZO, apply to legal relations connected with referendums appointed after 1 January 2028.",
+        "evidence_class": "permitted_reference_page_rendered_text_not_primary_pdf_transcription",
+        "exact_primary_wording_from_article_2_not_yet_archived": true
+      },
+      "transition_review_path": "data/tver_referendum_75_zo_garant_review.json"
     },
     {
       "id": "tver-code-amendment-39-zo-2025",

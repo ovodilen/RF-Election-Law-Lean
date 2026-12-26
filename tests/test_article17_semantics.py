@@ -101,6 +101,9 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
                 self.assertIn(f"theorem {theorem}", source)
         self.assertIn("article17Paragraph6CurrentWordingApplies", source)
         self.assertIn("appointedAfter2May2026", source)
+        self.assertIn("article17_p16_no_application_does_not_trigger_review_duty", source)
+        self.assertIn("article17_p16_ineligible_applicant_may_be_rejected_with_reasons", source)
+        self.assertIn("article17_p16_ineligible_applicant_must_not_be_added", source)
         self.assertIn(
             "article17_p17_first_branch_inclusion_requires_commission_decision", source
         )

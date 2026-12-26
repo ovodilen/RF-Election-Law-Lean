@@ -159,9 +159,10 @@ of 15 May 2024. The interval between those amendment dates is deliberately
 unresolved: its earlier wording is not modeled here. -/
 def specialDetentionCurrentRevisionApplies
     (appointedAfter29May2023 appointedAfter15May2024 : Option Bool) : Option Bool :=
-  match appointedAfter29May2023, appointedAfter15May2024 with
-  | some true, some true => some true
-  | some false, some false => some false
+  match appointedAfter15May2024, appointedAfter29May2023 with
+  | some true, some false => none
+  | some true, _ => some true
+  | _, some false => some false
   | _, _ => none
 
 def requireCurrentSpecialRouteRevision
@@ -180,7 +181,9 @@ theorem special_detention_revision_has_both_transition_boundaries :
     specialDetentionCurrentRevisionApplies (some false) (some false) = some false ∧
     specialDetentionCurrentRevisionApplies (some true) (some false) = none ∧
     specialDetentionCurrentRevisionApplies (some true) (some true) = some true ∧
-    specialDetentionCurrentRevisionApplies (some false) (some true) = none := by
+    specialDetentionCurrentRevisionApplies (some false) (some true) = none ∧
+    specialDetentionCurrentRevisionApplies none (some true) = some true ∧
+    specialDetentionCurrentRevisionApplies (some false) none = some false := by
   decide
 
 def article17Article64Paragraph17LinkAssessment
@@ -365,7 +368,14 @@ theorem article17_p17_2_respects_the_special_route_transition_dates :
     article17SpecialDetentionCrossArticleAssessment
       { validSpecialDetentionLinkCase with
           eventAppointedAfter29May2023 := some false
-          eventAppointedAfter15May2024 := some false } = .violated := by
+          eventAppointedAfter15May2024 := some false } = .violated ∧
+    article17SpecialDetentionCrossArticleAssessment
+      { validSpecialDetentionLinkCase with
+          eventAppointedAfter29May2023 := none } = .satisfied ∧
+    article17SpecialDetentionCrossArticleAssessment
+      { validSpecialDetentionLinkCase with
+          eventAppointedAfter29May2023 := some false
+          eventAppointedAfter15May2024 := none } = .violated := by
   decide
 
 theorem article17_p17_2_is_not_triggered_without_any_special_route :

@@ -29,7 +29,6 @@ COMMAND_RE = re.compile(
     r"macro|syntax|elab|initialize|deriving|notation|infix|prefix|postfix)\b",
     re.M,
 )
-BINDER_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_']*)\s*:\s*(.*?)\s*$", re.S)
 HYP_NAME_RE = re.compile(r"^(?:h(?:[A-Z_0-9].*)?|hyp|hypothesis|proof)$")
 INTRO_RE = re.compile(
     r"(?m)^[ \t]*(?:[·*+\-]\s*)?(?:case\s+\w+\s*=>\s*)?"
@@ -183,32 +182,51 @@ def top_level_colon(source: str) -> int | None:
     return None
 
 
+BINDER_NAME_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_']*|«[^»]+»|_")
+
+
 def find_binders(header: str) -> list[tuple[str, str]]:
-    """Read named binders from parenthesized and braced theorem parameters."""
+    """Read explicit named parameters, including grouped and instance binders.
+
+    The caller passes only the declaration header before its result type, so
+    binders occurring inside a result type are not counted as inputs.
+    """
     binders: list[tuple[str, str]] = []
+    openings = {"(": ")", "{": "}", "[": "]"}
+    closings = set(openings.values())
     i = 0
     while i < len(header):
-        if header[i] not in "({":
+        opening = header[i]
+        if opening not in openings:
             i += 1
             continue
-        opening = header[i]
-        closing = ")" if opening == "(" else "}"
-        depth = 1
+
+        stack = [openings[opening]]
         j = i + 1
-        while j < len(header) and depth:
-            if header[j] == opening:
-                depth += 1
-            elif header[j] == closing:
-                depth -= 1
+        while j < len(header) and stack:
+            char = header[j]
+            if char in openings:
+                stack.append(openings[char])
+            elif char in closings and char == stack[-1]:
+                stack.pop()
             j += 1
-        if depth == 0:
-            inner = header[i + 1 : j - 1].strip()
-            match = BINDER_RE.match(inner)
-            if match:
-                binders.append((match.group(1), match.group(2)))
-            i = j
-        else:
+
+        if stack:
             i += 1
+            continue
+
+        inner = header[i + 1 : j - 1]
+        colon = top_level_colon(inner)
+        if colon is not None:
+            names_text = inner[:colon].strip()
+            names = BINDER_NAME_RE.findall(names_text)
+            if names and " ".join(names) == " ".join(names_text.split()):
+                binder_type = inner[colon + 1 :].strip()
+                binders.extend(
+                    (name, binder_type) for name in names if name != "_"
+                )
+        i = j
+
     return binders
 
 
@@ -298,14 +316,19 @@ def declaration_records(path: Path, source: str) -> list[dict]:
         if assign is None:
             header = masked[match.end() : end]
             body = ""
-            result_type = ""
         else:
             header = masked[match.end() : assign]
             body = masked[assign + 2 : end]
-            result_colon = top_level_colon(header)
-            result_type = header[result_colon + 1 :].strip() if result_colon is not None else ""
 
-        binders = find_binders(header)
+        result_colon = top_level_colon(header)
+        result_type = header[result_colon + 1 :].strip() if result_colon is not None else ""
+        binder_header = header[:result_colon] if result_colon is not None else header
+        binders = find_binders(binder_header)
+        named_parameters = [name for name, _ in binders]
+        referenced_parameters = [
+            name for name in named_parameters
+            if re.search(r"(?<![\w'])" + re.escape(name) + r"(?![\w'])", body)
+        ]
         hypothesis_binders = [
             (name, typ) for name, typ in binders if HYP_NAME_RE.match(name)
         ]
@@ -330,6 +353,11 @@ def declaration_records(path: Path, source: str) -> list[dict]:
             "proof_form": classify_body(body),
             "structural_check_candidate": structural,
             "result_has_implication": "→" in result_type or "->" in result_type,
+            "named_parameters": named_parameters,
+            "referenced_parameters": referenced_parameters,
+            "unreferenced_parameters": [
+                name for name in named_parameters if name not in referenced_parameters
+            ],
             "named_hypotheses": [name for name, _ in hypothesis_binders],
             "referenced_hypotheses": referenced_hypotheses,
             "unreferenced_named_hypotheses": [
@@ -371,6 +399,9 @@ def audit(root: Path) -> dict:
     lemma_count = sum(row["kind"] == "lemma" for row in declarations)
     structural_count = sum(row["structural_check_candidate"] for row in declarations)
     implication_count = sum(row["result_has_implication"] for row in declarations)
+    parameter_count = sum(bool(row["named_parameters"]) for row in declarations)
+    referenced_parameter_count = sum(bool(row["referenced_parameters"]) for row in declarations)
+    unreferenced_parameter_count = sum(bool(row["unreferenced_parameters"]) for row in declarations)
     hypothesis_count = sum(bool(row["named_hypotheses"]) for row in declarations)
     referenced_count = sum(bool(row["referenced_hypotheses"]) for row in declarations)
     unreferenced_count = sum(bool(row["unreferenced_named_hypotheses"]) for row in declarations)
@@ -381,7 +412,7 @@ def audit(root: Path) -> dict:
     contextual_review_candidates = sum(bool(row["unreferenced_binders_with_context_sensitive_tactic"]) for row in declarations)
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "scope": "all *.lean files below repository root, excluding generated build/vendor directories",
         "classification_warning": (
             "Syntactic audit only. It does not establish semantic dependence on hypotheses, "
@@ -398,6 +429,9 @@ def audit(root: Path) -> dict:
         "signals": {
             "structural_check_candidates": structural_count,
             "result_types_with_implication": implication_count,
+            "with_explicit_named_parameters": parameter_count,
+            "with_explicitly_referenced_named_parameters": referenced_parameter_count,
+            "with_unreferenced_named_parameters": unreferenced_parameter_count,
             "with_named_hypothesis_binders": hypothesis_count,
             "with_explicitly_referenced_named_hypotheses": referenced_count,
             "with_unreferenced_named_hypothesis_binders": unreferenced_count,
@@ -437,6 +471,9 @@ def markdown_report(report: dict) -> str:
         "",
         f"- Structural-check candidates: **{signals['structural_check_candidates']}**",
         f"- Result types containing implication: **{signals['result_types_with_implication']}**",
+        f"- Declarations with explicit named parameters (not necessarily assumptions): **{signals['with_explicit_named_parameters']}**",
+        f"- Those explicitly referenced in proof text: **{signals['with_explicitly_referenced_named_parameters']}**",
+        f"- Those not textually referenced in proof text (review signal only): **{signals['with_unreferenced_named_parameters']}**",
         f"- Declarations with named hypothesis binders: **{signals['with_named_hypothesis_binders']}**",
         f"- Declarations explicitly referencing named hypotheses in proof text: **{signals['with_explicitly_referenced_named_hypotheses']}**",
         f"- Declarations with unreferenced named hypothesis binders: **{signals['with_unreferenced_named_hypothesis_binders']}**",

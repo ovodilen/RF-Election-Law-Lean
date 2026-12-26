@@ -186,6 +186,21 @@ theorem special_detention_revision_has_both_transition_boundaries :
     specialDetentionCurrentRevisionApplies (some false) none = some false := by
   decide
 
+/-- Exhaustive three-valued truth table for the two nested appointment
+boundaries. It covers all nine combinations of known/unknown facts and makes
+the monotone inference explicit in both directions. -/
+theorem special_detention_revision_date_inputs_are_exhaustive :
+    specialDetentionCurrentRevisionApplies (some false) (some false) = some false ∧
+    specialDetentionCurrentRevisionApplies (some false) (some true) = none ∧
+    specialDetentionCurrentRevisionApplies (some false) none = some false ∧
+    specialDetentionCurrentRevisionApplies (some true) (some false) = none ∧
+    specialDetentionCurrentRevisionApplies (some true) (some true) = some true ∧
+    specialDetentionCurrentRevisionApplies (some true) none = none ∧
+    specialDetentionCurrentRevisionApplies none (some false) = some false ∧
+    specialDetentionCurrentRevisionApplies none (some true) = some true ∧
+    specialDetentionCurrentRevisionApplies none none = none := by
+  decide
+
 def article17Article64Paragraph17LinkAssessment
     (facts : Article17SpecialDetentionLinkCase) : Article17Assessment :=
   toArticle17Assessment <|

@@ -721,7 +721,7 @@ def paragraph21dGroundWithParagraph24
           facts.territory != p24.territory ||
           facts.registeredEligibleParticipantsOnPrecinct !=
             p24.eligibleParticipantsOnPrecinct then
-        none
+        facts.purposeIsToIncreaseElectorsOnPrecinct
       else
         orFact facts.purposeIsToIncreaseElectorsOnPrecinct
           (assessmentAsGroundFact (article19Paragraph2_4Assessment p24))
@@ -809,6 +809,29 @@ theorem article19_p23_paragraph24_case_can_establish_the_21d_ground :
             subjectElectionCommissionApproval := some true
             cecApprovalAfterSubjectCommission := some true
             maximumConvenienceEnsured := some true } } = .satisfied := by
+  rfl
+
+
+theorem article19_p21d_unrelated_paragraph24_does_not_suppress_independent_increase_ground :
+    article19Paragraph2_1dAssessmentWithParagraph24
+      { precinctKey := "precinct-A"
+        territory := .intracityFederalCity
+        municipalBoundaryChangedOrTransformedOrAbolished := some false
+        registeredEligibleParticipantsOnPrecinct := 3001
+        participantsBeforeReduction := 3001
+        participantsAfterReduction := 3001
+        purposeIsToIncreaseElectorsOnPrecinct := some true
+        newHousingPutIntoService := some false
+        votingPremisesNeedReplacement := some false }
+      (some
+        { precinctKey := "precinct-B"
+          location := .federalCity
+          territory := .intracityFederalCity
+          electorsInUrbanDistrict := 0
+          eligibleParticipantsOnPrecinct := 3001
+          subjectElectionCommissionApproval := some true
+          cecApprovalAfterSubjectCommission := some true
+          maximumConvenienceEnsured := some true }) = .satisfied := by
   rfl
 
 
@@ -1204,15 +1227,28 @@ def paragraph51CecRegulationAssessment (caseData : Paragraph51Case) : Assessment
     , caseData.cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled
     ]
 
+/-- Paragraph 5.1 is in scope only for a regional public-authority election
+and a precinct outside that subject. A known out-of-scope fact makes the
+paragraph not applicable; unknown scope is not silently treated as false. -/
+def paragraph51ScopeAssessment (caseData : Paragraph51Case) : Assessment :=
+  match caseData.electionToSubjectPublicAuthority,
+      caseData.precinctOutsideSubjectTerritory with
+  | some false, _ | _, some false => .notApplicable
+  | some true, some true => .satisfied
+  | _, _ => .unresolved
+
 def article19Paragraph5_1Assessment (caseData : Paragraph51Case) : Assessment :=
-  allRequired
-    [ caseData.electionToSubjectPublicAuthority
-    , caseData.organizingSubjectCommissionMakesDecision
-    , caseData.precinctOutsideSubjectTerritory
-    , caseData.votersHaveActiveRightThere
-    , assessmentAsRequiredFact (paragraph51TerritorialCommissionAssessment caseData)
-    , assessmentAsRequiredFact (paragraph51CecRegulationAssessment caseData)
-    ]
+  match paragraph51ScopeAssessment caseData with
+  | .notApplicable => .notApplicable
+  | .unresolved => .unresolved
+  | .violated => .violated
+  | .satisfied =>
+      allRequired
+        [ caseData.organizingSubjectCommissionMakesDecision
+        , caseData.votersHaveActiveRightThere
+        , assessmentAsRequiredFact (paragraph51TerritorialCommissionAssessment caseData)
+        , assessmentAsRequiredFact (paragraph51CecRegulationAssessment caseData)
+        ]
 
 theorem article19_p51_out_of_subject_precinct_requires_active_right :
     article19Paragraph5_1Assessment
@@ -1230,6 +1266,55 @@ theorem article19_p51_out_of_subject_precinct_requires_active_right :
         cecElectionResultDeterminationRulesSettled := none
         cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := none } = .violated := by
   rfl
+
+theorem article19_p51_is_not_applicable_outside_its_subject_election_scope :
+    article19Paragraph5_1Assessment
+      { electionToSubjectPublicAuthority := some false
+        organizingSubjectCommissionMakesDecision := some false
+        precinctOutsideSubjectTerritory := some true
+        votersHaveActiveRightThere := some false
+        territorialCommissionCount := 0
+        territorialCommissionsDirectPrecinctCommissions := some false
+        cecPrecinctFormationRulesSettled := some false
+        cecPrecinctCommissionFormationOrAssignmentRulesSettled := some false
+        cecVoterListPreparationRulesSettled := some false
+        cecVotingProtocolsOrOutcomeDataRulesSettled := some false
+        cecVotingOutcomeProcessingRulesSettled := some false
+        cecElectionResultDeterminationRulesSettled := some false
+        cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := some false } = .notApplicable ∧
+    article19Paragraph5_1Assessment
+      { electionToSubjectPublicAuthority := some true
+        organizingSubjectCommissionMakesDecision := some false
+        precinctOutsideSubjectTerritory := some false
+        votersHaveActiveRightThere := some false
+        territorialCommissionCount := 0
+        territorialCommissionsDirectPrecinctCommissions := some false
+        cecPrecinctFormationRulesSettled := some false
+        cecPrecinctCommissionFormationOrAssignmentRulesSettled := some false
+        cecVoterListPreparationRulesSettled := some false
+        cecVotingProtocolsOrOutcomeDataRulesSettled := some false
+        cecVotingOutcomeProcessingRulesSettled := some false
+        cecElectionResultDeterminationRulesSettled := some false
+        cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := some false } = .notApplicable := by
+  decide
+
+theorem article19_p51_unknown_scope_remains_unresolved :
+    article19Paragraph5_1Assessment
+      { electionToSubjectPublicAuthority := some true
+        organizingSubjectCommissionMakesDecision := some true
+        precinctOutsideSubjectTerritory := none
+        votersHaveActiveRightThere := some true
+        territorialCommissionCount := 0
+        territorialCommissionsDirectPrecinctCommissions := none
+        cecPrecinctFormationRulesSettled := some true
+        cecPrecinctCommissionFormationOrAssignmentRulesSettled := some true
+        cecVoterListPreparationRulesSettled := some true
+        cecVotingProtocolsOrOutcomeDataRulesSettled := some true
+        cecVotingOutcomeProcessingRulesSettled := some true
+        cecElectionResultDeterminationRulesSettled := some true
+        cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := some true } = .unresolved := by
+  rfl
+
 
 theorem article19_p51_territorial_commission_is_optional :
     paragraph51TerritorialCommissionAssessment

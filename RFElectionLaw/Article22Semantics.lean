@@ -239,14 +239,18 @@ structure Paragraph5Case where
   deriving Repr
 
 def article22Paragraph5Assessment (caseData : Paragraph5Case) : Assessment :=
-  match caseData.specialMilitaryOrForeignPrecinctException with
-  | some true =>
-      if caseData.commission = .precinct then .notApplicable else .violated
-  | some false =>
-      assessmentOf (some
-        (caseData.totalVotingMembers > 0 &&
-          2 * caseData.stateAndMunicipalServants ≤ caseData.totalVotingMembers))
-  | none => .unresolved
+  if caseData.commission != .precinct then
+    assessmentOf (some
+      (caseData.totalVotingMembers > 0 &&
+        2 * caseData.stateAndMunicipalServants ≤ caseData.totalVotingMembers))
+  else
+    match caseData.specialMilitaryOrForeignPrecinctException with
+    | some true => .notApplicable
+    | some false =>
+        assessmentOf (some
+          (caseData.totalVotingMembers > 0 &&
+            2 * caseData.stateAndMunicipalServants ≤ caseData.totalVotingMembers))
+    | none => .unresolved
 
 /-! Article 22(6): written consent of the Russian citizen appointed as a
 commission member must be obtained by the appointing body. -/
@@ -521,6 +525,32 @@ theorem article22_p5_exception_is_limited_to_precinct_commissions :
         stateAndMunicipalServants := 8
         specialMilitaryOrForeignPrecinctException := some true } = .notApplicable := by
   decide
+
+theorem article22_p5_precinct_exception_does_not_change_other_commission_rules :
+    article22Paragraph5Assessment
+      { commission := .subject
+        totalVotingMembers := 10
+        stateAndMunicipalServants := 5
+        specialMilitaryOrForeignPrecinctException := some true } = .satisfied ∧
+    article22Paragraph5Assessment
+      { commission := .territorial
+        totalVotingMembers := 10
+        stateAndMunicipalServants := 5
+        specialMilitaryOrForeignPrecinctException := none } = .satisfied ∧
+    article22Paragraph5Assessment
+      { commission := .district
+        totalVotingMembers := 10
+        stateAndMunicipalServants := 6
+        specialMilitaryOrForeignPrecinctException := some true } = .violated := by
+  decide
+
+theorem article22_p5_unknown_precinct_exception_remains_unresolved :
+    article22Paragraph5Assessment
+      { commission := .precinct
+        totalVotingMembers := 10
+        stateAndMunicipalServants := 4
+        specialMilitaryOrForeignPrecinctException := none } = .unresolved := by
+  rfl
 
 theorem article22_p3_1_three_day_replacement_boundary_is_inclusive :
     article22Paragraph3_1Assessment

@@ -99,8 +99,11 @@ def article22NormP9 : Norm := {
   quote := "Если срок полномочий избирательной комиссии субъекта Российской Федерации, территориальной, участковой комиссии истекает в период избирательной кампании, кампании референ"
 }
 
-def article22PublicServantShareAllowed (publicServants totalMembers : Nat) (specialException : Bool) : Bool :=
-  specialException || decide (2 * publicServants ≤ totalMembers)
+def article22PublicServantShareAllowed
+    (publicServants totalMembers : Nat)
+    (precinctCommission specialException : Bool) : Bool :=
+  (precinctCommission && specialException) ||
+    decide (2 * publicServants ≤ totalMembers)
 
 def article22NominationWindowAllowed (districtCommission : Bool) (days : Nat) : Bool :=
   if districtCommission then decide (10 ≤ days) else decide (30 ≤ days)
@@ -109,7 +112,9 @@ def article22PartyReplacementProposalTimely (daysBeforeVacancyDeadline : Nat) : 
   decide (3 ≤ daysBeforeVacancyDeadline)
 
 theorem article22_public_servants_cannot_exceed_half_without_exception :
-    article22PublicServantShareAllowed 6 10 false = false := by decide
+    article22PublicServantShareAllowed 6 10 false false = false ∧
+    article22PublicServantShareAllowed 5 10 false true = true ∧
+    article22PublicServantShareAllowed 5 10 true true = true := by decide
 
 theorem article22_district_commission_proposal_window_is_at_least_ten_days :
     article22NominationWindowAllowed true 9 = false := by decide

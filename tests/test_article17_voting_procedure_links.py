@@ -25,6 +25,7 @@ class Article17VotingProcedureLinksTests(unittest.TestCase):
         for marker in (
             "article64Paragraph16LocationRouteAvailable",
             "article64Paragraph16RouteComplianceFact",
+            "article64_invalid_regional_exception_does_not_disable_paragraph16",
             "article17Paragraph4AssessmentWithArticle64",
             "article17Paragraph17FirstBranchAssessmentWithArticle64",
             "article17Paragraph17SecondBranchAssessmentWithArticle64",
@@ -33,6 +34,8 @@ class Article17VotingProcedureLinksTests(unittest.TestCase):
         ):
             self.assertIn(marker, module)
         self.assertIn("applicationSubmitted := some false", module)
+        self.assertIn("regionalLawProvidesArticle65Paragraph2EarlyVoting := some false", module)
+        self.assertIn("eventAppointedAfter15May2024", module)
         self.assertIn("identityDocumentPresented := some false", module)
 
     def test_all_three_detention_routes_feed_article17_17_2(self):
@@ -47,6 +50,8 @@ class Article17VotingProcedureLinksTests(unittest.TestCase):
             "article17_p17_2_links_all_three_special_detention_routes",
             "article17_p17_2_is_not_triggered_without_any_special_route",
             "article17_p17_2_unknown_route_facts_remain_unresolved",
+            "special_detention_revision_has_both_transition_boundaries",
+            "article17_p17_2_respects_the_special_route_transition_dates",
         ):
             self.assertIn(marker, module)
         self.assertIn("article65ScopedDetentionRouteAssessment", article65)

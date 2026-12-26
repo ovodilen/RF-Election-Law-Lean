@@ -53,9 +53,9 @@ STRUCTURAL_MARKERS = (
 )
 
 CONTEXT_TACTIC_RE = re.compile(
-    r"\\b(?:simp_all|aesop|solve_by_elim|assumption|tauto|omega|linarith|"
-    r"nlinarith|grind|positivity|contradiction)\\b|"
-    r"\\bsimp(?:\\s*\\[[^]]*\\])?\\s+at\\s+\\*"
+    r"\b(?:simp_all|aesop|solve_by_elim|assumption|tauto|omega|linarith|"
+    r"nlinarith|grind|positivity|contradiction)\b|"
+    r"\bsimp(?:\s*\[[^]]*\])?\s+at\s+\*"
 )
 
 

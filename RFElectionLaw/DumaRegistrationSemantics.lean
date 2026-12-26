@@ -1,5 +1,6 @@
 import RFElectionLaw.Duma
 import RFElectionLaw.Article19Semantics
+import RFElectionLaw.Duma.DeadlineSemantics
 
 /-!
 Executable semantics for nomination, commission access, observation,
@@ -144,7 +145,8 @@ def dumaArticle33ObserverDirectionAssessment
      absenceOfStatutoryRestrictionsCertified, identityDocumentPresented]
 
 def dumaArticle33ObserverListSubmissionOnTime (daysBeforeFirstVotingDay : Nat) : Bool :=
-  decide (daysBeforeFirstVotingDay ≥ dumaArticle33ObserverListSubmissionLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeFirstVotingDay dumaArticle33ObserverListSubmissionLeadDays
 
 def dumaArticle33ObserverAppointmentCountAllowed
     (observersAppointedBySameSubjectForCommissionAndVotingDay : Nat) : Bool :=
@@ -164,8 +166,8 @@ theorem duma_article33_observer_requirements :
         foreignAgentStatus := some true,
         listedAsPersonInvolvedInExtremistOrTerroristOrganisation := some false } =
         .violated ∧
-    dumaArticle33ObserverListSubmissionOnTime 3 = true ∧
-    dumaArticle33ObserverListSubmissionOnTime 2 = false ∧
+    dumaArticle33ObserverListSubmissionOnTime 4 = true ∧
+    dumaArticle33ObserverListSubmissionOnTime 3 = false ∧
     dumaArticle33ObserverAppointmentCountAllowed 3 = true ∧
     dumaArticle33ObserverAppointmentCountAllowed 4 = false := by
   decide
@@ -194,9 +196,11 @@ withdrawn within 24 hours after the later notification. -/
 def dumaArticle41SelfNominationWindowComplies
     (daysAfterOfficialAppointmentPublication : Nat)
     (hourLocalTimeOnFinalDay : Nat) : Bool :=
-  decide (daysAfterOfficialAppointmentPublication ≤ dumaArticle41NominationPeriodDays ∧
-    (daysAfterOfficialAppointmentPublication < dumaArticle41NominationPeriodDays ||
-      hourLocalTimeOnFinalDay ≤ dumaArticle41NominationDeadlineLocalHour))
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+      daysAfterOfficialAppointmentPublication dumaArticle41NominationPeriodDays &&
+    (daysAfterOfficialAppointmentPublication <
+        dumaArticle41NominationPeriodDays + 1 ||
+      hourLocalTimeOnFinalDay ≤ dumaArticle41NominationDeadlineLocalHour)
 
 def dumaArticle41SelfNominationRouteAssessment
     (hasPassiveSuffrage : Option Bool)
@@ -217,9 +221,11 @@ def dumaArticle41EarlierNotificationRemainsValid
     !earlierNoticeWithdrawnWithinTwentyFourHoursAfterLaterNotice
 
 theorem duma_article41_nomination_and_withdrawal_boundaries :
-    dumaArticle41SelfNominationWindowComplies 25 18 = true ∧
-    dumaArticle41SelfNominationWindowComplies 25 19 = false ∧
-    dumaArticle41SelfNominationWindowComplies 26 12 = false ∧
+    dumaArticle41SelfNominationWindowComplies 0 18 = false ∧
+    dumaArticle41SelfNominationWindowComplies 25 23 = true ∧
+    dumaArticle41SelfNominationWindowComplies 26 18 = true ∧
+    dumaArticle41SelfNominationWindowComplies 26 19 = false ∧
+    dumaArticle41SelfNominationWindowComplies 27 12 = false ∧
     dumaArticle41SelfNominationRouteAssessment
       (some true) 1 false true = .satisfied ∧
     dumaArticle41SelfNominationRouteAssessment
@@ -237,9 +243,11 @@ A separate seven-day period applies to the CEC's review. -/
 def dumaArticle42ListSubmissionWindowComplies
     (daysAfterOfficialAppointmentPublication : Nat)
     (moscowHourOnFinalDay : Nat) : Bool :=
-  decide (daysAfterOfficialAppointmentPublication ≤ dumaArticle42ListSubmissionPeriodDays ∧
-    (daysAfterOfficialAppointmentPublication < dumaArticle42ListSubmissionPeriodDays ||
-      moscowHourOnFinalDay ≤ dumaArticle42ListSubmissionDeadlineMoscowHour))
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+      daysAfterOfficialAppointmentPublication dumaArticle42ListSubmissionPeriodDays &&
+    (daysAfterOfficialAppointmentPublication <
+        dumaArticle42ListSubmissionPeriodDays + 1 ||
+      moscowHourOnFinalDay ≤ dumaArticle42ListSubmissionDeadlineMoscowHour)
 
 def dumaArticle42ListSubmissionFormatAssessment
     (paperCopyPresented : Option Bool)
@@ -250,18 +258,24 @@ def dumaArticle42ListSubmissionFormatAssessment
      requiredCandidateIdentityFieldsComplete]
 
 def dumaArticle42CECReviewDecisionOnTime (daysAfterReceipt : Nat) : Bool :=
-  decide (daysAfterReceipt ≤ dumaArticle42CikReviewPeriodDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterReceipt dumaArticle42CikReviewPeriodDays
 
 theorem duma_article42_list_submission_and_review_deadlines :
-    dumaArticle42ListSubmissionWindowComplies 25 18 = true ∧
-    dumaArticle42ListSubmissionWindowComplies 25 19 = false ∧
-    dumaArticle42ListSubmissionWindowComplies 26 10 = false ∧
+    dumaArticle42ListSubmissionWindowComplies 0 18 = false ∧
+    dumaArticle42ListSubmissionWindowComplies 25 23 = true ∧
+    dumaArticle42ListSubmissionWindowComplies 26 18 = true ∧
+    dumaArticle42ListSubmissionWindowComplies 26 19 = false ∧
+    dumaArticle42ListSubmissionWindowComplies 27 10 = false ∧
     dumaArticle42ListSubmissionFormatAssessment
       (some true) (some true) (some true) = .satisfied ∧
     dumaArticle42ListSubmissionFormatAssessment
       (some true) (some false) (some true) = .violated ∧
+    dumaArticle42CECReviewDecisionOnTime 0 = false ∧
+    dumaArticle42CECReviewDecisionOnTime 1 = true ∧
     dumaArticle42CECReviewDecisionOnTime 7 = true ∧
-    dumaArticle42CECReviewDecisionOnTime 8 = false := by
+    dumaArticle42CECReviewDecisionOnTime 8 = true ∧
+    dumaArticle42CECReviewDecisionOnTime 9 = false := by
   decide
 
 /-! Articles 48–49 — signature verification. The initial random sample is
@@ -363,7 +377,8 @@ theorem duma_signature_verification_requires_additional_sample_after_trigger :
 appeal and the two-list postponement trigger. -/
 
 def dumaArticle50CECRegistrationDecisionOnTime (daysAfterDocumentReceipt : Nat) : Bool :=
-  decide (daysAfterDocumentReceipt ≤ dumaArticle50CikRegistrationDecisionPeriodDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterDocumentReceipt dumaArticle50CikRegistrationDecisionPeriodDays
 
 def dumaArticle50RefusalCopyOnTime (hoursAfterDecision : Nat) : Bool :=
   decide (hoursAfterDecision ≤ dumaArticle50RefusalCopyDeliveryPeriodDays * 24)
@@ -373,14 +388,17 @@ def dumaArticle50RegisteredListsMediaTransferOnTime (hoursAfterRegistration : Na
 
 def dumaArticle50RegisteredCandidateInformationPostingOnTime
     (daysBeforeVoting : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle50InformationPostingLeadDays)
+  RFElectionLaw.Duma.Deadlines.noLaterThanCalendarDaysBeforeEvent
+    daysBeforeVoting dumaArticle50InformationPostingLeadDays
 
+/-- Part 11 is a status test on the date exactly 35 days before voting,
+not a "no later than 35 days" deadline. -/
 def dumaArticle50TwoListPostponementTriggerReached
     (daysBeforeVoting : Nat)
     (registeredFederalListCount : Nat) : Bool :=
-  decide (daysBeforeVoting ≥ dumaArticle50TwoListTriggerLeadDays ∧
-    registeredFederalListCount < 2)
-
+  RFElectionLaw.Duma.Deadlines.exactlyCalendarDaysBeforeEvent
+      daysBeforeVoting dumaArticle50TwoListTriggerLeadDays &&
+    decide (registeredFederalListCount < 2)
 def dumaArticle50PostponementAssessment
     (triggerReached : Bool)
     (cecDecisionPostponesVoting : Option Bool)
@@ -394,30 +412,38 @@ def dumaArticle50PostponementAssessment
         dumaArticle50PossiblePostponementMaximumMonths))]
 
 def dumaArticle50RegistrationAppealOnTime (daysAfterCECDecision : Nat) : Bool :=
-  decide (daysAfterCECDecision ≤ 10)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterCECDecision 10
 
 def dumaArticle50NewConvictionDisclosureOnTime
     (daysAfterConviction : Nat)
     (moscowHourOnNextDay : Nat) : Bool :=
-  decide (daysAfterConviction ≤ 1 ∧ moscowHourOnNextDay ≤ 18)
+  decide (daysAfterConviction = 1 ∧ moscowHourOnNextDay ≤ 18)
 
 theorem duma_article50_registration_and_notice_deadlines :
+    dumaArticle50CECRegistrationDecisionOnTime 0 = false ∧
+    dumaArticle50CECRegistrationDecisionOnTime 1 = true ∧
     dumaArticle50CECRegistrationDecisionOnTime 10 = true ∧
-    dumaArticle50CECRegistrationDecisionOnTime 11 = false ∧
+    dumaArticle50CECRegistrationDecisionOnTime 11 = true ∧
+    dumaArticle50CECRegistrationDecisionOnTime 12 = false ∧
     dumaArticle50RefusalCopyOnTime 24 = true ∧
     dumaArticle50RefusalCopyOnTime 25 = false ∧
     dumaArticle50RegisteredListsMediaTransferOnTime 48 = true ∧
     dumaArticle50RegisteredListsMediaTransferOnTime 49 = false ∧
-    dumaArticle50RegisteredCandidateInformationPostingOnTime 15 = true ∧
-    dumaArticle50RegisteredCandidateInformationPostingOnTime 14 = false ∧
+    dumaArticle50RegisteredCandidateInformationPostingOnTime 16 = true ∧
+    dumaArticle50RegisteredCandidateInformationPostingOnTime 15 = false ∧
+    dumaArticle50RegistrationAppealOnTime 0 = false ∧
+    dumaArticle50RegistrationAppealOnTime 1 = true ∧
     dumaArticle50RegistrationAppealOnTime 10 = true ∧
-    dumaArticle50RegistrationAppealOnTime 11 = false := by
+    dumaArticle50RegistrationAppealOnTime 11 = true ∧
+    dumaArticle50RegistrationAppealOnTime 12 = false := by
   decide
 
 theorem duma_article50_two_list_trigger_and_postponement_limit :
-    dumaArticle50TwoListPostponementTriggerReached 35 1 = true ∧
-    dumaArticle50TwoListPostponementTriggerReached 35 2 = false ∧
-    dumaArticle50TwoListPostponementTriggerReached 34 1 = false ∧
+    dumaArticle50TwoListPostponementTriggerReached 36 1 = true ∧
+    dumaArticle50TwoListPostponementTriggerReached 36 2 = false ∧
+    dumaArticle50TwoListPostponementTriggerReached 35 1 = false ∧
+    dumaArticle50TwoListPostponementTriggerReached 37 1 = false ∧
     dumaArticle50PostponementAssessment true (some true) 2 = .satisfied ∧
     dumaArticle50PostponementAssessment true (some true) 3 = .violated ∧
     dumaArticle50PostponementAssessment true none 1 = .unresolved ∧
@@ -425,6 +451,7 @@ theorem duma_article50_two_list_trigger_and_postponement_limit :
   decide
 
 theorem duma_article50_late_conviction_disclosure_deadline :
+    dumaArticle50NewConvictionDisclosureOnTime 0 18 = false ∧
     dumaArticle50NewConvictionDisclosureOnTime 1 18 = true ∧
     dumaArticle50NewConvictionDisclosureOnTime 1 19 = false ∧
     dumaArticle50NewConvictionDisclosureOnTime 2 12 = false := by

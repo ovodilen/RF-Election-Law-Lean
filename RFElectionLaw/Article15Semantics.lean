@@ -146,7 +146,7 @@ theorem article15_p5_court_is_not_authorized_when_body_may_still_decide :
 theorem article15_p5_unknown_court_fallback_fact_stays_unresolved :
     paragraph5Assessment
       { level := .local
-         authority := .court
+        authority := .court
         representativeBodyExists := some true
         representativeBodyFailedToDecideWithinDeadline := none
         compliesWithThisFederalLaw := some true
@@ -179,7 +179,7 @@ theorem article15_p5_is_only_applicable_to_local_referenda :
 theorem article15_p5_absent_body_allows_court_fallback :
     paragraph5Assessment
       { level := .local
-         authority := .court
+        authority := .court
         representativeBodyExists := some false
         representativeBodyFailedToDecideWithinDeadline := none
         compliesWithThisFederalLaw := some true

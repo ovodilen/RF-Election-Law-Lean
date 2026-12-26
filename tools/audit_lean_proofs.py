@@ -157,6 +157,22 @@ def top_level_assign(source: str, start: int, end: int) -> int | None:
     return None
 
 
+def top_level_colon(source: str) -> int | None:
+    """Find the theorem's result-type separator, outside explicit binders."""
+    depths = {"(": 0, "{": 0, "[": 0}
+    closes = {")": "(", "}": "{", "]": "["}
+    for i, ch in enumerate(source):
+        if ch in depths:
+            depths[ch] += 1
+        elif ch in closes:
+            opener = closes[ch]
+            depths[opener] = max(0, depths[opener] - 1)
+        elif ch == ":" and not any(depths.values()):
+            if i + 1 >= len(source) or source[i + 1] != "=":
+                return i
+    return None
+
+
 def find_binders(header: str) -> list[tuple[str, str]]:
     """Read named binders from parenthesized and braced theorem parameters."""
     binders: list[tuple[str, str]] = []
@@ -259,7 +275,8 @@ def declaration_records(path: Path, source: str) -> list[dict]:
         else:
             header = masked[match.end() : assign]
             body = masked[assign + 2 : end]
-            result_type = header.rsplit(":", 1)[-1].strip()
+            result_colon = top_level_colon(header)
+            result_type = header[result_colon + 1 :].strip() if result_colon is not None else ""
 
         binders = find_binders(header)
         hypothesis_binders = [

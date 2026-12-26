@@ -5,6 +5,7 @@ on:
     branches: [main]
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -24,6 +25,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate generated registers and legal-source coverage
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python tools/generate_lean_registers.py --check
           python tools/validate_inventory.py

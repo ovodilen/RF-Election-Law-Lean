@@ -32,6 +32,7 @@ jobs:
           python tools/validate_inventory.py
           python tools/validate_coverage.py
           python -m unittest tests.test_inventory tests.test_coverage -v
+          python -m unittest tests.test_duma_article13_semantics -v
       - run: python tools/export_fkz5_articles11_20_rules.py
       - run: python tools/export_fkz5_articles21_30_rules.py
       - run: python tools/export_fkz5_articles31_40_rules.py

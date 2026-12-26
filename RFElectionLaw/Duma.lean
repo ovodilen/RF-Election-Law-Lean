@@ -11,6 +11,7 @@ import RFElectionLaw.Duma.Article10
 import RFElectionLaw.Duma.Article11
 import RFElectionLaw.Duma.Article12
 import RFElectionLaw.Duma.Article13
+import RFElectionLaw.Duma.Article13Semantics
 import RFElectionLaw.Duma.Article14
 import RFElectionLaw.Duma.Article15
 import RFElectionLaw.Duma.Article16

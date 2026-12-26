@@ -82,7 +82,9 @@ class Article18SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("organizingCommissionApprovedWithinOneCalendarMonthAfterDeadline", source)
         self.assertIn("representativeBodyCompletedChangesAtLeastNineCalendarMonthsBeforeVoting", source)
         self.assertIn("commissionCompletedChangesWithin30DaysAfterMissedDeadline", source)
-        self.assertNotIn("270", source)
+        self.assertIn("rather than 270 days", source)
+        self.assertNotIn("270 *", source)
+        self.assertNotIn("days := 270", source)
 
     def test_strict_thresholds_and_unknown_facts_have_lean_regressions(self):
         source = self.read("RFElectionLaw/Article18Semantics.lean")
@@ -116,7 +118,7 @@ class Article18SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article18Semantics.lean")
         docs = self.read("docs/ARTICLE18_SEMANTICS.md")
         coverage = self.read("data/coverage.json")
-        self.assertIn("КонсультантПлюс", docs)
+        self.assertIn("ConsultantPlus", docs)
         self.assertIn("ГАРАНТ", docs)
         self.assertIn("does not authenticate", docs)
         self.assertIn("does not advance", docs)

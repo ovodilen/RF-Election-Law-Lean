@@ -236,16 +236,9 @@ def render_lean(article: str, data: dict) -> str:
         "Actor hints and classifications are provisional. External facts and legal applicability are not inferred.",
     ]
     if article == "13":
-        lines += [
-            "Article 13's complete operative text was cross-checked against ConsultantPlus, edition 2026-05-02:",
-            "https://www.consultant.ru/document/cons_doc_LAW_159349/f47e2721ec8e6441716b6b601f0155f4f979d7ac/",
-            "This is a permitted secondary reference, not an archived raw official response.",
-            "This article excerpt does not advance the act-level source coverage stage.",
-        ]
-    if article == "13":
         lines[11] = "Article 13's complete operative text is stored in the Norm quotation."
         lines += [
-            "Article 13 was cross-checked against ConsultantPlus, edition 2026-05-02:",
+            "Article 13's complete operative text was cross-checked against ConsultantPlus, edition 2026-05-02:",
             "https://www.consultant.ru/document/cons_doc_LAW_159349/f47e2721ec8e6441716b6b601f0155f4f979d7ac/",
             "This is a permitted secondary reference, not an archived raw official response.",
             "This article excerpt does not advance the act-level source coverage stage.",

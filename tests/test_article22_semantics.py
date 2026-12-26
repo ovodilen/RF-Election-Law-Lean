@@ -68,6 +68,8 @@ class Article22SubjectSemanticsTests(unittest.TestCase):
             "article22_p5_exactly_half_public_servants_is_allowed",
             "article22_p5_more_than_half_public_servants_is_prohibited",
             "article22_p5_exception_is_limited_to_precinct_commissions",
+            "article22_p5_precinct_exception_does_not_change_other_commission_rules",
+            "article22_p5_unknown_precinct_exception_remains_unresolved",
             "article22_p3_1_three_day_replacement_boundary_is_inclusive",
             "article22_p3_3_replacement_candidate_is_mandatory_with_party_request",
             "article22_p3_3_blackout_period_blocks_submission",
@@ -91,7 +93,10 @@ class Article22SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article22Semantics.lean")
         self.assertIn("| .p3_2 => []", source)
         self.assertIn("activeSemanticProvisionInventory", source)
-        self.assertIn("status := .repealed", self.read("RFElectionLaw/Article22.lean"))
+        article22 = self.read("RFElectionLaw/Article22.lean")
+        self.assertIn("status := .repealed", article22)
+        self.assertIn("precinctCommission specialException", article22)
+        self.assertIn("article22PublicServantShareAllowed 5 10 false true = true", article22)
 
     def test_source_and_transition_authentication_limits_are_explicit(self):
         source = self.read("RFElectionLaw/Article22Semantics.lean")

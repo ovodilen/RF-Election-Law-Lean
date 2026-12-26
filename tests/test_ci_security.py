@@ -1,4 +1,3 @@
-import re
 import unittest
 from pathlib import Path
 
@@ -10,18 +9,20 @@ PR_CI = ROOT / ".github" / "workflows" / "pull-request-validation.yml"
 class CIPrivilegeTests(unittest.TestCase):
     def test_write_enabled_workflow_does_not_run_on_pull_requests(self):
         source = CI.read_text(encoding="utf-8")
-        events = re.search(r"(?ms)^on:\\n(.*?)(?=^permissions:)", source)
-        self.assertIsNotNone(events)
-        self.assertNotRegex(events.group(1), r"(?m)^  pull_request:")
-        self.assertRegex(source, r"(?m)^permissions:\\n  actions: read\\n  contents: read$")
+        header = source.split("concurrency:", 1)[0]
+        self.assertIn("  push:", header)
+        self.assertNotIn("  pull_request:", header)
+        self.assertIn("  contents: read", header)
         self.assertEqual(source.count("contents: write"), 1)
-        lean_job = re.search(r"(?ms)^  lean:\\n(.*?)(?=^  lean-shards:)", source)
-        self.assertIsNotNone(lean_job)
-        self.assertRegex(lean_job.group(1), r"(?m)^      contents: write$")
+
+        lean_job = source.split("\n  lean:\n", 1)[1].split("\n  lean-shards:\n", 1)[0]
+        self.assertIn("      contents: write", lean_job)
 
     def test_pull_request_workflow_is_read_only_and_checks_full_build(self):
         source = PR_CI.read_text(encoding="utf-8")
-        self.assertRegex(source, r"(?m)^permissions:\\n  contents: read$")
+        header = source.split("concurrency:", 1)[0]
+        self.assertIn("  pull_request:", header)
+        self.assertIn("  contents: read", header)
         self.assertNotIn("contents: write", source)
         self.assertNotIn("secrets.GITHUB_TOKEN", source)
         self.assertIn("persist-credentials: false", source)

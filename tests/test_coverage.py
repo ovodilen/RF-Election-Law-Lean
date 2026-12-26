@@ -112,13 +112,17 @@ class CoverageTests(unittest.TestCase):
             (root / "RFElectionLaw").mkdir()
             (root / "RFElectionLaw" / "One.lean").write_text("", encoding="utf-8")
             (root / "RFElectionLaw" / "Two.lean").write_text("", encoding="utf-8")
+            (root / "RFElectionLaw" / "Ghost.lean").write_text("", encoding="utf-8")
             (root / "RFElectionLaw.lean").write_text(
+                "/- example import\nimport RFElectionLaw.Ghost\n-/\n"
+                "-- import RFElectionLaw.Ghost\n"
                 "import RFElectionLaw.One RFElectionLaw.Two\n",
                 encoding="utf-8",
             )
             reachable = imported_lean_modules(root)
             self.assertIn("RFElectionLaw.One", reachable)
             self.assertIn("RFElectionLaw.Two", reachable)
+            self.assertNotIn("RFElectionLaw.Ghost", reachable)
 
     def test_proofs_checked_rejects_theorem_module_outside_root_imports(self):
         with tempfile.TemporaryDirectory() as temporary:

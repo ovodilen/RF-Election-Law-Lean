@@ -32,8 +32,8 @@ COMMAND_RE = re.compile(
 BINDER_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_']*)\s*:\s*(.*?)\s*$", re.S)
 HYP_NAME_RE = re.compile(r"^(?:h(?:[A-Z_0-9].*)?|hyp|hypothesis|proof)$")
 INTRO_RE = re.compile(
-    r"(?m)^[ \\t]*(?:[·*+\\-]\\s*)?(?:case\\s+\\w+\\s*=>\\s*)?"
-    r"(?:all_goals\\s+)?(?:intro|intros|rintro)\\s+([^\\n;]+)"
+    r"(?m)^[ \t]*(?:[·*+\-]\s*)?(?:case\s+\w+\s*=>\s*)?"
+    r"(?:all_goals\s+)?(?:intro|intros|rintro)\s+([^\n;]+)"
 )
 
 COMPUTE_TACTICS = ("decide", "native_decide", "rfl", "trivial")
@@ -216,7 +216,7 @@ def find_introduced_hypotheses(body: str) -> tuple[list[str], list[str], list[st
             if HYP_NAME_RE.match(name) and name not in introduced:
                 introduced.append(name)
                 if re.search(
-                    r"(?<![\\w'])" + re.escape(name) + r"(?![\\w'])",
+                    r"(?<![\w'])" + re.escape(name) + r"(?![\w'])",
                     body[match.end():],
                 ):
                     referenced.append(name)

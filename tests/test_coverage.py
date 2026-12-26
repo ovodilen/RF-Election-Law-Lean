@@ -1,15 +1,19 @@
 import hashlib
+import io
 import json
+import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from legal_sources import is_permitted_legal_source_url
-from validate_coverage import is_official_portal_url, validate
+import validate_coverage
+from validate_coverage import imported_lean_modules, is_official_portal_url, validate
 
 
 class CoverageTests(unittest.TestCase):
@@ -32,6 +36,9 @@ class CoverageTests(unittest.TestCase):
         (root / "sources" / "law.mht").write_bytes(source)
         (root / "parsed" / "law.json").write_bytes(structure)
         (root / "RFElectionLaw" / "Example.lean").write_text(module, encoding="utf-8")
+        (root / "RFElectionLaw.lean").write_text(
+            "import RFElectionLaw.Example\n", encoding="utf-8"
+        )
 
         record = self.coverage["acts"][0]
         record["stage"] = "proofs_checked"
@@ -98,6 +105,90 @@ class CoverageTests(unittest.TestCase):
             root = Path(temporary)
             self.proofs_checked_fixture(root)
             self.assertEqual(validate(self.inventory, self.coverage, root=root), [])
+
+    def test_import_graph_tracks_every_module_on_an_import_line(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "RFElectionLaw").mkdir()
+            (root / "RFElectionLaw" / "One.lean").write_text("", encoding="utf-8")
+            (root / "RFElectionLaw" / "Two.lean").write_text("", encoding="utf-8")
+            (root / "RFElectionLaw" / "Ghost.lean").write_text("", encoding="utf-8")
+            (root / "RFElectionLaw.lean").write_text(
+                "/- example import\nimport RFElectionLaw.Ghost\n-/\n"
+                "-- import RFElectionLaw.Ghost\n"
+                "import RFElectionLaw.One RFElectionLaw.Two\n",
+                encoding="utf-8",
+            )
+            reachable = imported_lean_modules(root)
+            self.assertIn("RFElectionLaw.One", reachable)
+            self.assertIn("RFElectionLaw.Two", reachable)
+            self.assertNotIn("RFElectionLaw.Ghost", reachable)
+
+    def test_proofs_checked_rejects_theorem_module_outside_root_imports(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.proofs_checked_fixture(root)
+            (root / "RFElectionLaw.lean").write_text("", encoding="utf-8")
+            errors = validate(self.inventory, self.coverage, root=root)
+            self.assertTrue(any(
+                "module is not imported by the RFElectionLaw root" in error
+                for error in errors
+            ))
+
+    def test_remote_proof_evidence_requires_main_ci_and_root_build(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.proofs_checked_fixture(root)
+            run = {
+                "head_sha": "a" * 40,
+                "status": "completed",
+                "conclusion": "success",
+                "html_url": "https://github.com/ovodilen/RF-Election-Law-Lean/actions/runs/123456",
+                "path": ".github/workflows/ci.yml",
+                "event": "push",
+                "head_branch": "main",
+            }
+            jobs = {"jobs": [
+                {"name": "Lean root build", "status": "completed", "conclusion": "success"}
+            ]}
+            responses = [
+                io.BytesIO(json.dumps(run).encode("utf-8")),
+                io.BytesIO(json.dumps(jobs).encode("utf-8")),
+            ]
+            with patch.dict(os.environ, {"GITHUB_TOKEN": "read-only-test-token"}):
+                with patch.object(validate_coverage, "urlopen", side_effect=responses):
+                    errors = validate(
+                        self.inventory, self.coverage, root=root, verify_remote=True
+                    )
+            self.assertEqual(errors, [])
+
+    def test_remote_proof_evidence_rejects_unrelated_or_incomplete_ci(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.proofs_checked_fixture(root)
+            run = {
+                "head_sha": "a" * 40,
+                "status": "completed",
+                "conclusion": "success",
+                "html_url": "https://github.com/ovodilen/RF-Election-Law-Lean/actions/runs/123456",
+                "path": ".github/workflows/other.yml",
+                "event": "push",
+                "head_branch": "main",
+            }
+            jobs = {"jobs": [
+                {"name": "Lean source preparation", "status": "completed", "conclusion": "success"}
+            ]}
+            responses = [
+                io.BytesIO(json.dumps(run).encode("utf-8")),
+                io.BytesIO(json.dumps(jobs).encode("utf-8")),
+            ]
+            with patch.dict(os.environ, {"GITHUB_TOKEN": "read-only-test-token"}):
+                with patch.object(validate_coverage, "urlopen", side_effect=responses):
+                    errors = validate(
+                        self.inventory, self.coverage, root=root, verify_remote=True
+                    )
+            self.assertTrue(any("repository CI workflow" in error for error in errors))
+            self.assertTrue(any("successful Lean root build job" in error for error in errors))
 
     def test_proofs_checked_rejects_missing_evidence(self):
         with tempfile.TemporaryDirectory() as temporary:

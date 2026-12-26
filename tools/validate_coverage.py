@@ -101,6 +101,66 @@ def artifact_errors(artifact: dict, prefix: str, root: Path) -> list[str]:
             errors.append(f"{item_prefix} must provide sha256 or git_blob_sha1")
     return errors
 
+def imported_lean_modules(root: Path) -> set[str]:
+    """Return Lean modules reachable from the default RFElectionLaw root."""
+    module_paths = {
+        ".".join(path.relative_to(root).with_suffix("").parts): path
+        for path in (root / "RFElectionLaw").rglob("*.lean")
+    }
+    root_path = root / "RFElectionLaw.lean"
+    if not root_path.is_file():
+        return set()
+
+    def imports(path: Path) -> list[str]:
+        result = []
+        comment_depth = 0
+        for line in path.read_text(encoding="utf-8").splitlines():
+            visible = []
+            index = 0
+            while index < len(line):
+                if line.startswith("/-", index):
+                    comment_depth += 1
+                    index += 2
+                elif line.startswith("-/", index) and comment_depth:
+                    comment_depth -= 1
+                    index += 2
+                elif comment_depth:
+                    index += 1
+                elif line.startswith("--", index):
+                    break
+                else:
+                    visible.append(line[index])
+                    index += 1
+            stripped = "".join(visible).strip()
+            if not stripped.startswith("import "):
+                continue
+            declaration = stripped.removeprefix("import ")
+            result.extend(
+                name for name in declaration.split()
+                if re.fullmatch(
+                    r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*",
+                    name,
+                )
+            )
+        return result
+
+    reachable: set[str] = set()
+    pending = [root_path]
+    while pending:
+        path = pending.pop()
+        module = "RFElectionLaw" if path == root_path else ".".join(
+            path.relative_to(root).with_suffix("").parts
+        )
+        if module in reachable:
+            continue
+        reachable.add(module)
+        for imported in imports(path):
+            target = module_paths.get(imported)
+            if target is not None and imported not in reachable:
+                pending.append(target)
+    return reachable
+
+
 def proof_evidence_errors(
     evidence: dict,
     prefix: str,
@@ -138,6 +198,7 @@ def proof_evidence_errors(
         errors.append(f"{prefix}.theorems must be a non-empty list")
         theorems = []
 
+    reachable_modules = imported_lean_modules(root)
     seen: set[tuple[str, str]] = set()
     for index, theorem in enumerate(theorems):
         item_prefix = f"{prefix}.theorems[{index}]"
@@ -162,6 +223,11 @@ def proof_evidence_errors(
         if not module_path.is_file():
             errors.append(f"{item_prefix}.module does not exist: {module}")
             continue
+        module_name = ".".join(relative.with_suffix("").parts)
+        if module_name not in reachable_modules:
+            errors.append(
+                f"{item_prefix}.module is not imported by the RFElectionLaw root: {module}"
+            )
         if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'.]*", name):
             errors.append(f"{item_prefix}.name must be a Lean declaration name")
             continue
@@ -198,6 +264,31 @@ def proof_evidence_errors(
                     errors.append(f"{prefix} must reference a completed successful Actions run")
                 if run.get("html_url") != expected_url:
                     errors.append(f"{prefix}.workflow_url does not match the retrieved Actions run")
+                if run.get("path") != ".github/workflows/ci.yml":
+                    errors.append(f"{prefix} must reference the repository CI workflow")
+                if run.get("event") != "push" or run.get("head_branch") != "main":
+                    errors.append(f"{prefix} must reference a CI run pushed to main")
+
+                jobs_request = Request(
+                    api_url + "/jobs?per_page=100",
+                    headers={
+                        "Accept": "application/vnd.github+json",
+                        "Authorization": f"Bearer {token}",
+                        "X-GitHub-Api-Version": "2022-11-28",
+                    },
+                )
+                with urlopen(jobs_request, timeout=20) as response:
+                    jobs = json.loads(response.read().decode("utf-8")).get("jobs", [])
+                root_build = next(
+                    (job for job in jobs if job.get("name") == "Lean root build"),
+                    None,
+                )
+                if (
+                    root_build is None
+                    or root_build.get("status") != "completed"
+                    or root_build.get("conclusion") != "success"
+                ):
+                    errors.append(f"{prefix} must include a successful Lean root build job")
             except Exception as error:
                 errors.append(f"{prefix} Actions run verification failed: {error}")
 
@@ -208,6 +299,7 @@ def validate(
     inventory: dict, coverage: dict, root: Path = ROOT, *, verify_remote: bool = False
 ) -> list[str]:
     errors: list[str] = []
+    reachable_modules = imported_lean_modules(root)
     if coverage.get("schema_version") != 1:
         errors.append("coverage schema_version must be 1")
     if coverage.get("stage_order") != list(STAGES):
@@ -312,6 +404,10 @@ def validate(
                     errors.append(f"{prefix}.lean_module does not exist: {lean_module}")
                 elif module_path.suffix != ".lean":
                     errors.append(f"{prefix}.lean_module must refer to a .lean file")
+                elif ".".join(module_path.with_suffix("").parts) not in reachable_modules:
+                    errors.append(
+                        f"{prefix}.lean_module is not imported by the RFElectionLaw root: {lean_module}"
+                    )
         elif lean_module is not None:
             errors.append(f"{prefix} cannot attach lean_module before norms_formalized")
 

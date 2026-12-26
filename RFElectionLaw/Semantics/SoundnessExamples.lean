@@ -185,6 +185,25 @@ theorem ambiguous_definitions_are_not_determined :
     ¬ DefinitionSystem.Determined selfReferentialDefinitions :=
   ambiguousDefinitionsWitness.not_determined
 
+/-- A self-negating definition has no satisfying interpretation. -/
+def inconsistentDefinitions : DefinitionSystem DefinitionName Bool :=
+  {
+    rhs := fun _ interpretation => !(interpretation .selfReferential)
+  }
+
+theorem inconsistent_definitions_have_no_model :
+    ¬ DefinitionSystem.HasModel inconsistentDefinitions := by
+  rintro ⟨interpretation, hSatisfies⟩
+  have hSelf := hSatisfies .selfReferential
+  change interpretation .selfReferential =
+    !(interpretation .selfReferential) at hSelf
+  cases hValue : interpretation .selfReferential <;> simp [hValue] at hSelf
+
+theorem unsatisfiable_definitions_are_not_determined :
+    ¬ DefinitionSystem.Determined inconsistentDefinitions := by
+  intro hDetermined
+  exact inconsistent_definitions_have_no_model hDetermined.1
+
 
 /-- An intentionally asymmetric relation exposes direction-sensitive audits. -/
 def asymmetricClashes : ExampleOutcome → ExampleOutcome → Bool

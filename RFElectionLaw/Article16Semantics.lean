@@ -543,15 +543,16 @@ structure Paragraph12Evidence where
 
 def paragraph12Assessment (facts : Paragraph12Evidence) : Assessment :=
   conditionalDuty facts.isElectorOrReferendumParticipant
-    (allRequired
-      [ facts.unimpededAccessToDocumentedInformationAboutSelf
-      , facts.accessIncludesMachineReadableInformation
-      , facts.maySeekCorrectionForCompletenessAndAccuracy
-      , facts.mayKnowWhoUsesOrUsedInformation
-      , facts.mayKnowPurposesOfUse
-      , facts.mayKnowWhoProvidedInformation
-      , facts.mayKnowToWhomInformationWasProvided
-      ])
+    (assessmentAsRequiredFact
+      (allRequired
+        [ facts.unimpededAccessToDocumentedInformationAboutSelf
+        , facts.accessIncludesMachineReadableInformation
+        , facts.maySeekCorrectionForCompletenessAndAccuracy
+        , facts.mayKnowWhoUsesOrUsedInformation
+        , facts.mayKnowPurposesOfUse
+        , facts.mayKnowWhoProvidedInformation
+        , facts.mayKnowToWhomInformationWasProvided
+        ]))
 
 theorem article16_p12_ineligible_person_is_not_applicable :
     paragraph12Assessment

@@ -11,8 +11,9 @@ Boolean functions in `Article13.lean` through `Article16.lean`:
 - `RFElectionLaw/Article16Semantics.lean`
 
 They share `RFElectionLaw/Semantics/Assessment.lean`, which is also the source of the
-assessment definitions reused by `Article19Semantics`. Old Article 19 names remain
-available as aliases to avoid changing downstream modules.
+assessment definitions reused by `Article19Semantics`. Article19 keeps its type and helper
+aliases for downstream consumers; explicit constructor references in Article43 were moved
+to the shared `RFElectionLaw.Semantics.Assessment` namespace.
 
 The outcome is one of:
 

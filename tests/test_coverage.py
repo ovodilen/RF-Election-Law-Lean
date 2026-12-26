@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from legal_sources import is_permitted_legal_source_url
 import validate_coverage
-from validate_coverage import is_official_portal_url, validate
+from validate_coverage import imported_lean_modules, is_official_portal_url, validate
 
 
 class CoverageTests(unittest.TestCase):
@@ -105,6 +105,20 @@ class CoverageTests(unittest.TestCase):
             root = Path(temporary)
             self.proofs_checked_fixture(root)
             self.assertEqual(validate(self.inventory, self.coverage, root=root), [])
+
+    def test_import_graph_tracks_every_module_on_an_import_line(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "RFElectionLaw").mkdir()
+            (root / "RFElectionLaw" / "One.lean").write_text("", encoding="utf-8")
+            (root / "RFElectionLaw" / "Two.lean").write_text("", encoding="utf-8")
+            (root / "RFElectionLaw.lean").write_text(
+                "import RFElectionLaw.One RFElectionLaw.Two\n",
+                encoding="utf-8",
+            )
+            reachable = imported_lean_modules(root)
+            self.assertIn("RFElectionLaw.One", reachable)
+            self.assertIn("RFElectionLaw.Two", reachable)
 
     def test_proofs_checked_rejects_theorem_module_outside_root_imports(self):
         with tempfile.TemporaryDirectory() as temporary:

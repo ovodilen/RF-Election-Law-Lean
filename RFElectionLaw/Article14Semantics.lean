@@ -312,11 +312,13 @@ structure Paragraph4Evidence where
   level : ReferendumLevel
   receivingAuthority : Article14SignatureReceivingAuthority
   initiativeGroupFormedUnderParagraph3 : Option Bool
+  appointmentRequested : Option Bool
   supportingSignaturesSubmitted : Option Bool
   deriving Repr
 
 def paragraph4Assessment (facts : Paragraph4Evidence) : Assessment :=
-  conditionalDuty facts.initiativeGroupFormedUnderParagraph3
+  conditionalDuty
+    (andFact facts.initiativeGroupFormedUnderParagraph3 facts.appointmentRequested)
     (andFact
       (some (article14Paragraph4AuthorityMatchesLevel
         facts.level facts.receivingAuthority))
@@ -327,6 +329,7 @@ theorem article14_p4_unknown_group_status_stays_unresolved :
       { level := .local
         receivingAuthority := .municipalCharter
         initiativeGroupFormedUnderParagraph3 := none
+        appointmentRequested := some true
         supportingSignaturesSubmitted := some true } = .unresolved := by
   rfl
 
@@ -335,6 +338,7 @@ theorem article14_p4_wrong_receiving_authority_is_violated :
       { level := .local
         receivingAuthority := .subjectLaw
         initiativeGroupFormedUnderParagraph3 := some true
+        appointmentRequested := some true
         supportingSignaturesSubmitted := some true } = .violated := by
   rfl
 
@@ -343,7 +347,26 @@ theorem article14_p4_no_signatures_after_group_formation_is_violated :
       { level := .federal
         receivingAuthority := .federalConstitutionalLaw
         initiativeGroupFormedUnderParagraph3 := some true
+        appointmentRequested := some true
         supportingSignaturesSubmitted := some false } = .violated := by
+  rfl
+
+theorem article14_p4_no_appointment_request_does_not_make_signatures_overdue :
+    paragraph4Assessment
+      { level := .local
+        receivingAuthority := .municipalCharter
+        initiativeGroupFormedUnderParagraph3 := some true
+        appointmentRequested := some false
+        supportingSignaturesSubmitted := some false } = .notApplicable := by
+  rfl
+
+theorem article14_p4_unknown_appointment_request_stays_unresolved :
+    paragraph4Assessment
+      { level := .local
+        receivingAuthority := .municipalCharter
+        initiativeGroupFormedUnderParagraph3 := some true
+        appointmentRequested := none
+        supportingSignaturesSubmitted := some false } = .unresolved := by
   rfl
 
 end RFElectionLaw.Article14Semantics

@@ -70,19 +70,19 @@ competence and under the procedure established by Federal Law No. 67-FZ. -/
 
 structure Paragraph1Case where
   appealReceived : Option Bool
-  matterWithinCommissionCompetence : Option Bool
+  handlingWithinCompetenceOrProperlyReferred : Option Bool
   handlingFollowsThisFederalLaw : Option Bool
   deriving Repr
 
 def article28_1Paragraph1Assessment (caseData : Paragraph1Case) : Assessment :=
   conditionalDuty caseData.appealReceived
-    (andFact caseData.matterWithinCommissionCompetence
+    (andFact caseData.handlingWithinCompetenceOrProperlyReferred
       caseData.handlingFollowsThisFederalLaw)
 
 theorem article28_1_p1_no_appeal_creates_no_handling_duty :
     article28_1Paragraph1Assessment
       { appealReceived := some false
-        matterWithinCommissionCompetence := none
+        handlingWithinCompetenceOrProperlyReferred := none
         handlingFollowsThisFederalLaw := none } = .notApplicable := by
   rfl
 
@@ -93,10 +93,10 @@ theorem article28_1_p1_unknown_competence_stays_unresolved :
         handlingFollowsThisFederalLaw := some true } = .unresolved := by
   rfl
 
-theorem article28_1_p1_known_out_of_competence_is_not_misclassified_as_handled :
+theorem article28_1_p1_known_failure_to_respect_competence_is_violated :
     article28_1Paragraph1Assessment
       { appealReceived := some true
-        matterWithinCommissionCompetence := some false
+        handlingWithinCompetenceOrProperlyReferred := some false
         handlingFollowsThisFederalLaw := some true } = .violated := by
   rfl
 

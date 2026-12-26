@@ -242,6 +242,7 @@ def validate(
     inventory: dict, coverage: dict, root: Path = ROOT, *, verify_remote: bool = False
 ) -> list[str]:
     errors: list[str] = []
+    reachable_modules = imported_lean_modules(root)
     if coverage.get("schema_version") != 1:
         errors.append("coverage schema_version must be 1")
     if coverage.get("stage_order") != list(STAGES):
@@ -346,6 +347,10 @@ def validate(
                     errors.append(f"{prefix}.lean_module does not exist: {lean_module}")
                 elif module_path.suffix != ".lean":
                     errors.append(f"{prefix}.lean_module must refer to a .lean file")
+                elif ".".join(module_path.with_suffix("").parts) not in reachable_modules:
+                    errors.append(
+                        f"{prefix}.lean_module is not imported by the RFElectionLaw root: {lean_module}"
+                    )
         elif lean_module is not None:
             errors.append(f"{prefix} cannot attach lean_module before norms_formalized")
 

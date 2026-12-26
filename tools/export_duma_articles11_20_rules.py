@@ -232,12 +232,20 @@ def render_lean(article: str, data: dict) -> str:
         f"Upstream Git blob SHA-1: {data['source']['upstream_blob_sha1']}.",
         f"Edition reported as of {data['source']['edition_as_of']}; secondary cross-check only.",
         "The source is a pinned consolidated upstream Git copy; a raw official portal response is not separately archived.",
-        "Every Norm quote is a source-anchored excerpt or complete operative quotation; the full provision text is retained in what.",
+        "Every Norm quote is a prefix of the corresponding provision; the full provision text is retained in what.",
         "Actor hints and classifications are provisional. External facts and legal applicability are not inferred.",
     ]
     if article == "13":
         lines += [
             "Article 13's complete operative text was cross-checked against ConsultantPlus, edition 2026-05-02:",
+            "https://www.consultant.ru/document/cons_doc_LAW_159349/f47e2721ec8e6441716b6b601f0155f4f979d7ac/",
+            "This is a permitted secondary reference, not an archived raw official response.",
+            "This article excerpt does not advance the act-level source coverage stage.",
+        ]
+    if article == "13":
+        lines[11] = "Article 13's complete operative text is stored in the Norm quotation."
+        lines += [
+            "Article 13 was cross-checked against ConsultantPlus, edition 2026-05-02:",
             "https://www.consultant.ru/document/cons_doc_LAW_159349/f47e2721ec8e6441716b6b601f0155f4f979d7ac/",
             "This is a permitted secondary reference, not an archived raw official response.",
             "This article excerpt does not advance the act-level source coverage stage.",

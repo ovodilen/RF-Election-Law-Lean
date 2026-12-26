@@ -7,7 +7,7 @@ The current text was cross-checked against:
 - ConsultantPlus, Federal Law No. 67-FZ, edition dated 26 July 2026, Article 18: https://www.consultant.ru/document/cons_doc_LAW_37119/b2a305949bad91e18f67ca1e30ed5cb9d91f628a/
 - GARANT, Article 18: https://base.garant.ru/184566/a573badcfa856325a7f6c5597efaaedf/
 
-These are permitted reference copies. The repository's underlying 67-FZ export remains a user-supplied HTTP copy without TLS authentication. The semantic module records the independent cross-check but does not authenticate the supplied bytes, create an official source archive, or advance `data/coverage.json`. The act remains at `locator_recorded`.
+These are permitted reference copies. The repository's underlying 67-FZ export remains a user-supplied HTTP copy without TLS authentication. The semantic module records the independent cross-check but does not authenticate the supplied bytes, does not create an official source archive, and does not advance `data/coverage.json`. The act remains at `locator_recorded`.
 
 The structural inventory is unchanged: paragraphs 1–8 are represented, including paragraphs 3.1, 7.1, 7.2, subparagraphs 4(a)–(c), and repealed paragraph 6.
 

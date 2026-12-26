@@ -49,6 +49,14 @@ class SharedAssessmentTests(unittest.TestCase):
             with self.subTest(declaration=declaration):
                 self.assertIn(declaration, source)
 
+    def test_existing_consumers_use_the_shared_constructor_namespace(self):
+        article19 = self.read("RFElectionLaw/Article19Semantics.lean")
+        article43 = self.read("RFElectionLaw/Article43Semantics.lean")
+        self.assertIn("abbrev Assessment := RFElectionLaw.Semantics.Assessment", article19)
+        self.assertIn("RFElectionLaw.Semantics.Assessment.satisfied", article43)
+        self.assertIn("RFElectionLaw.Semantics.Assessment.unresolved", article43)
+        self.assertNotIn("namespace Assessment", article19)
+
     def test_shared_semantic_kernel_has_no_placeholders(self):
         source = self.read("RFElectionLaw/Semantics/Assessment.lean")
         self.assertNotIn("sorry", source)

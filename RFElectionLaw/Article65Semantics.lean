@@ -241,4 +241,35 @@ def article65DetentionRouteAssessment
       cecProcedureAndTimingFollowed]
   | none => .unresolved
 
+
+/-! Paragraph 17 scope: the detention early-voting procedure is limited to
+the election dates listed in Article 10(2) and (3), or a regional referendum.
+The general paragraph-17 route checks the detainee, CEC decision, and the
+CEC procedure/timing separately. -/
+
+def article65ScopedDetentionRouteAssessment
+    (electionDateIsWithinArticle10Paragraph2Or3 regionalReferendum : Option Bool)
+    (personHeldInDetentionOutsideDistrict : Option Bool)
+    (cecDecisionCoversSubjectAndElection : Option Bool)
+    (cecProcedureAndTimingFollowed : Option Bool) : Assessment :=
+  match orFact electionDateIsWithinArticle10Paragraph2Or3 regionalReferendum with
+  | some false => .notApplicable
+  | some true =>
+      article65DetentionRouteAssessment
+        personHeldInDetentionOutsideDistrict
+        cecDecisionCoversSubjectAndElection
+        cecProcedureAndTimingFollowed
+  | none => .unresolved
+
+theorem article65_paragraph17_is_scoped_to_article10_dates_or_regional_referendum :
+    article65ScopedDetentionRouteAssessment
+      (some false) (some false) (some true) (some true) (some true) = .notApplicable ∧
+    article65ScopedDetentionRouteAssessment
+      (some true) (some false) (some true) (some true) (some true) = .satisfied ∧
+    article65ScopedDetentionRouteAssessment
+      (some false) (some true) (some true) (some true) (some true) = .satisfied ∧
+    article65ScopedDetentionRouteAssessment
+      (none) (some false) (some true) (some true) (some true) = .unresolved := by
+  decide
+
 end RFElectionLaw.Article65Semantics

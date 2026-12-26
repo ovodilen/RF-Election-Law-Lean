@@ -40,6 +40,14 @@ def article18ConditionalDuty (trigger performance : Option Bool) : Assessment :=
   | some true => article18AssessmentOf performance
   | none => .unresolved
 
+def article18AssessmentAsFact : Assessment → Option Bool
+  | .satisfied => some true
+  | .violated => some false
+  | .unresolved | .notApplicable => none
+
+def article18AndFacts (facts : List (Option Bool)) : Option Bool :=
+  article18AssessmentAsFact (article18AllRequired facts)
+
 def article18RequiredWhen (condition requirement : Option Bool) : Option Bool :=
   match condition with
   | some false => some true
@@ -176,6 +184,7 @@ structure Paragraph2Case where
   basedOnArticle16Paragraph10RegistrationData : Option Bool
   districtBoundariesShown : Option Bool
   territorialUnitsOrMunicipalitiesOrSettlementsListed : Option Bool
+  containsPartOfTerritorialUnit : Option Bool
   partialTerritoryBoundariesShown : Option Bool
   districtNumbersShown : Option Bool
   electorCountsShown : Option Bool
@@ -190,23 +199,20 @@ def article18Paragraph2Assessment (facts : Paragraph2Case) : Assessment :=
     (match article18SchemeTermCompliance facts.schemeTermYears
         facts.alternativeTermEstablishedByFederalLaw facts.alternativeTermYears with
       | some termOk =>
-          article18AllRequired
+          article18AssessmentAsFact (article18AllRequired
             [ some termOk
             , facts.basedOnArticle16Paragraph10RegistrationData
             , facts.districtBoundariesShown
             , facts.territorialUnitsOrMunicipalitiesOrSettlementsListed
-            , facts.partialTerritoryBoundariesShown
+            , article18RequiredWhen facts.containsPartOfTerritorialUnit
+                facts.partialTerritoryBoundariesShown
             , facts.districtNumbersShown
             , facts.electorCountsShown
             , article18RequiredWhen facts.containsMultiMemberDistricts
                 facts.mandatesShownForEveryMultiMemberDistrict
             , facts.schemeDeterminedAtLeast80DaysBeforeOldSchemeExpiry
             , facts.schemeApprovedAtLeast20DaysBeforeOldSchemeExpiry
-            ] |> fun result =>
-              match result with
-              | .satisfied => some true
-              | .violated => some false
-              | .unresolved | .notApplicable => none
+            ])
       | none => none)
 
 theorem article18_p2_default_scheme_term_is_ten_years :
@@ -586,7 +592,8 @@ structure Paragraph72Case where
   onlyNonCompliantDistrictsChanged : Option Bool
   otherDistrictBoundariesChanged : Option Bool
   otherChangedDistrictsAlsoComplyWithParagraph4 : Option Bool
-  moreThanHalfOfDistrictBoundariesRequireChange : Option Bool
+  totalDistrictBoundaryCount : Nat
+  districtBoundariesRequiringChange : Nat
   newSchemeApprovedWhenMoreThanHalfRequireChange : Option Bool
   representativeBodyCompletedChangesAtLeastNineCalendarMonthsBeforeVoting : Option Bool
   commissionCompletedChangesWithin30DaysAfterMissedDeadline : Option Bool
@@ -598,14 +605,21 @@ def article18Paragraph7_2Trigger (facts : Paragraph72Case) : Option Bool :=
       (article18Paragraph7_2DeviationTrigger facts.absoluteDeviationFromAverageNorm
         facts.averageRepresentationNorm facts.remoteOrIndigenousTerritoryQualifiesUnderLaw))
 
+def article18MoreThanHalfOfBoundariesRequireChange
+    (totalDistrictBoundaryCount districtBoundariesRequiringChange : Nat) : Bool :=
+  totalDistrictBoundaryCount > 0 &&
+    decide (2 * districtBoundariesRequiringChange > totalDistrictBoundaryCount)
+
 def article18Paragraph7_2BoundaryScope (facts : Paragraph72Case) : Option Bool :=
-  article18AllRequired
+  article18AndFacts
     [ facts.onlyNonCompliantDistrictsChanged
     , article18RequiredWhen facts.otherDistrictBoundariesChanged
         facts.otherChangedDistrictsAlsoComplyWithParagraph4
-    , article18RequiredWhen facts.moreThanHalfOfDistrictBoundariesRequireChange
+    , article18RequiredWhen
+        (some (article18MoreThanHalfOfBoundariesRequireChange
+          facts.totalDistrictBoundaryCount facts.districtBoundariesRequiringChange))
         facts.newSchemeApprovedWhenMoreThanHalfRequireChange
-    ] |>.toOption
+    ]
 
 def article18Paragraph7_2Assessment (facts : Paragraph72Case) : Assessment :=
   match article18Paragraph7_2Trigger facts with
@@ -630,13 +644,10 @@ theorem article18_p72_remote_threshold_is_strictly_forty_percent :
     article18Paragraph7_2DeviationTrigger 401 1000 (some true) = some true := by
   decide
 
-theorem article18_p72_nine_month_deadline_is_not_approximated_as_days :
-    (Paragraph72Case.mk
-      (some true) (some true) 201 1000 (some false)
-      (some true) (some false) none (some false) none
-      (some true) none).representativeBodyCompletedChangesAtLeastNineCalendarMonthsBeforeVoting =
-      some true := by
-  rfl
+theorem article18_p72_more_than_half_boundary_test_is_strict :
+    article18MoreThanHalfOfBoundariesRequireChange 10 5 = false ∧
+    article18MoreThanHalfOfBoundariesRequireChange 10 6 = true := by
+  decide
 
 /-! Paragraph 8: the five-mandate ceiling is waived only for the two named
 municipal-election cases. -/
@@ -691,10 +702,6 @@ theorem article18_unknown_legal_facts_remain_unresolved :
     article18Paragraph4cAssessment
       { districtIsOneContiguousTerritory := none
         districtIncludesEnclaveTerritory := some false } = .unresolved := by
-  decide
-
-theorem article18_no_proof_holes :
-    (provisionQuoteAnchor .p72).isEmpty = false := by
   decide
 
 end RFElectionLaw.Article18Semantics

@@ -1,4 +1,5 @@
 import RFElectionLaw.Article19
+import RFElectionLaw.Semantics.Assessment
 
 /-!
 Subject-matter semantics of Article 19 of Federal Law No. 67-FZ.
@@ -22,63 +23,28 @@ namespace RFElectionLaw.Article19Semantics
 
 open RFElectionLaw.LegalNorm
 
-inductive Assessment where
-  | satisfied
-  | violated
-  | unresolved
-  | notApplicable
-  deriving BEq, DecidableEq, Repr
+abbrev Assessment := RFElectionLaw.Semantics.Assessment
 
-def assessmentOf (fact : Option Bool) : Assessment :=
-  match fact with
-  | some true => .satisfied
-  | some false => .violated
-  | none => .unresolved
+abbrev assessmentOf (fact : Option Bool) : Assessment :=
+  RFElectionLaw.Semantics.assessmentOf fact
 
-/-- All mandatory conditions must hold. A known breach dominates unknowns. -/
-def allRequired : List (Option Bool) → Assessment
-  | [] => .satisfied
-  | some false :: _ => .violated
-  | none :: rest =>
-      match allRequired rest with
-      | .violated => .violated
-      | _ => .unresolved
-  | some true :: rest => allRequired rest
+abbrev allRequired (facts : List (Option Bool)) : Assessment :=
+  RFElectionLaw.Semantics.allRequired facts
 
-/-- A power or permission requiring one of several statutory grounds. -/
-def anyGround : List (Option Bool) → Assessment
-  | [] => .violated
-  | some true :: _ => .satisfied
-  | none :: rest =>
-      match anyGround rest with
-      | .satisfied => .satisfied
-      | _ => .unresolved
-  | some false :: rest => anyGround rest
+abbrev anyGround (facts : List (Option Bool)) : Assessment :=
+  RFElectionLaw.Semantics.anyGround facts
 
-def andFact (left right : Option Bool) : Option Bool :=
-  match left, right with
-  | some false, _ => some false
-  | _, some false => some false
-  | some true, some true => some true
-  | _, _ => none
+abbrev andFact (left right : Option Bool) : Option Bool :=
+  RFElectionLaw.Semantics.andFact left right
 
-def orFact (left right : Option Bool) : Option Bool :=
-  match left, right with
-  | some true, _ => some true
-  | _, some true => some true
-  | some false, some false => some false
-  | _, _ => none
+abbrev orFact (left right : Option Bool) : Option Bool :=
+  RFElectionLaw.Semantics.orFact left right
 
-def negateFact : Option Bool → Option Bool
-  | some true => some false
-  | some false => some true
-  | none => none
+abbrev negateFact (fact : Option Bool) : Option Bool :=
+  RFElectionLaw.Semantics.negateFact fact
 
-def assessmentAsRequiredFact : Assessment → Option Bool
-  | .satisfied => some true
-  | .violated => some false
-  | .unresolved => none
-  | .notApplicable => some true
+abbrev assessmentAsRequiredFact (result : Assessment) : Option Bool :=
+  RFElectionLaw.Semantics.assessmentAsRequiredFact result
 
 /-- Stable semantic addresses for all 17 structural nodes in Article 19. -/
 inductive Article19Provision where

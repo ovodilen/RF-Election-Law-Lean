@@ -170,13 +170,13 @@ def article43TrustedPersonEligibilityAssessment
           ]
       let serviceCondition : Assessment :=
         match facts.stateOrMunicipalServant with
-        | some false => Assessment.satisfied
+        | some false => RFElectionLaw.Semantics.Assessment.satisfied
         | some true =>
             allRequired
               [ facts.releasedFromServiceDuties
               , facts.orderOfReleaseSubmittedToCommission
               ]
-        | none => Assessment.unresolved
+        | none => RFElectionLaw.Semantics.Assessment.unresolved
       allRequired
         [ match disqualifications with
           | .satisfied => some true

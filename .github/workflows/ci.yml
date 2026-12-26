@@ -99,6 +99,18 @@ jobs:
       - run: python tools/export_articles35_37_rules.py
       - run: python tools/export_article38_rules.py
       - run: python tools/check_lean_module_coverage.py
+      - name: Audit Lean proof forms
+        run: |
+          python -m unittest tests.test_lean_proof_audit -v
+          python tools/audit_lean_proofs.py --json-out lean-proof-audit.json --markdown-out lean-proof-audit.md
+      - name: Archive Lean proof audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-proof-audit
+          path: |
+            lean-proof-audit.json
+            lean-proof-audit.md
+          if-no-files-found: error
       - name: Configure Lean toolchain without building
         uses: leanprover/lean-action@v1
         with:

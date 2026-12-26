@@ -26,6 +26,7 @@ class Article28_1ExecutableSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article28_1Semantics.lean")
         self.assertIn("article28_1Paragraph1Assessment", source)
         self.assertIn("handlingWithinCompetenceOrProperlyReferred", source)
+        self.assertNotIn("matterWithinCommissionCompetence", source)
         self.assertIn("handlingFollowsThisFederalLaw", source)
         self.assertIn("article28_1_p1_unknown_competence_stays_unresolved", source)
 

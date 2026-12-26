@@ -1021,6 +1021,37 @@ def article28_1DateOnOrBefore
   else
     decide (date.year ≤ cutoff.year)
 
+/-- Article 28.1 applies from the official publication date of
+Federal Law No. 115-FZ; the actual publication date remains an explicit
+source-backed input for historical case evaluation. -/
+def article28_1EntryIntoForceAssessment
+    (relationshipDate : Article28_1CivilDate)
+    (officialPublicationDate : Option Article28_1CivilDate) : Assessment :=
+  match officialPublicationDate with
+  | none => .unresolved
+  | some publicationDate =>
+      if article28_1DateOnOrBefore publicationDate relationshipDate then
+        .satisfied
+      else
+        .notApplicable
+
+theorem article28_1_pre_publication_relationship_is_not_applicable :
+    article28_1EntryIntoForceAssessment
+      { year := 2025, month := 5, day := 22 }
+      (some { year := 2025, month := 5, day := 23 }) = .notApplicable := by
+  rfl
+
+theorem article28_1_publication_day_is_in_scope :
+    article28_1EntryIntoForceAssessment
+      { year := 2025, month := 5, day := 23 }
+      (some { year := 2025, month := 5, day := 23 }) = .satisfied := by
+  rfl
+
+theorem article28_1_unknown_publication_date_stays_unresolved :
+    article28_1EntryIntoForceAssessment
+      { year := 2025, month := 5, day := 23 } none = .unresolved := by
+  rfl
+
 structure CECParagraph2TransitionCase where
   otherElectronicCommissionsDefined : Option Bool
   electronicSubmissionMethodsDefined : Option Bool

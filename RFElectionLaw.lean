@@ -96,6 +96,7 @@ import RFElectionLaw.Article63_1Semantics
 import RFElectionLaw.Article64Semantics
 import RFElectionLaw.Article65Semantics
 import RFElectionLaw.Article66Semantics
+import RFElectionLaw.Article17VotingProcedureLinks
 import RFElectionLaw.Article67Semantics
 import RFElectionLaw.Article68Semantics
 import RFElectionLaw.Article69Semantics

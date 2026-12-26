@@ -166,4 +166,39 @@ def article66RefusalAssessment
   | some false => allRequired [commissionReasonedRefusal, voterInformedOfRefusal]
   | none => .unresolved
 
+
+/-! Paragraph 19: outside-premises voting for persons held in pre-trial
+detention is a distinct special route. It applies only to the Article 10(2)
+and (3) election dates and regional referenda, where the CEC decision names
+the relevant regions and elections and the CEC procedure is followed. -/
+
+def article66PreTrialDetentionVotingAssessment
+    (electionDateIsWithinArticle10Paragraph2Or3 regionalReferendum : Option Bool)
+    (personInPreTrialDetentionOutsideRelevantConstituency : Option Bool)
+    (cecDecisionIncludesThisRegionAndElection : Option Bool)
+    (votingFollowsCecProcedure : Option Bool) : Assessment :=
+  match orFact electionDateIsWithinArticle10Paragraph2Or3 regionalReferendum with
+  | some false => .notApplicable
+  | some true =>
+      match personInPreTrialDetentionOutsideRelevantConstituency with
+      | some false => .notApplicable
+      | some true =>
+          allRequired
+            [cecDecisionIncludesThisRegionAndElection, votingFollowsCecProcedure]
+      | none => .unresolved
+  | none => .unresolved
+
+theorem article66_paragraph19_requires_scope_detainee_decision_and_cec_procedure :
+    article66PreTrialDetentionVotingAssessment
+      (some true) (some false) (some true) (some true) (some true) = .satisfied ∧
+    article66PreTrialDetentionVotingAssessment
+      (some false) (some false) (some true) (some true) (some true) = .notApplicable ∧
+    article66PreTrialDetentionVotingAssessment
+      (some true) (some false) (some true) (some false) (some true) = .violated ∧
+    article66PreTrialDetentionVotingAssessment
+      (some true) (some false) (some true) (some true) (some false) = .violated ∧
+    article66PreTrialDetentionVotingAssessment
+      (none) (some false) (some true) (some true) (some true) = .unresolved := by
+  decide
+
 end RFElectionLaw.Article66Semantics

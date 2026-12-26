@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "act_id": "fz-20-2014-gd",
+  "article": 13,
+  "source_provider": "consultant.ru",
+  "source_class": "permitted_reference_text",
+  "source_url": "https://www.consultant.ru/document/cons_doc_LAW_159349/f47e2721ec8e6441716b6b601f0155f4f979d7ac/",
+  "edition_as_of": "2026-05-02",
+  "captured_on": "2026-12-26",
+  "archive": {
+    "path": "sources/federal/2014-20-FZ/article-13-2026-05-02.md",
+    "sha256": "bb4faa14b985fa1c777c8ebb79dfe85d09b843daf1b55dcafdb04c3594c37f23",
+    "representation": "UTF-8 Markdown transcription of the rendered Article 13 text",
+    "raw_response_archived": false
+  },
+  "coverage_effect": "none; article-level excerpt only, so the act-level stage in data/coverage.json remains locator_recorded"
+}

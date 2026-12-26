@@ -97,6 +97,12 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
                 self.assertIn(f"theorem {theorem}", source)
         self.assertIn("article17Paragraph6CurrentWordingApplies", source)
         self.assertIn("appointedAfter2May2026", source)
+        self.assertIn(
+            "article17_p17_first_branch_inclusion_requires_commission_decision", source
+        )
+        self.assertIn(
+            "article17_p17_second_branch_inclusion_requires_commission_decision", source
+        )
 
     def test_unknowns_and_permissions_are_not_collapsed_into_duties(self):
         source = self.read("RFElectionLaw/Article17Semantics.lean")

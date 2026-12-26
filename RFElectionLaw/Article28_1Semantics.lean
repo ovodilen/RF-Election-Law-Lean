@@ -16,6 +16,8 @@ https://www.consultant.ru/document/cons_doc_LAW_37119/761609e395642ec20effff1a58
 The source export in the repository is a user-provided HTTP copy without
 TLS authentication. This module does not authenticate that copy or advance
 data/coverage.json.
+FZ 115-FZ, Article 6(6), cross-act deadline:
+https://www.consultant.ru/document/cons_doc_LAW_505824/46b4b351a6eb6bf3c553d41eb663011c2cb38810/
 -/
 
 namespace RFElectionLaw.Article28_1Semantics

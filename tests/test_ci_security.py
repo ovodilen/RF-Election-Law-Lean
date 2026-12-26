@@ -17,6 +17,11 @@ class CIPrivilegeTests(unittest.TestCase):
 
         lean_job = source.split("\n  lean:\n", 1)[1].split("\n  lean-shards:\n", 1)[0]
         self.assertIn("      contents: write", lean_job)
+        self.assertNotIn("GITHUB_TOKEN", lean_job)
+
+        inventory_job = source.split("\n  inventory:\n", 1)[1]
+        self.assertIn("GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}", inventory_job)
+        self.assertIn("python tools/validate_coverage.py", inventory_job)
 
     def test_pull_request_workflow_is_read_only_and_checks_full_build(self):
         source = PR_CI.read_text(encoding="utf-8")

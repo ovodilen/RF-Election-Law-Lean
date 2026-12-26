@@ -36,7 +36,10 @@ class CIPrivilegeTests(unittest.TestCase):
         self.assertIn("python tools/validate_inventory.py", source)
         self.assertIn("python tools/validate_coverage.py", source)
         self.assertIn("python tools/check_lean_module_coverage.py", source)
-        self.assertIn("lake build", source)
+        self.assertIn("shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]", source)
+        self.assertIn("python tools/build_lean_shard.py --shards 16 --shard", source)
+        self.assertIn("needs: [validate, lean-shards]", source)
+        self.assertIn("lake build RFElectionLaw", source)
 
 
 if __name__ == "__main__":

@@ -32,6 +32,9 @@ class CoverageTests(unittest.TestCase):
         (root / "sources" / "law.mht").write_bytes(source)
         (root / "parsed" / "law.json").write_bytes(structure)
         (root / "RFElectionLaw" / "Example.lean").write_text(module, encoding="utf-8")
+        (root / "RFElectionLaw.lean").write_text(
+            "import RFElectionLaw.Example\n", encoding="utf-8"
+        )
 
         record = self.coverage["acts"][0]
         record["stage"] = "proofs_checked"
@@ -98,6 +101,17 @@ class CoverageTests(unittest.TestCase):
             root = Path(temporary)
             self.proofs_checked_fixture(root)
             self.assertEqual(validate(self.inventory, self.coverage, root=root), [])
+
+    def test_proofs_checked_rejects_theorem_module_outside_root_imports(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.proofs_checked_fixture(root)
+            (root / "RFElectionLaw.lean").write_text("", encoding="utf-8")
+            errors = validate(self.inventory, self.coverage, root=root)
+            self.assertTrue(any(
+                "module is not imported by the RFElectionLaw root" in error
+                for error in errors
+            ))
 
     def test_proofs_checked_rejects_missing_evidence(self):
         with tempfile.TemporaryDirectory() as temporary:

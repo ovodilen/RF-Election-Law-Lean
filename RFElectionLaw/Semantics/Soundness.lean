@@ -162,13 +162,20 @@ def Satisfies {Term Meaning : Type}
     (interpretation : Term → Meaning) : Prop :=
   ∀ term, interpretation term = system.rhs term interpretation
 
-/-- All interpretations satisfying the definitions assign every term identically. -/
+/-- At least one interpretation satisfies every definition. -/
+def HasModel {Term Meaning : Type}
+    (system : DefinitionSystem Term Meaning) : Prop :=
+  ∃ interpretation, Satisfies system interpretation
+
+/-- A definition system is determined only when it has a model and all
+satisfying interpretations assign every term identically. -/
 def Determined {Term Meaning : Type}
     (system : DefinitionSystem Term Meaning) : Prop :=
-  ∀ left right,
-    Satisfies system left →
-    Satisfies system right →
-    ∀ term, left term = right term
+  HasModel system ∧
+    ∀ left right,
+      Satisfies system left →
+      Satisfies system right →
+      ∀ term, left term = right term
 
 end DefinitionSystem
 
@@ -187,7 +194,7 @@ theorem AmbiguousDefinitionWitness.not_determined
     (witness : AmbiguousDefinitionWitness system) :
     ¬ DefinitionSystem.Determined system := by
   intro hDetermined
-  have hSame := hDetermined witness.left witness.right
+  have hSame := hDetermined.2 witness.left witness.right
     witness.leftSatisfies witness.rightSatisfies witness.term
   exact witness.differ hSame
 

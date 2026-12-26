@@ -297,6 +297,7 @@ theorem article11_p4_subject_body_expired_mandate_and_absent_law_satisfy_fallbac
       { body := some .subjectStateAuthority
         mandate := some .termExpired
         regionalElectionLaw := some .lawAbsent
+        fallbackExtent := some .entireRegionalLawMissing
         commission := some .correspondingElectionCommission
         basedOnFederalLaw67 := some true
         basedOnOtherFederalElectoralRightsLaws := some true
@@ -310,6 +311,9 @@ theorem article11_p4_municipal_body_with_early_termination_satisfies_fallback :
       { body := some .localSelfGovernmentBody
         mandate := some .powersTerminatedEarly
         regionalElectionLaw := some .provisionsInapplicableByCourt
+        fallbackExtent := some .courtInapplicableProvisions
+        courtInapplicableProvisionIds := some ["Article11(4):appointment-rule"]
+        fallbackAppliedProvisionIds := some ["Article11(4):appointment-rule"]
         commission := some .correspondingElectionCommission
         basedOnFederalLaw67 := some true
         basedOnOtherFederalElectoralRightsLaws := some true
@@ -368,6 +372,77 @@ theorem article11_p4_wrong_commission_is_violated :
         existingLegalBasisSufficient := some true
         presidentialDecreeSupplementCoversOnlyUnregulatedPart := none } =
       .violated := by
+  rfl
+
+theorem article11_p4_court_fallback_cannot_extend_to_other_regional_provisions :
+    paragraph4Assessment
+      { body := some .subjectStateAuthority
+        mandate := some .termExpired
+        regionalElectionLaw := some .provisionsInapplicableByCourt
+        fallbackExtent := some .courtInapplicableProvisions
+        courtInapplicableProvisionIds := some
+          ["Article11(4):invalidated-appointment-rule"]
+        fallbackAppliedProvisionIds := some
+          ["Article11(4):invalidated-appointment-rule",
+            "Article11(4):still-applicable-rule"]
+        commission := some .correspondingElectionCommission
+        basedOnFederalLaw67 := some true
+        basedOnOtherFederalElectoralRightsLaws := some true
+        existingLegalBasisSufficient := some true
+        presidentialDecreeSupplementCoversOnlyUnregulatedPart := none } =
+      .violated := by
+  rfl
+
+theorem article11_p4_court_fallback_requires_the_precise_court_invalidated_set :
+    paragraph4Assessment
+      { body := some .subjectStateAuthority
+        mandate := some .termExpired
+        regionalElectionLaw := some .provisionsInapplicableByCourt
+        fallbackExtent := some .courtInapplicableProvisions
+        courtInapplicableProvisionIds := some
+          ["Article11(4):appointment-rule", "Article11(4):nomination-rule"]
+        fallbackAppliedProvisionIds := some
+          ["Article11(4):nomination-rule", "Article11(4):appointment-rule"]
+        commission := some .correspondingElectionCommission
+        basedOnFederalLaw67 := some true
+        basedOnOtherFederalElectoralRightsLaws := some true
+        existingLegalBasisSufficient := some true
+        presidentialDecreeSupplementCoversOnlyUnregulatedPart := none } =
+      .satisfied := by
+  rfl
+
+theorem article11_p5_court_fallback_cannot_extend_to_other_regional_provisions :
+    paragraph5Assessment
+      { level := some .local
+        regionalReferendumLaw := some .provisionsInapplicableByCourt
+        fallbackExtent := some .courtInapplicableProvisions
+        courtInapplicableProvisionIds := some
+          ["Article11(5):invalidated-question-rule"]
+        fallbackAppliedProvisionIds := some
+          ["Article11(5):other-still-applicable-rule"]
+        commission := some .correspondingReferendumCommission
+        basedOnFederalLaw67 := some true
+        basedOnOtherFederalReferendumParticipationLaws := some true
+        existingLegalBasisSufficient := some true
+        presidentialDecreeSupplementCoversOnlyUnregulatedPart := none } =
+      .violated := by
+  rfl
+
+theorem article11_p5_court_fallback_matches_the_exact_invalidated_set :
+    paragraph5Assessment
+      { level := some .subject
+        regionalReferendumLaw := some .provisionsInapplicableByCourt
+        fallbackExtent := some .courtInapplicableProvisions
+        courtInapplicableProvisionIds := some
+          ["Article11(5):p2", "Article11(5):p1"]
+        fallbackAppliedProvisionIds := some
+          ["Article11(5):p1", "Article11(5):p2"]
+        commission := some .correspondingReferendumCommission
+        basedOnFederalLaw67 := some true
+        basedOnOtherFederalReferendumParticipationLaws := some true
+        existingLegalBasisSufficient := some true
+        presidentialDecreeSupplementCoversOnlyUnregulatedPart := none } =
+      .satisfied := by
   rfl
 
 theorem article11_p4_insufficient_basis_requires_decree_supplement_for_unregulated_part :
@@ -460,6 +535,7 @@ theorem article11_p5_subject_referendum_fallback_is_satisfied :
     paragraph5Assessment
       { level := some .subject
         regionalReferendumLaw := some .lawAbsent
+        fallbackExtent := some .entireRegionalLawMissing
         commission := some .correspondingReferendumCommission
         basedOnFederalLaw67 := some true
         basedOnOtherFederalReferendumParticipationLaws := some true
@@ -472,6 +548,9 @@ theorem article11_p5_local_referendum_fallback_is_satisfied :
     paragraph5Assessment
       { level := some .local
         regionalReferendumLaw := some .provisionsInapplicableByCourt
+        fallbackExtent := some .courtInapplicableProvisions
+        courtInapplicableProvisionIds := some ["Article11(5):referendum-rule"]
+        fallbackAppliedProvisionIds := some ["Article11(5):referendum-rule"]
         commission := some .correspondingReferendumCommission
         basedOnFederalLaw67 := some true
         basedOnOtherFederalReferendumParticipationLaws := some true

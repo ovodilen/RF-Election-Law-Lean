@@ -22,9 +22,10 @@ class CIPrivilegeTests(unittest.TestCase):
         source = PR_CI.read_text(encoding="utf-8")
         header = source.split("concurrency:", 1)[0]
         self.assertIn("  pull_request:", header)
+        self.assertIn("  actions: read", header)
         self.assertIn("  contents: read", header)
         self.assertNotIn("contents: write", source)
-        self.assertNotIn("secrets.GITHUB_TOKEN", source)
+        self.assertIn("GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}", source)
         self.assertIn("persist-credentials: false", source)
         self.assertIn('python -m unittest discover -s tests -p "test_*.py" -v', source)
         self.assertIn("python tools/validate_inventory.py", source)

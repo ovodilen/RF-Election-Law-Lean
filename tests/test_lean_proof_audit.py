@@ -85,6 +85,18 @@ theorem structure_result : {n : Nat // n = 0} := by
         self.assertTrue(records[0]["result_has_implication"])
         self.assertFalse(records[1]["result_has_implication"])
 
+    def test_tracks_hypotheses_introduced_inside_proofs(self):
+        source = """
+theorem body_intro : ∀ (P : Prop), P → P := by
+  intro P hPremise
+  exact hPremise
+"""
+        record = declaration_records(Path("Example.lean"), source)[0]
+        self.assertTrue(record["result_has_implication"])
+        self.assertEqual(record["introduced_hypotheses"], ["hPremise"])
+        self.assertEqual(record["referenced_introduced_hypotheses"], ["hPremise"])
+        self.assertEqual(record["unreferenced_introduced_hypotheses"], [])
+
     def test_scans_nested_lean_files_and_ignores_build_directories(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

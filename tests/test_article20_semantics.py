@@ -134,7 +134,7 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
 
     def test_unknown_facts_are_not_silently_assumed_and_no_proof_holes_added(self):
         source = self.read("RFElectionLaw/Article20Semantics.lean")
-        self.assertIn("| unresolved", self.read("RFElectionLaw/Article19Semantics.lean"))
+        self.assertIn("| unresolved", self.read("RFElectionLaw/Semantics/Assessment.lean"))
         self.assertNotIn("sorry", source)
         self.assertNotIn("axiom ", source)
 

@@ -69,7 +69,7 @@ end Sample
         self.assertEqual([row["name"] for row in records], ["first", "second"])
         self.assertEqual(
             [row["proof_form"] for row in records],
-            ["direct_evaluation", "direct_evaluation"],
+            ["automation", "direct_evaluation"],
         )
 
     def test_reads_result_implication_outside_binders_and_records(self):

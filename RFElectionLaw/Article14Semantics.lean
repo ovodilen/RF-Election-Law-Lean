@@ -187,17 +187,18 @@ theorem article14_p3_citizen_group_wrong_threshold_source_is_violated :
   decide
 
 def associationKindAllowed
-    (kind : Article14AssociationKind)
+    (kind : Option Article14AssociationKind)
     (charterProvidesElectionOrReferendumParticipation : Option Bool) :
     Option Bool :=
   match kind with
-  | .electoralAssociation => some true
-  | .otherPublicAssociation => charterProvidesElectionOrReferendumParticipation
-  | .other => some false
+  | none => none
+  | some .electoralAssociation => some true
+  | some .otherPublicAssociation => charterProvidesElectionOrReferendumParticipation
+  | some .other => some false
 
 structure Paragraph3AssociationEvidence where
   level : ReferendumLevel
-  kind : Article14AssociationKind
+  kind : Option Article14AssociationKind
   charterProvidesElectionOrReferendumParticipation : Option Bool
   registeredUnderFederalLaw : Option Bool
   registeredAtSameOrHigherLevel : Option Bool
@@ -227,7 +228,7 @@ def paragraph3AssociationAssessment
 theorem article14_p3_federal_association_route_is_not_applicable :
     paragraph3AssociationAssessment
       { level := .federal
-        kind := .electoralAssociation
+        kind := some .electoralAssociation
         charterProvidesElectionOrReferendumParticipation := some true
         registeredUnderFederalLaw := some true
         registeredAtSameOrHigherLevel := some true
@@ -257,10 +258,32 @@ theorem article14_p3_known_short_registration_period_is_violated :
         nominationAttempted := some true } = .violated := by
   rfl
 
+theorem article14_p3_unknown_association_kind_stays_unresolved :
+    paragraph3AssociationAssessment
+      { level := .subject
+        kind := none
+        charterProvidesElectionOrReferendumParticipation := some true
+        registeredUnderFederalLaw := some true
+        registeredAtSameOrHigherLevel := some true
+        registeredAtLeastOneYearBeforeGroupFormation := some true
+        nominationAttempted := some true } = .unresolved := by
+  rfl
+
+theorem article14_p3_known_other_association_is_violated :
+    paragraph3AssociationAssessment
+      { level := .subject
+        kind := some .other
+        charterProvidesElectionOrReferendumParticipation := some true
+        registeredUnderFederalLaw := some true
+        registeredAtSameOrHigherLevel := some true
+        registeredAtLeastOneYearBeforeGroupFormation := some true
+        nominationAttempted := some true } = .violated := by
+  rfl
+
 theorem article14_p3_other_public_association_needs_charter_purpose :
     paragraph3AssociationAssessment
       { level := .subject
-        kind := .otherPublicAssociation
+        kind := some .otherPublicAssociation
         charterProvidesElectionOrReferendumParticipation := none
         registeredUnderFederalLaw := some true
         registeredAtSameOrHigherLevel := some true
@@ -310,7 +333,7 @@ This module does not infer a signature count or signature validity. -/
 
 structure Paragraph4Evidence where
   level : ReferendumLevel
-  receivingAuthority : Article14SignatureReceivingAuthority
+  receivingAuthority : Option Article14SignatureReceivingAuthority
   initiativeGroupFormedUnderParagraph3 : Option Bool
   appointmentRequested : Option Bool
   supportingSignaturesSubmitted : Option Bool
@@ -320,15 +343,24 @@ def paragraph4Assessment (facts : Paragraph4Evidence) : Assessment :=
   conditionalDuty
     (andFact facts.initiativeGroupFormedUnderParagraph3 facts.appointmentRequested)
     (andFact
-      (some (article14Paragraph4AuthorityMatchesLevel
-        facts.level facts.receivingAuthority))
+      (facts.receivingAuthority.map (fun authority =>
+        article14Paragraph4AuthorityMatchesLevel facts.level authority))
       facts.supportingSignaturesSubmitted)
 
 theorem article14_p4_unknown_group_status_stays_unresolved :
     paragraph4Assessment
       { level := .local
-        receivingAuthority := .municipalCharter
+        receivingAuthority := some .municipalCharter
         initiativeGroupFormedUnderParagraph3 := none
+        appointmentRequested := some true
+        supportingSignaturesSubmitted := some true } = .unresolved := by
+  rfl
+
+theorem article14_p4_unknown_receiving_authority_stays_unresolved :
+    paragraph4Assessment
+      { level := .local
+        receivingAuthority := none
+        initiativeGroupFormedUnderParagraph3 := some true
         appointmentRequested := some true
         supportingSignaturesSubmitted := some true } = .unresolved := by
   rfl
@@ -336,7 +368,7 @@ theorem article14_p4_unknown_group_status_stays_unresolved :
 theorem article14_p4_wrong_receiving_authority_is_violated :
     paragraph4Assessment
       { level := .local
-        receivingAuthority := .subjectLaw
+        receivingAuthority := some .subjectLaw
         initiativeGroupFormedUnderParagraph3 := some true
         appointmentRequested := some true
         supportingSignaturesSubmitted := some true } = .violated := by
@@ -345,7 +377,7 @@ theorem article14_p4_wrong_receiving_authority_is_violated :
 theorem article14_p4_no_signatures_after_group_formation_is_violated :
     paragraph4Assessment
       { level := .federal
-        receivingAuthority := .federalConstitutionalLaw
+        receivingAuthority := some .federalConstitutionalLaw
         initiativeGroupFormedUnderParagraph3 := some true
         appointmentRequested := some true
         supportingSignaturesSubmitted := some false } = .violated := by

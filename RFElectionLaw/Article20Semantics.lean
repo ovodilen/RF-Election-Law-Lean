@@ -1216,7 +1216,25 @@ structure Paragraph19Case where
   informationProvidedFreeOfCharge : Option Bool
   deriving Repr
 
-def article20Paragraph19Assessment (caseData : Paragraph19Case) : Assessment :=
+/-- The duty to provide information and materials necessary for commission
+powers is a separate limb of paragraph 19; it does not depend on a request
+having already been made. -/
+def article20Paragraph19MaterialsAssessment (caseData : Paragraph19Case) : Assessment :=
+  if caseData.addressee = .other then
+    .notApplicable
+  else
+    match caseData.materialsAreNecessaryForCommissionPowers with
+    | some false => .notApplicable
+    | none => .unresolved
+    | some true =>
+        allRequired
+          [ caseData.necessaryInformationAndMaterialsProvided
+          , caseData.informationProvidedFreeOfCharge
+          ]
+
+/-- The five-day / pre-voting / immediate-response clock applies only to
+answers to an actual commission request. -/
+def article20Paragraph19ReplyAssessment (caseData : Paragraph19Case) : Assessment :=
   if caseData.addressee = .other then
     .notApplicable
   else
@@ -1226,11 +1244,20 @@ def article20Paragraph19Assessment (caseData : Paragraph19Case) : Assessment :=
     | none => .unresolved
     | some true =>
         allRequired
-          [ caseData.necessaryInformationAndMaterialsProvided
-          , caseData.replySent
+          [ caseData.replySent
           , some (complaintReplyDeadlineMet caseData.receiptTime caseData.daysElapsedBeforeReply)
-          , caseData.informationProvidedFreeOfCharge
           ]
+
+/-- Both independent duties are evaluated; an inapplicable reply deadline
+does not erase a separately established duty to supply necessary materials. -/
+def article20Paragraph19Assessment (caseData : Paragraph19Case) : Assessment :=
+  if caseData.addressee = .other then
+    .notApplicable
+  else
+    allRequired
+      [ assessmentAsRequiredFact (article20Paragraph19MaterialsAssessment caseData)
+      , assessmentAsRequiredFact (article20Paragraph19ReplyAssessment caseData)
+      ]
 
 theorem article20_p19_reply_deadline_has_pre_voting_cutoff :
     complaintReplyDeadlineMet (.beforeVoting 3) 2 = true ∧
@@ -1569,7 +1596,7 @@ theorem article20_p162_assistance_duty_depends_on_concluded_agreement :
   rfl
 
 theorem article20_p19_no_request_means_no_reply_deadline :
-    article20Paragraph19Assessment
+    article20Paragraph19ReplyAssessment
       { addressee := .stateBody
         requestMadeByCommission := some false
         materialsAreNecessaryForCommissionPowers := some true
@@ -1579,6 +1606,30 @@ theorem article20_p19_no_request_means_no_reply_deadline :
         daysElapsedBeforeReply := 100
         informationProvidedFreeOfCharge := some false } =
       .notApplicable := by
+  rfl
+
+theorem article20_p19_no_request_does_not_cancel_material_delivery_duty :
+    article20Paragraph19Assessment
+      { addressee := .stateBody
+        requestMadeByCommission := some false
+        materialsAreNecessaryForCommissionPowers := some true
+        necessaryInformationAndMaterialsProvided := some false
+        replySent := some false
+        receiptTime := .ordinaryPeriod
+        daysElapsedBeforeReply := 100
+        informationProvidedFreeOfCharge := some false } = .violated := by
+  rfl
+
+theorem article20_p19_no_request_needs_no_reply_when_materials_are_provided :
+    article20Paragraph19Assessment
+      { addressee := .organizationAnyOwnership
+        requestMadeByCommission := some false
+        materialsAreNecessaryForCommissionPowers := some true
+        necessaryInformationAndMaterialsProvided := some true
+        replySent := some false
+        receiptTime := .ordinaryPeriod
+        daysElapsedBeforeReply := 100
+        informationProvidedFreeOfCharge := some true } = .satisfied := by
   rfl
 
 theorem article20_p51_warning_to_unlisted_recipient_is_outside_power :

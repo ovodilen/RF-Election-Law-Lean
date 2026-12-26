@@ -57,7 +57,11 @@ def article64Paragraph16LocationRouteAvailable
         facts.regionalLawDisappliesParagraph16 with
   | some false, _ => some false
   | some true, some false => some true
-  | some true, some true => some false
+  | some true, some true =>
+      match facts.regionalLawProvidesArticle65Paragraph2EarlyVoting with
+      | some true => some false
+      | some false => some true
+      | none => none
   | _, _ => none
 
 /-- A successful Article 64(16) route for Article 17(4) requires both an
@@ -128,6 +132,8 @@ def requireProcedureWhenUsed
   | none => .unresolved
 
 structure Article17SpecialDetentionLinkCase where
+  eventAppointedAfter29May2023 : Option Bool
+  eventAppointedAfter15May2024 : Option Bool
   electionDateIsWithinArticle10Paragraph2Or3 : Option Bool
   regionalReferendum : Option Bool
   personHeldInDetentionOutsideRelevantConstituency : Option Bool
@@ -147,10 +153,42 @@ structure Article17SpecialDetentionLinkCase where
   listProcedureFollowsCecOrder : Option Bool
   deriving Repr
 
+/-- The special detention provisions were first introduced by the 2023
+amendment and their current wording was revised by Federal Law No. 99-FZ
+of 15 May 2024. The interval between those amendment dates is deliberately
+unresolved: its earlier wording is not modeled here. -/
+def specialDetentionCurrentRevisionApplies
+    (appointedAfter29May2023 appointedAfter15May2024 : Option Bool) : Option Bool :=
+  match appointedAfter29May2023, appointedAfter15May2024 with
+  | some true, some true => some true
+  | some false, some false => some false
+  | _, _ => none
+
+def requireCurrentSpecialRouteRevision
+    (used currentRevisionApplies : Option Bool)
+    (result : ProcedureAssessment) : ProcedureAssessment :=
+  match used with
+  | some false => .notApplicable
+  | some true =>
+      match currentRevisionApplies with
+      | some true => requireProcedureWhenUsed used result
+      | some false => .violated
+      | none => .unresolved
+  | none => .unresolved
+
+theorem special_detention_revision_has_both_transition_boundaries :
+    specialDetentionCurrentRevisionApplies (some false) (some false) = some false ∧
+    specialDetentionCurrentRevisionApplies (some true) (some false) = none ∧
+    specialDetentionCurrentRevisionApplies (some true) (some true) = some true ∧
+    specialDetentionCurrentRevisionApplies (some false) (some true) = none := by
+  decide
+
 def article17Article64Paragraph17LinkAssessment
     (facts : Article17SpecialDetentionLinkCase) : Article17Assessment :=
   toArticle17Assessment <|
-    requireProcedureWhenUsed facts.article64Paragraph17WasUsed
+    requireCurrentSpecialRouteRevision facts.article64Paragraph17WasUsed
+      (specialDetentionCurrentRevisionApplies facts.eventAppointedAfter29May2023
+        facts.eventAppointedAfter15May2024)
       (RFElectionLaw.Article64Semantics.article64PreTrialDetentionVotingAssessment
         facts.electionDateIsWithinArticle10Paragraph2Or3
         facts.regionalReferendum
@@ -161,7 +199,9 @@ def article17Article64Paragraph17LinkAssessment
 def article17Article65Paragraph17LinkAssessment
     (facts : Article17SpecialDetentionLinkCase) : Article17Assessment :=
   toArticle17Assessment <|
-    requireProcedureWhenUsed facts.article65Paragraph17WasUsed
+    requireCurrentSpecialRouteRevision facts.article65Paragraph17WasUsed
+      (specialDetentionCurrentRevisionApplies facts.eventAppointedAfter29May2023
+        facts.eventAppointedAfter15May2024)
       (RFElectionLaw.Article65Semantics.article65ScopedDetentionRouteAssessment
         facts.electionDateIsWithinArticle10Paragraph2Or3
         facts.regionalReferendum
@@ -172,7 +212,9 @@ def article17Article65Paragraph17LinkAssessment
 def article17Article66Paragraph19LinkAssessment
     (facts : Article17SpecialDetentionLinkCase) : Article17Assessment :=
   toArticle17Assessment <|
-    requireProcedureWhenUsed facts.article66Paragraph19WasUsed
+    requireCurrentSpecialRouteRevision facts.article66Paragraph19WasUsed
+      (specialDetentionCurrentRevisionApplies facts.eventAppointedAfter29May2023
+        facts.eventAppointedAfter15May2024)
       (RFElectionLaw.Article66Semantics.article66PreTrialDetentionVotingAssessment
         facts.electionDateIsWithinArticle10Paragraph2Or3
         facts.regionalReferendum
@@ -219,6 +261,17 @@ def validArticle64Paragraph16Case :
     gasVyboryUsedWhenRequired := some true
     applicationCountsPublishedOnline := some true
     earlyVotingUnderArticle65Paragraph2NotConducted := some true }
+
+theorem article64_invalid_regional_exception_does_not_disable_paragraph16 :
+    article64Paragraph16LocationRouteAvailable
+      { validArticle64Paragraph16Case with
+          regionalLawDisappliesParagraph16 := some true
+          regionalLawProvidesArticle65Paragraph2EarlyVoting := some false } = some true ∧
+    article64Paragraph16RouteComplianceFact
+      { validArticle64Paragraph16Case with
+          regionalLawDisappliesParagraph16 := some true
+          regionalLawProvidesArticle65Paragraph2EarlyVoting := some false } = some false := by
+  decide
 
 theorem article17_p4_consumes_the_actual_article64_application_result :
     article17Paragraph4AssessmentWithArticle64
@@ -272,7 +325,9 @@ theorem article17_p17_branch_choice_is_derived_from_article64_law :
   decide
 
 def validSpecialDetentionLinkCase : Article17SpecialDetentionLinkCase :=
-  { electionDateIsWithinArticle10Paragraph2Or3 := some true
+  { eventAppointedAfter29May2023 := some true
+    eventAppointedAfter15May2024 := some true
+    electionDateIsWithinArticle10Paragraph2Or3 := some true
     regionalReferendum := some false
     personHeldInDetentionOutsideRelevantConstituency := some true
     article64Paragraph17WasUsed := some true
@@ -300,6 +355,17 @@ theorem article17_p17_2_links_all_three_special_detention_routes :
     article17SpecialDetentionCrossArticleAssessment
       { validSpecialDetentionLinkCase with
           listProcedureFollowsCecOrder := some false } = .violated := by
+  decide
+
+theorem article17_p17_2_respects_the_special_route_transition_dates :
+    article17SpecialDetentionCrossArticleAssessment
+      { validSpecialDetentionLinkCase with
+          eventAppointedAfter29May2023 := some true
+          eventAppointedAfter15May2024 := some false } = .unresolved ∧
+    article17SpecialDetentionCrossArticleAssessment
+      { validSpecialDetentionLinkCase with
+          eventAppointedAfter29May2023 := some false
+          eventAppointedAfter15May2024 := some false } = .violated := by
   decide
 
 theorem article17_p17_2_is_not_triggered_without_any_special_route :

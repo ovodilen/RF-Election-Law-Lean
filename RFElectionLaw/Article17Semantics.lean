@@ -522,37 +522,60 @@ referendum. A detected duplicate must be corrected before transfer of lists
 to precinct commissions. -/
 structure Paragraph10Case where
   sameElectionOrReferendum : Option Bool
-  listCountForPerson : Option Nat
+  listCountAtTransfer : Option Nat
   duplicateDetectedByTerritorialOrDistrictCommission : Option Bool
   duplicateCorrectedBeforeTransfer : Option Bool
   deriving Repr
 
+/-- At the time lists are transferred to precinct commissions, the person
+must appear on no more than one list for the same election or referendum. -/
 def article17Paragraph10Assessment (c : Paragraph10Case) : Assessment :=
-  match c.sameElectionOrReferendum, c.listCountForPerson with
+  match c.sameElectionOrReferendum, c.listCountAtTransfer with
   | some false, _ => .notApplicable
   | none, _ => .unresolved
   | some true, none => .unresolved
   | some true, some count =>
-      if count ≤ 1 then .satisfied
-      else
-        allRequired
-          [ c.duplicateDetectedByTerritorialOrDistrictCommission,
-            c.duplicateCorrectedBeforeTransfer ]
+      assessmentOf (some (decide (count ≤ 1)))
+
+/-- Once a duplicate has been detected by the territorial or district
+commission, the error must be corrected before the lists are handed over. -/
+def article17Paragraph10DuplicateCorrectionAssessment
+    (c : Paragraph10Case) : Assessment :=
+  conditionalDuty
+    (andFact c.sameElectionOrReferendum
+      c.duplicateDetectedByTerritorialOrDistrictCommission)
+    c.duplicateCorrectedBeforeTransfer
 
 theorem article17_p10_exactly_one_precinct_is_permitted :
     article17Paragraph10Assessment
       { sameElectionOrReferendum := some true
-        listCountForPerson := some 1
+        listCountAtTransfer := some 1
         duplicateDetectedByTerritorialOrDistrictCommission := none
         duplicateCorrectedBeforeTransfer := none } = .satisfied := by
   rfl
 
-theorem article17_p10_duplicate_not_corrected_before_transfer_is_a_breach :
+theorem article17_p10_two_precinct_lists_at_transfer_are_a_breach :
     article17Paragraph10Assessment
       { sameElectionOrReferendum := some true
-        listCountForPerson := some 2
+        listCountAtTransfer := some 2
+        duplicateDetectedByTerritorialOrDistrictCommission := some true
+        duplicateCorrectedBeforeTransfer := some true } = .violated := by
+  rfl
+
+theorem article17_p10_detected_duplicate_must_be_corrected_before_transfer :
+    article17Paragraph10DuplicateCorrectionAssessment
+      { sameElectionOrReferendum := some true
+        listCountAtTransfer := some 2
         duplicateDetectedByTerritorialOrDistrictCommission := some true
         duplicateCorrectedBeforeTransfer := some false } = .violated := by
+  rfl
+
+theorem article17_p10_other_campaign_does_not_trigger_duplicate_correction :
+    article17Paragraph10DuplicateCorrectionAssessment
+      { sameElectionOrReferendum := some false
+        listCountAtTransfer := some 2
+        duplicateDetectedByTerritorialOrDistrictCommission := some true
+        duplicateCorrectedBeforeTransfer := some false } = .notApplicable := by
   rfl
 
 /-! ## Paragraphs 11–15.2: document structure, custody and publication -/
@@ -591,6 +614,23 @@ def article17Paragraph11Assessment (c : Paragraph11Case) : Assessment :=
     , c.totalsPerElectionAndReferendumType
     , c.ballotIssuingCommissionMemberSignatureSlot
     ]
+
+theorem article17_p11_patronymic_is_an_enumerated_list_field :
+    article17Paragraph11Assessment
+      { copiesPrepared := some 2
+        permittedOrderingUsed := some true
+        surnamePresent := some true
+        givenNamePresent := some true
+        patronymicPresent := some false
+        yearOfBirthPresent := some true
+        dayAndMonthOfBirthPresentForAge18 := some false
+        addressPresent := some true
+        ageExactly18 := some false
+        signatureSlotForEachBallot := some true
+        passportOrReplacementDocumentSeriesAndNumberSlot := some true
+        totalsPerElectionAndReferendumType := some true
+        ballotIssuingCommissionMemberSignatureSlot := some true } = .violated := by
+  decide
 
 /-- Paragraph 12: signature rules differ for a special precinct located in a
 military unit or a remote/hard-to-reach locality. -/

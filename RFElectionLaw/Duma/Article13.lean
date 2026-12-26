@@ -17,14 +17,16 @@ This is a permitted secondary reference, not an archived raw official response.
 This article excerpt does not advance the act-level source coverage stage.
 -/
 
-def dumaArticle13NormBody : Norm := {
+def dumaArticle13NormBody : Norm :=
+{
   kind := .effect,
   who := "Федеральный избирательный округ; избиратели, проживающие за пределами территории Российской Федерации",
   what := "Федеральный избирательный округ включает в себя всю территорию Российской Федерации. Избиратели, проживающие за пределами территории Российской Федерации, считаются приписанными к федеральному избирательному округу. (В редакции Федерального закона от 23.05.2025 № 115-ФЗ)",
   quote := "Федеральный избирательный округ включает в себя всю территорию Российской Федерации. Избиратели, проживающие за пределами территории Российской Федерации, считаются приписанными к федеральному избирательному округу."
 }
 
-def dumaArticle13Coverage : ArticleCoverage := {
+def dumaArticle13Coverage : ArticleCoverage :=
+{
   articleNumber := 13,
   expectedProvisionIds := ["article-13/body"],
   provisions := [

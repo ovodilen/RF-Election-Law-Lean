@@ -71,16 +71,18 @@ def article13Law : Law ElectoralCase Assignment where
 /-- Every elector in the article's domain is covered by one of its two
 mutually exclusive residence rules. -/
 theorem article13_complete : Law.Complete article13Law := by
-  intro case hElector
-  cases hResidence : case.residence with
-  | insideRussianFederation =>
-      refine ⟨territorialRule, ?_, ?_⟩
-      · simp [article13Law]
-      · simp [territorialRule, hElector, hResidence]
-  | outsideRussianFederation =>
-      refine ⟨extraterritorialRule, ?_, ?_⟩
-      · simp [article13Law]
-      · simp [extraterritorialRule, hElector, hResidence]
+  intro case hDomain
+  cases case with
+  | mk isElector residence =>
+      cases isElector with
+      | false =>
+          simp [article13Law] at hDomain
+      | true =>
+          cases residence with
+          | insideRussianFederation =>
+              exact ⟨territorialRule, by simp [article13Law], by rfl⟩
+          | outsideRussianFederation =>
+              exact ⟨extraterritorialRule, by simp [article13Law], by rfl⟩
 
 /-- An elector residing inside the Russian Federation is included on the
 territorial basis. -/
@@ -90,8 +92,14 @@ theorem resident_elector_is_in_federal_district
     (hResidence : case.residence = .insideRussianFederation) :
     (article13Law.evaluate case).outcomes =
       [{ district := .federal, basis := .territorialInclusion }] := by
-  simp [Law.evaluate, article13Law, territorialRule, extraterritorialRule,
-    hElector, hResidence]
+  cases case with
+  | mk isElector residence =>
+      cases isElector with
+      | false => simp at hElector
+      | true =>
+          cases residence with
+          | insideRussianFederation => rfl
+          | outsideRussianFederation => simp at hResidence
 
 /-- An elector residing abroad is assigned to the federal district by the
 statutory deeming rule, not by territorial inclusion. -/
@@ -101,8 +109,14 @@ theorem overseas_elector_is_deemed_assigned_to_federal_district
     (hResidence : case.residence = .outsideRussianFederation) :
     (article13Law.evaluate case).outcomes =
       [{ district := .federal, basis := .statutoryDeeming }] := by
-  simp [Law.evaluate, article13Law, territorialRule, extraterritorialRule,
-    hElector, hResidence]
+  cases case with
+  | mk isElector residence =>
+      cases isElector with
+      | false => simp at hElector
+      | true =>
+          cases residence with
+          | insideRussianFederation => simp at hResidence
+          | outsideRussianFederation => rfl
 
 /-- A person not identified as an elector is outside this article-specific
 model; the article does not establish that person's elector status. -/

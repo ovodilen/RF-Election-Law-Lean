@@ -127,8 +127,9 @@ class Article21SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("illegalElectionOrReferendumInformationDistributed", source)
         self.assertIn("complaintAllegesViolationOfElectoralOrReferendumRight", source)
         self.assertNotIn("violatesElectoralOrReferendumRight", source)
-        self.assertIn("| unresolved", self.read("RFElectionLaw/Article19Semantics.lean"))
-        self.assertIn("| notApplicable", self.read("RFElectionLaw/Article19Semantics.lean"))
+        shared = self.read("RFElectionLaw/Semantics/Assessment.lean")
+        self.assertIn("| unresolved", shared)
+        self.assertIn("| notApplicable", shared)
         self.assertNotIn("sorry", source)
         self.assertNotIn("axiom ", source)
 

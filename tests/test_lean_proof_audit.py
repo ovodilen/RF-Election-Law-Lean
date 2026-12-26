@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from audit_lean_proofs import audit, declaration_records
+from audit_lean_proofs import audit, classify_body, declaration_records
 
 
 class LeanProofAuditTests(unittest.TestCase):
@@ -96,6 +96,9 @@ theorem body_intro : ∀ (P : Prop), P → P := by
         self.assertEqual(record["introduced_hypotheses"], ["hPremise"])
         self.assertEqual(record["referenced_introduced_hypotheses"], ["hPremise"])
         self.assertEqual(record["unreferenced_introduced_hypotheses"], [])
+
+    def test_reuses_of_existing_proofs_are_counted_as_term_proofs(self):
+        self.assertEqual(classify_body("witness.not_consistent"), "term_proof_or_other")
 
     def test_scans_nested_lean_files_and_ignores_build_directories(self):
         with tempfile.TemporaryDirectory() as temporary:

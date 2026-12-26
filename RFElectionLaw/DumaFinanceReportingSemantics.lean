@@ -1,5 +1,6 @@
 import RFElectionLaw.Duma
 import RFElectionLaw.Article19Semantics
+import RFElectionLaw.Duma.DeadlineSemantics
 
 /-!
 Executable special-account, donation-processing, financial-reporting and
@@ -162,11 +163,13 @@ def dumaArticle73PaymentTransferWithinThreeBusinessDays
     dumaArticle73MaximumDonationTransferWorkingDays)
 
 def dumaArticle73InvalidDonationReturnOnTime (daysAfterCredit : Nat) : Bool :=
-  decide (daysAfterCredit ≤ dumaArticle73InvalidDonationReturnDeadlineDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterCredit dumaArticle73InvalidDonationReturnDeadlineDays
 
 def dumaArticle73AnonymousDonationBudgetTransferOnTime
     (daysAfterCredit : Nat) : Bool :=
-  decide (daysAfterCredit ≤ dumaArticle73InvalidDonationReturnDeadlineDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterCredit dumaArticle73InvalidDonationReturnDeadlineDays
 
 def dumaArticle73ThirdPartyPaidSupportAssessment
     (supportIsElectionRelated : Bool)
@@ -191,10 +194,16 @@ theorem duma_article73_donation_processing_deadlines :
     dumaArticle73PaymentDocumentCreditNextOperationalDay 2 = false ∧
     dumaArticle73PaymentTransferWithinThreeBusinessDays 3 = true ∧
     dumaArticle73PaymentTransferWithinThreeBusinessDays 4 = false ∧
+    dumaArticle73InvalidDonationReturnOnTime 0 = false ∧
+    dumaArticle73InvalidDonationReturnOnTime 1 = true ∧
     dumaArticle73InvalidDonationReturnOnTime 10 = true ∧
-    dumaArticle73InvalidDonationReturnOnTime 11 = false ∧
+    dumaArticle73InvalidDonationReturnOnTime 11 = true ∧
+    dumaArticle73InvalidDonationReturnOnTime 12 = false ∧
+    dumaArticle73AnonymousDonationBudgetTransferOnTime 0 = false ∧
+    dumaArticle73AnonymousDonationBudgetTransferOnTime 1 = true ∧
     dumaArticle73AnonymousDonationBudgetTransferOnTime 10 = true ∧
-    dumaArticle73AnonymousDonationBudgetTransferOnTime 11 = false := by
+    dumaArticle73AnonymousDonationBudgetTransferOnTime 11 = true ∧
+    dumaArticle73AnonymousDonationBudgetTransferOnTime 12 = false := by
   decide
 
 theorem duma_article73_support_must_use_fund_or_citizen_volunteer_exception :
@@ -217,12 +226,13 @@ regional-branch and candidate transactions use 100,000 rubles. The word
 
 def dumaArticle74FinalFinancialReportOnTime
     (daysAfterOfficialPublicationOfGeneralResults : Nat) : Bool :=
-  decide (daysAfterOfficialPublicationOfGeneralResults ≤
-    dumaArticle74FinalFinancialReportDeadlineDays)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterOfficialPublicationOfGeneralResults dumaArticle74FinalFinancialReportDeadlineDays
 
 def dumaArticle74ReportCopyPublicationOnTime
     (daysAfterReportReceived : Nat) : Bool :=
-  decide (daysAfterReportReceived ≤ 5)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterReportReceived 5
 
 def dumaArticle74BankInformationPeriodicIntervalAllowed
     (daysBeforeVoting : Nat)
@@ -267,19 +277,29 @@ def dumaArticle74BankResponseWithinThreeDays
   if withinThreeDaysBeforeVoting then
     responseMadeImmediately
   else
-    decide (daysAfterCommissionRequest ≤ 3)
+    RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+      daysAfterCommissionRequest 3
 
 theorem duma_article74_financial_reporting_and_periodic_disclosure :
+    dumaArticle74FinalFinancialReportOnTime 0 = false ∧
+    dumaArticle74FinalFinancialReportOnTime 1 = true ∧
     dumaArticle74FinalFinancialReportOnTime 30 = true ∧
-    dumaArticle74FinalFinancialReportOnTime 31 = false ∧
+    dumaArticle74FinalFinancialReportOnTime 31 = true ∧
+    dumaArticle74FinalFinancialReportOnTime 32 = false ∧
+    dumaArticle74ReportCopyPublicationOnTime 0 = false ∧
+    dumaArticle74ReportCopyPublicationOnTime 1 = true ∧
     dumaArticle74ReportCopyPublicationOnTime 5 = true ∧
-    dumaArticle74ReportCopyPublicationOnTime 6 = false ∧
+    dumaArticle74ReportCopyPublicationOnTime 6 = true ∧
+    dumaArticle74ReportCopyPublicationOnTime 7 = false ∧
     dumaArticle74BankInformationPeriodicIntervalAllowed 10 7 = true ∧
     dumaArticle74BankInformationPeriodicIntervalAllowed 10 8 = false ∧
     dumaArticle74BankInformationPeriodicIntervalAllowed 9 3 = true ∧
     dumaArticle74BankInformationPeriodicIntervalAllowed 9 4 = false ∧
+    dumaArticle74BankResponseWithinThreeDays 0 false false = false ∧
+    dumaArticle74BankResponseWithinThreeDays 1 false false = true ∧
     dumaArticle74BankResponseWithinThreeDays 3 false false = true ∧
-    dumaArticle74BankResponseWithinThreeDays 4 false false = false ∧
+    dumaArticle74BankResponseWithinThreeDays 4 false false = true ∧
+    dumaArticle74BankResponseWithinThreeDays 5 false false = false ∧
     dumaArticle74BankResponseWithinThreeDays 0 true true = true ∧
     dumaArticle74BankResponseWithinThreeDays 0 true false = false := by
   decide
@@ -317,15 +337,26 @@ def dumaArticle75NonReturnableRemainderToBudgetRequired
     (unspentBalanceNotReturnableToDonors : Bool) : Bool :=
   unspentBalanceNotReturnableToDonors
 
-/-- Article 75(2) orders transfer and closure only after expiry of the
-60-day period counted from voting day. Day 1 is the calendar day following
-voting day; the period therefore expires at the end of day 60, and the bank's
-earliest trigger is day 61. -/
+/-- Article 75(2): the bank transfer and account closure are required
+after expiry of the 60-day period from voting day. Voting day is day 0;
+the first day after the complete period is day 61. -/
 def dumaArticle75BankMustTransferAndCloseRemainingAccount
-    (calendarDaysAfterVotingDay : Nat)
+    (daysAfterLastVotingDay : Nat)
     (remainingBalanceExists : Bool) : Bool :=
-  decide (calendarDaysAfterVotingDay > dumaArticle75RemainingFundsTransferDeadlineDays) &&
+  decide (daysAfterLastVotingDay > dumaArticle75RemainingFundsTransferDeadlineDays) &&
     remainingBalanceExists
+
+/-- Absolute-date Article 75(2) evaluation. Under Article 80.1(2), a
+multi-day election's post-voting period begins from the last voting day. -/
+def dumaArticle75BankTransferForVotingPeriod
+    (period : RFElectionLaw.Duma.Deadlines.DumaVotingPeriod)
+    (bankTransferDay : Nat)
+    (remainingBalanceExists : Bool) : Option Bool :=
+  if !period.valid then none
+  else
+    some (decide (bankTransferDay >
+      period.lastVotingDay + dumaArticle75RemainingFundsTransferDeadlineDays) &&
+      remainingBalanceExists)
 
 theorem duma_article75_unspent_funds_and_bank_transfer :
     dumaArticle75UnspentFundsMustBeDistributedToDonors true true true = true ∧
@@ -337,7 +368,15 @@ theorem duma_article75_unspent_funds_and_bank_transfer :
     dumaArticle75BankMustTransferAndCloseRemainingAccount 60 true = false ∧
     dumaArticle75BankMustTransferAndCloseRemainingAccount 61 true = true ∧
     dumaArticle75BankMustTransferAndCloseRemainingAccount 62 true = true ∧
-    dumaArticle75BankMustTransferAndCloseRemainingAccount 61 false = false := by
+    dumaArticle75BankMustTransferAndCloseRemainingAccount 61 false = false ∧
+    dumaArticle75BankTransferForVotingPeriod
+      { firstVotingDay := 100, lastVotingDay := 102 } 162 true = some false ∧
+    dumaArticle75BankTransferForVotingPeriod
+      { firstVotingDay := 100, lastVotingDay := 102 } 163 true = some true ∧
+    dumaArticle75BankTransferForVotingPeriod
+      { firstVotingDay := 100, lastVotingDay := 102 } 163 false = some false ∧
+    dumaArticle75BankTransferForVotingPeriod
+      { firstVotingDay := 100, lastVotingDay := 103 } 164 true = none := by
   decide
 
 /-! Article 76 — financial accountability of commissions. The precinct,
@@ -363,8 +402,8 @@ def dumaArticle76CommissionReportDeadlineDays
 def dumaArticle76CommissionReportOnTime
     (level : DumaArticle76CommissionLevel)
     (daysAfterRelevantEvent : Nat) : Bool :=
-  decide (daysAfterRelevantEvent ≤
-    dumaArticle76CommissionReportDeadlineDays level)
+  RFElectionLaw.Duma.Deadlines.withinCalendarDaysAfterEvent
+    daysAfterRelevantEvent (dumaArticle76CommissionReportDeadlineDays level)
 
 def dumaArticle76CECReportToParliamentOnTime
     (monthsAfterOfficialPublicationOfGeneralResults : Nat) : Bool :=
@@ -379,14 +418,20 @@ theorem duma_article76_commission_reports_have_distinct_deadlines :
     dumaArticle76CommissionReportDeadlineDays .territorial = 20 ∧
     dumaArticle76CommissionReportDeadlineDays .district = 35 ∧
     dumaArticle76CommissionReportDeadlineDays .subject = 50 ∧
+    dumaArticle76CommissionReportOnTime .precinct 0 = false ∧
+    dumaArticle76CommissionReportOnTime .precinct 1 = true ∧
     dumaArticle76CommissionReportOnTime .precinct 10 = true ∧
-    dumaArticle76CommissionReportOnTime .precinct 11 = false ∧
+    dumaArticle76CommissionReportOnTime .precinct 11 = true ∧
+    dumaArticle76CommissionReportOnTime .precinct 12 = false ∧
     dumaArticle76CommissionReportOnTime .territorial 20 = true ∧
-    dumaArticle76CommissionReportOnTime .territorial 21 = false ∧
+    dumaArticle76CommissionReportOnTime .territorial 21 = true ∧
+    dumaArticle76CommissionReportOnTime .territorial 22 = false ∧
     dumaArticle76CommissionReportOnTime .district 35 = true ∧
-    dumaArticle76CommissionReportOnTime .district 36 = false ∧
+    dumaArticle76CommissionReportOnTime .district 36 = true ∧
+    dumaArticle76CommissionReportOnTime .district 37 = false ∧
     dumaArticle76CommissionReportOnTime .subject 50 = true ∧
-    dumaArticle76CommissionReportOnTime .subject 51 = false := by
+    dumaArticle76CommissionReportOnTime .subject 51 = true ∧
+    dumaArticle76CommissionReportOnTime .subject 52 = false := by
   decide
 
 theorem duma_article76_cec_parliament_report_and_publication_deadlines :

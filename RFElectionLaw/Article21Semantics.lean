@@ -370,24 +370,28 @@ def article21Paragraph9zhAssessment (caseData : Paragraph9zhCase) : Assessment :
       ]
   | none => .unresolved
 
-/-! Paragraph 9(з): hearing of public-authority reports is evaluated as a
-competence with defined subject-matter limits, not as a requirement to convene
-a hearing when no such activity occurs. -/
+/-! Paragraph 9(з): a report from a listed public authority on federal
+elections or the Russian Federation referendum must be heard when received;
+a report outside that scope does not activate this duty. -/
 
 structure Paragraph9zCase where
-  reportHearingHeld : Bool
+  reportReceived : Option Bool
   reportFromFederalExecutiveRegionalExecutiveOrLocalGovernment : Option Bool
   concernsFederalElectionOrRussianFederationReferendum : Option Bool
+  reportHearingHeld : Option Bool
   deriving Repr
 
 def article21Paragraph9zAssessment (caseData : Paragraph9zCase) : Assessment :=
-  if caseData.reportHearingHeld then
-    allRequired
-      [ caseData.reportFromFederalExecutiveRegionalExecutiveOrLocalGovernment
-      , caseData.concernsFederalElectionOrRussianFederationReferendum
-      ]
-  else
-    .notApplicable
+  match caseData.reportReceived with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      match andFact
+          caseData.reportFromFederalExecutiveRegionalExecutiveOrLocalGovernment
+          caseData.concernsFederalElectionOrRussianFederationReferendum with
+      | some false => .notApplicable
+      | none => .unresolved
+      | some true => assessmentOf caseData.reportHearingHeld
 
 /-! Paragraph 9(и): the subject of any standards issued under this competence
 must be the listed electoral/referendum documents. -/
@@ -816,6 +820,44 @@ theorem article21_p9zh_international_cooperation_is_not_an_unconditional_duty :
         cooperationActivityPerformed := some false
         activityWithinElectoralSystems := some true } = .violated := by
   decide
+
+theorem article21_p9z_qualifying_report_must_be_heard :
+    article21Paragraph9zAssessment
+      { reportReceived := some true
+        reportFromFederalExecutiveRegionalExecutiveOrLocalGovernment := some true
+        concernsFederalElectionOrRussianFederationReferendum := some true
+        reportHearingHeld := some false } = .violated := by
+  rfl
+
+theorem article21_p9z_no_report_is_not_applicable :
+    article21Paragraph9zAssessment
+      { reportReceived := some false
+        reportFromFederalExecutiveRegionalExecutiveOrLocalGovernment := none
+        concernsFederalElectionOrRussianFederationReferendum := none
+        reportHearingHeld := none } = .notApplicable := by
+  rfl
+
+theorem article21_p9z_unrelated_report_does_not_trigger_hearing_duty :
+    article21Paragraph9zAssessment
+      { reportReceived := some true
+        reportFromFederalExecutiveRegionalExecutiveOrLocalGovernment := some true
+        concernsFederalElectionOrRussianFederationReferendum := some false
+        reportHearingHeld := some false } = .notApplicable := by
+  rfl
+
+theorem article21_p9z_unknown_trigger_or_hearing_stays_unresolved :
+    article21Paragraph9zAssessment
+      { reportReceived := none
+        reportFromFederalExecutiveRegionalExecutiveOrLocalGovernment := some true
+        concernsFederalElectionOrRussianFederationReferendum := some true
+        reportHearingHeld := some false } = .unresolved ∧
+    article21Paragraph9zAssessment
+      { reportReceived := some true
+        reportFromFederalExecutiveRegionalExecutiveOrLocalGovernment := some true
+        concernsFederalElectionOrRussianFederationReferendum := some true
+        reportHearingHeld := none } = .unresolved := by
+  decide
+
 
 theorem article21_p9k_requires_reasoned_decision_on_covered_complaint :
     article21Paragraph9kAssessment

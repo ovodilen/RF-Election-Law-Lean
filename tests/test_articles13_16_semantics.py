@@ -50,16 +50,34 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "def paragraph3GoverningUnitAssessment",
             "def paragraph4Assessment",
             "article14_p3_missing_registration_date_is_unresolved",
+            "article14_p3_unknown_association_kind_stays_unresolved",
+            "article14_p3_known_other_association_is_violated",
             "article14_p3_citizen_group_unknown_size_rule_is_unresolved",
             "article14_p3_citizen_group_below_minimum_is_violated",
             "article14_p3_citizen_group_exact_minimum_is_satisfied",
             "article14_p3_citizen_group_wrong_threshold_source_is_violated",
             "article14_p4_wrong_receiving_authority_is_violated",
+            "article14_p4_unknown_receiving_authority_stays_unresolved",
             "article14_p4_no_appointment_request_does_not_make_signatures_overdue",
             "article14_p4_unknown_appointment_request_stays_unresolved",
         ):
             with self.subTest(declaration=declaration):
                 self.assertIn(declaration, source)
+
+    def test_article14_unknown_categories_stay_unresolved(self):
+        source = self.read("RFElectionLaw/Article14Semantics.lean")
+        docs = self.read("docs/ARTICLE14_FORMALIZATION.md")
+        self.assertIn("kind : Option Article14AssociationKind", source)
+        self.assertIn(
+            "receivingAuthority : Option Article14SignatureReceivingAuthority",
+            source,
+        )
+        self.assertIn("kind := none", source)
+        self.assertIn("receivingAuthority := none", source)
+        self.assertIn("some .other", source)
+        self.assertIn("unresolved", docs.lower())
+        self.assertNotIn("sorry", source)
+        self.assertNotIn("axiom ", source)
 
     def test_article15_preserves_authority_and_calendar_boundaries(self):
         source = self.read("RFElectionLaw/Article15Semantics.lean")

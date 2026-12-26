@@ -881,6 +881,7 @@ theorem article18_p8_five_mandate_boundary_and_both_exceptions :
 theorem article18_unknown_legal_facts_remain_unresolved :
     article18Paragraph7Assessment
       { schemeApproved := some true
+        publishedByStatutorilyAuthorizedBody := none
         schemeAndGraphicImagePublished := none
         daysAfterApproval := some 3 } = .unresolved ∧
     article18Paragraph4cAssessment

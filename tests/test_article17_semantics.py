@@ -60,6 +60,7 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
             "article17Paragraph8Assessment",
             "article17Paragraph9Assessment",
             "article17Paragraph10Assessment",
+            "article17Paragraph10DuplicateCorrectionAssessment",
             "article17Paragraph11Assessment",
             "article17Paragraph12Assessment",
             "article17Paragraph13Assessment",
@@ -87,7 +88,10 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article17Semantics.lean")
         for theorem in (
             "article17_p10_exactly_one_precinct_is_permitted",
-            "article17_p10_duplicate_not_corrected_before_transfer_is_a_breach",
+            "article17_p10_two_precinct_lists_at_transfer_are_a_breach",
+            "article17_p10_detected_duplicate_must_be_corrected_before_transfer",
+            "article17_p10_other_campaign_does_not_trigger_duplicate_correction",
+            "article17_p11_patronymic_is_an_enumerated_list_field",
             "article17_p13_ten_day_boundary_is_inclusive",
             "article17_p16_voting_day_two_hour_boundary_is_inclusive",
             "article17_p18_prohibits_change_after_both_events",

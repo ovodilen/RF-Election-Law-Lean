@@ -55,6 +55,26 @@ def orFact (left right : Option Bool) : Option Bool :=
   | some false, some false => some false
   | _, _ => none
 
+/-- Three-valued conjunction for composing several independent facts. -/
+def andFacts : List (Option Bool) → Option Bool
+  | [] => some true
+  | some false :: _ => some false
+  | some true :: rest => andFacts rest
+  | none :: rest =>
+      match andFacts rest with
+      | some false => some false
+      | _ => none
+
+/-- Three-valued disjunction for composing alternative statutory grounds. -/
+def orFacts : List (Option Bool) → Option Bool
+  | [] => some false
+  | some true :: _ => some true
+  | some false :: rest => orFacts rest
+  | none :: rest =>
+      match orFacts rest with
+      | some true => some true
+      | _ => none
+
 def negateFact : Option Bool → Option Bool
   | some true => some false
   | some false => some true
@@ -129,6 +149,14 @@ theorem any_ground_known_ground_dominates_unknown :
 
 theorem any_ground_unknown_without_ground_stays_unresolved :
     anyGround [some false, none, some false] = .unresolved := by
+  rfl
+
+theorem three_valued_conjunction_preserves_known_false :
+    andFacts [none, some false, none] = some false := by
+  rfl
+
+theorem three_valued_disjunction_preserves_known_true :
+    orFacts [none, some true, none] = some true := by
   rfl
 
 theorem conditional_duty_absent_trigger_is_not_applicable :

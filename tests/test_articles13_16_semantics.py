@@ -44,7 +44,6 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
         for declaration in (
             "def paragraph1Assessment",
             "def paragraph2Assessment",
-            "article16_p2_unknown_authority_stays_unresolved",
             "def paragraph3CitizenGroupAssessment",
             "def membershipCountMeetsThreshold",
             "article14_p3_citizen_group_unknown_size_rule_is_unresolved",
@@ -127,6 +126,7 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "def paragraph1Assessment",
             "def paragraph2Assessment",
             "def paragraph3Assessment",
+            "article16_p2_unknown_authority_stays_unresolved",
             "def paragraph4Assessment",
             "def paragraph5Assessment",
             "def paragraph6Assessment",

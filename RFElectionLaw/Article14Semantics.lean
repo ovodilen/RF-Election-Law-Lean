@@ -239,7 +239,7 @@ theorem article14_p3_federal_association_route_is_not_applicable :
 theorem article14_p3_missing_registration_date_is_unresolved :
     paragraph3AssociationAssessment
       { level := .subject
-        kind := .electoralAssociation
+        kind := some .electoralAssociation
         charterProvidesElectionOrReferendumParticipation := none
         registeredUnderFederalLaw := some true
         registeredAtSameOrHigherLevel := some true
@@ -250,7 +250,7 @@ theorem article14_p3_missing_registration_date_is_unresolved :
 theorem article14_p3_known_short_registration_period_is_violated :
     paragraph3AssociationAssessment
       { level := .local
-        kind := .electoralAssociation
+        kind := some .electoralAssociation
         charterProvidesElectionOrReferendumParticipation := none
         registeredUnderFederalLaw := some true
         registeredAtSameOrHigherLevel := some true
@@ -315,7 +315,7 @@ theorem article14_p3_unknown_governing_unit_status_is_unresolved :
     paragraph3GoverningUnitAssessment
       { association :=
           { level := .local
-            kind := .electoralAssociation
+            kind := some .electoralAssociation
             charterProvidesElectionOrReferendumParticipation := none
             registeredUnderFederalLaw := some true
             registeredAtSameOrHigherLevel := some true
@@ -386,7 +386,7 @@ theorem article14_p4_no_signatures_after_group_formation_is_violated :
 theorem article14_p4_no_appointment_request_does_not_make_signatures_overdue :
     paragraph4Assessment
       { level := .local
-        receivingAuthority := .municipalCharter
+        receivingAuthority := some .municipalCharter
         initiativeGroupFormedUnderParagraph3 := some true
         appointmentRequested := some false
         supportingSignaturesSubmitted := some false } = .notApplicable := by
@@ -395,7 +395,7 @@ theorem article14_p4_no_appointment_request_does_not_make_signatures_overdue :
 theorem article14_p4_unknown_appointment_request_stays_unresolved :
     paragraph4Assessment
       { level := .local
-        receivingAuthority := .municipalCharter
+        receivingAuthority := some .municipalCharter
         initiativeGroupFormedUnderParagraph3 := some true
         appointmentRequested := none
         supportingSignaturesSubmitted := some false } = .unresolved := by

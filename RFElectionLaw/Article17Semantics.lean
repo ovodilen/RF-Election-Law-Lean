@@ -93,6 +93,14 @@ def conditionalDuty (trigger performance : Option Bool) : Assessment :=
   | some true => assessmentOf performance
   | none => .unresolved
 
+/-- Apply a trigger to an already-computed assessment without coercing an
+assessment back into a Boolean fact. -/
+def conditionalAssessment (trigger : Option Bool) (result : Assessment) : Assessment :=
+  match trigger with
+  | some false => .notApplicable
+  | some true => result
+  | none => .unresolved
+
 /-- A permission is checked only when exercised. Exercising it outside its
 statutory conditions is a breach; not exercising it is not a breach. -/
 def permissionAssessment
@@ -851,7 +859,7 @@ submitted. A person without active suffrage may be rejected with reasons; the
 commission must not add that person to the list. -/
 def article17Paragraph16CorrectionAssessment
     (c : Paragraph16CorrectionCase) : Assessment :=
-  conditionalDuty c.applicationSubmittedToPrecinctCommission
+  conditionalAssessment c.applicationSubmittedToPrecinctCommission
     (allRequired
       [ article17Paragraph16Deadline c
       , c.submittedInformationChecked

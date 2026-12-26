@@ -232,6 +232,31 @@ def proof_evidence_errors(
                     errors.append(f"{prefix} must reference a completed successful Actions run")
                 if run.get("html_url") != expected_url:
                     errors.append(f"{prefix}.workflow_url does not match the retrieved Actions run")
+                if run.get("path") != ".github/workflows/ci.yml":
+                    errors.append(f"{prefix} must reference the repository CI workflow")
+                if run.get("event") != "push" or run.get("head_branch") != "main":
+                    errors.append(f"{prefix} must reference a CI run pushed to main")
+
+                jobs_request = Request(
+                    api_url + "/jobs?per_page=100",
+                    headers={
+                        "Accept": "application/vnd.github+json",
+                        "Authorization": f"Bearer {token}",
+                        "X-GitHub-Api-Version": "2022-11-28",
+                    },
+                )
+                with urlopen(jobs_request, timeout=20) as response:
+                    jobs = json.loads(response.read().decode("utf-8")).get("jobs", [])
+                root_build = next(
+                    (job for job in jobs if job.get("name") == "Lean root build"),
+                    None,
+                )
+                if (
+                    root_build is None
+                    or root_build.get("status") != "completed"
+                    or root_build.get("conclusion") != "success"
+                ):
+                    errors.append(f"{prefix} must include a successful Lean root build job")
             except Exception as error:
                 errors.append(f"{prefix} Actions run verification failed: {error}")
 

@@ -31,10 +31,11 @@ theorem article16Paragraph1_covers_every_elector_or_referendum_participant
   simp [article16Paragraph1RequiresRegistration, hCovered]
 
 
-/-- The two municipal registration authorities named in paragraph 2. -/
+/-- The two statutory authorities and a marker for a known different actor. -/
 inductive Article16MunicipalRegistrationAuthority where
   | localAdministrationHead
   | federalCityTerritorialExecutiveHead
+  | other
   deriving DecidableEq, BEq, Repr
 
 /--

@@ -181,6 +181,7 @@ structure Paragraph2Case where
   schemeTermYears : Nat
   alternativeTermEstablishedByFederalLaw : Option Bool
   alternativeTermYears : Option Nat
+  schemeDeterminedByOrganizingElectionCommission : Option Bool
   basedOnArticle16Paragraph10RegistrationData : Option Bool
   districtBoundariesShown : Option Bool
   territorialUnitsOrMunicipalitiesOrSettlementsListed : Option Bool
@@ -201,6 +202,7 @@ def article18Paragraph2Assessment (facts : Paragraph2Case) : Assessment :=
       | some termOk =>
           article18AssessmentAsFact (article18AllRequired
             [ some termOk
+            , facts.schemeDeterminedByOrganizingElectionCommission
             , facts.basedOnArticle16Paragraph10RegistrationData
             , facts.districtBoundariesShown
             , facts.territorialUnitsOrMunicipalitiesOrSettlementsListed
@@ -254,6 +256,7 @@ theorem article18_p3_missing_failure_fact_is_unresolved :
 
 structure Paragraph31Case where
   firstConvocationElection : Option Bool
+  schemeDeterminedByOrganizingElectionCommission : Option Bool
   designatedBodyApprovedWithinItsStatutoryPeriod : Option Bool
   organizingCommissionApprovedWithinFiveDaysAfterOfficialAppointmentPublication : Option Bool
   deriving Repr
@@ -264,20 +267,24 @@ def article18Paragraph3_1Assessment (facts : Paragraph31Case) : Assessment :=
   | none => .unresolved
   | some true =>
       match facts.designatedBodyApprovedWithinItsStatutoryPeriod with
-      | some true => .satisfied
+      | some true => article18AssessmentOf facts.schemeDeterminedByOrganizingElectionCommission
       | some false =>
-          article18AssessmentOf
-            facts.organizingCommissionApprovedWithinFiveDaysAfterOfficialAppointmentPublication
+          article18AllRequired
+            [ facts.schemeDeterminedByOrganizingElectionCommission
+            , facts.organizingCommissionApprovedWithinFiveDaysAfterOfficialAppointmentPublication
+            ]
       | none => .unresolved
 
 theorem article18_p31_five_day_fallback_is_conditional :
     article18Paragraph3_1Assessment
       { firstConvocationElection := some false
+        schemeDeterminedByOrganizingElectionCommission := some true
         designatedBodyApprovedWithinItsStatutoryPeriod := none
         organizingCommissionApprovedWithinFiveDaysAfterOfficialAppointmentPublication := some false } =
       .notApplicable ∧
     article18Paragraph3_1Assessment
       { firstConvocationElection := some true
+        schemeDeterminedByOrganizingElectionCommission := some true
         designatedBodyApprovedWithinItsStatutoryPeriod := some false
         organizingCommissionApprovedWithinFiveDaysAfterOfficialAppointmentPublication := some true } =
       .satisfied := by
@@ -515,6 +522,7 @@ five days after approval. -/
 
 structure Paragraph7Case where
   schemeApproved : Option Bool
+  publishedByStatutorilyAuthorizedBody : Option Bool
   schemeAndGraphicImagePublished : Option Bool
   daysAfterApproval : Option Nat
   deriving Repr
@@ -525,7 +533,8 @@ def article18Paragraph7Assessment (facts : Paragraph7Case) : Assessment :=
   | none => .unresolved
   | some true =>
       article18AllRequired
-        [ facts.schemeAndGraphicImagePublished
+        [ facts.publishedByStatutorilyAuthorizedBody
+        , facts.schemeAndGraphicImagePublished
         , article18DaysAtMost facts.daysAfterApproval 5
         ]
 
@@ -542,6 +551,7 @@ days. -/
 structure Paragraph71Case where
   existingSchemeCannotBeAppliedDueToListedChange : Option Bool
   representativeBodyApprovedReplacementWithin30Days : Option Bool
+  representativeBodyApprovalWasOnOrganizingCommissionProposal : Option Bool
   commissionApprovedReplacementWithin10DaysAfterBodyDeadline : Option Bool
   deriving Repr
 
@@ -551,7 +561,9 @@ def article18Paragraph7_1Assessment (facts : Paragraph71Case) : Assessment :=
   | none => .unresolved
   | some true =>
       match facts.representativeBodyApprovedReplacementWithin30Days with
-      | some true => .satisfied
+      | some true =>
+          article18AssessmentOf
+            facts.representativeBodyApprovalWasOnOrganizingCommissionProposal
       | some false =>
           article18AssessmentOf
             facts.commissionApprovedReplacementWithin10DaysAfterBodyDeadline
@@ -561,11 +573,13 @@ theorem article18_p71_commission_fallback_is_after_the_thirty_day_period :
     article18Paragraph7_1Assessment
       { existingSchemeCannotBeAppliedDueToListedChange := some true
         representativeBodyApprovedReplacementWithin30Days := some false
+        representativeBodyApprovalWasOnOrganizingCommissionProposal := none
         commissionApprovedReplacementWithin10DaysAfterBodyDeadline := some true } =
       .satisfied ∧
     article18Paragraph7_1Assessment
       { existingSchemeCannotBeAppliedDueToListedChange := some true
         representativeBodyApprovedReplacementWithin30Days := some false
+        representativeBodyApprovalWasOnOrganizingCommissionProposal := none
         commissionApprovedReplacementWithin10DaysAfterBodyDeadline := some false } =
       .violated := by
   decide
@@ -592,9 +606,11 @@ structure Paragraph72Case where
   remoteOrIndigenousTerritoryQualifiesUnderLaw : Option Bool
   onlyNonCompliantDistrictsChanged : Option Bool
   otherDistrictBoundariesChanged : Option Bool
+  otherDistrictBoundariesChangedAsConsequenceOfRequiredChanges : Option Bool
   otherChangedDistrictsAlsoComplyWithParagraph4 : Option Bool
-  totalDistrictBoundaryCount : Nat
-  districtBoundariesRequiringChange : Nat
+  totalDistrictCount : Nat
+  districtsRequiringBoundaryChange : Nat
+  representativeBodyChangesWereOnOrganizingCommissionProposal : Option Bool
   newSchemeApprovedWhenMoreThanHalfRequireChange : Option Bool
   representativeBodyCompletedChangesAtLeastNineCalendarMonthsBeforeVoting : Option Bool
   commissionCompletedChangesWithin30DaysAfterMissedDeadline : Option Bool
@@ -606,20 +622,20 @@ def article18Paragraph7_2Trigger (facts : Paragraph72Case) : Option Bool :=
       (article18Paragraph7_2DeviationTrigger facts.absoluteDeviationFromAverageNorm
         facts.averageRepresentationNorm facts.remoteOrIndigenousTerritoryQualifiesUnderLaw))
 
-def article18MoreThanHalfOfBoundariesRequireChange
-    (totalDistrictBoundaryCount districtBoundariesRequiringChange : Nat) : Option Bool :=
-  if totalDistrictBoundaryCount = 0 ||
-      totalDistrictBoundaryCount < districtBoundariesRequiringChange then none
-  else some (2 * districtBoundariesRequiringChange > totalDistrictBoundaryCount)
+def article18MoreThanHalfOfDistrictsRequireBoundaryChange
+    (totalDistrictCount districtsRequiringBoundaryChange : Nat) : Option Bool :=
+  if totalDistrictCount = 0 || totalDistrictCount < districtsRequiringBoundaryChange then none
+  else some (2 * districtsRequiringBoundaryChange > totalDistrictCount)
 
 def article18Paragraph7_2BoundaryScope (facts : Paragraph72Case) : Option Bool :=
   article18AndFacts
     [ facts.onlyNonCompliantDistrictsChanged
     , article18RequiredWhen facts.otherDistrictBoundariesChanged
-        facts.otherChangedDistrictsAlsoComplyWithParagraph4
+        (article18AndFact facts.otherDistrictBoundariesChangedAsConsequenceOfRequiredChanges
+          facts.otherChangedDistrictsAlsoComplyWithParagraph4)
     , article18RequiredWhen
-        (article18MoreThanHalfOfBoundariesRequireChange
-          facts.totalDistrictBoundaryCount facts.districtBoundariesRequiringChange)
+        (article18MoreThanHalfOfDistrictsRequireBoundaryChange
+          facts.totalDistrictCount facts.districtsRequiringBoundaryChange)
         facts.newSchemeApprovedWhenMoreThanHalfRequireChange
     ]
 
@@ -631,7 +647,7 @@ def article18Paragraph7_2Assessment (facts : Paragraph72Case) : Assessment :=
       article18AllRequired
         [ article18Paragraph7_2BoundaryScope facts
         , match facts.representativeBodyCompletedChangesAtLeastNineCalendarMonthsBeforeVoting with
-          | some true => some true
+          | some true => facts.representativeBodyChangesWereOnOrganizingCommissionProposal
           | some false => facts.commissionCompletedChangesWithin30DaysAfterMissedDeadline
           | none => none
         ]
@@ -646,11 +662,11 @@ theorem article18_p72_remote_threshold_is_strictly_forty_percent :
     article18Paragraph7_2DeviationTrigger 401 1000 (some true) = some true := by
   decide
 
-theorem article18_p72_more_than_half_boundary_test_is_strict :
-    article18MoreThanHalfOfBoundariesRequireChange 10 5 = some false ∧
-    article18MoreThanHalfOfBoundariesRequireChange 10 6 = some true ∧
-    article18MoreThanHalfOfBoundariesRequireChange 0 0 = none ∧
-    article18MoreThanHalfOfBoundariesRequireChange 10 11 = none := by
+theorem article18_p72_more_than_half_districts_test_is_strict :
+    article18MoreThanHalfOfDistrictsRequireBoundaryChange 10 5 = some false ∧
+    article18MoreThanHalfOfDistrictsRequireBoundaryChange 10 6 = some true ∧
+    article18MoreThanHalfOfDistrictsRequireBoundaryChange 0 0 = none ∧
+    article18MoreThanHalfOfDistrictsRequireBoundaryChange 10 11 = none := by
   decide
 
 /-! Paragraph 8: the five-mandate ceiling is waived only for the two named

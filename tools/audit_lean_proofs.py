@@ -31,6 +31,10 @@ COMMAND_RE = re.compile(
 )
 BINDER_RE = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_']*)\s*:\s*(.*?)\s*$", re.S)
 HYP_NAME_RE = re.compile(r"^(?:h(?:[A-Z_0-9].*)?|hyp|hypothesis|proof)$")
+INTRO_RE = re.compile(
+    r"(?m)^[ \\t]*(?:[·*+\\-]\\s*)?(?:case\\s+\\w+\\s*=>\\s*)?"
+    r"(?:all_goals\\s+)?(?:intro|intros|rintro)\\s+([^\\n;]+)"
+)
 
 COMPUTE_TACTICS = ("decide", "native_decide", "rfl", "trivial")
 SIMPLIFY_TACTICS = ("simp", "simpa", "simp_all", "norm_num", "norm_cast")
@@ -202,6 +206,23 @@ def find_binders(header: str) -> list[tuple[str, str]]:
     return binders
 
 
+def find_introduced_hypotheses(body: str) -> tuple[list[str], list[str], list[str]]:
+    """Track named h-prefixed assumptions introduced by intro tactics and later uses."""
+    introduced: list[str] = []
+    referenced: list[str] = []
+    for match in INTRO_RE.finditer(body):
+        names = re.findall(r"[A-Za-z_][A-Za-z0-9_']*", match.group(1))
+        for name in names:
+            if HYP_NAME_RE.match(name) and name not in introduced:
+                introduced.append(name)
+                if re.search(
+                    r"(?<![\\w'])" + re.escape(name) + r"(?![\\w'])",
+                    body[match.end():],
+                ):
+                    referenced.append(name)
+    return introduced, referenced, [name for name in introduced if name not in referenced]
+
+
 def has_word(text: str, words: Iterable[str]) -> bool:
     return any(
         re.search(r"(?<![\w'])" + re.escape(word) + r"(?![\w'])", text)
@@ -293,6 +314,7 @@ def declaration_records(path: Path, source: str) -> list[dict]:
             )
             or any(marker in result_type.lower() for marker in STRUCTURAL_MARKERS)
         )
+        introduced, intro_referenced, intro_unreferenced = find_introduced_hypotheses(body)
         records.append({
             "file": path.as_posix(),
             "line": line_number,
@@ -306,6 +328,9 @@ def declaration_records(path: Path, source: str) -> list[dict]:
             "unreferenced_named_hypotheses": [
                 name for name, _ in hypothesis_binders if name not in referenced_hypotheses
             ],
+            "introduced_hypotheses": introduced,
+            "referenced_introduced_hypotheses": intro_referenced,
+            "unreferenced_introduced_hypotheses": intro_unreferenced,
             "result_type": " ".join(result_type.split())[:300],
         })
     return records
@@ -338,6 +363,9 @@ def audit(root: Path) -> dict:
     referenced_count = sum(bool(row["referenced_hypotheses"]) for row in declarations)
     unreferenced_count = sum(bool(row["unreferenced_named_hypotheses"]) for row in declarations)
     admitted = sum(row["proof_form"] == "admitted" for row in declarations)
+    intro_binder_count = sum(bool(row["introduced_hypotheses"]) for row in declarations)
+    intro_referenced_count = sum(bool(row["referenced_introduced_hypotheses"]) for row in declarations)
+    intro_unreferenced_count = sum(bool(row["unreferenced_introduced_hypotheses"]) for row in declarations)
 
     return {
         "schema_version": 1,
@@ -360,6 +388,9 @@ def audit(root: Path) -> dict:
             "with_named_hypothesis_binders": hypothesis_count,
             "with_explicitly_referenced_named_hypotheses": referenced_count,
             "with_unreferenced_named_hypothesis_binders": unreferenced_count,
+            "with_intro_introduced_hypotheses": intro_binder_count,
+            "with_referenced_intro_introduced_hypotheses": intro_referenced_count,
+            "with_unreferenced_intro_introduced_hypotheses": intro_unreferenced_count,
             "admitted_or_sorry_theorems": admitted,
             "axiom_declarations": axiom_declarations,
             "sorry_or_admit_tokens_in_lean_code": sorry_admit_tokens,
@@ -395,6 +426,9 @@ def markdown_report(report: dict) -> str:
         f"- Declarations with named hypothesis binders: **{signals['with_named_hypothesis_binders']}**",
         f"- Declarations explicitly referencing named hypotheses in proof text: **{signals['with_explicitly_referenced_named_hypotheses']}**",
         f"- Declarations with unreferenced named hypothesis binders: **{signals['with_unreferenced_named_hypothesis_binders']}**",
+        f"- Declarations introducing named hypotheses in proof scripts: **{signals['with_intro_introduced_hypotheses']}**",
+        f"- Those explicitly referencing an introduced hypothesis later in the proof: **{signals['with_referenced_intro_introduced_hypotheses']}**",
+        f"- Those with an introduced hypothesis not referenced later: **{signals['with_unreferenced_intro_introduced_hypotheses']}**",
         f"- Theorem / lemma declarations containing sorry or admit: **{signals['admitted_or_sorry_theorems']}**",
         f"- Explicit axiom declarations: **{signals['axiom_declarations']}**",
         f"- sorry / admit tokens in Lean code: **{signals['sorry_or_admit_tokens_in_lean_code']}**",

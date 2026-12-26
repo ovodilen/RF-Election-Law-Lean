@@ -192,6 +192,7 @@ structure Paragraph2Case where
   containsMultiMemberDistricts : Option Bool
   mandatesShownForEveryMultiMemberDistrict : Option Bool
   schemeDeterminedAtLeast80DaysBeforeOldSchemeExpiry : Option Bool
+  schemeApprovedByCompetentRepresentativeBody : Option Bool
   schemeApprovedAtLeast20DaysBeforeOldSchemeExpiry : Option Bool
   deriving Repr
 
@@ -213,6 +214,7 @@ def article18Paragraph2Assessment (facts : Paragraph2Case) : Assessment :=
             , article18RequiredWhen facts.containsMultiMemberDistricts
                 facts.mandatesShownForEveryMultiMemberDistrict
             , facts.schemeDeterminedAtLeast80DaysBeforeOldSchemeExpiry
+            , facts.schemeApprovedByCompetentRepresentativeBody
             , facts.schemeApprovedAtLeast20DaysBeforeOldSchemeExpiry
             ])
       | none => none)
@@ -231,7 +233,7 @@ theorem article18_p2_partial_territory_requires_its_boundaries :
     article18RequiredWhen (some false) none = some true := by
   decide
 
-theorem article18_p2_missing_commission_submission_is_a_breach :
+theorem article18_p2_requires_commission_determination_and_competent_body_approval :
     article18Paragraph2Assessment
       { schemeIsRequiredForThisElection := some true
         schemeTermYears := 10
@@ -248,6 +250,7 @@ theorem article18_p2_missing_commission_submission_is_a_breach :
         containsMultiMemberDistricts := some false
         mandatesShownForEveryMultiMemberDistrict := none
         schemeDeterminedAtLeast80DaysBeforeOldSchemeExpiry := some true
+        schemeApprovedByCompetentRepresentativeBody := some true
         schemeApprovedAtLeast20DaysBeforeOldSchemeExpiry := some true } = .satisfied ∧
     article18Paragraph2Assessment
       { schemeIsRequiredForThisElection := some true
@@ -265,6 +268,25 @@ theorem article18_p2_missing_commission_submission_is_a_breach :
         containsMultiMemberDistricts := some false
         mandatesShownForEveryMultiMemberDistrict := none
         schemeDeterminedAtLeast80DaysBeforeOldSchemeExpiry := some true
+        schemeApprovedByCompetentRepresentativeBody := some true
+        schemeApprovedAtLeast20DaysBeforeOldSchemeExpiry := some true } = .violated ∧
+    article18Paragraph2Assessment
+      { schemeIsRequiredForThisElection := some true
+        schemeTermYears := 10
+        alternativeTermEstablishedByFederalLaw := some false
+        alternativeTermYears := none
+        schemeDeterminedByOrganizingElectionCommission := some true
+        basedOnArticle16Paragraph10RegistrationData := some true
+        districtBoundariesShown := some true
+        territorialUnitsOrMunicipalitiesOrSettlementsListed := some true
+        containsPartOfTerritorialUnit := some false
+        partialTerritoryBoundariesShown := none
+        districtNumbersShown := some true
+        electorCountsShown := some true
+        containsMultiMemberDistricts := some false
+        mandatesShownForEveryMultiMemberDistrict := none
+        schemeDeterminedAtLeast80DaysBeforeOldSchemeExpiry := some true
+        schemeApprovedByCompetentRepresentativeBody := some false
         schemeApprovedAtLeast20DaysBeforeOldSchemeExpiry := some true } = .violated := by
   decide
 
@@ -365,6 +387,7 @@ structure Paragraph4aSingleMemberCase where
   averageRepresentationNorm : Nat
   remoteAreaQualifiesUnderSubjectLaw : Option Bool
   compactIndigenousTerritoryDesignatedBySubjectLaw : Option Bool
+  subjectLawAuthorizesFortyPercentIndigenousDeviation : Option Bool
   municipalFragmentTwentyPercentExceptionApplies : Option Bool
   autonomousOkrugWholeTerritoryExceptionApplies : Option Bool
   federalElectionHasStatutoryOneDistrictPerSubjectRequirement : Option Bool
@@ -384,7 +407,9 @@ def article18Paragraph4aSingleMemberAssessment
     , article18LimitGround facts.remoteAreaQualifiesUnderSubjectLaw
         (article18DeviationWithinPercent facts.actualElectors
           facts.averageRepresentationNorm 30)
-    , article18LimitGround facts.compactIndigenousTerritoryDesignatedBySubjectLaw
+    , article18LimitGround
+        (article18AndFact facts.compactIndigenousTerritoryDesignatedBySubjectLaw
+          facts.subjectLawAuthorizesFortyPercentIndigenousDeviation)
         (article18DeviationWithinPercent facts.actualElectors
           facts.averageRepresentationNorm 40)
     , article18LimitGround facts.municipalFragmentTwentyPercentExceptionApplies
@@ -402,6 +427,7 @@ structure Paragraph4aMultiMemberCase where
   mandates : Nat
   remoteAreaQualifiesUnderSubjectLaw : Option Bool
   compactIndigenousTerritoryDesignatedBySubjectLaw : Option Bool
+  subjectLawAuthorizesFortyPercentIndigenousDeviation : Option Bool
   federalElectionHasStatutoryOneDistrictPerSubjectRequirement : Option Bool
   deriving Repr
 
@@ -413,7 +439,9 @@ def article18Paragraph4aMultiMemberAssessment
     , article18LimitGround facts.remoteAreaQualifiesUnderSubjectLaw
         (article18MultiMemberDeviationWithinPercent facts.actualElectors
           facts.averageRepresentationNorm facts.mandates 15)
-    , article18LimitGround facts.compactIndigenousTerritoryDesignatedBySubjectLaw
+    , article18LimitGround
+        (article18AndFact facts.compactIndigenousTerritoryDesignatedBySubjectLaw
+          facts.subjectLawAuthorizesFortyPercentIndigenousDeviation)
         (article18MultiMemberDeviationWithinPercent facts.actualElectors
           facts.averageRepresentationNorm facts.mandates 40)
     , facts.federalElectionHasStatutoryOneDistrictPerSubjectRequirement
@@ -430,6 +458,7 @@ theorem article18_p4a_remote_single_member_may_use_thirty_percent :
         averageRepresentationNorm := 1000
         remoteAreaQualifiesUnderSubjectLaw := some true
         compactIndigenousTerritoryDesignatedBySubjectLaw := some false
+        subjectLawAuthorizesFortyPercentIndigenousDeviation := some false
         municipalFragmentTwentyPercentExceptionApplies := some false
         autonomousOkrugWholeTerritoryExceptionApplies := some false
         federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .satisfied := by
@@ -457,6 +486,7 @@ theorem article18_p4a_forty_percent_exception_requires_designation :
         averageRepresentationNorm := 1000
         remoteAreaQualifiesUnderSubjectLaw := some false
         compactIndigenousTerritoryDesignatedBySubjectLaw := some false
+        subjectLawAuthorizesFortyPercentIndigenousDeviation := some false
         municipalFragmentTwentyPercentExceptionApplies := some false
         autonomousOkrugWholeTerritoryExceptionApplies := some false
         federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .violated ∧
@@ -465,6 +495,7 @@ theorem article18_p4a_forty_percent_exception_requires_designation :
         averageRepresentationNorm := 1000
         remoteAreaQualifiesUnderSubjectLaw := some false
         compactIndigenousTerritoryDesignatedBySubjectLaw := some true
+        subjectLawAuthorizesFortyPercentIndigenousDeviation := some true
         municipalFragmentTwentyPercentExceptionApplies := some false
         autonomousOkrugWholeTerritoryExceptionApplies := some false
         federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .satisfied := by
@@ -486,6 +517,7 @@ indigenous-population territories designated by a law of the subject. -/
 
 structure Paragraph4bCase where
   territoryDesignatedBySubjectLaw : Option Bool
+  subjectLawAuthorizesDeviationAboveGeneralLimit : Option Bool
   actualElectors : Nat
   averageRepresentationNorm : Nat
   deriving Repr
@@ -495,13 +527,18 @@ def article18Paragraph4bAssessment (facts : Paragraph4bCase) : Assessment :=
   | some false => .notApplicable
   | none => .unresolved
   | some true =>
-      article18AssessmentOf
-        (some (article18DeviationWithinPercent facts.actualElectors
-          facts.averageRepresentationNorm 40))
+      match facts.subjectLawAuthorizesDeviationAboveGeneralLimit with
+      | some false => .notApplicable
+      | none => .unresolved
+      | some true =>
+          article18AssessmentOf
+            (some (article18DeviationWithinPercent facts.actualElectors
+              facts.averageRepresentationNorm 40))
 
 theorem article18_p4b_undesignated_territory_does_not_get_special_ceiling :
     article18Paragraph4bAssessment
       { territoryDesignatedBySubjectLaw := some false
+        subjectLawAuthorizesDeviationAboveGeneralLimit := some false
         actualElectors := 1400
         averageRepresentationNorm := 1000 } = .notApplicable := by
   rfl
@@ -509,6 +546,7 @@ theorem article18_p4b_undesignated_territory_does_not_get_special_ceiling :
 theorem article18_p4b_designated_territory_has_strict_forty_percent_cap :
     article18Paragraph4bAssessment
       { territoryDesignatedBySubjectLaw := some true
+        subjectLawAuthorizesDeviationAboveGeneralLimit := some true
         actualElectors := 1400
         averageRepresentationNorm := 1000 } = .satisfied ∧
     article18Paragraph4bAssessment
@@ -646,7 +684,10 @@ def article18Paragraph7_2DeviationTrigger
     match remoteOrIndigenousTerritory with
     | some false => some (article18DeviationExceedsPercent absoluteDeviation averageNorm 20)
     | some true => some (article18DeviationExceedsPercent absoluteDeviation averageNorm 40)
-    | none => none
+    | none =>
+        let exceedsOrdinary := article18DeviationExceedsPercent absoluteDeviation averageNorm 20
+        let exceedsSpecial := article18DeviationExceedsPercent absoluteDeviation averageNorm 40
+        if exceedsOrdinary == exceedsSpecial then some exceedsOrdinary else none
 
 structure Paragraph72Case where
   mainElectionScheduled : Option Bool

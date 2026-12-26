@@ -467,6 +467,7 @@ structure Paragraph5Case where
   receivedDuringRelevantCampaign : Option Bool
   receivedAfterCommissionEstablishedResults : Option Bool
   daysElapsedAfterReceiptDay : Option Nat
+  considerationCompleted : Option Bool
   extensionGranted : Option Bool
   exceptionalCircumstances : Option Bool
   extensionGrantedByAuthorizedOfficial : Option Bool
@@ -482,24 +483,38 @@ def article28_1Paragraph5Trigger (caseData : Paragraph5Case) : Option Bool :=
     , caseData.receivedAfterCommissionEstablishedResults
     ]
 
-def article28_1Paragraph5DeadlineAssessment (caseData : Paragraph5Case) : Assessment :=
-  match caseData.daysElapsedAfterReceiptDay with
+def article28_1Paragraph5ExtensionAssessment (caseData : Paragraph5Case) : Assessment :=
+  match caseData.extensionGranted with
   | none => .unresolved
-  | some days =>
-      if days ≤ 30 then .satisfied
-      else
-        match caseData.extensionGranted with
-        | none => .unresolved
-        | some false => .violated
-        | some true =>
-            allRequired
-              [ caseData.exceptionalCircumstances
-              , caseData.extensionGrantedByAuthorizedOfficial
-              , caseData.extensionDays.map (fun extension => decide (extension ≤ 30))
-              , caseData.applicantNotifiedOfExtension
-              , caseData.extensionDays.map
-                  (fun extension => decide (days ≤ 30 + extension))
-              ]
+  | some false => .notApplicable
+  | some true =>
+      allRequired
+        [ caseData.exceptionalCircumstances
+        , caseData.extensionGrantedByAuthorizedOfficial
+        , caseData.extensionDays.map (fun extension => decide (extension ≤ 30))
+        , caseData.applicantNotifiedOfExtension
+        ]
+
+def article28_1Paragraph5MaximumDays (caseData : Paragraph5Case) : Option Nat :=
+  match caseData.extensionGranted, caseData.extensionDays with
+  | some false, _ => some 30
+  | some true, some extension =>
+      if extension ≤ 30 then some (30 + extension) else some 30
+  | _, _ => none
+
+def article28_1Paragraph5DeadlineAssessment (caseData : Paragraph5Case) : Assessment :=
+  match caseData.daysElapsedAfterReceiptDay, caseData.considerationCompleted with
+  | some days, some completed =>
+      match article28_1Paragraph5MaximumDays caseData with
+      | none => .unresolved
+      | some maximumDays =>
+          if completed then
+            assessmentOf (some (decide (days ≤ maximumDays)))
+          else if days ≤ maximumDays then
+            .unresolved
+          else
+            .violated
+  | _, _ => .unresolved
 
 def article28_1Paragraph5Assessment (caseData : Paragraph5Case) : Assessment :=
   match caseData.appealReceived with
@@ -507,7 +522,9 @@ def article28_1Paragraph5Assessment (caseData : Paragraph5Case) : Assessment :=
   | some true =>
       conditionalDuty (article28_1Paragraph5Trigger caseData)
         (assessmentAsRequiredFact
-          (article28_1Paragraph5DeadlineAssessment caseData))
+          (combineIndependentAssessments
+            (article28_1Paragraph5DeadlineAssessment caseData)
+            (article28_1Paragraph5ExtensionAssessment caseData)))
   | none => .unresolved
 
 theorem article28_1_p5_campaign_non_rights_appeal_has_thirty_day_term :
@@ -517,6 +534,7 @@ theorem article28_1_p5_campaign_non_rights_appeal_has_thirty_day_term :
         receivedDuringRelevantCampaign := some true
         receivedAfterCommissionEstablishedResults := some false
         daysElapsedAfterReceiptDay := some 30
+        considerationCompleted := some true
         extensionGranted := some false
         exceptionalCircumstances := none
         extensionGrantedByAuthorizedOfficial := none
@@ -545,6 +563,7 @@ theorem article28_1_p5_outside_campaign_appeal_has_thirty_day_term :
         receivedDuringRelevantCampaign := some false
         receivedAfterCommissionEstablishedResults := some false
         daysElapsedAfterReceiptDay := some 30
+        considerationCompleted := some true
         extensionGranted := some false
         exceptionalCircumstances := none
         extensionGrantedByAuthorizedOfficial := none
@@ -559,6 +578,7 @@ theorem article28_1_p5_after_results_appeal_has_thirty_day_term :
         receivedDuringRelevantCampaign := some true
         receivedAfterCommissionEstablishedResults := some true
         daysElapsedAfterReceiptDay := some 30
+        considerationCompleted := some true
         extensionGranted := some false
         exceptionalCircumstances := none
         extensionGrantedByAuthorizedOfficial := none
@@ -573,6 +593,7 @@ theorem article28_1_p5_extension_requires_exceptional_ground_and_authority :
         receivedDuringRelevantCampaign := some true
         receivedAfterCommissionEstablishedResults := some false
         daysElapsedAfterReceiptDay := some 35
+        considerationCompleted := some true
         extensionGranted := some true
         exceptionalCircumstances := some true
         extensionGrantedByAuthorizedOfficial := some false
@@ -587,10 +608,71 @@ theorem article28_1_p5_extension_cannot_exceed_thirty_days :
         receivedDuringRelevantCampaign := some true
         receivedAfterCommissionEstablishedResults := some false
         daysElapsedAfterReceiptDay := some 61
+        considerationCompleted := some true
         extensionGranted := some true
         exceptionalCircumstances := some true
         extensionGrantedByAuthorizedOfficial := some true
         extensionDays := some 31
+        applicantNotifiedOfExtension := some true } = .violated := by
+  rfl
+
+theorem article28_1_p5_pending_review_before_deadline_is_unresolved :
+    article28_1Paragraph5Assessment
+      { appealReceived := some true
+        connectedWithElectoralOrReferendumRights := some false
+        receivedDuringRelevantCampaign := some true
+        receivedAfterCommissionEstablishedResults := some false
+        daysElapsedAfterReceiptDay := some 29
+        considerationCompleted := some false
+        extensionGranted := some false
+        exceptionalCircumstances := none
+        extensionGrantedByAuthorizedOfficial := none
+        extensionDays := none
+        applicantNotifiedOfExtension := none } = .unresolved := by
+  rfl
+
+theorem article28_1_p5_pending_review_after_deadline_is_violated :
+    article28_1Paragraph5Assessment
+      { appealReceived := some true
+        connectedWithElectoralOrReferendumRights := some false
+        receivedDuringRelevantCampaign := some true
+        receivedAfterCommissionEstablishedResults := some false
+        daysElapsedAfterReceiptDay := some 31
+        considerationCompleted := some false
+        extensionGranted := some false
+        exceptionalCircumstances := none
+        extensionGrantedByAuthorizedOfficial := none
+        extensionDays := none
+        applicantNotifiedOfExtension := none } = .violated := by
+  rfl
+
+theorem article28_1_p5_lawful_ten_day_extension_allows_completion_by_day_forty :
+    article28_1Paragraph5Assessment
+      { appealReceived := some true
+        connectedWithElectoralOrReferendumRights := some false
+        receivedDuringRelevantCampaign := some true
+        receivedAfterCommissionEstablishedResults := some false
+        daysElapsedAfterReceiptDay := some 40
+        considerationCompleted := some true
+        extensionGranted := some true
+        exceptionalCircumstances := some true
+        extensionGrantedByAuthorizedOfficial := some true
+        extensionDays := some 10
+        applicantNotifiedOfExtension := some true } = .satisfied := by
+  rfl
+
+theorem article28_1_p5_unlawful_extension_is_violated_even_if_review_is_timely :
+    article28_1Paragraph5Assessment
+      { appealReceived := some true
+        connectedWithElectoralOrReferendumRights := some false
+        receivedDuringRelevantCampaign := some true
+        receivedAfterCommissionEstablishedResults := some false
+        daysElapsedAfterReceiptDay := some 20
+        considerationCompleted := some true
+        extensionGranted := some true
+        exceptionalCircumstances := some false
+        extensionGrantedByAuthorizedOfficial := some true
+        extensionDays := some 10
         applicantNotifiedOfExtension := some true } = .violated := by
   rfl
 
@@ -601,6 +683,7 @@ theorem article28_1_p5_unknown_scope_fact_stays_unresolved :
         receivedDuringRelevantCampaign := some true
         receivedAfterCommissionEstablishedResults := some false
         daysElapsedAfterReceiptDay := some 15
+        considerationCompleted := some true
         extensionGranted := none
         exceptionalCircumstances := none
         extensionGrantedByAuthorizedOfficial := none

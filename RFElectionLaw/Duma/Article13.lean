@@ -11,22 +11,20 @@ Edition reported as of 2026-05-02; secondary cross-check only.
 The source is a pinned consolidated upstream Git copy; a raw official portal response is not separately archived.
 Article 13's complete operative text is stored in the Norm quotation.
 Actor hints and classifications are provisional. External facts and legal applicability are not inferred.
-Article 13 was cross-checked against ConsultantPlus, edition 2026-05-02:
+Article 13's complete operative text was cross-checked against ConsultantPlus, edition 2026-05-02:
 https://www.consultant.ru/document/cons_doc_LAW_159349/f47e2721ec8e6441716b6b601f0155f4f979d7ac/
 This is a permitted secondary reference, not an archived raw official response.
 This article excerpt does not advance the act-level source coverage stage.
 -/
 
-def dumaArticle13NormBody : Norm :=
-{
+def dumaArticle13NormBody : Norm := {
   kind := .effect,
   who := "Федеральный избирательный округ; избиратели, проживающие за пределами территории Российской Федерации",
   what := "Федеральный избирательный округ включает в себя всю территорию Российской Федерации. Избиратели, проживающие за пределами территории Российской Федерации, считаются приписанными к федеральному избирательному округу. (В редакции Федерального закона от 23.05.2025 № 115-ФЗ)",
   quote := "Федеральный избирательный округ включает в себя всю территорию Российской Федерации. Избиратели, проживающие за пределами территории Российской Федерации, считаются приписанными к федеральному избирательному округу."
 }
 
-def dumaArticle13Coverage : ArticleCoverage :=
-{
+def dumaArticle13Coverage : ArticleCoverage := {
   articleNumber := 13,
   expectedProvisionIds := ["article-13/body"],
   provisions := [

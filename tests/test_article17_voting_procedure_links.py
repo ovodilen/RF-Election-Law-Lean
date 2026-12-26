@@ -38,6 +38,7 @@ class Article17VotingProcedureLinksTests(unittest.TestCase):
         self.assertIn("eventAppointedAfter15May2024", module)
         self.assertIn("eventAppointedAfter29May2023 := none", module)
         self.assertIn("special_detention_revision_has_both_transition_boundaries", module)
+        self.assertIn("special_detention_revision_date_inputs_are_exhaustive", module)
         self.assertIn("identityDocumentPresented := some false", module)
 
     def test_all_three_detention_routes_feed_article17_17_2(self):

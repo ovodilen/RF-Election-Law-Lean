@@ -72,6 +72,19 @@ end Sample
             ["direct_evaluation", "direct_evaluation"],
         )
 
+    def test_reads_result_implication_outside_binders_and_records(self):
+        source = """
+theorem arrow_result : True → True := by
+  intro h
+  exact h
+
+theorem structure_result : {n : Nat // n = 0} := by
+  exact ⟨0, rfl⟩
+"""
+        records = declaration_records(Path("Example.lean"), source)
+        self.assertTrue(records[0]["result_has_implication"])
+        self.assertFalse(records[1]["result_has_implication"])
+
     def test_scans_nested_lean_files_and_ignores_build_directories(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

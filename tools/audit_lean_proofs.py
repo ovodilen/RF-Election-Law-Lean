@@ -52,6 +52,12 @@ STRUCTURAL_MARKERS = (
     "articlecoverage", "inventory", "coverage", "unique", "noduplicates",
 )
 
+CONTEXT_TACTIC_RE = re.compile(
+    r"\\b(?:simp_all|aesop|solve_by_elim|assumption|tauto|omega|linarith|"
+    r"nlinarith|grind|positivity|contradiction)\\b|"
+    r"\\bsimp(?:\\s*\\[[^]]*\\])?\\s+at\\s+\\*"
+)
+
 
 def mask_comments_and_strings(source: str) -> str:
     """Blank comments and string/char literals while preserving offsets/newlines."""
@@ -315,6 +321,7 @@ def declaration_records(path: Path, source: str) -> list[dict]:
             or any(marker in result_type.lower() for marker in STRUCTURAL_MARKERS)
         )
         introduced, intro_referenced, intro_unreferenced = find_introduced_hypotheses(body)
+        context_tactic = bool(CONTEXT_TACTIC_RE.search(body))
         records.append({
             "file": path.as_posix(),
             "line": line_number,
@@ -328,6 +335,11 @@ def declaration_records(path: Path, source: str) -> list[dict]:
             "unreferenced_named_hypotheses": [
                 name for name, _ in hypothesis_binders if name not in referenced_hypotheses
             ],
+            "context_sensitive_tactic_candidate": context_tactic,
+            "unreferenced_binders_with_context_sensitive_tactic": (
+                [name for name, _ in hypothesis_binders if name not in referenced_hypotheses]
+                if context_tactic else []
+            ),
             "introduced_hypotheses": introduced,
             "referenced_introduced_hypotheses": intro_referenced,
             "unreferenced_introduced_hypotheses": intro_unreferenced,
@@ -366,6 +378,7 @@ def audit(root: Path) -> dict:
     intro_binder_count = sum(bool(row["introduced_hypotheses"]) for row in declarations)
     intro_referenced_count = sum(bool(row["referenced_introduced_hypotheses"]) for row in declarations)
     intro_unreferenced_count = sum(bool(row["unreferenced_introduced_hypotheses"]) for row in declarations)
+    contextual_review_candidates = sum(bool(row["unreferenced_binders_with_context_sensitive_tactic"]) for row in declarations)
 
     return {
         "schema_version": 1,
@@ -391,6 +404,7 @@ def audit(root: Path) -> dict:
             "with_intro_introduced_hypotheses": intro_binder_count,
             "with_referenced_intro_introduced_hypotheses": intro_referenced_count,
             "with_unreferenced_intro_introduced_hypotheses": intro_unreferenced_count,
+            "declarations_with_unreferenced_binders_and_context_sensitive_tactics": contextual_review_candidates,
             "admitted_or_sorry_theorems": admitted,
             "axiom_declarations": axiom_declarations,
             "sorry_or_admit_tokens_in_lean_code": sorry_admit_tokens,
@@ -429,6 +443,7 @@ def markdown_report(report: dict) -> str:
         f"- Declarations introducing named hypotheses in proof scripts: **{signals['with_intro_introduced_hypotheses']}**",
         f"- Those explicitly referencing an introduced hypothesis later in the proof: **{signals['with_referenced_intro_introduced_hypotheses']}**",
         f"- Those with an introduced hypothesis not referenced later: **{signals['with_unreferenced_intro_introduced_hypotheses']}**",
+        f"- Declarations with binders not textually named but with context-sensitive tactics (manual review, not proof of unused assumptions): **{signals['declarations_with_unreferenced_binders_and_context_sensitive_tactics']}**",
         f"- Theorem / lemma declarations containing sorry or admit: **{signals['admitted_or_sorry_theorems']}**",
         f"- Explicit axiom declarations: **{signals['axiom_declarations']}**",
         f"- sorry / admit tokens in Lean code: **{signals['sorry_or_admit_tokens_in_lean_code']}**",

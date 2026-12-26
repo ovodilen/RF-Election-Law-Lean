@@ -36,11 +36,11 @@ INTRO_RE = re.compile(
     r"(?:all_goals\s+)?(?:intro|intros|rintro)\s+([^\n;]+)"
 )
 
-COMPUTE_TACTICS = ("decide", "native_decide", "rfl", "trivial")
+COMPUTE_TACTICS = ("decide", "native_decide", "rfl")
 SIMPLIFY_TACTICS = ("simp", "simpa", "simp_all", "norm_num", "norm_cast")
 AUTOMATION_TACTICS = (
     "aesop", "omega", "linarith", "nlinarith", "ring", "ring_nf", "positivity",
-    "tauto", "exact?", "apply?", "solve_by_elim", "bv_decide", "grind",
+    "tauto", "trivial", "exact?", "apply?", "solve_by_elim", "bv_decide", "grind",
 )
 CONSTRUCTION_TACTICS = (
     "intro", "intros", "apply", "exact", "refine", "constructor", "cases", "rcases",
@@ -245,7 +245,7 @@ def classify_body(body: str) -> str:
 
     tactic_body = re.sub(r"^by\b", "", compact, count=1).strip()
     if re.fullmatch(
-        r"(?:\{\s*)?(?:decide|native_decide|rfl|trivial)"
+        r"(?:\{\s*)?(?:decide|native_decide|rfl)"
         r"(?:\s*\+\s*kernel)?(?:\s*;?\s*\})?",
         tactic_body,
     ):

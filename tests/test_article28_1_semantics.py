@@ -124,6 +124,20 @@ class Article28_1ExecutableSemanticsTests(unittest.TestCase):
         ):
             self.assertIn(declaration, source)
 
+    def test_fz115_cec_electronic_submission_transition_deadline(self):
+        source = self.read("RFElectionLaw/Article28_1Semantics.lean")
+        docs = self.read("docs/ARTICLE28_1_SEMANTICS.md")
+        for declaration in (
+            "CECParagraph2TransitionCase",
+            "article28_1CecTransitionAssessment",
+            "article28_1_fz115_cec_definition_on_deadline_is_satisfied",
+            "article28_1_fz115_cec_definition_after_deadline_is_violated",
+            "article28_1_fz115_cec_deadline_not_yet_expired_stays_unresolved",
+        ):
+            self.assertIn(declaration, source)
+        self.assertIn("115-ФЗ", docs)
+        self.assertIn("1 июля 2025", docs)
+
     def test_paragraph_9_is_an_explicit_scope_exclusion(self):
         source = self.read("RFElectionLaw/Article28_1Semantics.lean")
         self.assertIn("article28_1Paragraph9Assessment", source)

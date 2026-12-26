@@ -218,6 +218,32 @@ def regionalLawNeedsFallback
     (law : Option RegionalLawStatus) : Option Bool :=
   law.map (fun status => (regionalFallbackExtent? status).isSome)
 
+/-- Compare provision identifiers as sets, requiring a non-empty,
+duplicate-free inventory on both sides. Order is immaterial. -/
+def sameNonEmptyProvisionSet (expected actual : List String) : Bool :=
+  !expected.isEmpty &&
+    decide expected.Nodup &&
+    decide actual.Nodup &&
+    expected.length == actual.length &&
+    expected.all (fun provisionId => actual.contains provisionId)
+
+def fallbackScopeMatches
+    (regionalLaw : Option RegionalLawStatus)
+    (fallbackExtent : Option RegionalFallbackExtent)
+    (courtInapplicableProvisionIds fallbackAppliedProvisionIds :
+      Option (List String)) : Option Bool :=
+  match regionalLaw, fallbackExtent with
+  | some .lawAbsent, some .entireRegionalLawMissing => some true
+  | some .lawAbsent, some _ => some false
+  | some .provisionsInapplicableByCourt, some .courtInapplicableProvisions =>
+      match courtInapplicableProvisionIds, fallbackAppliedProvisionIds with
+      | some inapplicable, some applied =>
+          some (sameNonEmptyProvisionSet inapplicable applied)
+      | _, _ => none
+  | some .provisionsInapplicableByCourt, some _ => some false
+  | some .lawApplicable, _ => some false
+  | _, _ => none
+
 def paragraph4Trigger (facts : Paragraph4Evidence) : Option Bool :=
   andFacts
     [ paragraph4BodyIsCovered facts.body
@@ -239,6 +265,9 @@ structure Paragraph4Evidence where
   body : Option Article11Paragraph4BodyKind
   mandate : Option PublicBodyMandateState
   regionalElectionLaw : Option RegionalLawStatus
+  fallbackExtent : Option RegionalFallbackExtent := none
+  courtInapplicableProvisionIds : Option (List String) := none
+  fallbackAppliedProvisionIds : Option (List String) := none
   commission : Option Article11Commission
   basedOnFederalLaw67 : Option Bool
   basedOnOtherFederalElectoralRightsLaws : Option Bool
@@ -248,7 +277,9 @@ structure Paragraph4Evidence where
 
 def paragraph4ImplementationAssessment (facts : Paragraph4Evidence) : Assessment :=
   allRequired
-    [ facts.commission.map
+    [ fallbackScopeMatches facts.regionalElectionLaw facts.fallbackExtent
+        facts.courtInapplicableProvisionIds facts.fallbackAppliedProvisionIds
+    , facts.commission.map
         (fun actual => actual == .correspondingElectionCommission)
     , facts.basedOnFederalLaw67
     , facts.basedOnOtherFederalElectoralRightsLaws
@@ -388,6 +419,9 @@ theorem article11_p4_unknown_body_mandate_or_regional_law_stays_unresolved :
 structure Paragraph5Evidence where
   level : Option Article11ReferendumLevel
   regionalReferendumLaw : Option RegionalLawStatus
+  fallbackExtent : Option RegionalFallbackExtent := none
+  courtInapplicableProvisionIds : Option (List String) := none
+  fallbackAppliedProvisionIds : Option (List String) := none
   commission : Option Article11Commission
   basedOnFederalLaw67 : Option Bool
   basedOnOtherFederalReferendumParticipationLaws : Option Bool
@@ -407,7 +441,9 @@ def paragraph5Trigger (facts : Paragraph5Evidence) : Option Bool :=
 
 def paragraph5ImplementationAssessment (facts : Paragraph5Evidence) : Assessment :=
   allRequired
-    [ facts.commission.map
+    [ fallbackScopeMatches facts.regionalReferendumLaw facts.fallbackExtent
+        facts.courtInapplicableProvisionIds facts.fallbackAppliedProvisionIds
+    , facts.commission.map
         (fun actual => actual == .correspondingReferendumCommission)
     , facts.basedOnFederalLaw67
     , facts.basedOnOtherFederalReferendumParticipationLaws
@@ -444,9 +480,10 @@ theorem article11_p5_local_referendum_fallback_is_satisfied :
       .satisfied := by
   rfl
 
-theorem article11_p5_federal_referendum_is_not_representable_as_regional_fallback :
-    Article11ReferendumLevel.subject ≠ Article11ReferendumLevel.local := by
-  decide
+theorem article11_p5_domain_contains_only_subject_and_local_referenda
+    (level : Article11ReferendumLevel) :
+    level = .subject ∨ level = .local := by
+  cases level <;> simp
 
 theorem article11_p5_regional_law_that_still_applies_is_not_applicable :
     paragraph5Assessment

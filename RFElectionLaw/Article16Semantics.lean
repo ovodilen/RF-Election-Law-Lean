@@ -56,6 +56,7 @@ def paragraph2AuthorityMatches (facts : Paragraph2Evidence) : Option Bool :=
   | some .federalCityTerritorialExecutiveHead =>
       andFact facts.isFederalCityTerritory
         facts.subjectLawProvidesTerritorialExecutiveAuthority
+  | some .other => some false
 
 def paragraph2LocationBasis (facts : Paragraph2Evidence) : Option Bool :=
   match facts.isForcedMigrant with
@@ -99,6 +100,19 @@ theorem article16_p2_unknown_authority_stays_unresolved :
         temporaryStayWithinMunicipality := some false
         factEstablishedByRegistrationAuthorityInformation := some true } =
       .unresolved := by
+  rfl
+
+theorem article16_p2_known_other_authority_is_violated :
+    paragraph2Assessment
+      { isFederalCityTerritory := some false
+        subjectLawProvidesTerritorialExecutiveAuthority := some false
+        authority := some .other
+        personWithinMunicipalRegistrationScope := some true
+        isForcedMigrant := some false
+        residenceWithinMunicipality := some true
+        temporaryStayWithinMunicipality := some false
+        factEstablishedByRegistrationAuthorityInformation := some true } =
+      .violated := by
   rfl
 
 theorem article16_p2_federal_city_alternative_requires_subject_law :

@@ -111,7 +111,39 @@ def imported_lean_modules(root: Path) -> set[str]:
     if not root_path.is_file():
         return set()
 
-    import_pattern = re.compile(r"[A-Za-z0-9_.]+")
+    def imports(path: Path) -> list[str]:
+        result = []
+        comment_depth = 0
+        for line in path.read_text(encoding="utf-8").splitlines():
+            visible = []
+            index = 0
+            while index < len(line):
+                if line.startswith("/-", index):
+                    comment_depth += 1
+                    index += 2
+                elif line.startswith("-/", index) and comment_depth:
+                    comment_depth -= 1
+                    index += 2
+                elif comment_depth:
+                    index += 1
+                elif line.startswith("--", index):
+                    break
+                else:
+                    visible.append(line[index])
+                    index += 1
+            stripped = "".join(visible).strip()
+            if not stripped.startswith("import "):
+                continue
+            declaration = stripped.removeprefix("import ")
+            result.extend(
+                name for name in declaration.split()
+                if re.fullmatch(
+                    r"[A-Za-z_][A-Za-z0-9_']*(?:\\.[A-Za-z_][A-Za-z0-9_']*)*",
+                    name,
+                )
+            )
+        return result
+
     reachable: set[str] = set()
     pending = [root_path]
     while pending:
@@ -122,16 +154,10 @@ def imported_lean_modules(root: Path) -> set[str]:
         if module in reachable:
             continue
         reachable.add(module)
-        for line in path.read_text(encoding="utf-8").splitlines():
-            statement = line.split("--", 1)[0].strip()
-            if not statement.startswith("import "):
-                continue
-            for imported in statement[len("import "):].split():
-                if not import_pattern.fullmatch(imported):
-                    continue
-                target = module_paths.get(imported)
-                if target is not None and imported not in reachable:
-                    pending.append(target)
+        for imported in imports(path):
+            target = module_paths.get(imported)
+            if target is not None and imported not in reachable:
+                pending.append(target)
     return reachable
 
 

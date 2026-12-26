@@ -65,6 +65,8 @@ class Article18SubjectSemanticsTests(unittest.TestCase):
             "averageNorm * mandates",
             "remoteAreaQualifiesUnderSubjectLaw",
             "compactIndigenousTerritoryDesignatedBySubjectLaw",
+            "subjectLawAuthorizesFortyPercentIndigenousDeviation",
+            "subjectLawAuthorizesDeviationAboveGeneralLimit",
             "municipalFragmentTwentyPercentExceptionApplies",
             "autonomousOkrugWholeTerritoryExceptionApplies",
             "federalElectionHasStatutoryOneDistrictPerSubjectRequirement",

@@ -94,6 +94,7 @@ def paragraph4SubjectAppointmentAssessment
       ])
 
 structure Paragraph5Evidence where
+  level : ReferendumLevel
   authority : Article15LocalAppointmentAuthority
   representativeBodyExists : Option Bool
   representativeBodyFailedToDecideWithinDeadline : Option Bool
@@ -112,13 +113,14 @@ def paragraph5AuthorityAllowed (facts : Paragraph5Evidence) : Option Bool :=
   | .other => some false
 
 def paragraph5Assessment (facts : Paragraph5Evidence) : Assessment :=
-  allRequired
-    [ paragraph5AuthorityAllowed facts
-    , facts.compliesWithThisFederalLaw
-    , facts.compliesWithSubjectConstitutionOrCharter
-    , facts.compliesWithSubjectLaw
-    , facts.compliesWithMunicipalCharter
-    ]
+  conditionalDuty (some (facts.level == .local))
+    (assessmentAsRequiredFact (allRequired
+      [ paragraph5AuthorityAllowed facts
+      , facts.compliesWithThisFederalLaw
+      , facts.compliesWithSubjectConstitutionOrCharter
+      , facts.compliesWithSubjectLaw
+      , facts.compliesWithMunicipalCharter
+      ]))
 
 theorem article15_p3_nonfederal_referendum_is_not_applicable :
     paragraph3FederalAppointmentAssessment .subject none = .notApplicable := by
@@ -131,7 +133,8 @@ theorem article15_p4_unknown_source_compliance_is_unresolved :
 
 theorem article15_p5_court_is_not_authorized_when_body_may_still_decide :
     paragraph5AuthorityAllowed
-      { authority := .court
+      { level := .local
+        authority := .court
         representativeBodyExists := some true
         representativeBodyFailedToDecideWithinDeadline := some false
         compliesWithThisFederalLaw := some true
@@ -142,7 +145,8 @@ theorem article15_p5_court_is_not_authorized_when_body_may_still_decide :
 
 theorem article15_p5_unknown_court_fallback_fact_stays_unresolved :
     paragraph5Assessment
-      { authority := .court
+      { level := .local
+        authority := .court
         representativeBodyExists := some true
         representativeBodyFailedToDecideWithinDeadline := none
         compliesWithThisFederalLaw := some true
@@ -151,9 +155,31 @@ theorem article15_p5_unknown_court_fallback_fact_stays_unresolved :
         compliesWithMunicipalCharter := some true } = .unresolved := by
   rfl
 
+theorem article15_p5_is_only_applicable_to_local_referenda :
+    paragraph5Assessment
+      { level := .federal
+        authority := .municipalRepresentativeBody
+        representativeBodyExists := some true
+        representativeBodyFailedToDecideWithinDeadline := some false
+        compliesWithThisFederalLaw := some true
+        compliesWithSubjectConstitutionOrCharter := some true
+        compliesWithSubjectLaw := some true
+        compliesWithMunicipalCharter := some true } = .notApplicable ∧
+    paragraph5Assessment
+      { level := .subject
+        authority := .municipalRepresentativeBody
+        representativeBodyExists := some true
+        representativeBodyFailedToDecideWithinDeadline := some false
+        compliesWithThisFederalLaw := some true
+        compliesWithSubjectConstitutionOrCharter := some true
+        compliesWithSubjectLaw := some true
+        compliesWithMunicipalCharter := some true } = .notApplicable := by
+  decide
+
 theorem article15_p5_absent_body_allows_court_fallback :
     paragraph5Assessment
-      { authority := .court
+      { level := .local
+        authority := .court
         representativeBodyExists := some false
         representativeBodyFailedToDecideWithinDeadline := none
         compliesWithThisFederalLaw := some true
@@ -246,7 +272,7 @@ structure Paragraph7Evidence where
   bodyAuthorizedToPostpone : Option Bool
   decisionLeadDays : Option Nat
   postponementDelayDays : Option Nat
-  purpose : PostponementPurpose
+  purpose : Option PostponementPurpose
   postponementAttempted : Option Bool
   deriving Repr
 
@@ -257,7 +283,7 @@ def paragraph7Conditions (facts : Paragraph7Evidence) : Option Bool :=
     , atLeast facts.decisionLeadDays 25
     , atLeast facts.postponementDelayDays 1
     , atMost facts.postponementDelayDays 90
-    , some (facts.purpose != .other)
+    , facts.purpose.map (fun purpose => purpose != .other)
     ]
 
 def paragraph7Assessment (facts : Paragraph7Evidence) : Assessment :=
@@ -272,7 +298,7 @@ theorem article15_p7_federal_postponement_is_not_applicable :
         bodyAuthorizedToPostpone := some true
         decisionLeadDays := some 30
         postponementDelayDays := some 30
-        purpose := .coincideWithAppointedElection
+        purpose := some .coincideWithAppointedElection
         postponementAttempted := some false } = .notApplicable := by
   rfl
 
@@ -283,9 +309,50 @@ theorem article15_p7_unknown_notice_is_unresolved :
         bodyAuthorizedToPostpone := some true
         decisionLeadDays := none
         postponementDelayDays := some 30
-        purpose := .coincideWithAppointedElection
+        purpose := some .coincideWithAppointedElection
         postponementAttempted := some true } = .unresolved := by
   rfl
+
+theorem article15_p7_unknown_purpose_stays_unresolved :
+    paragraph7Assessment
+      { level := .subject
+        legalInstrumentAllowsPostponement := some true
+        bodyAuthorizedToPostpone := some true
+        decisionLeadDays := some 25
+        postponementDelayDays := some 30
+        purpose := none
+        postponementAttempted := some true } = .unresolved := by
+  rfl
+
+theorem article15_p7_known_unauthorized_purpose_is_violated :
+    paragraph7Assessment
+      { level := .local
+        legalInstrumentAllowsPostponement := some true
+        bodyAuthorizedToPostpone := some true
+        decisionLeadDays := some 25
+        postponementDelayDays := some 30
+        purpose := some .other
+        postponementAttempted := some true } = .violated := by
+  rfl
+
+theorem article15_p7_both_enumerated_purposes_are_allowed :
+    paragraph7Assessment
+      { level := .subject
+        legalInstrumentAllowsPostponement := some true
+        bodyAuthorizedToPostpone := some true
+        decisionLeadDays := some 25
+        postponementDelayDays := some 90
+        purpose := some .coincideWithAppointedElection
+        postponementAttempted := some true } = .satisfied ∧
+    paragraph7Assessment
+      { level := .local
+        legalInstrumentAllowsPostponement := some true
+        bodyAuthorizedToPostpone := some true
+        decisionLeadDays := some 25
+        postponementDelayDays := some 90
+        purpose := some .coincideWithAnotherAppointedReferendum
+        postponementAttempted := some true } = .satisfied := by
+  decide
 
 theorem article15_p7_delay_over_90_days_is_violated :
     paragraph7Assessment
@@ -294,7 +361,7 @@ theorem article15_p7_delay_over_90_days_is_violated :
         bodyAuthorizedToPostpone := some true
         decisionLeadDays := some 25
         postponementDelayDays := some 91
-        purpose := .coincideWithAnotherAppointedReferendum
+        purpose := some .coincideWithAnotherAppointedReferendum
         postponementAttempted := some true } = .violated := by
   rfl
 
@@ -305,7 +372,7 @@ theorem article15_p7_no_postponement_decision_is_not_a_breach :
         bodyAuthorizedToPostpone := none
         decisionLeadDays := none
         postponementDelayDays := none
-        purpose := .other
+        purpose := some .other
         postponementAttempted := some false } = .notApplicable := by
   rfl
 

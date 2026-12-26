@@ -73,12 +73,28 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "def paragraph7Assessment",
             "def paragraph8Assessment",
             "article15_p5_unknown_court_fallback_fact_stays_unresolved",
+            "article15_p5_is_only_applicable_to_local_referenda",
             "article15_p6_local_exact_45_day_lead_time_is_satisfied",
             "article15_p7_delay_over_90_days_is_violated",
             "article15_p8_publication_on_fifth_day_is_satisfied",
         ):
             with self.subTest(declaration=declaration):
                 self.assertIn(declaration, source)
+
+    def test_article15_unknown_purpose_stays_unresolved_and_known_other_is_violated(self):
+        source = self.read("RFElectionLaw/Article15Semantics.lean")
+        self.assertIn("level : ReferendumLevel", source)
+        self.assertIn("conditionalDuty (some (facts.level == .local))", source)
+        self.assertIn("theorem article15_p5_is_only_applicable_to_local_referenda", source)
+        self.assertIn("purpose : Option PostponementPurpose", source)
+        self.assertIn(
+            "facts.purpose.map (fun purpose => purpose != .other)", source
+        )
+        self.assertIn("theorem article15_p7_unknown_purpose_stays_unresolved", source)
+        self.assertIn(
+            "theorem article15_p7_known_unauthorized_purpose_is_violated", source
+        )
+        self.assertIn("theorem article15_p7_both_enumerated_purposes_are_allowed", source)
 
     def test_article16_keeps_report_triggers_and_unknown_personal_data_separate(self):
         source = self.read("RFElectionLaw/Article16Semantics.lean")

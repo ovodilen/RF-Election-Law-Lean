@@ -119,7 +119,7 @@ class Article18SubjectSemanticsTests(unittest.TestCase):
         docs = self.read("docs/ARTICLE18_SEMANTICS.md")
         coverage = self.read("data/coverage.json")
         self.assertIn("ConsultantPlus", docs)
-        self.assertIn("ГАРАНТ", docs)
+        self.assertIn("GARANT", docs)
         self.assertIn("does not authenticate", docs)
         self.assertIn("does not advance", docs)
         self.assertIn("unauthenticated HTTP copy", source)

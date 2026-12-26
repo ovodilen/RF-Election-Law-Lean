@@ -43,7 +43,10 @@ def sourceCategoryAssessment
     (category : Option Article11SourceCategory) : Assessment :=
   match domain, category with
   | some domain, some category =>
-      assessmentOf (some (sourceCategoryIsEnumerated domain category))
+      if sourceCategoryIsEnumerated domain category then
+        .satisfied
+      else
+        .notApplicable
   | _, _ => .unresolved
 
 theorem article11_p1_named_election_source_is_recognized :

@@ -449,19 +449,23 @@ def article23Paragraph10zhAssessment (caseData : Paragraph10zhCase) : Assessment
 within the statutory election/referendum subject matter. -/
 
 structure Paragraph10zCase where
-  reportHearingHeld : Bool
+  reportReceived : Option Bool
   reportFromSubjectExecutiveOrLocalGovernment : Option Bool
   concernsSubjectElectionLocalElectionSubjectReferendumOrLocalReferendum : Option Bool
+  reportHearingHeld : Option Bool
   deriving Repr
 
 def article23Paragraph10zAssessment (caseData : Paragraph10zCase) : Assessment :=
-  if caseData.reportHearingHeld then
-    allRequired
-      [ caseData.reportFromSubjectExecutiveOrLocalGovernment
-      , caseData.concernsSubjectElectionLocalElectionSubjectReferendumOrLocalReferendum
-      ]
-  else
-    .notApplicable
+  match caseData.reportReceived with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      match andFact
+          caseData.reportFromSubjectExecutiveOrLocalGovernment
+          caseData.concernsSubjectElectionLocalElectionSubjectReferendumOrLocalReferendum with
+      | some false => .notApplicable
+      | none => .unresolved
+      | some true => assessmentOf caseData.reportHearingHeld
 
 /-! Paragraph 10(и): document standards are issued under this clause only
 when the CEC delegates that task to the subject commission. -/
@@ -885,6 +889,49 @@ theorem article23_p9_1_requires_a_replacement_candidate_and_respects_one_year :
         duringElectionCampaignInWhichSubjectCommissionParticipates := some false
         duringReferendumCampaignInWhichSubjectCommissionParticipates := some false } = .violated := by
   decide
+
+theorem article23_p10z_qualifying_report_must_be_heard :
+    article23Paragraph10zAssessment
+      { reportReceived := some true
+        reportFromSubjectExecutiveOrLocalGovernment := some true
+        concernsSubjectElectionLocalElectionSubjectReferendumOrLocalReferendum := some true
+        reportHearingHeld := some false } = .violated := by
+  rfl
+
+theorem article23_p10z_no_report_is_not_applicable :
+    article23Paragraph10zAssessment
+      { reportReceived := some false
+        reportFromSubjectExecutiveOrLocalGovernment := none
+        concernsSubjectElectionLocalElectionSubjectReferendumOrLocalReferendum := none
+        reportHearingHeld := none } = .notApplicable := by
+  rfl
+
+theorem article23_p10z_unrelated_report_does_not_trigger_hearing_duty :
+    article23Paragraph10zAssessment
+      { reportReceived := some true
+        reportFromSubjectExecutiveOrLocalGovernment := some true
+        concernsSubjectElectionLocalElectionSubjectReferendumOrLocalReferendum := some false
+        reportHearingHeld := some false } = .notApplicable ∧
+    article23Paragraph10zAssessment
+      { reportReceived := some true
+        reportFromSubjectExecutiveOrLocalGovernment := some false
+        concernsSubjectElectionLocalElectionSubjectReferendumOrLocalReferendum := some true
+        reportHearingHeld := some false } = .notApplicable := by
+  decide
+
+theorem article23_p10z_unknown_trigger_or_hearing_stays_unresolved :
+    article23Paragraph10zAssessment
+      { reportReceived := none
+        reportFromSubjectExecutiveOrLocalGovernment := some true
+        concernsSubjectElectionLocalElectionSubjectReferendumOrLocalReferendum := some true
+        reportHearingHeld := some false } = .unresolved ∧
+    article23Paragraph10zAssessment
+      { reportReceived := some true
+        reportFromSubjectExecutiveOrLocalGovernment := some true
+        concernsSubjectElectionLocalElectionSubjectReferendumOrLocalReferendum := some true
+        reportHearingHeld := none } = .unresolved := by
+  decide
+
 
 theorem article23_p10d1_is_conditional_on_allocated_special_commission_funds :
     article23Paragraph10d1Assessment

@@ -470,6 +470,7 @@ theorem article18_p4a_municipal_fragment_exception_is_twenty_percent :
         averageRepresentationNorm := 1000
         remoteAreaQualifiesUnderSubjectLaw := some false
         compactIndigenousTerritoryDesignatedBySubjectLaw := some false
+        subjectLawAuthorizesFortyPercentIndigenousDeviation := some false
         municipalFragmentTwentyPercentExceptionApplies := some true
         autonomousOkrugWholeTerritoryExceptionApplies := some false
         federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .satisfied := by
@@ -507,6 +508,7 @@ theorem article18_p4a_unknown_exception_is_not_assumed :
         averageRepresentationNorm := 1000
         remoteAreaQualifiesUnderSubjectLaw := none
         compactIndigenousTerritoryDesignatedBySubjectLaw := some false
+        subjectLawAuthorizesFortyPercentIndigenousDeviation := some false
         municipalFragmentTwentyPercentExceptionApplies := some false
         autonomousOkrugWholeTerritoryExceptionApplies := some false
         federalElectionHasStatutoryOneDistrictPerSubjectRequirement := some false } = .unresolved := by
@@ -543,7 +545,7 @@ theorem article18_p4b_undesignated_territory_does_not_get_special_ceiling :
         averageRepresentationNorm := 1000 } = .notApplicable := by
   rfl
 
-theorem article18_p4b_designated_territory_has_strict_forty_percent_cap :
+theorem article18_p4b_forty_percent_cap_requires_both_territory_and_authorizing_law :
     article18Paragraph4bAssessment
       { territoryDesignatedBySubjectLaw := some true
         subjectLawAuthorizesDeviationAboveGeneralLimit := some true
@@ -551,6 +553,17 @@ theorem article18_p4b_designated_territory_has_strict_forty_percent_cap :
         averageRepresentationNorm := 1000 } = .satisfied ∧
     article18Paragraph4bAssessment
       { territoryDesignatedBySubjectLaw := some true
+        subjectLawAuthorizesDeviationAboveGeneralLimit := some false
+        actualElectors := 1400
+        averageRepresentationNorm := 1000 } = .notApplicable ∧
+    article18Paragraph4bAssessment
+      { territoryDesignatedBySubjectLaw := some true
+        subjectLawAuthorizesDeviationAboveGeneralLimit := none
+        actualElectors := 1400
+        averageRepresentationNorm := 1000 } = .unresolved ∧
+    article18Paragraph4bAssessment
+      { territoryDesignatedBySubjectLaw := some true
+        subjectLawAuthorizesDeviationAboveGeneralLimit := some true
         actualElectors := 1401
         averageRepresentationNorm := 1000 } = .violated := by
   decide
@@ -751,6 +764,12 @@ theorem article18_p72_twenty_percent_threshold_is_strict :
 theorem article18_p72_remote_threshold_is_strictly_forty_percent :
     article18Paragraph7_2DeviationTrigger 400 1000 (some true) = some false ∧
     article18Paragraph7_2DeviationTrigger 401 1000 (some true) = some true := by
+  decide
+
+theorem article18_p72_unknown_territory_status_can_still_prove_no_trigger :
+    article18Paragraph7_2DeviationTrigger 100 1000 none = some false ∧
+    article18Paragraph7_2DeviationTrigger 500 1000 none = some true ∧
+    article18Paragraph7_2DeviationTrigger 300 1000 none = none := by
   decide
 
 theorem article18_p72_more_than_half_districts_test_is_strict :

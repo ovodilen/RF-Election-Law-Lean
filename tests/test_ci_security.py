@@ -12,6 +12,7 @@ class CIPrivilegeTests(unittest.TestCase):
         header = source.split("concurrency:", 1)[0]
         self.assertIn("  push:", header)
         self.assertNotIn("  pull_request:", header)
+        self.assertIn("if: github.ref == 'refs/heads/main'", source)
         self.assertIn("  contents: read", header)
         self.assertEqual(source.count("contents: write"), 1)
 

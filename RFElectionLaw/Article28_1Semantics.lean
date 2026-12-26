@@ -91,7 +91,7 @@ theorem article28_1_p1_no_appeal_creates_no_handling_duty :
 theorem article28_1_p1_unknown_competence_stays_unresolved :
     article28_1Paragraph1Assessment
       { appealReceived := some true
-        matterWithinCommissionCompetence := none
+        handlingWithinCompetenceOrProperlyReferred := none
         handlingFollowsThisFederalLaw := some true } = .unresolved := by
   rfl
 

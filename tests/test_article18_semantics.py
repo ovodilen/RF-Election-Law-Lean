@@ -86,6 +86,7 @@ class Article18SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article18Semantics.lean")
         theorems = (
             "article18_p2_default_scheme_term_is_ten_years",
+            "article18_p2_missing_commission_submission_is_a_breach",
             "article18_p3_missing_failure_fact_is_unresolved",
             "article18_p4a_single_member_ten_percent_boundary_is_exact",
             "article18_p4a_municipal_fragment_exception_is_twenty_percent",
@@ -95,7 +96,10 @@ class Article18SubjectSemanticsTests(unittest.TestCase):
             "article18_p4c_noncontiguous_non_enclave_is_prohibited",
             "article18_p72_twenty_percent_threshold_is_strict",
             "article18_p72_remote_threshold_is_strictly_forty_percent",
-            "article18_p72_more_than_half_boundary_test_is_strict",
+            "article18_p71_representative_body_approval_requires_commission_proposal",
+            "article18_p72_more_than_half_districts_test_is_strict",
+            "article18_p72_neighbouring_district_changes_must_be_caused_and_compliant",
+            "article18_p72_new_scheme_is_required_when_more_than_half_need_change",
             "article18_p8_five_mandate_boundary_and_both_exceptions",
             "article18_unknown_legal_facts_remain_unresolved",
         )

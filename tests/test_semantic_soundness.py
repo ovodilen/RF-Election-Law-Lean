@@ -123,6 +123,14 @@ class SemanticSoundnessTests(unittest.TestCase):
             with self.subTest(theorem=theorem):
                 self.assertIn(f"theorem {theorem}", examples)
 
+    def test_determined_definition_system_requires_a_satisfying_model(self):
+        source = self.read("RFElectionLaw/Semantics/Soundness.lean")
+        examples = self.read("RFElectionLaw/Semantics/SoundnessExamples.lean")
+        self.assertIn("def HasModel", source)
+        self.assertIn("HasModel system ∧", source)
+        self.assertIn("theorem inconsistent_definitions_have_no_model", examples)
+        self.assertIn("theorem unsatisfiable_definitions_are_not_determined", examples)
+
     def test_new_semantic_soundness_modules_have_no_placeholders(self):
         for path in (
             "RFElectionLaw/Semantics/Soundness.lean",

@@ -100,6 +100,23 @@ theorem body_intro : ∀ (P : Prop), P → P := by
     def test_reuses_of_existing_proofs_are_counted_as_term_proofs(self):
         self.assertEqual(classify_body("witness.not_consistent"), "term_proof_or_other")
 
+    def test_context_sensitive_tactics_are_not_misreported_as_unused_hypotheses(self):
+        source = """
+theorem uses_local_context (hInstrument : True) : True := by
+  simp_all
+
+theorem uses_simp_at_star (hNotice : True) : True := by
+  simp at *
+"""
+        records = declaration_records(Path("Example.lean"), source)
+        self.assertEqual(records[0]["unreferenced_named_hypotheses"], ["hInstrument"])
+        self.assertTrue(records[0]["context_sensitive_tactic_candidate"])
+        self.assertEqual(
+            records[0]["unreferenced_binders_with_context_sensitive_tactic"],
+            ["hInstrument"],
+        )
+        self.assertTrue(records[1]["context_sensitive_tactic_candidate"])
+
     def test_scans_nested_lean_files_and_ignores_build_directories(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

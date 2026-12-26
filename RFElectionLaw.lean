@@ -7,6 +7,7 @@ import RFElectionLaw.Articles1_10_1
 import RFElectionLaw.Articles1_10_1Semantics
 import RFElectionLaw.Article11
 import RFElectionLaw.Article11Fallback
+import RFElectionLaw.Article11Semantics
 import RFElectionLaw.Article11Framework
 import RFElectionLaw.Article11_1
 import RFElectionLaw.Article11_1Executable

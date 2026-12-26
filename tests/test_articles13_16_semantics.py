@@ -41,11 +41,22 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "def paragraph1Assessment",
             "def paragraph2Assessment",
             "def paragraph3CitizenGroupAssessment",
+            "def membershipCountMeetsThreshold",
+            "article14_p3_citizen_group_unknown_size_rule_is_unresolved",
+            "article14_p3_citizen_group_below_minimum_is_violated",
+            "article14_p3_citizen_group_exact_minimum_is_satisfied",
+            "article14_p3_citizen_group_wrong_threshold_source_is_violated",
             "def paragraph3AssociationAssessment",
             "def paragraph3GoverningUnitAssessment",
             "def paragraph4Assessment",
             "article14_p3_missing_registration_date_is_unresolved",
+            "article14_p3_citizen_group_unknown_size_rule_is_unresolved",
+            "article14_p3_citizen_group_below_minimum_is_violated",
+            "article14_p3_citizen_group_exact_minimum_is_satisfied",
+            "article14_p3_citizen_group_wrong_threshold_source_is_violated",
             "article14_p4_wrong_receiving_authority_is_violated",
+            "article14_p4_no_appointment_request_does_not_make_signatures_overdue",
+            "article14_p4_unknown_appointment_request_stays_unresolved",
         ):
             with self.subTest(declaration=declaration):
                 self.assertIn(declaration, source)

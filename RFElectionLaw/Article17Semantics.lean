@@ -374,10 +374,23 @@ structure Paragraph6Case where
   qualifyingTemporaryStayInformation : Option Bool
   organizationHeadSubmitsTemporaryStayInformation : Option Bool
   sentByAuthorizedBodyOrOfficer : Option Bool
-  routedToTerritorialCommissionIfPresent : Option Bool
-  routedToFallbackCommissionWhenTerritorialAbsent : Option Bool
+  territorialCommissionExists : Option Bool
+  lawRequiresPrecinctCommissionDestination : Option Bool
+  routedToTerritorialCommission : Option Bool
+  routedToDistrictCommission : Option Bool
+  routedToPrecinctCommission : Option Bool
   deliveredImmediatelyAfterAppointmentOrFormation : Option Bool
   deriving Repr
+
+def article17Paragraph6DestinationRoute (c : Paragraph6Case) : Option Bool :=
+  match c.lawRequiresPrecinctCommissionDestination with
+  | some true => c.routedToPrecinctCommission
+  | some false =>
+      match c.territorialCommissionExists with
+      | some true => c.routedToTerritorialCommission
+      | some false => c.routedToDistrictCommission
+      | none => none
+  | none => none
 
 def article17Paragraph6Assessment (c : Paragraph6Case) : Assessment :=
   allRequired
@@ -389,8 +402,7 @@ def article17Paragraph6Assessment (c : Paragraph6Case) : Assessment :=
       then c.organizationHeadSubmitsTemporaryStayInformation else
         if c.qualifyingTemporaryStayInformation = some false then some true else none
     , c.sentByAuthorizedBodyOrOfficer
-    , c.routedToTerritorialCommissionIfPresent
-    , c.routedToFallbackCommissionWhenTerritorialAbsent
+    , article17Paragraph6DestinationRoute c
     , c.deliveredImmediatelyAfterAppointmentOrFormation
     ]
 
@@ -402,8 +414,8 @@ structure Paragraph6TransitionFacts where
   deriving Repr
 
 def article17Paragraph6CurrentWordingApplies
-    (facts : Paragraph6TransitionFacts) : Assessment :=
-  assessmentOf facts.appointedAfter2May2026
+    (facts : Paragraph6TransitionFacts) : Option Bool :=
+  facts.appointedAfter2May2026
 
 /-- Paragraph 7: one list per precinct, compiled by the relevant commission,
 from information supplied in the prescribed form by an authorized actor.

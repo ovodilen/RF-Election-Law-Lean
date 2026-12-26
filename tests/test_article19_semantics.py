@@ -121,8 +121,10 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
 
     def test_unknown_and_not_applicable_are_not_collapsed(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
-        self.assertIn("| unresolved", source)
-        self.assertIn("| notApplicable", source)
+        shared = self.read("RFElectionLaw/Semantics/Assessment.lean")
+        self.assertIn("abbrev Assessment := RFElectionLaw.Semantics.Assessment", source)
+        self.assertIn("| unresolved", shared)
+        self.assertIn("| notApplicable", shared)
         self.assertIn("registeredEligibleParticipantsOnPrecinct", source)
         self.assertNotIn("registeredElectorsOnPrecinct", source)
         self.assertNotIn("specialProceduresNeedCecRegulation", source)

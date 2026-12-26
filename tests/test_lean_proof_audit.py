@@ -97,6 +97,11 @@ theorem body_intro : ∀ (P : Prop), P → P := by
         self.assertEqual(record["referenced_introduced_hypotheses"], ["hPremise"])
         self.assertEqual(record["unreferenced_introduced_hypotheses"], [])
 
+    def test_trivial_is_not_misclassified_as_closed_computation(self):
+        self.assertEqual(classify_body("by trivial"), "automation")
+        self.assertEqual(classify_body("by decide"), "direct_evaluation")
+        self.assertEqual(classify_body("by rfl"), "direct_evaluation")
+
     def test_reuses_of_existing_proofs_are_counted_as_term_proofs(self):
         self.assertEqual(classify_body("witness.not_consistent"), "term_proof_or_other")
 

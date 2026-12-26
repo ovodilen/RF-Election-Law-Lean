@@ -86,12 +86,13 @@ class Article18SubjectSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article18Semantics.lean")
         theorems = (
             "article18_p2_default_scheme_term_is_ten_years",
-            "article18_p2_missing_commission_submission_is_a_breach",
+            "article18_p2_requires_commission_determination_and_competent_body_approval",
             "article18_p3_missing_failure_fact_is_unresolved",
             "article18_p4a_single_member_ten_percent_boundary_is_exact",
             "article18_p4a_municipal_fragment_exception_is_twenty_percent",
             "article18_p4a_multi_member_tolerance_is_based_on_one_average_norm",
             "article18_p4a_forty_percent_exception_requires_designation",
+            "article18_p4b_forty_percent_cap_requires_both_territory_and_authorizing_law",
             "article18_p4a_unknown_exception_is_not_assumed",
             "article18_p4c_noncontiguous_non_enclave_is_prohibited",
             "article18_p72_twenty_percent_threshold_is_strict",
@@ -115,8 +116,8 @@ class Article18SubjectSemanticsTests(unittest.TestCase):
         coverage = self.read("data/coverage.json")
         self.assertIn("КонсультантПлюс", docs)
         self.assertIn("ГАРАНТ", docs)
-        self.assertIn("не аутентифицирует", docs)
-        self.assertIn("не переводит", docs)
+        self.assertIn("does not authenticate", docs)
+        self.assertIn("does not advance", docs)
         self.assertIn("unauthenticated HTTP copy", source)
         self.assertIn('"act_id": "fz-67-2002"', coverage)
         self.assertIn('"stage": "locator_recorded"', coverage)

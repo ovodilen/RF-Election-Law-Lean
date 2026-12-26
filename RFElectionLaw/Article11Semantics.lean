@@ -415,6 +415,47 @@ theorem article11_p4_court_fallback_requires_the_precise_court_invalidated_set :
       .satisfied := by
   rfl
 
+structure Paragraph5Evidence where
+  level : Option Article11ReferendumLevel
+  regionalReferendumLaw : Option RegionalLawStatus
+  fallbackExtent : Option RegionalFallbackExtent := none
+  courtInapplicableProvisionIds : Option (List String) := none
+  fallbackAppliedProvisionIds : Option (List String) := none
+  commission : Option Article11Commission
+  basedOnFederalLaw67 : Option Bool
+  basedOnOtherFederalReferendumParticipationLaws : Option Bool
+  existingLegalBasisSufficient : Option Bool
+  presidentialDecreeSupplementCoversOnlyUnregulatedPart : Option Bool
+  deriving Repr
+
+def paragraph5LevelIsCovered
+    (level : Option Article11ReferendumLevel) : Option Bool :=
+  match level with
+  | none => none
+  | some .subject | some .local => some true
+
+def paragraph5Trigger (facts : Paragraph5Evidence) : Option Bool :=
+  andFact (paragraph5LevelIsCovered facts.level)
+    (regionalLawNeedsFallback facts.regionalReferendumLaw)
+
+def paragraph5ImplementationAssessment (facts : Paragraph5Evidence) : Assessment :=
+  allRequired
+    [ fallbackScopeMatches facts.regionalReferendumLaw facts.fallbackExtent
+        facts.courtInapplicableProvisionIds facts.fallbackAppliedProvisionIds
+    , facts.commission.map
+        (fun actual => actual == .correspondingReferendumCommission)
+    , facts.basedOnFederalLaw67
+    , facts.basedOnOtherFederalReferendumParticipationLaws
+    , presidentialDecreeSupplementCondition
+        facts.existingLegalBasisSufficient
+        facts.presidentialDecreeSupplementCoversOnlyUnregulatedPart
+    ]
+
+def paragraph5Assessment (facts : Paragraph5Evidence) : Assessment :=
+  conditionalDuty (paragraph5Trigger facts)
+    (assessmentAsRequiredFact (paragraph5ImplementationAssessment facts))
+
+
 theorem article11_p5_court_fallback_cannot_extend_to_other_regional_provisions :
     paragraph5Assessment
       { level := some .local
@@ -494,46 +535,6 @@ theorem article11_p4_unknown_body_mandate_or_regional_law_stays_unresolved :
         presidentialDecreeSupplementCoversOnlyUnregulatedPart := none } =
       .unresolved := by
   constructor <;> rfl
-
-structure Paragraph5Evidence where
-  level : Option Article11ReferendumLevel
-  regionalReferendumLaw : Option RegionalLawStatus
-  fallbackExtent : Option RegionalFallbackExtent := none
-  courtInapplicableProvisionIds : Option (List String) := none
-  fallbackAppliedProvisionIds : Option (List String) := none
-  commission : Option Article11Commission
-  basedOnFederalLaw67 : Option Bool
-  basedOnOtherFederalReferendumParticipationLaws : Option Bool
-  existingLegalBasisSufficient : Option Bool
-  presidentialDecreeSupplementCoversOnlyUnregulatedPart : Option Bool
-  deriving Repr
-
-def paragraph5LevelIsCovered
-    (level : Option Article11ReferendumLevel) : Option Bool :=
-  match level with
-  | none => none
-  | some .subject | some .local => some true
-
-def paragraph5Trigger (facts : Paragraph5Evidence) : Option Bool :=
-  andFact (paragraph5LevelIsCovered facts.level)
-    (regionalLawNeedsFallback facts.regionalReferendumLaw)
-
-def paragraph5ImplementationAssessment (facts : Paragraph5Evidence) : Assessment :=
-  allRequired
-    [ fallbackScopeMatches facts.regionalReferendumLaw facts.fallbackExtent
-        facts.courtInapplicableProvisionIds facts.fallbackAppliedProvisionIds
-    , facts.commission.map
-        (fun actual => actual == .correspondingReferendumCommission)
-    , facts.basedOnFederalLaw67
-    , facts.basedOnOtherFederalReferendumParticipationLaws
-    , presidentialDecreeSupplementCondition
-        facts.existingLegalBasisSufficient
-        facts.presidentialDecreeSupplementCoversOnlyUnregulatedPart
-    ]
-
-def paragraph5Assessment (facts : Paragraph5Evidence) : Assessment :=
-  conditionalDuty (paragraph5Trigger facts)
-    (assessmentAsRequiredFact (paragraph5ImplementationAssessment facts))
 
 theorem article11_p5_subject_referendum_fallback_is_satisfied :
     paragraph5Assessment

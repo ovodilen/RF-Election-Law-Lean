@@ -370,9 +370,9 @@ def article21Paragraph9zhAssessment (caseData : Paragraph9zhCase) : Assessment :
       ]
   | none => .unresolved
 
-/-! Paragraph 9(з): hearing of public-authority reports is evaluated as a
-competence with defined subject-matter limits, not as a requirement to convene
-a hearing when no such activity occurs. -/
+/-! Paragraph 9(з): a report from a listed public authority on federal
+elections or the Russian Federation referendum must be heard when received;
+a report outside that scope does not activate this duty. -/
 
 structure Paragraph9zCase where
   reportReceived : Option Bool

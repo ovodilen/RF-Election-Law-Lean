@@ -1,5 +1,6 @@
 import RFElectionLaw.Duma
 import RFElectionLaw.Article19Semantics
+import RFElectionLaw.Article58Semantics
 
 /-!
 Executable campaign, media and election-finance semantics for State Duma
@@ -513,6 +514,12 @@ def dumaPartyFundSpendingLimitMillionRubles : Nat :=
 def dumaCandidateFundSpendingLimitMillionRubles : Nat :=
   dumaArticle71CandidateFundMaximumMillionRubles
 
+inductive DumaElectionFundType where
+  | politicalParty
+  | regionalBranch
+  | candidate
+  deriving BEq, DecidableEq, Repr
+
 def dumaRegionalPartyFundSpendingLimitMillionRubles
     (registeredVotersInSubject : Nat) : Nat :=
   if registeredVotersInSubject ≤ 100000 then 15
@@ -522,34 +529,150 @@ def dumaRegionalPartyFundSpendingLimitMillionRubles
   else if registeredVotersInSubject ≤ 5000000 then 55
   else 100
 
-def dumaRegionalPartyFundProratedCapRubles
+/-- Spending caps in kopecks. Part 19 increases all three fund types by
+exactly one half in the statutory additional-nomination cases. -/
+def dumaElectionFundMaximumSpendingKopecks
+    (fundType : DumaElectionFundType)
+    (registeredVotersInSubject : Nat)
+    (additionalNominationCase : Bool) : Nat :=
+  let baseMillionRubles :=
+    match fundType with
+    | .politicalParty => dumaPartyFundSpendingLimitMillionRubles
+    | .regionalBranch =>
+        dumaRegionalPartyFundSpendingLimitMillionRubles registeredVotersInSubject
+    | .candidate => dumaCandidateFundSpendingLimitMillionRubles
+  let baseKopecks := baseMillionRubles * 100000000
+  if additionalNominationCase then baseKopecks * 3 / 2 else baseKopecks
+
+/-- Exact pro-rated regional-branch cap comparison. The rational district
+share and optional 1.5 multiplier are compared by cross-multiplication;
+no integer-rouble truncation can change the legal result. -/
+def dumaRegionalPartyFundProratedSpendingWithinCap
     (registeredVotersInSubject totalSingleMemberDistricts
-      districtsCoveredByRegionalGroup : Nat) : Option Nat :=
-  if totalSingleMemberDistricts = 0 then none
-  else if districtsCoveredByRegionalGroup > totalSingleMemberDistricts then none
+      districtsCoveredByRegionalGroup spendingKopecks : Nat)
+    (additionalNominationCase : Bool) : Option Bool :=
+  if totalSingleMemberDistricts = 0 ||
+      districtsCoveredByRegionalGroup = 0 ||
+      districtsCoveredByRegionalGroup > totalSingleMemberDistricts then
+    none
   else
-    some
-      (dumaRegionalPartyFundSpendingLimitMillionRubles
-        registeredVotersInSubject * 1000000 * districtsCoveredByRegionalGroup /
-          totalSingleMemberDistricts)
+    let baseCapKopecks :=
+      dumaRegionalPartyFundSpendingLimitMillionRubles
+        registeredVotersInSubject * 100000000
+    let multiplierNumerator := if additionalNominationCase then 3 else 2
+    some (decide (spendingKopecks * totalSingleMemberDistricts * 2 ≤
+      baseCapKopecks * districtsCoveredByRegionalGroup * multiplierNumerator))
 
 inductive DumaElectionFundPurpose where
   | signatureCollection
-  | campaignAgitation
+  | campaignAgitationExceptExcludedNationalMedia
+  | paidAirtimeOnAllRussianBroadcaster
+  | paidPrintSpaceInAllRussianPeriodical
   | informationOrConsultingService
   | otherDirectCampaignExpense
   | unrelatedExpense
   deriving BEq, DecidableEq, Repr
 
-def dumaElectionFundPurposeAllowed (purpose : DumaElectionFundPurpose) : Bool :=
-  match purpose with
-  | .signatureCollection | .campaignAgitation
-  | .informationOrConsultingService | .otherDirectCampaignExpense => true
-  | .unrelatedExpense => false
+/-- Part 13 governs party and candidate funds; part 14 gives regional
+branches a narrower list and expressly excludes paid airtime and print
+space in all-Russian media. -/
+def dumaElectionFundPurposeAllowed
+    (fundType : DumaElectionFundType)
+    (purpose : DumaElectionFundPurpose) : Bool :=
+  match fundType, purpose with
+  | .politicalParty, .unrelatedExpense => false
+  | .candidate, .unrelatedExpense => false
+  | .regionalBranch, .campaignAgitationExceptExcludedNationalMedia => true
+  | .regionalBranch, .informationOrConsultingService => true
+  | .regionalBranch, .otherDirectCampaignExpense => true
+  | .regionalBranch, _ => false
+  | .politicalParty, _ => true
+  | .candidate, _ => true
+
+/-- Party property may be used without charge only when it was already in
+the party's use on the official publication date and is not in an excluded
+asset category. -/
+inductive DumaPartyAssetCategory where
+  | realEstate
+  | movableProperty
+  | securities
+  | printedProducts
+  | consumables
+  deriving BEq, DecidableEq, Repr
+
+def dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment
+    (asset : DumaPartyAssetCategory)
+    (wasInPartyUseOnAppointmentPublicationDate : Bool) : Bool :=
+  wasInPartyUseOnAppointmentPublicationDate &&
+    (asset == .realEstate || asset == .movableProperty)
+
+/-- Funds credited on or after the first voting day are not available for
+campaign expenditure under part 18. -/
+def dumaElectionFundMoneyAvailableForCampaignSpending
+    (creditedToTheFundInTheStatutoryManner : Bool)
+    (creditedBeforeFirstVotingDay : Bool) : Bool :=
+  creditedToTheFundInTheStatutoryManner && creditedBeforeFirstVotingDay
+
+/-- Article 71(10) and (11) refer the admissibility of fund donors to the
+general donor restrictions in Federal Law No. 67-FZ, Article 58. -/
+def dumaArticle71DonorEligibilityAssessment
+    (facts : RFElectionLaw.Article58Semantics.Article58DonationEligibilityFacts) :
+    Assessment :=
+  RFElectionLaw.Article58Semantics.article58DonationEligibilityAssessment facts
+
+/-- The 1.5 multiplier is available only in the three additional-nomination
+situations enumerated by Article 71(19). -/
+def dumaArticle71AdditionalNominationCase
+    (fundType : DumaElectionFundType)
+    (additionalFederalListUnderArticle50_11 : Bool)
+    (additionalDistrictCandidateUnderArticle51_14 : Bool)
+    (additionalDistrictCandidateUnderArticle56_7 : Bool) : Bool :=
+  match fundType with
+  | .politicalParty | .regionalBranch => additionalFederalListUnderArticle50_11
+  | .candidate =>
+      additionalDistrictCandidateUnderArticle51_14 ||
+        additionalDistrictCandidateUnderArticle56_7
+
+def dumaArticle71AdjustedFundMaximumSpendingKopecks
+    (fundType : DumaElectionFundType)
+    (registeredVotersInSubject : Nat)
+    (additionalFederalListUnderArticle50_11 : Bool)
+    (additionalDistrictCandidateUnderArticle51_14 : Bool)
+    (additionalDistrictCandidateUnderArticle56_7 : Bool) : Nat :=
+  dumaElectionFundMaximumSpendingKopecks fundType registeredVotersInSubject
+    (dumaArticle71AdditionalNominationCase fundType
+      additionalFederalListUnderArticle50_11
+      additionalDistrictCandidateUnderArticle51_14
+      additionalDistrictCandidateUnderArticle56_7)
+
+def dumaArticle71RegionalGroupProratedSpendingAllowed
+    (registeredVotersInSubject totalSingleMemberDistricts
+      districtsCoveredByRegionalGroup spendingKopecks : Nat)
+    (additionalFederalListUnderArticle50_11 : Bool)
+    (additionalDistrictCandidateUnderArticle51_14 : Bool)
+    (additionalDistrictCandidateUnderArticle56_7 : Bool) : Option Bool :=
+  dumaRegionalPartyFundProratedSpendingWithinCap
+    registeredVotersInSubject totalSingleMemberDistricts
+    districtsCoveredByRegionalGroup spendingKopecks
+    (dumaArticle71AdditionalNominationCase .regionalBranch
+      additionalFederalListUnderArticle50_11
+      additionalDistrictCandidateUnderArticle51_14
+      additionalDistrictCandidateUnderArticle56_7)
 
 def dumaPartyMustCreateOwnElectionFund
     (nominatedFederalList : Bool) : Bool :=
   nominatedFederalList
+
+/-- A regional party branch may create a separate fund only when it is
+registered in the relevant subject, the federal list contains a matching
+regional group, and the party's competent governing body has authorised it. -/
+def dumaRegionalBranchMayCreateOwnElectionFund
+    (branchRegisteredInSubject : Bool)
+    (matchingRegionalGroupInFederalList : Bool)
+    (authorisedPartyDecisionExists : Bool) : Bool :=
+  branchRegisteredInSubject &&
+    matchingRegionalGroupInFederalList &&
+    authorisedPartyDecisionExists
 
 def dumaCandidateMustCreateOwnElectionFund
     (nominatedInSingleMemberDistrict : Bool)
@@ -559,6 +682,10 @@ def dumaCandidateMustCreateOwnElectionFund
 theorem duma_article71_party_and_candidate_fund_caps :
     dumaPartyFundSpendingLimitMillionRubles = 700 ∧
     dumaCandidateFundSpendingLimitMillionRubles = 40 ∧
+    dumaElectionFundMaximumSpendingKopecks .politicalParty 0 false = 70000000000 ∧
+    dumaElectionFundMaximumSpendingKopecks .politicalParty 0 true = 105000000000 ∧
+    dumaElectionFundMaximumSpendingKopecks .candidate 0 false = 4000000000 ∧
+    dumaElectionFundMaximumSpendingKopecks .candidate 0 true = 6000000000 ∧
     dumaPartyFundOwnContributionAllowed 50 100 = true ∧
     dumaPartyFundOwnContributionAllowed 51 100 = false ∧
     dumaPartyFundCitizenDonationAllowed 7 10000 = true ∧
@@ -578,7 +705,16 @@ theorem duma_article71_regional_fund_caps_match_voter_brackets :
     dumaRegionalPartyFundSpendingLimitMillionRubles 2000001 = 55 ∧
     dumaRegionalPartyFundSpendingLimitMillionRubles 5000000 = 55 ∧
     dumaRegionalPartyFundSpendingLimitMillionRubles 5000001 = 100 ∧
-    dumaRegionalPartyFundProratedCapRubles 100000 10 5 = some 7500000 := by
+    dumaElectionFundMaximumSpendingKopecks .regionalBranch 100000 false = 1500000000 ∧
+    dumaElectionFundMaximumSpendingKopecks .regionalBranch 100000 true = 2250000000 ∧
+    dumaRegionalPartyFundProratedSpendingWithinCap 100000 10 5 750000000 false = some true ∧
+    dumaRegionalPartyFundProratedSpendingWithinCap 100000 10 5 1125000000 true = some true ∧
+    dumaRegionalPartyFundProratedSpendingWithinCap 100000 10 5 1125000001 true = some false ∧
+    dumaRegionalPartyFundProratedSpendingWithinCap 100000 7 1 214285714 false = some true ∧
+    dumaRegionalPartyFundProratedSpendingWithinCap 100000 7 1 214285715 false = some false ∧
+    dumaRegionalPartyFundProratedSpendingWithinCap 100000 7 1 321428571 true = some true ∧
+    dumaRegionalPartyFundProratedSpendingWithinCap 100000 7 1 321428572 true = some false ∧
+    dumaRegionalPartyFundProratedSpendingWithinCap 100000 0 0 0 false = none := by
   decide
 
 theorem duma_article71_regional_and_candidate_donor_caps :
@@ -598,15 +734,48 @@ theorem duma_article71_regional_and_candidate_donor_caps :
     dumaCandidateLegalEntityDonationAllowed 21 100 = false := by
   decide
 
-theorem duma_article71_minimum_donation_and_fund_purpose :
+theorem duma_article71_fund_purpose_and_use_restrictions :
     dumaMinimumVoluntaryDonationMet 300 10000 = true ∧
     dumaMinimumVoluntaryDonationMet 299 10000 = false ∧
-    dumaElectionFundPurposeAllowed .signatureCollection = true ∧
-    dumaElectionFundPurposeAllowed .campaignAgitation = true ∧
-    dumaElectionFundPurposeAllowed .otherDirectCampaignExpense = true ∧
-    dumaElectionFundPurposeAllowed .unrelatedExpense = false ∧
+    dumaElectionFundPurposeAllowed .politicalParty .signatureCollection = true ∧
+    dumaElectionFundPurposeAllowed .candidate .informationOrConsultingService = true ∧
+    dumaElectionFundPurposeAllowed .regionalBranch .campaignAgitationExceptExcludedNationalMedia = true ∧
+    dumaElectionFundPurposeAllowed .regionalBranch .otherDirectCampaignExpense = true ∧
+    dumaElectionFundPurposeAllowed .regionalBranch .signatureCollection = false ∧
+    dumaElectionFundPurposeAllowed .regionalBranch .informationOrConsultingService = true ∧
+    dumaElectionFundPurposeAllowed .regionalBranch .paidAirtimeOnAllRussianBroadcaster = false ∧
+    dumaElectionFundPurposeAllowed .regionalBranch .paidPrintSpaceInAllRussianPeriodical = false ∧
+    dumaElectionFundPurposeAllowed .regionalBranch .unrelatedExpense = false ∧
+    dumaElectionFundPurposeAllowed .candidate .paidAirtimeOnAllRussianBroadcaster = true ∧
+    dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment .realEstate true = true ∧
+    dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment .movableProperty true = true ∧
+    dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment .securities true = false ∧
+    dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment .printedProducts true = false ∧
+    dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment .consumables true = false ∧
+    dumaPoliticalPartyPropertyMayBeUsedWithoutElectionFundPayment .realEstate false = false ∧
+    dumaElectionFundMoneyAvailableForCampaignSpending true true = true ∧
+    dumaElectionFundMoneyAvailableForCampaignSpending true false = false ∧
+    dumaElectionFundMoneyAvailableForCampaignSpending false true = false ∧
+    dumaArticle71AdditionalNominationCase .politicalParty true false false = true ∧
+    dumaArticle71AdditionalNominationCase .regionalBranch true false false = true ∧
+    dumaArticle71AdditionalNominationCase .candidate true false false = false ∧
+    dumaArticle71AdditionalNominationCase .politicalParty false true false = false ∧
+    dumaArticle71AdditionalNominationCase .candidate false true false = true ∧
+    dumaArticle71AdditionalNominationCase .candidate false false true = true ∧
+    dumaArticle71AdditionalNominationCase .candidate false false false = false ∧
+    dumaArticle71AdjustedFundMaximumSpendingKopecks .politicalParty 0 true false false = 105000000000 ∧
+    dumaArticle71AdjustedFundMaximumSpendingKopecks .candidate 0 false true false = 6000000000 ∧
+    dumaArticle71AdjustedFundMaximumSpendingKopecks .regionalBranch 100000 true false false = 2250000000 ∧
+    dumaArticle71RegionalGroupProratedSpendingAllowed
+      100000 10 5 1125000000 true false false = some true ∧
+    dumaArticle71RegionalGroupProratedSpendingAllowed
+      100000 10 5 1125000001 true false false = some false ∧
     dumaPartyMustCreateOwnElectionFund true = true ∧
     dumaPartyMustCreateOwnElectionFund false = false ∧
+    dumaRegionalBranchMayCreateOwnElectionFund true true true = true ∧
+    dumaRegionalBranchMayCreateOwnElectionFund false true true = false ∧
+    dumaRegionalBranchMayCreateOwnElectionFund true false true = false ∧
+    dumaRegionalBranchMayCreateOwnElectionFund true true false = false ∧
     dumaCandidateMustCreateOwnElectionFund true false = true ∧
     dumaCandidateMustCreateOwnElectionFund false true = false := by
   decide

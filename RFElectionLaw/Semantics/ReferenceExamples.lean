@@ -57,8 +57,36 @@ def missingSourceReference : CrossReference :=
     quote := "для целей настоящей статьи ..."
   }
 
+def duplicateIdRegistry : List ProvisionRef :=
+  exampleRegistry ++ [{ id := "law-a:article-1", status := .repealed }]
+
+def emptyIdRegistry : List ProvisionRef :=
+  [{ id := "", status := .active }] ++ exampleRegistry
+
 theorem example_registry_has_unique_ids :
     registryValid exampleRegistry = true := by
+  decide
+
+theorem duplicate_registry_is_invalid :
+    registryValid duplicateIdRegistry = false := by
+  decide
+
+theorem empty_provision_id_makes_registry_invalid :
+    registryValid emptyIdRegistry = false := by
+  decide
+
+theorem duplicate_registry_is_rejected_before_first_match :
+    resolve duplicateIdRegistry activeInternalReference = .invalidRegistry := by
+  decide
+
+theorem empty_id_registry_is_rejected :
+    resolve emptyIdRegistry activeInternalReference = .invalidRegistry := by
+  decide
+
+theorem audit_reports_invalid_registry_without_resolving_first_match :
+    audit duplicateIdRegistry [activeInternalReference] = [
+      { reference := activeInternalReference, resolution := .invalidRegistry }
+    ] := by
   decide
 
 theorem active_reference_resolves :

@@ -111,7 +111,7 @@ def imported_lean_modules(root: Path) -> set[str]:
     if not root_path.is_file():
         return set()
 
-    import_pattern = re.compile(r"(?m)^import\s+([A-Za-z0-9_.]+)\s*$")
+    import_pattern = re.compile(r"[A-Za-z0-9_.]+")
     reachable: set[str] = set()
     pending = [root_path]
     while pending:
@@ -122,10 +122,16 @@ def imported_lean_modules(root: Path) -> set[str]:
         if module in reachable:
             continue
         reachable.add(module)
-        for imported in import_pattern.findall(path.read_text(encoding="utf-8")):
-            target = module_paths.get(imported)
-            if target is not None and imported not in reachable:
-                pending.append(target)
+        for line in path.read_text(encoding="utf-8").splitlines():
+            statement = line.split("--", 1)[0].strip()
+            if not statement.startswith("import "):
+                continue
+            for imported in statement[len("import "):].split():
+                if not import_pattern.fullmatch(imported):
+                    continue
+                target = module_paths.get(imported)
+                if target is not None and imported not in reachable:
+                    pending.append(target)
     return reachable
 
 

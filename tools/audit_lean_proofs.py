@@ -264,7 +264,7 @@ def classify_body(body: str) -> str:
             "automation": "automation",
             "construction": "construction",
         }[present[0]]
-    return "term_or_other"
+    return "term_proof_or_other"
 
 
 def declaration_records(path: Path, source: str) -> list[dict]:

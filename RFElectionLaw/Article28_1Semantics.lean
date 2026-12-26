@@ -549,6 +549,7 @@ theorem article28_1_p5_rights_appeal_during_campaign_is_outside_this_deadline :
         receivedDuringRelevantCampaign := some true
         receivedAfterCommissionEstablishedResults := some false
         daysElapsedAfterReceiptDay := some 31
+        considerationCompleted := some true
         extensionGranted := some false
         exceptionalCircumstances := none
         extensionGrantedByAuthorizedOfficial := none

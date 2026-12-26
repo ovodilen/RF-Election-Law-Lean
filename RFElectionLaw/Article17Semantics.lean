@@ -839,21 +839,70 @@ def article17Paragraph16Deadline (c : Paragraph16CorrectionCase) : Option Bool :
 def article17Paragraph16DispositionComplies
     (c : Paragraph16CorrectionCase) : Option Bool :=
   match c.disposition with
-  | some .corrected => c.errorCorrected
+  | some .corrected =>
+      andFact c.applicantHasActiveRight c.errorCorrected
   | some .rejected =>
       andFacts [c.rejectionReasonsSpecified, c.certifiedRejectionCopyDelivered]
   | none => none
 
+/-- Filing an application is a citizen's right, not a duty of every elector.
+The commission's review duty is triggered only when an application is actually
+submitted. A person without active suffrage may be rejected with reasons; the
+commission must not add that person to the list. -/
 def article17Paragraph16CorrectionAssessment
     (c : Paragraph16CorrectionCase) : Assessment :=
-  allRequired
-    [ c.applicantHasActiveRight
-    , c.applicationSubmittedToPrecinctCommission
-    , article17Paragraph16Deadline c
-    , c.submittedInformationChecked
-    , c.submittedDocumentsChecked
-    , article17Paragraph16DispositionComplies c
-    ]
+  conditionalDuty c.applicationSubmittedToPrecinctCommission
+    (allRequired
+      [ article17Paragraph16Deadline c
+      , c.submittedInformationChecked
+      , c.submittedDocumentsChecked
+      , article17Paragraph16DispositionComplies c
+      ])
+
+theorem article17_p16_no_application_does_not_trigger_review_duty :
+    article17Paragraph16CorrectionAssessment
+      { applicantHasActiveRight := none
+        applicationSubmittedToPrecinctCommission := some false
+        votingDay := none
+        elapsedMinutes := none
+        votingStillOpen := none
+        submittedInformationChecked := none
+        submittedDocumentsChecked := none
+        disposition := none
+        errorCorrected := none
+        rejectionReasonsSpecified := none
+        certifiedRejectionCopyDelivered := none } = .notApplicable := by
+  rfl
+
+theorem article17_p16_ineligible_applicant_may_be_rejected_with_reasons :
+    article17Paragraph16CorrectionAssessment
+      { applicantHasActiveRight := some false
+        applicationSubmittedToPrecinctCommission := some true
+        votingDay := some false
+        elapsedMinutes := some 60
+        votingStillOpen := some true
+        submittedInformationChecked := some true
+        submittedDocumentsChecked := some true
+        disposition := some .rejected
+        errorCorrected := none
+        rejectionReasonsSpecified := some true
+        certifiedRejectionCopyDelivered := some true } = .satisfied := by
+  rfl
+
+theorem article17_p16_ineligible_applicant_must_not_be_added :
+    article17Paragraph16CorrectionAssessment
+      { applicantHasActiveRight := some false
+        applicationSubmittedToPrecinctCommission := some true
+        votingDay := some false
+        elapsedMinutes := some 60
+        votingStillOpen := some true
+        submittedInformationChecked := some true
+        submittedDocumentsChecked := some true
+        disposition := some .corrected
+        errorCorrected := some true
+        rejectionReasonsSpecified := none
+        certifiedRejectionCopyDelivered := none } = .violated := by
+  rfl
 
 theorem article17_p16_voting_day_two_hour_boundary_is_inclusive :
     article17Paragraph16Deadline

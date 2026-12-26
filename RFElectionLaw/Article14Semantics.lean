@@ -81,10 +81,40 @@ theorem article14_p2_other_subject_without_federal_grant_is_violated :
 groups are separate routes. Numeric group composition is delegated to the
 legislation expressly named by the federal provision. -/
 
+/-- Article 14(3) delegates the minimum group size to a different
+instrument depending on referendum level. The source and its applicability
+are explicit evidence; the numeric threshold is supplied by that instrument. -/
+inductive Article14MembershipThresholdSource where
+  | federalConstitutionalLaw
+  | subjectLaw
+  | other
+  deriving BEq, DecidableEq, Repr
+
+def membershipThresholdSourceMatches
+    (level : ReferendumLevel)
+    (source : Option Article14MembershipThresholdSource) : Option Bool :=
+  match level, source with
+  | .federal, some .federalConstitutionalLaw => some true
+  | .subject, some .subjectLaw => some true
+  | .local, some .subjectLaw => some true
+  | _, some _ => some false
+  | _, none => none
+
+def membershipCountMeetsThreshold
+    (actualMembers minimumRequiredMembers : Option Nat) : Option Bool :=
+  match actualMembers, minimumRequiredMembers with
+  | some actual, some minimum => some (0 < minimum && minimum ≤ actual)
+  | _, _ => none
+
 structure Paragraph3CitizenGroupEvidence where
+  level : ReferendumLevel
   originatorIsCitizenOrGroup : Option Bool
   allMembersAreRussianCitizens : Option Bool
   allMembersHaveReferendumRight : Option Bool
+  thresholdSource : Option Article14MembershipThresholdSource
+  thresholdSourceCurrentAndApplicable : Option Bool
+  minimumRequiredMembers : Option Nat
+  actualMembers : Option Nat
   groupFormationAttempted : Option Bool
   deriving Repr
 
@@ -94,12 +124,67 @@ def paragraph3CitizenGroupConditions
     [ facts.originatorIsCitizenOrGroup
     , facts.allMembersAreRussianCitizens
     , facts.allMembersHaveReferendumRight
+    , membershipThresholdSourceMatches facts.level facts.thresholdSource
+    , facts.thresholdSourceCurrentAndApplicable
+    , membershipCountMeetsThreshold facts.actualMembers facts.minimumRequiredMembers
     ]
 
 def paragraph3CitizenGroupAssessment
     (facts : Paragraph3CitizenGroupEvidence) : Assessment :=
   conditionalPermission (some true) facts.groupFormationAttempted
     (paragraph3CitizenGroupConditions facts)
+
+theorem article14_p3_citizen_group_unknown_size_rule_is_unresolved :
+    paragraph3CitizenGroupAssessment
+      { level := .subject
+        originatorIsCitizenOrGroup := some true
+        allMembersAreRussianCitizens := some true
+        allMembersHaveReferendumRight := some true
+        thresholdSource := some .subjectLaw
+        thresholdSourceCurrentAndApplicable := some true
+        minimumRequiredMembers := none
+        actualMembers := some 300
+        groupFormationAttempted := some true } = .unresolved := by
+  rfl
+
+theorem article14_p3_citizen_group_below_minimum_is_violated :
+    paragraph3CitizenGroupAssessment
+      { level := .subject
+        originatorIsCitizenOrGroup := some true
+        allMembersAreRussianCitizens := some true
+        allMembersHaveReferendumRight := some true
+        thresholdSource := some .subjectLaw
+        thresholdSourceCurrentAndApplicable := some true
+        minimumRequiredMembers := some 300
+        actualMembers := some 299
+        groupFormationAttempted := some true } = .violated := by
+  decide
+
+theorem article14_p3_citizen_group_exact_minimum_is_satisfied :
+    paragraph3CitizenGroupAssessment
+      { level := .federal
+        originatorIsCitizenOrGroup := some true
+        allMembersAreRussianCitizens := some true
+        allMembersHaveReferendumRight := some true
+        thresholdSource := some .federalConstitutionalLaw
+        thresholdSourceCurrentAndApplicable := some true
+        minimumRequiredMembers := some 300
+        actualMembers := some 300
+        groupFormationAttempted := some true } = .satisfied := by
+  decide
+
+theorem article14_p3_citizen_group_wrong_threshold_source_is_violated :
+    paragraph3CitizenGroupAssessment
+      { level := .federal
+        originatorIsCitizenOrGroup := some true
+        allMembersAreRussianCitizens := some true
+        allMembersHaveReferendumRight := some true
+        thresholdSource := some .subjectLaw
+        thresholdSourceCurrentAndApplicable := some true
+        minimumRequiredMembers := some 300
+        actualMembers := some 300
+        groupFormationAttempted := some true } = .violated := by
+  decide
 
 def associationKindAllowed
     (kind : Article14AssociationKind)

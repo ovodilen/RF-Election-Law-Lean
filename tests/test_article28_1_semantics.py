@@ -74,12 +74,18 @@ class Article28_1ExecutableSemanticsTests(unittest.TestCase):
         for declaration in (
             "article28_1Paragraph5Trigger",
             "article28_1Paragraph5DeadlineAssessment",
+            "article28_1Paragraph5ExtensionAssessment",
+            "considerationCompleted",
             "article28_1Paragraph5Assessment",
             "article28_1_p5_rights_appeal_during_campaign_is_outside_this_deadline",
             "article28_1_p5_outside_campaign_appeal_has_thirty_day_term",
             "article28_1_p5_after_results_appeal_has_thirty_day_term",
             "article28_1_p5_extension_requires_exceptional_ground_and_authority",
             "article28_1_p5_extension_cannot_exceed_thirty_days",
+            "article28_1_p5_pending_review_before_deadline_is_unresolved",
+            "article28_1_p5_pending_review_after_deadline_is_violated",
+            "article28_1_p5_lawful_ten_day_extension_allows_completion_by_day_forty",
+            "article28_1_p5_unlawful_extension_is_violated_even_if_review_is_timely",
         ):
             self.assertIn(declaration, source)
 

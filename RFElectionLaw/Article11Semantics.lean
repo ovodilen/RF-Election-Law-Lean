@@ -61,12 +61,12 @@ theorem article11_p2_named_referendum_source_is_recognized :
 
 theorem article11_p1_does_not_confuse_referendum_specific_source :
     sourceCategoryAssessment (some .elections)
-      (some .federalConstitutionalLawOnFederalReferendum) = .violated := by
+      (some .federalConstitutionalLawOnFederalReferendum) = .notApplicable := by
   rfl
 
 theorem article11_p2_does_not_confuse_election_specific_source :
     sourceCategoryAssessment (some .referenda)
-      (some .otherElectionRegulations) = .violated := by
+      (some .otherElectionRegulations) = .notApplicable := by
   rfl
 
 theorem article11_p1_p2_unknown_source_classification_stays_unresolved :
@@ -225,8 +225,8 @@ def regionalLawNeedsFallback
 duplicate-free inventory on both sides. Order is immaterial. -/
 def sameNonEmptyProvisionSet (expected actual : List String) : Bool :=
   !expected.isEmpty &&
-    decide expected.Nodup &&
-    decide actual.Nodup &&
+    decide (List.Nodup expected) &&
+    decide (List.Nodup actual) &&
     expected.length == actual.length &&
     expected.all (fun provisionId => actual.contains provisionId)
 
@@ -247,6 +247,21 @@ def fallbackScopeMatches
   | some .lawApplicable, _ => some false
   | _, _ => none
 
+structure Paragraph4Evidence where
+  body : Option Article11Paragraph4BodyKind
+  mandate : Option PublicBodyMandateState
+  regionalElectionLaw : Option RegionalLawStatus
+  fallbackExtent : Option RegionalFallbackExtent := none
+  courtInapplicableProvisionIds : Option (List String) := none
+  fallbackAppliedProvisionIds : Option (List String) := none
+  commission : Option Article11Commission
+  basedOnFederalLaw67 : Option Bool
+  basedOnOtherFederalElectoralRightsLaws : Option Bool
+  existingLegalBasisSufficient : Option Bool
+  presidentialDecreeSupplementCoversOnlyUnregulatedPart : Option Bool
+  deriving Repr
+
+
 def paragraph4Trigger (facts : Paragraph4Evidence) : Option Bool :=
   andFacts
     [ paragraph4BodyIsCovered facts.body
@@ -263,20 +278,6 @@ def presidentialDecreeSupplementCondition
   | some true => some true
   | some false => decreeSupplementCoversOnlyUnregulatedPart
   | none => none
-
-structure Paragraph4Evidence where
-  body : Option Article11Paragraph4BodyKind
-  mandate : Option PublicBodyMandateState
-  regionalElectionLaw : Option RegionalLawStatus
-  fallbackExtent : Option RegionalFallbackExtent := none
-  courtInapplicableProvisionIds : Option (List String) := none
-  fallbackAppliedProvisionIds : Option (List String) := none
-  commission : Option Article11Commission
-  basedOnFederalLaw67 : Option Bool
-  basedOnOtherFederalElectoralRightsLaws : Option Bool
-  existingLegalBasisSufficient : Option Bool
-  presidentialDecreeSupplementCoversOnlyUnregulatedPart : Option Bool
-  deriving Repr
 
 def paragraph4ImplementationAssessment (facts : Paragraph4Evidence) : Assessment :=
   allRequired

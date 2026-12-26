@@ -231,6 +231,43 @@ theorem article18_p2_partial_territory_requires_its_boundaries :
     article18RequiredWhen (some false) none = some true := by
   decide
 
+theorem article18_p2_missing_commission_submission_is_a_breach :
+    article18Paragraph2Assessment
+      { schemeIsRequiredForThisElection := some true
+        schemeTermYears := 10
+        alternativeTermEstablishedByFederalLaw := some false
+        alternativeTermYears := none
+        schemeDeterminedByOrganizingElectionCommission := some true
+        basedOnArticle16Paragraph10RegistrationData := some true
+        districtBoundariesShown := some true
+        territorialUnitsOrMunicipalitiesOrSettlementsListed := some true
+        containsPartOfTerritorialUnit := some false
+        partialTerritoryBoundariesShown := none
+        districtNumbersShown := some true
+        electorCountsShown := some true
+        containsMultiMemberDistricts := some false
+        mandatesShownForEveryMultiMemberDistrict := none
+        schemeDeterminedAtLeast80DaysBeforeOldSchemeExpiry := some true
+        schemeApprovedAtLeast20DaysBeforeOldSchemeExpiry := some true } = .satisfied ∧
+    article18Paragraph2Assessment
+      { schemeIsRequiredForThisElection := some true
+        schemeTermYears := 10
+        alternativeTermEstablishedByFederalLaw := some false
+        alternativeTermYears := none
+        schemeDeterminedByOrganizingElectionCommission := some false
+        basedOnArticle16Paragraph10RegistrationData := some true
+        districtBoundariesShown := some true
+        territorialUnitsOrMunicipalitiesOrSettlementsListed := some true
+        containsPartOfTerritorialUnit := some false
+        partialTerritoryBoundariesShown := none
+        districtNumbersShown := some true
+        electorCountsShown := some true
+        containsMultiMemberDistricts := some false
+        mandatesShownForEveryMultiMemberDistrict := none
+        schemeDeterminedAtLeast80DaysBeforeOldSchemeExpiry := some true
+        schemeApprovedAtLeast20DaysBeforeOldSchemeExpiry := some true } = .violated := by
+  decide
+
 structure Paragraph3Case where
   representativeBodyFailedToApproveByParagraph2Deadline : Option Bool
   organizingCommissionApprovedWithinOneCalendarMonthAfterDeadline : Option Bool
@@ -584,6 +621,19 @@ theorem article18_p71_commission_fallback_is_after_the_thirty_day_period :
       .violated := by
   decide
 
+theorem article18_p71_representative_body_approval_requires_commission_proposal :
+    article18Paragraph7_1Assessment
+      { existingSchemeCannotBeAppliedDueToListedChange := some true
+        representativeBodyApprovedReplacementWithin30Days := some true
+        representativeBodyApprovalWasOnOrganizingCommissionProposal := some true
+        commissionApprovedReplacementWithin10DaysAfterBodyDeadline := none } = .satisfied ∧
+    article18Paragraph7_1Assessment
+      { existingSchemeCannotBeAppliedDueToListedChange := some true
+        representativeBodyApprovedReplacementWithin30Days := some true
+        representativeBodyApprovalWasOnOrganizingCommissionProposal := some false
+        commissionApprovedReplacementWithin10DaysAfterBodyDeadline := none } = .violated := by
+  decide
+
 /-! Paragraph 7.2: the monitoring date is 1 July of the year preceding the
 year of main elections. The statutory thresholds are strict (>20%, or >40%
 in legally qualifying remote/indigenous territories). The nine-month deadline
@@ -667,6 +717,44 @@ theorem article18_p72_more_than_half_districts_test_is_strict :
     article18MoreThanHalfOfDistrictsRequireBoundaryChange 10 6 = some true ∧
     article18MoreThanHalfOfDistrictsRequireBoundaryChange 0 0 = none ∧
     article18MoreThanHalfOfDistrictsRequireBoundaryChange 10 11 = none := by
+  decide
+
+theorem article18_p72_neighbouring_district_changes_must_be_caused_and_compliant :
+    article18Paragraph7_2BoundaryScope
+      { mainElectionScheduled := some true
+        assessedOnFirstJulyOfYearBeforeMainElection := some true
+        absoluteDeviationFromAverageNorm := 250
+        averageRepresentationNorm := 1000
+        remoteOrIndigenousTerritoryQualifiesUnderLaw := some false
+        onlyNonCompliantDistrictsChanged := some true
+        otherDistrictBoundariesChanged := some true
+        otherDistrictBoundariesChangedAsConsequenceOfRequiredChanges := some false
+        otherChangedDistrictsAlsoComplyWithParagraph4 := some true
+        totalDistrictCount := 10
+        districtsRequiringBoundaryChange := 1
+        representativeBodyChangesWereOnOrganizingCommissionProposal := some true
+        newSchemeApprovedWhenMoreThanHalfRequireChange := none
+        representativeBodyCompletedChangesAtLeastNineCalendarMonthsBeforeVoting := some true
+        commissionCompletedChangesWithin30DaysAfterMissedDeadline := none } = some false := by
+  decide
+
+theorem article18_p72_new_scheme_is_required_when_more_than_half_need_change :
+    article18Paragraph7_2BoundaryScope
+      { mainElectionScheduled := some true
+        assessedOnFirstJulyOfYearBeforeMainElection := some true
+        absoluteDeviationFromAverageNorm := 250
+        averageRepresentationNorm := 1000
+        remoteOrIndigenousTerritoryQualifiesUnderLaw := some false
+        onlyNonCompliantDistrictsChanged := some true
+        otherDistrictBoundariesChanged := some false
+        otherDistrictBoundariesChangedAsConsequenceOfRequiredChanges := none
+        otherChangedDistrictsAlsoComplyWithParagraph4 := none
+        totalDistrictCount := 10
+        districtsRequiringBoundaryChange := 6
+        representativeBodyChangesWereOnOrganizingCommissionProposal := some true
+        newSchemeApprovedWhenMoreThanHalfRequireChange := some false
+        representativeBodyCompletedChangesAtLeastNineCalendarMonthsBeforeVoting := some true
+        commissionCompletedChangesWithin30DaysAfterMissedDeadline := none } = some false := by
   decide
 
 /-! Paragraph 8: the five-mandate ceiling is waived only for the two named

@@ -127,6 +127,7 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "def paragraph2Assessment",
             "def paragraph3Assessment",
             "article16_p2_unknown_authority_stays_unresolved",
+            "article16_p2_known_other_authority_is_violated",
             "def paragraph4Assessment",
             "def paragraph5Assessment",
             "def paragraph6Assessment",
@@ -157,6 +158,8 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
         self.assertIn(
             "authority : Option Article16MunicipalRegistrationAuthority", article16
         )
+        self.assertIn("| some .other => some false", article16)
+        self.assertIn("authority := some .other", article16)
         for source in (article13, article15, article16):
             self.assertIn("| none => none", source)
             self.assertIn("authority := none", source)

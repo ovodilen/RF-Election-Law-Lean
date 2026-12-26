@@ -1,0 +1,100 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from audit_lean_proofs import audit, declaration_records
+
+
+class LeanProofAuditTests(unittest.TestCase):
+    def test_comments_and_strings_do_not_create_declarations(self):
+        source = '''
+/- theorem fake_comment : True := by sorry
+   /- lemma fake_nested : True := by trivial -/
+-/
+-- theorem fake_line : True := by decide
+def text : String := "theorem fake_string : True := by rfl"
+theorem real_proof : True := by trivial
+'''
+        records = declaration_records(Path("Example.lean"), source)
+        self.assertEqual([row["name"] for row in records], ["real_proof"])
+
+    def test_classifies_direct_evaluation_simplification_and_construction(self):
+        source = '''
+theorem by_decide : 2 + 2 = 4 := by decide
+
+theorem by_simp : (True ∧ True) := by simp
+
+theorem by_construct (h : True) : True := by
+  exact h
+'''
+        records = declaration_records(Path("Example.lean"), source)
+        self.assertEqual(
+            [row["proof_form"] for row in records],
+            ["direct_evaluation", "simplification", "construction"],
+        )
+
+    def test_tracks_explicit_hypothesis_use_and_structural_candidates(self):
+        source = '''
+theorem coverage_valid (items : List Nat) (hValid : items.length = 2) :
+    items.length = 2 := by
+  exact hValid
+
+theorem assumption_not_referenced (hPremise : True) : True := by
+  trivial
+'''
+        records = declaration_records(Path("Example.lean"), source)
+        self.assertTrue(records[0]["structural_check_candidate"])
+        self.assertEqual(records[0]["named_hypotheses"], ["hValid"])
+        self.assertEqual(records[0]["referenced_hypotheses"], ["hValid"])
+        self.assertEqual(records[1]["unreferenced_named_hypotheses"], ["hPremise"])
+
+    def test_declaration_boundaries_do_not_leak_the_next_proof_body(self):
+        source = '''
+namespace Sample
+
+theorem first : True := by
+  trivial
+
+def helper : Nat := 7
+
+lemma second : True := by decide
+
+end Sample
+'''
+        records = declaration_records(Path("Example.lean"), source)
+        self.assertEqual([row["name"] for row in records], ["first", "second"])
+        self.assertEqual(
+            [row["proof_form"] for row in records],
+            ["direct_evaluation", "direct_evaluation"],
+        )
+
+    def test_scans_nested_lean_files_and_ignores_build_directories(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "RFElectionLaw").mkdir()
+            (root / "RFElectionLaw" / "One.lean").write_text(
+                "theorem one : True := by trivial\n", encoding="utf-8"
+            )
+            nested = root / "RFElectionLaw" / "Nested"
+            nested.mkdir()
+            (nested / "Two.lean").write_text(
+                "lemma two : True := by decide\n", encoding="utf-8"
+            )
+            (root / ".lake").mkdir()
+            (root / ".lake" / "Generated.lean").write_text(
+                "theorem ignored : True := by sorry\n", encoding="utf-8"
+            )
+            report = audit(root)
+            self.assertEqual(report["files_scanned"], 2)
+            self.assertEqual(report["declarations"]["total"], 2)
+            self.assertEqual(report["declarations"]["theorem"], 1)
+            self.assertEqual(report["declarations"]["lemma"], 1)
+            self.assertEqual(report["signals"]["sorry_or_admit_tokens_in_lean_code"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

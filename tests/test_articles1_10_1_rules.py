@@ -67,7 +67,7 @@ class Articles1To10_1Tests(unittest.TestCase):
         self.assertIn("105", exporter.PROOFS["10¹"][-1])
         self.assertIn("18", exporter.PROOFS["4"][-1])
 
-    def test_quotes_are_prefixes_and_no_technical_ids_are_inserted(self):
+    def test_quotes_store_complete_provisions_and_no_technical_ids_are_inserted(self):
         for article, unit in self.rows:
             self.assertEqual(unit["quote"], unit["what"], unit["provision_id"])
             self.assertFalse(unit["technical_id"], unit["provision_id"])

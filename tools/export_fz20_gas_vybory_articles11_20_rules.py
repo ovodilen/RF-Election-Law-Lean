@@ -289,7 +289,7 @@ def load_metadata(root: Path) -> dict:
             if recorded["rule_kind"] != parsed["rule_kind"]:
                 raise ValueError(f"{recorded['provision_id']}: classification differs from deterministic classifier")
             if recorded["quote"] != recorded["what"]:
-                raise ValueError(f"{recorded['provision_id']}: quote prefix mismatch")
+                raise ValueError(f"{recorded['provision_id']}: quote differs from source text")
             all_ids.add(recorded["provision_id"])
             total += 1
             if recorded["status"] == "active":

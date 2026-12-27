@@ -62,7 +62,7 @@ class DumaArticles101To104Tests(unittest.TestCase):
         self.assertTrue(all(x["status"] == "secondary_reference_pointer_only"
                             for x in self.data["current_text_cross_checks"].values()))
 
-    def test_quotes_are_prefixes_and_rule_families_are_specific(self):
+    def test_quotes_store_complete_provisions_and_rule_families_are_specific(self):
         for article, unit in self.rows:
             self.assertEqual(unit["quote"], unit["what"], unit["provision_id"])
         self.assertEqual(exporter.FAMILY["103"], "repeal_of_previous_election_legislation")

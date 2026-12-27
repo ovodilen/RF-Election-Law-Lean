@@ -236,6 +236,17 @@ theorem article14_p3_federal_association_route_is_not_applicable :
         nominationAttempted := some false } = .notApplicable := by
   rfl
 
+theorem article14_p3_unknown_federal_association_attempt_stays_unresolved :
+    paragraph3AssociationAssessment
+      { level := .federal
+        kind := some .electoralAssociation
+        charterProvidesElectionOrReferendumParticipation := some true
+        registeredUnderFederalLaw := some true
+        registeredAtSameOrHigherLevel := some true
+        registeredAtLeastOneYearBeforeGroupFormation := some true
+        nominationAttempted := none } = .unresolved := by
+  rfl
+
 theorem article14_p3_missing_registration_date_is_unresolved :
     paragraph3AssociationAssessment
       { level := .subject

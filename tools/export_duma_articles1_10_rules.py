@@ -31,12 +31,12 @@ def extract_articles(text):
   if note: body=body[:note.start()].strip()
   marks=list(PART.finditer(body)); units=[]
   if not marks:
-   units.append({"provision_id":f"article-{article}/body","part":"body","what":body,"quote":strip_markup(body)[:125],"technical_id":True})
+   units.append({"provision_id":f"article-{article}/body","part":"body","what":body,"quote":strip_markup(body),"technical_id":True})
   else:
    for j,mark in enumerate(marks):
     part=mark.group(1)+(f".{mark.group(2)}" if mark.group(2) else "")
     value=body[mark.start():marks[j+1].start() if j+1<len(marks) else len(body)].strip()
-    units.append({"provision_id":f"article-{article}/paragraph-{part}","part":part,"what":value,"quote":strip_markup(value)[:125],"technical_id":bool(mark.group(2))})
+    units.append({"provision_id":f"article-{article}/paragraph-{part}","part":part,"what":value,"quote":strip_markup(value),"technical_id":bool(mark.group(2))})
   found[article]={"title":m.group(3).strip(),"units":units,"editorial_note":editorial}
  if set(found)!=set(ARTICLES): raise ValueError(f"Articles 1–10 not all found: {sorted(found)}")
  return found

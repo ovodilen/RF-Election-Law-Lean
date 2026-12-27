@@ -43,7 +43,7 @@ def git_blob_sha1(payload: bytes) -> str:
 def make_unit(article: str, provision_id: str, part: str | None, node_type: str, kind: str, raw: str) -> dict:
  what = strip_markup(raw)
  return {"provision_id": provision_id, "part": part, "node_type": node_type, "status": "active",
-         "rule_kind": kind, "actor": ACTORS[article], "what": what, "quote": what[:125], "technical_id": False}
+         "rule_kind": kind, "actor": ACTORS[article], "what": what, "quote": what, "technical_id": False}
 
 def extract_articles(text: str) -> dict:
  matches = list(HEADER.finditer(text))

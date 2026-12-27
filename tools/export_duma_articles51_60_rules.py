@@ -122,7 +122,7 @@ def extract_articles(text: str) -> dict:
                 "rule_kind":classify(body),
                 "actor":ACTORS[article],
                 "what":body,
-                "quote":strip_markup(body)[:125],
+                "quote":strip_markup(body),
                 "technical_id":True,
             })
         else:
@@ -138,7 +138,7 @@ def extract_articles(text: str) -> dict:
                     "rule_kind":classify(value),
                     "actor":ACTORS[article],
                     "what":value,
-                    "quote":strip_markup(value)[:125],
+                    "quote":strip_markup(value),
                     "technical_id":"." in number,
                 })
         if article == "57" and len(units) == 1 and units[0]["part"] == "body":

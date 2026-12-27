@@ -145,7 +145,7 @@ def extract_articles(text: str) -> dict:
                 "rule_kind":classify(value),
                 "actor":ACTORS[article],
                 "what":value,
-                "quote":strip_markup(value)[:125],
+                "quote":strip_markup(value),
                 "technical_id":"." in number or "-" in number,
             })
         found[article] = {"title":match.group(3).strip(),"units":units,"editorial_note":editorial_note}

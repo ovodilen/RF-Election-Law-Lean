@@ -65,7 +65,7 @@ def extract_articles(text: str) -> dict:
             units.append({
                 "provision_id": f"article-{article}/chapeau", "part": "chapeau", "node_type": "chapeau",
                 "status": "active", "rule_kind": "procedure", "actor": "",
-                "what": chapeau, "quote": strip_markup(chapeau)[:125], "technical_id": True,
+                "what": chapeau, "quote": strip_markup(chapeau), "technical_id": True,
             })
             for item_index, item in enumerate(items):
                 number = item.group(1)
@@ -74,7 +74,7 @@ def extract_articles(text: str) -> dict:
                 units.append({
                     "provision_id": f"article-{article}/item-{number}", "part": f"item-{number}", "node_type": "item",
                     "status": status, "rule_kind": "power", "actor": "",
-                    "what": value, "quote": strip_markup(value)[:125], "technical_id": False,
+                    "what": value, "quote": strip_markup(value), "technical_id": False,
                 })
         else:
             parts = list(PART.finditer(body))
@@ -82,7 +82,7 @@ def extract_articles(text: str) -> dict:
                 units.append({
                     "provision_id": f"article-{article}/body", "part": "body", "node_type": "body",
                     "status": "active", "rule_kind": "procedure", "actor": "",
-                    "what": body, "quote": strip_markup(body)[:125], "technical_id": True,
+                    "what": body, "quote": strip_markup(body), "technical_id": True,
                 })
             else:
                 for part_index, part_match in enumerate(parts):
@@ -92,7 +92,7 @@ def extract_articles(text: str) -> dict:
                     units.append({
                         "provision_id": f"article-{article}/paragraph-{number}", "part": number, "node_type": "paragraph",
                         "status": status, "rule_kind": "procedure", "actor": "",
-                        "what": value, "quote": strip_markup(value)[:125], "technical_id": bool(part_match.group(2)),
+                        "what": value, "quote": strip_markup(value), "technical_id": bool(part_match.group(2)),
                     })
         found[article] = {"title": match.group(3).strip(), "units": units, "heading_note": heading_note, "editorial_note": editorial_note}
     if set(found) != set(ARTICLES):

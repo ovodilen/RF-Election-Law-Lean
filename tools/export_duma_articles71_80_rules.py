@@ -57,13 +57,13 @@ def extract_articles(text: str) -> dict:
             if article not in ("77","80"): raise ValueError(f"Article {article}: unnumbered body is not expected")
             what=strip_markup(body)
             status="repealed" if re.match(r"^\(?Статья\s+утратила\s+силу(?:\s|-)",what,re.I) else "active"
-            units.append({"provision_id":f"article-{article}/body","part":None,"node_type":"article_body","status":status,"rule_kind":classify(body),"actor":ACTORS[article],"what":what,"quote":what[:125],"technical_id":False})
+            units.append({"provision_id":f"article-{article}/body","part":None,"node_type":"article_body","status":status,"rule_kind":classify(body),"actor":ACTORS[article],"what":what,"quote":what,"technical_id":False})
         else:
             for j,part_match in enumerate(parts):
                 number=part_match.group(1)+(f".{part_match.group(2)}" if part_match.group(2) else "")
                 raw_part=body[part_match.start():parts[j+1].start() if j+1<len(parts) else len(body)].strip()
                 what=strip_markup(raw_part)
-                units.append({"provision_id":f"article-{article}/paragraph-{number}","part":number,"node_type":"paragraph","status":"repealed" if whole_part_repealed(raw_part) else "active","rule_kind":classify(raw_part),"actor":ACTORS[article],"what":what,"quote":what[:125],"technical_id":"." in number or "-" in number})
+                units.append({"provision_id":f"article-{article}/paragraph-{number}","part":number,"node_type":"paragraph","status":"repealed" if whole_part_repealed(raw_part) else "active","rule_kind":classify(raw_part),"actor":ACTORS[article],"what":what,"quote":what,"technical_id":"." in number or "-" in number})
         found[article]={"title":match.group(3).strip(),"units":units,"editorial_note":editorial_note}
     if set(found)!=set(ARTICLES): raise ValueError(f"Article extraction failed: {sorted(found)}")
     return found

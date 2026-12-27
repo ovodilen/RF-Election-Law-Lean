@@ -68,7 +68,7 @@ def extract_articles(text: str) -> dict:
             units.append({
                 "provision_id": f"article-{article}/body", "part": "body",
                 "status": "active", "rule_kind": "other", "actor": "",
-                "what": body, "quote": (strip_markup(body).split(" (В редакции", 1)[0].strip() if article == "13" else strip_markup(body)[:125]), "technical_id": True,
+                "what": body, "quote": (strip_markup(body).split(" (В редакции", 1)[0].strip() if article == "13" else strip_markup(body)), "technical_id": True,
             })
         else:
             for j, mark in enumerate(marks):
@@ -78,7 +78,7 @@ def extract_articles(text: str) -> dict:
                 units.append({
                     "provision_id": f"article-{article}/paragraph-{part}", "part": part,
                     "status": status, "rule_kind": "other", "actor": "",
-                    "what": value, "quote": strip_markup(value)[:125],
+                    "what": value, "quote": strip_markup(value),
                     "technical_id": bool(mark.group(2)),
                 })
         found[article] = {"title": match.group(3).strip(), "units": units, "heading_note": heading_note, "editorial_note": editorial}

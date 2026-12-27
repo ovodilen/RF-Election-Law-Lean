@@ -127,7 +127,7 @@ def extract_articles(blocks):
                                   "status": "active", "rule_kind": classify(article, "\n".join(body)),
                                   "actor": ACTORS[article], "what": "\n".join(body)})
         for unit in units:
-            unit["quote"] = unit["what"][:125]
+            unit["quote"] = unit["what"]
             unit["technical_id"] = False
         found[article] = {"title": title, "units": units, "editorial_notes": notes}
     if set(found) != set(ARTICLES):

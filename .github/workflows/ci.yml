@@ -104,6 +104,29 @@ jobs:
       - run: python tools/export_tver_local_referendum_articles61_64_rules.py --check
       - run: python tools/export_articles35_37_rules.py
       - run: python tools/export_article38_rules.py
+      - run: python tools/export_articles1_10_1_rules.py
+      - run: python tools/export_article12_rules.py
+      - run: python tools/export_fkz5_articles1_10_rules.py
+      - run: python tools/export_duma_articles1_10_rules.py
+      - run: python tools/export_duma_articles11_20_rules.py
+      - run: python tools/export_duma_articles21_30_rules.py
+      - run: python tools/export_duma_articles31_40_rules.py
+      - run: python tools/export_duma_articles41_50_rules.py
+      - run: python tools/export_duma_articles51_60_rules.py
+      - run: python tools/export_duma_articles61_70_rules.py
+      - run: python tools/export_duma_articles71_80_rules.py
+      - run: python tools/export_duma_articles81_90_rules.py
+      - run: python tools/export_duma_articles91_100_rules.py
+      - run: python tools/export_duma_articles101_104_rules.py
+      - run: python tools/export_presidential_articles1_10_rules.py
+      - run: python tools/export_presidential_articles11_20_rules.py
+      - run: python tools/export_presidential_articles21_30_rules.py
+      - run: python tools/export_presidential_articles31_40_rules.py
+      - run: python tools/export_presidential_articles41_50_rules.py
+      - run: python tools/export_presidential_articles51_60_rules.py
+      - run: python tools/export_presidential_articles61_70_rules.py
+      - run: python tools/export_presidential_articles71_80_rules.py
+      - run: python tools/export_presidential_articles81_88_rules.py
       - name: Verify quote migration remains complete
         run: python tools/expand_truncated_quotes.py --check
       - run: python tools/check_lean_module_coverage.py
@@ -139,22 +162,17 @@ jobs:
           path: lean-generated-sources.tar.gz
           if-no-files-found: error
 
-      - name: Commit generated Federal 67-FZ Articles 35 and 38 outputs
+      - name: Commit generated legal exports after quotation migration
         if: github.event_name == 'push' && github.ref_type == 'branch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add RFElectionLaw/Article35.lean RFElectionLaw/Article35_1.lean RFElectionLaw/Article36.lean RFElectionLaw/Article37.lean RFElectionLaw/Article38.lean results/article35-rules.jsonl results/article35_1-rules.jsonl results/article36-rules.jsonl results/article37-rules.jsonl results/article38-rules.jsonl results/article35-rules.csv results/article35_1-rules.csv results/article36-rules.csv results/article37-rules.csv results/article38-rules.csv results/article35-summary.json results/article35_1-summary.json results/article36-summary.json results/article37-summary.json results/article38-summary.json results/articles35-37-summary.json
-          if test -f /tmp/quote-expansion-files.txt; then
-            while IFS= read -r path; do
-              test -n "$path" && git add "$path"
-            done < /tmp/quote-expansion-files.txt
-          fi
+          git add -u
           if git diff --cached --quiet; then
-            echo "Generated Federal 67-FZ Article 35/38 outputs are already committed."
+            echo "Generated legal exports are already committed."
             exit 0
           fi
-          git commit -m "Update generated legal quotations and Article 35/38 outputs"
+          git commit -m "Regenerate legal exports after quotation migration"
           git push
       - uses: actions/upload-artifact@v4
         with:
@@ -742,10 +760,14 @@ jobs:
         run: lake build RFElectionLaw
 
   inventory:
+    needs: [lean]
+    if: always() && (needs.lean.result == 'success' || needs.lean.result == 'skipped')
     name: Inventory validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -992,11 +1014,8 @@ jobs:
       - run: git diff --exit-code -- data/tver_code_articles71_80_metadata.json RFElectionLaw/TverElectionCode/Articles71_80.lean results/tver-code-articles71-80-rules.jsonl results/tver-code-articles71-80-rules.csv results/tver-code-articles71-80-editorial-notes.jsonl results/tver-code-articles71-80-status-references.jsonl results/tver-code-articles71-80-summary.json results/tver-code-articles71-80-repealed-sections.jsonl
       - run: git diff --exit-code -- data/tver_code_articles81_90_metadata.json RFElectionLaw/TverElectionCode/Articles81_90.lean results/tver-code-articles81-90-rules.jsonl results/tver-code-articles81-90-rules.csv results/tver-code-articles81-90-editorial-notes.jsonl results/tver-code-articles81-90-status-references.jsonl results/tver-code-articles81-90-boundary-headings.jsonl results/tver-code-articles81-90-summary.json
       - run: git diff --exit-code -- RFElectionLaw/TverElectionCode/Articles91_100.lean
-      - name: Restore source-metadata quotations before inventory tests
-        run: |
-          python -m unittest tests.test_expand_truncated_quotes -v
-          python tools/expand_truncated_quotes.py --write --manifest-file /tmp/quote-expansion-files.txt
-          python tools/expand_truncated_quotes.py --check
+      - name: Verify source-metadata quotations are current
+        run: python tools/expand_truncated_quotes.py --check
       - run: python -m unittest discover -s tests -p "test_*.py" -v
       - run: python tools/validate_inventory.py
       - run: python tools/validate_coverage.py

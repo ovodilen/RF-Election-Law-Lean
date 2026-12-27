@@ -102,6 +102,7 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "article15_p5_is_only_applicable_to_local_referenda",
             "article15_p6_local_exact_45_day_lead_time_is_satisfied",
             "article15_p7_delay_over_90_days_is_violated",
+            "article15_p7_unknown_federal_postponement_action_stays_unresolved",
             "article15_p8_publication_on_fifth_day_is_satisfied",
         ):
             with self.subTest(declaration=declaration):

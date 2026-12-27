@@ -142,14 +142,8 @@ jobs:
             lean-proof-audit.json
             lean-proof-audit.md
           if-no-files-found: error
-      - name: Configure Lean toolchain without building
-        uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
+      - name: Install pinned Lean toolchain with retries
+        run: bash tools/install_lean_toolchain.sh
       - name: Test and report the balanced shard plan
         run: |
           python -m unittest tests.test_lean_build_shard -v
@@ -701,13 +695,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
+      - name: Install pinned Lean toolchain with retries
+        run: bash tools/install_lean_toolchain.sh
       - uses: actions/download-artifact@v4
         with:
           name: lean-generated-sources
@@ -733,13 +722,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
+      - name: Install pinned Lean toolchain with retries
+        run: bash tools/install_lean_toolchain.sh
       - uses: actions/download-artifact@v4
         with:
           name: lean-generated-sources

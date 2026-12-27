@@ -992,6 +992,11 @@ jobs:
       - run: git diff --exit-code -- data/tver_code_articles71_80_metadata.json RFElectionLaw/TverElectionCode/Articles71_80.lean results/tver-code-articles71-80-rules.jsonl results/tver-code-articles71-80-rules.csv results/tver-code-articles71-80-editorial-notes.jsonl results/tver-code-articles71-80-status-references.jsonl results/tver-code-articles71-80-summary.json results/tver-code-articles71-80-repealed-sections.jsonl
       - run: git diff --exit-code -- data/tver_code_articles81_90_metadata.json RFElectionLaw/TverElectionCode/Articles81_90.lean results/tver-code-articles81-90-rules.jsonl results/tver-code-articles81-90-rules.csv results/tver-code-articles81-90-editorial-notes.jsonl results/tver-code-articles81-90-status-references.jsonl results/tver-code-articles81-90-boundary-headings.jsonl results/tver-code-articles81-90-summary.json
       - run: git diff --exit-code -- RFElectionLaw/TverElectionCode/Articles91_100.lean
+      - name: Restore source-metadata quotations before inventory tests
+        run: |
+          python -m unittest tests.test_expand_truncated_quotes -v
+          python tools/expand_truncated_quotes.py --write --manifest-file /tmp/quote-expansion-files.txt
+          python tools/expand_truncated_quotes.py --check
       - run: python -m unittest discover -s tests -p "test_*.py" -v
       - run: python tools/validate_inventory.py
       - run: python tools/validate_coverage.py

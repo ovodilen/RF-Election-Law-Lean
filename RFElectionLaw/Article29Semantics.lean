@@ -384,10 +384,8 @@ def article29Paragraph6aResignationAllowed
   | some true =>
       if facts.daysBeforeFirstVotingDay > 10 then some true
       else
-        match facts.resultsDetermined with
-        | some true => some true
-        | some false => facts.forcedBySevereIllnessOfMemberOrCloseRelative
-        | none => none
+        article29OrFact facts.resultsDetermined
+          facts.forcedBySevereIllnessOfMemberOrCloseRelative
 
 def article29Paragraph6aAssessment
     (facts : Article29ResignationFacts) : Article29Assessment :=
@@ -1884,6 +1882,14 @@ theorem article29_p6a_unknown_results_status_stays_unresolved :
         daysBeforeFirstVotingDay := 10
         resultsDetermined := none
         forcedBySevereIllnessOfMemberOrCloseRelative := some false } = .unresolved := by
+  rfl
+
+theorem article29_p6a_severe_illness_exception_overrides_unknown_results_status :
+    article29Paragraph6aAssessment
+      { writtenResignationSubmitted := some true
+        daysBeforeFirstVotingDay := 10
+        resultsDetermined := none
+        forcedBySevereIllnessOfMemberOrCloseRelative := some true } = .satisfied := by
   rfl
 
 theorem article29_p13_unknown_fulltime_choice_stays_unresolved :

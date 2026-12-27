@@ -127,6 +127,14 @@ theorem article13_p2_known_other_authority_remains_violated :
         refusalMade := some true } = .violated := by
   rfl
 
+theorem article13_p2_unknown_refusal_by_unauthorized_authority_stays_unresolved :
+    paragraph2RefusalAssessment
+      { authority := some .other
+        authorizedToAppointThisReferendum := some false
+        initiativeViolatesApplicablePreparationOrConductActs := none
+        refusalMade := none } = .unresolved := by
+  rfl
+
 theorem article13_p2_refusal_by_unnamed_authority_is_violated :
     paragraph2RefusalAssessment
       { authority := some .other

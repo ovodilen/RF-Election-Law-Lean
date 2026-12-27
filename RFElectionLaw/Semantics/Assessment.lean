@@ -94,7 +94,9 @@ def conditionalDuty (trigger performance : Option Bool) : Assessment :=
   | none => .unresolved
 
 /-- A permission is checked only when exercised. Exercising it without its
-statutory trigger or conditions is a breach; not exercising it is not. -/
+statutory trigger or conditions is a breach; a known non-exercise is not.
+An unknown action status remains unresolved even when the trigger is absent:
+the missing fact may conceal an action taken without permission. -/
 def conditionalPermission
     (trigger actionTaken conditionsMet : Option Bool) : Assessment :=
   match actionTaken with
@@ -104,10 +106,7 @@ def conditionalPermission
       | some true => assessmentOf conditionsMet
       | some false => .violated
       | none => .unresolved
-  | none =>
-      match trigger with
-      | some false => .notApplicable
-      | _ => .unresolved
+  | none => .unresolved
 
 /-- A prohibition is complied with when its trigger is absent or the
 prohibited action did not occur. -/
@@ -173,6 +172,10 @@ theorem conditional_permission_not_exercised_is_not_a_breach :
 
 theorem conditional_permission_exercised_without_trigger_is_violated :
     conditionalPermission (some false) (some true) none = .violated := by
+  rfl
+
+theorem conditional_permission_unknown_action_without_trigger_stays_unresolved :
+    conditionalPermission (some false) none none = .unresolved := by
   rfl
 
 theorem prohibition_unknown_trigger_stays_unresolved :

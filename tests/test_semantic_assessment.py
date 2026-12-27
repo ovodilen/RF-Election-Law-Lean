@@ -27,6 +27,7 @@ class SharedAssessmentTests(unittest.TestCase):
             "conditional_duty_unknown_trigger_stays_unresolved",
             "conditional_permission_not_exercised_is_not_a_breach",
             "conditional_permission_exercised_without_trigger_is_violated",
+            "conditional_permission_unknown_action_without_trigger_stays_unresolved",
             "prohibition_unknown_trigger_stays_unresolved",
             "prohibition_known_trigger_with_no_action_is_satisfied",
             "numeric_boundaries_keep_unknown_values",

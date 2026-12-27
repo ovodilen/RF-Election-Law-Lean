@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from expand_truncated_quotes import migrate
+from expand_truncated_quotes import complete_text, migrate
 
 
 class ExpandTruncatedQuotesTests(unittest.TestCase):
@@ -98,6 +98,18 @@ class ExpandTruncatedQuotesTests(unittest.TestCase):
             self.assertEqual(rows[1]["quote"], "Y" * 125)
             self.assertEqual(report["metadata_quotes_expanded"], 1)
             self.assertEqual(report["files_changed"], ["data/sample_metadata.json"])
+
+    def test_duma_quotes_match_the_duma_exporter_normalizer(self):
+        value = "7. Requirement:<sup>1</sup>\n\n1) first item;\n\n2) second&nbsp;item."
+        expected = "7. Requirement: 1 1) first item; 2) second item."
+        self.assertEqual(
+            complete_text({"act_id": "fz-20-2014-gd", "what": value}),
+            expected,
+        )
+
+    def test_non_duma_quotes_preserve_parser_whitespace_and_amendment_notes(self):
+        value = "1. First line.\n\nSecond line. (В редакции Федерального закона)"
+        self.assertEqual(complete_text({"act_id": "fz-19-2003", "what": value}), value)
 
     def test_check_mode_does_not_modify_files(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -10,7 +10,7 @@ Embedded HTML SHA-256: eef2c087b38d34a2c924053ebb91f17d010d88a24145c5881cd1a8376
 Edition reported in supplied export: 2026-07-26.
 The MHTML was supplied by the user and reportedly retrieved over HTTP; the portal server was not authenticated by TLS.
 SHA-256 proves identity with the archived supplied bytes, not official server origin.
-Full provision text is retained in Norm.what; quote is a 125-character prefix.
+Norm.quote stores the complete operative text parsed from the source.
 Actor hints and NormKind classifications are provisional; external facts are not inferred.
 Article 2 has a chapeau and 69 definition items; four are repealed.
 Superscripted statutory numbers are preserved; nested lists remain inside their parent provisions.

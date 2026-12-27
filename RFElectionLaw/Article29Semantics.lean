@@ -162,11 +162,28 @@ def article29NotFact : Option Bool → Option Bool
   | none => none
 
 /-- A conditional duty is inactive only when its trigger is known false. -/
+/-- A conditional duty is inactive when its trigger is known false.
+When the trigger is unknown but compliance is established, the conditional
+requirement is still satisfied; a known failure with an unknown trigger stays
+unresolved because the duty may not have applied. -/
 def article29RequiredWhen (trigger requirement : Option Bool) : Option Bool :=
-  match trigger with
-  | some false => some true
-  | some true => requirement
-  | none => none
+  match trigger, requirement with
+  | some false, _ => some true
+  | some true, fact => fact
+  | none, some true => some true
+  | none, some false | none, none => none
+
+theorem article29_required_when_unknown_trigger_with_compliance_is_satisfied :
+    article29RequiredWhen none (some true) = some true := by
+  rfl
+
+theorem article29_required_when_unknown_trigger_with_failure_stays_unresolved :
+    article29RequiredWhen none (some false) = none := by
+  rfl
+
+theorem article29_required_when_unknown_trigger_with_unknown_requirement_stays_unresolved :
+    article29RequiredWhen none none = none := by
+  rfl
 
 /-- A court-recognized exception defeats a prohibition only when established. -/
 def article29ExceptWhen (prohibition exception : Option Bool) : Option Bool :=
@@ -1940,6 +1957,15 @@ theorem article29_p15_1b_no_buyback_request_does_not_require_transfer_record :
       { receivedInOfficialProtocolOrBusinessTrip := some true
         giftIsLegallyExemptFromTransfer := some true
         transferredToRelevantCommissionByAct := none
+        memberRequestsBuyback := some false
+        buybackProcedureFollowed := none } = .satisfied := by
+  rfl
+
+theorem article29_p15_1b_completed_transfer_satisfies_unknown_exemption_status :
+    article29Paragraph15_1bGiftAssessment
+      { receivedInOfficialProtocolOrBusinessTrip := some true
+        giftIsLegallyExemptFromTransfer := none
+        transferredToRelevantCommissionByAct := some true
         memberRequestsBuyback := some false
         buybackProcedureFollowed := none } = .satisfied := by
   rfl

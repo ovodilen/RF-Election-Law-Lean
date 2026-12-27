@@ -224,7 +224,7 @@ def main() -> int:
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.manifest_file:
         args.manifest_file.write_text("\n".join(report["files_changed"]) + ("\n" if report["files_changed"] else ""), encoding="utf-8")
-    if args.check and report["safely_expandable_quotes"]:
+    if args.check and (report["metadata_quotes_expanded"] or report["safely_expandable_quotes"]):
         return 1
     return 0
 

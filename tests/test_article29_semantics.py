@@ -155,6 +155,8 @@ class Article29SubjectSemanticsTests(unittest.TestCase):
             "article29_p10_decision_on_third_day_is_satisfied",
             "article29_p10_late_decision_is_violated",
             "article29_p10_unknown_decision_record_stays_unresolved",
+            "article29_p10_primary_authority_timely_decision_disables_fallback",
+            "article29_p10_unknown_primary_decision_keeps_fallback_unresolved",
             "article29_p11_campaign_and_non_campaign_replacement_routes_are_distinct",
             "article29_p11_fallback_requires_the_competent_authority",
             "article29_p12_subject_commission_chair_requires_higher_education",

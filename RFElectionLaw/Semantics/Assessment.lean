@@ -112,10 +112,11 @@ def conditionalPermission
 prohibited action did not occur. -/
 def prohibitionAssessment
     (trigger prohibitedActionOccurred : Option Bool) : Assessment :=
-  match trigger with
-  | some false => .notApplicable
-  | some true => assessmentOf (negateFact prohibitedActionOccurred)
-  | none => .unresolved
+  match trigger, prohibitedActionOccurred with
+  | some false, _ => .notApplicable
+  | _, some false => .satisfied
+  | some true, some true => .violated
+  | _, _ => .unresolved
 
 /-- The statutory requirement is met when a known value is at least the
 minimum. A missing value stays unresolved. -/
@@ -178,12 +179,20 @@ theorem conditional_permission_unknown_action_without_trigger_stays_unresolved :
     conditionalPermission (some false) none none = .unresolved := by
   rfl
 
-theorem prohibition_unknown_trigger_stays_unresolved :
-    prohibitionAssessment none (some false) = .unresolved := by
+theorem prohibition_unknown_trigger_with_known_nonoccurrence_is_satisfied :
+    prohibitionAssessment none (some false) = .satisfied := by
+  rfl
+
+theorem prohibition_unknown_trigger_with_known_occurrence_stays_unresolved :
+    prohibitionAssessment none (some true) = .unresolved := by
   rfl
 
 theorem prohibition_known_trigger_with_no_action_is_satisfied :
     prohibitionAssessment (some true) (some false) = .satisfied := by
+  rfl
+
+theorem prohibition_known_trigger_with_occurrence_is_violated :
+    prohibitionAssessment (some true) (some true) = .violated := by
   rfl
 
 theorem numeric_boundaries_keep_unknown_values :

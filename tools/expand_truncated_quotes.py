@@ -121,7 +121,6 @@ def migrate(root: Path, *, write: bool) -> dict[str, Any]:
                     changed_modules[module_path] = current
 
             expandable += 1
-            old_quote = quote
             record["quote"] = full
             record["quote_scope"] = "full_provision"
             changed_csv_updates.setdefault(jsonl_path.with_suffix(".csv"), {})[rule_id] = full

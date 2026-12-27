@@ -302,6 +302,13 @@ def validate(
     reachable_modules = imported_lean_modules(root)
     if coverage.get("schema_version") != 1:
         errors.append("coverage schema_version must be 1")
+    if coverage.get("measurement_unit") != "whole_act":
+        errors.append("coverage measurement_unit must be whole_act")
+    partial = coverage.get("partial_formalizations")
+    if not isinstance(partial, dict):
+        errors.append("coverage must describe partial_formalizations separately")
+    elif partial.get("index") != "results/README.md" or partial.get("counted_in_whole_act_stage") is not False:
+        errors.append("coverage partial_formalizations must link the index and remain outside whole-act stages")
     if coverage.get("stage_order") != list(STAGES):
         errors.append("coverage stage_order does not match the supported stage sequence")
     if not is_iso_date(coverage.get("as_of")):

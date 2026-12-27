@@ -24,6 +24,7 @@ import RFElectionLaw.Semantics.ReferenceExamples
 import RFElectionLaw.Semantics.Temporal
 import RFElectionLaw.Semantics.TemporalExamples
 import RFElectionLaw.Article12Semantics
+import RFElectionLaw.Article12EvidenceSemantics
 import RFElectionLaw.Article29Semantics
 import RFElectionLaw.Article13
 import RFElectionLaw.Article14

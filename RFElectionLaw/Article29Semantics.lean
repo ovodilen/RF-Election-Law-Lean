@@ -421,16 +421,56 @@ def article29Paragraph6_1Assessment
 structure Article29Paragraph6_2Facts where
   motivatedPartyRepresentationUnderArticle22_3_3 : Option Bool
   motivatedCecRepresentationUnderArticle23_9_1 : Option Bool
-  decisionByAppointingAuthority : Option Bool
+  earlyReleaseDecisionAttempted : Option Bool
+  decisionMadeByAppointingAuthority : Option Bool
   deriving Repr
 
+/-- Paragraph 6.2 permits (but does not require) early release. A confirmed
+non-exercise is not a breach; an unknown action record stays unresolved.
+Grounds and competent decision-maker are checked only after an attempt. -/
 def article29Paragraph6_2Assessment
     (facts : Article29Paragraph6_2Facts) : Article29Assessment :=
-  article29AssessmentOfRequirements
-    [ article29OrFact facts.motivatedPartyRepresentationUnderArticle22_3_3
-        facts.motivatedCecRepresentationUnderArticle23_9_1
-    , facts.decisionByAppointingAuthority
-    ]
+  match facts.earlyReleaseDecisionAttempted with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      article29AssessmentOfRequirements
+        [ article29OrFact facts.motivatedPartyRepresentationUnderArticle22_3_3
+            facts.motivatedCecRepresentationUnderArticle23_9_1
+        , facts.decisionMadeByAppointingAuthority
+        ]
+
+theorem article29_p6_2_nonexercise_of_early_release_power_is_not_a_breach :
+    article29Paragraph6_2Assessment
+      { motivatedPartyRepresentationUnderArticle22_3_3 := some false
+        motivatedCecRepresentationUnderArticle23_9_1 := some false
+        earlyReleaseDecisionAttempted := some false
+        decisionMadeByAppointingAuthority := none } = .notApplicable := by
+  rfl
+
+theorem article29_p6_2_unknown_early_release_action_stays_unresolved :
+    article29Paragraph6_2Assessment
+      { motivatedPartyRepresentationUnderArticle22_3_3 := some false
+        motivatedCecRepresentationUnderArticle23_9_1 := some false
+        earlyReleaseDecisionAttempted := none
+        decisionMadeByAppointingAuthority := none } = .unresolved := by
+  rfl
+
+theorem article29_p6_2_attempted_release_requires_a_motivated_representation :
+    article29Paragraph6_2Assessment
+      { motivatedPartyRepresentationUnderArticle22_3_3 := some false
+        motivatedCecRepresentationUnderArticle23_9_1 := some false
+        earlyReleaseDecisionAttempted := some true
+        decisionMadeByAppointingAuthority := some true } = .violated := by
+  rfl
+
+theorem article29_p6_2_valid_representation_and_decision_are_satisfied :
+    article29Paragraph6_2Assessment
+      { motivatedPartyRepresentationUnderArticle22_3_3 := some true
+        motivatedCecRepresentationUnderArticle23_9_1 := some false
+        earlyReleaseDecisionAttempted := some true
+        decisionMadeByAppointingAuthority := some true } = .satisfied := by
+  rfl
 
 structure Article29Paragraph6_3Facts where
   worksFullTime : Bool
@@ -518,22 +558,105 @@ def article29Paragraph9Status : String := "repealed"
 structure Article29Paragraph10Facts where
   campaignPeriod : Bool
   daysSinceWrittenResignationOrOtherInabilityGround : Nat
-  daysAfterAppointingAuthorityDefault : Nat
+  appointingAuthorityMadeDecisionWithinDeadline : Option Bool
   commissionMadeFallbackDecision : Option Bool
   deriving Repr
 
 def article29Paragraph10AuthorityDeadlineDays (campaignPeriod : Bool) : Nat :=
   if campaignPeriod then 10 else 30
 
+/-- After the appointing authority's 10/30-day period expires, the commission
+has a further three days to decide. The time after default is derived from the
+single elapsed-day input, so contradictory independent counters are impossible.
+Absence of a decision during that open window is pending, not yet a breach;
+an overdue decision or a late decision is a violation. Unknown decision
+evidence remains unresolved. -/
 def article29Paragraph10Assessment
     (facts : Article29Paragraph10Facts) : Article29Assessment :=
-  if facts.daysSinceWrittenResignationOrOtherInabilityGround ≤
-      article29Paragraph10AuthorityDeadlineDays facts.campaignPeriod then
+  let authorityDeadline :=
+    article29Paragraph10AuthorityDeadlineDays facts.campaignPeriod
+  if facts.daysSinceWrittenResignationOrOtherInabilityGround ≤ authorityDeadline then
     .notApplicable
   else
-    article29FromFact
-      (article29AndFact facts.commissionMadeFallbackDecision
-        (some (facts.daysAfterAppointingAuthorityDefault ≤ 3)))
+    match facts.appointingAuthorityMadeDecisionWithinDeadline with
+    | none => .unresolved
+    | some true => .notApplicable
+    | some false =>
+        let daysAfterDefault :=
+          facts.daysSinceWrittenResignationOrOtherInabilityGround - authorityDeadline
+        match facts.commissionMadeFallbackDecision with
+        | none => .unresolved
+        | some true =>
+            if daysAfterDefault ≤ 3 then
+              .satisfied
+            else
+              .violated
+        | some false =>
+            if daysAfterDefault ≤ 3 then
+              .unresolved
+            else
+              .violated
+
+theorem article29_p10_no_decision_during_three_day_window_stays_unresolved :
+    article29Paragraph10Assessment
+      { campaignPeriod := true
+        daysSinceWrittenResignationOrOtherInabilityGround := 11
+        appointingAuthorityMadeDecisionWithinDeadline := some false
+        commissionMadeFallbackDecision := some false } = .unresolved ∧
+    article29Paragraph10Assessment
+      { campaignPeriod := true
+        daysSinceWrittenResignationOrOtherInabilityGround := 13
+        appointingAuthorityMadeDecisionWithinDeadline := some false
+        commissionMadeFallbackDecision := some false } = .unresolved := by
+  decide
+
+theorem article29_p10_no_decision_after_three_day_window_is_violated :
+    article29Paragraph10Assessment
+      { campaignPeriod := true
+        daysSinceWrittenResignationOrOtherInabilityGround := 14
+        appointingAuthorityMadeDecisionWithinDeadline := some false
+        commissionMadeFallbackDecision := some false } = .violated := by
+  rfl
+
+theorem article29_p10_decision_on_third_day_is_satisfied :
+    article29Paragraph10Assessment
+      { campaignPeriod := false
+        daysSinceWrittenResignationOrOtherInabilityGround := 33
+        appointingAuthorityMadeDecisionWithinDeadline := some false
+        commissionMadeFallbackDecision := some true } = .satisfied := by
+  rfl
+
+theorem article29_p10_late_decision_is_violated :
+    article29Paragraph10Assessment
+      { campaignPeriod := false
+        daysSinceWrittenResignationOrOtherInabilityGround := 34
+        appointingAuthorityMadeDecisionWithinDeadline := some false
+        commissionMadeFallbackDecision := some true } = .violated := by
+  rfl
+
+theorem article29_p10_unknown_decision_record_stays_unresolved :
+    article29Paragraph10Assessment
+      { campaignPeriod := true
+        daysSinceWrittenResignationOrOtherInabilityGround := 14
+        appointingAuthorityMadeDecisionWithinDeadline := some false
+        commissionMadeFallbackDecision := none } = .unresolved := by
+  rfl
+
+theorem article29_p10_primary_authority_timely_decision_disables_fallback :
+    article29Paragraph10Assessment
+      { campaignPeriod := false
+        daysSinceWrittenResignationOrOtherInabilityGround := 34
+        appointingAuthorityMadeDecisionWithinDeadline := some true
+        commissionMadeFallbackDecision := none } = .notApplicable := by
+  rfl
+
+theorem article29_p10_unknown_primary_decision_keeps_fallback_unresolved :
+    article29Paragraph10Assessment
+      { campaignPeriod := false
+        daysSinceWrittenResignationOrOtherInabilityGround := 34
+        appointingAuthorityMadeDecisionWithinDeadline := none
+        commissionMadeFallbackDecision := some false } = .unresolved := by
+  rfl
 
 structure Article29Paragraph11Facts where
   campaignPeriod : Bool
@@ -642,15 +765,39 @@ structure Article29Paragraph14Facts where
   regionalLawSetsPayAndOtherPayments : Option Bool
   deriving Repr
 
+/-- Paragraph 14 leaves the decision to authorize additional full-time
+positions to regional law. A region's decision not to authorize them is not
+itself a breach. Once authorized, the pay and other payments must be set. -/
 def article29Paragraph14Assessment
     (facts : Article29Paragraph14Facts) : Article29Assessment :=
   if !facts.commissionIsSubjectOrPermanentTerritorialLegalEntity then
     .notApplicable
   else
-    article29AssessmentOfRequirements
-      [ facts.regionalLawAllowsFullTimeWork
-      , facts.regionalLawSetsPayAndOtherPayments
-      ]
+    match facts.regionalLawAllowsFullTimeWork with
+    | none => .unresolved
+    | some false => .notApplicable
+    | some true => article29FromFact facts.regionalLawSetsPayAndOtherPayments
+
+theorem article29_p14_region_may_leave_additional_fulltime_work_unauthorized :
+    article29Paragraph14Assessment
+      { commissionIsSubjectOrPermanentTerritorialLegalEntity := true
+        regionalLawAllowsFullTimeWork := some false
+        regionalLawSetsPayAndOtherPayments := none } = .notApplicable := by
+  rfl
+
+theorem article29_p14_authorized_fulltime_work_requires_payment_rules :
+    article29Paragraph14Assessment
+      { commissionIsSubjectOrPermanentTerritorialLegalEntity := true
+        regionalLawAllowsFullTimeWork := some true
+        regionalLawSetsPayAndOtherPayments := some false } = .violated := by
+  rfl
+
+theorem article29_p14_unknown_regional_authorization_stays_unresolved :
+    article29Paragraph14Assessment
+      { commissionIsSubjectOrPermanentTerritorialLegalEntity := true
+        regionalLawAllowsFullTimeWork := none
+        regionalLawSetsPayAndOtherPayments := none } = .unresolved := by
+  rfl
 
 structure Article29Paragraph15Facts where
   worksFullTime : Bool
@@ -1199,29 +1346,43 @@ def article29Paragraph25Assessment
       , facts.statutoryRightsAppliedToThatProcess
       ]
 
+/-- The count is the total number of replacements after including the
+current candidate/association request. Therefore the fifth replacement is
+allowed and the sixth is not. -/
 structure Article29Paragraph26Facts where
-  replacementAttempted : Bool
-  replacementCountForSameCommissionByCandidateOrAssociation : Nat
+  replacementAttempted : Option Bool
+  replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation : Nat
   appointingPersonOrBodyHasAuthorityToReplaceMember : Option Bool
   candidateOrAssociationReplacementRequested : Option Bool
   deriving Repr
 
-def article29Paragraph26ReplacementAllowed (count : Nat) : Bool :=
-  count ≤ 5
+/-- The statutory cap is five total replacements, including the current one. -/
+def article29Paragraph26ReplacementAllowed (countAfterRequest : Nat) : Bool :=
+  countAfterRequest ≤ 5
+
+theorem article29_p26_fifth_replacement_is_allowed :
+    article29Paragraph26ReplacementAllowed 5 = true := by
+  decide
+
+theorem article29_p26_sixth_replacement_is_not_allowed :
+    article29Paragraph26ReplacementAllowed 6 = false := by
+  decide
 
 /-- Paragraph 26 grants a termination/replacement power. Its non-exercise is
 not a breach; the five-replacement limit applies to candidate/association
 replacement requests only. -/
 def article29Paragraph26Assessment
     (facts : Article29Paragraph26Facts) : Article29Assessment :=
-  if !facts.replacementAttempted then .notApplicable
-  else
-    article29AssessmentOfRequirements
-      [ facts.appointingPersonOrBodyHasAuthorityToReplaceMember
-      , article29RequiredWhen facts.candidateOrAssociationReplacementRequested
-          (some (article29Paragraph26ReplacementAllowed
-            facts.replacementCountForSameCommissionByCandidateOrAssociation))
-      ]
+  match facts.replacementAttempted with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      article29AssessmentOfRequirements
+        [ facts.appointingPersonOrBodyHasAuthorityToReplaceMember
+        , article29RequiredWhen facts.candidateOrAssociationReplacementRequested
+            (some (article29Paragraph26ReplacementAllowed
+              facts.replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation))
+        ]
 
 def article29Paragraph27Status : String := "repealed"
 
@@ -1599,16 +1760,24 @@ theorem article29_p21_referendum_appointment_requires_a_qualified_appointer :
 
 theorem article29_p26_not_replacing_an_advisory_member_is_not_a_breach :
     article29Paragraph26Assessment
-      { replacementAttempted := false
-        replacementCountForSameCommissionByCandidateOrAssociation := 0
+      { replacementAttempted := some false
+        replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 0
         appointingPersonOrBodyHasAuthorityToReplaceMember := none
         candidateOrAssociationReplacementRequested := none } = .notApplicable := by
   rfl
 
+theorem article29_p26_unknown_replacement_action_stays_unresolved :
+    article29Paragraph26Assessment
+      { replacementAttempted := none
+        replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 0
+        appointingPersonOrBodyHasAuthorityToReplaceMember := none
+        candidateOrAssociationReplacementRequested := none } = .unresolved := by
+  rfl
+
 theorem article29_p26_candidate_replacement_exceeds_limit :
     article29Paragraph26Assessment
-      { replacementAttempted := true
-        replacementCountForSameCommissionByCandidateOrAssociation := 6
+      { replacementAttempted := some true
+        replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 6
         appointingPersonOrBodyHasAuthorityToReplaceMember := some true
         candidateOrAssociationReplacementRequested := some true } = .violated := by
   decide

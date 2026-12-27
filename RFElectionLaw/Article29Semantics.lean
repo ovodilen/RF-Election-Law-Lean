@@ -700,15 +700,39 @@ structure Article29Paragraph14Facts where
   regionalLawSetsPayAndOtherPayments : Option Bool
   deriving Repr
 
+/-- Paragraph 14 leaves the decision to authorize additional full-time
+positions to regional law. A region's decision not to authorize them is not
+itself a breach. Once authorized, the pay and other payments must be set. -/
 def article29Paragraph14Assessment
     (facts : Article29Paragraph14Facts) : Article29Assessment :=
   if !facts.commissionIsSubjectOrPermanentTerritorialLegalEntity then
     .notApplicable
   else
-    article29AssessmentOfRequirements
-      [ facts.regionalLawAllowsFullTimeWork
-      , facts.regionalLawSetsPayAndOtherPayments
-      ]
+    match facts.regionalLawAllowsFullTimeWork with
+    | none => .unresolved
+    | some false => .notApplicable
+    | some true => article29FromFact facts.regionalLawSetsPayAndOtherPayments
+
+theorem article29_p14_region_may_leave_additional_fulltime_work_unauthorized :
+    article29Paragraph14Assessment
+      { commissionIsSubjectOrPermanentTerritorialLegalEntity := true
+        regionalLawAllowsFullTimeWork := some false
+        regionalLawSetsPayAndOtherPayments := none } = .notApplicable := by
+  rfl
+
+theorem article29_p14_authorized_fulltime_work_requires_payment_rules :
+    article29Paragraph14Assessment
+      { commissionIsSubjectOrPermanentTerritorialLegalEntity := true
+        regionalLawAllowsFullTimeWork := some true
+        regionalLawSetsPayAndOtherPayments := some false } = .violated := by
+  rfl
+
+theorem article29_p14_unknown_regional_authorization_stays_unresolved :
+    article29Paragraph14Assessment
+      { commissionIsSubjectOrPermanentTerritorialLegalEntity := true
+        regionalLawAllowsFullTimeWork := none
+        regionalLawSetsPayAndOtherPayments := none } = .unresolved := by
+  rfl
 
 structure Article29Paragraph15Facts where
   worksFullTime : Bool

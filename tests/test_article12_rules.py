@@ -21,7 +21,7 @@ class Article12RulesTests(unittest.TestCase):
         )
         self.assertTrue(all(rule["quote"].strip() for rule in rules))
 
-    def test_source_provenance_is_explicit_and_does_not_claim_tls_or_archive(self):
+    def test_source_provenance_distinguishes_archived_user_copy_from_official_text(self):
         rules = load_rules()
         self.assertEqual(
             {rule["source"]["sha256"] for rule in rules},
@@ -29,7 +29,8 @@ class Article12RulesTests(unittest.TestCase):
         )
         self.assertTrue(all(rule["source"]["transport_security"] == "unencrypted_http" for rule in rules))
         self.assertTrue(all(rule["source"]["server_authenticated_by_tls"] is False for rule in rules))
-        self.assertTrue(all(rule["source"]["source_path"] is None for rule in rules))
+        self.assertTrue(all(rule["source"]["source_path"] == "sources/user-provided/2026-12-11/fz-67-2002.mht" for rule in rules))
+        self.assertTrue(all(rule["source"]["repository_copy_status"] == "user_supplied_http_copy_archived" for rule in rules))
 
     def test_all_recorded_lean_declarations_exist(self):
         lean = (ROOT / "RFElectionLaw" / "Article12.lean").read_text(encoding="utf-8")
@@ -68,6 +69,7 @@ class Article12RulesTests(unittest.TestCase):
             self.assertEqual(summary["status_counts"]["provisional_formalization"], 9)
             self.assertEqual(summary["lean_declaration_references"], 34)
             self.assertFalse(summary["source_authenticated_by_tls"])
+            self.assertEqual(summary["archived_official_text_file_count"], 0)
             self.assertEqual(summary["repository_copy_file_count"], 1)
             self.assertEqual(summary["repository_copy"]["path"], "sources/user-provided/2026-12-11/fz-67-2002.mht")
             self.assertEqual(summary["repository_copy"]["sha256"], "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba")

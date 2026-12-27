@@ -257,7 +257,7 @@ def extract_articles(blocks: list[dict]) -> dict:
                 number=part.group(1)
                 current={"provision_id":f"article-{article}/paragraph-{number}","parent_provision_id":None,
                  "part":number,"node_type":"paragraph","status":"active","rule_kind":classify(value),
-                 "actor":ACTORS[article],"what":value,"quote":value[:160],"technical_id":False,"numbering_origin":"statutory"}
+                 "actor":ACTORS[article],"what":value,"quote":value,"technical_id":False,"numbering_origin":"statutory"}
                 units.append(current);parent=current if has_list_chapeau_colon(value) else None
                 continue
             item=ITEM.match(value)
@@ -265,23 +265,23 @@ def extract_articles(blocks: list[dict]) -> dict:
                 number=item.group(1)
                 units.append({"provision_id":f"{parent['provision_id']}/item-{number}",
                  "parent_provision_id":parent["provision_id"],"part":number,"node_type":"list_item","status":"active",
-                 "rule_kind":classify(value),"actor":ACTORS[article],"what":value,"quote":value[:160],
+                 "rule_kind":classify(value),"actor":ACTORS[article],"what":value,"quote":value,
                  "technical_id":False,"numbering_origin":"statutory"})
                 continue
             if article=="87" and parent is not None and parent["part"]=="2" and re.match(r"^(?:Федеральный закон|пункт\s+\d+)",value,re.I):
                 ordinal=sum(1 for u in units if u["node_type"]=="list_item" and u["parent_provision_id"]==parent["provision_id"])+1
                 units.append({"provision_id":f"{parent['provision_id']}/unmarked-item-{ordinal}",
                  "parent_provision_id":parent["provision_id"],"part":None,"node_type":"list_item","status":"active",
-                 "rule_kind":classify(value),"actor":ACTORS[article],"what":value,"quote":value[:160],
+                 "rule_kind":classify(value),"actor":ACTORS[article],"what":value,"quote":value,
                  "technical_id":False,"numbering_origin":"source_unmarked_order"})
                 continue
             if current is None:
                 current={"provision_id":f"article-{article}/body","parent_provision_id":None,"part":None,
                  "node_type":"article_body","status":"active","rule_kind":classify(value),"actor":ACTORS[article],
-                 "what":value,"quote":value[:160],"technical_id":False,"numbering_origin":"source_unmarked"}
+                 "what":value,"quote":value,"technical_id":False,"numbering_origin":"source_unmarked"}
                 units.append(current)
             else:
-                current["what"]+="\n"+value;current["quote"]=current["what"][:160]
+                current["what"]+="\n"+value;current["quote"]=current["what"]
         found[article]={"title":title,"units":units,"editorial_notes":notes,"closing_material":closing}
     if set(found)!=set(ARTICLES): raise ValueError(f"Article set mismatch: {sorted(found)}")
     return found

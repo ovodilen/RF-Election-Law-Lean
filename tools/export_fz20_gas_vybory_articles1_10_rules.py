@@ -166,7 +166,7 @@ def extract_articles(html: str) -> tuple[dict[str, list[dict]], dict[str, str], 
                     "rule_kind": classify(article, value),
                     "actor": actors[article],
                     "what": value,
-                    "quote": value[:125],
+                    "quote": value,
                 })
                 continue
             item_match = ITEM_RE.match(value)
@@ -186,7 +186,7 @@ def extract_articles(html: str) -> tuple[dict[str, list[dict]], dict[str, str], 
                     "rule_kind": classify(article, value),
                     "actor": actors[article],
                     "what": value,
-                    "quote": value[:125],
+                    "quote": value,
                 })
                 continue
             if parent_id is not None:
@@ -202,7 +202,7 @@ def extract_articles(html: str) -> tuple[dict[str, list[dict]], dict[str, str], 
                 "rule_kind": classify(article, value),
                 "actor": actors[article],
                 "what": value,
-                "quote": value[:125],
+                "quote": value,
             })
         if len(rows) != EXPECTED[article]:
             raise ValueError(f"Article {article}: expected {EXPECTED[article]} nodes, got {len(rows)}")

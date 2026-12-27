@@ -558,6 +558,7 @@ def article29Paragraph9Status : String := "repealed"
 structure Article29Paragraph10Facts where
   campaignPeriod : Bool
   daysSinceWrittenResignationOrOtherInabilityGround : Nat
+  appointingAuthorityMadeDecisionWithinDeadline : Option Bool
   commissionMadeFallbackDecision : Option Bool
   deriving Repr
 
@@ -577,29 +578,35 @@ def article29Paragraph10Assessment
   if facts.daysSinceWrittenResignationOrOtherInabilityGround ≤ authorityDeadline then
     .notApplicable
   else
-    let daysAfterDefault :=
-      facts.daysSinceWrittenResignationOrOtherInabilityGround - authorityDeadline
-    match facts.commissionMadeFallbackDecision with
+    match facts.appointingAuthorityMadeDecisionWithinDeadline with
     | none => .unresolved
-    | some true =>
-        if daysAfterDefault ≤ 3 then
-          .satisfied
-        else
-          .violated
+    | some true => .notApplicable
     | some false =>
-        if daysAfterDefault ≤ 3 then
-          .unresolved
-        else
-          .violated
+        let daysAfterDefault :=
+          facts.daysSinceWrittenResignationOrOtherInabilityGround - authorityDeadline
+        match facts.commissionMadeFallbackDecision with
+        | none => .unresolved
+        | some true =>
+            if daysAfterDefault ≤ 3 then
+              .satisfied
+            else
+              .violated
+        | some false =>
+            if daysAfterDefault ≤ 3 then
+              .unresolved
+            else
+              .violated
 
 theorem article29_p10_no_decision_during_three_day_window_stays_unresolved :
     article29Paragraph10Assessment
       { campaignPeriod := true
         daysSinceWrittenResignationOrOtherInabilityGround := 11
+        appointingAuthorityMadeDecisionWithinDeadline := some false
         commissionMadeFallbackDecision := some false } = .unresolved ∧
     article29Paragraph10Assessment
       { campaignPeriod := true
         daysSinceWrittenResignationOrOtherInabilityGround := 13
+        appointingAuthorityMadeDecisionWithinDeadline := some false
         commissionMadeFallbackDecision := some false } = .unresolved := by
   decide
 
@@ -607,6 +614,7 @@ theorem article29_p10_no_decision_after_three_day_window_is_violated :
     article29Paragraph10Assessment
       { campaignPeriod := true
         daysSinceWrittenResignationOrOtherInabilityGround := 14
+        appointingAuthorityMadeDecisionWithinDeadline := some false
         commissionMadeFallbackDecision := some false } = .violated := by
   rfl
 
@@ -614,6 +622,7 @@ theorem article29_p10_decision_on_third_day_is_satisfied :
     article29Paragraph10Assessment
       { campaignPeriod := false
         daysSinceWrittenResignationOrOtherInabilityGround := 33
+        appointingAuthorityMadeDecisionWithinDeadline := some false
         commissionMadeFallbackDecision := some true } = .satisfied := by
   rfl
 
@@ -621,6 +630,7 @@ theorem article29_p10_late_decision_is_violated :
     article29Paragraph10Assessment
       { campaignPeriod := false
         daysSinceWrittenResignationOrOtherInabilityGround := 34
+        appointingAuthorityMadeDecisionWithinDeadline := some false
         commissionMadeFallbackDecision := some true } = .violated := by
   rfl
 
@@ -628,7 +638,24 @@ theorem article29_p10_unknown_decision_record_stays_unresolved :
     article29Paragraph10Assessment
       { campaignPeriod := true
         daysSinceWrittenResignationOrOtherInabilityGround := 14
+        appointingAuthorityMadeDecisionWithinDeadline := some false
         commissionMadeFallbackDecision := none } = .unresolved := by
+  rfl
+
+theorem article29_p10_primary_authority_timely_decision_disables_fallback :
+    article29Paragraph10Assessment
+      { campaignPeriod := false
+        daysSinceWrittenResignationOrOtherInabilityGround := 34
+        appointingAuthorityMadeDecisionWithinDeadline := some true
+        commissionMadeFallbackDecision := none } = .notApplicable := by
+  rfl
+
+theorem article29_p10_unknown_primary_decision_keeps_fallback_unresolved :
+    article29Paragraph10Assessment
+      { campaignPeriod := false
+        daysSinceWrittenResignationOrOtherInabilityGround := 34
+        appointingAuthorityMadeDecisionWithinDeadline := none
+        commissionMadeFallbackDecision := some false } = .unresolved := by
   rfl
 
 structure Article29Paragraph11Facts where

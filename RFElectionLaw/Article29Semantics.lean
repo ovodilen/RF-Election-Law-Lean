@@ -421,37 +421,46 @@ def article29Paragraph6_1Assessment
 structure Article29Paragraph6_2Facts where
   motivatedPartyRepresentationUnderArticle22_3_3 : Option Bool
   motivatedCecRepresentationUnderArticle23_9_1 : Option Bool
-  earlyReleaseDecisionAttempted : Bool
+  earlyReleaseDecisionAttempted : Option Bool
   decisionMadeByAppointingAuthority : Option Bool
   deriving Repr
 
-/-- Paragraph 6.2 permits (but does not require) early release. Check its
-grounds and competent decision-maker only when an early-release decision
-was actually attempted. -/
+/-- Paragraph 6.2 permits (but does not require) early release. A confirmed
+non-exercise is not a breach; an unknown action record stays unresolved.
+Grounds and competent decision-maker are checked only after an attempt. -/
 def article29Paragraph6_2Assessment
     (facts : Article29Paragraph6_2Facts) : Article29Assessment :=
-  if !facts.earlyReleaseDecisionAttempted then
-    .notApplicable
-  else
-    article29AssessmentOfRequirements
-      [ article29OrFact facts.motivatedPartyRepresentationUnderArticle22_3_3
-          facts.motivatedCecRepresentationUnderArticle23_9_1
-      , facts.decisionMadeByAppointingAuthority
-      ]
+  match facts.earlyReleaseDecisionAttempted with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      article29AssessmentOfRequirements
+        [ article29OrFact facts.motivatedPartyRepresentationUnderArticle22_3_3
+            facts.motivatedCecRepresentationUnderArticle23_9_1
+        , facts.decisionMadeByAppointingAuthority
+        ]
 
 theorem article29_p6_2_nonexercise_of_early_release_power_is_not_a_breach :
     article29Paragraph6_2Assessment
       { motivatedPartyRepresentationUnderArticle22_3_3 := some false
         motivatedCecRepresentationUnderArticle23_9_1 := some false
-        earlyReleaseDecisionAttempted := false
+        earlyReleaseDecisionAttempted := some false
         decisionMadeByAppointingAuthority := none } = .notApplicable := by
+  rfl
+
+theorem article29_p6_2_unknown_early_release_action_stays_unresolved :
+    article29Paragraph6_2Assessment
+      { motivatedPartyRepresentationUnderArticle22_3_3 := some false
+        motivatedCecRepresentationUnderArticle23_9_1 := some false
+        earlyReleaseDecisionAttempted := none
+        decisionMadeByAppointingAuthority := none } = .unresolved := by
   rfl
 
 theorem article29_p6_2_attempted_release_requires_a_motivated_representation :
     article29Paragraph6_2Assessment
       { motivatedPartyRepresentationUnderArticle22_3_3 := some false
         motivatedCecRepresentationUnderArticle23_9_1 := some false
-        earlyReleaseDecisionAttempted := true
+        earlyReleaseDecisionAttempted := some true
         decisionMadeByAppointingAuthority := some true } = .violated := by
   rfl
 
@@ -459,7 +468,7 @@ theorem article29_p6_2_valid_representation_and_decision_are_satisfied :
     article29Paragraph6_2Assessment
       { motivatedPartyRepresentationUnderArticle22_3_3 := some true
         motivatedCecRepresentationUnderArticle23_9_1 := some false
-        earlyReleaseDecisionAttempted := true
+        earlyReleaseDecisionAttempted := some true
         decisionMadeByAppointingAuthority := some true } = .satisfied := by
   rfl
 
@@ -1314,7 +1323,7 @@ def article29Paragraph25Assessment
 current candidate/association request. Therefore the fifth replacement is
 allowed and the sixth is not. -/
 structure Article29Paragraph26Facts where
-  replacementAttempted : Bool
+  replacementAttempted : Option Bool
   replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation : Nat
   appointingPersonOrBodyHasAuthorityToReplaceMember : Option Bool
   candidateOrAssociationReplacementRequested : Option Bool
@@ -1337,14 +1346,16 @@ not a breach; the five-replacement limit applies to candidate/association
 replacement requests only. -/
 def article29Paragraph26Assessment
     (facts : Article29Paragraph26Facts) : Article29Assessment :=
-  if !facts.replacementAttempted then .notApplicable
-  else
-    article29AssessmentOfRequirements
-      [ facts.appointingPersonOrBodyHasAuthorityToReplaceMember
-      , article29RequiredWhen facts.candidateOrAssociationReplacementRequested
-          (some (article29Paragraph26ReplacementAllowed
-            facts.replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation))
-      ]
+  match facts.replacementAttempted with
+  | some false => .notApplicable
+  | none => .unresolved
+  | some true =>
+      article29AssessmentOfRequirements
+        [ facts.appointingPersonOrBodyHasAuthorityToReplaceMember
+        , article29RequiredWhen facts.candidateOrAssociationReplacementRequested
+            (some (article29Paragraph26ReplacementAllowed
+              facts.replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation))
+        ]
 
 def article29Paragraph27Status : String := "repealed"
 
@@ -1722,15 +1733,23 @@ theorem article29_p21_referendum_appointment_requires_a_qualified_appointer :
 
 theorem article29_p26_not_replacing_an_advisory_member_is_not_a_breach :
     article29Paragraph26Assessment
-      { replacementAttempted := false
+      { replacementAttempted := some false
         replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 0
         appointingPersonOrBodyHasAuthorityToReplaceMember := none
         candidateOrAssociationReplacementRequested := none } = .notApplicable := by
   rfl
 
+theorem article29_p26_unknown_replacement_action_stays_unresolved :
+    article29Paragraph26Assessment
+      { replacementAttempted := none
+        replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 0
+        appointingPersonOrBodyHasAuthorityToReplaceMember := none
+        candidateOrAssociationReplacementRequested := none } = .unresolved := by
+  rfl
+
 theorem article29_p26_candidate_replacement_exceeds_limit :
     article29Paragraph26Assessment
-      { replacementAttempted := true
+      { replacementAttempted := some true
         replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 6
         appointingPersonOrBodyHasAuthorityToReplaceMember := some true
         candidateOrAssociationReplacementRequested := some true } = .violated := by

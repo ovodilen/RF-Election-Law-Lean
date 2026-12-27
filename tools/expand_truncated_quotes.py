@@ -64,9 +64,47 @@ def replace_lean_quote(source: str, declaration: str, old_quote: str, new_quote:
     return source[:start] + updated + source[end:], True
 
 
+def expand_metadata_quotes(root: Path, *, write: bool) -> tuple[int, list[str]]:
+    """Expand only capped quote prefixes of parser-preserved text in source metadata."""
+    changed = []
+    expanded = 0
+
+    def visit(value: Any) -> None:
+        nonlocal expanded
+        if isinstance(value, dict):
+            quote = value.get("quote")
+            source_text = value.get("what")
+            if (
+                isinstance(quote, str)
+                and len(quote) in LEGACY_LIMITS
+                and isinstance(source_text, str)
+                and len(source_text) > len(quote)
+                and source_text.startswith(quote)
+            ):
+                value["quote"] = source_text
+                value["quote_scope"] = "full_provision"
+                expanded += 1
+            for child in value.values():
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
+    for path in sorted((root / "data").glob("*_metadata.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        before = expanded
+        visit(data)
+        if expanded > before:
+            changed.append(path.relative_to(root).as_posix())
+            if write:
+                path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    return expanded, changed
+
+
 def migrate(root: Path, *, write: bool) -> dict[str, Any]:
+    metadata_expansions, metadata_files = expand_metadata_quotes(root, write=write)
     jsonl_files = sorted((root / "results").glob("*-rules.jsonl"))
-    changed_files: set[str] = set()
+    changed_files: set[str] = set(metadata_files)
     changed_csv_updates: dict[Path, dict[str, str]] = {}
     changed_modules: dict[Path, str] = {}
     total_records = 0
@@ -165,6 +203,7 @@ def migrate(root: Path, *, write: bool) -> dict[str, Any]:
     return {
         "jsonl_files_scanned": len(jsonl_files),
         "records_scanned": total_records,
+        "metadata_quotes_expanded": metadata_expansions,
         "capped_quote_candidates": capped_candidates,
         "safely_expandable_quotes": expandable,
         "unresolved_capped_quotes": unresolved,

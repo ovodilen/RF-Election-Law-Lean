@@ -73,6 +73,34 @@ class ExpandTruncatedQuotesTests(unittest.TestCase):
             self.assertEqual(csv_rows[0]["quote"], full)
             self.assertEqual(csv_rows[1]["quote"], "B" * 125)
 
+    def test_expands_exact_quote_prefixes_in_source_metadata(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data = root / "data"
+            data.mkdir()
+            quote = "X" * 125
+            full = quote + " and the remaining statutory text."
+            metadata = {
+                "articles": {
+                    "1": [
+                        {"quote": quote, "what": full},
+                        {"quote": "Y" * 125, "what": "A paraphrase, not the source text."},
+                    ]
+                }
+            }
+            path = data / "sample_metadata.json"
+            path.write_text(json.dumps(metadata), encoding="utf-8")
+
+            report = migrate(root, write=True)
+
+            updated = json.loads(path.read_text(encoding="utf-8"))
+            rows = updated["articles"]["1"]
+            self.assertEqual(rows[0]["quote"], full)
+            self.assertEqual(rows[0]["quote_scope"], "full_provision")
+            self.assertEqual(rows[1]["quote"], "Y" * 125)
+            self.assertEqual(report["metadata_quotes_expanded"], 1)
+            self.assertEqual(report["files_changed"], ["data/sample_metadata.json"])
+
     def test_check_mode_does_not_modify_files(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

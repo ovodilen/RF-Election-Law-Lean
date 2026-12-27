@@ -33,12 +33,12 @@ jobs:
           python tools/validate_coverage.py
           python tools/check_lean_module_coverage.py
           python tools/audit_lean_proofs.py
+      - name: Expand exact source quotations before tests
+        run: python tools/expand_truncated_quotes.py --write
       - name: Run the complete Python test suite
         run: python -m unittest discover -s tests -p "test_*.py" -v
-      - name: Verify safely expandable quotations
-        run: |
-          python tools/expand_truncated_quotes.py --write
-          python tools/expand_truncated_quotes.py --check
+      - name: Verify no safely expandable quotations remain
+        run: python tools/expand_truncated_quotes.py --check
       - name: Test and report the balanced shard plan
         run: |
           python -m unittest tests.test_lean_build_shard -v

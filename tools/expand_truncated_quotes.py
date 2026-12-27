@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import html
 import json
 import re
 from pathlib import Path
@@ -15,25 +14,17 @@ ROOT = Path(__file__).resolve().parents[1]
 LEGACY_LIMITS = {125, 160}
 
 
-def normalize_source_text(value: str, record: dict[str, Any]) -> str:
-    """Match the source extractors' HTML/whitespace normalization."""
-    text = " ".join(html.unescape(re.sub(r"<[^>]*>", " ", value)).replace(chr(160), " ").split())
-    if record.get("provision_id", "").startswith("article-13/"):
-        text = text.split(" (В редакции", 1)[0].strip()
-    return text
-
-
 def complete_text(record: dict[str, Any]) -> str | None:
     # Expansion still requires an exact prefix after source-parser normalization.
     for key in ("source_text", "full_text", "what"):
         value = record.get(key)
         if isinstance(value, str) and value:
-            return normalize_source_text(value, record)
+            return value
     formal = record.get("formal_rule")
     if isinstance(formal, dict):
         value = formal.get("rule")
         if isinstance(value, str) and value:
-            return normalize_source_text(value, record)
+            return value
     return None
 
 
@@ -87,10 +78,10 @@ def expand_metadata_quotes(root: Path, *, write: bool) -> tuple[int, list[str]]:
                 and len(quote) in LEGACY_LIMITS
                 and isinstance(source_text, str)
             ):
-                full_text = normalize_source_text(source_text, value)
+                full_text = source_text
                 if len(full_text) > len(quote) and full_text.startswith(quote):
                     value["quote"] = full_text
-                expanded += 1
+                    expanded += 1
             for child in value.values():
                 visit(child)
         elif isinstance(value, list):

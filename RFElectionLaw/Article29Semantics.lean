@@ -338,16 +338,20 @@ def article29Paragraph4Assessment
         facts.sameElectionOrReferendum]
 
 structure Article29CourtRepresentationFacts where
-  representsOwnCommission : Bool
+  representsOwnCommission : Option Bool
   hasPowerOfAttorneyFromOtherCommission : Option Bool
-  courtRepresentationAttempted : Bool
+  courtRepresentationAttempted : Option Bool
   deriving Repr
 
 def article29Paragraph4_1Assessment
     (facts : Article29CourtRepresentationFacts) : Article29Assessment :=
-  if !facts.courtRepresentationAttempted then .notApplicable
-  else if facts.representsOwnCommission then .satisfied
-  else article29FromFact facts.hasPowerOfAttorneyFromOtherCommission
+  match facts.courtRepresentationAttempted with
+  | none => .unresolved
+  | some false => .notApplicable
+  | some true =>
+      article29FromFact
+        (article29OrFact facts.representsOwnCommission
+          facts.hasPowerOfAttorneyFromOtherCommission)
 
 structure Article29MemberTermFacts where
   commissionPowersHaveEnded : Bool
@@ -362,24 +366,28 @@ def article29Paragraph5Assessment
   else if facts.commissionPowersHaveEnded then .satisfied else .notApplicable
 
 structure Article29ResignationFacts where
-  writtenResignationSubmitted : Bool
+  writtenResignationSubmitted : Option Bool
   daysBeforeFirstVotingDay : Nat
-  resultsDetermined : Bool
+  resultsDetermined : Option Bool
   forcedBySevereIllnessOfMemberOrCloseRelative : Option Bool
   deriving Repr
 
 /-- The resignation blackout starts ten days before the first voting day and
 continues until the organizer determines results. Severe illness or a
-persistent health disorder of the member or a close relative is an exception. -/
+persistent health disorder of the member or a close relative is an exception.
+An unknown submission or result-status fact is not treated as non-occurrence. -/
 def article29Paragraph6aResignationAllowed
     (facts : Article29ResignationFacts) : Option Bool :=
-  if !facts.writtenResignationSubmitted then some true
-  else if facts.resultsDetermined || facts.daysBeforeFirstVotingDay > 10 then some true
-  else
-    match facts.forcedBySevereIllnessOfMemberOrCloseRelative with
-    | some true => some true
-    | some false => some false
-    | none => none
+  match facts.writtenResignationSubmitted with
+  | none => none
+  | some false => some true
+  | some true =>
+      if facts.daysBeforeFirstVotingDay > 10 then some true
+      else
+        match facts.resultsDetermined with
+        | some true => some true
+        | some false => facts.forcedBySevereIllnessOfMemberOrCloseRelative
+        | none => none
 
 def article29Paragraph6aAssessment
     (facts : Article29ResignationFacts) : Article29Assessment :=
@@ -749,15 +757,18 @@ def article29Paragraph12Assessment
 
 structure Article29Paragraph13Facts where
   isOtherCecDecisiveVoteMember : Bool
-  optsForFullTimeWork : Bool
+  optsForFullTimeWork : Option Bool
   deriving Repr
 
 def article29Paragraph13Assessment
     (facts : Article29Paragraph13Facts) : Article29Assessment :=
-  if facts.isOtherCecDecisiveVoteMember && facts.optsForFullTimeWork then
-    .satisfied
-  else
+  if !facts.isOtherCecDecisiveVoteMember then
     .notApplicable
+  else
+    match facts.optsForFullTimeWork with
+    | some true => .satisfied
+    | some false => .notApplicable
+    | none => .unresolved
 
 structure Article29Paragraph14Facts where
   commissionIsSubjectOrPermanentTerritorialLegalEntity : Bool
@@ -872,23 +883,25 @@ def article29Paragraph15_1Assessment
       ]
 
 structure Article29ProtocolGiftFacts where
-  receivedInOfficialProtocolOrBusinessTrip : Bool
+  receivedInOfficialProtocolOrBusinessTrip : Option Bool
   giftIsLegallyExemptFromTransfer : Option Bool
   transferredToRelevantCommissionByAct : Option Bool
-  memberRequestsBuyback : Bool
+  memberRequestsBuyback : Option Bool
   buybackProcedureFollowed : Option Bool
   deriving Repr
 
 def article29Paragraph15_1bGiftAssessment
     (facts : Article29ProtocolGiftFacts) : Article29Assessment :=
-  if !facts.receivedInOfficialProtocolOrBusinessTrip then .notApplicable
-  else
-    article29AssessmentOfRequirements
-      [ article29RequiredWhen (article29NotFact facts.giftIsLegallyExemptFromTransfer)
-          facts.transferredToRelevantCommissionByAct
-      , article29RequiredWhen (some facts.memberRequestsBuyback)
-          facts.buybackProcedureFollowed
-      ]
+  match facts.receivedInOfficialProtocolOrBusinessTrip with
+  | none => .unresolved
+  | some false => .notApplicable
+  | some true =>
+      article29AssessmentOfRequirements
+        [ article29RequiredWhen (article29NotFact facts.giftIsLegallyExemptFromTransfer)
+            facts.transferredToRelevantCommissionByAct
+        , article29RequiredWhen facts.memberRequestsBuyback
+            facts.buybackProcedureFollowed
+        ]
 
 structure Article29Paragraph15_2Facts where
   worksInCoveredFullTimeRole : Bool
@@ -1004,10 +1017,10 @@ def article29Paragraph16_1Assessment
     .notApplicable
 
 structure Article29Paragraph17Facts where
-  additionalPaymentMade : Bool
+  additionalPaymentMade : Option Bool
   paymentWithinAllocatedBudget : Option Bool
   competentOrganizingCommissionSetsRateAndProcedure : Option Bool
-  mainJobReleasedUnderCommissionSubmission : Bool
+  mainJobReleasedUnderCommissionSubmission : Option Bool
   mainPositionPreserved : Option Bool
   compensationForReleasedPeriodPaid : Option Bool
   deriving Repr
@@ -1015,13 +1028,13 @@ structure Article29Paragraph17Facts where
 def article29Paragraph17Assessment
     (facts : Article29Paragraph17Facts) : Article29Assessment :=
   article29AssessmentOfRequirements
-    [ article29RequiredWhen (some facts.additionalPaymentMade)
+    [ article29RequiredWhen facts.additionalPaymentMade
         facts.paymentWithinAllocatedBudget
-    , article29RequiredWhen (some facts.additionalPaymentMade)
+    , article29RequiredWhen facts.additionalPaymentMade
         facts.competentOrganizingCommissionSetsRateAndProcedure
-    , article29RequiredWhen (some facts.mainJobReleasedUnderCommissionSubmission)
+    , article29RequiredWhen facts.mainJobReleasedUnderCommissionSubmission
         facts.mainPositionPreserved
-    , article29RequiredWhen (some facts.mainJobReleasedUnderCommissionSubmission)
+    , article29RequiredWhen facts.mainJobReleasedUnderCommissionSubmission
         facts.compensationForReleasedPeriodPaid
     ]
 
@@ -1083,8 +1096,8 @@ structure Article29Paragraph18Facts where
   investigativeCommitteeChairActs : Option Bool
   investigativeCommitteeChairConsentsToDetentionRequest : Option Bool
   generalProsecutorConsentsToJudicialAdministrativePenalty : Option Bool
-  detentionMeasureRequested : Bool
-  judicialAdministrativePenaltyImposed : Bool
+  detentionMeasureRequested : Option Bool
+  judicialAdministrativePenaltyImposed : Option Bool
   deriving Repr
 
 def article29Paragraph18_1AuthorityApplies
@@ -1097,9 +1110,9 @@ def article29Paragraph18Assessment
   else
     article29AssessmentOfRequirements
       [ facts.regionalInvestigativeAuthorityActs
-      , article29RequiredWhen (some facts.detentionMeasureRequested)
+      , article29RequiredWhen facts.detentionMeasureRequested
           facts.regionalInvestigativeHeadConsentsToDetentionRequest
-      , article29RequiredWhen (some facts.judicialAdministrativePenaltyImposed)
+      , article29RequiredWhen facts.judicialAdministrativePenaltyImposed
           facts.subjectProsecutorConsentsToJudicialAdministrativePenalty
       ]
 
@@ -1109,9 +1122,9 @@ def article29Paragraph18_1Assessment
   else
     article29AssessmentOfRequirements
       [ facts.investigativeCommitteeChairActs
-      , article29RequiredWhen (some facts.detentionMeasureRequested)
+      , article29RequiredWhen facts.detentionMeasureRequested
           facts.investigativeCommitteeChairConsentsToDetentionRequest
-      , article29RequiredWhen (some facts.judicialAdministrativePenaltyImposed)
+      , article29RequiredWhen facts.judicialAdministrativePenaltyImposed
           facts.generalProsecutorConsentsToJudicialAdministrativePenalty
       ]
 
@@ -1144,7 +1157,7 @@ def article29Paragraph19Assessment
 structure Article29Paragraph20Facts where
   federalElection : Bool
   subjectElection : Bool
-  appointmentAttempted : Bool
+  appointmentAttempted : Option Bool
   registrationDocumentsSubmitted : Option Bool
   appointingCandidateOrAssociationMayAppoint : Option Bool
   cecAppointmentWithinOneMemberLimit : Option Bool
@@ -1155,20 +1168,24 @@ structure Article29Paragraph20Facts where
 not treated as breach of a duty to appoint an advisory-vote member. -/
 def article29Paragraph20Assessment
     (facts : Article29Paragraph20Facts) : Article29Assessment :=
-  if !facts.appointmentAttempted ||
-      (!facts.federalElection && !facts.subjectElection) then .notApplicable
+  if !facts.federalElection && !facts.subjectElection then
+    .notApplicable
   else
-    article29AssessmentOfRequirements
-      [ facts.registrationDocumentsSubmitted
-      , facts.appointingCandidateOrAssociationMayAppoint
-      , if facts.federalElection then facts.cecAppointmentWithinOneMemberLimit else some true
-      , if facts.federalElection || facts.subjectElection then
-          facts.subjectCommissionAppointmentWithinOneMemberLimit
-        else some true
-      ]
+    match facts.appointmentAttempted with
+    | none => .unresolved
+    | some false => .notApplicable
+    | some true =>
+        article29AssessmentOfRequirements
+          [ facts.registrationDocumentsSubmitted
+          , facts.appointingCandidateOrAssociationMayAppoint
+          , if facts.federalElection then facts.cecAppointmentWithinOneMemberLimit else some true
+          , if facts.federalElection || facts.subjectElection then
+              facts.subjectCommissionAppointmentWithinOneMemberLimit
+            else some true
+          ]
 
 structure Article29Paragraph21Facts where
-  appointmentAttempted : Bool
+  appointmentAttempted : Option Bool
   subjectReferendumAppointedAndPublished : Option Bool
   initiativeGroupIsAppointer : Option Bool
   associationListAdmittedToMandateDistribution : Option Bool
@@ -1178,14 +1195,16 @@ structure Article29Paragraph21Facts where
 /-- Paragraph 21 is a permission for defined actors, not a duty to appoint. -/
 def article29Paragraph21Assessment
     (facts : Article29Paragraph21Facts) : Article29Assessment :=
-  if !facts.appointmentAttempted then .notApplicable
-  else
-    article29AssessmentOfRequirements
-      [ facts.subjectReferendumAppointedAndPublished
-      , article29OrFact facts.initiativeGroupIsAppointer
-          facts.associationListAdmittedToMandateDistribution
-      , facts.appointmentWithinRelevantSubjectCommission
-      ]
+  match facts.appointmentAttempted with
+  | none => .unresolved
+  | some false => .notApplicable
+  | some true =>
+      article29AssessmentOfRequirements
+        [ facts.subjectReferendumAppointedAndPublished
+        , article29OrFact facts.initiativeGroupIsAppointer
+            facts.associationListAdmittedToMandateDistribution
+        , facts.appointmentWithinRelevantSubjectCommission
+        ]
 
 structure Article29Paragraph21_1Facts where
   foreignOrNoRussianCitizenship : Option Bool
@@ -1220,15 +1239,18 @@ def article29Paragraph21_1Assessment
 structure Article29Paragraph21_2Facts where
   decisiveVoteMember : Bool
   specificallyAuthorizedByCommission : Option Bool
-  administrativeProtocolDraftedUnderKoAP : Bool
+  administrativeProtocolDraftedUnderKoAP : Option Bool
   deriving Repr
 
 def article29Paragraph21_2Assessment
     (facts : Article29Paragraph21_2Facts) : Article29Assessment :=
-  if !facts.decisiveVoteMember || !facts.administrativeProtocolDraftedUnderKoAP then
+  if !facts.decisiveVoteMember then
     .notApplicable
   else
-    article29FromFact facts.specificallyAuthorizedByCommission
+    match facts.administrativeProtocolDraftedUnderKoAP with
+    | some false => .notApplicable
+    | none => .unresolved
+    | some true => article29FromFact facts.specificallyAuthorizedByCommission
 
 structure Article29Paragraph21_3Facts where
   appointedToOnlyOneCommission : Option Bool
@@ -1308,20 +1330,19 @@ def article29Paragraph23_1Assessment
 
 structure Article29Paragraph24Facts where
   officialResultsPublished : Option Bool
-  registrationRefusedCancelledOrAnnulled : Bool
-  refusalRegistrationAppealedInCourt : Bool
+  registrationRefusedCancelledOrAnnulled : Option Bool
+  refusalRegistrationAppealedInCourt : Option Bool
   courtFinalDecisionUpholdsRefusal : Option Bool
-  candidateOrListWithdrewEarly : Bool
+  candidateOrListWithdrewEarly : Option Bool
   deriving Repr
 
 def article29Paragraph24TerminationTrigger
     (facts : Article29Paragraph24Facts) : Option Bool :=
   article29OrFact
-    (article29AndFact (some facts.registrationRefusedCancelledOrAnnulled)
-      (if facts.refusalRegistrationAppealedInCourt then
-        facts.courtFinalDecisionUpholdsRefusal
-       else some true))
-    (some facts.candidateOrListWithdrewEarly)
+    (article29AndFact facts.registrationRefusedCancelledOrAnnulled
+      (article29OrFact (article29NotFact facts.refusalRegistrationAppealedInCourt)
+        facts.courtFinalDecisionUpholdsRefusal))
+    facts.candidateOrListWithdrewEarly
 
 def article29Paragraph24Assessment
     (facts : Article29Paragraph24Facts) : Article29Assessment :=
@@ -1569,14 +1590,14 @@ theorem article29_p4_simultaneous_membership_on_same_event_is_prohibited :
 
 theorem article29_p6_resignation_lockout_has_severe_illness_exception :
     article29Paragraph6aResignationAllowed
-      { writtenResignationSubmitted := true
+      { writtenResignationSubmitted := some true
         daysBeforeFirstVotingDay := 10
-        resultsDetermined := false
+        resultsDetermined := some false
         forcedBySevereIllnessOfMemberOrCloseRelative := some false } = some false ∧
     article29Paragraph6aResignationAllowed
-      { writtenResignationSubmitted := true
+      { writtenResignationSubmitted := some true
         daysBeforeFirstVotingDay := 10
-        resultsDetermined := false
+        resultsDetermined := some false
         forcedBySevereIllnessOfMemberOrCloseRelative := some true } = some true := by
   decide
 
@@ -1722,7 +1743,7 @@ theorem article29_p20_not_appointing_an_advisory_member_is_not_a_breach :
     article29Paragraph20Assessment
       { federalElection := true
         subjectElection := false
-        appointmentAttempted := false
+        appointmentAttempted := some false
         registrationDocumentsSubmitted := none
         appointingCandidateOrAssociationMayAppoint := none
         cecAppointmentWithinOneMemberLimit := none
@@ -1733,7 +1754,7 @@ theorem article29_p20_federal_advisory_appointment_checks_both_one_member_limits
     article29Paragraph20Assessment
       { federalElection := true
         subjectElection := false
-        appointmentAttempted := true
+        appointmentAttempted := some true
         registrationDocumentsSubmitted := some true
         appointingCandidateOrAssociationMayAppoint := some true
         cecAppointmentWithinOneMemberLimit := some true
@@ -1742,7 +1763,7 @@ theorem article29_p20_federal_advisory_appointment_checks_both_one_member_limits
 
 theorem article29_p21_not_appointing_a_referendum_member_is_not_a_breach :
     article29Paragraph21Assessment
-      { appointmentAttempted := false
+      { appointmentAttempted := some false
         subjectReferendumAppointedAndPublished := none
         initiativeGroupIsAppointer := none
         associationListAdmittedToMandateDistribution := none
@@ -1751,7 +1772,7 @@ theorem article29_p21_not_appointing_a_referendum_member_is_not_a_breach :
 
 theorem article29_p21_referendum_appointment_requires_a_qualified_appointer :
     article29Paragraph21Assessment
-      { appointmentAttempted := true
+      { appointmentAttempted := some true
         subjectReferendumAppointedAndPublished := some true
         initiativeGroupIsAppointer := some false
         associationListAdmittedToMandateDistribution := some false
@@ -1791,8 +1812,8 @@ theorem article29_p18_and_p18_1_use_distinct_investigative_authorities :
         investigativeCommitteeChairActs := some true
         investigativeCommitteeChairConsentsToDetentionRequest := none
         generalProsecutorConsentsToJudicialAdministrativePenalty := none
-        detentionMeasureRequested := false
-        judicialAdministrativePenaltyImposed := false }
+        detentionMeasureRequested := some false
+        judicialAdministrativePenaltyImposed := some false }
     article29Paragraph18Assessment facts = .notApplicable ∧
     article29Paragraph18_1Assessment facts = .satisfied := by
   decide

@@ -41,6 +41,8 @@ class Article12EvidenceSemanticsTests(unittest.TestCase):
             "paragraph8_missing_topic_check_is_unresolved",
             "paragraph8_completed_empty_topic_check_is_satisfied",
             "paragraph8_identified_prohibited_topic_is_violated",
+            "paragraph8_every_listed_topic_is_prohibited_for_subject",
+            "paragraph8_every_listed_topic_is_prohibited_for_local",
             "federal_question_is_not_approved_by_article12_alone",
             "federal_question_with_known_rights_impairment_is_violated",
         )
@@ -56,6 +58,14 @@ class Article12EvidenceSemanticsTests(unittest.TestCase):
         self.assertRegex(
             self.source,
             r"(?m)^theorem paragraph4_subject_municipal_charter_is_violated\b",
+        )
+        self.assertRegex(
+            self.source,
+            r"(?m)^theorem paragraph4_all_named_sources_are_valid_for_local_referendum\b",
+        )
+        self.assertRegex(
+            self.source,
+            r"(?m)^theorem paragraph4_only_municipal_charter_is_invalid_for_subject_referendum\b",
         )
 
     def test_no_admitted_proofs_or_new_axioms(self):

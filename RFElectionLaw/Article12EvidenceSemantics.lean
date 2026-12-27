@@ -147,6 +147,24 @@ def paragraph4MandatoryQuestionAssessment
       | none => .unresolved
       | some _ => .satisfied
 
+/-- Every source named in Article 12(4) is valid for mandatory local
+referendum questions, including the municipal charter. -/
+theorem paragraph4_all_named_sources_are_valid_for_local_referendum
+    (authority : MandatoryQuestionAuthority) :
+    paragraph4MandatoryQuestionAssessment (some .local) (some authority) =
+      .satisfied := by
+  cases authority <;> rfl
+
+/-- At subject level the three federal/subject sources are valid; a municipal
+charter is the sole source excluded by the statutory list. -/
+theorem paragraph4_only_municipal_charter_is_invalid_for_subject_referendum
+    (authority : MandatoryQuestionAuthority) :
+    paragraph4MandatoryQuestionAssessment (some .subject) (some authority) =
+      match authority with
+      | .municipalCharter => .violated
+      | _ => .satisfied := by
+  cases authority <;> rfl
+
 /-- Paragraph 9 enumerates the restriction grounds; it adds no further test. -/
 def restrictionAssessments (facts : QuestionEvidence) : List Assessment :=
   [ paragraph2Assessment facts
@@ -278,6 +296,24 @@ theorem paragraph8_identified_prohibited_topic_is_violated :
         prohibitedTopics := some [.budgetOrFinancialObligations] } =
       .violated := by
   rfl
+
+/-- Each of the five closed statutory categories is prohibited at a
+subject-level referendum. -/
+theorem paragraph8_every_listed_topic_is_prohibited_for_subject
+    (topic : ProhibitedQuestionTopic) :
+    paragraph8Assessment
+      { fullyKnownSubjectEvidence with prohibitedTopics := some [topic] } =
+      .violated := by
+  cases topic <;> rfl
+
+/-- Each of the same five closed statutory categories is prohibited at a
+local referendum. -/
+theorem paragraph8_every_listed_topic_is_prohibited_for_local
+    (topic : ProhibitedQuestionTopic) :
+    paragraph8Assessment
+      { fullyKnownLocalEvidence with prohibitedTopics := some [topic] } =
+      .violated := by
+  cases topic <;> rfl
 
 /-- A fully evidenced subject-level question passes the modelled restrictions. -/
 theorem fully_evidenced_subject_question_is_satisfied :

@@ -1858,4 +1858,147 @@ theorem article29_p16_1_other_permanent_commission_guarantees_are_regional :
         subjectLawEstablishesEquivalentGuarantees := some true } = .satisfied := by
   rfl
 
+e
+/-! Unknown event evidence remains unresolved across optional Article 29
+powers and conditional safeguards. These examples prevent missing records
+from being interpreted as confirmed non-occurrence. -/
+
+theorem article29_p4_1_unknown_court_representation_stays_unresolved :
+    article29Paragraph4_1Assessment
+      { representsOwnCommission := none
+        hasPowerOfAttorneyFromOtherCommission := none
+        courtRepresentationAttempted := none } = .unresolved := by
+  rfl
+
+theorem article29_p6a_unknown_resignation_submission_stays_unresolved :
+    article29Paragraph6aAssessment
+      { writtenResignationSubmitted := none
+        daysBeforeFirstVotingDay := 10
+        resultsDetermined := none
+        forcedBySevereIllnessOfMemberOrCloseRelative := none } = .unresolved := by
+  rfl
+
+theorem article29_p6a_unknown_results_status_stays_unresolved :
+    article29Paragraph6aAssessment
+      { writtenResignationSubmitted := some true
+        daysBeforeFirstVotingDay := 10
+        resultsDetermined := none
+        forcedBySevereIllnessOfMemberOrCloseRelative := some false } = .unresolved := by
+  rfl
+
+theorem article29_p13_unknown_fulltime_choice_stays_unresolved :
+    article29Paragraph13Assessment
+      { isOtherCecDecisiveVoteMember := true
+        optsForFullTimeWork := none } = .unresolved := by
+  rfl
+
+theorem article29_p15_1b_unknown_gift_receipt_stays_unresolved :
+    article29Paragraph15_1bGiftAssessment
+      { receivedInOfficialProtocolOrBusinessTrip := none
+        giftIsLegallyExemptFromTransfer := none
+        transferredToRelevantCommissionByAct := none
+        memberRequestsBuyback := none
+        buybackProcedureFollowed := none } = .unresolved := by
+  rfl
+
+theorem article29_p15_1b_unknown_buyback_request_stays_unresolved :
+    article29Paragraph15_1bGiftAssessment
+      { receivedInOfficialProtocolOrBusinessTrip := some true
+        giftIsLegallyExemptFromTransfer := some true
+        transferredToRelevantCommissionByAct := none
+        memberRequestsBuyback := none
+        buybackProcedureFollowed := none } = .unresolved := by
+  rfl
+
+theorem article29_p17_unknown_additional_payment_stays_unresolved :
+    article29Paragraph17Assessment
+      { additionalPaymentMade := none
+        paymentWithinAllocatedBudget := none
+        competentOrganizingCommissionSetsRateAndProcedure := none
+        mainJobReleasedUnderCommissionSubmission := some false
+        mainPositionPreserved := none
+        compensationForReleasedPeriodPaid := none } = .unresolved := by
+  rfl
+
+theorem article29_p17_unknown_main_job_release_stays_unresolved :
+    article29Paragraph17Assessment
+      { additionalPaymentMade := some false
+        paymentWithinAllocatedBudget := none
+        competentOrganizingCommissionSetsRateAndProcedure := none
+        mainJobReleasedUnderCommissionSubmission := none
+        mainPositionPreserved := none
+        compensationForReleasedPeriodPaid := none } = .unresolved := by
+  rfl
+
+theorem article29_p18_unknown_detention_request_stays_unresolved :
+    article29Paragraph18Assessment
+      { officer := .ordinaryDecisiveVoteMember
+        regionalInvestigativeAuthorityActs := some true
+        regionalInvestigativeHeadConsentsToDetentionRequest := none
+        subjectProsecutorConsentsToJudicialAdministrativePenalty := some true
+        investigativeCommitteeChairActs := some true
+        investigativeCommitteeChairConsentsToDetentionRequest := some true
+        generalProsecutorConsentsToJudicialAdministrativePenalty := some true
+        detentionMeasureRequested := none
+        judicialAdministrativePenaltyImposed := some false } = .unresolved := by
+  rfl
+
+theorem article29_p18_unknown_judicial_penalty_stays_unresolved :
+    article29Paragraph18Assessment
+      { officer := .ordinaryDecisiveVoteMember
+        regionalInvestigativeAuthorityActs := some true
+        regionalInvestigativeHeadConsentsToDetentionRequest := some true
+        subjectProsecutorConsentsToJudicialAdministrativePenalty := none
+        investigativeCommitteeChairActs := some true
+        investigativeCommitteeChairConsentsToDetentionRequest := some true
+        generalProsecutorConsentsToJudicialAdministrativePenalty := some true
+        detentionMeasureRequested := some false
+        judicialAdministrativePenaltyImposed := none } = .unresolved := by
+  rfl
+
+theorem article29_p20_unknown_appointment_attempt_stays_unresolved :
+    article29Paragraph20Assessment
+      { federalElection := true
+        subjectElection := false
+        appointmentAttempted := none
+        registrationDocumentsSubmitted := none
+        appointingCandidateOrAssociationMayAppoint := none
+        cecAppointmentWithinOneMemberLimit := none
+        subjectCommissionAppointmentWithinOneMemberLimit := none } = .unresolved := by
+  rfl
+
+theorem article29_p21_unknown_appointment_attempt_stays_unresolved :
+    article29Paragraph21Assessment
+      { appointmentAttempted := none
+        subjectReferendumAppointedAndPublished := none
+        initiativeGroupIsAppointer := none
+        associationListAdmittedToMandateDistribution := none
+        appointmentWithinRelevantSubjectCommission := none } = .unresolved := by
+  rfl
+
+theorem article29_p21_2_unknown_protocol_drafting_stays_unresolved :
+    article29Paragraph21_2Assessment
+      { decisiveVoteMember := true
+        specificallyAuthorizedByCommission := none
+        administrativeProtocolDraftedUnderKoAP := none } = .unresolved := by
+  rfl
+
+theorem article29_p24_unknown_refusal_appeal_stays_unresolved :
+    article29Paragraph24Assessment
+      { officialResultsPublished := some false
+        registrationRefusedCancelledOrAnnulled := some true
+        refusalRegistrationAppealedInCourt := none
+        courtFinalDecisionUpholdsRefusal := none
+        candidateOrListWithdrewEarly := some false } = .unresolved := by
+  rfl
+
+theorem article29_p24_unknown_early_withdrawal_stays_unresolved :
+    article29Paragraph24Assessment
+      { officialResultsPublished := some false
+        registrationRefusedCancelledOrAnnulled := some false
+        refusalRegistrationAppealedInCourt := none
+        courtFinalDecisionUpholdsRefusal := none
+        candidateOrListWithdrewEarly := none } = .unresolved := by
+  rfl
+
 end RFElectionLaw.Article29Semantics

@@ -1968,6 +1968,15 @@ theorem article29_p15_1b_unknown_gift_receipt_stays_unresolved :
         buybackProcedureFollowed := none } = .unresolved := by
   rfl
 
+theorem article29_p15_1b_unknown_gift_receipt_with_all_conditions_met_is_satisfied :
+    article29Paragraph15_1bGiftAssessment
+      { receivedInOfficialProtocolOrBusinessTrip := none
+        giftIsLegallyExemptFromTransfer := some true
+        transferredToRelevantCommissionByAct := none
+        memberRequestsBuyback := some false
+        buybackProcedureFollowed := none } = .satisfied := by
+  rfl
+
 theorem article29_p15_1b_unknown_buyback_request_stays_unresolved :
     article29Paragraph15_1bGiftAssessment
       { receivedInOfficialProtocolOrBusinessTrip := some true
@@ -2023,6 +2032,16 @@ theorem article29_p17_unknown_additional_payment_stays_unresolved :
         compensationForReleasedPeriodPaid := none } = .unresolved := by
   rfl
 
+theorem article29_p17_unknown_additional_payment_with_compliant_conditions_is_satisfied :
+    article29Paragraph17Assessment
+      { additionalPaymentMade := none
+        paymentWithinAllocatedBudget := some true
+        competentOrganizingCommissionSetsRateAndProcedure := some true
+        mainJobReleasedUnderCommissionSubmission := some false
+        mainPositionPreserved := none
+        compensationForReleasedPeriodPaid := none } = .satisfied := by
+  rfl
+
 theorem article29_p17_unknown_main_job_release_stays_unresolved :
     article29Paragraph17Assessment
       { additionalPaymentMade := some false
@@ -2046,6 +2065,19 @@ theorem article29_p18_unknown_detention_request_stays_unresolved :
         judicialAdministrativePenaltyImposed := some false } = .unresolved := by
   rfl
 
+theorem article29_p18_unknown_detention_request_with_consent_is_satisfied :
+    article29Paragraph18Assessment
+      { officer := .ordinaryDecisiveVoteMember
+        regionalInvestigativeAuthorityActs := some true
+        regionalInvestigativeHeadConsentsToDetentionRequest := some true
+        subjectProsecutorConsentsToJudicialAdministrativePenalty := some true
+        investigativeCommitteeChairActs := some true
+        investigativeCommitteeChairConsentsToDetentionRequest := some true
+        generalProsecutorConsentsToJudicialAdministrativePenalty := some true
+        detentionMeasureRequested := none
+        judicialAdministrativePenaltyImposed := some false } = .satisfied := by
+  rfl
+
 theorem article29_p18_unknown_judicial_penalty_stays_unresolved :
     article29Paragraph18Assessment
       { officer := .ordinaryDecisiveVoteMember
@@ -2057,6 +2089,19 @@ theorem article29_p18_unknown_judicial_penalty_stays_unresolved :
         generalProsecutorConsentsToJudicialAdministrativePenalty := some true
         detentionMeasureRequested := some false
         judicialAdministrativePenaltyImposed := none } = .unresolved := by
+  rfl
+
+theorem article29_p18_unknown_judicial_penalty_with_consent_is_satisfied :
+    article29Paragraph18Assessment
+      { officer := .ordinaryDecisiveVoteMember
+        regionalInvestigativeAuthorityActs := some true
+        regionalInvestigativeHeadConsentsToDetentionRequest := some true
+        subjectProsecutorConsentsToJudicialAdministrativePenalty := some true
+        investigativeCommitteeChairActs := some true
+        investigativeCommitteeChairConsentsToDetentionRequest := some true
+        generalProsecutorConsentsToJudicialAdministrativePenalty := some true
+        detentionMeasureRequested := some false
+        judicialAdministrativePenaltyImposed := none } = .satisfied := by
   rfl
 
 theorem article29_p20_unknown_appointment_attempt_stays_unresolved :

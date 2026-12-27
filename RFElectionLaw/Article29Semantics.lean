@@ -1312,15 +1312,27 @@ def article29Paragraph25Assessment
       , facts.statutoryRightsAppliedToThatProcess
       ]
 
+/-- The count is the total number of replacements after including the
+current candidate/association request. Therefore the fifth replacement is
+allowed and the sixth is not. -/
 structure Article29Paragraph26Facts where
   replacementAttempted : Bool
-  replacementCountForSameCommissionByCandidateOrAssociation : Nat
+  replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation : Nat
   appointingPersonOrBodyHasAuthorityToReplaceMember : Option Bool
   candidateOrAssociationReplacementRequested : Option Bool
   deriving Repr
 
-def article29Paragraph26ReplacementAllowed (count : Nat) : Bool :=
-  count ≤ 5
+/-- The statutory cap is five total replacements, including the current one. -/
+def article29Paragraph26ReplacementAllowed (countAfterRequest : Nat) : Bool :=
+  countAfterRequest ≤ 5
+
+theorem article29_p26_fifth_replacement_is_allowed :
+    article29Paragraph26ReplacementAllowed 5 = true := by
+  decide
+
+theorem article29_p26_sixth_replacement_is_not_allowed :
+    article29Paragraph26ReplacementAllowed 6 = false := by
+  decide
 
 /-- Paragraph 26 grants a termination/replacement power. Its non-exercise is
 not a breach; the five-replacement limit applies to candidate/association
@@ -1333,7 +1345,7 @@ def article29Paragraph26Assessment
       [ facts.appointingPersonOrBodyHasAuthorityToReplaceMember
       , article29RequiredWhen facts.candidateOrAssociationReplacementRequested
           (some (article29Paragraph26ReplacementAllowed
-            facts.replacementCountForSameCommissionByCandidateOrAssociation))
+            facts.replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation))
       ]
 
 def article29Paragraph27Status : String := "repealed"
@@ -1713,7 +1725,7 @@ theorem article29_p21_referendum_appointment_requires_a_qualified_appointer :
 theorem article29_p26_not_replacing_an_advisory_member_is_not_a_breach :
     article29Paragraph26Assessment
       { replacementAttempted := false
-        replacementCountForSameCommissionByCandidateOrAssociation := 0
+        replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 0
         appointingPersonOrBodyHasAuthorityToReplaceMember := none
         candidateOrAssociationReplacementRequested := none } = .notApplicable := by
   rfl
@@ -1721,7 +1733,7 @@ theorem article29_p26_not_replacing_an_advisory_member_is_not_a_breach :
 theorem article29_p26_candidate_replacement_exceeds_limit :
     article29Paragraph26Assessment
       { replacementAttempted := true
-        replacementCountForSameCommissionByCandidateOrAssociation := 6
+        replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 6
         appointingPersonOrBodyHasAuthorityToReplaceMember := some true
         candidateOrAssociationReplacementRequested := some true } = .violated := by
   decide

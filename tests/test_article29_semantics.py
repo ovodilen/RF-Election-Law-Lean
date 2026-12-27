@@ -201,6 +201,13 @@ class Article29SubjectSemanticsTests(unittest.TestCase):
             "article29_p21_2_unknown_protocol_drafting_stays_unresolved",
             "article29_p24_unknown_refusal_appeal_stays_unresolved",
             "article29_p24_unknown_early_withdrawal_stays_unresolved",
+            "article29_p4_1_unknown_representation_with_known_authority_is_satisfied",
+            "article29_p6a_unknown_resignation_submission_outside_blackout_is_satisfied",
+            "article29_p6a_unknown_submission_with_known_severe_illness_is_satisfied",
+            "article29_p14_unknown_regional_authorization_with_payment_rules_is_satisfied",
+            "article29_p20_unknown_appointment_attempt_with_all_conditions_met_is_satisfied",
+            "article29_p21_unknown_appointment_attempt_with_all_conditions_met_is_satisfied",
+            "article29_p21_2_unknown_protocol_drafting_with_authorization_is_satisfied",
         )
         for theorem in theorems:
             with self.subTest(theorem=theorem):

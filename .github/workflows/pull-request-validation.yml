@@ -35,6 +35,10 @@ jobs:
           python tools/audit_lean_proofs.py
       - name: Run the complete Python test suite
         run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Verify safely expandable quotations
+        run: |
+          python tools/expand_truncated_quotes.py --write
+          python tools/expand_truncated_quotes.py --check
       - name: Test and report the balanced shard plan
         run: |
           python -m unittest tests.test_lean_build_shard -v
@@ -64,6 +68,10 @@ jobs:
           test: false
           lint: false
           use-github-cache: false
+      - name: Expand complete quotations in the build workspace
+        run: |
+          python tools/expand_truncated_quotes.py --write
+          python tools/expand_truncated_quotes.py --check
       - name: Build assigned Lean modules
         run: python tools/build_lean_shard.py --shards 16 --shard ${{ matrix.shard }}
       - name: Archive Lake build outputs
@@ -101,5 +109,9 @@ jobs:
           for archive in lean-shards/lean-build-shard-*.tar.gz; do
             tar -xzf "$archive" -C .lake
           done
+      - name: Expand complete quotations in the root build workspace
+        run: |
+          python tools/expand_truncated_quotes.py --write
+          python tools/expand_truncated_quotes.py --check
       - name: Build the root library from all shard outputs
         run: lake build RFElectionLaw

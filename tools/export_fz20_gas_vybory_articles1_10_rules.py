@@ -166,7 +166,7 @@ def extract_articles(html: str) -> tuple[dict[str, list[dict]], dict[str, str], 
                     "rule_kind": classify(article, value),
                     "actor": actors[article],
                     "what": value,
-                    "quote": value[:125],
+                    "quote": value,
                 })
                 continue
             item_match = ITEM_RE.match(value)
@@ -186,7 +186,7 @@ def extract_articles(html: str) -> tuple[dict[str, list[dict]], dict[str, str], 
                     "rule_kind": classify(article, value),
                     "actor": actors[article],
                     "what": value,
-                    "quote": value[:125],
+                    "quote": value,
                 })
                 continue
             if parent_id is not None:
@@ -202,7 +202,7 @@ def extract_articles(html: str) -> tuple[dict[str, list[dict]], dict[str, str], 
                 "rule_kind": classify(article, value),
                 "actor": actors[article],
                 "what": value,
-                "quote": value[:125],
+                "quote": value,
             })
         if len(rows) != EXPECTED[article]:
             raise ValueError(f"Article {article}: expected {EXPECTED[article]} nodes, got {len(rows)}")
@@ -260,8 +260,8 @@ def load_metadata(root: Path) -> dict:
                 raise ValueError(f"{recorded['provision_id']}: missing actor or invalid rule kind")
             if recorded["rule_kind"] != parsed["rule_kind"]:
                 raise ValueError(f"{recorded['provision_id']}: classification differs from deterministic classifier")
-            if recorded["quote"] not in recorded["what"]:
-                raise ValueError(f"{recorded['provision_id']}: quote is not a source prefix")
+            if recorded["quote"] != recorded["what"]:
+                raise ValueError(f"{recorded['provision_id']}: quote is not the exact source text")
             all_ids.add(recorded["provision_id"])
             total += 1
             if recorded["status"] == "active":

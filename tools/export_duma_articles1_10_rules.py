@@ -31,12 +31,12 @@ def extract_articles(text):
   if note: body=body[:note.start()].strip()
   marks=list(PART.finditer(body)); units=[]
   if not marks:
-   units.append({"provision_id":f"article-{article}/body","part":"body","what":body,"quote":strip_markup(body)[:125],"technical_id":True})
+   units.append({"provision_id":f"article-{article}/body","part":"body","what":body,"quote":strip_markup(body),"technical_id":True})
   else:
    for j,mark in enumerate(marks):
     part=mark.group(1)+(f".{mark.group(2)}" if mark.group(2) else "")
     value=body[mark.start():marks[j+1].start() if j+1<len(marks) else len(body)].strip()
-    units.append({"provision_id":f"article-{article}/paragraph-{part}","part":part,"what":value,"quote":strip_markup(value)[:125],"technical_id":bool(mark.group(2))})
+    units.append({"provision_id":f"article-{article}/paragraph-{part}","part":part,"what":value,"quote":strip_markup(value),"technical_id":bool(mark.group(2))})
   found[article]={"title":m.group(3).strip(),"units":units,"editorial_note":editorial}
  if set(found)!=set(ARTICLES): raise ValueError(f"Articles 1–10 not all found: {sorted(found)}")
  return found
@@ -73,7 +73,7 @@ def rule(a,u,d):
  return {"schema_version":1,"rule_id":f"duma-2014-art{a}-{suffix.replace('.','_')}","act_id":"fz-20-2014-gd","article":int(a),"provision_id":u["provision_id"],"rule_family":FAMILY[a],"rule_kind":u["rule_kind"],"status":"provisional_formalization","source":d["source"],"current_text_cross_check":d["current_text_cross_checks"][a],"quote":u["quote"],"formal_rule":{"actor":u["actor"],"rule":u["what"],"conditions":[],"exceptions":[],"deadline":""},"lean":{"module":f"RFElectionLaw.Duma.Article{a}","declarations":[decl(a,u)]},"limitations":LIMITS}
 def render(a,d):
  units=d["articles"][a]; p=f"dumaArticle{a}"
- out=["import RFElectionLaw.LegalNorm","","namespace RFElectionLaw.Duma","open RFElectionLaw.LegalNorm","",f"/-! Provisional text-based formalization of Article {a} of Federal Law No. 20-FZ.",f"Title: {d['article_titles'][a]}.",f"Upstream source commit: {d['source']['upstream_source_commit_sha']}.",f"Upstream Git blob SHA-1: {d['source']['upstream_blob_sha1']}.",f"Edition reported as of {d['source']['edition_as_of']}; secondary cross-check only.","The source is a pinned consolidated upstream Git copy; a raw official portal response is not separately archived.","Every Norm quote is a prefix of the corresponding provision; the full provision text is retained in what.","Actor hints and classifications are provisional. External facts and legal applicability are not inferred.","-/",""]
+ out=["import RFElectionLaw.LegalNorm","","namespace RFElectionLaw.Duma","open RFElectionLaw.LegalNorm","",f"/-! Provisional text-based formalization of Article {a} of Federal Law No. 20-FZ.",f"Title: {d['article_titles'][a]}.",f"Upstream source commit: {d['source']['upstream_source_commit_sha']}.",f"Upstream Git blob SHA-1: {d['source']['upstream_blob_sha1']}.",f"Edition reported as of {d['source']['edition_as_of']}; secondary cross-check only.","The source is a pinned consolidated upstream Git copy; a raw official portal response is not separately archived.","Norm.quote stores the complete operative text parsed from the source; editorial annotations may be excluded.","Actor hints and classifications are provisional. External facts and legal applicability are not inferred.","-/",""]
  for u in units:
   out.extend([f"def {decl(a,u)} : Norm := {{",f"  kind := .{u['rule_kind']},",f"  who := {json.dumps(u['actor'],ensure_ascii=False)},",f"  what := {json.dumps(u['what'],ensure_ascii=False)},",f"  quote := {json.dumps(u['quote'],ensure_ascii=False)}","}",""])
  proofs=[]

@@ -127,7 +127,7 @@ def extract_articles(blocks):
                                   "status": "active", "rule_kind": classify(article, "\n".join(body)),
                                   "actor": ACTORS[article], "what": "\n".join(body)})
         for unit in units:
-            unit["quote"] = unit["what"][:125]
+            unit["quote"] = unit["what"]
             unit["technical_id"] = False
         found[article] = {"title": title, "units": units, "editorial_notes": notes}
     if set(found) != set(ARTICLES):
@@ -198,7 +198,7 @@ def render_lean(data):
         f"Edition reported in supplied export: {data['source']['edition_date_reported']}.",
         "The MHTML was supplied by the user and reportedly retrieved over HTTP; the portal server was not authenticated by TLS.",
         "SHA-256 proves identity with the archived supplied bytes, not official server origin.",
-        "Full provision text is retained in Norm.what; quote is a 125-character prefix.",
+        "Norm.quote stores the complete operative text parsed from the source.",
         "Actor hints and NormKind classifications are provisional; external facts are not inferred.",
         "Article 2 has a chapeau and 69 definition items; four are repealed.",
         "Superscripted statutory numbers are preserved; nested lists remain inside their parent provisions.", "-/", ""]

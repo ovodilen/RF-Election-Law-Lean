@@ -68,7 +68,7 @@ def extract_articles(text: str) -> dict:
             units.append({
                 "provision_id": f"article-{article}/body", "part": "body",
                 "status": "active", "rule_kind": "other", "actor": "",
-                "what": body, "quote": (strip_markup(body).split(" (В редакции", 1)[0].strip() if article == "13" else strip_markup(body)[:125]), "technical_id": True,
+                "what": body, "quote": (strip_markup(body).split(" (В редакции", 1)[0].strip() if article == "13" else strip_markup(body)), "technical_id": True,
             })
         else:
             for j, mark in enumerate(marks):
@@ -78,7 +78,7 @@ def extract_articles(text: str) -> dict:
                 units.append({
                     "provision_id": f"article-{article}/paragraph-{part}", "part": part,
                     "status": status, "rule_kind": "other", "actor": "",
-                    "what": value, "quote": strip_markup(value)[:125],
+                    "what": value, "quote": strip_markup(value),
                     "technical_id": bool(mark.group(2)),
                 })
         found[article] = {"title": match.group(3).strip(), "units": units, "heading_note": heading_note, "editorial_note": editorial}
@@ -232,7 +232,7 @@ def render_lean(article: str, data: dict) -> str:
         f"Upstream Git blob SHA-1: {data['source']['upstream_blob_sha1']}.",
         f"Edition reported as of {data['source']['edition_as_of']}; secondary cross-check only.",
         "The source is a pinned consolidated upstream Git copy; a raw official portal response is not separately archived.",
-        "Every Norm quote is a prefix of the corresponding provision; the full provision text is retained in what.",
+        "Norm.quote stores the complete operative text parsed from the source; editorial annotations may be excluded.",
         "Actor hints and classifications are provisional. External facts and legal applicability are not inferred.",
     ]
     if article == "13":

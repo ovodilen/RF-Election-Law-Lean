@@ -57,13 +57,13 @@ def extract_articles(text: str) -> dict:
             if article not in ("77","80"): raise ValueError(f"Article {article}: unnumbered body is not expected")
             what=strip_markup(body)
             status="repealed" if re.match(r"^\(?Статья\s+утратила\s+силу(?:\s|-)",what,re.I) else "active"
-            units.append({"provision_id":f"article-{article}/body","part":None,"node_type":"article_body","status":status,"rule_kind":classify(body),"actor":ACTORS[article],"what":what,"quote":what[:125],"technical_id":False})
+            units.append({"provision_id":f"article-{article}/body","part":None,"node_type":"article_body","status":status,"rule_kind":classify(body),"actor":ACTORS[article],"what":what,"quote":what,"technical_id":False})
         else:
             for j,part_match in enumerate(parts):
                 number=part_match.group(1)+(f".{part_match.group(2)}" if part_match.group(2) else "")
                 raw_part=body[part_match.start():parts[j+1].start() if j+1<len(parts) else len(body)].strip()
                 what=strip_markup(raw_part)
-                units.append({"provision_id":f"article-{article}/paragraph-{number}","part":number,"node_type":"paragraph","status":"repealed" if whole_part_repealed(raw_part) else "active","rule_kind":classify(raw_part),"actor":ACTORS[article],"what":what,"quote":what[:125],"technical_id":"." in number or "-" in number})
+                units.append({"provision_id":f"article-{article}/paragraph-{number}","part":number,"node_type":"paragraph","status":"repealed" if whole_part_repealed(raw_part) else "active","rule_kind":classify(raw_part),"actor":ACTORS[article],"what":what,"quote":what,"technical_id":"." in number or "-" in number})
         found[article]={"title":match.group(3).strip(),"units":units,"editorial_note":editorial_note}
     if set(found)!=set(ARTICLES): raise ValueError(f"Article extraction failed: {sorted(found)}")
     return found
@@ -84,7 +84,7 @@ def render_lean(article: str, data: dict) -> str:
         f"Upstream Git blob SHA-1: {data['source']['upstream_blob_sha1']}.",
         f"Edition reported as of {data['source']['edition_as_of']}; secondary cross-check only.",
         "The source is a pinned consolidated upstream Git copy; a raw official portal response is not separately archived.",
-        "Every Norm quote is a prefix of the corresponding provision; full text is stored in what.",
+        "Norm.quote stores the complete operative text parsed from the source; editorial annotations may be excluded.",
         "Actor hints and classifications are provisional. External facts and legal applicability are not inferred."]
     if any(u["technical_id"] for u in units): lines.append("Inserted decimal-numbered paragraphs are represented as separate structural IDs.")
     lines.append("Nested lists within paragraphs remain part of their parent provision.")

@@ -28,7 +28,7 @@ class DumaArticles91To100Tests(unittest.TestCase):
         self.assertFalse(source["official_raw_response_archived"])
         self.assertTrue(all(x["status"]=="secondary_reference_pointer_only" for x in self.data["current_text_cross_checks"].values()))
     def test_quote_prefixes_and_machine_families(self):
-        for article,unit in self.rows: self.assertEqual(unit["quote"],unit["what"][:125],unit["provision_id"])
+        for article,unit in self.rows: self.assertEqual(unit["quote"],unit["what"],unit["provision_id"])
         self.assertTrue(all("_" in exporter.FAMILY[a] for a in exporter.ARTICLES))
     def test_numeric_models_match_documented_values(self):
         self.assertEqual(exporter.PROOFS["91"][0],"def dumaArticle91ExceptionalRepeatElectionDeadlineMonths : Nat := 4")

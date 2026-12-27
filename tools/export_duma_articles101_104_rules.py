@@ -43,7 +43,7 @@ def git_blob_sha1(payload: bytes) -> str:
 def make_unit(article: str, provision_id: str, part: str | None, node_type: str, kind: str, raw: str) -> dict:
  what = strip_markup(raw)
  return {"provision_id": provision_id, "part": part, "node_type": node_type, "status": "active",
-         "rule_kind": kind, "actor": ACTORS[article], "what": what, "quote": what[:125], "technical_id": False}
+         "rule_kind": kind, "actor": ACTORS[article], "what": what, "quote": what, "technical_id": False}
 
 def extract_articles(text: str) -> dict:
  matches = list(HEADER.finditer(text))
@@ -97,7 +97,7 @@ def render_lean(article: str, data: dict) -> str:
   f"Upstream Git blob SHA-1: {data['source']['upstream_blob_sha1']}.",
   f"Edition reported as of {data['source']['edition_as_of']}; secondary cross-check only.",
   "The source is a pinned consolidated upstream Git copy; a raw official portal response is not separately archived.",
-  "Every Norm quote is a prefix of the corresponding provision; full text is stored in what.",
+  "Norm.quote stores the complete operative text parsed from the source; editorial annotations may be excluded.",
   "Actor hints and classifications are provisional. External facts and legal applicability are not inferred.",
   "Nested lists within paragraphs remain part of their parent provision."]
  special = {"101": "This article has no numbered parts and is represented by one article-body node.",

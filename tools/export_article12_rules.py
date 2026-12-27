@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 from collections import Counter
@@ -22,6 +23,8 @@ FIELDS = (
     "source_sha256",
     "source_transport_security",
     "source_server_authenticated_by_tls",
+    "source_path",
+    "source_archive_status",
     "quote",
     "formal_rule",
     "lean_module",
@@ -60,8 +63,16 @@ def load_rules(path: Path = RULES_PATH) -> list[dict]:
             raise ValueError(f"{rule['rule_id']}: source transport must remain explicit")
         if source.get("server_authenticated_by_tls") is not False:
             raise ValueError(f"{rule['rule_id']}: HTTP source cannot claim TLS authentication")
-        if source.get("source_path") is not None:
-            raise ValueError(f"{rule['rule_id']}: source path cannot be set before archive")
+        if source.get("source_path") != "sources/user-provided/2026-12-11/fz-67-2002.mht":
+            raise ValueError(f"{rule['rule_id']}: expected archived user-supplied MHTML path")
+        if source.get("repository_copy_status") != "user_supplied_http_copy_archived":
+            raise ValueError(f"{rule['rule_id']}: missing explicit user-copy archive status")
+        repository_root = path.resolve().parents[1]
+        archived_copy = repository_root / source["source_path"]
+        if not archived_copy.is_file():
+            raise ValueError(f"{rule['rule_id']}: archived user copy does not exist")
+        if hashlib.sha256(archived_copy.read_bytes()).hexdigest() != source["sha256"]:
+            raise ValueError(f"{rule['rule_id']}: archived user copy SHA-256 mismatch")
         if rule["lean"].get("module") != "RFElectionLaw.Article12":
             raise ValueError(f"{rule['rule_id']}: unexpected Lean module")
         if not rule["quote"].strip():
@@ -81,6 +92,8 @@ def flatten(rule: dict) -> dict:
         "status": rule["status"],
         "source_sha256": source["sha256"],
         "source_transport_security": source["transport_security"],
+        "source_path": source["source_path"],
+        "source_archive_status": source["repository_copy_status"],
         "source_server_authenticated_by_tls": str(source["server_authenticated_by_tls"]).lower(),
         "quote": rule["quote"],
         "formal_rule": json.dumps(rule["formal_rule"], ensure_ascii=False, separators=(",", ":")),
@@ -113,7 +126,7 @@ def export_rules(root: Path = ROOT) -> dict:
         "source_sha256": sorted({rule["source"]["sha256"] for rule in rules}),
         "source_transport": "unencrypted_http",
         "source_authenticated_by_tls": False,
-        "archived_source_file_count": 0,
+        "archived_official_text_file_count": 0,
         "repository_copy_file_count": 1,
         "repository_copy": {
             "status": "user_supplied_http_copy_archived",
@@ -128,7 +141,7 @@ def export_rules(root: Path = ROOT) -> dict:
         "limitations": [
             "Rules are provisional formalizations, not a legal opinion.",
             "The supplied source was received over unencrypted HTTP and is not TLS-authenticated.",
-            "A byte-identical user-supplied MHTML copy is present in the repository; it was received over unencrypted HTTP and is not TLS-authenticated. It remains an intake copy, not a verified official-text artifact.",
+            "A byte-identical user-supplied MHTML copy is present in the repository; source_path points to that copy, not to an authenticated official-text artifact.",
             "Competence, rights impairment, conflicts, ambiguity, legal consequences and prohibited-topic classification are explicit inputs requiring legal review.",
             "No rule is inferred for federal referendum content beyond paragraph 1's delegation to a federal constitutional law.",
         ],

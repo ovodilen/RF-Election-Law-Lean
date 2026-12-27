@@ -81,7 +81,7 @@ def split_article_30_powers(units: list[dict], actor: str) -> list[dict]:
         raise ValueError(f"Article 30 must contain 20 powers, got {len(values)}")
     parent = dict(units[0])
     parent["what"] = chapeau
-    parent["quote"] = chapeau[:160]
+    parent["quote"] = chapeau
     children = []
     for number, value in zip(expected_numbers, numbered, strict=True):
         children.append({
@@ -89,7 +89,7 @@ def split_article_30_powers(units: list[dict], actor: str) -> list[dict]:
             "parent_provision_id": "article-30/body", "part": number, "node_type": "list_item",
             "status": "repealed" if REPEALED_RE.search(value) else "active",
             "rule_kind": classify(value), "actor": actor, "what": value,
-            "quote": value[:160], "technical_id": False, "numbering_origin": "statutory"
+            "quote": value, "technical_id": False, "numbering_origin": "statutory"
         })
     return [parent, *children]
 
@@ -179,7 +179,7 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
                     "parent_provision_id": None, "part": number, "node_type": "paragraph",
                     "status": "repealed" if REPEALED_RE.search(value) else "active",
                     "rule_kind": classify(value), "actor": data["actors"][article], "what": value,
-                    "quote": value[:160], "technical_id": False, "numbering_origin": "statutory"
+                    "quote": value, "technical_id": False, "numbering_origin": "statutory"
                 }
                 units.append(unit)
                 current = unit
@@ -191,7 +191,7 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
                     "parent_provision_id": parent["provision_id"], "part": number, "node_type": "list_item",
                     "status": "repealed" if REPEALED_RE.search(value) else "active",
                     "rule_kind": classify(value), "actor": data["actors"][article], "what": value,
-                    "quote": value[:160], "technical_id": False, "numbering_origin": "statutory"
+                    "quote": value, "technical_id": False, "numbering_origin": "statutory"
                 })
             else:
                 if current is None:
@@ -200,13 +200,13 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
                         "part": None, "node_type": "article_body",
                         "status": "repealed" if REPEALED_RE.search(value) else "active",
                         "rule_kind": classify(value), "actor": data["actors"][article], "what": value,
-                        "quote": value[:160], "technical_id": False, "numbering_origin": "source_unmarked"
+                        "quote": value, "technical_id": False, "numbering_origin": "source_unmarked"
                     }
                     units.append(unit)
                     current = unit
                 else:
                     current["what"] += "\n" + value
-                    current["quote"] = current["what"][:160]
+                    current["quote"] = current["what"]
                     if REPEALED_RE.search(value):
                         current["status"] = "repealed"
         if article == "30":
@@ -251,7 +251,7 @@ def validate(root: Path) -> dict:
         if len(ids) != len(set(ids)):
             raise ValueError(f"Article {article}: duplicate provision IDs")
         for unit in actual["units"]:
-            if unit["rule_kind"] not in KINDS or not unit["what"].strip() or unit["quote"] != unit["what"][:160]:
+            if unit["rule_kind"] not in KINDS or not unit["what"].strip() or unit["quote"] != unit["what"]:
                 raise ValueError(f"{unit['provision_id']}: invalid rule metadata or empty text")
             if unit["status"] not in {"active", "repealed"}:
                 raise ValueError(f"{unit['provision_id']}: invalid status")

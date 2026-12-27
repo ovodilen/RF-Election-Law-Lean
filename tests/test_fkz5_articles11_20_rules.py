@@ -59,7 +59,7 @@ class FKZ5Articles11To20Tests(unittest.TestCase):
     def test_all_text_is_taken_from_the_archived_source(self):
         for article, unit in self.rows:
             self.assertTrue(unit["what"].strip())
-            self.assertEqual(unit["quote"], unit["what"][:160])
+            self.assertEqual(unit["quote"], unit["what"])
             self.assertEqual(unit["numbering_origin"], "statutory")
 
     def test_source_provenance_is_not_overstated(self):

@@ -27,7 +27,6 @@
   ],
   "source_transport": "unencrypted_http",
   "source_authenticated_by_tls": false,
-  "archived_source_file_count": 0,
   "repository_copy_file_count": 1,
   "repository_copy": {
     "status": "user_supplied_http_copy_archived",
@@ -45,5 +44,6 @@
     "A byte-identical user-supplied MHTML copy is present in the repository; it was received over unencrypted HTTP and is not TLS-authenticated. It remains an intake copy, not a verified official-text artifact.",
     "Competence, rights impairment, conflicts, ambiguity, legal consequences and prohibited-topic classification are explicit inputs requiring legal review.",
     "No rule is inferred for federal referendum content beyond paragraph 1's delegation to a federal constitutional law."
-  ]
+  ],
+  "archived_official_text_file_count": 0
 }

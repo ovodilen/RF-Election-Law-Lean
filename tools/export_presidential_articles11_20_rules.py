@@ -133,7 +133,7 @@ def extract_articles(blocks: list[dict]) -> dict:
                 status = "repealed" if re.search(r"(?:Пункт|Часть)\s+утратил(?:а|о)?\s+силу", value, re.I) else "active"
                 current = {"provision_id": provision_id, "parent_provision_id": None, "part": number,
                     "node_type": "paragraph", "status": status, "rule_kind": classify(value),
-                    "actor": ACTORS[article], "what": value, "quote": value[:160], "technical_id": False}
+                    "actor": ACTORS[article], "what": value, "quote": value, "technical_id": False}
                 units.append(current)
                 parent_for_items = provision_id if article == "15" and number == "4" else None
                 continue
@@ -144,15 +144,15 @@ def extract_articles(blocks: list[dict]) -> dict:
                 status = "repealed" if re.search(r"Подпункт\s+утратил\s+силу", value, re.I) else "active"
                 units.append({"provision_id": f"{parent}/item-{number}", "parent_provision_id": parent,
                     "part": number, "node_type": "list_item", "status": status, "rule_kind": classify(value),
-                    "actor": ACTORS[article], "what": value, "quote": value[:160], "technical_id": False})
+                    "actor": ACTORS[article], "what": value, "quote": value, "technical_id": False})
                 continue
             if current is not None:
                 current["what"] += "\n" + value
-                current["quote"] = current["what"][:160]
+                current["quote"] = current["what"]
             else:
                 current = {"provision_id": f"article-{article}/body", "parent_provision_id": None, "part": None,
                     "node_type": "article_body", "status": "active", "rule_kind": classify(value),
-                    "actor": ACTORS[article], "what": value, "quote": value[:160], "technical_id": False}
+                    "actor": ACTORS[article], "what": value, "quote": value, "technical_id": False}
                 units.append(current)
                 if article in ("19", "20"):
                     parent_for_items = current["provision_id"]

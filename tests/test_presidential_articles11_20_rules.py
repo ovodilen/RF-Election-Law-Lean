@@ -87,7 +87,7 @@ class PresidentialArticles11To20Tests(unittest.TestCase):
 
     def test_quotes_are_prefixes_and_no_technical_part_numbers_are_invented(self):
         for article, unit in self.rows:
-            self.assertEqual(unit["quote"], unit["what"][:160], unit["provision_id"])
+            self.assertEqual(unit["quote"], unit["what"], unit["provision_id"])
             self.assertFalse(unit["technical_id"], unit["provision_id"])
 
     def test_exports_are_reproducible_from_source_and_metadata(self):

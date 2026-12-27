@@ -117,7 +117,7 @@ def extract_articles(blocks: list[dict]) -> dict:
                     "provision_id": f"article-{article}/paragraph-{number}", "parent_provision_id": None,
                     "part": number, "node_type": "paragraph", "status": "repealed" if is_repealed_tail(tail) else "active",
                     "rule_kind": classify(value), "actor": ACTORS[article], "what": value,
-                    "quote": value[:160], "technical_id": False,
+                    "quote": value, "technical_id": False,
                 }
                 units.append(current)
                 parent = current if has_list_chapeau_colon(value) else None
@@ -130,17 +130,17 @@ def extract_articles(blocks: list[dict]) -> dict:
                     "parent_provision_id": parent["provision_id"], "part": item.group(1),
                     "node_type": "list_item", "status": "repealed" if is_repealed_tail(tail) else "active",
                     "rule_kind": classify(value), "actor": ACTORS[article], "what": value,
-                    "quote": value[:160], "technical_id": False,
+                    "quote": value, "technical_id": False,
                 })
                 continue
             if current is not None:
                 current["what"] += "\n" + value
-                current["quote"] = current["what"][:160]
+                current["quote"] = current["what"]
             else:
                 current = {
                     "provision_id": f"article-{article}/body", "parent_provision_id": None, "part": None,
                     "node_type": "article_body", "status": "active", "rule_kind": classify(value),
-                    "actor": ACTORS[article], "what": value, "quote": value[:160], "technical_id": False,
+                    "actor": ACTORS[article], "what": value, "quote": value, "technical_id": False,
                 }
                 units.append(current)
         found[article] = {"title": title, "units": units, "heading_note": heading_note, "editorial_notes": notes}

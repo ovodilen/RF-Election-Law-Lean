@@ -134,7 +134,7 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
                     "parent_provision_id": None, "part": number, "node_type": "paragraph",
                     "status": "repealed" if REPEALED_RE.search(value) else "active",
                     "rule_kind": classify(value), "actor": data["actors"][article], "what": value,
-                    "quote": value[:160], "technical_id": False, "numbering_origin": "statutory"
+                    "quote": value, "technical_id": False, "numbering_origin": "statutory"
                 }
                 units.append(unit)
                 current = unit
@@ -146,7 +146,7 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
                     "parent_provision_id": parent["provision_id"], "part": number, "node_type": "list_item",
                     "status": "repealed" if REPEALED_RE.search(value) else "active",
                     "rule_kind": classify(value), "actor": data["actors"][article], "what": value,
-                    "quote": value[:160], "technical_id": False, "numbering_origin": "statutory"
+                    "quote": value, "technical_id": False, "numbering_origin": "statutory"
                 })
             else:
                 if current is None:
@@ -155,14 +155,14 @@ def extract_articles(blocks: list[dict], data: dict) -> dict:
                         "part": None, "node_type": "article_body",
                         "status": "repealed" if REPEALED_RE.search(value) else "active",
                         "rule_kind": classify(value), "actor": data["actors"][article], "what": value,
-                        "quote": value[:160], "technical_id": False, "numbering_origin": "source_unmarked"
+                        "quote": value, "technical_id": False, "numbering_origin": "source_unmarked"
                     }
                     units.append(unit)
                     current = unit
                     parent = unit if has_list_chapeau_colon(value) else None
                 else:
                     current["what"] += "\n" + value
-                    current["quote"] = current["what"][:160]
+                    current["quote"] = current["what"]
                     if REPEALED_RE.search(value):
                         current["status"] = "repealed"
         if article not in data["article_titles"] or title != data["article_titles"][article]:
@@ -205,7 +205,7 @@ def validate(root: Path) -> dict:
         if len(ids) != len(set(ids)):
             raise ValueError(f"Article {article}: duplicate provision IDs")
         for unit in actual["units"]:
-            if unit["rule_kind"] not in KINDS or not unit["what"].strip() or unit["quote"] != unit["what"][:160]:
+            if unit["rule_kind"] not in KINDS or not unit["what"].strip() or unit["quote"] != unit["what"]:
                 raise ValueError(f"{unit['provision_id']}: invalid rule metadata or empty text")
             if unit["status"] not in {"active", "repealed"}:
                 raise ValueError(f"{unit['provision_id']}: invalid status")

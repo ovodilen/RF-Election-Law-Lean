@@ -74,7 +74,7 @@ class PresidentialArticles1To10Tests(unittest.TestCase):
 
     def test_quotes_are_prefixes_and_no_technical_statutory_numbers_are_inserted(self):
         for article, unit in self.rows:
-            self.assertEqual(unit["quote"], unit["what"][:160], unit["provision_id"])
+            self.assertEqual(unit["quote"], unit["what"], unit["provision_id"])
             self.assertFalse(unit["technical_id"], unit["provision_id"])
 
     def test_secondary_edition_cross_check_is_not_claimed_as_official_archive(self):

@@ -145,7 +145,7 @@ def extract_articles(text: str) -> dict:
                 "rule_kind":classify(value),
                 "actor":ACTORS[article],
                 "what":value,
-                "quote":strip_markup(value)[:125],
+                "quote":strip_markup(value),
                 "technical_id":"." in number or "-" in number,
             })
         found[article] = {"title":match.group(3).strip(),"units":units,"editorial_note":editorial_note}
@@ -169,7 +169,7 @@ def render_lean(article: str, data: dict) -> str:
         f"Upstream Git blob SHA-1: {data['source']['upstream_blob_sha1']}.",
         f"Edition reported as of {data['source']['edition_as_of']}; secondary cross-check only.",
         "The source is a pinned consolidated upstream Git copy; a raw official portal response is not separately archived.",
-        "Every Norm quote is a prefix of the corresponding provision; the full provision text is retained in what.",
+        "Norm.quote stores the complete operative text parsed from the source; editorial annotations may be excluded.",
         "Actor hints and classifications are provisional. External facts and legal applicability are not inferred.",
     ]
     if any(u["technical_id"] for u in units):

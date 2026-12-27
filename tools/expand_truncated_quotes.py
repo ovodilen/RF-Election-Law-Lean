@@ -15,13 +15,15 @@ LEGACY_LIMITS = {125, 160}
 
 
 def complete_text(record: dict[str, Any]) -> str | None:
+    # Prefer fields populated directly from the source parser. In Article 67-FZ
+    # legacy records, "what" and formal_rule.rule may be an interpretation.
+    for key in ("source_text", "full_text", "what"):
+        value = record.get(key)
+        if isinstance(value, str) and value:
+            return value
     formal = record.get("formal_rule")
     if isinstance(formal, dict):
         value = formal.get("rule")
-        if isinstance(value, str) and value:
-            return value
-    for key in ("what", "full_text", "source_text"):
-        value = record.get(key)
         if isinstance(value, str) and value:
             return value
     return None
@@ -65,7 +67,7 @@ def replace_lean_quote(source: str, declaration: str, old_quote: str, new_quote:
 def migrate(root: Path, *, write: bool) -> dict[str, Any]:
     jsonl_files = sorted((root / "results").glob("*-rules.jsonl"))
     changed_files: set[str] = set()
-    changed_rules: dict[str, dict[str, str]] = {}
+    changed_csv_updates: dict[Path, dict[str, str]] = {}
     changed_modules: dict[Path, str] = {}
     total_records = 0
     capped_candidates = 0
@@ -90,32 +92,40 @@ def migrate(root: Path, *, write: bool) -> dict[str, Any]:
                 unresolved += 1
                 continue
 
-            expandable += 1
             rule_id = record.get("rule_id")
             if not isinstance(rule_id, str) or not rule_id:
                 unresolved += 1
                 continue
 
-            old_quote = quote
-            record["quote"] = full
-            record["quote_scope"] = "full_provision"
-            changed_rules[rule_id] = {"old": old_quote, "new": full}
-            file_changed = True
-
             lean = record.get("lean")
+            module_path = None
             if isinstance(lean, dict):
                 module = lean.get("module")
                 declarations = lean.get("declarations", [])
-                if isinstance(module, str) and isinstance(declarations, list):
+                if isinstance(module, str) and isinstance(declarations, list) and declarations:
                     module_path = root / (module.replace(".", "/") + ".lean")
-                    if module_path.is_file():
-                        current = changed_modules.get(module_path)
-                        if current is None:
-                            current = module_path.read_text(encoding="utf-8")
-                        for declaration in declarations:
-                            if isinstance(declaration, str):
-                                current, _ = replace_lean_quote(current, declaration, old_quote, full)
-                        changed_modules[module_path] = current
+                    if not module_path.is_file():
+                        unresolved += 1
+                        continue
+                    current = changed_modules.get(module_path)
+                    if current is None:
+                        current = module_path.read_text(encoding="utf-8")
+                    updated = False
+                    for declaration in declarations:
+                        if isinstance(declaration, str):
+                            current, did_update = replace_lean_quote(current, declaration, quote, full)
+                            updated = updated or did_update
+                    if not updated:
+                        unresolved += 1
+                        continue
+                    changed_modules[module_path] = current
+
+            expandable += 1
+            old_quote = quote
+            record["quote"] = full
+            record["quote_scope"] = "full_provision"
+            changed_csv_updates.setdefault(jsonl_path.with_suffix(".csv"), {})[rule_id] = full
+            file_changed = True
 
         if file_changed and write:
             jsonl_path.write_text(
@@ -125,20 +135,8 @@ def migrate(root: Path, *, write: bool) -> dict[str, Any]:
             changed_files.add(jsonl_path.relative_to(root).as_posix())
 
     # Keep the flat CSV projections aligned with the canonical JSONL records.
-    for jsonl_path in jsonl_files:
-        csv_path = jsonl_path.with_suffix(".csv")
+    for csv_path, updates in changed_csv_updates.items():
         if not csv_path.is_file():
-            continue
-        updates = {}
-        for record in (
-            json.loads(line)
-            for line in jsonl_path.read_text(encoding="utf-8").splitlines()
-            if line.strip()
-        ):
-            rule_id = record.get("rule_id")
-            if isinstance(rule_id, str) and rule_id in changed_rules:
-                updates[rule_id] = record["quote"]
-        if not updates:
             continue
         with csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
             reader = csv.DictReader(stream)

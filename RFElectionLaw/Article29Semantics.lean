@@ -363,12 +363,12 @@ structure Article29CourtRepresentationFacts where
 def article29Paragraph4_1Assessment
     (facts : Article29CourtRepresentationFacts) : Article29Assessment :=
   match facts.courtRepresentationAttempted with
-  | none => .unresolved
   | some false => .notApplicable
-  | some true =>
+  | attempt =>
       article29FromFact
-        (article29OrFact facts.representsOwnCommission
-          facts.hasPowerOfAttorneyFromOtherCommission)
+        (article29RequiredWhen attempt
+          (article29OrFact facts.representsOwnCommission
+            facts.hasPowerOfAttorneyFromOtherCommission))
 
 structure Article29MemberTermFacts where
   commissionPowersHaveEnded : Bool
@@ -396,13 +396,21 @@ An unknown submission or result-status fact is not treated as non-occurrence. -/
 def article29Paragraph6aResignationAllowed
     (facts : Article29ResignationFacts) : Option Bool :=
   match facts.writtenResignationSubmitted with
-  | none => none
   | some false => some true
   | some true =>
       if facts.daysBeforeFirstVotingDay > 10 then some true
       else
         article29OrFact facts.resultsDetermined
           facts.forcedBySevereIllnessOfMemberOrCloseRelative
+  | none =>
+      let permission :=
+        if facts.daysBeforeFirstVotingDay > 10 then some true
+        else
+          article29OrFact facts.resultsDetermined
+            facts.forcedBySevereIllnessOfMemberOrCloseRelative
+      match permission with
+      | some true => some true
+      | _ => none
 
 def article29Paragraph6aAssessment
     (facts : Article29ResignationFacts) : Article29Assessment :=
@@ -800,9 +808,10 @@ def article29Paragraph14Assessment
     .notApplicable
   else
     match facts.regionalLawAllowsFullTimeWork with
-    | none => .unresolved
     | some false => .notApplicable
-    | some true => article29FromFact facts.regionalLawSetsPayAndOtherPayments
+    | trigger =>
+        article29FromFact
+          (article29RequiredWhen trigger facts.regionalLawSetsPayAndOtherPayments)
 
 theorem article29_p14_region_may_leave_additional_fulltime_work_unauthorized :
     article29Paragraph14Assessment
@@ -823,6 +832,13 @@ theorem article29_p14_unknown_regional_authorization_stays_unresolved :
       { commissionIsSubjectOrPermanentTerritorialLegalEntity := true
         regionalLawAllowsFullTimeWork := none
         regionalLawSetsPayAndOtherPayments := none } = .unresolved := by
+  rfl
+
+theorem article29_p14_unknown_regional_authorization_with_payment_rules_is_satisfied :
+    article29Paragraph14Assessment
+      { commissionIsSubjectOrPermanentTerritorialLegalEntity := true
+        regionalLawAllowsFullTimeWork := none
+        regionalLawSetsPayAndOtherPayments := some true } = .satisfied := by
   rfl
 
 structure Article29Paragraph15Facts where
@@ -908,15 +924,17 @@ structure Article29ProtocolGiftFacts where
 def article29Paragraph15_1bGiftAssessment
     (facts : Article29ProtocolGiftFacts) : Article29Assessment :=
   match facts.receivedInOfficialProtocolOrBusinessTrip with
-  | none => .unresolved
   | some false => .notApplicable
-  | some true =>
+  | receiptTrigger =>
       article29AssessmentOfRequirements
-        [ article29RequiredWhen (article29NotFact facts.giftIsLegallyExemptFromTransfer)
-            facts.transferredToRelevantCommissionByAct
-        , article29RequiredWhen facts.memberRequestsBuyback
-            (article29AndFact facts.transferredToRelevantCommissionByAct
-              facts.buybackProcedureFollowed)
+        [ article29RequiredWhen receiptTrigger
+            (article29RequiredWhen
+              (article29NotFact facts.giftIsLegallyExemptFromTransfer)
+              facts.transferredToRelevantCommissionByAct)
+        , article29RequiredWhen receiptTrigger
+            (article29RequiredWhen facts.memberRequestsBuyback
+              (article29AndFact facts.transferredToRelevantCommissionByAct
+                facts.buybackProcedureFollowed))
         ]
 
 structure Article29Paragraph15_2Facts where
@@ -1188,16 +1206,17 @@ def article29Paragraph20Assessment
     .notApplicable
   else
     match facts.appointmentAttempted with
-    | none => .unresolved
     | some false => .notApplicable
-    | some true =>
+    | attempt =>
         article29AssessmentOfRequirements
-          [ facts.registrationDocumentsSubmitted
-          , facts.appointingCandidateOrAssociationMayAppoint
-          , if facts.federalElection then facts.cecAppointmentWithinOneMemberLimit else some true
-          , if facts.federalElection || facts.subjectElection then
-              facts.subjectCommissionAppointmentWithinOneMemberLimit
-            else some true
+          [ article29RequiredWhen attempt facts.registrationDocumentsSubmitted
+          , article29RequiredWhen attempt facts.appointingCandidateOrAssociationMayAppoint
+          , article29RequiredWhen attempt
+              (if facts.federalElection then facts.cecAppointmentWithinOneMemberLimit else some true)
+          , article29RequiredWhen attempt
+              (if facts.federalElection || facts.subjectElection then
+                facts.subjectCommissionAppointmentWithinOneMemberLimit
+               else some true)
           ]
 
 structure Article29Paragraph21Facts where
@@ -1212,14 +1231,14 @@ structure Article29Paragraph21Facts where
 def article29Paragraph21Assessment
     (facts : Article29Paragraph21Facts) : Article29Assessment :=
   match facts.appointmentAttempted with
-  | none => .unresolved
   | some false => .notApplicable
-  | some true =>
+  | attempt =>
       article29AssessmentOfRequirements
-        [ facts.subjectReferendumAppointedAndPublished
-        , article29OrFact facts.initiativeGroupIsAppointer
-            facts.associationListAdmittedToMandateDistribution
-        , facts.appointmentWithinRelevantSubjectCommission
+        [ article29RequiredWhen attempt facts.subjectReferendumAppointedAndPublished
+        , article29RequiredWhen attempt
+            (article29OrFact facts.initiativeGroupIsAppointer
+              facts.associationListAdmittedToMandateDistribution)
+        , article29RequiredWhen attempt facts.appointmentWithinRelevantSubjectCommission
         ]
 
 structure Article29Paragraph21_1Facts where
@@ -1265,8 +1284,9 @@ def article29Paragraph21_2Assessment
   else
     match facts.administrativeProtocolDraftedUnderKoAP with
     | some false => .notApplicable
-    | none => .unresolved
-    | some true => article29FromFact facts.specificallyAuthorizedByCommission
+    | trigger =>
+        article29FromFact
+          (article29RequiredWhen trigger facts.specificallyAuthorizedByCommission)
 
 structure Article29Paragraph21_3Facts where
   appointedToOnlyOneCommission : Option Bool
@@ -1886,12 +1906,35 @@ theorem article29_p4_1_unknown_court_representation_stays_unresolved :
         courtRepresentationAttempted := none } = .unresolved := by
   rfl
 
+theorem article29_p4_1_unknown_representation_with_known_authority_is_satisfied :
+    article29Paragraph4_1Assessment
+      { representsOwnCommission := some true
+        hasPowerOfAttorneyFromOtherCommission := none
+        courtRepresentationAttempted := none } = .satisfied := by
+  rfl
+
 theorem article29_p6a_unknown_resignation_submission_stays_unresolved :
     article29Paragraph6aAssessment
       { writtenResignationSubmitted := none
         daysBeforeFirstVotingDay := 10
         resultsDetermined := none
         forcedBySevereIllnessOfMemberOrCloseRelative := none } = .unresolved := by
+  rfl
+
+theorem article29_p6a_unknown_resignation_submission_outside_blackout_is_satisfied :
+    article29Paragraph6aAssessment
+      { writtenResignationSubmitted := none
+        daysBeforeFirstVotingDay := 11
+        resultsDetermined := none
+        forcedBySevereIllnessOfMemberOrCloseRelative := none } = .satisfied := by
+  rfl
+
+theorem article29_p6a_unknown_submission_with_known_severe_illness_is_satisfied :
+    article29Paragraph6aAssessment
+      { writtenResignationSubmitted := none
+        daysBeforeFirstVotingDay := 10
+        resultsDetermined := some false
+        forcedBySevereIllnessOfMemberOrCloseRelative := some true } = .satisfied := by
   rfl
 
 theorem article29_p6a_unknown_results_status_stays_unresolved :
@@ -2027,6 +2070,17 @@ theorem article29_p20_unknown_appointment_attempt_stays_unresolved :
         subjectCommissionAppointmentWithinOneMemberLimit := none } = .unresolved := by
   rfl
 
+theorem article29_p20_unknown_appointment_attempt_with_all_conditions_met_is_satisfied :
+    article29Paragraph20Assessment
+      { federalElection := true
+        subjectElection := false
+        appointmentAttempted := none
+        registrationDocumentsSubmitted := some true
+        appointingCandidateOrAssociationMayAppoint := some true
+        cecAppointmentWithinOneMemberLimit := some true
+        subjectCommissionAppointmentWithinOneMemberLimit := some true } = .satisfied := by
+  rfl
+
 theorem article29_p21_unknown_appointment_attempt_stays_unresolved :
     article29Paragraph21Assessment
       { appointmentAttempted := none
@@ -2036,11 +2090,27 @@ theorem article29_p21_unknown_appointment_attempt_stays_unresolved :
         appointmentWithinRelevantSubjectCommission := none } = .unresolved := by
   rfl
 
+theorem article29_p21_unknown_appointment_attempt_with_all_conditions_met_is_satisfied :
+    article29Paragraph21Assessment
+      { appointmentAttempted := none
+        subjectReferendumAppointedAndPublished := some true
+        initiativeGroupIsAppointer := some true
+        associationListAdmittedToMandateDistribution := some false
+        appointmentWithinRelevantSubjectCommission := some true } = .satisfied := by
+  rfl
+
 theorem article29_p21_2_unknown_protocol_drafting_stays_unresolved :
     article29Paragraph21_2Assessment
       { decisiveVoteMember := true
         specificallyAuthorizedByCommission := none
         administrativeProtocolDraftedUnderKoAP := none } = .unresolved := by
+  rfl
+
+theorem article29_p21_2_unknown_protocol_drafting_with_authorization_is_satisfied :
+    article29Paragraph21_2Assessment
+      { decisiveVoteMember := true
+        specificallyAuthorizedByCommission := some true
+        administrativeProtocolDraftedUnderKoAP := none } = .satisfied := by
   rfl
 
 theorem article29_p24_unknown_refusal_appeal_stays_unresolved :

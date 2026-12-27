@@ -421,16 +421,47 @@ def article29Paragraph6_1Assessment
 structure Article29Paragraph6_2Facts where
   motivatedPartyRepresentationUnderArticle22_3_3 : Option Bool
   motivatedCecRepresentationUnderArticle23_9_1 : Option Bool
-  decisionByAppointingAuthority : Option Bool
+  earlyReleaseDecisionAttempted : Bool
+  decisionMadeByAppointingAuthority : Option Bool
   deriving Repr
 
+/-- Paragraph 6.2 permits (but does not require) early release. Check its
+grounds and competent decision-maker only when an early-release decision
+was actually attempted. -/
 def article29Paragraph6_2Assessment
     (facts : Article29Paragraph6_2Facts) : Article29Assessment :=
-  article29AssessmentOfRequirements
-    [ article29OrFact facts.motivatedPartyRepresentationUnderArticle22_3_3
-        facts.motivatedCecRepresentationUnderArticle23_9_1
-    , facts.decisionByAppointingAuthority
-    ]
+  if !facts.earlyReleaseDecisionAttempted then
+    .notApplicable
+  else
+    article29AssessmentOfRequirements
+      [ article29OrFact facts.motivatedPartyRepresentationUnderArticle22_3_3
+          facts.motivatedCecRepresentationUnderArticle23_9_1
+      , facts.decisionMadeByAppointingAuthority
+      ]
+
+theorem article29_p6_2_nonexercise_of_early_release_power_is_not_a_breach :
+    article29Paragraph6_2Assessment
+      { motivatedPartyRepresentationUnderArticle22_3_3 := some false
+        motivatedCecRepresentationUnderArticle23_9_1 := some false
+        earlyReleaseDecisionAttempted := false
+        decisionMadeByAppointingAuthority := none } = .notApplicable := by
+  rfl
+
+theorem article29_p6_2_attempted_release_requires_a_motivated_representation :
+    article29Paragraph6_2Assessment
+      { motivatedPartyRepresentationUnderArticle22_3_3 := some false
+        motivatedCecRepresentationUnderArticle23_9_1 := some false
+        earlyReleaseDecisionAttempted := true
+        decisionMadeByAppointingAuthority := some true } = .violated := by
+  rfl
+
+theorem article29_p6_2_valid_representation_and_decision_are_satisfied :
+    article29Paragraph6_2Assessment
+      { motivatedPartyRepresentationUnderArticle22_3_3 := some true
+        motivatedCecRepresentationUnderArticle23_9_1 := some false
+        earlyReleaseDecisionAttempted := true
+        decisionMadeByAppointingAuthority := some true } = .satisfied := by
+  rfl
 
 structure Article29Paragraph6_3Facts where
   worksFullTime : Bool

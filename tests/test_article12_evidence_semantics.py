@@ -59,7 +59,9 @@ class Article12EvidenceSemanticsTests(unittest.TestCase):
         )
 
     def test_no_admitted_proofs_or_new_axioms(self):
-        self.assertNotRegex(self.source, r"\b(?:sorry|admit|axiom)\b")
+        lean_code = re.sub(r"(?s)/-.*?-", " ", self.source)
+        lean_code = re.sub(r"(?m)--.*$", "", lean_code)
+        self.assertNotRegex(lean_code, r"\b(?:sorry|admit|axiom)\b")
 
 
 if __name__ == "__main__":

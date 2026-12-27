@@ -14,11 +14,11 @@
 | kind | string | Конкретный подтип кандидата |
 | status | enum | candidate, confirmed, rejected, unresolved, corrected |
 | evidence_basis | enum | lean_kernel_proof, mechanical_check, official_record, independent_second_reading, unreviewed_candidate |
-| source_path | string | Путь к архивированным байтам источника |
+| source_path | string | Путь к сохранённой копии байтов источника; тип и доверие к копии задаются отдельными полями provenance |
 | source_sha256 | string | SHA-256 точной редакции исходного документа |
 | source_url | string | Официальный HTTPS URL |
 | edition_as_of | date | Дата редакции, подтверждённая источником |
-| quote | string | Точная цитата, на которой основан кандидат |
+| quote | string | Дословный текст или дословный фрагмент исходного положения; полнота задаётся отдельно |
 | explanation | string | Проверяемое описание наблюдаемого дефекта |
 | introduced_by | object or null | Поправка, внёсшая дефект, если это установлено |
 | review | object | Первый и независимый повторный разбор |
@@ -54,12 +54,12 @@ JSONL — канонический построчный экспорт; CSV — 
 | rule_family | string | Тип нормативного правила, например time_computation |
 | rule_kind | string | Узкий тип временного правила |
 | status | string | provisional_formalization до проверки редакции и контекста |
-| source | object | URL, provenance, SHA-256, дата редакции и путь к архиву или null |
-| quote | string | Дословный текст пункта |
+| source | object | URL, provenance, SHA-256, дата редакции, путь к сохранённой копии и статус её аутентификации |
+| quote | string | Дословный текст пункта либо точный фрагмент, если полный текст не сохранён; не заменять пересказом |
 | formal_rule | object | Входы, машинно читаемая формула и краткое толкование модели |
 | lean | object | Lean module и список относящихся объявлений/теорем |
 | limitations | string[] | Невключённые входные данные и границы модели |
 
-`source.source_path` остаётся `null`, пока исходные байты не находятся в Git. `source.sha256` идентифицирует пользовательский экспорт, но при `transport_security=unencrypted_http` поле `server_authenticated_by_tls` обязано быть `false`. Такое правило не может повысить стадию покрытия акта.
+`source.source_path` может указывать на сохранённую в Git пользовательскую копию. Само наличие файла и совпадение SHA-256 подтверждают только сохранность байтов, но не происхождение от официального сервера. Для копии, полученной по HTTP, обязательно `transport_security=unencrypted_http` и `server_authenticated_by_tls=false`; такая копия не повышает официальную стадию покрытия акта.\n\n`quote_scope=full_provision` выставляется только тогда, когда полный текст положения восстановлен из уже сохранённого дословного текста и цитата совпадает с его началом. Отсутствие `quote_scope` означает, что полнота цитаты не удостоверена. `formal_rule.rule` и историческое поле `what` могут быть юридическим пересказом и не используются для восстановления цитаты, если они не являются точным продолжением её префикса.
 
 `rules.csv` и `summary.json` — производные представления. Они пересоздаются из `rules.jsonl` командой `python tools/export_rules.py`; CI повторяет экспорт и проверяет отсутствие diff. Количество rules не суммируется с количеством findings.

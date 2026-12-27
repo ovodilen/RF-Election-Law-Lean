@@ -327,6 +327,20 @@ theorem article15_p7_federal_postponement_is_not_applicable :
         postponementAttempted := some false } = .notApplicable := by
   rfl
 
+/-- The paragraph-7 postponement power does not extend to federal referenda.
+If the record does not establish whether an attempted postponement occurred,
+the evaluator cannot infer non-exercise from the absent statutory power. -/
+theorem article15_p7_unknown_federal_postponement_action_stays_unresolved :
+    paragraph7Assessment
+      { level := .federal
+        legalInstrumentAllowsPostponement := some false
+        bodyAuthorizedToPostpone := some false
+        decisionLeadDays := none
+        postponementDelayDays := none
+        purpose := none
+        postponementAttempted := none } = .unresolved := by
+  rfl
+
 theorem article15_p7_unknown_notice_is_unresolved :
     paragraph7Assessment
       { level := .subject

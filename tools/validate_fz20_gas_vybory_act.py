@@ -198,8 +198,8 @@ def validate_act(root: Path = ROOT) -> dict:
                 raise ValueError(f"{provision_id}: unknown node_type {row['node_type']}")
             if not row["what"].strip() or not row["quote"].strip():
                 raise ValueError(f"{provision_id}: empty legal text or source quote")
-            if row["quote"] != row["what"][:125]:
-                raise ValueError(f"{provision_id}: quote prefix mismatch")
+            if row["quote"] != row["what"]:
+                raise ValueError(f"{provision_id}: quote differs from the complete parsed provision")
 
         article_summaries[article] = {
             "article_title": article_titles[article],

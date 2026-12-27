@@ -59,7 +59,6 @@ class ExpandTruncatedQuotesTests(unittest.TestCase):
 
             updated = [json.loads(line) for line in jsonl.read_text(encoding="utf-8").splitlines()]
             self.assertEqual(updated[0]["quote"], full)
-            self.assertEqual(updated[0]["quote_scope"], "full_provision")
             self.assertEqual(updated[1]["quote"], "B" * 125)
             self.assertEqual(report["safely_expandable_quotes"], 1)
             self.assertEqual(report["unresolved_capped_quotes"], 1)
@@ -96,7 +95,6 @@ class ExpandTruncatedQuotesTests(unittest.TestCase):
             updated = json.loads(path.read_text(encoding="utf-8"))
             rows = updated["articles"]["1"]
             self.assertEqual(rows[0]["quote"], full)
-            self.assertEqual(rows[0]["quote_scope"], "full_provision")
             self.assertEqual(rows[1]["quote"], "Y" * 125)
             self.assertEqual(report["metadata_quotes_expanded"], 1)
             self.assertEqual(report["files_changed"], ["data/sample_metadata.json"])

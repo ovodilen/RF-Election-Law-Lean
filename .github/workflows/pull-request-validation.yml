@@ -61,13 +61,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
+      - name: Install pinned Lean toolchain with retries
+        run: bash tools/install_lean_toolchain.sh
       - name: Expand complete quotations in the build workspace
         run: |
           python tools/expand_truncated_quotes.py --write
@@ -91,13 +86,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
+      - name: Install pinned Lean toolchain with retries
+        run: bash tools/install_lean_toolchain.sh
       - uses: actions/download-artifact@v4
         with:
           pattern: lean-build-shard-*

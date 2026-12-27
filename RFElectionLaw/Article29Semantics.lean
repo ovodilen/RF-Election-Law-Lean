@@ -898,7 +898,8 @@ def article29Paragraph15_1bGiftAssessment
         [ article29RequiredWhen (article29NotFact facts.giftIsLegallyExemptFromTransfer)
             facts.transferredToRelevantCommissionByAct
         , article29RequiredWhen facts.memberRequestsBuyback
-            facts.buybackProcedureFollowed
+            (article29AndFact facts.transferredToRelevantCommissionByAct
+              facts.buybackProcedureFollowed)
         ]
 
 structure Article29Paragraph15_2Facts where
@@ -1914,6 +1915,33 @@ theorem article29_p15_1b_unknown_buyback_request_stays_unresolved :
         transferredToRelevantCommissionByAct := none
         memberRequestsBuyback := none
         buybackProcedureFollowed := none } = .unresolved := by
+  rfl
+
+theorem article29_p15_1b_buyback_requires_prior_transfer_to_commission :
+    article29Paragraph15_1bGiftAssessment
+      { receivedInOfficialProtocolOrBusinessTrip := some true
+        giftIsLegallyExemptFromTransfer := some true
+        transferredToRelevantCommissionByAct := some false
+        memberRequestsBuyback := some true
+        buybackProcedureFollowed := some true } = .violated := by
+  rfl
+
+theorem article29_p15_1b_unknown_transfer_for_requested_buyback_stays_unresolved :
+    article29Paragraph15_1bGiftAssessment
+      { receivedInOfficialProtocolOrBusinessTrip := some true
+        giftIsLegallyExemptFromTransfer := some true
+        transferredToRelevantCommissionByAct := none
+        memberRequestsBuyback := some true
+        buybackProcedureFollowed := some true } = .unresolved := by
+  rfl
+
+theorem article29_p15_1b_no_buyback_request_does_not_require_transfer_record :
+    article29Paragraph15_1bGiftAssessment
+      { receivedInOfficialProtocolOrBusinessTrip := some true
+        giftIsLegallyExemptFromTransfer := some true
+        transferredToRelevantCommissionByAct := none
+        memberRequestsBuyback := some false
+        buybackProcedureFollowed := none } = .satisfied := by
   rfl
 
 theorem article29_p17_unknown_additional_payment_stays_unresolved :

@@ -463,12 +463,12 @@ def article29Paragraph6_2Assessment
     (facts : Article29Paragraph6_2Facts) : Article29Assessment :=
   match facts.earlyReleaseDecisionAttempted with
   | some false => .notApplicable
-  | none => .unresolved
-  | some true =>
+  | attempted =>
       article29AssessmentOfRequirements
-        [ article29OrFact facts.motivatedPartyRepresentationUnderArticle22_3_3
-            facts.motivatedCecRepresentationUnderArticle23_9_1
-        , facts.decisionMadeByAppointingAuthority
+        [ article29RequiredWhen attempted
+            (article29OrFact facts.motivatedPartyRepresentationUnderArticle22_3_3
+              facts.motivatedCecRepresentationUnderArticle23_9_1)
+        , article29RequiredWhen attempted facts.decisionMadeByAppointingAuthority
         ]
 
 theorem article29_p6_2_nonexercise_of_early_release_power_is_not_a_breach :
@@ -500,6 +500,14 @@ theorem article29_p6_2_valid_representation_and_decision_are_satisfied :
       { motivatedPartyRepresentationUnderArticle22_3_3 := some true
         motivatedCecRepresentationUnderArticle23_9_1 := some false
         earlyReleaseDecisionAttempted := some true
+        decisionMadeByAppointingAuthority := some true } = .satisfied := by
+  rfl
+
+theorem article29_p6_2_unknown_early_release_attempt_with_all_conditions_met_is_satisfied :
+    article29Paragraph6_2Assessment
+      { motivatedPartyRepresentationUnderArticle22_3_3 := some true
+        motivatedCecRepresentationUnderArticle23_9_1 := some false
+        earlyReleaseDecisionAttempted := none
         decisionMadeByAppointingAuthority := some true } = .satisfied := by
   rfl
 
@@ -1432,13 +1440,14 @@ def article29Paragraph26Assessment
     (facts : Article29Paragraph26Facts) : Article29Assessment :=
   match facts.replacementAttempted with
   | some false => .notApplicable
-  | none => .unresolved
-  | some true =>
+  | attempted =>
       article29AssessmentOfRequirements
-        [ facts.appointingPersonOrBodyHasAuthorityToReplaceMember
-        , article29RequiredWhen facts.candidateOrAssociationReplacementRequested
-            (some (article29Paragraph26ReplacementAllowed
-              facts.replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation))
+        [ article29RequiredWhen attempted
+            facts.appointingPersonOrBodyHasAuthorityToReplaceMember
+        , article29RequiredWhen attempted
+            (article29RequiredWhen facts.candidateOrAssociationReplacementRequested
+              (some (article29Paragraph26ReplacementAllowed
+                facts.replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation)))
         ]
 
 def article29Paragraph27Status : String := "repealed"
@@ -1829,6 +1838,14 @@ theorem article29_p26_unknown_replacement_action_stays_unresolved :
         replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 0
         appointingPersonOrBodyHasAuthorityToReplaceMember := none
         candidateOrAssociationReplacementRequested := none } = .unresolved := by
+  rfl
+
+theorem article29_p26_unknown_replacement_attempt_with_all_conditions_met_is_satisfied :
+    article29Paragraph26Assessment
+      { replacementAttempted := none
+        replacementCountAfterCurrentRequestForSameCommissionByCandidateOrAssociation := 5
+        appointingPersonOrBodyHasAuthorityToReplaceMember := some true
+        candidateOrAssociationReplacementRequested := some true } = .satisfied := by
   rfl
 
 theorem article29_p26_candidate_replacement_exceeds_limit :

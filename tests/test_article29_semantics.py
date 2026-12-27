@@ -181,6 +181,7 @@ class Article29SubjectSemanticsTests(unittest.TestCase):
             "article29_p4_1_unknown_court_representation_stays_unresolved",
             "article29_p6a_unknown_resignation_submission_stays_unresolved",
             "article29_p6a_unknown_results_status_stays_unresolved",
+            "article29_p6a_severe_illness_exception_overrides_unknown_results_status",
             "article29_p13_unknown_fulltime_choice_stays_unresolved",
             "article29_p15_1b_unknown_gift_receipt_stays_unresolved",
             "article29_p15_1b_unknown_buyback_request_stays_unresolved",

@@ -549,7 +549,6 @@ def article29Paragraph9Status : String := "repealed"
 structure Article29Paragraph10Facts where
   campaignPeriod : Bool
   daysSinceWrittenResignationOrOtherInabilityGround : Nat
-  daysAfterAppointingAuthorityDefault : Nat
   commissionMadeFallbackDecision : Option Bool
   deriving Repr
 
@@ -557,24 +556,29 @@ def article29Paragraph10AuthorityDeadlineDays (campaignPeriod : Bool) : Nat :=
   if campaignPeriod then 10 else 30
 
 /-- After the appointing authority's 10/30-day period expires, the commission
-has a further three days to decide. Absence of a decision during that open
-window is pending, not yet a breach; an overdue decision or a late decision
-is a violation. Unknown decision evidence remains unresolved. -/
+has a further three days to decide. The time after default is derived from the
+single elapsed-day input, so contradictory independent counters are impossible.
+Absence of a decision during that open window is pending, not yet a breach;
+an overdue decision or a late decision is a violation. Unknown decision
+evidence remains unresolved. -/
 def article29Paragraph10Assessment
     (facts : Article29Paragraph10Facts) : Article29Assessment :=
-  if facts.daysSinceWrittenResignationOrOtherInabilityGround ≤
-      article29Paragraph10AuthorityDeadlineDays facts.campaignPeriod then
+  let authorityDeadline :=
+    article29Paragraph10AuthorityDeadlineDays facts.campaignPeriod
+  if facts.daysSinceWrittenResignationOrOtherInabilityGround ≤ authorityDeadline then
     .notApplicable
   else
+    let daysAfterDefault :=
+      facts.daysSinceWrittenResignationOrOtherInabilityGround - authorityDeadline
     match facts.commissionMadeFallbackDecision with
     | none => .unresolved
     | some true =>
-        if facts.daysAfterAppointingAuthorityDefault ≤ 3 then
+        if daysAfterDefault ≤ 3 then
           .satisfied
         else
           .violated
     | some false =>
-        if facts.daysAfterAppointingAuthorityDefault ≤ 3 then
+        if daysAfterDefault ≤ 3 then
           .unresolved
         else
           .violated
@@ -583,44 +587,38 @@ theorem article29_p10_no_decision_during_three_day_window_stays_unresolved :
     article29Paragraph10Assessment
       { campaignPeriod := true
         daysSinceWrittenResignationOrOtherInabilityGround := 11
-        daysAfterAppointingAuthorityDefault := 1
         commissionMadeFallbackDecision := some false } = .unresolved ∧
     article29Paragraph10Assessment
       { campaignPeriod := true
-        daysSinceWrittenResignationOrOtherInabilityGround := 11
-        daysAfterAppointingAuthorityDefault := 3
+        daysSinceWrittenResignationOrOtherInabilityGround := 13
         commissionMadeFallbackDecision := some false } = .unresolved := by
   decide
 
 theorem article29_p10_no_decision_after_three_day_window_is_violated :
     article29Paragraph10Assessment
       { campaignPeriod := true
-        daysSinceWrittenResignationOrOtherInabilityGround := 11
-        daysAfterAppointingAuthorityDefault := 4
+        daysSinceWrittenResignationOrOtherInabilityGround := 14
         commissionMadeFallbackDecision := some false } = .violated := by
   rfl
 
 theorem article29_p10_decision_on_third_day_is_satisfied :
     article29Paragraph10Assessment
       { campaignPeriod := false
-        daysSinceWrittenResignationOrOtherInabilityGround := 31
-        daysAfterAppointingAuthorityDefault := 3
+        daysSinceWrittenResignationOrOtherInabilityGround := 33
         commissionMadeFallbackDecision := some true } = .satisfied := by
   rfl
 
 theorem article29_p10_late_decision_is_violated :
     article29Paragraph10Assessment
       { campaignPeriod := false
-        daysSinceWrittenResignationOrOtherInabilityGround := 31
-        daysAfterAppointingAuthorityDefault := 4
+        daysSinceWrittenResignationOrOtherInabilityGround := 34
         commissionMadeFallbackDecision := some true } = .violated := by
   rfl
 
 theorem article29_p10_unknown_decision_record_stays_unresolved :
     article29Paragraph10Assessment
       { campaignPeriod := true
-        daysSinceWrittenResignationOrOtherInabilityGround := 11
-        daysAfterAppointingAuthorityDefault := 4
+        daysSinceWrittenResignationOrOtherInabilityGround := 14
         commissionMadeFallbackDecision := none } = .unresolved := by
   rfl
 

@@ -6,6 +6,18 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
 
 REQUIRED_EXPORTS = (
+    "export_fkz5_articles11_20_rules.py",
+    "export_fkz5_articles21_30_rules.py",
+    "export_fkz5_articles31_40_rules.py",
+    "export_fkz5_articles41_50_rules.py",
+    "export_fkz5_articles51_60_rules.py",
+    "export_fkz5_articles61_70_rules.py",
+    "export_fkz5_articles71_80_rules.py",
+    "export_fkz5_articles81_90_rules.py",
+    "export_fkz5_articles91_93_rules.py",
+    "export_fz20_gas_vybory_articles11_20_rules.py",
+    "export_fz20_gas_vybory_articles1_10_rules.py",
+    "export_fz20_gas_vybory_articles21_25_rules.py",
     "export_articles1_10_1_rules.py",
     "export_article12_rules.py",
     "export_fkz5_articles1_10_rules.py",
@@ -51,12 +63,20 @@ class InventoryQuotePreparationTests(unittest.TestCase):
         self.assertIn("ref: ${{ github.ref }}", self.inventory_steps)
 
     def test_source_preparation_regenerates_every_quote_affected_export(self):
-        for exporter in REQUIRED_EXPORTS:
-            self.assertIn(f"python tools/{exporter}", self.lean)
-        self.assertIn("git add -u", self.lean)
-        self.assertIn(
-            "Commit generated legal exports after quotation migration", self.lean
+        migration = self.lean.index(
+            "Restore source-metadata quotations before exporters"
         )
+        commit = self.lean.index(
+            "Commit generated legal exports after quotation migration"
+        )
+        export_positions = []
+        for exporter in REQUIRED_EXPORTS:
+            command = f"python tools/{exporter}"
+            self.assertIn(command, self.lean)
+            export_positions.append(self.lean.index(command))
+        self.assertGreater(min(export_positions), migration)
+        self.assertLess(max(export_positions), commit)
+        self.assertIn("git add -u", self.lean)
 
     def test_inventory_only_checks_migration_and_does_not_modify_source_files(self):
         verify = self.inventory_steps.index(

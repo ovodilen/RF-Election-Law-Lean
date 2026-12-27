@@ -213,6 +213,15 @@ class CoverageTests(unittest.TestCase):
         inventory = json.loads((ROOT / "data" / "inventory.json").read_text(encoding="utf-8"))
         self.assertEqual(self.coverage["as_of"], inventory["inventory_as_of"])
 
+    def test_coverage_is_whole_act_and_does_not_hide_partial_models(self):
+        self.assertEqual(self.coverage["measurement_unit"], "whole_act")
+        self.assertFalse(self.coverage["partial_formalizations"]["counted_in_whole_act_stage"])
+        self.assertEqual(self.coverage["partial_formalizations"]["index"], "results/README.md")
+        self.assertEqual(
+            next(row for row in self.coverage["acts"] if row["act_id"] == "fz-67-2002")["stage"],
+            "locator_recorded",
+        )
+
     def test_coverage_matches_all_current_laws(self):
         self.assertEqual(
             {record["act_id"] for record in self.coverage["acts"]},

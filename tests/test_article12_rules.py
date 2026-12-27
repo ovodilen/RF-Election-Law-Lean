@@ -59,6 +59,11 @@ class Article12RulesTests(unittest.TestCase):
                 (ROOT / "results" / "article12-rules.jsonl").read_text(encoding="utf-8"),
                 encoding="utf-8",
             )
+            archive = root / "sources" / "user-provided" / "2026-12-11"
+            archive.mkdir(parents=True)
+            (archive / "fz-67-2002.mht").write_bytes(
+                (ROOT / "sources" / "user-provided" / "2026-12-11" / "fz-67-2002.mht").read_bytes()
+            )
             summary = export_rules(root)
             with (root / "results" / "article12-rules.csv").open(
                 encoding="utf-8-sig", newline=""

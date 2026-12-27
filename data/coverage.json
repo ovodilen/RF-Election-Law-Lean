@@ -86,5 +86,12 @@
       "structure_artifact": null,
       "lean_module": null
     }
-  ]
+  ],
+  "measurement_unit": "whole_act",
+  "measurement_policy": "An act advances only after its complete official-text, structure, and formalization evidence is validated. Partial article or batch Lean modules do not advance the whole-act stage.",
+  "partial_formalizations": {
+    "index": "results/README.md",
+    "counted_in_whole_act_stage": false,
+    "description": "Article- and batch-level Lean modules are provisional partial models; their presence is not represented by the whole-act stage."
+  }
 }

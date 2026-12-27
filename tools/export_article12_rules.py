@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 from collections import Counter
@@ -66,6 +67,12 @@ def load_rules(path: Path = RULES_PATH) -> list[dict]:
             raise ValueError(f"{rule['rule_id']}: expected archived user-supplied MHTML path")
         if source.get("repository_copy_status") != "user_supplied_http_copy_archived":
             raise ValueError(f"{rule['rule_id']}: missing explicit user-copy archive status")
+        repository_root = path.resolve().parents[1]
+        archived_copy = repository_root / source["source_path"]
+        if not archived_copy.is_file():
+            raise ValueError(f"{rule['rule_id']}: archived user copy does not exist")
+        if hashlib.sha256(archived_copy.read_bytes()).hexdigest() != source["sha256"]:
+            raise ValueError(f"{rule['rule_id']}: archived user copy SHA-256 mismatch")
         if rule["lean"].get("module") != "RFElectionLaw.Article12":
             raise ValueError(f"{rule['rule_id']}: unexpected Lean module")
         if not rule["quote"].strip():

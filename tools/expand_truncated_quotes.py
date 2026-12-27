@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import json
 import re
 from pathlib import Path
@@ -14,17 +15,31 @@ ROOT = Path(__file__).resolve().parents[1]
 LEGACY_LIMITS = {125, 160}
 
 
+def duma_quote_text(value: str) -> str:
+    """Match the Duma exporters' strip_markup() representation exactly."""
+    return " ".join(html.unescape(re.sub(r"<[^>]*>", " ", value)).replace(chr(160), " ").split())
+
+
+def is_duma_record(record: dict[str, Any]) -> bool:
+    lean = record.get("lean")
+    module = lean.get("module", "") if isinstance(lean, dict) else ""
+    return record.get("act_id") == "fz-20-2014-gd" or (
+        isinstance(module, str) and module.startswith("RFElectionLaw.Duma.")
+    )
+
+
 def complete_text(record: dict[str, Any]) -> str | None:
-    # Expansion still requires an exact prefix of text preserved by the source parser.
+    # Match the parser used for this record; never normalize other corpora.
+    normalize = duma_quote_text if is_duma_record(record) else (lambda value: value)
     for key in ("source_text", "full_text", "what"):
         value = record.get(key)
         if isinstance(value, str) and value:
-            return value
+            return normalize(value)
     formal = record.get("formal_rule")
     if isinstance(formal, dict):
         value = formal.get("rule")
         if isinstance(value, str) and value:
-            return value
+            return normalize(value)
     return None
 
 
@@ -64,7 +79,7 @@ def replace_lean_quote(source: str, declaration: str, old_quote: str, new_quote:
 
 
 def expand_metadata_quotes(root: Path, *, write: bool) -> tuple[int, list[str]]:
-    """Expand only capped quote prefixes of parser-preserved text in source metadata."""
+    """Expand capped prefixes using the exact text representation of each parser."""
     changed = []
     expanded = 0
 
@@ -91,7 +106,28 @@ def expand_metadata_quotes(root: Path, *, write: bool) -> tuple[int, list[str]]:
     for path in sorted((root / "data").glob("*_metadata.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         before = expanded
-        visit(data)
+
+        def visit_metadata(value: Any) -> None:
+            nonlocal expanded
+            if isinstance(value, dict):
+                quote = value.get("quote")
+                source_text = value.get("what")
+                if (
+                    isinstance(quote, str)
+                    and len(quote) in LEGACY_LIMITS
+                    and isinstance(source_text, str)
+                ):
+                    full_text = duma_quote_text(source_text) if path.name.startswith("duma_") else source_text
+                    if len(full_text) > len(quote) and full_text.startswith(quote):
+                        value["quote"] = full_text
+                        expanded += 1
+                for child in value.values():
+                    visit_metadata(child)
+            elif isinstance(value, list):
+                for child in value:
+                    visit_metadata(child)
+
+        visit_metadata(data)
         if expanded > before:
             changed.append(path.relative_to(root).as_posix())
             if write:

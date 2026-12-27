@@ -15,7 +15,7 @@ LEGACY_LIMITS = {125, 160}
 
 
 def complete_text(record: dict[str, Any]) -> str | None:
-    # Expansion still requires an exact prefix after source-parser normalization.
+    # Expansion still requires an exact prefix of text preserved by the source parser.
     for key in ("source_text", "full_text", "what"):
         value = record.get(key)
         if isinstance(value, str) and value:

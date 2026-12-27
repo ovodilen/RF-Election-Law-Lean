@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Safely restore capped verbatim quotes when the complete text is already recorded."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+LEGACY_LIMITS = {125, 160}
+
+
+def complete_text(record: dict[str, Any]) -> str | None:
+    formal = record.get("formal_rule")
+    if isinstance(formal, dict):
+        value = formal.get("rule")
+        if isinstance(value, str) and value:
+            return value
+    for key in ("what", "full_text", "source_text"):
+        value = record.get(key)
+        if isinstance(value, str) and value:
+            return value
+    return None
+
+
+def quote_declaration_block(source: str, declaration: str) -> tuple[int, int] | None:
+    match = re.search(
+        rf"(?m)^[ \t]*(?:private[ \t]+)?def[ \t]+{re.escape(declaration)}\b",
+        source,
+    )
+    if match is None:
+        return None
+    following = re.search(r"(?m)^[ \t]*(?:private[ \t]+)?(?:def|theorem|lemma)\b", source[match.end():])
+    end = match.end() + following.start() if following else len(source)
+    return match.start(), end
+
+
+def replace_lean_quote(source: str, declaration: str, old_quote: str, new_quote: str) -> tuple[str, bool]:
+    block = quote_declaration_block(source, declaration)
+    if block is None:
+        return source, False
+    start, end = block
+    section = source[start:end]
+    quote_line = re.search(
+        r'(?m)^([ \t]*quote[ \t]*:=[ \t]*)("(?:\\.|[^"\\])*")',
+        section,
+    )
+    if quote_line is None:
+        return source, False
+    try:
+        recorded_quote = json.loads(quote_line.group(2))
+    except json.JSONDecodeError:
+        return source, False
+    if recorded_quote != old_quote:
+        return source, False
+    replacement = quote_line.group(1) + json.dumps(new_quote, ensure_ascii=False)
+    updated = section[:quote_line.start()] + replacement + section[quote_line.end():]
+    return source[:start] + updated + source[end:], True
+
+
+def migrate(root: Path, *, write: bool) -> dict[str, Any]:
+    jsonl_files = sorted((root / "results").glob("*-rules.jsonl"))
+    changed_files: set[str] = set()
+    changed_rules: dict[str, dict[str, str]] = {}
+    changed_modules: dict[Path, str] = {}
+    total_records = 0
+    capped_candidates = 0
+    expandable = 0
+    unresolved = 0
+
+    for jsonl_path in jsonl_files:
+        records = [
+            json.loads(line)
+            for line in jsonl_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        file_changed = False
+        for record in records:
+            total_records += 1
+            quote = record.get("quote")
+            if not isinstance(quote, str) or len(quote) not in LEGACY_LIMITS:
+                continue
+            capped_candidates += 1
+            full = complete_text(record)
+            if not isinstance(full, str) or len(full) <= len(quote) or not full.startswith(quote):
+                unresolved += 1
+                continue
+
+            expandable += 1
+            rule_id = record.get("rule_id")
+            if not isinstance(rule_id, str) or not rule_id:
+                unresolved += 1
+                continue
+
+            old_quote = quote
+            record["quote"] = full
+            record["quote_scope"] = "full_provision"
+            changed_rules[rule_id] = {"old": old_quote, "new": full}
+            file_changed = True
+
+            lean = record.get("lean")
+            if isinstance(lean, dict):
+                module = lean.get("module")
+                declarations = lean.get("declarations", [])
+                if isinstance(module, str) and isinstance(declarations, list):
+                    module_path = root / (module.replace(".", "/") + ".lean")
+                    if module_path.is_file():
+                        current = changed_modules.get(module_path)
+                        if current is None:
+                            current = module_path.read_text(encoding="utf-8")
+                        for declaration in declarations:
+                            if isinstance(declaration, str):
+                                current, _ = replace_lean_quote(current, declaration, old_quote, full)
+                        changed_modules[module_path] = current
+
+        if file_changed and write:
+            jsonl_path.write_text(
+                "".join(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n" for record in records),
+                encoding="utf-8",
+            )
+            changed_files.add(jsonl_path.relative_to(root).as_posix())
+
+    # Keep the flat CSV projections aligned with the canonical JSONL records.
+    for jsonl_path in jsonl_files:
+        csv_path = jsonl_path.with_suffix(".csv")
+        if not csv_path.is_file():
+            continue
+        updates = {}
+        for record in (
+            json.loads(line)
+            for line in jsonl_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ):
+            rule_id = record.get("rule_id")
+            if isinstance(rule_id, str) and rule_id in changed_rules:
+                updates[rule_id] = record["quote"]
+        if not updates:
+            continue
+        with csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            fieldnames = reader.fieldnames
+            rows = list(reader)
+        if not fieldnames or "rule_id" not in fieldnames or "quote" not in fieldnames:
+            continue
+        touched = False
+        for row in rows:
+            replacement = updates.get(row.get("rule_id", ""))
+            if replacement is not None and row.get("quote") != replacement:
+                row["quote"] = replacement
+                touched = True
+        if touched and write:
+            with csv_path.open("w", encoding="utf-8-sig", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\r\n")
+                writer.writeheader()
+                writer.writerows(rows)
+            changed_files.add(csv_path.relative_to(root).as_posix())
+
+    for module_path, updated in changed_modules.items():
+        original = module_path.read_text(encoding="utf-8")
+        if updated != original and write:
+            module_path.write_text(updated, encoding="utf-8")
+            changed_files.add(module_path.relative_to(root).as_posix())
+
+    return {
+        "jsonl_files_scanned": len(jsonl_files),
+        "records_scanned": total_records,
+        "capped_quote_candidates": capped_candidates,
+        "safely_expandable_quotes": expandable,
+        "unresolved_capped_quotes": unresolved,
+        "files_changed": sorted(changed_files),
+        "write_mode": write,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--write", action="store_true", help="rewrite JSONL, CSV and matching Lean quote fields")
+    parser.add_argument("--check", action="store_true", help="fail if any safely expandable capped quote remains")
+    parser.add_argument("--manifest-file", type=Path, help="write the changed relative paths to this file")
+    args = parser.parse_args()
+
+    report = migrate(args.root, write=args.write)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.manifest_file:
+        args.manifest_file.write_text("\n".join(report["files_changed"]) + ("\n" if report["files_changed"] else ""), encoding="utf-8")
+    if args.check and report["safely_expandable_quotes"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

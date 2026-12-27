@@ -175,6 +175,29 @@ class Article29SubjectSemanticsTests(unittest.TestCase):
             with self.subTest(theorem=theorem):
                 self.assertIn(f"theorem {theorem}", source)
 
+    def test_unknown_event_evidence_is_not_treated_as_non_occurrence(self):
+        source = self.read("RFElectionLaw/Article29Semantics.lean")
+        theorems = (
+            "article29_p4_1_unknown_court_representation_stays_unresolved",
+            "article29_p6a_unknown_resignation_submission_stays_unresolved",
+            "article29_p6a_unknown_results_status_stays_unresolved",
+            "article29_p13_unknown_fulltime_choice_stays_unresolved",
+            "article29_p15_1b_unknown_gift_receipt_stays_unresolved",
+            "article29_p15_1b_unknown_buyback_request_stays_unresolved",
+            "article29_p17_unknown_additional_payment_stays_unresolved",
+            "article29_p17_unknown_main_job_release_stays_unresolved",
+            "article29_p18_unknown_detention_request_stays_unresolved",
+            "article29_p18_unknown_judicial_penalty_stays_unresolved",
+            "article29_p20_unknown_appointment_attempt_stays_unresolved",
+            "article29_p21_unknown_appointment_attempt_stays_unresolved",
+            "article29_p21_2_unknown_protocol_drafting_stays_unresolved",
+            "article29_p24_unknown_refusal_appeal_stays_unresolved",
+            "article29_p24_unknown_early_withdrawal_stays_unresolved",
+        )
+        for theorem in theorems:
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
     def test_external_source_and_authentication_limits_are_explicit(self):
         source = self.read("RFElectionLaw/Article29Semantics.lean")
         docs = self.read("docs/ARTICLE29_SEMANTICS.md")

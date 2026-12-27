@@ -69,7 +69,7 @@ class Articles1To10_1Tests(unittest.TestCase):
 
     def test_quotes_are_prefixes_and_no_technical_ids_are_inserted(self):
         for article, unit in self.rows:
-            self.assertEqual(unit["quote"], unit["what"][:125], unit["provision_id"])
+            self.assertEqual(unit["quote"], unit["what"], unit["provision_id"])
             self.assertFalse(unit["technical_id"], unit["provision_id"])
 
     def test_secondary_edition_check_does_not_claim_official_authentication(self):

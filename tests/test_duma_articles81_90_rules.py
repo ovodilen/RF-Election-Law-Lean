@@ -17,7 +17,7 @@ class DumaArticles81To90Tests(unittest.TestCase):
     def test_repealed_part_85_7_is_not_an_active_norm(self):
         part=next(u for u in self.data["articles"]["85"] if u["provision_id"]=="article-85/paragraph-7")
         self.assertEqual(part["status"],"repealed");self.assertRegex(part["what"],r"утратила силу")
-        self.assertEqual(part["quote"],part["what"][:125])
+        self.assertEqual(part["quote"],part["what"])
     def test_inserted_parts_are_separate_structural_ids(self):
         expected={"article-81/paragraph-1.1":"1.1.","article-82/paragraph-2.1":"2.1.",
             "article-84/paragraph-1.1":"1.1.","article-86/paragraph-7.1":"7.1.","article-87/paragraph-10.1":"10.1."}
@@ -35,7 +35,7 @@ class DumaArticles81To90Tests(unittest.TestCase):
         self.assertFalse(source["official_raw_response_archived"])
         self.assertTrue(all(x["status"]=="secondary_reference_pointer_only" for x in self.data["current_text_cross_checks"].values()))
     def test_quote_prefixes_and_machine_families(self):
-        for article,unit in self.rows: self.assertEqual(unit["quote"],unit["what"][:125],unit["provision_id"])
+        for article,unit in self.rows: self.assertEqual(unit["quote"],unit["what"],unit["provision_id"])
         self.assertTrue(all("_" in exporter.FAMILY[a] for a in exporter.ARTICLES))
     def test_numeric_models_are_documented(self):
         self.assertEqual(exporter.PROOFS["81"][0],"def dumaArticle81RegularVotingStartHour : Nat := 8")

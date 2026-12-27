@@ -20,7 +20,7 @@ class ExpandTruncatedQuotesTests(unittest.TestCase):
             lean = root / "Example" / "Module.lean"
             lean.parent.mkdir()
             prefix = "A" * 125
-            full = prefix + " with an additional statutory condition."
+            full = prefix + "\nwith an additional statutory condition."
 
             records = [
                 {
@@ -78,7 +78,7 @@ class ExpandTruncatedQuotesTests(unittest.TestCase):
             data = root / "data"
             data.mkdir()
             quote = "X" * 125
-            full = quote + " and the remaining statutory text."
+            full = quote + "\nand the remaining statutory text."
             metadata = {
                 "articles": {
                     "1": [

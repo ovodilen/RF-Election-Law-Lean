@@ -122,6 +122,8 @@ class Article29SubjectSemanticsTests(unittest.TestCase):
             "article29_p21_not_appointing_a_referendum_member_is_not_a_breach",
             "article29_p26_not_replacing_an_advisory_member_is_not_a_breach",
             "article29_p26_unknown_replacement_action_stays_unresolved",
+            "article29_p6_2_unknown_early_release_attempt_with_all_conditions_met_is_satisfied",
+            "article29_p26_unknown_replacement_attempt_with_all_conditions_met_is_satisfied",
             "article29_p26_candidate_replacement_exceeds_limit",
             "article29_p26_fifth_replacement_is_allowed",
             "article29_p26_sixth_replacement_is_not_allowed",

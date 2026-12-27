@@ -83,26 +83,6 @@ def expand_metadata_quotes(root: Path, *, write: bool) -> tuple[int, list[str]]:
     changed = []
     expanded = 0
 
-    def visit(value: Any) -> None:
-        nonlocal expanded
-        if isinstance(value, dict):
-            quote = value.get("quote")
-            source_text = value.get("what")
-            if (
-                isinstance(quote, str)
-                and len(quote) in LEGACY_LIMITS
-                and isinstance(source_text, str)
-            ):
-                full_text = source_text
-                if len(full_text) > len(quote) and full_text.startswith(quote):
-                    value["quote"] = full_text
-                    expanded += 1
-            for child in value.values():
-                visit(child)
-        elif isinstance(value, list):
-            for child in value:
-                visit(child)
-
     for path in sorted((root / "data").glob("*_metadata.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         before = expanded

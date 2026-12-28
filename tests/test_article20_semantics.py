@@ -124,7 +124,16 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
 
     def test_permissions_are_not_rewritten_as_duties_and_repeal_is_historical(self):
         source = self.read("RFElectionLaw/Article20Semantics.lean")
-        self.assertIn("article20_p5_commission_power_is_not_a_duty", source)
+        for theorem in (
+            "article20_p5_commission_power_is_not_a_duty",
+            "article20_p5_no_submission_is_not_a_breach",
+            "article20_p5_unknown_submission_to_unauthorized_recipient_is_unresolved",
+            "article20_p5_submission_to_unauthorized_recipient_is_violated",
+            "article20_p5_submission_outside_commission_competence_is_violated",
+            "article20_p5_authorized_representation_is_compliant",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
         self.assertIn("article20_p51_warning_is_discretionary", source)
         self.assertIn("article20_p20_not_using_portal_is_not_a_breach", source)
         self.assertIn("identityDocumentOrReplacementAvailable", source)

@@ -155,12 +155,12 @@ inductive FormationAuthority where
 
 structure Paragraph2Case where
   precinctKey : String
-  territory : FormationTerritory
-  authority : FormationAuthority
+  territory : Option FormationTerritory
+  authority : Option FormationAuthority
   subjectLawAuthorizesFederalCityExecutive : Option Bool
   territorialCommissionAgreement : Option Bool
   registeredElectorDataFromArticle16Paragraph10 : Option Bool
-  registeredEligibleParticipantsOnPrecinct : Nat
+  registeredEligibleParticipantsOnPrecinct : Option Nat
   paragraph24AboveLimitException : Assessment
   maximumConvenienceEnsured : Option Bool
   precinctBoundaryCrossesElectoralDistrict : Option Bool
@@ -169,14 +169,16 @@ structure Paragraph2Case where
 
 def paragraph2AuthorityAllowed (caseData : Paragraph2Case) : Option Bool :=
   match caseData.authority, caseData.territory with
-  | .headOfLocalAdministration, .municipalDistrict => some true
-  | .headOfLocalAdministration, .municipalOkrug => some true
-  | .headOfLocalAdministration, .urbanOkrug => some true
-  | .headOfLocalAdministration, .intracityFederalCity =>
+  | some .headOfLocalAdministration, some .municipalDistrict => some true
+  | some .headOfLocalAdministration, some .municipalOkrug => some true
+  | some .headOfLocalAdministration, some .urbanOkrug => some true
+  | some .headOfLocalAdministration, some .intracityFederalCity =>
       negateFact caseData.subjectLawAuthorizesFederalCityExecutive
-  | .headOfFederalCityTerritorialExecutive, .intracityFederalCity =>
+  | some .headOfFederalCityTerritorialExecutive, some .intracityFederalCity =>
       caseData.subjectLawAuthorizesFederalCityExecutive
-  | _, _ => some false
+  | some .other, _ => some false
+  | some _, some _ => some false
+  | _, _ => none
 
 def paragraph24ExceptionEvidence : Assessment → Option Bool
   | .satisfied => some true
@@ -184,10 +186,16 @@ def paragraph24ExceptionEvidence : Assessment → Option Bool
   | .unresolved => none
 
 def paragraph2PopulationAllowed (caseData : Paragraph2Case) : Option Bool :=
-  if caseData.registeredEligibleParticipantsOnPrecinct ≤ 3000 then
-    some true
-  else
-    paragraph24ExceptionEvidence caseData.paragraph24AboveLimitException
+  match caseData.registeredEligibleParticipantsOnPrecinct with
+  | some count =>
+      if count ≤ 3000 then
+        some true
+      else
+        paragraph24ExceptionEvidence caseData.paragraph24AboveLimitException
+  | none =>
+      match paragraph24ExceptionEvidence caseData.paragraph24AboveLimitException with
+      | some true => some true
+      | _ => none
 
 def paragraph2BoundaryCorrectionSatisfied (caseData : Paragraph2Case) : Option Bool :=
   match caseData.precinctBoundaryCrossesElectoralDistrict with
@@ -207,13 +215,13 @@ def article19Paragraph2Assessment (caseData : Paragraph2Case) : Assessment :=
 
 theorem article19_p2_ordinary_limit_includes_exactly_three_thousand :
     paragraph2PopulationAllowed
-      { territory := .municipalDistrict
+      { territory := some .municipalDistrict
         precinctKey := "article19-test-precinct"
-        authority := .headOfLocalAdministration
+        authority := some .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
         territorialCommissionAgreement := some true
         registeredElectorDataFromArticle16Paragraph10 := some true
-        registeredEligibleParticipantsOnPrecinct := 3000
+        registeredEligibleParticipantsOnPrecinct := some 3000
         paragraph24AboveLimitException := .unresolved
         maximumConvenienceEnsured := some true
         precinctBoundaryCrossesElectoralDistrict := some false
@@ -222,13 +230,13 @@ theorem article19_p2_ordinary_limit_includes_exactly_three_thousand :
 
 theorem article19_p2_more_than_three_thousand_needs_exception :
     paragraph2PopulationAllowed
-      { territory := .municipalDistrict
+      { territory := some .municipalDistrict
         precinctKey := "article19-test-precinct"
-        authority := .headOfLocalAdministration
+        authority := some .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
         territorialCommissionAgreement := some true
         registeredElectorDataFromArticle16Paragraph10 := some true
-        registeredEligibleParticipantsOnPrecinct := 3001
+        registeredEligibleParticipantsOnPrecinct := some 3001
         paragraph24AboveLimitException := .violated
         maximumConvenienceEnsured := some true
         precinctBoundaryCrossesElectoralDistrict := some false
@@ -241,13 +249,13 @@ theorem article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_preci
 
 theorem article19_p2_crossing_requires_boundary_correction :
     paragraph2BoundaryCorrectionSatisfied
-      { territory := .municipalDistrict
+      { territory := some .municipalDistrict
         precinctKey := "article19-test-precinct"
-        authority := .headOfLocalAdministration
+        authority := some .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
         territorialCommissionAgreement := some true
         registeredElectorDataFromArticle16Paragraph10 := some true
-        registeredEligibleParticipantsOnPrecinct := 1000
+        registeredEligibleParticipantsOnPrecinct := some 1000
         paragraph24AboveLimitException := .notApplicable
         maximumConvenienceEnsured := some true
         precinctBoundaryCrossesElectoralDistrict := some true
@@ -257,17 +265,71 @@ theorem article19_p2_crossing_requires_boundary_correction :
 
 theorem article19_p2_federal_city_local_head_loses_competence_when_regional_law_assigns_it_elsewhere :
     paragraph2AuthorityAllowed
-      { territory := .intracityFederalCity
+      { territory := some .intracityFederalCity
         precinctKey := "article19-test-precinct"
-        authority := .headOfLocalAdministration
+        authority := some .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := some true
         territorialCommissionAgreement := some true
         registeredElectorDataFromArticle16Paragraph10 := some true
-        registeredEligibleParticipantsOnPrecinct := 1000
+        registeredEligibleParticipantsOnPrecinct := some 1000
         paragraph24AboveLimitException := .notApplicable
         maximumConvenienceEnsured := some true
         precinctBoundaryCrossesElectoralDistrict := some false
         boundaryViolationCorrected := none } = some false := by
+  rfl
+
+def article19_p2_known_case : Paragraph2Case :=
+  { precinctKey := "p2-known-precinct"
+    territory := some .municipalDistrict
+    authority := some .headOfLocalAdministration
+    subjectLawAuthorizesFederalCityExecutive := none
+    territorialCommissionAgreement := some true
+    registeredElectorDataFromArticle16Paragraph10 := some true
+    registeredEligibleParticipantsOnPrecinct := some 3000
+    paragraph24AboveLimitException := .notApplicable
+    maximumConvenienceEnsured := some true
+    precinctBoundaryCrossesElectoralDistrict := some false
+    boundaryViolationCorrected := none }
+
+theorem article19_p2_unknown_population_is_unresolved :
+    paragraph2PopulationAllowed
+      { article19_p2_known_case with
+        registeredEligibleParticipantsOnPrecinct := none } = none := by
+  rfl
+
+theorem article19_p2_unknown_population_with_confirmed_exception_is_allowed :
+    paragraph2PopulationAllowed
+      { article19_p2_known_case with
+        registeredEligibleParticipantsOnPrecinct := none
+        paragraph24AboveLimitException := .satisfied } = some true := by
+  rfl
+
+theorem article19_p2_unknown_population_leaves_assessment_unresolved :
+    article19Paragraph2Assessment
+      { article19_p2_known_case with
+        registeredEligibleParticipantsOnPrecinct := none } = .unresolved := by
+  rfl
+
+theorem article19_p2_unknown_territory_is_unresolved :
+    paragraph2AuthorityAllowed
+      { article19_p2_known_case with territory := none } = none := by
+  rfl
+
+theorem article19_p2_unknown_authority_is_unresolved :
+    paragraph2AuthorityAllowed
+      { article19_p2_known_case with authority := none } = none := by
+  rfl
+
+theorem article19_p2_known_wrong_authority_is_not_permitted :
+    paragraph2AuthorityAllowed
+      { article19_p2_known_case with authority := some .other } = some false := by
+  rfl
+
+theorem article19_p2_known_wrong_authority_with_unknown_territory_is_not_permitted :
+    paragraph2AuthorityAllowed
+      { article19_p2_known_case with
+        territory := none
+        authority := some .other } = some false := by
   rfl
 
 /-- Paragraph 2.1(a)-(e): each statutory ground remains independently testable. -/
@@ -556,72 +618,175 @@ inductive Paragraph24Location where
 
 structure Paragraph24Case where
   precinctKey : String
-  location : Paragraph24Location
-  territory : FormationTerritory
-  electorsInUrbanDistrict : Nat
-  eligibleParticipantsOnPrecinct : Nat
+  location : Option Paragraph24Location
+  territory : Option FormationTerritory
+  electorsInUrbanDistrict : Option Nat
+  eligibleParticipantsOnPrecinct : Option Nat
   subjectElectionCommissionApproval : Option Bool
   cecApprovalAfterSubjectCommission : Option Bool
   maximumConvenienceEnsured : Option Bool
   deriving Repr
 
-def paragraph24LocationQualified (caseData : Paragraph24Case) : Bool :=
+def paragraph24LocationQualified (caseData : Paragraph24Case) : Option Bool :=
   match caseData.location, caseData.territory with
-  | .federalCity, .intracityFederalCity => true
-  | .subjectAdministrativeCentre, .municipalDistrict
-  | .subjectAdministrativeCentre, .municipalOkrug
-  | .subjectAdministrativeCentre, .urbanOkrug
-  | .subjectAdministrativeCentre, .intracityFederalCity => true
-  | .urbanDistrict, .urbanOkrug =>
-      decide (500000 < caseData.electorsInUrbanDistrict)
-  | _, _ => false
+  | some .federalCity, some .intracityFederalCity => some true
+  | some .subjectAdministrativeCentre, some .municipalDistrict
+  | some .subjectAdministrativeCentre, some .municipalOkrug
+  | some .subjectAdministrativeCentre, some .urbanOkrug
+  | some .subjectAdministrativeCentre, some .intracityFederalCity => some true
+  | some .urbanDistrict, some .urbanOkrug =>
+      caseData.electorsInUrbanDistrict.map (fun electors => 500000 < electors)
+  | some .other, _ => some false
+  | some _, some _ => some false
+  | _, _ => none
 
 def article19Paragraph2_4Assessment (caseData : Paragraph24Case) : Assessment :=
-  if caseData.eligibleParticipantsOnPrecinct ≤ 3000 then
-    .notApplicable
-  else
-    allRequired
-      [ some (paragraph24LocationQualified caseData)
-      , caseData.subjectElectionCommissionApproval
-      , caseData.cecApprovalAfterSubjectCommission
-      , caseData.maximumConvenienceEnsured
-      ]
+  match caseData.eligibleParticipantsOnPrecinct with
+  | none => .unresolved
+  | some count =>
+      if count ≤ 3000 then
+        .notApplicable
+      else if caseData.precinctKey.isEmpty then
+        .unresolved
+      else
+        allRequired
+          [ paragraph24LocationQualified caseData
+          , caseData.subjectElectionCommissionApproval
+          , caseData.cecApprovalAfterSubjectCommission
+          , caseData.maximumConvenienceEnsured
+          ]
 
 
 theorem article19_p24_location_must_match_formation_territory :
     paragraph24LocationQualified
-      { location := .federalCity
+      { location := some .federalCity
         precinctKey := "article19-test-precinct"
-        territory := .urbanOkrug
-        electorsInUrbanDistrict := 600000
-        eligibleParticipantsOnPrecinct := 3501
+        territory := some .urbanOkrug
+        electorsInUrbanDistrict := some 600000
+        eligibleParticipantsOnPrecinct := some 3501
         subjectElectionCommissionApproval := some true
         cecApprovalAfterSubjectCommission := some true
-        maximumConvenienceEnsured := some true } = false := by
+        maximumConvenienceEnsured := some true } = some false := by
   rfl
 
 
 theorem article19_p24_urban_district_threshold_is_strict :
     paragraph24LocationQualified
-      { location := .urbanDistrict
+      { location := some .urbanDistrict
         precinctKey := "article19-test-precinct"
-        territory := .urbanOkrug
-        electorsInUrbanDistrict := 500000
-        eligibleParticipantsOnPrecinct := 3500
+        territory := some .urbanOkrug
+        electorsInUrbanDistrict := some 500000
+        eligibleParticipantsOnPrecinct := some 3500
         subjectElectionCommissionApproval := some true
         cecApprovalAfterSubjectCommission := some true
-        maximumConvenienceEnsured := some true } = false ∧
+        maximumConvenienceEnsured := some true } = some false ∧
     paragraph24LocationQualified
-      { location := .urbanDistrict
+      { location := some .urbanDistrict
         precinctKey := "article19-test-precinct"
-        territory := .urbanOkrug
-        electorsInUrbanDistrict := 500001
-        eligibleParticipantsOnPrecinct := 3500
+        territory := some .urbanOkrug
+        electorsInUrbanDistrict := some 500001
+        eligibleParticipantsOnPrecinct := some 3500
         subjectElectionCommissionApproval := some true
         cecApprovalAfterSubjectCommission := some true
-        maximumConvenienceEnsured := some true } = true := by
+        maximumConvenienceEnsured := some true } = some true := by
   decide
 
+
+theorem article19_p24_unknown_eligible_population_is_unresolved :
+    article19Paragraph2_4Assessment
+      { precinctKey := "p24-unknown"
+        location := some .federalCity
+        territory := some .intracityFederalCity
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := none
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .unresolved := by
+  rfl
+
+theorem article19_p24_exactly_three_thousand_is_not_applicable :
+    article19Paragraph2_4Assessment
+      { precinctKey := "p24-ordinary"
+        location := some .federalCity
+        territory := some .intracityFederalCity
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3000
+        subjectElectionCommissionApproval := none
+        cecApprovalAfterSubjectCommission := none
+        maximumConvenienceEnsured := none } = .notApplicable := by
+  rfl
+
+theorem article19_p24_unknown_location_is_unresolved :
+    paragraph24LocationQualified
+      { precinctKey := "p24-unknown-location"
+        location := none
+        territory := some .intracityFederalCity
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = none := by
+  rfl
+
+theorem article19_p24_unknown_territory_is_unresolved :
+    paragraph24LocationQualified
+      { precinctKey := "p24-unknown-territory"
+        location := some .federalCity
+        territory := none
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = none := by
+  rfl
+
+theorem article19_p24_known_nonqualified_location_is_false_with_unknown_territory :
+    paragraph24LocationQualified
+      { precinctKey := "p24-known-other-location"
+        location := some .other
+        territory := none
+        electorsInUrbanDistrict := none
+        eligibleParticipantsOnPrecinct := some 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = some false := by
+  rfl
+
+theorem article19_p24_unknown_urban_district_elector_count_is_unresolved :
+    paragraph24LocationQualified
+      { precinctKey := "p24-unknown-district-count"
+        location := some .urbanDistrict
+        territory := some .urbanOkrug
+        electorsInUrbanDistrict := none
+        eligibleParticipantsOnPrecinct := some 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = none := by
+  rfl
+
+theorem article19_p24_unknown_location_makes_assessment_unresolved :
+    article19Paragraph2_4Assessment
+      { precinctKey := "p24-unknown-location"
+        location := none
+        territory := some .intracityFederalCity
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .unresolved := by
+  rfl
+
+theorem article19_p24_empty_precinct_identifier_is_unresolved :
+    article19Paragraph2_4Assessment
+      { precinctKey := ""
+        location := some .federalCity
+        territory := some .intracityFederalCity
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .unresolved := by
+  rfl
 
 /-- The paragraph 2 and 2.4 route evaluates the same precinct facts together.
 A mismatched electorate count leaves the exception unresolved rather than
@@ -629,43 +794,62 @@ allowing one precinct's approval to authorize another precinct. -/
 def article19Paragraph2AssessmentWithParagraph24
     (formation : Paragraph2Case)
     (exceptionCase : Paragraph24Case) : Assessment :=
-  if formation.registeredEligibleParticipantsOnPrecinct ≤ 3000 then
-    article19Paragraph2Assessment
-      { formation with paragraph24AboveLimitException := .notApplicable }
-  else if formation.precinctKey.isEmpty || exceptionCase.precinctKey.isEmpty then
-    .unresolved
-  else if formation.precinctKey != exceptionCase.precinctKey then
-    .unresolved
-  else if formation.territory != exceptionCase.territory then
-    .unresolved
-  else if formation.registeredEligibleParticipantsOnPrecinct !=
-      exceptionCase.eligibleParticipantsOnPrecinct then
-    .unresolved
-  else
-    article19Paragraph2Assessment
-      { formation with paragraph24AboveLimitException :=
-          article19Paragraph2_4Assessment exceptionCase }
+  match formation.registeredEligibleParticipantsOnPrecinct with
+  | none => .unresolved
+  | some count =>
+      if count ≤ 3000 then
+        article19Paragraph2Assessment
+          { formation with paragraph24AboveLimitException := .notApplicable }
+      else if formation.precinctKey.isEmpty || exceptionCase.precinctKey.isEmpty then
+        .unresolved
+      else if formation.precinctKey != exceptionCase.precinctKey then
+        .unresolved
+      else
+        match formation.territory, exceptionCase.territory,
+            exceptionCase.eligibleParticipantsOnPrecinct with
+        | some formationTerritory, some exceptionTerritory, some exceptionCount =>
+            if formationTerritory != exceptionTerritory || count != exceptionCount then
+              .unresolved
+            else
+              article19Paragraph2Assessment
+                { formation with paragraph24AboveLimitException :=
+                    article19Paragraph2_4Assessment exceptionCase }
+        | _, _, _ => .unresolved
+
+theorem article19_p2_composition_with_unknown_population_is_unresolved :
+    article19Paragraph2AssessmentWithParagraph24
+      { article19_p2_known_case with
+        registeredEligibleParticipantsOnPrecinct := none }
+      { precinctKey := "p2-known-precinct"
+        location := some .federalCity
+        territory := some .intracityFederalCity
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .unresolved := by
+  rfl
 
 
 
 theorem article19_p2_p24_composition_accepts_a_lawful_large_precinct :
     article19Paragraph2AssessmentWithParagraph24
-      { territory := .intracityFederalCity
+      { territory := some .intracityFederalCity
         precinctKey := "precinct-large"
-        authority := .headOfFederalCityTerritorialExecutive
+        authority := some .headOfFederalCityTerritorialExecutive
         subjectLawAuthorizesFederalCityExecutive := some true
         territorialCommissionAgreement := some true
         registeredElectorDataFromArticle16Paragraph10 := some true
-        registeredEligibleParticipantsOnPrecinct := 3001
+        registeredEligibleParticipantsOnPrecinct := some 3001
         paragraph24AboveLimitException := .unresolved
         maximumConvenienceEnsured := some true
         precinctBoundaryCrossesElectoralDistrict := some false
         boundaryViolationCorrected := none }
       { precinctKey := "precinct-large"
-        location := .federalCity
-        territory := .intracityFederalCity
-        electorsInUrbanDistrict := 0
-        eligibleParticipantsOnPrecinct := 3001
+        location := some .federalCity
+        territory := some .intracityFederalCity
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3001
         subjectElectionCommissionApproval := some true
         cecApprovalAfterSubjectCommission := some true
         maximumConvenienceEnsured := some true } = .satisfied := by
@@ -674,22 +858,22 @@ theorem article19_p2_p24_composition_accepts_a_lawful_large_precinct :
 
 theorem article19_p2_p24_exception_requires_the_same_precinct_identifier :
     article19Paragraph2AssessmentWithParagraph24
-      { territory := .intracityFederalCity
+      { territory := some .intracityFederalCity
         precinctKey := "precinct-A"
-        authority := .headOfLocalAdministration
+        authority := some .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := some false
         territorialCommissionAgreement := some true
         registeredElectorDataFromArticle16Paragraph10 := some true
-        registeredEligibleParticipantsOnPrecinct := 3001
+        registeredEligibleParticipantsOnPrecinct := some 3001
         paragraph24AboveLimitException := .unresolved
         maximumConvenienceEnsured := some true
         precinctBoundaryCrossesElectoralDistrict := some false
         boundaryViolationCorrected := none }
       { precinctKey := "precinct-B"
-        location := .federalCity
-        territory := .intracityFederalCity
-        electorsInUrbanDistrict := 0
-        eligibleParticipantsOnPrecinct := 3001
+        location := some .federalCity
+        territory := some .intracityFederalCity
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3001
         subjectElectionCommissionApproval := some true
         cecApprovalAfterSubjectCommission := some true
         maximumConvenienceEnsured := some true } = .unresolved := by
@@ -698,22 +882,22 @@ theorem article19_p2_p24_exception_requires_the_same_precinct_identifier :
 
 theorem article19_p2_p24_exception_is_bound_to_the_same_precinct_population :
     article19Paragraph2AssessmentWithParagraph24
-      { territory := .municipalDistrict
+      { territory := some .municipalDistrict
         precinctKey := "article19-test-precinct"
-        authority := .headOfLocalAdministration
+        authority := some .headOfLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
         territorialCommissionAgreement := some true
         registeredElectorDataFromArticle16Paragraph10 := some true
-        registeredEligibleParticipantsOnPrecinct := 3001
+        registeredEligibleParticipantsOnPrecinct := some 3001
         paragraph24AboveLimitException := .unresolved
         maximumConvenienceEnsured := some true
         precinctBoundaryCrossesElectoralDistrict := some false
         boundaryViolationCorrected := none }
-      { location := .subjectAdministrativeCentre
+      { location := some .subjectAdministrativeCentre
         precinctKey := "article19-test-precinct"
-        territory := .municipalDistrict
-        electorsInUrbanDistrict := 0
-        eligibleParticipantsOnPrecinct := 3002
+        territory := some .municipalDistrict
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3002
         subjectElectionCommissionApproval := some true
         cecApprovalAfterSubjectCommission := some true
         maximumConvenienceEnsured := some true } = .unresolved := by
@@ -734,14 +918,18 @@ def paragraph21dGroundWithParagraph24
   | none => facts.purposeIsToIncreaseElectorsOnPrecinct
   | some p24 =>
       if facts.precinctKey.isEmpty || p24.precinctKey.isEmpty ||
-          facts.precinctKey != p24.precinctKey ||
-          facts.territory != p24.territory ||
-          facts.registeredEligibleParticipantsOnPrecinct !=
-            p24.eligibleParticipantsOnPrecinct then
+          facts.precinctKey != p24.precinctKey then
         facts.purposeIsToIncreaseElectorsOnPrecinct
       else
-        orFact facts.purposeIsToIncreaseElectorsOnPrecinct
-          (assessmentAsGroundFact (article19Paragraph2_4Assessment p24))
+        match p24.territory, p24.eligibleParticipantsOnPrecinct with
+        | some p24Territory, some p24Count =>
+            if facts.territory != p24Territory ||
+                facts.registeredEligibleParticipantsOnPrecinct != p24Count then
+              facts.purposeIsToIncreaseElectorsOnPrecinct
+            else
+              orFact facts.purposeIsToIncreaseElectorsOnPrecinct
+                (assessmentAsGroundFact (article19Paragraph2_4Assessment p24))
+        | _, _ => facts.purposeIsToIncreaseElectorsOnPrecinct
 
 def article19Paragraph2_1dAssessmentWithParagraph24
     (facts : Paragraph21GroundFacts)
@@ -819,10 +1007,10 @@ theorem article19_p23_paragraph24_case_can_establish_the_21d_ground :
             federalGovernmentElectionCampaign := some false }
         exceptionCase := some
           { precinctKey := "precinct-A"
-            location := .federalCity
-            territory := .intracityFederalCity
-            electorsInUrbanDistrict := 0
-            eligibleParticipantsOnPrecinct := 3001
+            location := some .federalCity
+            territory := some .intracityFederalCity
+            electorsInUrbanDistrict := some 0
+            eligibleParticipantsOnPrecinct := some 3001
             subjectElectionCommissionApproval := some true
             cecApprovalAfterSubjectCommission := some true
             maximumConvenienceEnsured := some true } } = .satisfied := by
@@ -842,10 +1030,10 @@ theorem article19_p21d_unrelated_paragraph24_does_not_suppress_independent_incre
         votingPremisesNeedReplacement := some false }
       (some
         { precinctKey := "precinct-B"
-          location := .federalCity
-          territory := .intracityFederalCity
-          electorsInUrbanDistrict := 0
-          eligibleParticipantsOnPrecinct := 3001
+          location := some .federalCity
+          territory := some .intracityFederalCity
+          electorsInUrbanDistrict := some 0
+          eligibleParticipantsOnPrecinct := some 3001
           subjectElectionCommissionApproval := some true
           cecApprovalAfterSubjectCommission := some true
           maximumConvenienceEnsured := some true }) = .satisfied := by
@@ -865,10 +1053,10 @@ theorem article19_p21d_includes_the_express_paragraph24_case :
         votingPremisesNeedReplacement := some false }
       (some
         { precinctKey := "precinct-A"
-          location := .federalCity
-          territory := .intracityFederalCity
-          electorsInUrbanDistrict := 0
-          eligibleParticipantsOnPrecinct := 3001
+          location := some .federalCity
+          territory := some .intracityFederalCity
+          electorsInUrbanDistrict := some 0
+          eligibleParticipantsOnPrecinct := some 3001
           subjectElectionCommissionApproval := some true
           cecApprovalAfterSubjectCommission := some true
           maximumConvenienceEnsured := some true }) = .satisfied := by

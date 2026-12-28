@@ -1,4 +1,5 @@
 import csv
+import io
 import json
 import unittest
 from pathlib import Path
@@ -123,6 +124,18 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             if row["provision_id"] == "article-19/paragraph-5"
         )
         self.assertEqual(json.loads(csv_rule["formal_rule"]), formal)
+        expected = io.StringIO(newline="")
+        writer = csv.DictWriter(
+            expected,
+            fieldnames=list(csv_rows[0]),
+            lineterminator="\\r\\n",
+        )
+        writer.writerow(csv_rule)
+        actual_line = next(
+            line for line in csv_text.splitlines()
+            if line.startswith("fz-67-2002-art19-p5,")
+        )
+        self.assertEqual(actual_line, expected.getvalue().rstrip("\\r\\n"))
 
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")

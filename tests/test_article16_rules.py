@@ -144,6 +144,11 @@ class Article16RulesTests(unittest.TestCase):
             self.assertEqual(
                 summary["status_counts"]["provisional_formalization"], 13
             )
+            self.assertEqual(summary["lean_declaration_references"], 67)
+            self.assertTrue(
+                any("federal-city territorial executive recipient" in item
+                    for item in summary["limitations"])
+            )
             self.assertFalse(summary["source_authenticated_by_tls"])
             self.assertEqual(summary["repository_copy_file_count"], 1)
             self.assertEqual(

@@ -1013,7 +1013,7 @@ theorem article19_p3_unknown_population_waiver_is_unresolved :
 
 theorem article19_p3_above_limit_exception_is_not_automatic :
     paragraph3PopulationAllowed
-      { outsideRussianFederation := true
+      { outsideRussianFederation := some true
         personsAreRussianCitizens := some true
         authority := .diplomaticMissionHead
         authorityActsInCountryOfStay := some true

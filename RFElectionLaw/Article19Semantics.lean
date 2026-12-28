@@ -332,20 +332,6 @@ theorem article19_p2_known_wrong_authority_with_unknown_territory_is_not_permitt
         authority := some .other } = some false := by
   rfl
 
-theorem article19_p2_composition_with_unknown_population_is_unresolved :
-    article19Paragraph2AssessmentWithParagraph24
-      { article19_p2_known_case with
-        registeredEligibleParticipantsOnPrecinct := none }
-      { precinctKey := "p2-known-precinct"
-        location := some .federalCity
-        territory := some .intracityFederalCity
-        electorsInUrbanDistrict := some 0
-        eligibleParticipantsOnPrecinct := some 3001
-        subjectElectionCommissionApproval := some true
-        cecApprovalAfterSubjectCommission := some true
-        maximumConvenienceEnsured := some true } = .unresolved := by
-  rfl
-
 /-- Paragraph 2.1(a)-(e): each statutory ground remains independently testable. -/
 structure Paragraph21GroundFacts where
   precinctKey : String
@@ -830,6 +816,20 @@ def article19Paragraph2AssessmentWithParagraph24
                     article19Paragraph2_4Assessment exceptionCase }
         | _, _, _ => .unresolved
 
+theorem article19_p2_composition_with_unknown_population_is_unresolved :
+    article19Paragraph2AssessmentWithParagraph24
+      { article19_p2_known_case with
+        registeredEligibleParticipantsOnPrecinct := none }
+      { precinctKey := "p2-known-precinct"
+        location := some .federalCity
+        territory := some .intracityFederalCity
+        electorsInUrbanDistrict := some 0
+        eligibleParticipantsOnPrecinct := some 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = .unresolved := by
+  rfl
+
 
 
 theorem article19_p2_p24_composition_accepts_a_lawful_large_precinct :
@@ -918,14 +918,18 @@ def paragraph21dGroundWithParagraph24
   | none => facts.purposeIsToIncreaseElectorsOnPrecinct
   | some p24 =>
       if facts.precinctKey.isEmpty || p24.precinctKey.isEmpty ||
-          facts.precinctKey != p24.precinctKey ||
-          facts.territory != p24.territory ||
-          facts.registeredEligibleParticipantsOnPrecinct !=
-            p24.eligibleParticipantsOnPrecinct then
+          facts.precinctKey != p24.precinctKey then
         facts.purposeIsToIncreaseElectorsOnPrecinct
       else
-        orFact facts.purposeIsToIncreaseElectorsOnPrecinct
-          (assessmentAsGroundFact (article19Paragraph2_4Assessment p24))
+        match p24.territory, p24.eligibleParticipantsOnPrecinct with
+        | some p24Territory, some p24Count =>
+            if facts.territory != p24Territory ||
+                facts.registeredEligibleParticipantsOnPrecinct != p24Count then
+              facts.purposeIsToIncreaseElectorsOnPrecinct
+            else
+              orFact facts.purposeIsToIncreaseElectorsOnPrecinct
+                (assessmentAsGroundFact (article19Paragraph2_4Assessment p24))
+        | _, _ => facts.purposeIsToIncreaseElectorsOnPrecinct
 
 def article19Paragraph2_1dAssessmentWithParagraph24
     (facts : Paragraph21GroundFacts)
@@ -988,7 +992,7 @@ theorem article19_p23_paragraph24_case_can_establish_the_21d_ground :
           { ground := .subparagraphD
             groundFacts := {
               precinctKey := "precinct-A"
-              territory := some .intracityFederalCity
+              territory := .intracityFederalCity
               municipalBoundaryChangedOrTransformedOrAbolished := some false
               registeredEligibleParticipantsOnPrecinct := 3001
               participantsBeforeReduction := 3001
@@ -996,7 +1000,7 @@ theorem article19_p23_paragraph24_case_can_establish_the_21d_ground :
               purposeIsToIncreaseElectorsOnPrecinct := some false
               newHousingPutIntoService := some false
               votingPremisesNeedReplacement := some false }
-            territory := some .intracityFederalCity
+            territory := .intracityFederalCity
             numberOfPrecinctsIncreased := some true
             subjectElectionCommissionApproval := some true
             cecApprovalAfterSubjectCommission := some true

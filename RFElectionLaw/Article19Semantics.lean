@@ -432,6 +432,15 @@ theorem article19_p21c_known_insufficient_start_is_false_with_unknown_final :
     paragraph21cGround (some 1500) none = some false := by
   rfl
 
+theorem article19_p21_other_known_ground_suffices_with_unknown_thresholds :
+    article19Paragraph2_1Assessment
+      { article19_p21_known_facts with
+        municipalBoundaryChangedOrTransformedOrAbolished := some true
+        registeredEligibleParticipantsOnPrecinct := none
+        participantsBeforeReduction := none
+        participantsAfterReduction := none } = .satisfied := by
+  rfl
+
 theorem article19_p21_aggregate_unknown_thresholds_stay_unresolved :
     article19Paragraph2_1Assessment
       { article19_p21_known_facts with

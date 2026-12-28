@@ -1,3 +1,5 @@
+import csv
+import json
 import unittest
 from pathlib import Path
 
@@ -111,6 +113,18 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p51_unknown_scope_remains_unresolved",
             "article19_p21d_unrelated_paragraph24_does_not_suppress_independent_increase_ground",
             "article19_p7_deadline_is_exactly_forty_days",
+            "article19_p7_special_information_without_legal_procedure_is_not_compliant",
+            "article19_p7_special_information_must_follow_legal_procedure",
+            "article19_p7_unknown_special_information_compliance_is_unresolved",
+            "article19_p7_no_special_precincts_do_not_require_special_communication_proof",
+            "article19_p7_unknown_special_precinct_scope_without_proof_is_unresolved",
+            "article19_p7_unknown_special_precinct_scope_with_missing_procedure_is_unresolved",
+            "article19_p7_unknown_special_precinct_scope_with_procedure_compliance_is_satisfied",
+            "article19_p7_unknown_settlement_election_scope_is_unresolved",
+            "article19_p7_unknown_publication_deadline_is_unresolved",
+            "article19_p7_unknown_publication_place_is_unresolved",
+            "article19_p7_unknown_publication_authority_is_unresolved",
+            "article19_p7_unknown_geographic_description_type_is_unresolved",
             "article19_transition_cutoff_is_strict",
             "article19_transition_rejects_invalid_calendar_date",
             "article19_transition_note_does_not_infer_referendum_rule",
@@ -118,6 +132,93 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         for theorem in theorems:
             with self.subTest(theorem=theorem):
                 self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p7_requires_special_information_to_follow_the_statutory_procedure(self):
+        source = self.read("RFElectionLaw/Article19Semantics.lean")
+        p7_start = source.index("structure Paragraph7Case")
+        p7_end = source.index("def article19Paragraph7Assessment", p7_start)
+        paragraph7_case = source[p7_start:p7_end]
+        self.assertIn(
+            "paragraph3Or5SpecialPrecinctsPresent : Option Bool",
+            paragraph7_case,
+        )
+        self.assertIn(
+            "electionToSettlementLocalGovernment : Option Bool",
+            paragraph7_case,
+        )
+        self.assertIn("daysBeforeVoting : Option Nat", paragraph7_case)
+        self.assertIn("| unknown", source[source.index("inductive PublicationPlace"):source.index("inductive PublicationAuthority")])
+        self.assertIn("| unknown", source[source.index("inductive PublicationAuthority"):source.index("inductive PrecinctAreaDescription")])
+        self.assertIn("| unknown", source[source.index("inductive PrecinctAreaDescription"):source.index("structure Paragraph7Case")])
+        self.assertIn(
+            "legalProcedureForCommunicatingSpecialInformationExists : Option Bool",
+            paragraph7_case,
+        )
+        self.assertIn(
+            "specialInformationDeliveryFollowsStatutoryProcedure : Option Bool",
+            paragraph7_case,
+        )
+        for theorem in (
+            "article19_p7_special_information_without_legal_procedure_is_not_compliant",
+            "article19_p7_special_information_must_follow_legal_procedure",
+            "article19_p7_unknown_special_information_compliance_is_unresolved",
+            "article19_p7_no_special_precincts_do_not_require_special_communication_proof",
+            "article19_p7_unknown_special_precinct_scope_without_proof_is_unresolved",
+            "article19_p7_unknown_special_precinct_scope_with_missing_procedure_is_unresolved",
+            "article19_p7_unknown_special_precinct_scope_with_procedure_compliance_is_satisfied",
+            "article19_p7_unknown_settlement_election_scope_is_unresolved",
+            "article19_p7_unknown_publication_deadline_is_unresolved",
+            "article19_p7_unknown_publication_place_is_unresolved",
+            "article19_p7_unknown_publication_authority_is_unresolved",
+            "article19_p7_unknown_geographic_description_type_is_unresolved",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p7_rule_record_captures_special_communication_compliance(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article19-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        rule = next(
+            item for item in rules
+            if item["provision_id"] == "article-19/paragraph-7"
+        )
+        formal = rule["formal_rule"]
+        self.assertIn(
+            "legalProcedureForCommunicatingSpecialInformationExists",
+            formal["inputs"],
+        )
+        self.assertIn(
+            "specialInformationDeliveryFollowsStatutoryProcedure",
+            formal["inputs"],
+        )
+        self.assertIn("electionToSettlementLocalGovernment", formal["inputs"])
+        self.assertIn("lawmaking authority", formal["actor"])
+        self.assertIn("actor designated by that procedure", formal["rule"])
+        csv_text = (ROOT / "results" / "article19-rules.csv").read_text(
+            encoding="utf-8-sig"
+        )
+        csv_rows = list(csv.DictReader(csv_text.splitlines()))
+        csv_rule = next(
+            row for row in csv_rows
+            if row["provision_id"] == "article-19/paragraph-7"
+        )
+        csv_formal = json.loads(csv_rule["formal_rule"])
+        self.assertEqual(csv_formal, formal)
+        self.assertIn("Article 19(3) or Article 19(5)", formal["rule"])
+        self.assertIn("must comply with it", formal["rule"])
+        self.assertEqual(
+            rule["lean"]["semantic_module"],
+            "RFElectionLaw.Article19Semantics",
+        )
+        self.assertIn(
+            "article19_p7_special_information_must_follow_legal_procedure",
+            rule["lean"]["semantic_declarations"],
+        )
 
     def test_unknown_and_not_applicable_are_not_collapsed(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")

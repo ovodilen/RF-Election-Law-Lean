@@ -101,25 +101,23 @@ def conditionalAssessment (trigger : Option Bool) (result : Assessment) : Assess
   | some true => result
   | none => .unresolved
 
-/-- A permission is checked only when exercised. Exercising it outside its
-statutory conditions is a breach; not exercising it is not a breach. -/
+/-- A permission is checked only when exercised. A known non-exercise is not
+a breach. An unknown action status remains unresolved: even when the trigger
+is known absent, the missing fact may conceal an unauthorized action. -/
 def permissionAssessment
     (trigger actionTaken conditionsMet : Option Bool) : Assessment :=
   match actionTaken with
-  | some false =>
-      match trigger with
-      | some false => .notApplicable
-      | some true => .notApplicable
-      | none => .unresolved
+  | some false => .notApplicable
   | some true =>
       match trigger with
       | some true => assessmentOf conditionsMet
       | some false => .violated
       | none => .unresolved
-  | none =>
-      match trigger with
-      | some false => .notApplicable
-      | _ => .unresolved
+  | none => .unresolved
+
+theorem article17_permission_unknown_action_without_trigger_stays_unresolved :
+    permissionAssessment (some false) none none = .unresolved := by
+  rfl
 
 def atLeastDaysBefore (days : Option Nat) (minimum : Nat) : Option Bool :=
   days.map (fun value => decide (minimum ≤ value))
@@ -476,6 +474,8 @@ inductive Paragraph8ApplicationKind where
   deriving BEq, DecidableEq, Repr
 
 structure Paragraph8Case where
+  isRussianCitizen : Option Bool
+  hasActiveRight : Option Bool
   eventIsFederalElectionOrFederalReferendum : Option Bool
   commissionFormedAtOverseasPrecinct : Option Bool
   applicantPermanentlyResidesAbroadOrOnLongTrip : Option Bool
@@ -487,7 +487,9 @@ structure Paragraph8Case where
 
 def article17Paragraph8Conditions (c : Paragraph8Case) : Option Bool :=
   andFacts
-    [ c.eventIsFederalElectionOrFederalReferendum
+    [ c.isRussianCitizen
+    , c.hasActiveRight
+    , c.eventIsFederalElectionOrFederalReferendum
     , c.commissionFormedAtOverseasPrecinct
     , c.applicantPermanentlyResidesAbroadOrOnLongTrip
     , match c.applicationMadeOnVotingDay, c.applicationKind with
@@ -501,6 +503,97 @@ def article17Paragraph8Conditions (c : Paragraph8Case) : Option Bool :=
 def article17Paragraph8Assessment (c : Paragraph8Case) : Assessment :=
   permissionAssessment (article17Paragraph8Conditions c)
     c.commissionCompiledList (article17Paragraph8Conditions c)
+
+theorem article17_p8_foreign_citizen_cannot_use_overseas_list_permission :
+    article17Paragraph8Assessment
+      { isRussianCitizen := some false
+        hasActiveRight := some true
+        eventIsFederalElectionOrFederalReferendum := some true
+        commissionFormedAtOverseasPrecinct := some true
+        applicantPermanentlyResidesAbroadOrOnLongTrip := some true
+        applicationMadeOnVotingDay := some false
+        applicationKind := some .written
+        applicantAppearedBeforeCommission := none
+        commissionCompiledList := some true } = .violated := by
+  rfl
+
+theorem article17_p8_applicant_without_active_right_cannot_use_permission :
+    article17Paragraph8Assessment
+      { isRussianCitizen := some true
+        hasActiveRight := some false
+        eventIsFederalElectionOrFederalReferendum := some true
+        commissionFormedAtOverseasPrecinct := some true
+        applicantPermanentlyResidesAbroadOrOnLongTrip := some true
+        applicationMadeOnVotingDay := some false
+        applicationKind := some .written
+        applicantAppearedBeforeCommission := none
+        commissionCompiledList := some true } = .violated := by
+  rfl
+
+theorem article17_p8_unknown_citizenship_stays_unresolved :
+    article17Paragraph8Assessment
+      { isRussianCitizen := none
+        hasActiveRight := some true
+        eventIsFederalElectionOrReferendum := some true
+        commissionFormedAtOverseasPrecinct := some true
+        applicantPermanentlyResidesAbroadOrOnLongTrip := some true
+        applicationMadeOnVotingDay := some false
+        applicationKind := some .written
+        applicantAppearedBeforeCommission := none
+        commissionCompiledList := some true } = .unresolved := by
+  rfl
+
+theorem article17_p8_unknown_active_right_stays_unresolved :
+    article17Paragraph8Assessment
+      { isRussianCitizen := some true
+        hasActiveRight := none
+        eventIsFederalElectionOrFederalReferendum := some true
+        commissionFormedAtOverseasPrecinct := some true
+        applicantPermanentlyResidesAbroadOrOnLongTrip := some true
+        applicationMadeOnVotingDay := some false
+        applicationKind := some .written
+        applicantAppearedBeforeCommission := none
+        commissionCompiledList := some true } = .unresolved := by
+  rfl
+
+theorem article17_p8_written_application_before_voting_permits_list :
+    article17Paragraph8Assessment
+      { isRussianCitizen := some true
+        hasActiveRight := some true
+        eventIsFederalElectionOrFederalReferendum := some true
+        commissionFormedAtOverseasPrecinct := some true
+        applicantPermanentlyResidesAbroadOrOnLongTrip := some true
+        applicationMadeOnVotingDay := some false
+        applicationKind := some .written
+        applicantAppearedBeforeCommission := none
+        commissionCompiledList := some true } = .satisfied := by
+  rfl
+
+theorem article17_p8_oral_application_on_voting_day_requires_appearance :
+    article17Paragraph8Assessment
+      { isRussianCitizen := some true
+        hasActiveRight := some true
+        eventIsFederalElectionOrFederalReferendum := some true
+        commissionFormedAtOverseasPrecinct := some true
+        applicantPermanentlyResidesAbroadOrOnLongTrip := some true
+        applicationMadeOnVotingDay := some true
+        applicationKind := some .oral
+        applicantAppearedBeforeCommission := some false
+        commissionCompiledList := some true } = .violated := by
+  rfl
+
+theorem article17_p8_oral_application_on_voting_day_after_appearance_permits_list :
+    article17Paragraph8Assessment
+      { isRussianCitizen := some true
+        hasActiveRight := some true
+        eventIsFederalElectionOrFederalReferendum := some true
+        commissionFormedAtOverseasPrecinct := some true
+        applicantPermanentlyResidesAbroadOrOnLongTrip := some true
+        applicationMadeOnVotingDay := some true
+        applicationKind := some .oral
+        applicantAppearedBeforeCommission := some true
+        commissionCompiledList := some true } = .satisfied := by
+  rfl
 
 /-- Paragraph 9 is a mandatory inclusion route for an eligible Russian citizen
 abroad on voting day in a federal election or federal referendum, if early

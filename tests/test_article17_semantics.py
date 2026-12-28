@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -83,6 +84,60 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
         for declaration in declarations:
             with self.subTest(declaration=declaration):
                 self.assertIn(f"def {declaration}", source)
+
+    def test_article17_p8_checks_citizenship_suffrage_and_application_mode(self):
+        source = self.read("RFElectionLaw/Article17Semantics.lean")
+        for declaration in (
+            "article17_permission_unknown_action_without_trigger_stays_unresolved",
+            "article17_permission_known_nonexercise_is_not_applicable",
+            "article17_p8_foreign_citizen_cannot_use_overseas_list_permission",
+            "article17_p8_applicant_without_active_right_cannot_use_permission",
+            "article17_p8_unknown_citizenship_stays_unresolved",
+            "article17_p8_unknown_active_right_stays_unresolved",
+            "article17_p8_written_application_before_voting_permits_list",
+            "article17_p8_oral_application_on_voting_day_requires_appearance",
+            "article17_p8_oral_application_on_voting_day_after_appearance_permits_list",
+        ):
+            with self.subTest(declaration=declaration):
+                self.assertIn(f"theorem {declaration}", source)
+        p8_start = source.index("structure Paragraph8Case")
+        p8_end = source.index("def article17Paragraph8Assessment", p8_start)
+        paragraph8_case = source[p8_start:p8_end]
+        self.assertIn("isRussianCitizen : Option Bool", paragraph8_case)
+        self.assertIn("hasActiveRight : Option Bool", paragraph8_case)
+
+    def test_article17_p8_rule_record_preserves_citizenship_and_active_suffrage(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article17-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        rule = next(
+            item for item in rules
+            if item["provision_id"] == "article-17/paragraph-8"
+        )
+        formal = rule["formal_rule"]
+        self.assertIn("isRussianCitizen", formal["inputs"])
+        self.assertIn("hasActiveRight", formal["inputs"])
+        self.assertIn(
+            "applicant is a citizen of the Russian Federation",
+            formal["conditions"],
+        )
+        self.assertIn(
+            "applicant has active suffrage on voting day (Article 17(2))",
+            formal["conditions"],
+        )
+        self.assertEqual(
+            rule["lean"]["semantic_module"],
+            "RFElectionLaw.Article17Semantics",
+        )
+        self.assertIn(
+            "article17_p8_foreign_citizen_cannot_use_overseas_list_permission",
+            rule["lean"]["semantic_declarations"],
+        )
+        self.assertIn("граждан Российской Федерации", rule["quote"])
 
     def test_numeric_deadlines_and_transition_scope_are_explicit(self):
         source = self.read("RFElectionLaw/Article17Semantics.lean")

@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -144,6 +145,38 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         ):
             with self.subTest(theorem=theorem):
                 self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p7_rule_record_captures_special_communication_compliance(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article19-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        rule = next(
+            item for item in rules
+            if item["provision_id"] == "article-19/paragraph-7"
+        )
+        formal = rule["formal_rule"]
+        self.assertIn(
+            "legalProcedureForCommunicatingSpecialInformationExists",
+            formal["inputs"],
+        )
+        self.assertIn(
+            "specialInformationDeliveryFollowsStatutoryProcedure",
+            formal["inputs"],
+        )
+        self.assertIn("Article 19(3)", formal["rule"])
+        self.assertIn("must be followed", formal["rule"])
+        self.assertEqual(
+            rule["lean"]["semantic_module"],
+            "RFElectionLaw.Article19Semantics",
+        )
+        self.assertIn(
+            "article19_p7_special_information_must_follow_legal_procedure",
+            rule["lean"]["semantic_declarations"],
+        )
 
     def test_unknown_and_not_applicable_are_not_collapsed(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")

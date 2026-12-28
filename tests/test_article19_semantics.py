@@ -200,8 +200,8 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         )
         csv_formal = json.loads(csv_rule["formal_rule"])
         self.assertEqual(csv_formal, formal)
-        self.assertIn("paragraphs 3 or 5", formal["rule"])
-        self.assertIn("must be followed", formal["rule"])
+        self.assertIn("Article 19(3) or Article 19(5)", formal["rule"])
+        self.assertIn("must comply with it", formal["rule"])
         self.assertEqual(
             rule["lean"]["semantic_module"],
             "RFElectionLaw.Article19Semantics",

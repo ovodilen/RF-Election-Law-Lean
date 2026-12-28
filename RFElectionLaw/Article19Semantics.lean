@@ -43,6 +43,14 @@ abbrev orFact (left right : Option Bool) : Option Bool :=
 abbrev negateFact (fact : Option Bool) : Option Bool :=
   RFElectionLaw.Semantics.negateFact fact
 
+/-- Conditional requirements preserve uncertainty about whether their trigger occurred. -/
+def article19RequiredWhen (trigger requirement : Option Bool) : Option Bool :=
+  match trigger, requirement with
+  | some false, _ => some true
+  | some true, fact => fact
+  | none, some true => some true
+  | none, some false | none, none => none
+
 abbrev assessmentAsRequiredFact (result : Assessment) : Option Bool :=
   RFElectionLaw.Semantics.assessmentAsRequiredFact result
 
@@ -92,7 +100,7 @@ also serve as referendum precincts when a subject/local referendum is appointed.
 structure Paragraph1Case where
   precinctsFormedForVotingAndCounting : Option Bool
   samePrecinctSetForAllElectionsOnTerritory : Option Bool
-  subjectOrLocalReferendumAppointed : Bool
+  subjectOrLocalReferendumAppointed : Option Bool
   samePrecinctSetForSubjectOrLocalReferendum : Option Bool
   deriving Repr
 
@@ -100,16 +108,31 @@ def article19Paragraph1Assessment (caseData : Paragraph1Case) : Assessment :=
   allRequired
     [ caseData.precinctsFormedForVotingAndCounting
     , caseData.samePrecinctSetForAllElectionsOnTerritory
-    , if caseData.subjectOrLocalReferendumAppointed
-      then caseData.samePrecinctSetForSubjectOrLocalReferendum
-      else some true
+    , article19RequiredWhen caseData.subjectOrLocalReferendumAppointed
+        caseData.samePrecinctSetForSubjectOrLocalReferendum
     ]
+
+theorem article19_p1_unknown_referendum_appointment_with_compliance_is_satisfied :
+    article19Paragraph1Assessment
+      { precinctsFormedForVotingAndCounting := some true
+        samePrecinctSetForAllElectionsOnTerritory := some true
+        subjectOrLocalReferendumAppointed := none
+        samePrecinctSetForSubjectOrLocalReferendum := some true } = .satisfied := by
+  rfl
+
+theorem article19_p1_unknown_referendum_appointment_with_missing_common_network_is_unresolved :
+    article19Paragraph1Assessment
+      { precinctsFormedForVotingAndCounting := some true
+        samePrecinctSetForAllElectionsOnTerritory := some true
+        subjectOrLocalReferendumAppointed := none
+        samePrecinctSetForSubjectOrLocalReferendum := some false } = .unresolved := by
+  rfl
 
 theorem article19_p1_no_referendum_extension_without_appointment :
     article19Paragraph1Assessment
       { precinctsFormedForVotingAndCounting := some true
         samePrecinctSetForAllElectionsOnTerritory := some true
-        subjectOrLocalReferendumAppointed := false
+        subjectOrLocalReferendumAppointed := some false
         samePrecinctSetForSubjectOrLocalReferendum := none } = .satisfied := by
   rfl
 
@@ -340,7 +363,7 @@ inductive CampaignSituation where
 structure Paragraph22Case where
   campaign : CampaignSituation
   exceptionalCase : Option Bool
-  daysBeforeVoting : Nat
+  daysBeforeVoting : Option Nat
   deriving Repr
 
 def article19Paragraph2_2Assessment (caseData : Paragraph22Case) : Assessment :=
@@ -349,19 +372,47 @@ def article19Paragraph2_2Assessment (caseData : Paragraph22Case) : Assessment :=
   | .electionCampaign | .referendumCampaign | .simultaneousCampaigns =>
       match caseData.exceptionalCase with
       | some true =>
-          if 70 ≤ caseData.daysBeforeVoting then .satisfied else .violated
+          match caseData.daysBeforeVoting with
+          | some days =>
+              if 70 ≤ days then .satisfied else .violated
+          | none => .unresolved
       | some false => .violated
-      | none => .unresolved
+      | none =>
+          match caseData.daysBeforeVoting with
+          | some days =>
+              if days < 70 then .violated else .unresolved
+          | none => .unresolved
+
+theorem article19_p22_unknown_exception_with_impossible_deadline_is_violated :
+    article19Paragraph2_2Assessment
+      { campaign := .electionCampaign
+        exceptionalCase := none
+        daysBeforeVoting := some 69 } = .violated := by
+  rfl
+
+theorem article19_p22_unknown_exception_at_exact_deadline_is_unresolved :
+    article19Paragraph2_2Assessment
+      { campaign := .electionCampaign
+        exceptionalCase := none
+        daysBeforeVoting := some 70 } = .unresolved := by
+  rfl
+
+theorem article19_p22_unknown_days_before_voting_is_unresolved :
+    article19Paragraph2_2Assessment
+      { campaign := .electionCampaign
+        exceptionalCase := some true
+        daysBeforeVoting := none } = .unresolved := by
+  rfl
 
 theorem article19_p22_exceptional_boundary_is_seventy_days :
     article19Paragraph2_2Assessment
       { campaign := .electionCampaign
         exceptionalCase := some true
-        daysBeforeVoting := 70 } = .satisfied ∧
+        daysBeforeVoting := some 70 } = .satisfied ∧
     article19Paragraph2_2Assessment
       { campaign := .electionCampaign
         exceptionalCase := some true
-        daysBeforeVoting := 69 } = .violated := by
+        daysBeforeVoting := some 69 } = .violated := by
   decide
 
 /-! Paragraph 2.3: sequential approvals apply only to decisions under
@@ -1460,7 +1511,7 @@ def article19Paragraph6VotingAssessment (caseData : Paragraph6VotingCase) : Asse
     | .otherPlace => .violated
 
 structure Paragraph6UnitFormationCase where
-  unitPrecinctFormationAttempted : Bool
+  unitPrecinctFormationAttempted : Option Bool
   decisionMakerIsUnitCommander : Option Bool
   statutoryCaseExists : Option Bool
   statutoryProcedureFollowed : Option Bool
@@ -1470,15 +1521,15 @@ structure Paragraph6UnitFormationCase where
 
 def article19Paragraph6UnitFormationAssessment
     (caseData : Paragraph6UnitFormationCase) : Assessment :=
-  if !caseData.unitPrecinctFormationAttempted then
-    .notApplicable
-  else
-    allRequired
-      [ caseData.decisionMakerIsUnitCommander
-      , caseData.statutoryCaseExists
-      , caseData.statutoryProcedureFollowed
-      , caseData.statutoryTimeLimitObserved
-      ]
+  match caseData.unitPrecinctFormationAttempted with
+  | some false => .notApplicable
+  | attempted =>
+      allRequired
+        [ article19RequiredWhen attempted caseData.decisionMakerIsUnitCommander
+        , article19RequiredWhen attempted caseData.statutoryCaseExists
+        , article19RequiredWhen attempted caseData.statutoryProcedureFollowed
+        , article19RequiredWhen attempted caseData.statutoryTimeLimitObserved
+        ]
 
 def article19Paragraph6Assessment
     (voting : Paragraph6VotingCase)
@@ -1487,6 +1538,33 @@ def article19Paragraph6Assessment
     [ assessmentAsRequiredFact (article19Paragraph6VotingAssessment voting)
     , assessmentAsRequiredFact (article19Paragraph6UnitFormationAssessment formation)
     ]
+
+theorem article19_p6_unknown_unit_formation_attempt_with_compliance_is_satisfied :
+    article19Paragraph6UnitFormationAssessment
+      { unitPrecinctFormationAttempted := none
+        decisionMakerIsUnitCommander := some true
+        statutoryCaseExists := some true
+        statutoryProcedureFollowed := some true
+        statutoryTimeLimitObserved := some true } = .satisfied := by
+  rfl
+
+theorem article19_p6_unknown_unit_formation_attempt_with_failure_is_unresolved :
+    article19Paragraph6UnitFormationAssessment
+      { unitPrecinctFormationAttempted := none
+        decisionMakerIsUnitCommander := some true
+        statutoryCaseExists := some false
+        statutoryProcedureFollowed := some true
+        statutoryTimeLimitObserved := some true } = .unresolved := by
+  rfl
+
+theorem article19_p6_confirmed_absence_of_unit_formation_is_not_applicable :
+    article19Paragraph6UnitFormationAssessment
+      { unitPrecinctFormationAttempted := some false
+        decisionMakerIsUnitCommander := none
+        statutoryCaseExists := none
+        statutoryProcedureFollowed := none
+        statutoryTimeLimitObserved := none } = .notApplicable := by
+  rfl
 
 theorem article19_p6_military_personnel_vote_at_common_precincts :
     article19Paragraph6VotingAssessment

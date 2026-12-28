@@ -412,6 +412,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p21c_unknown_counts_are_unresolved",
             "article19_p21c_known_wrong_final_count_is_false_with_unknown_start",
             "article19_p21c_known_insufficient_start_is_false_with_unknown_final",
+            "article19_p21_other_known_ground_suffices_with_unknown_thresholds",
             "article19_p21_aggregate_unknown_thresholds_stay_unresolved",
             "article19_p21_aggregate_known_false_final_count_is_not_a_ground",
             "article19_p22_exceptional_boundary_is_seventy_days",

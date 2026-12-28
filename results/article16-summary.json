@@ -33,7 +33,7 @@
   "status_counts": {
     "provisional_formalization": 13
   },
-  "lean_declaration_references": 64,
+  "lean_declaration_references": 67,
   "source_document_count": 1,
   "source_sha256": [
     "47d5f7afba226e3b0436e496a5f99825f126a676e040a50af45a3b140a67d5ba"
@@ -66,6 +66,7 @@
     "Residence, eligibility, court decisions, military-unit location, reporting events, authority and completeness of submitted data are explicit legal or factual inputs.",
     "Calendar intervals are represented as externally checked reporting-frequency facts; this module does not calculate calendar months.",
     "The model does not implement Federal Law No. 143-FZ, the CEC regulation on the state registration system, or internal GAS Vybory procedures.",
-    "Personal-data fields are modelled only as completeness predicates; no personal data is stored in this rule dataset."
+    "Personal-data fields are modelled only as completeness predicates; no personal data is stored in this rule dataset.",
+    "The federal-city territorial executive recipient under Article 16(5) is a separate route; city-law designation and correspondence to the reporting body's location are external evidence and are not inferred from municipality names."
   ]
 }

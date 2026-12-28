@@ -538,7 +538,7 @@ theorem article17_p8_unknown_citizenship_stays_unresolved :
     article17Paragraph8Assessment
       { isRussianCitizen := none
         hasActiveRight := some true
-        eventIsFederalElectionOrReferendum := some true
+        eventIsFederalElectionOrFederalReferendum := some true
         commissionFormedAtOverseasPrecinct := some true
         applicantPermanentlyResidesAbroadOrOnLongTrip := some true
         applicationMadeOnVotingDay := some false

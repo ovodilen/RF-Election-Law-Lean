@@ -1375,10 +1375,22 @@ def paragraph5UnknownChoiceAssessment
   | _, _ => .unresolved
 
 def article19Paragraph5DistrictAssignmentAssessment (caseData : Paragraph5Case) : Assessment :=
-  match caseData.usesSubjectLawAlternativeDistrictProcedure with
-  | some false => assessmentOf caseData.districtAssignedByLocationOrShipRegistration
-  | some true => assessmentOf (paragraph5AlternativeDistrictProcedureEvidence caseData)
-  | none =>
+  match caseData.subjectOrLocalElectionOrReferendum,
+      caseData.usesSubjectLawAlternativeDistrictProcedure with
+  | some false, some true => .violated
+  | some false, some false => assessmentOf caseData.districtAssignedByLocationOrShipRegistration
+  | some false, none =>
+      paragraph5UnknownChoiceAssessment
+        caseData.districtAssignedByLocationOrShipRegistration (some false)
+  | some true, some false => assessmentOf caseData.districtAssignedByLocationOrShipRegistration
+  | some true, some true => assessmentOf (paragraph5AlternativeDistrictProcedureEvidence caseData)
+  | some true, none =>
+      paragraph5UnknownChoiceAssessment
+        caseData.districtAssignedByLocationOrShipRegistration
+        (paragraph5AlternativeDistrictProcedureEvidence caseData)
+  | none, some false => assessmentOf caseData.districtAssignedByLocationOrShipRegistration
+  | none, some true => assessmentOf (paragraph5AlternativeDistrictProcedureEvidence caseData)
+  | none, none =>
       paragraph5UnknownChoiceAssessment
         caseData.districtAssignedByLocationOrShipRegistration
         (paragraph5AlternativeDistrictProcedureEvidence caseData)
@@ -1819,6 +1831,29 @@ theorem article19_p5_aggregate_unlisted_site_is_not_applicable :
 theorem article19_p5_unknown_site_is_unresolved :
     article19Paragraph5FormationAssessment
       { article19_p5_known_scope_case with site := .unknown } = .unresolved := by
+  rfl
+
+theorem article19_p5_alt_route_used_outside_subject_local_scope_is_violated :
+    article19Paragraph5DistrictAssignmentAssessment
+      { article19_p5_known_scope_case with
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some true } = .violated := by
+  rfl
+
+theorem article19_p5_unknown_alt_route_use_outside_scope_is_unresolved :
+    article19Paragraph5DistrictAssignmentAssessment
+      { article19_p5_known_scope_case with
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := none
+        districtAssignedByLocationOrShipRegistration := some true } = .unresolved := by
+  rfl
+
+theorem article19_p5_unknown_alt_route_use_with_failed_ordinary_route_is_violated :
+    article19Paragraph5DistrictAssignmentAssessment
+      { article19_p5_known_scope_case with
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := none
+        districtAssignedByLocationOrShipRegistration := some false } = .violated := by
   rfl
 
 theorem article19_p5_unknown_alternative_procedure_choice_is_unresolved :

@@ -918,7 +918,7 @@ structure Paragraph5Case where
   site : SpecialPrecinctSite
   formationByCommissionProvidedByLaw : Option Bool
   commissionDeterminedPrecinctTerm : Option Bool
-  daysBeforeFirstVotingDay : Nat
+  daysBeforeFirstVotingDay : Option Nat
   exceptionalCase : Option Bool
   higherCommissionAgreement : Option Bool
   districtAssignedByLocationOrShipRegistration : Option Bool
@@ -928,16 +928,27 @@ structure Paragraph5Case where
   deriving Repr
 
 def paragraph5TimingAssessment (caseData : Paragraph5Case) : Assessment :=
-  match caseData.exceptionalCase with
-  | some true =>
+  match caseData.exceptionalCase, caseData.daysBeforeFirstVotingDay with
+  | some true, days =>
       allRequired
-        [ some (3 ≤ caseData.daysBeforeFirstVotingDay)
+        [ days.map (fun daysBeforeVoting => 3 ≤ daysBeforeVoting)
         , caseData.higherCommissionAgreement
         ]
-  | some false =>
-      if 30 ≤ caseData.daysBeforeFirstVotingDay then .satisfied else .violated
-  | none =>
-      if 30 ≤ caseData.daysBeforeFirstVotingDay then .satisfied else .unresolved
+  | some false, some days =>
+      if 30 ≤ days then .satisfied else .violated
+  | some false, none => .unresolved
+  | none, some days =>
+      if days < 3 then
+        .violated
+      else if days < 30 then
+        match caseData.higherCommissionAgreement with
+        | some false => .violated
+        | _ => .unresolved
+      else
+        match caseData.higherCommissionAgreement with
+        | some true => .satisfied
+        | _ => .unresolved
+  | none, none => .unresolved
 
 def article19Paragraph5FormationAssessment (caseData : Paragraph5Case) : Assessment :=
   allRequired
@@ -1038,7 +1049,7 @@ theorem article19_p5_facts_must_share_the_precinct_identifier :
         precinctKey := "precinct-A"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
-        daysBeforeFirstVotingDay := 30
+        daysBeforeFirstVotingDay := some 30
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
@@ -1063,7 +1074,7 @@ theorem article19_p5_mismatched_site_facts_remain_unresolved :
         precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
-        daysBeforeFirstVotingDay := 30
+        daysBeforeFirstVotingDay := some 30
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
@@ -1088,7 +1099,7 @@ theorem article19_p5_normal_route_requires_thirty_days :
         precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
-        daysBeforeFirstVotingDay := 30
+        daysBeforeFirstVotingDay := some 30
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
@@ -1100,7 +1111,7 @@ theorem article19_p5_normal_route_requires_thirty_days :
         precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
-        daysBeforeFirstVotingDay := 29
+        daysBeforeFirstVotingDay := some 29
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
@@ -1115,7 +1126,7 @@ theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
         precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
-        daysBeforeFirstVotingDay := 3
+        daysBeforeFirstVotingDay := some 3
         exceptionalCase := some true
         higherCommissionAgreement := some true
         districtAssignedByLocationOrShipRegistration := some true
@@ -1127,7 +1138,7 @@ theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
         precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some true
-        daysBeforeFirstVotingDay := 2
+        daysBeforeFirstVotingDay := some 2
         exceptionalCase := some true
         higherCommissionAgreement := some true
         districtAssignedByLocationOrShipRegistration := some true
@@ -1135,6 +1146,96 @@ theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
         usesSubjectLawAlternativeDistrictProcedure := false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
   decide
+
+theorem article19_p5_unknown_exception_with_impossible_deadline_is_violated :
+    paragraph5TimingAssessment
+      { precinctKey := "p5"
+        site := .hospital
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := some 2
+        exceptionalCase := none
+        higherCommissionAgreement := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
+  rfl
+
+theorem article19_p5_unknown_exception_with_failed_agreement_and_short_deadline_is_violated :
+    paragraph5TimingAssessment
+      { precinctKey := "p5"
+        site := .hospital
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := some 29
+        exceptionalCase := none
+        higherCommissionAgreement := some false
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
+  rfl
+
+theorem article19_p5_unknown_exception_with_short_deadline_and_agreement_is_unresolved :
+    paragraph5TimingAssessment
+      { precinctKey := "p5"
+        site := .hospital
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := some 29
+        exceptionalCase := none
+        higherCommissionAgreement := some true
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .unresolved := by
+  rfl
+
+theorem article19_p5_unknown_exception_with_thirty_days_and_agreement_is_satisfied :
+    paragraph5TimingAssessment
+      { precinctKey := "p5"
+        site := .hospital
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := some 30
+        exceptionalCase := none
+        higherCommissionAgreement := some true
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied := by
+  rfl
+
+theorem article19_p5_unknown_exception_with_thirty_days_without_agreement_is_unresolved :
+    paragraph5TimingAssessment
+      { precinctKey := "p5"
+        site := .hospital
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := some 30
+        exceptionalCase := none
+        higherCommissionAgreement := some false
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .unresolved := by
+  rfl
+
+theorem article19_p5_unknown_days_before_voting_with_confirmed_exception_is_unresolved :
+    paragraph5TimingAssessment
+      { precinctKey := "p5"
+        site := .hospital
+        formationByCommissionProvidedByLaw := some true
+        commissionDeterminedPrecinctTerm := some true
+        daysBeforeFirstVotingDay := none
+        exceptionalCase := some true
+        higherCommissionAgreement := some true
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := false
+        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectLawEstablishesAlternativeDistrictProcedure := none } = .unresolved := by
+  rfl
 
 theorem article19_p5_matching_site_consent_is_required :
     article19Paragraph5HigherCommissionAssessment
@@ -1306,7 +1407,7 @@ theorem article19_p5_formation_requires_a_commission_determined_term :
         precinctKey := "article19-test-precinct"
         formationByCommissionProvidedByLaw := some true
         commissionDeterminedPrecinctTerm := some false
-        daysBeforeFirstVotingDay := 30
+        daysBeforeFirstVotingDay := some 30
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true

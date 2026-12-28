@@ -1,3 +1,5 @@
+import csv
+import json
 import unittest
 from pathlib import Path
 
@@ -95,6 +97,32 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         ):
             with self.subTest(theorem=theorem):
                 self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p5_rule_record_matches_csv_and_exposes_timing_inputs(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article19-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        rule = next(
+            item for item in rules
+            if item["provision_id"] == "article-19/paragraph-5"
+        )
+        formal = rule["formal_rule"]
+        self.assertIn("daysBeforeFirstVotingDay", formal["inputs"])
+        self.assertIn("exceptionalCase", formal["inputs"])
+        self.assertIn("higherCommissionAgreement", formal["inputs"])
+        csv_text = (ROOT / "results" / "article19-rules.csv").read_text(
+            encoding="utf-8-sig"
+        )
+        csv_rows = list(csv.DictReader(csv_text.splitlines()))
+        csv_rule = next(
+            row for row in csv_rows
+            if row["provision_id"] == "article-19/paragraph-5"
+        )
+        self.assertEqual(json.loads(csv_rule["formal_rule"]), formal)
 
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")

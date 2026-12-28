@@ -370,6 +370,29 @@ theorem article16_p5_city_recipient_without_subject_law_is_violated :
             documentIssueDate := some true } } = .violated := by
   rfl
 
+theorem article16_p5_city_recipient_unknown_subject_law_stays_unresolved :
+    paragraph5Assessment
+      { events := some [.passportIssued]
+        recipient := some .federalCityTerritorialExecutiveAuthority
+        submittedAtLeastOncePerMonth := some true
+        federalCitySubjectLawProvidesTerritorialExecutiveAuthority := none
+        federalCityTerritorialExecutiveAuthorityMatchesSendingOrganLocation := some true
+        personalData :=
+          { surname := some true
+            givenName := some true
+            patronymic := some true
+            dateOfBirth := some true
+            placeOfBirth := some true
+            sex := some true
+            citizenship := some true
+            residenceAddressOrTemporaryStayAddress := some true
+            identityDocumentKind := some true
+            identityDocumentSeries := some true
+            identityDocumentNumber := some true
+            issuingAuthorityNameOrCode := some true
+            documentIssueDate := some true } } = .unresolved := by
+  rfl
+
 theorem article16_p5_city_recipient_wrong_location_is_violated :
     paragraph5Assessment
       { events := some [.passportIssued]
@@ -414,6 +437,29 @@ theorem article16_p5_city_recipient_unknown_location_stays_unresolved :
             identityDocumentNumber := some true
             issuingAuthorityNameOrCode := some true
             documentIssueDate := some true } } = .unresolved := by
+  rfl
+
+theorem article16_p5_city_recipient_with_law_and_matching_location_is_satisfied :
+    paragraph5Assessment
+      { events := some [.passportIssued]
+        recipient := some .centralElectionCommissionAndFederalCityTerritorialExecutiveAuthority
+        submittedAtLeastOncePerMonth := some true
+        federalCitySubjectLawProvidesTerritorialExecutiveAuthority := some true
+        federalCityTerritorialExecutiveAuthorityMatchesSendingOrganLocation := some true
+        personalData :=
+          { surname := some true
+            givenName := some true
+            patronymic := some true
+            dateOfBirth := some true
+            placeOfBirth := some true
+            sex := some true
+            citizenship := some true
+            residenceAddressOrTemporaryStayAddress := some true
+            identityDocumentKind := some true
+            identityDocumentSeries := some true
+            identityDocumentNumber := some true
+            issuingAuthorityNameOrCode := some true
+            documentIssueDate := some true } } = .satisfied := by
   rfl
 
 theorem article16_p5_ordinary_local_authority_needs_no_city_conditions :

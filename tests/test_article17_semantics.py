@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 
@@ -104,6 +105,39 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
         paragraph8_case = source[p8_start:p8_end]
         self.assertIn("isRussianCitizen : Option Bool", paragraph8_case)
         self.assertIn("hasActiveRight : Option Bool", paragraph8_case)
+
+    def test_article17_p8_rule_record_preserves_citizenship_and_active_suffrage(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article17-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        rule = next(
+            item for item in rules
+            if item["provision_id"] == "article-17/paragraph-8"
+        )
+        formal = rule["formal_rule"]
+        self.assertIn("isRussianCitizen", formal["inputs"])
+        self.assertIn("hasActiveRight", formal["inputs"])
+        self.assertIn(
+            "applicant is a citizen of the Russian Federation",
+            formal["conditions"],
+        )
+        self.assertIn(
+            "applicant has active suffrage on voting day (Article 17(2))",
+            formal["conditions"],
+        )
+        self.assertEqual(
+            rule["lean"]["semantic_module"],
+            "RFElectionLaw.Article17Semantics",
+        )
+        self.assertIn(
+            "article17_p8_foreign_citizen_cannot_use_overseas_list_permission",
+            rule["lean"]["semantic_declarations"],
+        )
+        self.assertIn("граждан Российской Федерации", rule["quote"])
 
     def test_numeric_deadlines_and_transition_scope_are_explicit(self):
         source = self.read("RFElectionLaw/Article17Semantics.lean")

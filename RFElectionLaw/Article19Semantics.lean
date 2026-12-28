@@ -337,9 +337,9 @@ structure Paragraph21GroundFacts where
   precinctKey : String
   territory : FormationTerritory
   municipalBoundaryChangedOrTransformedOrAbolished : Option Bool
-  registeredEligibleParticipantsOnPrecinct : Nat
-  participantsBeforeReduction : Nat
-  participantsAfterReduction : Nat
+  registeredEligibleParticipantsOnPrecinct : Option Nat
+  participantsBeforeReduction : Option Nat
+  participantsAfterReduction : Option Nat
   purposeIsToIncreaseElectorsOnPrecinct : Option Bool
   newHousingPutIntoService : Option Bool
   votingPremisesNeedReplacement : Option Bool
@@ -348,11 +348,15 @@ structure Paragraph21GroundFacts where
 def paragraph21aGround (caseData : Paragraph21GroundFacts) : Option Bool :=
   caseData.municipalBoundaryChangedOrTransformedOrAbolished
 
-def paragraph21bGround (registeredParticipants : Nat) : Bool :=
-  decide (registeredParticipants ≤ 100 ∨ 3000 < registeredParticipants)
+def paragraph21bGround (registeredParticipants : Option Nat) : Option Bool :=
+  registeredParticipants.map (fun count =>
+    decide (count ≤ 100 ∨ 3000 < count))
 
-def paragraph21cGround (beforeReduction afterReduction : Nat) : Bool :=
-  decide (1500 < beforeReduction ∧ afterReduction = 1500)
+def paragraph21cGround
+    (beforeReduction afterReduction : Option Nat) : Option Bool :=
+  andFact
+    (beforeReduction.map (fun count => decide (1500 < count)))
+    (afterReduction.map (fun count => decide (count = 1500)))
 
 def paragraph21dGround (purposeIsToIncreaseElectors : Option Bool) : Option Bool :=
   purposeIsToIncreaseElectors
@@ -364,11 +368,11 @@ def article19Paragraph2_1aAssessment (caseData : Paragraph21GroundFacts) : Asses
   assessmentOf (paragraph21aGround caseData)
 
 def article19Paragraph2_1bAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
-  assessmentOf (some (paragraph21bGround caseData.registeredEligibleParticipantsOnPrecinct))
+  assessmentOf (paragraph21bGround caseData.registeredEligibleParticipantsOnPrecinct)
 
 def article19Paragraph2_1cAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
-  assessmentOf (some (paragraph21cGround
-    caseData.participantsBeforeReduction caseData.participantsAfterReduction))
+  assessmentOf (paragraph21cGround
+    caseData.participantsBeforeReduction caseData.participantsAfterReduction)
 
 def article19Paragraph2_1dAssessment (caseData : Paragraph21GroundFacts) : Assessment :=
   assessmentOf (paragraph21dGround caseData.purposeIsToIncreaseElectorsOnPrecinct)
@@ -379,34 +383,92 @@ def article19Paragraph2_1eAssessment (caseData : Paragraph21GroundFacts) : Asses
 def article19Paragraph2_1Assessment (caseData : Paragraph21GroundFacts) : Assessment :=
   anyGround
     [ paragraph21aGround caseData
-    , some (paragraph21bGround caseData.registeredEligibleParticipantsOnPrecinct)
-    , some (paragraph21cGround
-        caseData.participantsBeforeReduction caseData.participantsAfterReduction)
+    , paragraph21bGround caseData.registeredEligibleParticipantsOnPrecinct
+    , paragraph21cGround
+        caseData.participantsBeforeReduction caseData.participantsAfterReduction
     , paragraph21dGround caseData.purposeIsToIncreaseElectorsOnPrecinct
     , paragraph21eGround caseData
     ]
 
 theorem article19_p21b_thresholds_are_exact :
-    paragraph21bGround 100 = true ∧
-    paragraph21bGround 101 = false ∧
-    paragraph21bGround 3000 = false ∧
-    paragraph21bGround 3001 = true := by
+    paragraph21bGround (some 100) = some true ∧
+    paragraph21bGround (some 101) = some false ∧
+    paragraph21bGround (some 3000) = some false ∧
+    paragraph21bGround (some 3001) = some true := by
   decide
 
 theorem article19_p21c_requires_reduction_to_exactly_fifteen_hundred :
-    paragraph21cGround 1700 1500 = true ∧
-    paragraph21cGround 1700 1499 = false ∧
-    paragraph21cGround 1400 1500 = false := by
+    paragraph21cGround (some 1700) (some 1500) = some true ∧
+    paragraph21cGround (some 1700) (some 1499) = some false ∧
+    paragraph21cGround (some 1400) (some 1500) = some false := by
   decide
+
+def article19_p21_known_facts : Paragraph21GroundFacts :=
+  { precinctKey := "p21-known"
+    territory := .municipalDistrict
+    municipalBoundaryChangedOrTransformedOrAbolished := some false
+    registeredEligibleParticipantsOnPrecinct := some 1000
+    participantsBeforeReduction := some 1700
+    participantsAfterReduction := some 1500
+    purposeIsToIncreaseElectorsOnPrecinct := some false
+    newHousingPutIntoService := some false
+    votingPremisesNeedReplacement := some false }
+
+theorem article19_p21b_unknown_population_is_unresolved :
+    paragraph21bGround none = none := by
+  rfl
+
+theorem article19_p21c_unknown_counts_are_unresolved :
+    paragraph21cGround none none = none ∧
+    paragraph21cGround (some 1700) none = none ∧
+    paragraph21cGround none (some 1500) = none := by
+  decide
+
+theorem article19_p21c_known_wrong_final_count_is_false_with_unknown_start :
+    paragraph21cGround none (some 1499) = some false := by
+  rfl
+
+theorem article19_p21c_known_insufficient_start_is_false_with_unknown_final :
+    paragraph21cGround (some 1500) none = some false := by
+  rfl
+
+theorem article19_p21_other_known_ground_suffices_with_unknown_thresholds :
+    article19Paragraph2_1Assessment
+      { article19_p21_known_facts with
+        municipalBoundaryChangedOrTransformedOrAbolished := some true
+        registeredEligibleParticipantsOnPrecinct := none
+        participantsBeforeReduction := none
+        participantsAfterReduction := none } = .satisfied := by
+  rfl
+
+theorem article19_p21_aggregate_unknown_thresholds_stay_unresolved :
+    article19Paragraph2_1Assessment
+      { article19_p21_known_facts with
+        registeredEligibleParticipantsOnPrecinct := none
+        participantsBeforeReduction := none
+        participantsAfterReduction := none } = .unresolved := by
+  rfl
+
+theorem article19_p21_aggregate_known_false_final_count_is_not_a_ground :
+    article19Paragraph2_1Assessment
+      { article19_p21_known_facts with
+        municipalBoundaryChangedOrTransformedOrAbolished := some false
+        registeredEligibleParticipantsOnPrecinct := some 1000
+        participantsBeforeReduction := none
+        participantsAfterReduction := some 1499
+        purposeIsToIncreaseElectorsOnPrecinct := some false
+        newHousingPutIntoService := some false
+        votingPremisesNeedReplacement := some false } = .violated := by
+  rfl
 
 theorem article19_p21_requires_an_enumerated_ground :
     article19Paragraph2_1Assessment
       { precinctKey := "article19-test-precinct"
         territory := .municipalDistrict
         municipalBoundaryChangedOrTransformedOrAbolished := some false
-        registeredEligibleParticipantsOnPrecinct := 1000
-        participantsBeforeReduction := 1000
-        participantsAfterReduction := 1000
+        registeredEligibleParticipantsOnPrecinct := some 1000
+        participantsBeforeReduction := some 1000
+        participantsAfterReduction := some 1000
         purposeIsToIncreaseElectorsOnPrecinct := some false
         newHousingPutIntoService := some false
         votingPremisesNeedReplacement := some false } = .violated := by
@@ -505,8 +567,8 @@ def paragraph23GroundEstablished (caseData : Paragraph23Case) : Option Bool :=
   else
     match caseData.ground with
     | .subparagraphC =>
-        some (paragraph21cGround caseData.groundFacts.participantsBeforeReduction
-          caseData.groundFacts.participantsAfterReduction)
+        paragraph21cGround caseData.groundFacts.participantsBeforeReduction
+          caseData.groundFacts.participantsAfterReduction
     | .subparagraphD => caseData.groundFacts.purposeIsToIncreaseElectorsOnPrecinct
     | .subparagraphE => paragraph21eGround caseData.groundFacts
     | .other => some false
@@ -539,9 +601,9 @@ theorem article19_p23_other_ground_does_not_trigger_approvals :
           precinctKey := "article19-test-precinct"
           territory := .municipalDistrict
           municipalBoundaryChangedOrTransformedOrAbolished := some false
-          registeredEligibleParticipantsOnPrecinct := 1000
-          participantsBeforeReduction := 1000
-          participantsAfterReduction := 1000
+          registeredEligibleParticipantsOnPrecinct := some 1000
+          participantsBeforeReduction := some 1000
+          participantsAfterReduction := some 1000
           purposeIsToIncreaseElectorsOnPrecinct := some false
           newHousingPutIntoService := some false
           votingPremisesNeedReplacement := some false
@@ -560,9 +622,9 @@ theorem article19_p23_federal_campaign_prohibits_triggered_decision :
           precinctKey := "article19-test-precinct"
           territory := .municipalDistrict
           municipalBoundaryChangedOrTransformedOrAbolished := some false
-          registeredEligibleParticipantsOnPrecinct := 1000
-          participantsBeforeReduction := 1000
-          participantsAfterReduction := 1000
+          registeredEligibleParticipantsOnPrecinct := some 1000
+          participantsBeforeReduction := some 1000
+          participantsAfterReduction := some 1000
           purposeIsToIncreaseElectorsOnPrecinct := some true
           newHousingPutIntoService := some false
           votingPremisesNeedReplacement := some false
@@ -582,9 +644,9 @@ theorem article19_p23_requires_the_selected_21c_ground :
           precinctKey := "article19-test-precinct"
           territory := .municipalDistrict
           municipalBoundaryChangedOrTransformedOrAbolished := some false
-          registeredEligibleParticipantsOnPrecinct := 1000
-          participantsBeforeReduction := 1000
-          participantsAfterReduction := 1000
+          registeredEligibleParticipantsOnPrecinct := some 1000
+          participantsBeforeReduction := some 1000
+          participantsAfterReduction := some 1000
           purposeIsToIncreaseElectorsOnPrecinct := some false
           newHousingPutIntoService := some false
           votingPremisesNeedReplacement := some false
@@ -921,15 +983,15 @@ def paragraph21dGroundWithParagraph24
           facts.precinctKey != p24.precinctKey then
         facts.purposeIsToIncreaseElectorsOnPrecinct
       else
-        match p24.territory, p24.eligibleParticipantsOnPrecinct with
-        | some p24Territory, some p24Count =>
-            if facts.territory != p24Territory ||
-                facts.registeredEligibleParticipantsOnPrecinct != p24Count then
+        match facts.registeredEligibleParticipantsOnPrecinct,
+            p24.territory, p24.eligibleParticipantsOnPrecinct with
+        | some factsCount, some p24Territory, some p24Count =>
+            if facts.territory != p24Territory || factsCount != p24Count then
               facts.purposeIsToIncreaseElectorsOnPrecinct
             else
               orFact facts.purposeIsToIncreaseElectorsOnPrecinct
                 (assessmentAsGroundFact (article19Paragraph2_4Assessment p24))
-        | _, _ => facts.purposeIsToIncreaseElectorsOnPrecinct
+        | _, _, _ => facts.purposeIsToIncreaseElectorsOnPrecinct
 
 def article19Paragraph2_1dAssessmentWithParagraph24
     (facts : Paragraph21GroundFacts)
@@ -941,9 +1003,9 @@ def article19Paragraph2_1AssessmentWithParagraph24
     (exceptionCase : Option Paragraph24Case) : Assessment :=
   anyGround
     [ paragraph21aGround facts
-    , some (paragraph21bGround facts.registeredEligibleParticipantsOnPrecinct)
-    , some (paragraph21cGround
-        facts.participantsBeforeReduction facts.participantsAfterReduction)
+    , paragraph21bGround facts.registeredEligibleParticipantsOnPrecinct
+    , paragraph21cGround
+        facts.participantsBeforeReduction facts.participantsAfterReduction
     , paragraph21dGroundWithParagraph24 facts exceptionCase
     , paragraph21eGround facts
     ]
@@ -994,9 +1056,9 @@ theorem article19_p23_paragraph24_case_can_establish_the_21d_ground :
               precinctKey := "precinct-A"
               territory := .intracityFederalCity
               municipalBoundaryChangedOrTransformedOrAbolished := some false
-              registeredEligibleParticipantsOnPrecinct := 3001
-              participantsBeforeReduction := 3001
-              participantsAfterReduction := 3001
+              registeredEligibleParticipantsOnPrecinct := some 3001
+              participantsBeforeReduction := some 3001
+              participantsAfterReduction := some 3001
               purposeIsToIncreaseElectorsOnPrecinct := some false
               newHousingPutIntoService := some false
               votingPremisesNeedReplacement := some false }
@@ -1022,9 +1084,9 @@ theorem article19_p21d_unrelated_paragraph24_does_not_suppress_independent_incre
       { precinctKey := "precinct-A"
         territory := .intracityFederalCity
         municipalBoundaryChangedOrTransformedOrAbolished := some false
-        registeredEligibleParticipantsOnPrecinct := 3001
-        participantsBeforeReduction := 3001
-        participantsAfterReduction := 3001
+        registeredEligibleParticipantsOnPrecinct := some 3001
+        participantsBeforeReduction := some 3001
+        participantsAfterReduction := some 3001
         purposeIsToIncreaseElectorsOnPrecinct := some true
         newHousingPutIntoService := some false
         votingPremisesNeedReplacement := some false }
@@ -1045,9 +1107,9 @@ theorem article19_p21d_includes_the_express_paragraph24_case :
       { precinctKey := "precinct-A"
         territory := .intracityFederalCity
         municipalBoundaryChangedOrTransformedOrAbolished := some false
-        registeredEligibleParticipantsOnPrecinct := 3001
-        participantsBeforeReduction := 3001
-        participantsAfterReduction := 3001
+        registeredEligibleParticipantsOnPrecinct := some 3001
+        participantsBeforeReduction := some 3001
+        participantsAfterReduction := some 3001
         purposeIsToIncreaseElectorsOnPrecinct := some false
         newHousingPutIntoService := some false
         votingPremisesNeedReplacement := some false }

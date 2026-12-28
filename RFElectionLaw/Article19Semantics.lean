@@ -880,43 +880,136 @@ law period. The 3,000-person ceiling may be disapplied, but that exception
 is an explicit fact and is not presumed. -/
 
 inductive OverseasFormationAuthority where
+  | unknown
   | diplomaticMissionHead
   | consularInstitutionHead
   | other
   deriving BEq, DecidableEq, Repr
 
 structure Paragraph3Case where
-  outsideRussianFederation : Bool
+  outsideRussianFederation : Option Bool
   personsAreRussianCitizens : Option Bool
   authority : OverseasFormationAuthority
   authorityActsInCountryOfStay : Option Bool
   formedWithinFederalLawPeriod : Option Bool
-  registeredEligibleParticipantsOnPrecinct : Nat
+  registeredEligibleParticipantsOnPrecinct : Option Nat
   paragraph2PopulationLimitDisapplied : Option Bool
   deriving Repr
 
-def paragraph3AuthorityAllowed (authority : OverseasFormationAuthority) : Bool :=
+def paragraph3AuthorityAllowed (authority : OverseasFormationAuthority) : Option Bool :=
   match authority with
-  | .diplomaticMissionHead | .consularInstitutionHead => true
-  | .other => false
+  | .unknown => none
+  | .diplomaticMissionHead | .consularInstitutionHead => some true
+  | .other => some false
 
 def paragraph3PopulationAllowed (caseData : Paragraph3Case) : Option Bool :=
-  if caseData.registeredEligibleParticipantsOnPrecinct ≤ 3000 then
-    some true
-  else
-    caseData.paragraph2PopulationLimitDisapplied
+  match caseData.registeredEligibleParticipantsOnPrecinct,
+      caseData.paragraph2PopulationLimitDisapplied with
+  | some count, _ =>
+      if count ≤ 3000 then some true
+      else caseData.paragraph2PopulationLimitDisapplied
+  | none, some true => some true
+  | none, some false | none, none => none
 
 def article19Paragraph3Assessment (caseData : Paragraph3Case) : Assessment :=
-  if !caseData.outsideRussianFederation then
-    .notApplicable
-  else
-    allRequired
-      [ caseData.personsAreRussianCitizens
-      , some (paragraph3AuthorityAllowed caseData.authority)
-      , caseData.authorityActsInCountryOfStay
-      , caseData.formedWithinFederalLawPeriod
-      , paragraph3PopulationAllowed caseData
-      ]
+  match caseData.outsideRussianFederation, caseData.personsAreRussianCitizens with
+  | some false, _ => .notApplicable
+  | _, some false => .notApplicable
+  | some true, some true =>
+      allRequired
+        [ paragraph3AuthorityAllowed caseData.authority
+        , caseData.authorityActsInCountryOfStay
+        , caseData.formedWithinFederalLawPeriod
+        , paragraph3PopulationAllowed caseData
+        ]
+  | _, _ => .unresolved
+
+def article19_p3_known_overseas_case : Paragraph3Case :=
+  { outsideRussianFederation := some true
+    personsAreRussianCitizens := some true
+    authority := .diplomaticMissionHead
+    authorityActsInCountryOfStay := some true
+    formedWithinFederalLawPeriod := some true
+    registeredEligibleParticipantsOnPrecinct := some 3000
+    paragraph2PopulationLimitDisapplied := some false }
+
+theorem article19_p3_domestic_territory_is_not_applicable :
+    article19Paragraph3Assessment
+      { article19_p3_known_overseas_case with
+        outsideRussianFederation := some false } = .notApplicable := by
+  rfl
+
+theorem article19_p3_unknown_territory_is_unresolved :
+    article19Paragraph3Assessment
+      { article19_p3_known_overseas_case with
+        outsideRussianFederation := none } = .unresolved := by
+  rfl
+
+theorem article19_p3_non_russian_citizens_are_not_applicable :
+    article19Paragraph3Assessment
+      { article19_p3_known_overseas_case with
+        personsAreRussianCitizens := some false } = .notApplicable := by
+  rfl
+
+theorem article19_p3_unknown_citizenship_is_unresolved :
+    article19Paragraph3Assessment
+      { article19_p3_known_overseas_case with
+        personsAreRussianCitizens := none } = .unresolved := by
+  rfl
+
+theorem article19_p3_unknown_authority_is_unresolved :
+    article19Paragraph3Assessment
+      { article19_p3_known_overseas_case with
+        authority := .unknown } = .unresolved := by
+  rfl
+
+theorem article19_p3_other_authority_is_not_permitted :
+    article19Paragraph3Assessment
+      { article19_p3_known_overseas_case with
+        authority := .other } = .violated := by
+  rfl
+
+theorem article19_p3_unknown_population_without_waiver_is_unresolved :
+    paragraph3PopulationAllowed
+      { article19_p3_known_overseas_case with
+        registeredEligibleParticipantsOnPrecinct := none
+        paragraph2PopulationLimitDisapplied := none } = none := by
+  rfl
+
+theorem article19_p3_unknown_population_with_waiver_is_allowed :
+    paragraph3PopulationAllowed
+      { article19_p3_known_overseas_case with
+        registeredEligibleParticipantsOnPrecinct := none
+        paragraph2PopulationLimitDisapplied := some true } = some true := by
+  rfl
+
+theorem article19_p3_at_population_limit_needs_no_waiver :
+    paragraph3PopulationAllowed
+      { article19_p3_known_overseas_case with
+        registeredEligibleParticipantsOnPrecinct := some 3000
+        paragraph2PopulationLimitDisapplied := none } = some true := by
+  rfl
+
+theorem article19_p3_above_population_limit_without_waiver_is_violated :
+    paragraph3PopulationAllowed
+      { article19_p3_known_overseas_case with
+        registeredEligibleParticipantsOnPrecinct := some 3001
+        paragraph2PopulationLimitDisapplied := some false } = some false := by
+  rfl
+
+theorem article19_p3_above_population_limit_with_waiver_is_allowed :
+    paragraph3PopulationAllowed
+      { article19_p3_known_overseas_case with
+        registeredEligibleParticipantsOnPrecinct := some 3001
+        paragraph2PopulationLimitDisapplied := some true } = some true := by
+  rfl
+
+theorem article19_p3_unknown_population_waiver_is_unresolved :
+    paragraph3PopulationAllowed
+      { article19_p3_known_overseas_case with
+        registeredEligibleParticipantsOnPrecinct := some 3001
+        paragraph2PopulationLimitDisapplied := none } = none := by
+  rfl
 
 theorem article19_p3_above_limit_exception_is_not_automatic :
     paragraph3PopulationAllowed
@@ -925,7 +1018,7 @@ theorem article19_p3_above_limit_exception_is_not_automatic :
         authority := .diplomaticMissionHead
         authorityActsInCountryOfStay := some true
         formedWithinFederalLawPeriod := some true
-        registeredEligibleParticipantsOnPrecinct := 4000
+        registeredEligibleParticipantsOnPrecinct := some 4000
         paragraph2PopulationLimitDisapplied := none } = none := by
   rfl
 

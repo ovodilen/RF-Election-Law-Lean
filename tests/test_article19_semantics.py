@@ -207,6 +207,95 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         )
         self.assertEqual(actual_line, expected.getvalue().rstrip("\r\n"))
 
+    def test_article19_p2_and_p24_unknown_population_and_location_are_preserved(self):
+        source = self.read("RFElectionLaw/Article19Semantics.lean")
+        p2_start = source.index("structure Paragraph2Case where")
+        p2_end = source.index("def paragraph2AuthorityAllowed", p2_start)
+        p2_fields = source[p2_start:p2_end]
+        self.assertIn("territory : Option FormationTerritory", p2_fields)
+        self.assertIn("authority : Option FormationAuthority", p2_fields)
+        self.assertIn("registeredEligibleParticipantsOnPrecinct : Option Nat", p2_fields)
+        p24_start = source.index("structure Paragraph24Case where")
+        p24_end = source.index("def paragraph24LocationQualified", p24_start)
+        p24_fields = source[p24_start:p24_end]
+        self.assertIn("location : Option Paragraph24Location", p24_fields)
+        self.assertIn("territory : Option FormationTerritory", p24_fields)
+        self.assertIn("electorsInUrbanDistrict : Option Nat", p24_fields)
+        self.assertIn("eligibleParticipantsOnPrecinct : Option Nat", p24_fields)
+        for theorem in (
+            "article19_p2_unknown_population_is_unresolved",
+            "article19_p2_unknown_population_with_confirmed_exception_is_allowed",
+            "article19_p2_unknown_population_leaves_assessment_unresolved",
+            "article19_p2_unknown_territory_is_unresolved",
+            "article19_p2_unknown_authority_is_unresolved",
+            "article19_p2_known_wrong_authority_is_not_permitted",
+            "article19_p2_composition_with_unknown_population_is_unresolved",
+            "article19_p24_unknown_eligible_population_is_unresolved",
+            "article19_p24_exactly_three_thousand_is_not_applicable",
+            "article19_p24_unknown_location_is_unresolved",
+            "article19_p24_unknown_territory_is_unresolved",
+            "article19_p24_unknown_urban_district_elector_count_is_unresolved",
+            "article19_p24_unknown_location_makes_assessment_unresolved",
+            "article19_p24_empty_precinct_identifier_is_unresolved",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p2_and_p24_rule_records_match_csv_inputs(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article19-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        csv_text = (ROOT / "results" / "article19-rules.csv").read_text(
+            encoding="utf-8-sig"
+        )
+        csv_rows = list(csv.DictReader(csv_text.splitlines()))
+        expected_inputs = {
+            "article-19/paragraph-2": (
+                "territory",
+                "authority",
+                "registeredEligibleParticipantsOnPrecinct",
+                "paragraph24AboveLimitException",
+            ),
+            "article-19/paragraph-2.4": (
+                "location",
+                "territory",
+                "electorsInUrbanDistrict",
+                "eligibleParticipantsOnPrecinct",
+                "subjectElectionCommissionApproval",
+                "cecApprovalAfterSubjectCommission",
+                "maximumConvenienceEnsured",
+            ),
+        }
+        for provision_id, names in expected_inputs.items():
+            with self.subTest(provision_id=provision_id):
+                rule = next(item for item in rules if item["provision_id"] == provision_id)
+                formal = rule["formal_rule"]
+                for name in names:
+                    self.assertIn(name, formal["inputs"])
+                csv_rule = next(
+                    row for row in csv_rows
+                    if row["provision_id"] == provision_id
+                )
+                self.assertEqual(json.loads(csv_rule["formal_rule"]), formal)
+                expected = io.StringIO(newline="")
+                writer = csv.DictWriter(
+                    expected,
+                    fieldnames=list(csv_rows[0]),
+                    lineterminator="\\r\\n",
+                )
+                writer.writerow(csv_rule)
+                actual_line = next(
+                    line for line in csv_text.splitlines()
+                    if line.startswith(f"fz-67-2002-art19-p{provision_id.rsplit('-', 1)[-1]},")
+                )
+                self.assertEqual(
+                    actual_line, expected.getvalue().rstrip("\\r\\n")
+                )
+
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (
@@ -217,6 +306,20 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p2_p24_exception_requires_the_same_precinct_identifier",
             "article19_p2_p24_exception_is_bound_to_the_same_precinct_population",
             "article19_p2_federal_city_local_head_loses_competence_when_regional_law_assigns_it_elsewhere",
+            "article19_p2_unknown_population_is_unresolved",
+            "article19_p2_unknown_population_with_confirmed_exception_is_allowed",
+            "article19_p2_unknown_population_leaves_assessment_unresolved",
+            "article19_p2_unknown_territory_is_unresolved",
+            "article19_p2_unknown_authority_is_unresolved",
+            "article19_p2_known_wrong_authority_is_not_permitted",
+            "article19_p2_composition_with_unknown_population_is_unresolved",
+            "article19_p24_unknown_eligible_population_is_unresolved",
+            "article19_p24_exactly_three_thousand_is_not_applicable",
+            "article19_p24_unknown_location_is_unresolved",
+            "article19_p24_unknown_territory_is_unresolved",
+            "article19_p24_unknown_urban_district_elector_count_is_unresolved",
+            "article19_p24_unknown_location_makes_assessment_unresolved",
+            "article19_p24_empty_precinct_identifier_is_unresolved",
             "article19_p5_formation_requires_a_commission_determined_term",
             "article19_p5_mismatched_site_facts_remain_unresolved",
             "article19_p5_facts_must_share_the_precinct_identifier",

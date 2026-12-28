@@ -167,7 +167,7 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "specialInformationDeliveryFollowsStatutoryProcedure",
             formal["inputs"],
         )
-        self.assertIn("Article 19(3)", formal["rule"])
+        self.assertIn("paragraphs 3 or 5", formal["rule"])
         self.assertIn("must be followed", formal["rule"])
         self.assertEqual(
             rule["lean"]["semantic_module"],

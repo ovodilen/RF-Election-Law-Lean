@@ -58,7 +58,6 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
             "article17Paragraph7Assessment",
             "article17Paragraph7_1Assessment",
             "article17Paragraph8Assessment",
-            "applicantIsRussianCitizen" if False else "isRussianCitizen",
             "article17Paragraph9Assessment",
             "article17Paragraph10Assessment",
             "article17Paragraph10DuplicateCorrectionAssessment",
@@ -89,6 +88,7 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
         source = self.read("RFElectionLaw/Article17Semantics.lean")
         for declaration in (
             "article17_permission_unknown_action_without_trigger_stays_unresolved",
+            "article17_permission_known_nonexercise_is_not_applicable",
             "article17_p8_foreign_citizen_cannot_use_overseas_list_permission",
             "article17_p8_applicant_without_active_right_cannot_use_permission",
             "article17_p8_unknown_citizenship_stays_unresolved",

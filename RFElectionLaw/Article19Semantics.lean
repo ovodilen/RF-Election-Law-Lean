@@ -1859,6 +1859,35 @@ theorem article19_p51_known_zero_territorial_commissions_is_not_applicable :
         cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := some true } = .notApplicable := by
   rfl
 
+def article19_p51_known_case : Paragraph51Case :=
+  { electionToSubjectPublicAuthority := some true
+    organizingSubjectCommissionMakesDecision := some true
+    precinctOutsideSubjectTerritory := some true
+    votersHaveActiveRightThere := some true
+    territorialCommissionCount := some 1
+    territorialCommissionsDirectPrecinctCommissions := some true
+    cecPrecinctFormationRulesSettled := some true
+    cecPrecinctCommissionFormationOrAssignmentRulesSettled := some true
+    cecVoterListPreparationRulesSettled := some true
+    cecVotingProtocolsOrOutcomeDataRulesSettled := some true
+    cecVotingOutcomeProcessingRulesSettled := some true
+    cecElectionResultDeterminationRulesSettled := some true
+    cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := some true }
+
+theorem article19_p51_positive_territorial_commission_with_unknown_direction_is_unresolved :
+    paragraph51TerritorialCommissionAssessment
+      { article19_p51_known_case with
+        territorialCommissionCount := some 1
+        territorialCommissionsDirectPrecinctCommissions := none } = .unresolved := by
+  rfl
+
+theorem article19_p51_positive_territorial_commission_not_directed_is_violated :
+    paragraph51TerritorialCommissionAssessment
+      { article19_p51_known_case with
+        territorialCommissionCount := some 1
+        territorialCommissionsDirectPrecinctCommissions := some false } = .violated := by
+  rfl
+
 theorem article19_p51_out_of_subject_precinct_requires_active_right :
     article19Paragraph5_1Assessment
       { electionToSubjectPublicAuthority := some true

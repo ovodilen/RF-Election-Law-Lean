@@ -119,6 +119,10 @@ theorem article17_permission_unknown_action_without_trigger_stays_unresolved :
     permissionAssessment (some false) none none = .unresolved := by
   rfl
 
+theorem article17_permission_known_nonexercise_is_not_applicable :
+    permissionAssessment (some false) (some false) none = .notApplicable := by
+  rfl
+
 def atLeastDaysBefore (days : Option Nat) (minimum : Nat) : Option Bool :=
   days.map (fun value => decide (minimum ≤ value))
 

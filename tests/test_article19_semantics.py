@@ -285,15 +285,15 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
                 writer = csv.DictWriter(
                     expected,
                     fieldnames=list(csv_rows[0]),
-                    lineterminator="\\r\\n",
+                    lineterminator="\r\n",
                 )
                 writer.writerow(csv_rule)
                 actual_line = next(
                     line for line in csv_text.splitlines()
-                    if line.startswith(f"fz-67-2002-art19-p{provision_id.rsplit('-', 1)[-1]},")
+                    if line.startswith(f"{rule['rule_id']},")
                 )
                 self.assertEqual(
-                    actual_line, expected.getvalue().rstrip("\\r\\n")
+                    actual_line, expected.getvalue().rstrip("\r\n")
                 )
 
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):

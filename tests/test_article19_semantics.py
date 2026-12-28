@@ -1,3 +1,4 @@
+import csv
 import json
 import unittest
 from pathlib import Path
@@ -186,6 +187,19 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "specialInformationDeliveryFollowsStatutoryProcedure",
             formal["inputs"],
         )
+        self.assertIn("electionToSettlementLocalGovernment", formal["inputs"])
+        self.assertIn("lawmaking authority", formal["actor"])
+        self.assertIn("actor designated by that procedure", formal["rule"])
+        csv_text = (ROOT / "results" / "article19-rules.csv").read_text(
+            encoding="utf-8-sig"
+        )
+        csv_rows = list(csv.DictReader(csv_text.splitlines()))
+        csv_rule = next(
+            row for row in csv_rows
+            if row["provision_id"] == "article-19/paragraph-7"
+        )
+        csv_formal = json.loads(csv_rule["formal_rule"])
+        self.assertEqual(csv_formal, formal)
         self.assertIn("paragraphs 3 or 5", formal["rule"])
         self.assertIn("must be followed", formal["rule"])
         self.assertEqual(

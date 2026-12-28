@@ -529,6 +529,31 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
                                    if line.startswith(f"{rule['rule_id']},"))
                 self.assertEqual(actual_line, expected.getvalue().rstrip("\r\n"))
 
+    def test_article19_p6_unknown_military_status_and_place_are_not_collapsed(self):
+        source = self.read("RFElectionLaw/Article19Semantics.lean")
+        place_start = source.index("inductive MilitaryVotingPlace where")
+        place_end = source.index("structure Paragraph6VotingCase where", place_start)
+        self.assertIn("| unknown", source[place_start:place_end])
+        case_start = source.index("structure Paragraph6VotingCase where")
+        case_end = source.index("def article19Paragraph6VotingAssessment", case_start)
+        self.assertIn("isMilitaryPersonnel : Option Bool", source[case_start:case_end])
+        for theorem in (
+            "article19_p6_unknown_military_status_at_common_precinct_is_unresolved",
+            "article19_p6_confirmed_non_military_status_is_not_applicable_even_with_unknown_place",
+            "article19_p6_military_status_with_unknown_place_is_unresolved",
+            "article19_p6_military_personnel_at_common_precinct_is_satisfied",
+            "article19_p6_military_personnel_at_other_place_is_violated",
+            "article19_p6_unknown_military_status_at_unit_precinct_is_unresolved",
+            "article19_p6_military_unit_precinct_with_unknown_lawfulness_is_unresolved",
+            "article19_p6_unknown_unit_formation_attempt_with_compliance_is_satisfied",
+            "article19_p6_unknown_unit_formation_attempt_with_failure_is_unresolved",
+            "article19_p6_confirmed_absence_of_unit_formation_is_not_applicable",
+            "article19_p6_military_personnel_vote_at_common_precincts",
+            "article19_p6_military_unit_precinct_needs_legal_basis",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (
@@ -609,6 +634,18 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p51_known_zero_territorial_commissions_is_not_applicable",
             "article19_p51_positive_territorial_commission_with_unknown_direction_is_unresolved",
             "article19_p51_positive_territorial_commission_not_directed_is_violated",
+            "article19_p6_unknown_military_status_at_common_precinct_is_unresolved",
+            "article19_p6_confirmed_non_military_status_is_not_applicable_even_with_unknown_place",
+            "article19_p6_military_status_with_unknown_place_is_unresolved",
+            "article19_p6_military_personnel_at_common_precinct_is_satisfied",
+            "article19_p6_military_personnel_at_other_place_is_violated",
+            "article19_p6_unknown_military_status_at_unit_precinct_is_unresolved",
+            "article19_p6_military_unit_precinct_with_unknown_lawfulness_is_unresolved",
+            "article19_p6_unknown_unit_formation_attempt_with_compliance_is_satisfied",
+            "article19_p6_unknown_unit_formation_attempt_with_failure_is_unresolved",
+            "article19_p6_confirmed_absence_of_unit_formation_is_not_applicable",
+            "article19_p6_military_personnel_vote_at_common_precincts",
+            "article19_p6_military_unit_precinct_needs_legal_basis",
             "article19_p51_territorial_commission_is_optional",
             "article19_p21d_unrelated_paragraph24_does_not_suppress_independent_increase_ground",
             "article19_p7_deadline_is_exactly_forty_days",

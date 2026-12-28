@@ -206,12 +206,16 @@ def article16Paragraph5PersonalDataComplete
     data.issuingAuthorityNameOrCode &&
     data.documentIssueDate
 
-/-- Paragraph 5 permits the Central Election Commission, the local authority, or both as recipients. -/
+/-- Paragraph 5 distinguishes the ordinary local-administration recipient
+from the federal-city territorial executive authority provided for by city
+law. The latter is a separate statutory route, not an alias for .localAuthority. -/
 inductive Article16Paragraph5Recipient where
   | none
   | centralElectionCommission
   | localAuthority
   | both
+  | federalCityTerritorialExecutiveAuthority
+  | centralElectionCommissionAndFederalCityTerritorialExecutiveAuthority
   deriving DecidableEq, BEq, Repr
 
 structure Article16Paragraph5Facts where
@@ -219,12 +223,28 @@ structure Article16Paragraph5Facts where
   recipient : Article16Paragraph5Recipient
   submittedAtLeastOncePerMonth : Bool
   personalData : Article16Paragraph5PersonalData
+  federalCitySubjectLawProvidesTerritorialExecutiveAuthority : Bool := false
+  federalCityTerritorialExecutiveAuthorityMatchesSendingOrganLocation : Bool := false
   deriving Repr
+
+/-- The city-specific recipient is valid only where subject law provides the
+territorial executive authority and that authority corresponds to the
+sending body's location. The ordinary local-administration and CEC routes
+do not inherit these city-specific conditions. -/
+def article16Paragraph5RecipientComplies
+    (facts : Article16Paragraph5Facts) : Bool :=
+  match facts.recipient with
+  | .none => false
+  | .federalCityTerritorialExecutiveAuthority
+  | .centralElectionCommissionAndFederalCityTerritorialExecutiveAuthority =>
+      facts.federalCitySubjectLawProvidesTerritorialExecutiveAuthority &&
+        facts.federalCityTerritorialExecutiveAuthorityMatchesSendingOrganLocation
+  | _ => true
 
 def article16Paragraph5ReportComplies
     (facts : Article16Paragraph5Facts) : Bool :=
   !facts.events.isEmpty &&
-    decide (facts.recipient ≠ .none) &&
+    article16Paragraph5RecipientComplies facts &&
     facts.submittedAtLeastOncePerMonth &&
     article16Paragraph5PersonalDataComplete facts.personalData
 
@@ -242,10 +262,41 @@ theorem article16Paragraph5_rejects_incomplete_personal_data
   simp [article16Paragraph5ReportComplies,
     article16Paragraph5PersonalDataComplete, hNoDocumentNumber]
 
+theorem article16Paragraph5_requires_city_law_for_federal_city_recipient
+    (facts : Article16Paragraph5Facts)
+    (hRecipient :
+      facts.recipient = .federalCityTerritorialExecutiveAuthority ∨
+        facts.recipient =
+          .centralElectionCommissionAndFederalCityTerritorialExecutiveAuthority)
+    (hNoLaw :
+      facts.federalCitySubjectLawProvidesTerritorialExecutiveAuthority = false) :
+    article16Paragraph5ReportComplies facts = false := by
+  rcases hRecipient with hRecipient | hRecipient
+  · simp [article16Paragraph5ReportComplies,
+      article16Paragraph5RecipientComplies, hRecipient, hNoLaw]
+  · simp [article16Paragraph5ReportComplies,
+      article16Paragraph5RecipientComplies, hRecipient, hNoLaw]
+
+theorem article16Paragraph5_requires_city_recipient_for_sending_organ_location
+    (facts : Article16Paragraph5Facts)
+    (hRecipient :
+      facts.recipient = .federalCityTerritorialExecutiveAuthority ∨
+        facts.recipient =
+          .centralElectionCommissionAndFederalCityTerritorialExecutiveAuthority)
+    (hWrongLocation :
+      facts.federalCityTerritorialExecutiveAuthorityMatchesSendingOrganLocation =
+        false) :
+    article16Paragraph5ReportComplies facts = false := by
+  rcases hRecipient with hRecipient | hRecipient
+  · simp [article16Paragraph5ReportComplies,
+      article16Paragraph5RecipientComplies, hRecipient, hWrongLocation]
+  · simp [article16Paragraph5ReportComplies,
+      article16Paragraph5RecipientComplies, hRecipient, hWrongLocation]
+
 theorem article16Paragraph5_accepts_complete_monthly_report
     (facts : Article16Paragraph5Facts)
     (hEvents : facts.events ≠ [])
-    (hRecipient : facts.recipient ≠ .none)
+    (hRecipient : article16Paragraph5RecipientComplies facts = true)
     (hMonthly : facts.submittedAtLeastOncePerMonth = true)
     (hData : article16Paragraph5PersonalDataComplete facts.personalData = true) :
     article16Paragraph5ReportComplies facts = true := by

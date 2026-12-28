@@ -1440,7 +1440,7 @@ structure Paragraph7Case where
   votingPremisesPublished : Option Bool
   publicationMade : Option Bool
   daysBeforeVoting : Nat
-  paragraph3Or5SpecialPrecinctsPresent : Bool
+  paragraph3Or5SpecialPrecinctsPresent : Option Bool
   legalProcedureForCommunicatingSpecialInformationExists : Option Bool
   specialInformationDeliveryFollowsStatutoryProcedure : Option Bool
   deriving Repr
@@ -1467,12 +1467,17 @@ def paragraph7GeographicDescriptionAllowed (caseData : Paragraph7Case) : Option 
   | .wholeSettlements => caseData.listOfSettlementsPublished
 
 def paragraph7SpecialInformationProcedure (caseData : Paragraph7Case) : Option Bool :=
-  if caseData.paragraph3Or5SpecialPrecinctsPresent then
+  let compliance :=
     andFact
       caseData.legalProcedureForCommunicatingSpecialInformationExists
       caseData.specialInformationDeliveryFollowsStatutoryProcedure
-  else
-    some true
+  match caseData.paragraph3Or5SpecialPrecinctsPresent with
+  | some false => some true
+  | some true => compliance
+  | none =>
+      match compliance with
+      | some true => some true
+      | _ => none
 
 theorem article19_p7_special_information_without_legal_procedure_is_not_compliant :
     paragraph7SpecialInformationProcedure
@@ -1489,7 +1494,7 @@ theorem article19_p7_special_information_without_legal_procedure_is_not_complian
         votingPremisesPublished := some true
         publicationMade := some true
         daysBeforeVoting := 40
-        paragraph3Or5SpecialPrecinctsPresent := true
+        paragraph3Or5SpecialPrecinctsPresent := some true
         legalProcedureForCommunicatingSpecialInformationExists := some false
         specialInformationDeliveryFollowsStatutoryProcedure := some true } =
       some false := by
@@ -1510,7 +1515,7 @@ theorem article19_p7_special_information_must_follow_legal_procedure :
         votingPremisesPublished := some true
         publicationMade := some true
         daysBeforeVoting := 40
-        paragraph3Or5SpecialPrecinctsPresent := true
+        paragraph3Or5SpecialPrecinctsPresent := some true
         legalProcedureForCommunicatingSpecialInformationExists := some true
         specialInformationDeliveryFollowsStatutoryProcedure := some false } =
       some false := by
@@ -1531,7 +1536,7 @@ theorem article19_p7_unknown_special_information_compliance_is_unresolved :
         votingPremisesPublished := some true
         publicationMade := some true
         daysBeforeVoting := 40
-        paragraph3Or5SpecialPrecinctsPresent := true
+        paragraph3Or5SpecialPrecinctsPresent := some true
         legalProcedureForCommunicatingSpecialInformationExists := some true
         specialInformationDeliveryFollowsStatutoryProcedure := none } =
       none := by
@@ -1552,10 +1557,70 @@ theorem article19_p7_no_special_precincts_do_not_require_special_communication_p
         votingPremisesPublished := some true
         publicationMade := some true
         daysBeforeVoting := 40
-        paragraph3Or5SpecialPrecinctsPresent := false
+        paragraph3Or5SpecialPrecinctsPresent := some false
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } =
       some true := by
+  rfl
+
+theorem article19_p7_unknown_special_precinct_scope_without_proof_is_unresolved :
+    paragraph7SpecialInformationProcedure
+      { place := .municipalDistrict
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := none
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := 40
+        paragraph3Or5SpecialPrecinctsPresent := none
+        legalProcedureForCommunicatingSpecialInformationExists := none
+        specialInformationDeliveryFollowsStatutoryProcedure := none } = none := by
+  rfl
+
+theorem article19_p7_unknown_special_precinct_scope_with_missing_procedure_is_unresolved :
+    paragraph7SpecialInformationProcedure
+      { place := .municipalDistrict
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := none
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := 40
+        paragraph3Or5SpecialPrecinctsPresent := none
+        legalProcedureForCommunicatingSpecialInformationExists := some false
+        specialInformationDeliveryFollowsStatutoryProcedure := some true } = none := by
+  rfl
+
+theorem article19_p7_unknown_special_precinct_scope_with_procedure_compliance_is_satisfied :
+    paragraph7SpecialInformationProcedure
+      { place := .municipalDistrict
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := none
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := 40
+        paragraph3Or5SpecialPrecinctsPresent := none
+        legalProcedureForCommunicatingSpecialInformationExists := some true
+        specialInformationDeliveryFollowsStatutoryProcedure := some true } = some true := by
   rfl
 
 def article19Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
@@ -1586,7 +1651,7 @@ theorem article19_p7_respects_federal_city_publication_authority_transfer :
         votingPremisesPublished := some true
         publicationMade := some true
         daysBeforeVoting := 40
-        paragraph3Or5SpecialPrecinctsPresent := false
+        paragraph3Or5SpecialPrecinctsPresent := some false
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } = some false ∧
     paragraph7AuthorityAllowed
@@ -1603,7 +1668,7 @@ theorem article19_p7_respects_federal_city_publication_authority_transfer :
         votingPremisesPublished := some true
         publicationMade := some true
         daysBeforeVoting := 40
-        paragraph3Or5SpecialPrecinctsPresent := false
+        paragraph3Or5SpecialPrecinctsPresent := some false
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } = some true := by
   decide
@@ -1628,7 +1693,7 @@ theorem article19_p7_part_of_settlement_requires_boundaries :
         votingPremisesPublished := some true
         publicationMade := some true
         daysBeforeVoting := 40
-        paragraph3Or5SpecialPrecinctsPresent := false
+        paragraph3Or5SpecialPrecinctsPresent := some false
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } = some false := by
   rfl

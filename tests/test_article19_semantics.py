@@ -80,6 +80,28 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("every_article19_provision_has_a_legal_force", source)
         self.assertIn("every_article19_provision_has_a_source_anchor", source)
 
+    def test_article19_unknown_triggers_and_deadlines_are_explicit(self):
+        source = self.read("RFElectionLaw/Article19Semantics.lean")
+        p1_start = source.index("structure Paragraph1Case where")
+        p1_end = source.index("def article19Paragraph1Assessment", p1_start)
+        self.assertIn("subjectOrLocalReferendumAppointed : Option Bool", source[p1_start:p1_end])
+        p6_start = source.index("structure Paragraph6UnitFormationCase where")
+        p6_end = source.index("def article19Paragraph6UnitFormationAssessment", p6_start)
+        self.assertIn("unitPrecinctFormationAttempted : Option Bool", source[p6_start:p6_end])
+        p22_start = source.index("structure Paragraph22Case where")
+        p22_end = source.index("def article19Paragraph2_2Assessment", p22_start)
+        self.assertIn("daysBeforeVoting : Option Nat", source[p22_start:p22_end])
+        for theorem in (
+            "article19_p1_unknown_referendum_appointment_with_compliance_is_satisfied",
+            "article19_p1_unknown_referendum_appointment_with_missing_common_network_is_unresolved",
+            "article19_p6_unknown_unit_formation_attempt_with_compliance_is_satisfied",
+            "article19_p6_unknown_unit_formation_attempt_with_failure_is_unresolved",
+            "article19_p6_confirmed_absence_of_unit_formation_is_not_applicable",
+            "article19_p22_unknown_days_before_voting_is_unresolved",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (
@@ -106,6 +128,12 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p24_urban_district_threshold_is_strict",
             "article19_p5_normal_route_requires_thirty_days",
             "article19_p5_exceptional_route_requires_three_days_and_agreement",
+            "article19_p1_unknown_referendum_appointment_with_compliance_is_satisfied",
+            "article19_p1_unknown_referendum_appointment_with_missing_common_network_is_unresolved",
+            "article19_p6_unknown_unit_formation_attempt_with_compliance_is_satisfied",
+            "article19_p6_unknown_unit_formation_attempt_with_failure_is_unresolved",
+            "article19_p6_confirmed_absence_of_unit_formation_is_not_applicable",
+            "article19_p22_unknown_days_before_voting_is_unresolved",
             "article19_p51_out_of_subject_precinct_requires_active_right",
             "article19_p51_is_not_applicable_outside_its_subject_election_scope",
             "article19_p51_unknown_scope_remains_unresolved",

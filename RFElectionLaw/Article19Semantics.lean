@@ -176,6 +176,7 @@ def paragraph2AuthorityAllowed (caseData : Paragraph2Case) : Option Bool :=
       negateFact caseData.subjectLawAuthorizesFederalCityExecutive
   | some .headOfFederalCityTerritorialExecutive, some .intracityFederalCity =>
       caseData.subjectLawAuthorizesFederalCityExecutive
+  | some .other, _ => some false
   | some _, some _ => some false
   | _, _ => none
 
@@ -322,6 +323,13 @@ theorem article19_p2_unknown_authority_is_unresolved :
 theorem article19_p2_known_wrong_authority_is_not_permitted :
     paragraph2AuthorityAllowed
       { article19_p2_known_case with authority := some .other } = some false := by
+  rfl
+
+theorem article19_p2_known_wrong_authority_with_unknown_territory_is_not_permitted :
+    paragraph2AuthorityAllowed
+      { article19_p2_known_case with
+        territory := none
+        authority := some .other } = some false := by
   rfl
 
 theorem article19_p2_composition_with_unknown_population_is_unresolved :
@@ -642,6 +650,7 @@ def paragraph24LocationQualified (caseData : Paragraph24Case) : Option Bool :=
   | some .subjectAdministrativeCentre, some .intracityFederalCity => some true
   | some .urbanDistrict, some .urbanOkrug =>
       caseData.electorsInUrbanDistrict.map (fun electors => 500000 < electors)
+  | some .other, _ => some false
   | some _, some _ => some false
   | _, _ => none
 
@@ -743,6 +752,18 @@ theorem article19_p24_unknown_territory_is_unresolved :
         subjectElectionCommissionApproval := some true
         cecApprovalAfterSubjectCommission := some true
         maximumConvenienceEnsured := some true } = none := by
+  rfl
+
+theorem article19_p24_known_nonqualified_location_is_false_with_unknown_territory :
+    paragraph24LocationQualified
+      { precinctKey := "p24-known-other-location"
+        location := some .other
+        territory := none
+        electorsInUrbanDistrict := none
+        eligibleParticipantsOnPrecinct := some 3001
+        subjectElectionCommissionApproval := some true
+        cecApprovalAfterSubjectCommission := some true
+        maximumConvenienceEnsured := some true } = some false := by
   rfl
 
 theorem article19_p24_unknown_urban_district_elector_count_is_unresolved :

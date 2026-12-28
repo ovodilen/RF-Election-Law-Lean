@@ -122,6 +122,8 @@ class Article29SubjectSemanticsTests(unittest.TestCase):
             "article29_p21_not_appointing_a_referendum_member_is_not_a_breach",
             "article29_p26_not_replacing_an_advisory_member_is_not_a_breach",
             "article29_p26_unknown_replacement_action_stays_unresolved",
+            "article29_p6_2_unknown_early_release_attempt_with_all_conditions_met_is_satisfied",
+            "article29_p26_unknown_replacement_attempt_with_all_conditions_met_is_satisfied",
             "article29_p26_candidate_replacement_exceeds_limit",
             "article29_p26_fifth_replacement_is_allowed",
             "article29_p26_sixth_replacement_is_not_allowed",
@@ -170,6 +172,48 @@ class Article29SubjectSemanticsTests(unittest.TestCase):
             "article29_p22_prohibited_acts_do_not_remove_observation_right",
             "article29_99fz_transition_cutoff_is_strict",
             "article29_184fz_p23_transition_cutoff_is_strict",
+        )
+        for theorem in theorems:
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
+    def test_unknown_event_evidence_is_not_treated_as_non_occurrence(self):
+        source = self.read("RFElectionLaw/Article29Semantics.lean")
+        theorems = (
+            "article29_p4_1_unknown_court_representation_stays_unresolved",
+            "article29_p6a_unknown_resignation_submission_stays_unresolved",
+            "article29_p6a_unknown_results_status_stays_unresolved",
+            "article29_p6a_severe_illness_exception_overrides_unknown_results_status",
+            "article29_p13_unknown_fulltime_choice_stays_unresolved",
+            "article29_p15_1b_unknown_gift_receipt_stays_unresolved",
+            "article29_p15_1b_unknown_buyback_request_stays_unresolved",
+            "article29_p15_1b_buyback_requires_prior_transfer_to_commission",
+            "article29_p15_1b_unknown_transfer_for_requested_buyback_stays_unresolved",
+            "article29_p15_1b_no_buyback_request_does_not_require_transfer_record",
+            "article29_p15_1b_completed_transfer_satisfies_unknown_exemption_status",
+            "article29_required_when_unknown_trigger_with_compliance_is_satisfied",
+            "article29_required_when_unknown_trigger_with_failure_stays_unresolved",
+            "article29_required_when_unknown_trigger_with_unknown_requirement_stays_unresolved",
+            "article29_p17_unknown_additional_payment_stays_unresolved",
+            "article29_p17_unknown_main_job_release_stays_unresolved",
+            "article29_p18_unknown_detention_request_stays_unresolved",
+            "article29_p18_unknown_judicial_penalty_stays_unresolved",
+            "article29_p15_1b_unknown_gift_receipt_with_all_conditions_met_is_satisfied",
+            "article29_p17_unknown_additional_payment_with_compliant_conditions_is_satisfied",
+            "article29_p18_unknown_detention_request_with_consent_is_satisfied",
+            "article29_p18_unknown_judicial_penalty_with_consent_is_satisfied",
+            "article29_p20_unknown_appointment_attempt_stays_unresolved",
+            "article29_p21_unknown_appointment_attempt_stays_unresolved",
+            "article29_p21_2_unknown_protocol_drafting_stays_unresolved",
+            "article29_p24_unknown_refusal_appeal_stays_unresolved",
+            "article29_p24_unknown_early_withdrawal_stays_unresolved",
+            "article29_p4_1_unknown_representation_with_known_authority_is_satisfied",
+            "article29_p6a_unknown_resignation_submission_outside_blackout_is_satisfied",
+            "article29_p6a_unknown_submission_with_known_severe_illness_is_satisfied",
+            "article29_p14_unknown_regional_authorization_with_payment_rules_is_satisfied",
+            "article29_p20_unknown_appointment_attempt_with_all_conditions_met_is_satisfied",
+            "article29_p21_unknown_appointment_attempt_with_all_conditions_met_is_satisfied",
+            "article29_p21_2_unknown_protocol_drafting_with_authorization_is_satisfied",
         )
         for theorem in theorems:
             with self.subTest(theorem=theorem):

@@ -351,6 +351,12 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         for provision_id, names in expected_inputs.items():
             with self.subTest(provision_id=provision_id):
                 rule = next(item for item in rules if item["provision_id"] == provision_id)
+                self.assertEqual(rule["lean"]["module"], "RFElectionLaw.Article19")
+                self.assertEqual(
+                    rule["lean"]["semantic_module"],
+                    "RFElectionLaw.Article19Semantics",
+                )
+                self.assertTrue(rule["lean"]["semantic_declarations"])
                 formal = rule["formal_rule"]
                 for name in names:
                     self.assertIn(name, formal["inputs"])

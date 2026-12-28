@@ -507,6 +507,10 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
                 self.assertEqual(rule["lean"]["semantic_module"], semantic_modules[provision_id])
                 self.assertTrue(rule["lean"]["declarations"])
                 self.assertTrue(rule["lean"]["semantic_declarations"])
+                if provision_id == "article-19/paragraph-5":
+                    self.assertIn("article19Paragraph5Assessment", rule["lean"]["semantic_declarations"])
+                else:
+                    self.assertIn("article19Paragraph5_1Assessment", rule["lean"]["semantic_declarations"])
                 formal = rule["formal_rule"]
                 for name in names:
                     self.assertIn(name, formal["inputs"])

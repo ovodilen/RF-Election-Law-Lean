@@ -137,6 +137,76 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         )
         self.assertEqual(actual_line, expected.getvalue().rstrip("\r\n"))
 
+    def test_article19_p3_unknown_overseas_evidence_is_not_collapsed(self):
+        source = self.read("RFElectionLaw/Article19Semantics.lean")
+        p3_start = source.index("structure Paragraph3Case where")
+        p3_end = source.index("def paragraph3AuthorityAllowed", p3_start)
+        case_fields = source[p3_start:p3_end]
+        self.assertIn("outsideRussianFederation : Option Bool", case_fields)
+        self.assertIn("registeredEligibleParticipantsOnPrecinct : Option Nat", case_fields)
+        self.assertIn("| unknown", source[source.index("inductive OverseasFormationAuthority"):p3_start])
+        for theorem in (
+            "article19_p3_domestic_territory_is_not_applicable",
+            "article19_p3_unknown_territory_is_unresolved",
+            "article19_p3_non_russian_citizens_are_not_applicable",
+            "article19_p3_unknown_citizenship_is_unresolved",
+            "article19_p3_unknown_authority_is_unresolved",
+            "article19_p3_other_authority_is_not_permitted",
+            "article19_p3_unknown_population_without_waiver_is_unresolved",
+            "article19_p3_unknown_population_with_waiver_is_allowed",
+            "article19_p3_at_population_limit_needs_no_waiver",
+            "article19_p3_above_population_limit_without_waiver_is_violated",
+            "article19_p3_above_population_limit_with_waiver_is_allowed",
+            "article19_p3_unknown_population_waiver_is_unresolved",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p3_rule_record_matches_csv_and_exposes_evidence_inputs(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article19-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        rule = next(
+            item for item in rules
+            if item["provision_id"] == "article-19/paragraph-3"
+        )
+        formal = rule["formal_rule"]
+        for name in (
+            "outsideRussianFederation",
+            "personsAreRussianCitizens",
+            "authority",
+            "authorityActsInCountryOfStay",
+            "formedWithinFederalLawPeriod",
+            "registeredEligibleParticipantsOnPrecinct",
+            "paragraph2PopulationLimitDisapplied",
+        ):
+            self.assertIn(name, formal["inputs"])
+        csv_text = (ROOT / "results" / "article19-rules.csv").read_text(
+            encoding="utf-8-sig"
+        )
+        csv_rows = list(csv.DictReader(csv_text.splitlines()))
+        csv_rule = next(
+            row for row in csv_rows
+            if row["provision_id"] == "article-19/paragraph-3"
+        )
+        self.assertEqual(json.loads(csv_rule["formal_rule"]), formal)
+        expected = io.StringIO(newline="")
+        writer = csv.DictWriter(
+            expected,
+            fieldnames=list(csv_rows[0]),
+            lineterminator="\r\n",
+        )
+        writer.writerow(csv_rule)
+        actual_line = next(
+            line for line in csv_text.splitlines()
+            if line.startswith("fz-67-2002-art19-p3,")
+        )
+        self.assertEqual(actual_line, expected.getvalue().rstrip("\r\n"))
+
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (

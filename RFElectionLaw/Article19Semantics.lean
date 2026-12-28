@@ -2101,25 +2101,76 @@ precinct is permissible only in a case, by an authority and under procedure
 and timing established by law. -/
 
 inductive MilitaryVotingPlace where
+  | unknown
   | commonPrecinct
   | militaryUnitPrecinct
   | otherPlace
   deriving BEq, DecidableEq, Repr
 
 structure Paragraph6VotingCase where
-  isMilitaryPersonnel : Bool
+  isMilitaryPersonnel : Option Bool
   place : MilitaryVotingPlace
   militaryUnitPrecinctLawfullyFormed : Option Bool
   deriving Repr
 
 def article19Paragraph6VotingAssessment (caseData : Paragraph6VotingCase) : Assessment :=
-  if !caseData.isMilitaryPersonnel then
-    .notApplicable
-  else
-    match caseData.place with
-    | .commonPrecinct => .satisfied
-    | .militaryUnitPrecinct => assessmentOf caseData.militaryUnitPrecinctLawfullyFormed
-    | .otherPlace => .violated
+  match caseData.isMilitaryPersonnel, caseData.place with
+  | some false, _ => .notApplicable
+  | some true, .commonPrecinct => .satisfied
+  | some true, .militaryUnitPrecinct =>
+      assessmentOf caseData.militaryUnitPrecinctLawfullyFormed
+  | some true, .otherPlace => .violated
+  | some true, .unknown => .unresolved
+  | none, _ => .unresolved
+
+theorem article19_p6_unknown_military_status_at_common_precinct_is_unresolved :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := none
+        place := .commonPrecinct
+        militaryUnitPrecinctLawfullyFormed := none } = .unresolved := by
+  rfl
+
+theorem article19_p6_confirmed_non_military_status_is_not_applicable_even_with_unknown_place :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := some false
+        place := .unknown
+        militaryUnitPrecinctLawfullyFormed := none } = .notApplicable := by
+  rfl
+
+theorem article19_p6_military_status_with_unknown_place_is_unresolved :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := some true
+        place := .unknown
+        militaryUnitPrecinctLawfullyFormed := none } = .unresolved := by
+  rfl
+
+theorem article19_p6_military_personnel_at_common_precinct_is_satisfied :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := some true
+        place := .commonPrecinct
+        militaryUnitPrecinctLawfullyFormed := none } = .satisfied := by
+  rfl
+
+theorem article19_p6_military_personnel_at_other_place_is_violated :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := some true
+        place := .otherPlace
+        militaryUnitPrecinctLawfullyFormed := none } = .violated := by
+  rfl
+
+theorem article19_p6_unknown_military_status_at_unit_precinct_is_unresolved :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := none
+        place := .militaryUnitPrecinct
+        militaryUnitPrecinctLawfullyFormed := some true } = .unresolved := by
+  rfl
+
+theorem article19_p6_military_unit_precinct_with_unknown_lawfulness_is_unresolved :
+    article19Paragraph6VotingAssessment
+      { isMilitaryPersonnel := some true
+        place := .militaryUnitPrecinct
+        militaryUnitPrecinctLawfullyFormed := none } = .unresolved := by
+  rfl
 
 structure Paragraph6UnitFormationCase where
   unitPrecinctFormationAttempted : Option Bool
@@ -2179,14 +2230,14 @@ theorem article19_p6_confirmed_absence_of_unit_formation_is_not_applicable :
 
 theorem article19_p6_military_personnel_vote_at_common_precincts :
     article19Paragraph6VotingAssessment
-      { isMilitaryPersonnel := true
+      { isMilitaryPersonnel := some true
         place := .commonPrecinct
         militaryUnitPrecinctLawfullyFormed := none } = .satisfied := by
   rfl
 
 theorem article19_p6_military_unit_precinct_needs_legal_basis :
     article19Paragraph6VotingAssessment
-      { isMilitaryPersonnel := true
+      { isMilitaryPersonnel := some true
         place := .militaryUnitPrecinct
         militaryUnitPrecinctLawfullyFormed := some false } = .violated := by
   rfl

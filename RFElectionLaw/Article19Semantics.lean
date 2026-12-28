@@ -1430,7 +1430,7 @@ structure Paragraph7Case where
   place : PublicationPlace
   authority : PublicationAuthority
   subjectLawAuthorizesFederalCityExecutive : Option Bool
-  electionToSettlementLocalGovernment : Bool
+  electionToSettlementLocalGovernment : Option Bool
   authorityCorrespondsToTerritory : Option Bool
   areaDescription : PrecinctAreaDescription
   precinctBoundariesPublished : Option Bool
@@ -1439,7 +1439,7 @@ structure Paragraph7Case where
   precinctCommissionLocationsPublished : Option Bool
   votingPremisesPublished : Option Bool
   publicationMade : Option Bool
-  daysBeforeVoting : Nat
+  daysBeforeVoting : Option Nat
   paragraph3Or5SpecialPrecinctsPresent : Option Bool
   legalProcedureForCommunicatingSpecialInformationExists : Option Bool
   specialInformationDeliveryFollowsStatutoryProcedure : Option Bool
@@ -1458,7 +1458,7 @@ def paragraph7AuthorityAllowed (caseData : Paragraph7Case) : Option Bool :=
         caseData.subjectLawAuthorizesFederalCityExecutive
   | .headOfSettlementLocalAdministration, .settlement =>
       andFact caseData.authorityCorrespondsToTerritory
-        (some caseData.electionToSettlementLocalGovernment)
+        caseData.electionToSettlementLocalGovernment
   | _, _ => some false
 
 def paragraph7GeographicDescriptionAllowed (caseData : Paragraph7Case) : Option Bool :=
@@ -1484,7 +1484,7 @@ theorem article19_p7_special_information_without_legal_procedure_is_not_complian
       { place := .municipalDistrict
         authority := .headOfNamedLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
-        electionToSettlementLocalGovernment := false
+        electionToSettlementLocalGovernment := some false
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some true
@@ -1493,7 +1493,7 @@ theorem article19_p7_special_information_without_legal_procedure_is_not_complian
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := some true
         legalProcedureForCommunicatingSpecialInformationExists := some false
         specialInformationDeliveryFollowsStatutoryProcedure := some true } =
@@ -1505,7 +1505,7 @@ theorem article19_p7_special_information_must_follow_legal_procedure :
       { place := .municipalDistrict
         authority := .headOfNamedLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
-        electionToSettlementLocalGovernment := false
+        electionToSettlementLocalGovernment := some false
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some true
@@ -1514,7 +1514,7 @@ theorem article19_p7_special_information_must_follow_legal_procedure :
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := some true
         legalProcedureForCommunicatingSpecialInformationExists := some true
         specialInformationDeliveryFollowsStatutoryProcedure := some false } =
@@ -1526,7 +1526,7 @@ theorem article19_p7_unknown_special_information_compliance_is_unresolved :
       { place := .municipalDistrict
         authority := .headOfNamedLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
-        electionToSettlementLocalGovernment := false
+        electionToSettlementLocalGovernment := some false
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some true
@@ -1535,7 +1535,7 @@ theorem article19_p7_unknown_special_information_compliance_is_unresolved :
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := some true
         legalProcedureForCommunicatingSpecialInformationExists := some true
         specialInformationDeliveryFollowsStatutoryProcedure := none } =
@@ -1547,7 +1547,7 @@ theorem article19_p7_no_special_precincts_do_not_require_special_communication_p
       { place := .municipalDistrict
         authority := .headOfNamedLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
-        electionToSettlementLocalGovernment := false
+        electionToSettlementLocalGovernment := some false
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some true
@@ -1556,7 +1556,7 @@ theorem article19_p7_no_special_precincts_do_not_require_special_communication_p
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := some false
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } =
@@ -1568,7 +1568,7 @@ theorem article19_p7_unknown_special_precinct_scope_without_proof_is_unresolved 
       { place := .municipalDistrict
         authority := .headOfNamedLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
-        electionToSettlementLocalGovernment := false
+        electionToSettlementLocalGovernment := some false
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some true
@@ -1577,7 +1577,7 @@ theorem article19_p7_unknown_special_precinct_scope_without_proof_is_unresolved 
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := none
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } = none := by
@@ -1588,7 +1588,7 @@ theorem article19_p7_unknown_special_precinct_scope_with_missing_procedure_is_un
       { place := .municipalDistrict
         authority := .headOfNamedLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
-        electionToSettlementLocalGovernment := false
+        electionToSettlementLocalGovernment := some false
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some true
@@ -1597,7 +1597,7 @@ theorem article19_p7_unknown_special_precinct_scope_with_missing_procedure_is_un
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := none
         legalProcedureForCommunicatingSpecialInformationExists := some false
         specialInformationDeliveryFollowsStatutoryProcedure := some true } = none := by
@@ -1608,7 +1608,7 @@ theorem article19_p7_unknown_special_precinct_scope_with_procedure_compliance_is
       { place := .municipalDistrict
         authority := .headOfNamedLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
-        electionToSettlementLocalGovernment := false
+        electionToSettlementLocalGovernment := some false
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some true
@@ -1617,10 +1617,30 @@ theorem article19_p7_unknown_special_precinct_scope_with_procedure_compliance_is
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := none
         legalProcedureForCommunicatingSpecialInformationExists := some true
         specialInformationDeliveryFollowsStatutoryProcedure := some true } = some true := by
+  rfl
+
+theorem article19_p7_unknown_settlement_election_scope_is_unresolved :
+    paragraph7AuthorityAllowed
+      { place := .settlement
+        authority := .headOfSettlementLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := none
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := none
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := some 40
+        paragraph3Or5SpecialPrecinctsPresent := some false
+        legalProcedureForCommunicatingSpecialInformationExists := none
+        specialInformationDeliveryFollowsStatutoryProcedure := none } = none := by
   rfl
 
 def article19Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
@@ -1631,17 +1651,17 @@ def article19Paragraph7Assessment (caseData : Paragraph7Case) : Assessment :=
     , caseData.precinctCommissionLocationsPublished
     , caseData.votingPremisesPublished
     , caseData.publicationMade
-    , some (40 ≤ caseData.daysBeforeVoting)
+    , caseData.daysBeforeVoting.map (fun days => 40 ≤ days)
     , paragraph7SpecialInformationProcedure caseData
     ]
 
 
-theorem article19_p7_respects_federal_city_publication_authority_transfer :
-    paragraph7AuthorityAllowed
-      { place := .intracityFederalCity
+theorem article19_p7_unknown_publication_deadline_is_unresolved :
+    article19Paragraph7Assessment
+      { place := .municipalDistrict
         authority := .headOfNamedLocalAdministration
-        subjectLawAuthorizesFederalCityExecutive := some true
-        electionToSettlementLocalGovernment := false
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := none
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some true
@@ -1650,7 +1670,27 @@ theorem article19_p7_respects_federal_city_publication_authority_transfer :
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := none
+        paragraph3Or5SpecialPrecinctsPresent := some false
+        legalProcedureForCommunicatingSpecialInformationExists := none
+        specialInformationDeliveryFollowsStatutoryProcedure := none } = .unresolved := by
+  rfl
+
+theorem article19_p7_respects_federal_city_publication_authority_transfer :
+    paragraph7AuthorityAllowed
+      { place := .intracityFederalCity
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := some true
+        electionToSettlementLocalGovernment := some false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := none
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := some false
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } = some false ∧
@@ -1658,7 +1698,7 @@ theorem article19_p7_respects_federal_city_publication_authority_transfer :
       { place := .intracityFederalCity
         authority := .headOfFederalCityTerritorialExecutive
         subjectLawAuthorizesFederalCityExecutive := some true
-        electionToSettlementLocalGovernment := false
+        electionToSettlementLocalGovernment := some false
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some true
@@ -1667,7 +1707,7 @@ theorem article19_p7_respects_federal_city_publication_authority_transfer :
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := some false
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } = some true := by
@@ -1683,7 +1723,7 @@ theorem article19_p7_part_of_settlement_requires_boundaries :
       { place := .municipalDistrict
         authority := .headOfNamedLocalAdministration
         subjectLawAuthorizesFederalCityExecutive := none
-        electionToSettlementLocalGovernment := false
+        electionToSettlementLocalGovernment := some false
         authorityCorrespondsToTerritory := some true
         areaDescription := .partOfSettlement
         precinctBoundariesPublished := some false
@@ -1692,7 +1732,7 @@ theorem article19_p7_part_of_settlement_requires_boundaries :
         precinctCommissionLocationsPublished := some true
         votingPremisesPublished := some true
         publicationMade := some true
-        daysBeforeVoting := 40
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := some false
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } = some false := by

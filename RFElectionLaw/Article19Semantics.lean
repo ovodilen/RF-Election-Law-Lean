@@ -1287,6 +1287,7 @@ assignment, higher-commission formation with the required site consent, and
 the separate detention-facility route for specified voting procedures. -/
 
 inductive SpecialPrecinctSite where
+  | unknown
   | hospital
   | sanatorium
   | restHome
@@ -1300,12 +1301,13 @@ inductive SpecialPrecinctSite where
   | other
   deriving BEq, DecidableEq, Repr
 
-def specialPrecinctSiteListed (site : SpecialPrecinctSite) : Bool :=
+def specialPrecinctSiteListed (site : SpecialPrecinctSite) : Option Bool :=
   match site with
+  | .unknown => none
   | .hospital | .sanatorium | .restHome | .railwayStation | .airport
   | .detentionFacility | .otherTemporaryStay | .hardToReachOrRemoteArea
-  | .shipAtSeaOnVotingDay | .polarStation => true
-  | .other => false
+  | .shipAtSeaOnVotingDay | .polarStation => some true
+  | .other => some false
 
 structure Paragraph5Case where
   precinctKey : String
@@ -1316,8 +1318,8 @@ structure Paragraph5Case where
   exceptionalCase : Option Bool
   higherCommissionAgreement : Option Bool
   districtAssignedByLocationOrShipRegistration : Option Bool
-  subjectOrLocalElectionOrReferendum : Bool
-  usesSubjectLawAlternativeDistrictProcedure : Bool
+  subjectOrLocalElectionOrReferendum : Option Bool
+  usesSubjectLawAlternativeDistrictProcedure : Option Bool
   subjectLawEstablishesAlternativeDistrictProcedure : Option Bool
   deriving Repr
 
@@ -1346,22 +1348,40 @@ def paragraph5TimingAssessment (caseData : Paragraph5Case) : Assessment :=
 
 def article19Paragraph5FormationAssessment (caseData : Paragraph5Case) : Assessment :=
   allRequired
-    [ some (specialPrecinctSiteListed caseData.site)
+    [ specialPrecinctSiteListed caseData.site
     , caseData.formationByCommissionProvidedByLaw
     , caseData.commissionDeterminedPrecinctTerm
     , assessmentAsRequiredFact (paragraph5TimingAssessment caseData)
     ]
 
+def paragraph5AlternativeDistrictProcedureEvidence
+    (caseData : Paragraph5Case) : Option Bool :=
+  match caseData.subjectOrLocalElectionOrReferendum with
+  | some true => caseData.subjectLawEstablishesAlternativeDistrictProcedure
+  | some false => some false
+  | none =>
+      match caseData.subjectLawEstablishesAlternativeDistrictProcedure with
+      | some false => some false
+      | _ => none
+
+def paragraph5UnknownChoiceAssessment
+    (ordinary alternative : Option Bool) : Assessment :=
+  match ordinary, alternative with
+  | some true, some true => .satisfied
+  | some false, some false => .violated
+  | _, _ => .unresolved
+
 def article19Paragraph5DistrictAssignmentAssessment (caseData : Paragraph5Case) : Assessment :=
-  if caseData.usesSubjectLawAlternativeDistrictProcedure then
-    if caseData.subjectOrLocalElectionOrReferendum then
-      assessmentOf caseData.subjectLawEstablishesAlternativeDistrictProcedure
-    else
-      .violated
-  else
-    assessmentOf caseData.districtAssignedByLocationOrShipRegistration
+  match caseData.usesSubjectLawAlternativeDistrictProcedure with
+  | some false => assessmentOf caseData.districtAssignedByLocationOrShipRegistration
+  | some true => assessmentOf (paragraph5AlternativeDistrictProcedureEvidence caseData)
+  | none =>
+      paragraph5UnknownChoiceAssessment
+        caseData.districtAssignedByLocationOrShipRegistration
+        (paragraph5AlternativeDistrictProcedureEvidence caseData)
 
 inductive HigherCommissionSiteConsent where
+  | unknown
   | remoteFacilityManager
   | shipCaptainOrShipowner
   | polarStationHead
@@ -1371,24 +1391,37 @@ inductive HigherCommissionSiteConsent where
 structure Paragraph5HigherCommissionCase where
   precinctKey : String
   site : SpecialPrecinctSite
-  formedByHigherCommission : Bool
+  formedByHigherCommission : Option Bool
   consent : HigherCommissionSiteConsent
   consentObtained : Option Bool
   deriving Repr
 
 def article19Paragraph5HigherCommissionAssessment
     (caseData : Paragraph5HigherCommissionCase) : Assessment :=
-  if !caseData.formedByHigherCommission then
-    .notApplicable
-  else
-    match caseData.site, caseData.consent with
-    | .hardToReachOrRemoteArea, .remoteFacilityManager => assessmentOf caseData.consentObtained
-    | .shipAtSeaOnVotingDay, .shipCaptainOrShipowner => assessmentOf caseData.consentObtained
-    | .polarStation, .polarStationHead => assessmentOf caseData.consentObtained
-    | .hardToReachOrRemoteArea, _ => .violated
-    | .shipAtSeaOnVotingDay, _ => .violated
-    | .polarStation, _ => .violated
-    | _, _ => .notApplicable
+  match caseData.site, caseData.formedByHigherCommission with
+  | .unknown, _ => .unresolved
+  | .hardToReachOrRemoteArea, some false
+  | .shipAtSeaOnVotingDay, some false
+  | .polarStation, some false => .notApplicable
+  | .hardToReachOrRemoteArea, none
+  | .shipAtSeaOnVotingDay, none
+  | .polarStation, none => .unresolved
+  | .hardToReachOrRemoteArea, some true =>
+      match caseData.consent with
+      | .remoteFacilityManager => assessmentOf caseData.consentObtained
+      | .unknown => .unresolved
+      | _ => .violated
+  | .shipAtSeaOnVotingDay, some true =>
+      match caseData.consent with
+      | .shipCaptainOrShipowner => assessmentOf caseData.consentObtained
+      | .unknown => .unresolved
+      | _ => .violated
+  | .polarStation, some true =>
+      match caseData.consent with
+      | .polarStationHead => assessmentOf caseData.consentObtained
+      | .unknown => .unresolved
+      | _ => .violated
+  | _, _ => .notApplicable
 
 inductive DetentionVotingGround where
   | article64Paragraph17
@@ -1400,22 +1433,24 @@ inductive DetentionVotingGround where
 structure Paragraph5DetentionCase where
   precinctKey : String
   site : SpecialPrecinctSite
-  formedBySubjectElectionCommission : Bool
+  formedBySubjectElectionCommission : Option Bool
   statutoryVotingGround : Option DetentionVotingGround
   deriving Repr
 
 def article19Paragraph5DetentionAssessment
     (caseData : Paragraph5DetentionCase) : Assessment :=
-  if caseData.site != .detentionFacility ||
-      !caseData.formedBySubjectElectionCommission then
-    .notApplicable
-  else
-    match caseData.statutoryVotingGround with
-    | some .article64Paragraph17
-    | some .article66Paragraph19
-    | some .article65Paragraph17 => .satisfied
-    | some .other => .notApplicable
-    | none => .unresolved
+  match caseData.site with
+  | .unknown => .unresolved
+  | .detentionFacility =>
+      match caseData.formedBySubjectElectionCommission, caseData.statutoryVotingGround with
+      | some false, _ => .notApplicable
+      | some true, some .article64Paragraph17
+      | some true, some .article66Paragraph19
+      | some true, some .article65Paragraph17 => .satisfied
+      | some true, some .other => .notApplicable
+      | some true, none => .unresolved
+      | none, _ => .unresolved
+  | _ => .notApplicable
 
 def article19Paragraph5Assessment
     (formation : Paragraph5Case)
@@ -1437,6 +1472,19 @@ def article19Paragraph5Assessment
 
 
 
+def article19_p5_known_scope_case : Paragraph5Case :=
+  { precinctKey := "p5-known"
+    site := .hospital
+    formationByCommissionProvidedByLaw := some true
+    commissionDeterminedPrecinctTerm := some true
+    daysBeforeFirstVotingDay := some 30
+    exceptionalCase := some false
+    higherCommissionAgreement := none
+    districtAssignedByLocationOrShipRegistration := some true
+    subjectOrLocalElectionOrReferendum := some true
+    usesSubjectLawAlternativeDistrictProcedure := some false
+    subjectLawEstablishesAlternativeDistrictProcedure := none }
+
 theorem article19_p5_facts_must_share_the_precinct_identifier :
     article19Paragraph5Assessment
       { site := .hospital
@@ -1447,17 +1495,17 @@ theorem article19_p5_facts_must_share_the_precinct_identifier :
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none }
       { site := .hospital
         precinctKey := "precinct-B"
-        formedByHigherCommission := false
+        formedByHigherCommission := some false
         consent := .other
         consentObtained := none }
       { site := .hospital
         precinctKey := "precinct-A"
-        formedBySubjectElectionCommission := false
+        formedBySubjectElectionCommission := some false
         statutoryVotingGround := none } = .unresolved := by
   rfl
 
@@ -1472,17 +1520,17 @@ theorem article19_p5_mismatched_site_facts_remain_unresolved :
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none }
       { site := .shipAtSeaOnVotingDay
         precinctKey := "article19-test-precinct"
-        formedByHigherCommission := true
+        formedByHigherCommission := some true
         consent := .shipCaptainOrShipowner
         consentObtained := some true }
       { site := .hospital
         precinctKey := "article19-test-precinct"
-        formedBySubjectElectionCommission := false
+        formedBySubjectElectionCommission := some false
         statutoryVotingGround := none } = .unresolved := by
   rfl
 
@@ -1497,8 +1545,8 @@ theorem article19_p5_normal_route_requires_thirty_days :
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied ∧
     paragraph5TimingAssessment
       { site := .hospital
@@ -1509,8 +1557,8 @@ theorem article19_p5_normal_route_requires_thirty_days :
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
   decide
 
@@ -1524,8 +1572,8 @@ theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
         exceptionalCase := some true
         higherCommissionAgreement := some true
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied ∧
     paragraph5TimingAssessment
       { site := .shipAtSeaOnVotingDay
@@ -1536,8 +1584,8 @@ theorem article19_p5_exceptional_route_requires_three_days_and_agreement :
         exceptionalCase := some true
         higherCommissionAgreement := some true
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
   decide
 
@@ -1551,8 +1599,8 @@ theorem article19_p5_unknown_exception_with_impossible_deadline_is_violated :
         exceptionalCase := none
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
   rfl
 
@@ -1566,8 +1614,8 @@ theorem article19_p5_unknown_exception_with_failed_agreement_and_short_deadline_
         exceptionalCase := none
         higherCommissionAgreement := some false
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
   rfl
 
@@ -1581,8 +1629,8 @@ theorem article19_p5_unknown_exception_with_short_deadline_and_agreement_is_unre
         exceptionalCase := none
         higherCommissionAgreement := some true
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .unresolved := by
   rfl
 
@@ -1596,8 +1644,8 @@ theorem article19_p5_unknown_exception_with_thirty_days_and_agreement_is_satisfi
         exceptionalCase := none
         higherCommissionAgreement := some true
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .satisfied := by
   rfl
 
@@ -1611,8 +1659,8 @@ theorem article19_p5_unknown_exception_with_thirty_days_without_agreement_is_unr
         exceptionalCase := none
         higherCommissionAgreement := some false
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .unresolved := by
   rfl
 
@@ -1626,8 +1674,8 @@ theorem article19_p5_unknown_days_before_voting_with_confirmed_exception_is_unre
         exceptionalCase := some true
         higherCommissionAgreement := some true
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .unresolved := by
   rfl
 
@@ -1635,7 +1683,7 @@ theorem article19_p5_matching_site_consent_is_required :
     article19Paragraph5HigherCommissionAssessment
       { site := .shipAtSeaOnVotingDay
         precinctKey := "article19-test-precinct"
-        formedByHigherCommission := true
+        formedByHigherCommission := some true
         consent := .shipCaptainOrShipowner
         consentObtained := some false } = .violated := by
   rfl
@@ -1644,7 +1692,7 @@ theorem article19_p5_detention_route_is_limited_to_enumerated_voting_procedures 
     article19Paragraph5DetentionAssessment
       { site := .detentionFacility
         precinctKey := "article19-test-precinct"
-        formedBySubjectElectionCommission := true
+        formedBySubjectElectionCommission := some true
         statutoryVotingGround := some .other } = .notApplicable := by
   rfl
 
@@ -1659,7 +1707,7 @@ structure Paragraph51Case where
   organizingSubjectCommissionMakesDecision : Option Bool
   precinctOutsideSubjectTerritory : Option Bool
   votersHaveActiveRightThere : Option Bool
-  territorialCommissionCount : Nat
+  territorialCommissionCount : Option Nat
   territorialCommissionsDirectPrecinctCommissions : Option Bool
   cecPrecinctFormationRulesSettled : Option Bool
   cecPrecinctCommissionFormationOrAssignmentRulesSettled : Option Bool
@@ -1671,11 +1719,12 @@ structure Paragraph51Case where
   deriving Repr
 
 def paragraph51TerritorialCommissionAssessment (caseData : Paragraph51Case) : Assessment :=
-  if caseData.territorialCommissionCount = 0 then
-    .notApplicable
-  else
-    allRequired
-      [ caseData.territorialCommissionsDirectPrecinctCommissions ]
+  match caseData.territorialCommissionCount with
+  | none => .unresolved
+  | some 0 => .notApplicable
+  | some _ =>
+      allRequired
+        [ caseData.territorialCommissionsDirectPrecinctCommissions ]
 
 def paragraph51CecRegulationAssessment (caseData : Paragraph51Case) : Assessment :=
   allRequired
@@ -1711,13 +1760,112 @@ def article19Paragraph5_1Assessment (caseData : Paragraph51Case) : Assessment :=
         , assessmentAsRequiredFact (paragraph51CecRegulationAssessment caseData)
         ]
 
+theorem article19_p5_unknown_site_is_unresolved :
+    article19Paragraph5FormationAssessment
+      { article19_p5_known_scope_case with site := .unknown } = .unresolved := by
+  rfl
+
+theorem article19_p5_unknown_alternative_procedure_choice_is_unresolved :
+    article19Paragraph5DistrictAssignmentAssessment
+      { article19_p5_known_scope_case with
+        usesSubjectLawAlternativeDistrictProcedure := none
+        districtAssignedByLocationOrShipRegistration := some true
+        subjectOrLocalElectionOrReferendum := some true
+        subjectLawEstablishesAlternativeDistrictProcedure := some false } = .unresolved := by
+  rfl
+
+theorem article19_p5_unknown_election_scope_with_alternative_procedure_is_unresolved :
+    article19Paragraph5DistrictAssignmentAssessment
+      { article19_p5_known_scope_case with
+        usesSubjectLawAlternativeDistrictProcedure := some true
+        subjectOrLocalElectionOrReferendum := none
+        subjectLawEstablishesAlternativeDistrictProcedure := some true } = .unresolved := by
+  rfl
+
+theorem article19_p5_unknown_higher_commission_formation_is_unresolved_for_consent_site :
+    article19Paragraph5HigherCommissionAssessment
+      { precinctKey := "p5-remote"
+        site := .hardToReachOrRemoteArea
+        formedByHigherCommission := none
+        consent := .remoteFacilityManager
+        consentObtained := some true } = .unresolved := by
+  rfl
+
+theorem article19_p5_confirmed_no_higher_commission_is_not_applicable :
+    article19Paragraph5HigherCommissionAssessment
+      { precinctKey := "p5-remote"
+        site := .hardToReachOrRemoteArea
+        formedByHigherCommission := some false
+        consent := .remoteFacilityManager
+        consentObtained := none } = .notApplicable := by
+  rfl
+
+theorem article19_p5_unknown_consent_type_is_unresolved :
+    article19Paragraph5HigherCommissionAssessment
+      { precinctKey := "p5-remote"
+        site := .hardToReachOrRemoteArea
+        formedByHigherCommission := some true
+        consent := .unknown
+        consentObtained := none } = .unresolved := by
+  rfl
+
+theorem article19_p5_unknown_detention_commission_formation_is_unresolved :
+    article19Paragraph5DetentionAssessment
+      { precinctKey := "p5-detention"
+        site := .detentionFacility
+        formedBySubjectElectionCommission := none
+        statutoryVotingGround := some .article64Paragraph17 } = .unresolved := by
+  rfl
+
+theorem article19_p5_non_detention_site_is_not_applicable_when_commission_unknown :
+    article19Paragraph5DetentionAssessment
+      { precinctKey := "p5-hospital"
+        site := .hospital
+        formedBySubjectElectionCommission := none
+        statutoryVotingGround := none } = .notApplicable := by
+  rfl
+
+theorem article19_p51_unknown_territorial_commission_count_is_unresolved :
+    paragraph51TerritorialCommissionAssessment
+      { electionToSubjectPublicAuthority := some true
+        organizingSubjectCommissionMakesDecision := some true
+        precinctOutsideSubjectTerritory := some true
+        votersHaveActiveRightThere := some true
+        territorialCommissionCount := none
+        territorialCommissionsDirectPrecinctCommissions := none
+        cecPrecinctFormationRulesSettled := some true
+        cecPrecinctCommissionFormationOrAssignmentRulesSettled := some true
+        cecVoterListPreparationRulesSettled := some true
+        cecVotingProtocolsOrOutcomeDataRulesSettled := some true
+        cecVotingOutcomeProcessingRulesSettled := some true
+        cecElectionResultDeterminationRulesSettled := some true
+        cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := some true } = .unresolved := by
+  rfl
+
+theorem article19_p51_known_zero_territorial_commissions_is_not_applicable :
+    paragraph51TerritorialCommissionAssessment
+      { electionToSubjectPublicAuthority := some true
+        organizingSubjectCommissionMakesDecision := some true
+        precinctOutsideSubjectTerritory := some true
+        votersHaveActiveRightThere := some true
+        territorialCommissionCount := some 0
+        territorialCommissionsDirectPrecinctCommissions := none
+        cecPrecinctFormationRulesSettled := some true
+        cecPrecinctCommissionFormationOrAssignmentRulesSettled := some true
+        cecVoterListPreparationRulesSettled := some true
+        cecVotingProtocolsOrOutcomeDataRulesSettled := some true
+        cecVotingOutcomeProcessingRulesSettled := some true
+        cecElectionResultDeterminationRulesSettled := some true
+        cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled := some true } = .notApplicable := by
+  rfl
+
 theorem article19_p51_out_of_subject_precinct_requires_active_right :
     article19Paragraph5_1Assessment
       { electionToSubjectPublicAuthority := some true
         organizingSubjectCommissionMakesDecision := some true
         precinctOutsideSubjectTerritory := some true
         votersHaveActiveRightThere := some false
-        territorialCommissionCount := 0
+        territorialCommissionCount := some 0
         territorialCommissionsDirectPrecinctCommissions := none
         cecPrecinctFormationRulesSettled := none
         cecPrecinctCommissionFormationOrAssignmentRulesSettled := none
@@ -1734,7 +1882,7 @@ theorem article19_p51_is_not_applicable_outside_its_subject_election_scope :
         organizingSubjectCommissionMakesDecision := some false
         precinctOutsideSubjectTerritory := some true
         votersHaveActiveRightThere := some false
-        territorialCommissionCount := 0
+        territorialCommissionCount := some 0
         territorialCommissionsDirectPrecinctCommissions := some false
         cecPrecinctFormationRulesSettled := some false
         cecPrecinctCommissionFormationOrAssignmentRulesSettled := some false
@@ -1748,7 +1896,7 @@ theorem article19_p51_is_not_applicable_outside_its_subject_election_scope :
         organizingSubjectCommissionMakesDecision := some false
         precinctOutsideSubjectTerritory := some false
         votersHaveActiveRightThere := some false
-        territorialCommissionCount := 0
+        territorialCommissionCount := some 0
         territorialCommissionsDirectPrecinctCommissions := some false
         cecPrecinctFormationRulesSettled := some false
         cecPrecinctCommissionFormationOrAssignmentRulesSettled := some false
@@ -1765,7 +1913,7 @@ theorem article19_p51_unknown_scope_remains_unresolved :
         organizingSubjectCommissionMakesDecision := some true
         precinctOutsideSubjectTerritory := none
         votersHaveActiveRightThere := some true
-        territorialCommissionCount := 0
+        territorialCommissionCount := some 0
         territorialCommissionsDirectPrecinctCommissions := none
         cecPrecinctFormationRulesSettled := some true
         cecPrecinctCommissionFormationOrAssignmentRulesSettled := some true
@@ -1783,7 +1931,7 @@ theorem article19_p51_territorial_commission_is_optional :
         organizingSubjectCommissionMakesDecision := some true
         precinctOutsideSubjectTerritory := some true
         votersHaveActiveRightThere := some true
-        territorialCommissionCount := 0
+        territorialCommissionCount := some 0
         territorialCommissionsDirectPrecinctCommissions := none
         cecPrecinctFormationRulesSettled := none
         cecPrecinctCommissionFormationOrAssignmentRulesSettled := none
@@ -1805,8 +1953,8 @@ theorem article19_p5_formation_requires_a_commission_determined_term :
         exceptionalCase := some false
         higherCommissionAgreement := none
         districtAssignedByLocationOrShipRegistration := some true
-        subjectOrLocalElectionOrReferendum := false
-        usesSubjectLawAlternativeDistrictProcedure := false
+        subjectOrLocalElectionOrReferendum := some false
+        usesSubjectLawAlternativeDistrictProcedure := some false
         subjectLawEstablishesAlternativeDistrictProcedure := none } = .violated := by
   rfl
 
@@ -1817,7 +1965,7 @@ theorem article19_p51_requires_each_delegated_procedure_to_be_settled :
         organizingSubjectCommissionMakesDecision := some true
         precinctOutsideSubjectTerritory := some true
         votersHaveActiveRightThere := some true
-        territorialCommissionCount := 0
+        territorialCommissionCount := some 0
         territorialCommissionsDirectPrecinctCommissions := none
         cecPrecinctFormationRulesSettled := some true
         cecPrecinctCommissionFormationOrAssignmentRulesSettled := some true

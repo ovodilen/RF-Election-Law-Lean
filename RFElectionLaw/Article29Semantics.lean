@@ -161,7 +161,6 @@ def article29NotFact : Option Bool → Option Bool
   | some false => some true
   | none => none
 
-/-- A conditional duty is inactive only when its trigger is known false. -/
 /-- A conditional duty is inactive when its trigger is known false.
 When the trigger is unknown but compliance is established, the conditional
 requirement is still satisfied; a known failure with an unknown trigger stays
@@ -1911,7 +1910,6 @@ theorem article29_p16_1_other_permanent_commission_guarantees_are_regional :
         subjectLawEstablishesEquivalentGuarantees := some true } = .satisfied := by
   rfl
 
-e
 /-! Unknown event evidence remains unresolved across optional Article 29
 powers and conditional safeguards. These examples prevent missing records
 from being interpreted as confirmed non-occurrence. -/

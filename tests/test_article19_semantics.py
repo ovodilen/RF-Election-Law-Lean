@@ -296,6 +296,84 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
                     actual_line, expected.getvalue().rstrip("\r\n")
                 )
 
+    def test_article19_p21_unknown_numeric_evidence_is_not_collapsed(self):
+        source = self.read("RFElectionLaw/Article19Semantics.lean")
+        start = source.index("structure Paragraph21GroundFacts where")
+        end = source.index("def paragraph21aGround", start)
+        fields = source[start:end]
+        self.assertIn("registeredEligibleParticipantsOnPrecinct : Option Nat", fields)
+        self.assertIn("participantsBeforeReduction : Option Nat", fields)
+        self.assertIn("participantsAfterReduction : Option Nat", fields)
+        self.assertIn(
+            "def paragraph21bGround (registeredParticipants : Option Nat) : Option Bool",
+            source,
+        )
+        self.assertIn("(beforeReduction afterReduction : Option Nat) : Option Bool", source)
+        for theorem in (
+            "article19_p21b_thresholds_are_exact",
+            "article19_p21b_unknown_population_is_unresolved",
+            "article19_p21c_requires_reduction_to_exactly_fifteen_hundred",
+            "article19_p21c_unknown_counts_are_unresolved",
+            "article19_p21c_known_wrong_final_count_is_false_with_unknown_start",
+            "article19_p21c_known_insufficient_start_is_false_with_unknown_final",
+            "article19_p21_aggregate_unknown_thresholds_stay_unresolved",
+            "article19_p21_aggregate_known_false_final_count_is_not_a_ground",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p21_rule_records_match_csv_inputs(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article19-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        csv_text = (ROOT / "results" / "article19-rules.csv").read_text(
+            encoding="utf-8-sig"
+        )
+        csv_rows = list(csv.DictReader(csv_text.splitlines()))
+        expected_inputs = {
+            "article-19/paragraph-2.1": (
+                "registeredEligibleParticipantsOnPrecinct",
+                "participantsBeforeReduction",
+                "participantsAfterReduction",
+            ),
+            "article-19/paragraph-2.1.b": (
+                "registeredEligibleParticipantsOnPrecinct",
+            ),
+            "article-19/paragraph-2.1.c": (
+                "participantsBeforeReduction",
+                "participantsAfterReduction",
+            ),
+        }
+        for provision_id, names in expected_inputs.items():
+            with self.subTest(provision_id=provision_id):
+                rule = next(item for item in rules if item["provision_id"] == provision_id)
+                formal = rule["formal_rule"]
+                for name in names:
+                    self.assertIn(name, formal["inputs"])
+                csv_rule = next(
+                    row for row in csv_rows
+                    if row["provision_id"] == provision_id
+                )
+                self.assertEqual(json.loads(csv_rule["formal_rule"]), formal)
+                expected = io.StringIO(newline="")
+                writer = csv.DictWriter(
+                    expected,
+                    fieldnames=list(csv_rows[0]),
+                    lineterminator="\\r\\n",
+                )
+                writer.writerow(csv_rule)
+                actual_line = next(
+                    line for line in csv_text.splitlines()
+                    if line.startswith(f"{rule['rule_id']},")
+                )
+                self.assertEqual(
+                    actual_line, expected.getvalue().rstrip("\\r\\n")
+                )
+
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (
@@ -330,6 +408,12 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p2_inapplicable_paragraph24_does_not_authorize_oversized_precinct",
             "article19_p21b_thresholds_are_exact",
             "article19_p21c_requires_reduction_to_exactly_fifteen_hundred",
+            "article19_p21b_unknown_population_is_unresolved",
+            "article19_p21c_unknown_counts_are_unresolved",
+            "article19_p21c_known_wrong_final_count_is_false_with_unknown_start",
+            "article19_p21c_known_insufficient_start_is_false_with_unknown_final",
+            "article19_p21_aggregate_unknown_thresholds_stay_unresolved",
+            "article19_p21_aggregate_known_false_final_count_is_not_a_ground",
             "article19_p22_exceptional_boundary_is_seventy_days",
             "article19_p23_federal_campaign_prohibits_triggered_decision",
             "article19_p23_requires_the_selected_21c_ground",

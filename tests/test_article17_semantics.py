@@ -58,6 +58,7 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
             "article17Paragraph7Assessment",
             "article17Paragraph7_1Assessment",
             "article17Paragraph8Assessment",
+            "applicantIsRussianCitizen" if False else "isRussianCitizen",
             "article17Paragraph9Assessment",
             "article17Paragraph10Assessment",
             "article17Paragraph10DuplicateCorrectionAssessment",
@@ -83,6 +84,26 @@ class Article17ExecutableSemanticsTests(unittest.TestCase):
         for declaration in declarations:
             with self.subTest(declaration=declaration):
                 self.assertIn(f"def {declaration}", source)
+
+    def test_article17_p8_checks_citizenship_suffrage_and_application_mode(self):
+        source = self.read("RFElectionLaw/Article17Semantics.lean")
+        for declaration in (
+            "article17_permission_unknown_action_without_trigger_stays_unresolved",
+            "article17_p8_foreign_citizen_cannot_use_overseas_list_permission",
+            "article17_p8_applicant_without_active_right_cannot_use_permission",
+            "article17_p8_unknown_citizenship_stays_unresolved",
+            "article17_p8_unknown_active_right_stays_unresolved",
+            "article17_p8_written_application_before_voting_permits_list",
+            "article17_p8_oral_application_on_voting_day_requires_appearance",
+            "article17_p8_oral_application_on_voting_day_after_appearance_permits_list",
+        ):
+            with self.subTest(declaration=declaration):
+                self.assertIn(f"theorem {declaration}", source)
+        p8_start = source.index("structure Paragraph8Case")
+        p8_end = source.index("def article17Paragraph8Assessment", p8_start)
+        paragraph8_case = source[p8_start:p8_end]
+        self.assertIn("isRussianCitizen : Option Bool", paragraph8_case)
+        self.assertIn("hasActiveRight : Option Bool", paragraph8_case)
 
     def test_numeric_deadlines_and_transition_scope_are_explicit(self):
         source = self.read("RFElectionLaw/Article17Semantics.lean")

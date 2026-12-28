@@ -1407,6 +1407,7 @@ publication deadline. For special precincts under paragraphs 3/5, the
 procedure for communicating information is established by law. -/
 
 inductive PublicationPlace where
+  | unknown
   | municipalDistrict
   | municipalOkrug
   | urbanOkrug
@@ -1415,6 +1416,7 @@ inductive PublicationPlace where
   deriving BEq, DecidableEq, Repr
 
 inductive PublicationAuthority where
+  | unknown
   | headOfNamedLocalAdministration
   | headOfFederalCityTerritorialExecutive
   | headOfSettlementLocalAdministration
@@ -1422,6 +1424,7 @@ inductive PublicationAuthority where
   deriving BEq, DecidableEq, Repr
 
 inductive PrecinctAreaDescription where
+  | unknown
   | partOfSettlement
   | wholeSettlements
   deriving BEq, DecidableEq, Repr
@@ -1447,6 +1450,8 @@ structure Paragraph7Case where
 
 def paragraph7AuthorityAllowed (caseData : Paragraph7Case) : Option Bool :=
   match caseData.authority, caseData.place with
+  | .unknown, _ => none
+  | _, .unknown => none
   | .headOfNamedLocalAdministration, .municipalDistrict => caseData.authorityCorrespondsToTerritory
   | .headOfNamedLocalAdministration, .municipalOkrug => caseData.authorityCorrespondsToTerritory
   | .headOfNamedLocalAdministration, .urbanOkrug => caseData.authorityCorrespondsToTerritory
@@ -1463,6 +1468,7 @@ def paragraph7AuthorityAllowed (caseData : Paragraph7Case) : Option Bool :=
 
 def paragraph7GeographicDescriptionAllowed (caseData : Paragraph7Case) : Option Bool :=
   match caseData.areaDescription with
+  | .unknown => none
   | .partOfSettlement => caseData.precinctBoundariesPublished
   | .wholeSettlements => caseData.listOfSettlementsPublished
 
@@ -1671,6 +1677,66 @@ theorem article19_p7_unknown_publication_deadline_is_unresolved :
         votingPremisesPublished := some true
         publicationMade := some true
         daysBeforeVoting := none
+        paragraph3Or5SpecialPrecinctsPresent := some false
+        legalProcedureForCommunicatingSpecialInformationExists := none
+        specialInformationDeliveryFollowsStatutoryProcedure := none } = .unresolved := by
+  rfl
+
+theorem article19_p7_unknown_publication_place_is_unresolved :
+    article19Paragraph7Assessment
+      { place := .unknown
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := some false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := some true
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := some 40
+        paragraph3Or5SpecialPrecinctsPresent := some false
+        legalProcedureForCommunicatingSpecialInformationExists := none
+        specialInformationDeliveryFollowsStatutoryProcedure := none } = .unresolved := by
+  rfl
+
+theorem article19_p7_unknown_publication_authority_is_unresolved :
+    article19Paragraph7Assessment
+      { place := .municipalDistrict
+        authority := .unknown
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := some false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .partOfSettlement
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := some true
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := some 40
+        paragraph3Or5SpecialPrecinctsPresent := some false
+        legalProcedureForCommunicatingSpecialInformationExists := none
+        specialInformationDeliveryFollowsStatutoryProcedure := none } = .unresolved := by
+  rfl
+
+theorem article19_p7_unknown_geographic_description_type_is_unresolved :
+    article19Paragraph7Assessment
+      { place := .municipalDistrict
+        authority := .headOfNamedLocalAdministration
+        subjectLawAuthorizesFederalCityExecutive := none
+        electionToSettlementLocalGovernment := some false
+        authorityCorrespondsToTerritory := some true
+        areaDescription := .unknown
+        precinctBoundariesPublished := some true
+        listOfSettlementsPublished := some true
+        precinctNumbersPublished := some true
+        precinctCommissionLocationsPublished := some true
+        votingPremisesPublished := some true
+        publicationMade := some true
+        daysBeforeVoting := some 40
         paragraph3Or5SpecialPrecinctsPresent := some false
         legalProcedureForCommunicatingSpecialInformationExists := none
         specialInformationDeliveryFollowsStatutoryProcedure := none } = .unresolved := by

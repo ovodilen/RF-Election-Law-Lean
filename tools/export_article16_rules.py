@@ -181,6 +181,7 @@ def export_rules(root: Path = ROOT) -> dict:
             "Calendar intervals are represented as externally checked reporting-frequency facts; this module does not calculate calendar months.",
             "The model does not implement Federal Law No. 143-FZ, the CEC regulation on the state registration system, or internal GAS Vybory procedures.",
             "Personal-data fields are modelled only as completeness predicates; no personal data is stored in this rule dataset.",
+            "The federal-city territorial executive recipient under Article 16(5) is a separate route; city-law designation and correspondence to the reporting body's location are external evidence and are not inferred from municipality names.",
         ],
     }
     (root / "results" / "article16-summary.json").write_text(

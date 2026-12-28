@@ -143,6 +143,12 @@ class Articles13To16EvidenceSemanticsTests(unittest.TestCase):
             "def paragraph12Assessment",
             "article16_p5_no_reportable_event_is_not_applicable",
             "article16_p5_known_missing_document_number_is_violated",
+            "article16_p5_city_recipient_without_subject_law_is_violated",
+            "article16_p5_city_recipient_unknown_subject_law_stays_unresolved",
+            "article16_p5_city_recipient_wrong_location_is_violated",
+            "article16_p5_city_recipient_unknown_location_stays_unresolved",
+            "article16_p5_city_recipient_with_law_and_matching_location_is_satisfied",
+            "article16_p5_ordinary_local_authority_needs_no_city_conditions",
             "article16_p9_no_information_from_paragraphs5_to8_is_not_applicable",
             "article16_p12_unknown_person_status_is_not_assumed",
         ):

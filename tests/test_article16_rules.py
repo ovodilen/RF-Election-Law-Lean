@@ -58,8 +58,25 @@ class Article16RulesTests(unittest.TestCase):
             formal["recipients"],
             [
                 "Central Election Commission",
-                "local authority by place of the reporting body's location",
-                "both",
+                "head of the local administration",
+                "head of the federal-city territorial executive authority only where federal-city law provides that route and the authority corresponds to the reporting body's location",
+                "Central Election Commission and head of the local administration",
+                "Central Election Commission and the federal-city territorial executive authority subject to both federal-city conditions",
+            ],
+        )
+        self.assertIn(
+            "federalCitySubjectLawProvidesTerritorialExecutiveAuthority",
+            formal["inputs"],
+        )
+        self.assertIn(
+            "federalCityTerritorialExecutiveAuthorityMatchesSendingOrganLocation",
+            formal["inputs"],
+        )
+        self.assertEqual(
+            formal["recipientConditions"]["federalCityTerritorialExecutiveAuthority"],
+            [
+                "provided by the law of the federal city",
+                "selected for the reporting body's location",
             ],
         )
         self.assertIn("identityDocumentNumber", formal["requiredPersonalData"])
@@ -126,6 +143,11 @@ class Article16RulesTests(unittest.TestCase):
             self.assertEqual(summary["rule_count"], 13)
             self.assertEqual(
                 summary["status_counts"]["provisional_formalization"], 13
+            )
+            self.assertEqual(summary["lean_declaration_references"], 67)
+            self.assertTrue(
+                any("federal-city territorial executive recipient" in item
+                    for item in summary["limitations"])
             )
             self.assertFalse(summary["source_authenticated_by_tls"])
             self.assertEqual(summary["repository_copy_file_count"], 1)

@@ -116,6 +116,9 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p7_special_information_must_follow_legal_procedure",
             "article19_p7_unknown_special_information_compliance_is_unresolved",
             "article19_p7_no_special_precincts_do_not_require_special_communication_proof",
+            "article19_p7_unknown_special_precinct_scope_without_proof_is_unresolved",
+            "article19_p7_unknown_special_precinct_scope_with_missing_procedure_is_unresolved",
+            "article19_p7_unknown_special_precinct_scope_with_procedure_compliance_is_satisfied",
             "article19_transition_cutoff_is_strict",
             "article19_transition_rejects_invalid_calendar_date",
             "article19_transition_note_does_not_infer_referendum_rule",
@@ -130,6 +133,10 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         p7_end = source.index("def article19Paragraph7Assessment", p7_start)
         paragraph7_case = source[p7_start:p7_end]
         self.assertIn(
+            "paragraph3Or5SpecialPrecinctsPresent : Option Bool",
+            paragraph7_case,
+        )
+        self.assertIn(
             "legalProcedureForCommunicatingSpecialInformationExists : Option Bool",
             paragraph7_case,
         )
@@ -142,6 +149,9 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p7_special_information_must_follow_legal_procedure",
             "article19_p7_unknown_special_information_compliance_is_unresolved",
             "article19_p7_no_special_precincts_do_not_require_special_communication_proof",
+            "article19_p7_unknown_special_precinct_scope_without_proof_is_unresolved",
+            "article19_p7_unknown_special_precinct_scope_with_missing_procedure_is_unresolved",
+            "article19_p7_unknown_special_precinct_scope_with_procedure_compliance_is_satisfied",
         ):
             with self.subTest(theorem=theorem):
                 self.assertIn(f"theorem {theorem}", source)

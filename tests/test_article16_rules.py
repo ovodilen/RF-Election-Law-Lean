@@ -58,8 +58,25 @@ class Article16RulesTests(unittest.TestCase):
             formal["recipients"],
             [
                 "Central Election Commission",
-                "local authority by place of the reporting body's location",
-                "both",
+                "head of the local administration",
+                "head of the federal-city territorial executive authority only where federal-city law provides that route and the authority corresponds to the reporting body's location",
+                "Central Election Commission and head of the local administration",
+                "Central Election Commission and the federal-city territorial executive authority subject to both federal-city conditions",
+            ],
+        )
+        self.assertIn(
+            "federalCitySubjectLawProvidesTerritorialExecutiveAuthority",
+            formal["inputs"],
+        )
+        self.assertIn(
+            "federalCityTerritorialExecutiveAuthorityMatchesSendingOrganLocation",
+            formal["inputs"],
+        )
+        self.assertEqual(
+            formal["recipientConditions"]["federalCityTerritorialExecutiveAuthority"],
+            [
+                "provided by the law of the federal city",
+                "selected for the reporting body's location",
             ],
         )
         self.assertIn("identityDocumentNumber", formal["requiredPersonalData"])

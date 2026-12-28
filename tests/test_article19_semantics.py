@@ -380,6 +380,151 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
                     actual_line, expected.getvalue().rstrip("\r\n")
                 )
 
+    def test_article19_p5_p51_unknown_applicability_is_not_collapsed(self):
+        source = self.read("RFElectionLaw/Article19Semantics.lean")
+        site_start = source.index("inductive SpecialPrecinctSite where")
+        site_end = source.index("def specialPrecinctSiteListed", site_start)
+        self.assertIn("| unknown", source[site_start:site_end])
+        listed_start = source.index("def specialPrecinctSiteListed")
+        listed_end = source.index("structure Paragraph5Case", listed_start)
+        self.assertIn("SpecialPrecinctSite) : Option Bool", source[listed_start:listed_end])
+
+        p5_start = source.index("structure Paragraph5Case where")
+        p5_end = source.index("def paragraph5TimingAssessment", p5_start)
+        p5_fields = source[p5_start:p5_end]
+        self.assertIn("subjectOrLocalElectionOrReferendum : Option Bool", p5_fields)
+        self.assertIn("usesSubjectLawAlternativeDistrictProcedure : Option Bool", p5_fields)
+
+        higher_start = source.index("structure Paragraph5HigherCommissionCase where")
+        higher_end = source.index("def article19Paragraph5HigherCommissionAssessment", higher_start)
+        higher_fields = source[higher_start:higher_end]
+        self.assertIn("formedByHigherCommission : Option Bool", higher_fields)
+        self.assertIn("| unknown", source[source.index("inductive HigherCommissionSiteConsent"):higher_start])
+
+        detention_start = source.index("structure Paragraph5DetentionCase where")
+        detention_end = source.index("def article19Paragraph5DetentionAssessment", detention_start)
+        self.assertIn("formedBySubjectElectionCommission : Option Bool", source[detention_start:detention_end])
+
+        p51_start = source.index("structure Paragraph51Case where")
+        p51_end = source.index("def paragraph51TerritorialCommissionAssessment", p51_start)
+        self.assertIn("territorialCommissionCount : Option Nat", source[p51_start:p51_end])
+
+        for theorem in (
+            "article19_p5_facts_must_share_the_precinct_identifier",
+            "article19_p5_mismatched_site_facts_remain_unresolved",
+            "article19_p5_normal_route_requires_thirty_days",
+            "article19_p5_exceptional_route_requires_three_days_and_agreement",
+            "article19_p5_unknown_exception_with_impossible_deadline_is_violated",
+            "article19_p5_unknown_exception_with_failed_agreement_and_short_deadline_is_violated",
+            "article19_p5_unknown_exception_with_short_deadline_and_agreement_is_unresolved",
+            "article19_p5_unknown_exception_with_thirty_days_and_agreement_is_satisfied",
+            "article19_p5_unknown_exception_with_thirty_days_without_agreement_is_unresolved",
+            "article19_p5_unknown_days_before_voting_with_confirmed_exception_is_unresolved",
+            "article19_p5_matching_site_consent_is_required",
+            "article19_p5_detention_route_is_limited_to_enumerated_voting_procedures",
+            "article19_p5_unlisted_known_site_is_not_applicable",
+            "article19_p5_unknown_site_with_known_no_higher_commission_is_not_applicable",
+            "article19_p5_unknown_site_with_known_no_subject_commission_is_not_applicable",
+            "article19_p5_aggregate_unknown_site_is_unresolved",
+            "article19_p5_aggregate_unlisted_site_is_not_applicable",
+            "article19_p5_unknown_site_is_unresolved",
+            "article19_p5_unknown_alternative_procedure_choice_is_unresolved",
+            "article19_p5_unknown_election_scope_with_alternative_procedure_is_unresolved",
+            "article19_p5_unknown_higher_commission_formation_is_unresolved_for_consent_site",
+            "article19_p5_confirmed_no_higher_commission_is_not_applicable",
+            "article19_p5_unknown_consent_type_is_unresolved",
+            "article19_p5_unknown_detention_commission_formation_is_unresolved",
+            "article19_p5_non_detention_site_is_not_applicable_when_commission_unknown",
+            "article19_p51_unknown_territorial_commission_count_is_unresolved",
+            "article19_p51_known_zero_territorial_commissions_is_not_applicable",
+            "article19_p51_positive_territorial_commission_with_unknown_direction_is_unresolved",
+            "article19_p51_positive_territorial_commission_not_directed_is_violated",
+            "article19_p51_out_of_subject_precinct_requires_active_right",
+            "article19_p51_is_not_applicable_outside_its_subject_election_scope",
+            "article19_p51_unknown_scope_remains_unresolved",
+            "article19_p51_territorial_commission_is_optional",
+            "article19_p5_formation_requires_a_commission_determined_term",
+            "article19_p51_requires_each_delegated_procedure_to_be_settled",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p5_p51_rule_records_match_csv_inputs(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article19-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        csv_text = (ROOT / "results" / "article19-rules.csv").read_text(
+            encoding="utf-8-sig"
+        )
+        csv_rows = list(csv.DictReader(csv_text.splitlines()))
+        expected_inputs = {
+            "article-19/paragraph-5": (
+                "precinctKey",
+                "site",
+                "formationByCommissionProvidedByLaw",
+                "commissionDeterminedPrecinctTerm",
+                "daysBeforeFirstVotingDay",
+                "exceptionalCase",
+                "higherCommissionAgreement",
+                "districtAssignedByLocationOrShipRegistration",
+                "subjectOrLocalElectionOrReferendum",
+                "usesSubjectLawAlternativeDistrictProcedure",
+                "subjectLawEstablishesAlternativeDistrictProcedure",
+                "formedByHigherCommission",
+                "consent",
+                "consentObtained",
+                "formedBySubjectElectionCommission",
+                "statutoryVotingGround",
+            ),
+            "article-19/paragraph-5.1": (
+                "electionToSubjectPublicAuthority",
+                "organizingSubjectCommissionMakesDecision",
+                "precinctOutsideSubjectTerritory",
+                "votersHaveActiveRightThere",
+                "territorialCommissionCount",
+                "territorialCommissionsDirectPrecinctCommissions",
+                "cecPrecinctFormationRulesSettled",
+                "cecPrecinctCommissionFormationOrAssignmentRulesSettled",
+                "cecVoterListPreparationRulesSettled",
+                "cecVotingProtocolsOrOutcomeDataRulesSettled",
+                "cecVotingOutcomeProcessingRulesSettled",
+                "cecElectionResultDeterminationRulesSettled",
+                "cecOtherVotingFeaturesIncludingEarlyVotingRulesSettled",
+            ),
+        }
+        semantic_modules = {
+            "article-19/paragraph-5": "RFElectionLaw.Article19Semantics",
+            "article-19/paragraph-5.1": "RFElectionLaw.Article19Semantics",
+        }
+        for provision_id, names in expected_inputs.items():
+            with self.subTest(provision_id=provision_id):
+                rule = next(item for item in rules if item["provision_id"] == provision_id)
+                self.assertEqual(rule["lean"]["module"], "RFElectionLaw.Article19")
+                self.assertEqual(rule["lean"]["semantic_module"], semantic_modules[provision_id])
+                self.assertTrue(rule["lean"]["declarations"])
+                self.assertTrue(rule["lean"]["semantic_declarations"])
+                formal = rule["formal_rule"]
+                for name in names:
+                    self.assertIn(name, formal["inputs"])
+                csv_rule = next(row for row in csv_rows if row["provision_id"] == provision_id)
+                self.assertEqual(json.loads(csv_rule["formal_rule"]), formal)
+                self.assertEqual(csv_rule["lean_module"], rule["lean"]["module"])
+                self.assertEqual(csv_rule["lean_declarations"], ";".join(rule["lean"]["declarations"]))
+                expected = io.StringIO(newline="")
+                writer = csv.DictWriter(
+                    expected,
+                    fieldnames=list(csv_rows[0]),
+                    lineterminator="\\r\\n",
+                )
+                writer.writerow(csv_rule)
+                actual_line = next(line for line in csv_text.splitlines()
+                                   if line.startswith(f"{rule['rule_id']},"))
+                self.assertEqual(actual_line, expected.getvalue().rstrip("\\r\\n"))
+
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (
@@ -438,6 +583,26 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p51_out_of_subject_precinct_requires_active_right",
             "article19_p51_is_not_applicable_outside_its_subject_election_scope",
             "article19_p51_unknown_scope_remains_unresolved",
+            "article19_p5_matching_site_consent_is_required",
+            "article19_p5_detention_route_is_limited_to_enumerated_voting_procedures",
+            "article19_p5_unlisted_known_site_is_not_applicable",
+            "article19_p5_unknown_site_with_known_no_higher_commission_is_not_applicable",
+            "article19_p5_unknown_site_with_known_no_subject_commission_is_not_applicable",
+            "article19_p5_aggregate_unknown_site_is_unresolved",
+            "article19_p5_aggregate_unlisted_site_is_not_applicable",
+            "article19_p5_unknown_site_is_unresolved",
+            "article19_p5_unknown_alternative_procedure_choice_is_unresolved",
+            "article19_p5_unknown_election_scope_with_alternative_procedure_is_unresolved",
+            "article19_p5_unknown_higher_commission_formation_is_unresolved_for_consent_site",
+            "article19_p5_confirmed_no_higher_commission_is_not_applicable",
+            "article19_p5_unknown_consent_type_is_unresolved",
+            "article19_p5_unknown_detention_commission_formation_is_unresolved",
+            "article19_p5_non_detention_site_is_not_applicable_when_commission_unknown",
+            "article19_p51_unknown_territorial_commission_count_is_unresolved",
+            "article19_p51_known_zero_territorial_commissions_is_not_applicable",
+            "article19_p51_positive_territorial_commission_with_unknown_direction_is_unresolved",
+            "article19_p51_positive_territorial_commission_not_directed_is_violated",
+            "article19_p51_territorial_commission_is_optional",
             "article19_p21d_unrelated_paragraph24_does_not_suppress_independent_increase_ground",
             "article19_p7_deadline_is_exactly_forty_days",
             "article19_p7_special_information_without_legal_procedure_is_not_compliant",

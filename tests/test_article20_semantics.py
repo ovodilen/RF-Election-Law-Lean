@@ -1,3 +1,5 @@
+import csv
+import json
 import unittest
 from pathlib import Path
 
@@ -124,13 +126,54 @@ class Article20SubjectSemanticsTests(unittest.TestCase):
 
     def test_permissions_are_not_rewritten_as_duties_and_repeal_is_historical(self):
         source = self.read("RFElectionLaw/Article20Semantics.lean")
-        self.assertIn("article20_p5_commission_power_is_not_a_duty", source)
+        for theorem in (
+            "article20_p5_commission_power_is_not_a_duty",
+            "article20_p5_no_submission_is_not_a_breach",
+            "article20_p5_unknown_submission_to_unauthorized_recipient_is_unresolved",
+            "article20_p5_submission_to_unauthorized_recipient_is_violated",
+            "article20_p5_submission_outside_commission_competence_is_violated",
+            "article20_p5_authorized_representation_is_compliant",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
         self.assertIn("article20_p51_warning_is_discretionary", source)
         self.assertIn("article20_p20_not_using_portal_is_not_a_breach", source)
         self.assertIn("identityDocumentOrReplacementAvailable", source)
         self.assertIn("complaintAllegesViolationByCandidateAssociationOrInitiativeGroup", source)
         self.assertIn("| historicalRepeal", source)
         self.assertIn("article20_p9_repeal_transition_covers_referenda_as_well", source)
+
+    def test_article20_p5_permission_record_matches_its_semantic_evidence(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article20-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        rule = next(
+            item for item in rules
+            if item["provision_id"] == "article-20/paragraph-5"
+        )
+        self.assertEqual(rule["rule_kind"], "power")
+        self.assertIn("known non-exercise is not a breach", rule["formal_rule"]["rule"])
+        self.assertIn("representationSubmitted", rule["formal_rule"]["inputs"])
+        self.assertIn(
+            "article20_p5_no_submission_is_not_a_breach",
+            rule["lean"]["semantic_declarations"],
+        )
+        csv_text = (ROOT / "results" / "article20-rules.csv").read_text(
+            encoding="utf-8-sig"
+        )
+        rows = list(csv.DictReader(csv_text.splitlines()))
+        csv_rule = next(
+            row for row in rows
+            if row["provision_id"] == "article-20/paragraph-5"
+        )
+        self.assertEqual(
+            json.loads(csv_rule["formal_rule"]),
+            rule["formal_rule"],
+        )
 
     def test_unknown_facts_are_not_silently_assumed_and_no_proof_holes_added(self):
         source = self.read("RFElectionLaw/Article20Semantics.lean")

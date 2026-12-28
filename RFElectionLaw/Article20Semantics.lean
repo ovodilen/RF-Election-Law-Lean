@@ -244,17 +244,57 @@ structure Paragraph5CommissionCase where
   deriving Repr
 
 def article20Paragraph5CommissionPower (caseData : Paragraph5CommissionCase) : Assessment :=
-  if caseData.recipient = .other then
-    match caseData.representationSubmitted with
-    | some true => .violated
-    | some false => .notApplicable
-    | none => .unresolved
-  else
-    allRequired
-      [ caseData.commissionWithinCompetence
-      , caseData.representationConcernsInspectionOrSuppressionOfViolation
-      , caseData.representationSubmitted
-      ]
+  match caseData.representationSubmitted with
+  | none => .unresolved
+  | some false => .notApplicable
+  | some true =>
+      if caseData.recipient = .other then
+        .violated
+      else
+        allRequired
+          [ caseData.commissionWithinCompetence
+          , caseData.representationConcernsInspectionOrSuppressionOfViolation
+          ]
+
+theorem article20_p5_no_submission_is_not_a_breach :
+    article20Paragraph5CommissionPower
+      { commissionWithinCompetence := some true
+        representationConcernsInspectionOrSuppressionOfViolation := some true
+        recipient := .lawEnforcement
+        representationSubmitted := some false } = .notApplicable := by
+  rfl
+
+theorem article20_p5_unknown_submission_to_unauthorized_recipient_is_unresolved :
+    article20Paragraph5CommissionPower
+      { commissionWithinCompetence := some false
+        representationConcernsInspectionOrSuppressionOfViolation := some false
+        recipient := .other
+        representationSubmitted := none } = .unresolved := by
+  rfl
+
+theorem article20_p5_submission_to_unauthorized_recipient_is_violated :
+    article20Paragraph5CommissionPower
+      { commissionWithinCompetence := some true
+        representationConcernsInspectionOrSuppressionOfViolation := some true
+        recipient := .other
+        representationSubmitted := some true } = .violated := by
+  rfl
+
+theorem article20_p5_submission_outside_commission_competence_is_violated :
+    article20Paragraph5CommissionPower
+      { commissionWithinCompetence := some false
+        representationConcernsInspectionOrSuppressionOfViolation := some true
+        recipient := .lawEnforcement
+        representationSubmitted := some true } = .violated := by
+  rfl
+
+theorem article20_p5_authorized_representation_is_compliant :
+    article20Paragraph5CommissionPower
+      { commissionWithinCompetence := some true
+        representationConcernsInspectionOrSuppressionOfViolation := some true
+        recipient := .executiveAuthority
+        representationSubmitted := some true } = .satisfied := by
+  rfl
 
 def article20Paragraph5CommissionMaySubmit
     (caseData : Paragraph5CommissionCase) : Assessment :=

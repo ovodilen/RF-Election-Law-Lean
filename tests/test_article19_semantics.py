@@ -82,6 +82,48 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
         self.assertIn("every_article19_provision_has_a_legal_force", source)
         self.assertIn("every_article19_provision_has_a_source_anchor", source)
 
+    def test_article19_p5_unknown_timing_is_not_overstated(self):
+        source = self.read("RFElectionLaw/Article19Semantics.lean")
+        p5_start = source.index("structure Paragraph5Case where")
+        p5_end = source.index("def paragraph5TimingAssessment", p5_start)
+        self.assertIn("daysBeforeFirstVotingDay : Option Nat", source[p5_start:p5_end])
+        for theorem in (
+            "article19_p5_unknown_exception_with_impossible_deadline_is_violated",
+            "article19_p5_unknown_exception_with_failed_agreement_and_short_deadline_is_violated",
+            "article19_p5_unknown_exception_with_short_deadline_and_agreement_is_unresolved",
+            "article19_p5_unknown_exception_with_thirty_days_and_agreement_is_satisfied",
+            "article19_p5_unknown_exception_with_thirty_days_without_agreement_is_unresolved",
+            "article19_p5_unknown_days_before_voting_with_confirmed_exception_is_unresolved",
+        ):
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p5_rule_record_matches_csv_and_exposes_timing_inputs(self):
+        rules = [
+            json.loads(line)
+            for line in (ROOT / "results" / "article19-rules.jsonl").read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if line.strip()
+        ]
+        rule = next(
+            item for item in rules
+            if item["provision_id"] == "article-19/paragraph-5"
+        )
+        formal = rule["formal_rule"]
+        self.assertIn("daysBeforeFirstVotingDay", formal["inputs"])
+        self.assertIn("exceptionalCase", formal["inputs"])
+        self.assertIn("higherCommissionAgreement", formal["inputs"])
+        csv_text = (ROOT / "results" / "article19-rules.csv").read_text(
+            encoding="utf-8-sig"
+        )
+        csv_rows = list(csv.DictReader(csv_text.splitlines()))
+        csv_rule = next(
+            row for row in csv_rows
+            if row["provision_id"] == "article-19/paragraph-5"
+        )
+        self.assertEqual(json.loads(csv_rule["formal_rule"]), formal)
+
     def test_numeric_and_procedural_boundaries_have_lean_proofs(self):
         source = self.read("RFElectionLaw/Article19Semantics.lean")
         theorems = (
@@ -108,6 +150,12 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p24_urban_district_threshold_is_strict",
             "article19_p5_normal_route_requires_thirty_days",
             "article19_p5_exceptional_route_requires_three_days_and_agreement",
+            "article19_p5_unknown_exception_with_impossible_deadline_is_violated",
+            "article19_p5_unknown_exception_with_failed_agreement_and_short_deadline_is_violated",
+            "article19_p5_unknown_exception_with_short_deadline_and_agreement_is_unresolved",
+            "article19_p5_unknown_exception_with_thirty_days_and_agreement_is_satisfied",
+            "article19_p5_unknown_exception_with_thirty_days_without_agreement_is_unresolved",
+            "article19_p5_unknown_days_before_voting_with_confirmed_exception_is_unresolved",
             "article19_p51_out_of_subject_precinct_requires_active_right",
             "article19_p51_is_not_applicable_outside_its_subject_election_scope",
             "article19_p51_unknown_scope_remains_unresolved",

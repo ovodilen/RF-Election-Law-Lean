@@ -111,11 +111,37 @@ class Article19SubjectSemanticsTests(unittest.TestCase):
             "article19_p51_unknown_scope_remains_unresolved",
             "article19_p21d_unrelated_paragraph24_does_not_suppress_independent_increase_ground",
             "article19_p7_deadline_is_exactly_forty_days",
+            "article19_p7_special_information_without_legal_procedure_is_not_compliant",
+            "article19_p7_special_information_must_follow_legal_procedure",
+            "article19_p7_unknown_special_information_compliance_is_unresolved",
+            "article19_p7_no_special_precincts_do_not_require_special_communication_proof",
             "article19_transition_cutoff_is_strict",
             "article19_transition_rejects_invalid_calendar_date",
             "article19_transition_note_does_not_infer_referendum_rule",
         )
         for theorem in theorems:
+            with self.subTest(theorem=theorem):
+                self.assertIn(f"theorem {theorem}", source)
+
+    def test_article19_p7_requires_special_information_to_follow_the_statutory_procedure(self):
+        source = self.read("RFElectionLaw/Article19Semantics.lean")
+        p7_start = source.index("structure Paragraph7Case")
+        p7_end = source.index("def article19Paragraph7Assessment", p7_start)
+        paragraph7_case = source[p7_start:p7_end]
+        self.assertIn(
+            "legalProcedureForCommunicatingSpecialInformationExists : Option Bool",
+            paragraph7_case,
+        )
+        self.assertIn(
+            "specialInformationDeliveryFollowsStatutoryProcedure : Option Bool",
+            paragraph7_case,
+        )
+        for theorem in (
+            "article19_p7_special_information_without_legal_procedure_is_not_compliant",
+            "article19_p7_special_information_must_follow_legal_procedure",
+            "article19_p7_unknown_special_information_compliance_is_unresolved",
+            "article19_p7_no_special_precincts_do_not_require_special_communication_proof",
+        ):
             with self.subTest(theorem=theorem):
                 self.assertIn(f"theorem {theorem}", source)
 

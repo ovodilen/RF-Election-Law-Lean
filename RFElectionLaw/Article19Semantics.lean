@@ -1347,12 +1347,15 @@ def paragraph5TimingAssessment (caseData : Paragraph5Case) : Assessment :=
   | none, none => .unresolved
 
 def article19Paragraph5FormationAssessment (caseData : Paragraph5Case) : Assessment :=
-  allRequired
-    [ specialPrecinctSiteListed caseData.site
-    , caseData.formationByCommissionProvidedByLaw
-    , caseData.commissionDeterminedPrecinctTerm
-    , assessmentAsRequiredFact (paragraph5TimingAssessment caseData)
-    ]
+  match specialPrecinctSiteListed caseData.site with
+  | none => .unresolved
+  | some false => .notApplicable
+  | some true =>
+      allRequired
+        [ caseData.formationByCommissionProvidedByLaw
+        , caseData.commissionDeterminedPrecinctTerm
+        , assessmentAsRequiredFact (paragraph5TimingAssessment caseData)
+        ]
 
 def paragraph5AlternativeDistrictProcedureEvidence
     (caseData : Paragraph5Case) : Option Bool :=
@@ -1399,10 +1402,8 @@ structure Paragraph5HigherCommissionCase where
 def article19Paragraph5HigherCommissionAssessment
     (caseData : Paragraph5HigherCommissionCase) : Assessment :=
   match caseData.site, caseData.formedByHigherCommission with
+  | _, some false => .notApplicable
   | .unknown, _ => .unresolved
-  | .hardToReachOrRemoteArea, some false
-  | .shipAtSeaOnVotingDay, some false
-  | .polarStation, some false => .notApplicable
   | .hardToReachOrRemoteArea, none
   | .shipAtSeaOnVotingDay, none
   | .polarStation, none => .unresolved
@@ -1439,36 +1440,41 @@ structure Paragraph5DetentionCase where
 
 def article19Paragraph5DetentionAssessment
     (caseData : Paragraph5DetentionCase) : Assessment :=
-  match caseData.site with
-  | .unknown => .unresolved
-  | .detentionFacility =>
-      match caseData.formedBySubjectElectionCommission, caseData.statutoryVotingGround with
-      | some false, _ => .notApplicable
-      | some true, some .article64Paragraph17
-      | some true, some .article66Paragraph19
-      | some true, some .article65Paragraph17 => .satisfied
-      | some true, some .other => .notApplicable
-      | some true, none => .unresolved
-      | none, _ => .unresolved
-  | _ => .notApplicable
+  match caseData.formedBySubjectElectionCommission, caseData.site with
+  | some false, _ => .notApplicable
+  | some true, .detentionFacility =>
+      match caseData.statutoryVotingGround with
+      | some .article64Paragraph17
+      | some .article66Paragraph19
+      | some .article65Paragraph17 => .satisfied
+      | some .other => .notApplicable
+      | none => .unresolved
+  | some true, .unknown => .unresolved
+  | some true, _ => .notApplicable
+  | none, .detentionFacility | none, .unknown => .unresolved
+  | none, _ => .notApplicable
 
 def article19Paragraph5Assessment
     (formation : Paragraph5Case)
     (higherCommission : Paragraph5HigherCommissionCase)
     (detention : Paragraph5DetentionCase) : Assessment :=
-  if formation.precinctKey.isEmpty ||
-      formation.precinctKey != higherCommission.precinctKey ||
-      formation.precinctKey != detention.precinctKey ||
-      formation.site != higherCommission.site ||
-      formation.site != detention.site then
-    .unresolved
-  else
-    allRequired
-      [ assessmentAsRequiredFact (article19Paragraph5FormationAssessment formation)
-      , assessmentAsRequiredFact (article19Paragraph5DistrictAssignmentAssessment formation)
-      , assessmentAsRequiredFact (article19Paragraph5HigherCommissionAssessment higherCommission)
-      , assessmentAsRequiredFact (article19Paragraph5DetentionAssessment detention)
-      ]
+  match specialPrecinctSiteListed formation.site with
+  | none => .unresolved
+  | some false => .notApplicable
+  | some true =>
+      if formation.precinctKey.isEmpty ||
+          formation.precinctKey != higherCommission.precinctKey ||
+          formation.precinctKey != detention.precinctKey ||
+          formation.site != higherCommission.site ||
+          formation.site != detention.site then
+        .unresolved
+      else
+        allRequired
+          [ assessmentAsRequiredFact (article19Paragraph5FormationAssessment formation)
+          , assessmentAsRequiredFact (article19Paragraph5DistrictAssignmentAssessment formation)
+          , assessmentAsRequiredFact (article19Paragraph5HigherCommissionAssessment higherCommission)
+          , assessmentAsRequiredFact (article19Paragraph5DetentionAssessment detention)
+          ]
 
 
 
@@ -1759,6 +1765,56 @@ def article19Paragraph5_1Assessment (caseData : Paragraph51Case) : Assessment :=
         , assessmentAsRequiredFact (paragraph51TerritorialCommissionAssessment caseData)
         , assessmentAsRequiredFact (paragraph51CecRegulationAssessment caseData)
         ]
+
+theorem article19_p5_unlisted_known_site_is_not_applicable :
+    article19Paragraph5FormationAssessment
+      { article19_p5_known_scope_case with site := .other } = .notApplicable := by
+  rfl
+
+theorem article19_p5_unknown_site_with_known_no_higher_commission_is_not_applicable :
+    article19Paragraph5HigherCommissionAssessment
+      { precinctKey := "p5-unknown-site"
+        site := .unknown
+        formedByHigherCommission := some false
+        consent := .unknown
+        consentObtained := none } = .notApplicable := by
+  rfl
+
+theorem article19_p5_unknown_site_with_known_no_subject_commission_is_not_applicable :
+    article19Paragraph5DetentionAssessment
+      { precinctKey := "p5-unknown-site"
+        site := .unknown
+        formedBySubjectElectionCommission := some false
+        statutoryVotingGround := none } = .notApplicable := by
+  rfl
+
+theorem article19_p5_aggregate_unknown_site_is_unresolved :
+    article19Paragraph5Assessment
+      { article19_p5_known_scope_case with site := .unknown }
+      { precinctKey := "p5-known"
+        site := .unknown
+        formedByHigherCommission := some false
+        consent := .unknown
+        consentObtained := none }
+      { precinctKey := "p5-known"
+        site := .unknown
+        formedBySubjectElectionCommission := some false
+        statutoryVotingGround := none } = .unresolved := by
+  rfl
+
+theorem article19_p5_aggregate_unlisted_site_is_not_applicable :
+    article19Paragraph5Assessment
+      { article19_p5_known_scope_case with site := .other }
+      { precinctKey := "p5-known"
+        site := .other
+        formedByHigherCommission := some false
+        consent := .unknown
+        consentObtained := none }
+      { precinctKey := "p5-known"
+        site := .other
+        formedBySubjectElectionCommission := some false
+        statutoryVotingGround := none } = .notApplicable := by
+  rfl
 
 theorem article19_p5_unknown_site_is_unresolved :
     article19Paragraph5FormationAssessment
